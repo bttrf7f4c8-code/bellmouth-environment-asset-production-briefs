@@ -1,0 +1,146 @@
+"""Bellmouth architecture materials: eight tileable PBR sets plus tinted instances, built on orra_core.
+Original procedural work (numpy only). Used by building_generator.py and Batch_005."""
+import os
+import orra_core as core
+from orra_core import *
+
+PLASTER, RUBBLE, BRICK, BRICKFACE = "M_BM_LimePlaster", "M_BM_RubbleMasonry", "M_BM_BrickCoursed", "M_BM_BrickFace"
+CLAY, SLATE, PAINT, COPPER, GLASS = "M_BM_ClayRoofTile", "M_BM_RoofSlate", "M_BM_PaintedTimber", "M_BM_CopperPatina", "M_BM_WindowGlass"
+
+def capture(fn, n):
+    """Run a core texture builder but keep its arrays instead of writing PNGs."""
+    box = {}; old = core.finish
+    core.finish = lambda out, name, size, rgb, H, rough, metal=0., **k: box.update(rgb=np.asarray(rgb, np.float32), H=np.asarray(H, np.float32), rough=np.asarray(rough, np.float32))
+    try: fn(None, n)
+    finally: core.finish = old
+    return box
+
+def stamp_units(n, polys, height, joint, round_px, seed, src, tint):
+    """Rasterise convex units (stones or bricks, pixel coords, wrapping) over a mortar ground.
+    src = captured arrays sampled with a per-unit offset; tint(r) -> rgb multiplier. Returns rgb, H, mask."""
+    rgb = np.zeros((n, n, 3), np.float32); H = np.full((n, n), -9e9, np.float32); mask = np.zeros((n, n), np.float32); m = src["H"].shape[0]
+    wob = fbm(n, 40, 40, 4, seed + 5) * joint * .7
+    for k, p in enumerate(polys):
+        r = np.random.default_rng(key_seed(seed, k)); lo, hi = np.floor(p.min(0)).astype(int) - 2, np.ceil(p.max(0)).astype(int) + 2
+        xs, ys = np.arange(lo[0], hi[0]), np.arange(lo[1], hi[1]); X, Y = np.meshgrid(xs, ys); ix = np.ix_(ys % n, xs % n); d = np.full(X.shape, 9e9)
+        for a, b in zip(p, np.roll(p, -1, 0)):
+            e = b - a; L = np.hypot(*e)
+            if L > 1e-6: d = np.minimum(d, ((X - a[0]) * -e[1] + (Y - a[1]) * e[0]) / L)
+        # rounded corners: soft-min of the two nearest edges is close enough at this scale
+        d = d - joint / 2 + wob[ix]; t = np.clip(d / round_px, 0, 1); h = height * np.sqrt(np.clip(1 - (1 - t) ** 2, 0, 1)) * r.uniform(.75, 1.15) + (X - X.mean()) * r.uniform(-.004, .004) * height + (Y - Y.mean()) * r.uniform(-.006, .006) * height
+        o = r.integers(0, m, 2); sx = np.ix_((ys + o[0]) % m, (xs + o[1]) % m); inside = d > 0
+        H[ix] = np.where(inside, h + src["H"][sx] * .9, H[ix]); rgb[ix] = np.where(inside[..., None], src["rgb"][sx] * tint(r), rgb[ix]); mask[ix] = np.where(inside, np.clip(d / 3, 0, 1), mask[ix])
+    return rgb, H, mask
+
+def tex_rubble(out, n=2048, size=4.0):
+    """Coursed random rubble limestone in lime mortar, 4 m tile."""
+    src = capture(core.tex_limestone, 1024); src["H"] = src["H"] * .7; S = n / size; r = np.random.default_rng(301)
+    hs = split_len(size, .15, .27, r); zs = np.r_[0, np.cumsum(hs)]; line = lambda k, x: (zs[k] + .022 * float(tn[k % len(hs), int(x / size * 1024) % 1024])) * S
+    tn = np.stack([np.interp(np.arange(1024), np.linspace(0, 1024, 17), np.r_[v, v[:1]]) for v in np.random.default_rng(302).uniform(-1, 1, (len(hs), 16))])
+    zs[-1] = size; polys = []
+    for k in range(len(hs)):
+        ls = split_len(size, .22, .52, r); x = r.uniform(0, .3); off = r.uniform(-.03, .03, len(ls) + 1); off[-1] = off[0]; xs = x + np.r_[0, np.cumsum(ls)]
+        for i in range(len(ls)):
+            a, b = xs[i], xs[i + 1]; top = lambda q: (line(k + 1, q) if k + 1 < len(hs) else line(0, q) + n)
+            polys.append(np.array([(a * S, line(k, a)), (b * S, line(k, b)), ((b + off[i + 1]) * S, top(b)), ((a + off[i]) * S, top(a))]))
+    tint = lambda q: np.array([1, 1, 1], np.float32) * q.uniform(.80, 1.10) * np.array([1 + q.uniform(-.02, .05), 1, 1 - q.uniform(-.01, .07)])
+    rgb, H, mk = stamp_units(n, polys, 13., .017 * S, .035 * S, 303, src, tint)
+    mid, fine = fbm(n, 30, 30, 5, 304), fbm(n, 300, 300, 2, 305); mh = 2.5 + mid * 2.2 + fine * 1.0
+    mort = ramp(np.clip(.5 + .5 * mid + .4 * fine, 0, 1), [(0, (.45, .415, .355)), (1, (.665, .625, .55))]); m = np.clip(mk, 0, 1); H = np.where(mk > 0, np.maximum(H, mh - 1), mh); rgb = mix(mort, rgb, m)
+    edge = np.clip((blur(H, 8) - H) / 5, 0, 1); rgb = mix(rgb, col(.27, .235, .19), edge * .55)
+    finish(out, "RubbleMasonry", size, rgb[::-1], H[::-1], (.86 + .06 * mid)[::-1], ao_k=.7, ao_px=(3, 10, 24))
+
+def _brick_src(n, seed=311):
+    lo, mid, fine = fbm(n, 5, 5, 5, seed), fbm(n, 26, 26, 5, seed + 1, .58), fbm(n, 170, 170, 2, seed + 2); F1, _, I = worley(n, 120, seed + 3); pit = sstep(.36, .1, warp(F1, fine * .004, mid * .004)) * (I > .8)
+    H = mid * 1.0 + fine * .35 - pit * 1.1; t = np.clip(.5 + .5 * mid + .35 * lo + .2 * fine, 0, 1)
+    rgb = ramp(t, [(0, (.225, .135, .115)), (.45, (.345, .20, .16)), (.8, (.44, .265, .20)), (1, (.52, .345, .26))]); rgb = mix(rgb, col(.15, .12, .12), sstep(.05, .5, fbm(n, 9, 9, 4, seed + 4)) * .55); rgb = mix(rgb, col(.13, .09, .08), pit * .6)
+    return dict(rgb=rgb, H=H, rough=.82 + .08 * mid)
+
+def tex_brickface(out, n=1024): s = _brick_src(n); finish(out, "BrickFace", 1.0, s["rgb"], s["H"], s["rough"])
+
+def tex_brick(out, n=2048, size=2.0):
+    """Dark fired brick: 26 courses x 9 stretchers in 2 m, a header course every fifth row."""
+    src = _brick_src(1024); S = n / size; nc = 26; ch = n / nc; polys = []; r = np.random.default_rng(321)
+    for k in range(nc):
+        m = 18 if k % 5 == 2 else 9; w = n / m; o = (k % 2) * w / 2 + r.uniform(-2, 2)
+        for i in range(m): polys.append(rect(o + i * w, o + (i + 1) * w, k * ch, (k + 1) * ch) + r.uniform(-1.6, 1.6, (4, 2)))
+    tint = lambda q: np.array([1, 1, 1], np.float32) * (q.uniform(.55, .75) if q.random() < .14 else q.uniform(.84, 1.18)) * np.array([1, 1 + q.uniform(-.05, .06), 1 + q.uniform(-.06, .08)])
+    rgb, H, mk = stamp_units(n, polys, 5.0, .010 * S, .006 * S, 322, src, tint); mid, fine = fbm(n, 24, 24, 5, 323), fbm(n, 300, 300, 2, 324); mh = .6 + mid * 1.1 + fine * .7
+    mort = ramp(np.clip(.5 + .5 * mid + .4 * fine, 0, 1), [(0, (.36, .335, .30)), (1, (.56, .53, .475))]); H = np.where(mk > 0, np.maximum(H, mh - .5), mh); rgb = mix(mort, rgb, np.clip(mk, 0, 1))
+    eff = sstep(.12, .5, fbm(n, 5, 7, 5, 325)); rgb = mix(rgb, col(.60, .575, .54), eff * .22)                     # salt efflorescence
+    finish(out, "BrickCoursed", size, rgb[::-1], H[::-1], (.84 + .06 * mid)[::-1], ao_k=.8, ao_px=(2, 6, 14))
+
+def tex_plaster(out, n=2048, size=4.0):
+    lo, mid, fine = fbm(n, 3, 3, 6, 331), fbm(n, 12, 12, 6, 332, .55), fbm(n, 260, 260, 3, 333); sw = warp(fbm(n, 7, 16, 5, 334), mid * .05, lo * .05)
+    ck = 1 - np.abs(warp(fbm(n, 4, 5, 6, 335, .56), mid * .03, lo * .04)); crack = sstep(.989, .9985, ck) * sstep(.02, .3, lo); pin = worley(n, 260, 336); pits = sstep(.32, .1, pin[0]) * (pin[2] > .9)
+    H = lo * 5 + mid * 2.2 + sw * 2.0 + fine * .35 - crack * 1.6 - pits * .8; t = np.clip(.55 + .30 * lo + .22 * mid + .18 * sw, 0, 1)
+    rgb = ramp(t, [(0, (.62, .585, .515)), (.4, (.735, .705, .635)), (.75, (.81, .785, .72)), (1, (.86, .84, .78))]); rgb *= (1 + fine * .05)[..., None]
+    thin = sstep(.10, .5, fbm(n, 6, 6, 6, 337, .6)); rgb = mix(rgb, col(.63, .575, .475), thin * .35)               # limewash worn thin over sandy render
+    rgb = mix(rgb, col(.36, .325, .27), np.clip(crack * .7 + pits * .5, 0, 1)); finish(out, "LimePlaster", size, rgb, H, .88 + .05 * mid - .03 * thin, ao_k=.6, ao_px=(4, 14))
+
+def tex_clay(out, n=1024):
+    lo, mid, fine = fbm(n, 4, 4, 5, 341), fbm(n, 18, 18, 5, 342, .58), fbm(n, 180, 180, 2, 343); H = mid * .9 + fine * .3 + lo * .5; t = np.clip(.5 + .4 * lo + .45 * mid, 0, 1)
+    rgb = ramp(t, [(0, (.38, .205, .14)), (.4, (.525, .30, .205)), (.75, (.635, .385, .265)), (1, (.71, .475, .34))]); rgb *= (1 + fine * .12)[..., None]
+    li = sstep(.13, .33, warp(fbm(n, 12, 12, 6, 344, .62), fine * .004, mid * .006)); rgb = mix(rgb, mix(np.broadcast_to(col(.60, .595, .52), rgb.shape), col(.30, .29, .25), sstep(-.1, .2, fbm(n, 6, 6, 3, 345))), li * .50)
+    finish(out, "ClayRoofTile", 1.0, rgb, H, .82 + .08 * mid)
+
+def tex_slate(out, n=1024):
+    lo, mid, fine = fbm(n, 4, 4, 5, 351), fbm(n, 14, 22, 6, 352, .6), fbm(n, 190, 190, 2, 353); cl = np.floor((warp(fbm(n, 5, 9, 5, 354), mid * .02, lo * .02) * .5 + .5) * 9) / 9   # cleft steps
+    H = blur(cl.astype(np.float32), 1.0) * 5 + mid * .7 + fine * .2; t = np.clip(.5 + .35 * lo + .3 * mid + (cl - .5) * .5, 0, 1)
+    rgb = ramp(t, [(0, (.215, .235, .26)), (.5, (.315, .335, .36)), (1, (.43, .445, .455))]); rgb = mix(rgb, col(.39, .325, .27), sstep(.12, .5, fbm(n, 6, 6, 5, 355)) * .30); rgb *= (1 + fine * .10)[..., None]
+    finish(out, "RoofSlate", 1.0, rgb, H, .60 + .12 * mid)
+
+def tex_paint(out, n=1024):
+    """Neutral paint over timber, grain along U. ORM blue = TINT MASK (1 = paint, 0 = bare wood); metallic is always 0."""
+    src = capture(core.tex_timber, n); g, fl = src["H"], fbm(n, 90, 90, 2, 361); a = fbm(n, 5, 34, 6, 362, .6); m = np.clip(sstep(-.36, -.24, a + g * .10 + fl * .10), 0, 1)
+    rgb = mix(np.clip(src["rgb"] * .92, 0, 1), ramp(np.clip(.5 + .5 * fbm(n, 6, 20, 5, 363) + g * .12, 0, 1), [(0, (.66, .655, .64)), (1, (.84, .835, .82))]), m); H = g * .5 + blur(m, .8) * .8
+    finish(out, "PaintedTimber", 1.0, rgb, H, .58 + .26 * (1 - m) + .06 * fl, m, ao_px=(2, 6))
+
+def tex_copper(out, n=1024):
+    lo, mid, fine = fbm(n, 4, 4, 5, 371), fbm(n, 20, 20, 5, 372, .58), fbm(n, 170, 170, 2, 373); st = warp(fbm(n, 26, 4, 5, 374), mid * .02, lo * .02); g = np.clip(sstep(-.38, .22, lo * .7 + st * .6 + mid * .3), 0, 1)
+    cu = ramp(np.clip(.5 + .5 * mid, 0, 1), [(0, (.23, .165, .125)), (1, (.43, .285, .20))]); pa = ramp(np.clip(.5 + .45 * mid + .3 * st, 0, 1), [(0, (.245, .375, .335)), (.6, (.385, .53, .475)), (1, (.55, .67, .61))])
+    finish(out, "CopperPatina", 1.0, mix(cu, pa, g) * (1 + fine * .06)[..., None], mid * .3 + fine * .12 + g * .25, .46 + .36 * g + .04 * fine, np.clip(1 - g * 1.2, 0, 1) * .9, ao_px=(2, 6))
+
+for _m, _t, _f in ((PLASTER, 4., tex_plaster), (RUBBLE, 4., tex_rubble), (BRICK, 2., tex_brick), (BRICKFACE, 1., tex_brickface), (CLAY, 1., tex_clay), (SLATE, 1., tex_slate), (PAINT, 1., tex_paint), (COPPER, 1., tex_copper)): register_material(_m, _t, _f)
+register_material(GLASS, 1., kind="glass", color=(.30, .36, .36))
+
+# ---- tinted instances: same texture files, one colour parameter -------------------------------------------------
+TINTS = {}                    # instance name -> (base material, linear RGB multiplier, masked by ORM.b)
+def tint_instance(base, suffix, rgb, masked):
+    nm = f"{base}_{suffix}"; TINTS[nm] = (base, rgb, masked); TILE_M[nm] = TILE_M[base]; core.MAT_KIND[nm] = "surface"; core.MAT_COLOR[nm] = rgb; TEXTURE_BUILDERS[nm.replace("M_BM_", "", 1)] = TEXTURE_BUILDERS[base.replace("M_BM_", "", 1)]; return nm
+P_BLUE, P_RED, P_SAGE, P_CREAM = (tint_instance(PAINT, s, c, True) for s, c in (("HarborBlue", (.115, .20, .27)), ("OxideRed", (.33, .085, .052)), ("SageGreen", (.20, .27, .17)), ("Cream", (.80, .72, .55))))
+W_OCHRE, W_ROSE, W_GREY = (tint_instance(PLASTER, s, c, False) for s, c in (("Ochre", (.95, .74, .46)), ("Rose", (.90, .66, .54)), ("SeaGrey", (.74, .80, .80))))
+
+_tf, _gm = core.tex_files, core.get_material
+def _tex_files(mat): return _tf(TINTS[mat][0] if mat in TINTS else mat)
+def _get_material(name, texdir):
+    ex = bpy.data.materials.get(name)
+    if ex: return ex
+    m = _gm(name, texdir); base, rgb, masked = TINTS.get(name, (name, (1, 1, 1), False)); nt = m.node_tree
+    if base == PAINT:                                     # ORM.b is a tint mask here, never metallic
+        P = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+        for l in list(P.inputs["Metallic"].links): mask = l.from_socket; nt.links.remove(l)
+        P.inputs["Metallic"].default_value = 0.
+    if name in TINTS:
+        bc = next(n for n in nt.nodes if n.type == "TEX_IMAGE" and n.image.name.startswith("T_BM_" + base[5:] + "_BC")); mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1.; mx.inputs[7].default_value = (*rgb, 1); to = [l.to_socket for l in bc.outputs[0].links]
+        for s in to: nt.links.new(mx.outputs[2], s)
+        nt.links.new(bc.outputs[0], mx.inputs[6])
+        if masked: nt.links.new(mask, mx.inputs[0])
+    return m
+core.tex_files, core.get_material = _tex_files, _get_material
+ARCH_TEXTURES = dict(LimePlaster=tex_plaster, RubbleMasonry=tex_rubble, BrickCoursed=tex_brick, BrickFace=tex_brickface, ClayRoofTile=tex_clay, RoofSlate=tex_slate, PaintedTimber=tex_paint, CopperPatina=tex_copper)
+
+# ---- architectural preview: level eye-height camera with lens shift, so verticals stay vertical -----------------
+_fp = core.frame_preview
+def arch_preview(objs, path, az=-62., eye=1.65, lens=26, ground_z=None, fill=1.0, refs=True, exposure=.25, bounds=None, **k):
+    """Whole building in frame from human eye height; 1.75 m figure and 1 m cube stand at the front corner line."""
+    s = bpy.context.scene; s.view_settings.exposure = exposure; show = {o.name for o in objs}; P = np.array([o.matrix_world @ Vector(c) for o in objs for c in o.bound_box]); lo, hi = P.min(0), P.max(0)
+    if bounds: lo, hi = np.array(bounds[0], float), np.array(bounds[1], float); off = P.min(0)[0] - bounds[0][0] if len(bounds) < 3 else bounds[2]; lo[0] += off; hi[0] += off
+    gz = lo[2] if ground_z is None else ground_z; c = (lo + hi) / 2; ext = hi - lo; a = math.radians(az); d = np.array([math.cos(a), math.sin(a)]); side = np.array([-d[1], d[0]])
+    for o in s.objects:
+        if o.type == "MESH": o.hide_render = not (o.name in show or o.name == "PV_Ground" or (refs and o.name in ("PV_Figure", "PV_Cube1m")))
+    C4 = np.array([(x, y) for x in (lo[0], hi[0]) for y in (lo[1], hi[1])]) - c[:2]; w = np.abs(C4 @ side).max(); near = (C4 @ d).max(); asp = s.render.resolution_y / s.render.resolution_x; th = 18 / lens; H = hi[2] - gz
+    dist = max((w + (1.0 if refs else .1)) / th, H * .56 / (th * asp)) * fill + near * .75; cam = bpy.data.objects["PV_Cam"]; cam.data.lens = lens; pos = np.r_[c[:2] + d * dist, gz + eye]; cam.location = pos; cam.rotation_euler = (math.pi / 2, 0, a + math.pi / 2)
+    dn = dist - near * .6; cam.data.shift_y = float(np.clip((H * .47 - eye) / (dn * 2 * th), -.2, .42)); cam.data.shift_x = 0; bpy.data.objects["PV_Ground"].location = (c[0], c[1], gz)
+    q = c[:2] + d * (near + .25); f, cu = bpy.data.objects["PV_Figure"], bpy.data.objects["PV_Cube1m"]; sg = 1 if k.get("ref_side", 1) > 0 else -1; f.location = (*(q + side * sg * w * .40), gz); cu.location = (*(q + side * sg * (w * .40 + 1.15)), gz); cu.rotation_euler = (0, 0, a); s.render.filepath = path; bpy.ops.render.render(write_still=True); cam.data.shift_y = 0
+core.frame_preview = arch_preview
