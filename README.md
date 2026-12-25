@@ -22,7 +22,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_002` | Terrain, cliffs, rocks | ORRA-0121 to 0140 |
 | `Batch_003` | Streams, ponds, shore, water | ORRA-0141 to 0160 |
 | `Batch_004` | Harbor: quay, wharf, gangway, pontoon, slipway, crane, shed, breakwater | ORRA-0081 to 0100 |
-| `Batch_005` | Town architecture (in production) | ORRA-0001 to 0020 |
+| `Batch_005` | Town architecture: wall kit, houses, chapel, council hall, warehouse, tower, market hall | ORRA-0001 to 0020 |
 | `Batch_006` | Road integration set: pitchable 1 m sections, crossing adapters, kerb with drain, calm cobbles, light bridges and stairs | ORRA-1607, 1609, 1610, 1611, 2101, 2102, 2103, 2115 |
 | `Batch_007` | Trees, shrubs, hedge, grasses, flowers, ground cover | ORRA-0161 to 0200 |
 | `Batch_008` | Roofs, galleries, doors, windows (in production) | ORRA-0021 to 0060 |

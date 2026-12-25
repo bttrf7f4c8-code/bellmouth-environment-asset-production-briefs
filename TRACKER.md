@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-25 23:17 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-25 23:26 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 276 |
-| Validated (file checks passed) | 216 |
+| Completed (files exist) | 316 |
+| Validated (file checks passed) | 236 |
 | Uploaded (content verified on GitHub) | 216 |
-| Remaining (not started) | 2724 |
+| Remaining (not started) | 2684 |
 | Total | 3000 |
 
 Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.
@@ -32,7 +32,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 
 | Category | Rows | Completed | Validated | Uploaded | Remaining |
 |---|---:|---:|---:|---:|---:|
-| Modular town architecture | 120 | 20 | 0 | 0 | 100 |
+| Modular town architecture | 120 | 20 | 20 | 0 | 100 |
 | Roofs, galleries and structure | 120 | 20 | 0 | 0 | 100 |
 | Doors, windows and glazing | 120 | 20 | 0 | 0 | 100 |
 | Commerce and facade detail | 120 | 0 | 0 | 0 | 120 |
@@ -47,8 +47,8 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Water, energy and town utilities | 120 | 20 | 20 | 20 | 100 |
 | Lighting and street furniture | 120 | 20 | 20 | 20 | 100 |
 | Kitchen, bakery and dining | 120 | 20 | 20 | 20 | 100 |
-| Homes, textiles and interiors | 120 | 0 | 0 | 0 | 120 |
-| Workshop and trades | 120 | 0 | 0 | 0 | 120 |
+| Homes, textiles and interiors | 120 | 20 | 0 | 0 | 100 |
+| Workshop and trades | 120 | 20 | 0 | 0 | 100 |
 | Education, medicine and community | 120 | 0 | 0 | 0 | 120 |
 | Markets and food supplies | 120 | 0 | 0 | 0 | 120 |
 | Containers, resources and inventory props | 120 | 0 | 0 | 0 | 120 |
