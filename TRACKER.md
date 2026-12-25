@@ -6,7 +6,7 @@ Updated 2026-12-25 23:17 UTC. Written by `tools/deliver_batch.py tracker` from t
 |---|---:|
 | Completed (files exist) | 276 |
 | Validated (file checks passed) | 216 |
-| Uploaded (content verified on GitHub) | 208 |
+| Uploaded (content verified on GitHub) | 216 |
 | Remaining (not started) | 2724 |
 | Total | 3000 |
 
@@ -26,6 +26,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_007 | ORRA-0161 to ORRA-0200 (40) | [commit 37a51ff](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/37a51ffbf9a8a65899e7de8204887297069a7843/Batch_007) | 169 MB | 2026-12-25 21:48 |
 | Batch_009 | ORRA-0201 to ORRA-0280 (40) | [commit be4dba3](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/be4dba3899734f320b76d0a4c2dd8a86e5bc4b87/Batch_009) | 147 MB | 2026-12-25 22:37 |
 | Batch_010 | ORRA-0241 to ORRA-0300 (40) | [commit 64f9a86](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/64f9a866da2ca3cca16c20f53d1a12e56e1b6041/Batch_010) | 144 MB | 2026-12-25 22:57 |
+| Batch_011 | ORRA-0602 to ORRA-2111 (8) | [commit c32bc1d](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/c32bc1df8abe960e01ffa9f05d4371f53e53265a/Batch_011) | 103 MB | 2026-12-25 23:17 |
 
 ## By category
 
@@ -36,7 +37,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Doors, windows and glazing | 120 | 20 | 0 | 0 | 100 |
 | Commerce and facade detail | 120 | 0 | 0 | 0 | 120 |
 | Harbor and coastal structures | 120 | 20 | 20 | 20 | 100 |
-| Roads, pathways and circulation | 120 | 36 | 36 | 28 | 84 |
+| Roads, pathways and circulation | 120 | 36 | 36 | 36 | 84 |
 | Terrain and geological formations | 120 | 20 | 20 | 20 | 100 |
 | Water, shore and wet ground | 120 | 20 | 20 | 20 | 100 |
 | Trees and woody vegetation | 120 | 20 | 20 | 20 | 100 |
