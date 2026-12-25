@@ -83,18 +83,20 @@ def water_disc(b, c, r, seed, n=32, mat=WATER): return lathe(b, [(0, -.002), (r,
 
 # --- kitchen and furniture
 OK = dict(step=(.14, .05, .05), r=.004, amp=.0008, chips=.002, grime=.35)                # clean kitchen timber
-def bricks(b, O, eu, ev, L, H, seed, keep=None, size=(.215, .062), depth=.10, joint=.009, back=True, mat=None, k0=0):
+def bricks(b, O, eu, ev, L, H, seed, keep=None, size=(.215, .062), depth=.10, joint=.009, back=True, mat=None, k0=0, gap=None):
     """Running bond of single bricks on the plane O + eu u + ev v. keep(u0, u1, v0, v1) leaves openings free."""
     O, eu, ev = A(O, float), unit(eu), unit(ev); n = np.cross(eu, ev); g = np.random.default_rng(seed); w, h = size[0] + joint, size[1] + joint; rows = max(1, int(round(H / h))); h = H / rows; S, P = [], []
     for k in range(rows):
         x = -((k + k0) % 2) * w / 2; run = []
         while x < L - .01:
             a, c = max(x, 0.), min(x + w, L); x += w
-            if c - a < .035: continue
-            if keep is not None and not keep(a, c, k * h, (k + 1) * h): continue
-            S.append((c - a - joint, h - joint, depth)); P.append(O + eu * (a + c) / 2 + ev * (k + .5) * h + n * (g.uniform(-.003, .003) - depth / 2))
-            if run and abs(run[-1][1] - a) < 1e-6: run[-1][1] = c
-            else: run.append([a, c])
+            hole = gap(k * h, (k + 1) * h) if gap else None                                 # opening in this course: bricks are cut at its edge
+            for a, c in ([(a, min(c, hole[0])), (max(a, hole[1]), c)] if hole and a < hole[1] and c > hole[0] else [(a, c)]):
+                if c - a < .035: continue
+                if keep is not None and not keep(a, c, k * h, (k + 1) * h): continue
+                S.append((c - a - joint, h - joint, depth)); P.append(O + eu * (a + c) / 2 + ev * (k + .5) * h + n * (g.uniform(-.003, .003) - depth / 2))
+                if run and abs(run[-1][1] - a) < 1e-6: run[-1][1] = c
+                else: run.append([a, c])
         if back:                                                                         # mortar behind the joints, 10 mm back from the face
             for a, c in run: u0, u1 = a + (.010 if a < 1e-6 else 0), c - (.010 if c > L - 1e-6 else 0); prism(b, [(u0, k * h), (u1, k * h), (u1, (k + 1) * h), (u0, (k + 1) * h)], (O - n * .010, np.stack([eu, ev, n], 1)), depth - .020, GRIT, key_seed(seed, "mortar", k, a), grime=.5)
     return lobox(b, A(S), A(P), np.stack([eu, ev, n], 1), mat or BRICK, seed, .0022, .5)
