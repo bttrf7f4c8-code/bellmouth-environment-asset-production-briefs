@@ -10,7 +10,7 @@ import bpy, bmesh, sys, os, json, math, zlib, struct, argparse, hashlib
 import numpy as np
 from mathutils import Matrix, Vector
 
-CORE_VERSION = "1.0.2"
+CORE_VERSION = "1.0.5"
 
 # =====================================================================================
 # 1. TILEABLE TEXTURE SYNTHESIS (numpy only, all periodic)
@@ -142,14 +142,14 @@ def tex_limestone(out, n=2048):
     cr = 1 - np.abs(warp(fbm(n, 4, 4, 6, 17, .55), lo * .05, mid * .03)); crack = sstep(.986, .998, cr) * sstep(.26, .48, lo)
     H = lo * 1.6 + mid * 2.2 + bed * 1.2 + hi * .9 + fine * .30 - pits * .7 - vugs * 1.7 - crack * 1.8
     t = np.clip(.5 + .50 * lo + .38 * mid + .28 * bed + .22 * hi, 0, 1)
-    rgb = ramp(t, [(0, (.44, .405, .35)), (.35, (.565, .53, .465)), (.65, (.655, .62, .55)), (1, (.76, .725, .65))])
-    rgb = mix(rgb, col(.62, .50, .34), sstep(.1, .6, fbm(n, 5, 5, 4, 18)) * .30)           # iron staining
+    rgb = ramp(t, [(0, (.335, .325, .305)), (.35, (.445, .435, .41)), (.65, (.54, .53, .50)), (1, (.655, .64, .605))])
+    rgb = mix(rgb, col(.50, .415, .31), sstep(.1, .6, fbm(n, 5, 5, 4, 18)) * .22)           # iron staining
     rgb *= (1 + fine * .10)[..., None]
     lf = sstep(.16, .34, warp(fbm(n, 9, 9, 6, 19, .62), wx, wy) + .10 * hi)
-    rgb = mix(rgb, mix(np.broadcast_to(col(.71, .715, .665), rgb.shape), col(.62, .555, .35), sstep(-.1, .2, fbm(n, 4, 4, 3, 103))), lf * .42)  # crustose lichen
+    rgb = mix(rgb, mix(np.broadcast_to(col(.60, .615, .575), rgb.shape), col(.52, .485, .34), sstep(-.1, .2, fbm(n, 4, 4, 3, 103))), lf * .42)  # crustose lichen
     H += lf * .2
     dirt = np.clip(pits * .45 + vugs * .65 + crack * .8 + sstep(.0, -.6, mid + .4 * hi) * .45, 0, 1)
-    rgb = mix(rgb, col(.24, .215, .175), dirt * .72)
+    rgb = mix(rgb, col(.20, .19, .165), dirt * .72)
     finish(out, "LimestoneWeathered", 2.0, rgb, H, .80 + .10 * mid - .06 * lo + .08 * dirt)
 
 def tex_basalt(out, n=1024):
@@ -706,7 +706,7 @@ def to_mesh(name, buf, texdir, clips=(), sharp=52.):
         no = Vector(no).normalized(); co = Vector(co)
         g = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=2e-6, plane_co=co, plane_no=no, clear_outer=True)
         if cap:
-            ed = [e for e in g["geom_cut"] if isinstance(e, bmesh.types.BMEdge) and e.is_boundary]
+            ed = _closed_loops([e for e in g["geom_cut"] if isinstance(e, bmesh.types.BMEdge) and e.is_boundary])     # one open chain (a ground sheet) makes edgeloop_fill refuse every loop
             if ed:
                 res = bmesh.ops.edgeloop_fill(bm, edges=ed); ax = no.orthogonal().normalized() if abs(no.z) > .9 else Vector((0, 0, 1)); bx = no.cross(ax)
                 for f in res["faces"]:
@@ -723,6 +723,23 @@ def to_mesh(name, buf, texdir, clips=(), sharp=52.):
     loose = [v for v in bm.verts if not v.link_faces]
     if loose: bmesh.ops.delete(bm, geom=loose, context="VERTS")
     bm.to_mesh(me); bm.free(); me.set_sharp_from_angle(angle=math.radians(sharp)); me.update(); return me
+
+def _closed_loops(edges):
+    """The edges that belong to closed outlines (every vertex joins exactly two of them)."""
+    adj = {}
+    for e in edges:
+        for v in e.verts: adj.setdefault(v, []).append(e)
+    seen, out = set(), []
+    for v0 in adj:
+        if v0 in seen: continue
+        st, comp = [v0], []; seen.add(v0)
+        while st:
+            v = st.pop(); comp.append(v)
+            for e in adj[v]:
+                w = e.other_vert(v)
+                if w not in seen: seen.add(w); st.append(w)
+        if all(len(adj[v]) == 2 for v in comp): out += [e for v in comp for e in adj[v] if e.verts[0] is v]
+    return out
 
 def tile_clips(x0=None, x1=None, y0=None, y1=None, cap=False):
     out = []
@@ -743,10 +760,14 @@ def export_fbx(path, objs):
     """Metres in Blender -> centimetres in the file with identity node transforms (what Unreal expects)."""
     bpy.ops.object.select_all(action="DESELECT"); keep = [(o, o.matrix_world.copy()) for o in objs]
     for o in objs: o.hide_set(False); o.matrix_world = Matrix.Identity(4); o.select_set(True)
+    cut = []                                                          # an image wired straight into the shader would put this computer's folder path into the FBX: unplug, export, plug in again
+    for m in {q.material for o in objs for q in o.material_slots if q.material and q.material.node_tree}:
+        T = m.node_tree; cut += [(T, l.from_socket, l.to_socket) for l in T.links if l.to_node.type == "BSDF_PRINCIPLED"]; [T.links.remove(l) for l in list(T.links) if l.to_node.type == "BSDF_PRINCIPLED"]
     bpy.context.view_layer.objects.active = objs[0]; bpy.context.view_layer.update()
     bpy.ops.export_scene.fbx(filepath=path, check_existing=False, use_selection=True, object_types={"MESH"}, apply_unit_scale=True, apply_scale_options="FBX_SCALE_NONE", global_scale=1.,
         use_space_transform=True, bake_space_transform=True, axis_forward="-Z", axis_up="Y", use_mesh_modifiers=True, mesh_smooth_type="FACE", use_triangles=True, use_tspace=False,
         colors_type="LINEAR", prioritize_active_color=True, use_custom_props=False, bake_anim=False, path_mode="STRIP", embed_textures=False, use_metadata=False, batch_mode="OFF")
+    for T, a, b in cut: T.links.new(a, b)
     for o, m in keep: o.matrix_world = m
 
 def mesh_stats(me):
@@ -842,6 +863,7 @@ class Batch:
             if not s.a.no_fbx: export_fbx(f"{s.out}/meshes/{nm}.fbx", [o] + hs)
             cx += 0 if not entries else .8; dx = cx - float(lo[0])
             for q in [o] + hs: q.location = (dx, 0, 0)
+            bpy.context.view_layer.update()                          # without this the first preview of a run could be off-centre
             cx += float(hi[0] - lo[0]); objs[nm] = o; r4 = lambda a: [round(float(x), 4) for x in a]
             entries.append(dict(asset_id=aid, family_id=fam, variant_id=var, role=it["role"], name=nm, asset_name=it["asset_name"], category=it["category"], priority=it["priority"], kind="static_mesh",
                 files=dict(fbx=f"meshes/{nm}.fbx", blend=f"source/{s.batch}.blend", preview=f"previews/{nm}.png"), dimensions_m=r4(hi - lo), bounds_min_m=r4(lo), bounds_max_m=r4(hi),

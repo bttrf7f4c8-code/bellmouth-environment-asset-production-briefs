@@ -46,8 +46,8 @@ def tex_rubble(out, n=2048, size=4.0):
     tint = lambda q: np.array([1, 1, 1], np.float32) * q.uniform(.80, 1.10) * np.array([1 + q.uniform(-.02, .05), 1, 1 - q.uniform(-.01, .07)])
     rgb, H, mk = stamp_units(n, polys, 13., .017 * S, .035 * S, 303, src, tint)
     mid, fine = fbm(n, 30, 30, 5, 304), fbm(n, 300, 300, 2, 305); mh = 2.5 + mid * 2.2 + fine * 1.0
-    mort = ramp(np.clip(.5 + .5 * mid + .4 * fine, 0, 1), [(0, (.45, .415, .355)), (1, (.665, .625, .55))]); m = np.clip(mk, 0, 1); H = np.where(mk > 0, np.maximum(H, mh - 1), mh); rgb = mix(mort, rgb, m)
-    edge = np.clip((blur(H, 8) - H) / 5, 0, 1); rgb = mix(rgb, col(.27, .235, .19), edge * .55)
+    mort = ramp(np.clip(.5 + .5 * mid + .4 * fine, 0, 1), [(0, (.355, .345, .32)), (1, (.545, .53, .495))]); m = np.clip(mk, 0, 1); H = np.where(mk > 0, np.maximum(H, mh - 1), mh); rgb = mix(mort, rgb, m)
+    edge = np.clip((blur(H, 8) - H) / 5, 0, 1); rgb = mix(rgb, col(.215, .205, .18), edge * .55)
     finish(out, "RubbleMasonry", size, rgb[::-1], H[::-1], (.86 + .06 * mid)[::-1], ao_k=.7, ao_px=(3, 10, 24))
 
 def _brick_src(n, seed=311):
@@ -66,7 +66,7 @@ def tex_brick(out, n=2048, size=2.0):
         for i in range(m): polys.append(rect(o + i * w, o + (i + 1) * w, k * ch, (k + 1) * ch) + r.uniform(-1.6, 1.6, (4, 2)))
     tint = lambda q: np.array([1, 1, 1], np.float32) * (q.uniform(.55, .75) if q.random() < .14 else q.uniform(.84, 1.18)) * np.array([1, 1 + q.uniform(-.05, .06), 1 + q.uniform(-.06, .08)])
     rgb, H, mk = stamp_units(n, polys, 5.0, .010 * S, .006 * S, 322, src, tint); mid, fine = fbm(n, 24, 24, 5, 323), fbm(n, 300, 300, 2, 324); mh = .6 + mid * 1.1 + fine * .7
-    mort = ramp(np.clip(.5 + .5 * mid + .4 * fine, 0, 1), [(0, (.36, .335, .30)), (1, (.56, .53, .475))]); H = np.where(mk > 0, np.maximum(H, mh - .5), mh); rgb = mix(mort, rgb, np.clip(mk, 0, 1))
+    mort = ramp(np.clip(.5 + .5 * mid + .4 * fine, 0, 1), [(0, (.31, .305, .29)), (1, (.485, .475, .45))]); H = np.where(mk > 0, np.maximum(H, mh - .5), mh); rgb = mix(mort, rgb, np.clip(mk, 0, 1))
     eff = sstep(.12, .5, fbm(n, 5, 7, 5, 325)); rgb = mix(rgb, col(.60, .575, .54), eff * .22)                     # salt efflorescence
     finish(out, "BrickCoursed", size, rgb[::-1], H[::-1], (.84 + .06 * mid)[::-1], ao_k=.8, ao_px=(2, 6, 14))
 
@@ -74,9 +74,9 @@ def tex_plaster(out, n=2048, size=4.0):
     lo, mid, fine = fbm(n, 3, 3, 6, 331), fbm(n, 12, 12, 6, 332, .55), fbm(n, 260, 260, 3, 333); sw = warp(fbm(n, 7, 16, 5, 334), mid * .05, lo * .05)
     ck = 1 - np.abs(warp(fbm(n, 4, 5, 6, 335, .56), mid * .03, lo * .04)); crack = sstep(.989, .9985, ck) * sstep(.02, .3, lo); pin = worley(n, 260, 336); pits = sstep(.32, .1, pin[0]) * (pin[2] > .9)
     H = lo * 5 + mid * 2.2 + sw * 2.0 + fine * .35 - crack * 1.6 - pits * .8; t = np.clip(.55 + .30 * lo + .22 * mid + .18 * sw, 0, 1)
-    rgb = ramp(t, [(0, (.62, .585, .515)), (.4, (.735, .705, .635)), (.75, (.81, .785, .72)), (1, (.86, .84, .78))]); rgb *= (1 + fine * .05)[..., None]
-    thin = sstep(.10, .5, fbm(n, 6, 6, 6, 337, .6)); rgb = mix(rgb, col(.63, .575, .475), thin * .35)               # limewash worn thin over sandy render
-    rgb = mix(rgb, col(.36, .325, .27), np.clip(crack * .7 + pits * .5, 0, 1)); finish(out, "LimePlaster", size, rgb, H, .88 + .05 * mid - .03 * thin, ao_k=.6, ao_px=(4, 14))
+    rgb = ramp(t, [(0, (.50, .495, .47)), (.4, (.63, .625, .595)), (.75, (.71, .705, .675)), (1, (.77, .765, .735))]); rgb *= (1 + fine * .05)[..., None]
+    thin = sstep(.10, .5, fbm(n, 6, 6, 6, 337, .6)); rgb = mix(rgb, col(.50, .48, .435), thin * .40)               # limewash worn thin over sandy render
+    rgb = mix(rgb, col(.29, .275, .25), np.clip(crack * .7 + pits * .5, 0, 1)); finish(out, "LimePlaster", size, rgb, H, .88 + .05 * mid - .03 * thin, ao_k=.6, ao_px=(4, 14))
 
 def tex_clay(out, n=1024):
     lo, mid, fine = fbm(n, 4, 4, 5, 341), fbm(n, 18, 18, 5, 342, .58), fbm(n, 180, 180, 2, 343); H = mid * .9 + fine * .3 + lo * .5; t = np.clip(.5 + .4 * lo + .45 * mid, 0, 1)
@@ -109,7 +109,7 @@ TINTS = {}                    # instance name -> (base material, linear RGB mult
 def tint_instance(base, suffix, rgb, masked):
     nm = f"{base}_{suffix}"; TINTS[nm] = (base, rgb, masked); TILE_M[nm] = TILE_M[base]; core.MAT_KIND[nm] = "surface"; core.MAT_COLOR[nm] = rgb; TEXTURE_BUILDERS[nm.replace("M_BM_", "", 1)] = TEXTURE_BUILDERS[base.replace("M_BM_", "", 1)]; return nm
 P_BLUE, P_RED, P_SAGE, P_CREAM = (tint_instance(PAINT, s, c, True) for s, c in (("HarborBlue", (.115, .20, .27)), ("OxideRed", (.33, .085, .052)), ("SageGreen", (.20, .27, .17)), ("Cream", (.80, .72, .55))))
-W_OCHRE, W_ROSE, W_GREY = (tint_instance(PLASTER, s, c, False) for s, c in (("Ochre", (.95, .74, .46)), ("Rose", (.90, .66, .54)), ("SeaGrey", (.74, .80, .80))))
+W_OCHRE, W_ROSE, W_GREY = (tint_instance(PLASTER, s, c, False) for s, c in (("Ochre", (.90, .72, .50)), ("Rose", (.86, .64, .56)), ("SeaGrey", (.68, .77, .79))))
 
 _tf, _gm = core.tex_files, core.get_material
 def _tex_files(mat): return _tf(TINTS[mat][0] if mat in TINTS else mat)
