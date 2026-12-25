@@ -10,7 +10,7 @@ import bpy, bmesh, sys, os, json, math, zlib, struct, argparse, hashlib
 import numpy as np
 from mathutils import Matrix, Vector
 
-CORE_VERSION = "1.0.4"
+CORE_VERSION = "1.0.5"
 
 # =====================================================================================
 # 1. TILEABLE TEXTURE SYNTHESIS (numpy only, all periodic)
@@ -760,10 +760,14 @@ def export_fbx(path, objs):
     """Metres in Blender -> centimetres in the file with identity node transforms (what Unreal expects)."""
     bpy.ops.object.select_all(action="DESELECT"); keep = [(o, o.matrix_world.copy()) for o in objs]
     for o in objs: o.hide_set(False); o.matrix_world = Matrix.Identity(4); o.select_set(True)
+    cut = []                                                          # an image wired straight into the shader would put this computer's folder path into the FBX: unplug, export, plug in again
+    for m in {q.material for o in objs for q in o.material_slots if q.material and q.material.node_tree}:
+        T = m.node_tree; cut += [(T, l.from_socket, l.to_socket) for l in T.links if l.to_node.type == "BSDF_PRINCIPLED"]; [T.links.remove(l) for l in list(T.links) if l.to_node.type == "BSDF_PRINCIPLED"]
     bpy.context.view_layer.objects.active = objs[0]; bpy.context.view_layer.update()
     bpy.ops.export_scene.fbx(filepath=path, check_existing=False, use_selection=True, object_types={"MESH"}, apply_unit_scale=True, apply_scale_options="FBX_SCALE_NONE", global_scale=1.,
         use_space_transform=True, bake_space_transform=True, axis_forward="-Z", axis_up="Y", use_mesh_modifiers=True, mesh_smooth_type="FACE", use_triangles=True, use_tspace=False,
         colors_type="LINEAR", prioritize_active_color=True, use_custom_props=False, bake_anim=False, path_mode="STRIP", embed_textures=False, use_metadata=False, batch_mode="OFF")
+    for T, a, b in cut: T.links.new(a, b)
     for o, m in keep: o.matrix_world = m
 
 def mesh_stats(me):
@@ -859,6 +863,7 @@ class Batch:
             if not s.a.no_fbx: export_fbx(f"{s.out}/meshes/{nm}.fbx", [o] + hs)
             cx += 0 if not entries else .8; dx = cx - float(lo[0])
             for q in [o] + hs: q.location = (dx, 0, 0)
+            bpy.context.view_layer.update()                          # without this the first preview of a run could be off-centre
             cx += float(hi[0] - lo[0]); objs[nm] = o; r4 = lambda a: [round(float(x), 4) for x in a]
             entries.append(dict(asset_id=aid, family_id=fam, variant_id=var, role=it["role"], name=nm, asset_name=it["asset_name"], category=it["category"], priority=it["priority"], kind="static_mesh",
                 files=dict(fbx=f"meshes/{nm}.fbx", blend=f"source/{s.batch}.blend", preview=f"previews/{nm}.png"), dimensions_m=r4(hi - lo), bounds_min_m=r4(lo), bounds_max_m=r4(hi),
