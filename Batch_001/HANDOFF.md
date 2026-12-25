@@ -23,3 +23,6 @@ triangles, which assumes Nanite is on.
 **Files.** `meshes/` FBX, `textures/` PNG, `manifest.json` machine-readable data per asset, `status.csv` status per asset,
 `previews/` Blender renders, `validation/` reports, `generator.py` + `orra_core.py` source code. The editable .blend file ships
 separately because of its size.
+
+**Update 2, 2026-12-25.** Please import `ORRA-0111_DrainGrate` and `ORRA-0114_TerracedWall` again. All bars of the grate and three small drain pipes in the wall
+were turned inside out, so Unreal would have shown them as missing. Shape, size, pivot and collision are the same. Nothing else changed.

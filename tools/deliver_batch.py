@@ -49,6 +49,10 @@ def problems(b):
         elif sha(f) != R[n]["sha256"]: bad.append(f"{n}: FBX changed after validation")
         pv = e["files"].get("preview")
         if not pv or not os.path.exists(P(pv)): bad.append(f"{n}: preview missing")
+    q = {x["name"]: x for x in (load(P("validation", "orientation_report.json")) or {"assets": []})["assets"]}
+    for e in m["assets"]:
+        x = q.get(e["name"]); f = P(e["files"]["fbx"])
+        if not x or x["result"] != "PASS" or (os.path.exists(f) and x["sha256"] != sha(f)): bad.append(f"{e['name']}: {'surfaces turned inside out' if x and x['result'] != 'PASS' else 'orientation not checked for this FBX (tools/orient_check.py)'}")
     for want in ("README.md", "generator.py", "orra_core.py", "status.csv", "licences/PROVENANCE.md"):
         if not os.path.exists(P(want)): bad.append(f"{want} is missing")
     if not glob.glob(P("source", "*.blend")): bad.append("source/*.blend is missing")

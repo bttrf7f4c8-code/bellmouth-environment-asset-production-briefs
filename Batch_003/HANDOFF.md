@@ -14,3 +14,6 @@ waterfall inlet join within 0.06 mm.
 
 **Known weak points.** The waterfall (0158) has blocky side ledges and open sides and back, so it needs rocks around it. The weir
 (0160) looks fairly regular. The flooded path slabs (0150) are plain. Harbor waves (0146) are part of the mesh and do not move.
+
+**Update 1, 2026-12-25.** Please import `ORRA-0153_SpringSurround` again. Its earth bank was turned inside out, so Unreal would have shown a hole there.
+Shape, size, pivot and collision are the same. Nothing else changed.

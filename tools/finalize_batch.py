@@ -31,7 +31,7 @@ def finalize(b):
         L += ["", "## Materials", "", "| Slot | Tile (m) | Map size |", "|---|---|---|"] + [f'| {x["name"]} | {x["tile_size_m"]} | {str(x["texture_px"]) + " px" if x["texture_px"] else "no textures, see UNREAL_IMPORT.md / notes"} |' for x in m["materials"]]
         tot = {k: sum(1 for e in m["assets"] if e["validation"]["result"] == k) for k in ("PASS", "WARN", "FAIL", "NOT RUN")}; W = [f'* {e["name"]}: {w}' for e in m["assets"] for w in e["validation"]["warnings"]]
         L += ["", "## What was checked", "", f'Every FBX was re-imported into an empty Blender {m["generator"]["blender"]} scene by Tool M: {tot["PASS"]} passed clean, {tot["WARN"]} passed with warnings, {tot["FAIL"]} failed, {tot["NOT RUN"]} not run. Details: `validation/validation_report.md`.', ""] + (["Warnings:", ""] + W if W else [])
-        L += ["", "## Not verified", "", "* Nothing was opened in Unreal: import, Nanite build, collision behaviour, lighting and frame cost are untested.", "* Previews are Blender Cycles renders, not in-engine captures. Grey figure = 1.75 m, grey cube = 1 m."]
+        L += ["", "## Not verified", "", "* Unreal results reported by the project team so far: the 1 m reference cube measures 100 x 100 x 100 cm, and a first walking test on the roads (Batch_001) passed. Everything else about this batch in Unreal is untested: Nanite build, collision details, materials, lighting and frame cost.", "* Previews are Blender Cycles renders, not in-engine captures. Grey figure = 1.75 m, grey cube = 1 m."]
         if os.path.exists(P("README_tail.md")): L += ["", open(P("README_tail.md"), encoding="utf-8").read().rstrip()]
         open(P("README.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     return m, counts

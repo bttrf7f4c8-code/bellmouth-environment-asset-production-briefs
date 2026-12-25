@@ -10,20 +10,24 @@ This is a **staging** repository. Nothing here is applied to the live Orra proje
 **Current numbers: [TRACKER.md](TRACKER.md).** Row by row: `tracker/tracker.csv`.
 
 A catalog row counts as validated only when its FBX exists and passed the file checks, and as uploaded only when the files on GitHub were
-compared with the originals. **Nothing has been tested in Unreal yet.**
+compared with the originals.
+
+**Unreal so far (reported by the project team):** the 1 m reference cube measures 100 x 100 x 100 cm, and a first walking test on the roads passed.
+Everything else is untested in Unreal: Nanite, collision details, materials, lighting and frame cost.
 
 | Folder | Content | Catalog rows |
 |---|---|---|
 | `Batch_001` | Roads, paths, steps, small bridges | ORRA-0101 to 0120 |
 | `Batch_002` | Terrain, cliffs, rocks | ORRA-0121 to 0140 |
 | `Batch_003` | Streams, ponds, shore, water | ORRA-0141 to 0160 |
-| `Batch_004` | Harbor (in production) | ORRA-0081 to 0100 |
+| `Batch_004` | Harbor: quay, wharf, gangway, pontoon, slipway, crane, shed, breakwater | ORRA-0081 to 0100 |
 | `Batch_005` | Town architecture (in production) | ORRA-0001 to 0020 |
+| `Batch_006` | Road integration set: pitchable 1 m sections, crossing adapters, kerb with drain, calm cobbles, light bridges and stairs | ORRA-1607, 1609, 1610, 1611, 2101, 2102, 2103, 2115 |
 
 ## Where to start
 
 1. `deliveries/` has overview pictures. Each batch has a `README.md` with sizes, snap rules, warnings and known weak points.
-2. `shared/UNREAL_IMPORT.md` describes import settings and the master material. It is written from documentation, not tested.
+2. `shared/UNREAL_IMPORT.md` describes import settings and the master material. It is written from documentation. Only scale is confirmed in Unreal.
 3. Import `Batch_001/meshes/ORRA_REF_Cube1m.fbx` first. It must measure 100 x 100 x 100 units.
 
 ## Layout
@@ -31,7 +35,7 @@ compared with the originals. **Nothing has been tested in Unreal yet.**
 * `Batch_NNN/meshes` FBX, `textures` PNG, `previews` Blender renders, `validation` reports, `manifest.json` data per asset
 * `Batch_NNN/generator.py` + `orra_core.py` source code of the batch, `SHA256SUMS.txt` checksum of every file, `HANDOFF.md` short note for the importer
 * `shared/` current core library and shared textures
-* `tools/` M: FBX validator, L: manifest and duplicate checker, A: building generator (unfinished), finalize, pack and delivery scripts
+* `tools/` M: FBX validator, `orient_check.py`: finds surfaces turned inside out, L: manifest and duplicate checker, A: building generator (unfinished), finalize, pack and delivery scripts
 
 ## Not in the repository
 

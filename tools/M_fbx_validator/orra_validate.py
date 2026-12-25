@@ -324,7 +324,7 @@ def check_uv(ck, m, a, mats):
     worst, rows, notes = "PASS", {}, []
     for i, s in enumerate(m.slots):
         size = (mats.get(s) or {}).get("tile_size_m"); k = solid & ~z & (m.tm == i)
-        if not size or not k.any(): continue
+        if not size or not k.any() or (mats.get(s) or {}).get("kind") == "foliage": continue          # atlas cells have no fixed texel density
         dens = np.sqrt(ua[k] / m.area[k]); o = np.argsort(dens); cw = np.cumsum(m.area[k][o]); med = float(dens[o][np.searchsorted(cw, cw[-1] / 2)])
         ratio = med * size; px = (mats[s].get("texture_px") or 0) * med
         rows[s] = dict(uv_per_m=rnd(med, 4), expected=rnd(1 / size, 4), ratio=rnd(ratio, 3), texels_per_m=rnd(px, 0))

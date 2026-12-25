@@ -279,8 +279,8 @@ def drain_grate(seed):
     cx, cy, zt = LX / 2, fr, z - .005; x0, x1, y1 = fr - .004, LX - fr + .004, LY - fr + .004; k = 0
     def bar(P, w=.016):                                         # flat-topped bar swept along a polyline
         P = np.asarray(P, float); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N = np.c_[-T[:, 1], T[:, 0]]; prof = [(-w / 2, -t), (w / 2, -t), (w / 2, -.004), (w / 2 - .004, 0), (-w / 2 + .004, 0), (-w / 2, -.004)]
-        n, m = len(P), len(prof); V = np.array([[*(P[i] + N[i] * a), zt + c] for i in range(n) for a, c in prof]); i, j = [q.ravel() for q in np.meshgrid(np.arange(n - 1), np.arange(m), indexing="ij")]; F = np.stack([i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j], 1)[:, ::-1]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; c = np.r_[0, np.cumsum([math.dist(prof[q], prof[(q + 1) % m]) for q in range(m)])]
-        U = np.stack([np.c_[s[i + (q in (0, 1))], c[j + (q in (0, 3))]] for q in (0, 1, 2, 3)], 1); b.add(V, F, U + np.random.default_rng(key_seed(seed, "bar", k)).random(2), [.15, 0, .35, .5], IRON)
+        n, m = len(P), len(prof); V = np.array([[*(P[i] + N[i] * a), zt + c] for i in range(n) for a, c in prof]); i, j = [q.ravel() for q in np.meshgrid(np.arange(n - 1), np.arange(m), indexing="ij")]; F = np.stack([i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j], 1); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; c = np.r_[0, np.cumsum([math.dist(prof[q], prof[(q + 1) % m]) for q in range(m)])]
+        U = np.stack([np.c_[s[i + (q in (2, 3))], c[j + (q in (1, 2))]] for q in (0, 1, 2, 3)], 1); b.add(V, F, U + np.random.default_rng(key_seed(seed, "bar", k)).random(2), [.15, 0, .35, .5], IRON)
     hub = .052; prev = hub
     for R in (hub, .098, .144, .190, .236, .282):
         a = np.linspace(0, math.pi, 40); P = np.c_[cx + R * np.cos(a), cy + R * np.sin(a)]; ok = (P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 1] < y1); run = []
@@ -376,9 +376,9 @@ def terraced_wall(seed):
     soil = lambda X, Y: za + .015 + .045 * pnoise_xy(X, Y, 4., 7, 1145, 3) + .05 * sstep(.75, 1.2, Y); field(b, 0, L, .36, st + .06, .045, soil, EARTH, lambda X, Y, Z: np.stack([.35 + .3 * pnoise_xy(X, Y, 4., 5, 1146, 2), .55 + .6 * pnoise_xy(X, Y, 4., 9, 1147, 3), 0 * X + .3, 0 * X + .5], -1)); g = Buf(); scatter_pebbles(g, 70, 4., .66, lambda x, y: soil(x + 2, y + .76), 1148, .01, .04, moss=.5); b.merge(g.xform(t=(2, .76, 0)))
     for x in (.75, 2.05, 3.35):
         P = [(x, .10, .30), (x, -.055, .285)]; n = 14; a = np.arange(n) * 2 * math.pi / n                              # hollow clay weep pipe
-        for rad, flip in ((.050, 0), (.038, 1)):
+        for rad, flip in ((.050, 1), (.038, 0)):
             V = np.array([[x + rad * math.cos(t), y, z + rad * math.sin(t)] for _, y, z in P for t in a]); i = np.arange(n); j = (i + 1) % n; F = np.stack([i, j, j + n, i + n], 1); F = F if flip else F[:, ::-1]; b.add(V, F, np.stack([V[F][:, :, 1], V[F][:, :, 2]], -1) * 2, [.6, .2, .8, .5], IRON)
-        V = np.array([[x + rr_ * math.cos(t), -.055, .285 + rr_ * math.sin(t)] for rr_ in (.038, .050) for t in a]); b.add(V, np.stack([i, i + n, j + n, j], 1)[:, ::-1], V[np.stack([i, i + n, j + n, j], 1)[:, ::-1]][:, :, (0, 2)] * 2, [.5, .1, .6, .5], IRON); prism(b, np.array([(x + .04 * math.cos(t), .285 + .04 * math.sin(t)) for t in a]), frame((0, -.02, 0), (0, -1, 0)), .01, GRIT, 1, grime=1., wet=1.)
+        V = np.array([[x + rr_ * math.cos(t), -.055, .285 + rr_ * math.sin(t)] for rr_ in (.038, .050) for t in a]); b.add(V, np.stack([i, i + n, j + n, j], 1), V[np.stack([i, i + n, j + n, j], 1)][:, :, (0, 2)] * 2, [.5, .1, .6, .5], IRON); prism(b, np.array([(x + .04 * math.cos(t), .285 + .04 * math.sin(t)) for t in a]), frame((0, -.02, 0), (0, -1, 0)), .01, GRIT, 1, grime=1., wet=1.)
     def paint(V, C):
         s = np.zeros(len(V))
         for x in (.75, 2.05, 3.35): s += np.exp(-((V[:, 0] - x) / .07) ** 2) * (V[:, 2] < .29) * (V[:, 1] < .05)

@@ -123,7 +123,7 @@ Warnings:
 
 ## Not verified
 
-* Nothing was opened in Unreal: import, Nanite build, collision behaviour, lighting and frame cost are untested.
+* Unreal results reported by the project team so far: the 1 m reference cube measures 100 x 100 x 100 cm, and a first walking test on the roads (Batch_001) passed. Everything else about this batch in Unreal is untested: Nanite build, collision details, materials, lighting and frame cost.
 * Previews are Blender Cycles renders, not in-engine captures. Grey figure = 1.75 m, grey cube = 1 m.
 
 ## Snap test

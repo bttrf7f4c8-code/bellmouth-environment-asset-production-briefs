@@ -1,7 +1,7 @@
 # Unreal 5.9 import guide (all Orra batches)
 
-Status: **written from documented Unreal behaviour, not tested in Unreal.** There is no Unreal Editor in the build
-environment. Do the 1 m cube check first.
+Status: **written from documented Unreal behaviour.** There is no Unreal Editor in the build environment.
+Confirmed in Unreal by the project team: the 1 m cube measures 100 x 100 x 100 cm, and a first walking test on the roads passed. The rest is untested.
 
 ## 1. Scale and axis check (do this before anything else)
 Import `meshes/ORRA_REF_Cube1m.fbx` into a sandbox project with default settings. It must measure **100 x 100 x 100 units**
@@ -10,6 +10,7 @@ and sit on the floor (pivot at its base centre). If it does not, stop and fix th
 The FBX files store centimetres, Y-up, unit scale 1.0, and have no node transforms. Expected result: Unreal X = Blender X,
 Unreal Y = -Blender Y, Unreal Z = Z. Positions in `manifest.json` are Blender metres: multiply by 100 and negate Y.
 A rotation of +a degrees around Z in the manifest or README is -a degrees of yaw in Unreal.
+A slope that rises by a degrees along +X is +a degrees of pitch in Unreal.
 
 ## 2. Static mesh import
 | Setting | Value |
@@ -53,6 +54,28 @@ Metallic  = ORM.b * (1 - Moss)      AmbientOcclusion = ORM.r      Normal = N (fl
 ```
 Expose tint, GrimeAmount, MossAmount and Wetness on the instance: dry, mossy and rain-soaked versions need no new mesh.
 Keep it opaque so Nanite, Lumen and Virtual Shadow Maps all work.
+
+## 4b. Foliage material `M_BM_Foliage_Master` (every manifest material with `kind: foliage`)
+Used by the plants (Batch_007). One 2K atlas, opaque geometry, no alpha cards. This section is untested in Unreal.
+
+| Setting | Value |
+|---|---|
+| Blend mode / shading model | Opaque / Two Sided Foliage, **Two Sided on** |
+| Subsurface colour | `BC.rgb * (1.0, 0.95, 0.45)`, strength about 0.35 |
+| Normal | from the mesh. The normals lean outwards on purpose, so a crown shades as one volume. Do not recompute them |
+| Tangent-space normal flip on back faces | off (`TwoSidedSign` not used), because of those normals |
+| Nanite | on, **Preserve Area** on. Bark slots and foliage slot stay in one mesh |
+| Texture `T_BM_FoliageAtlas_*` | Clamp is not needed. Mip bias 0. Do not tile it: UVs point into cells |
+
+Wind data is in the **second UV set `Wind`**: U = how far the point may move (0 trunk, 1 leaf tip), V = phase, the same within one branch or sprig.
+```
+Sway   = UV1.x ^ 1.5
+Phase  = UV1.y * 6.283 + ObjectPosition.x * 0.13
+Offset = WindDir * Sway * (sin(Time * 0.9 + Phase) * 0.6 + 0.4) * WindStrength        // 4 to 12 cm for trees, 2 to 5 cm for plants
+       + Up * Sway * sin(Time * 5.3 + Phase * 3) * Flutter                            // 0.3 to 1 cm
+```
+World position offset on Nanite costs performance: switch it off beyond about 40 m (`World Position Offset Disable Distance`).
+Vertex colour keeps its meaning (B = shade inside the crown, A = random per leaf). R and G are 0 on leaves.
 
 ## 5. Budget notes for RTX 5070 at 3440 x 1440
 These are assumptions to profile, not measurements. Triangle counts are Nanite source counts. Prefer instances (ISM/HISM/PCG)
