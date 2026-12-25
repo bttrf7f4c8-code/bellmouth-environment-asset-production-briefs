@@ -238,7 +238,13 @@ def rock(b, pos, dims, seed, mat=CLIFF, R=None, planes=9, bevel=.05, edge=.16, a
         n = r.normal(size=3); n[2] *= .55; n /= np.linalg.norm(n); sup = np.abs(n * d / 2).sum(); g = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector(n * sup * r.uniform(.58, .90)), plane_no=Vector(n), clear_outer=True); ed = [e for e in g["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
         if len(ed) > 2: bmesh.ops.edgeloop_fill(bm, edges=ed)
     bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=.01 * d.min()); bmesh.ops.dissolve_limit(bm, angle_limit=.09, verts=bm.verts[:], edges=bm.edges[:])
-    bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bevel * d.min(), segments=2, profile=.55, affect="EDGES", clamp_overlap=True); bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    for w in (.75, .22):                                                  # arrises are cut off with planes: a convex block stays convex, so nothing can fold over itself
+        bm.normal_update(); cuts = [((e.verts[0].co + e.verts[1].co) / 2, (e.link_faces[0].normal + e.link_faces[1].normal).normalized()) for e in bm.edges if len(e.link_faces) == 2 and e.link_faces[0].normal.dot(e.link_faces[1].normal) < .985]
+        for co, no in cuts:
+            g = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co - no * bevel * d.min() * w, plane_no=no, clear_outer=True); ed = [e for e in g["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
+            if len(ed) > 2: bmesh.ops.edgeloop_fill(bm, edges=ed)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=.004 * d.min()); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
     for _ in range(4):
         L = [e for e in bm.edges if e.calc_length() > edge / DETAIL]
         if not L: break
