@@ -1,12 +1,12 @@
 # Production tracker
 
-Updated 2026-12-25 21:24 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-25 21:25 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
 | Completed (files exist) | 108 |
-| Validated (file checks passed) | 80 |
-| Uploaded (content verified on GitHub) | 80 |
+| Validated (file checks passed) | 88 |
+| Uploaded (content verified on GitHub) | 88 |
 | Remaining (not started) | 2892 |
 | Total | 3000 |
 
@@ -22,6 +22,7 @@ Nothing has been tested in Unreal. Row by row: `tracker/tracker.csv`.
 | Batch_002 | ORRA-0121 to ORRA-0140 (20) | [commit 0412f00](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0412f0063562e96a6d30f8ad704d5dd6ee26c291/Batch_002) | 218 MB | 2026-12-25 20:23 |
 | Batch_003 | ORRA-0141 to ORRA-0160 (20) | [commit 0e16e12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0e16e124765a28fabbc63837afcf1835580ff6c7/Batch_003) | 176 MB | 2026-12-25 21:24 |
 | Batch_004 | ORRA-0081 to ORRA-0100 (20) | [commit 0e16e12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0e16e124765a28fabbc63837afcf1835580ff6c7/Batch_004) | 130 MB | 2026-12-25 21:24 |
+| Batch_006 | ORRA-1607 to ORRA-2115 (8) | [commit 1346594](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/13465949cd23f07ea05d2d0bd5a63ac385f50aeb/Batch_006) | 103 MB | 2026-12-25 21:25 |
 
 ## By category
 
@@ -32,7 +33,7 @@ Nothing has been tested in Unreal. Row by row: `tracker/tracker.csv`.
 | Doors, windows and glazing | 120 | 0 | 0 | 0 | 120 |
 | Commerce and facade detail | 120 | 0 | 0 | 0 | 120 |
 | Harbor and coastal structures | 120 | 20 | 20 | 20 | 100 |
-| Roads, pathways and circulation | 120 | 28 | 20 | 20 | 92 |
+| Roads, pathways and circulation | 120 | 28 | 28 | 28 | 92 |
 | Terrain and geological formations | 120 | 20 | 20 | 20 | 100 |
 | Water, shore and wet ground | 120 | 20 | 20 | 20 | 100 |
 | Trees and woody vegetation | 120 | 0 | 0 | 0 | 120 |

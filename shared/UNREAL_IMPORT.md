@@ -63,7 +63,7 @@ Used by the plants (Batch_007). One 2K atlas, opaque geometry, no alpha cards. T
 | Blend mode / shading model | Opaque / Two Sided Foliage, **Two Sided on** |
 | Subsurface colour | `BC.rgb * (1.0, 0.95, 0.45)`, strength about 0.35 |
 | Normal | from the mesh. The normals lean outwards on purpose, so a crown shades as one volume. Do not recompute them |
-| Tangent-space normal flip on back faces | off (`TwoSidedSign` not used), because of those normals |
+| Back faces | front side = shading side for every leaf. Unreal turns the normal round on the back of two-sided surfaces. That is acceptable. For softer crowns cancel it: `Normal = (0, 0, 1) * TwoSidedSign` |
 | Nanite | on, **Preserve Area** on. Bark slots and foliage slot stay in one mesh |
 | Texture `T_BM_FoliageAtlas_*` | Clamp is not needed. Mip bias 0. Do not tile it: UVs point into cells |
 

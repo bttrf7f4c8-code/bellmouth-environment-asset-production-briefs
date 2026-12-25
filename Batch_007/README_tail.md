@@ -1,0 +1,9 @@
+## Known weak points
+
+* No plant has been seen in Unreal. Nanite with thousands of loose leaves is the largest cost risk of the whole kit so far: test one oak, then a group of twenty.
+* Ground cover pieces have 0.3k to 12k triangles. That is fine under Nanite, but too heavy without it. If Nanite foliage is off, build two extra LODs in Unreal.
+* `ORRA-0162_MatureBroadOak` is the heaviest mesh. Place it as a landmark, not as a forest.
+* Leaves are slightly larger than in nature, so fewer are needed. Close to the lowest branches this shows.
+* The three barks have no height map. Close-ups rely on the normal map.
+* No autumn, bare or snow versions. Those are later catalog variants.
+* Wind values in the material recipe are a starting point from theory.
