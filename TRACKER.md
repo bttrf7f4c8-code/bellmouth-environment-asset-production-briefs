@@ -1,16 +1,16 @@
 # Production tracker
 
-Updated 2026-12-25 22:38 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-25 22:58 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
 | Completed (files exist) | 276 |
-| Validated (file checks passed) | 168 |
-| Uploaded (content verified on GitHub) | 168 |
+| Validated (file checks passed) | 208 |
+| Uploaded (content verified on GitHub) | 208 |
 | Remaining (not started) | 2724 |
 | Total | 3000 |
 
-Nothing has been tested in Unreal. Row by row: `tracker/tracker.csv`.
+Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.
 
 ## Uploads
 
@@ -25,6 +25,7 @@ Nothing has been tested in Unreal. Row by row: `tracker/tracker.csv`.
 | Batch_006 | ORRA-1607 to ORRA-2115 (8) | [commit 1346594](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/13465949cd23f07ea05d2d0bd5a63ac385f50aeb/Batch_006) | 103 MB | 2026-12-25 21:25 |
 | Batch_007 | ORRA-0161 to ORRA-0200 (40) | [commit 37a51ff](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/37a51ffbf9a8a65899e7de8204887297069a7843/Batch_007) | 169 MB | 2026-12-25 21:48 |
 | Batch_009 | ORRA-0201 to ORRA-0280 (40) | [commit be4dba3](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/be4dba3899734f320b76d0a4c2dd8a86e5bc4b87/Batch_009) | 147 MB | 2026-12-25 22:37 |
+| Batch_010 | ORRA-0241 to ORRA-0300 (40) | [commit 64f9a86](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/64f9a866da2ca3cca16c20f53d1a12e56e1b6041/Batch_010) | 144 MB | 2026-12-25 22:57 |
 
 ## By category
 
@@ -42,9 +43,9 @@ Nothing has been tested in Unreal. Row by row: `tracker/tracker.csv`.
 | Understory and ground cover | 120 | 20 | 20 | 20 | 100 |
 | Farms, orchards and gardens | 120 | 20 | 20 | 20 | 100 |
 | Player settlement construction kit | 120 | 0 | 0 | 0 | 120 |
-| Water, energy and town utilities | 120 | 20 | 0 | 0 | 100 |
+| Water, energy and town utilities | 120 | 20 | 20 | 20 | 100 |
 | Lighting and street furniture | 120 | 20 | 20 | 20 | 100 |
-| Kitchen, bakery and dining | 120 | 20 | 0 | 0 | 100 |
+| Kitchen, bakery and dining | 120 | 20 | 20 | 20 | 100 |
 | Homes, textiles and interiors | 120 | 0 | 0 | 0 | 120 |
 | Workshop and trades | 120 | 0 | 0 | 0 | 120 |
 | Education, medicine and community | 120 | 0 | 0 | 0 | 120 |
@@ -58,8 +59,10 @@ Nothing has been tested in Unreal. Row by row: `tracker/tracker.csv`.
 
 ## Checkpoint
 
-* Unreal feedback of 2026-12-25: cube is 100 x 100 x 100 cm, first walking test passed. Of the 20 road families 3 stay with Bellmouth's own solution, 8 are adapted, 5 missing counterparts are to be added, 4 are to be investigated. Batch_006 answers it. Which families are in which group is not known here yet.
-* In production: Batch_005 town architecture (ORRA-0001 to 0020), Batch_008 roofs, galleries, doors and windows (0021 to 0060), Batch_009 farms, gardens, lighting and street furniture (0201 to 0220, 0261 to 0280).
-* Next in order: 0061 to 0080 (shopfronts, facades) with 0221 to 0240 (construction kit), then 0241 to 0260, 0281 to 0500, then variants V2 to V6 of every family (0501 to 3000).
-* To resume: read this file and tracker/tracker.csv, copy shared/orra_core.py (1.0.5) into the new batch (plants: Batch_007/orra_flora.py, props: Batch_009/orra_props.py), write its generator.py, validate (tools/M_fbx_validator, tools/orient_check.py, tools/A_building_generator/facecheck.py), finalize, then deliver_batch.py check, pack, push, record.
-* Open: apart from scale and a first walking test, nothing has been tested in Unreal. GitHub Releases cannot be created by the production session (HTTP 403).
+* Unreal feedback 1 of 2026-12-25: cube is 100 x 100 x 100 cm, first walking test passed.
+* Unreal feedback 2 of 2026-12-25 (map Reach123): 36 of 36 targets walked over 171.88 m of Batch_006 pieces, static rigid pieces. Families: reuse Bellmouth's own 0103, 0104, 0113; adapt 0101, 0102, 0106, 0107, 0110, 0111, 0114, 0120; missing in Bellmouth 0108, 0109, 0112, 0116, 0118; uncertain 0105, 0115, 0117, 0119.
+* Measured: uphill street road span 4.166 m, gutter 0.152 m, kerb face at 2.235 m, kerb 0.206 m, total 4.882 m, kerb top 0.065 m above the crown; pitch down to -19.7151 degrees, break of 5.2101 degrees at the foot; quay roadbed 4.00 m including drainage, module 6 m. Batch_011 answers this.
+* In production: Batch_005 town architecture (stairs of 0008, 0009, 0016 open), Batch_008 roofs, doors, windows (0021 to 0060), Batch_010 utilities and kitchen, Batch_011 street fit set, Batch_012 homes and workshop (0301 to 0340, first half of the homes written).
+* Next in order: 0061 to 0080 with 0221 to 0240, then 0341 to 0500, then variants V2 to V6 of every family (0501 to 3000).
+* To resume: read this file and tracker/tracker.csv, copy shared/orra_core.py into the new batch, write its generator.py, validate (tools/orient_check.py, tools/M_fbx_validator, tools/L_manifest_checker, tools/view_check.py, tools/A_building_generator/facecheck.py), look at every preview, finalize, then deliver_batch.py check, pack, push, record.
+* Open: spline deformation, bridge swap, Nanite, materials and frame cost are untested in Unreal. GitHub Releases cannot be created by the production session (HTTP 403).
