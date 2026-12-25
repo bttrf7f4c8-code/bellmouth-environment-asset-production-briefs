@@ -73,7 +73,7 @@ def lathe(b, prof, O=(0, 0, 0), axis=(0, 0, 1), n=24, mat=IRON, seed=0, closed=T
     for j in range(m if closed else m - 1):
         k = (j + 1) % m
         if pole[j] and pole[k]: continue
-        q = np.stack([vid(i, np.full(n, j)), vid(i + 1, np.full(n, j)), vid(i + 1, np.full(n, k)), vid(i, np.full(n, k))], 1); c0, c1 = i / n * 2 * np.pi * rm, (i + 1) / n * 2 * np.pi * rm; flat = abs(P[k, 1] - P[j, 1]) < .25 * abs(P[k, 0] - P[j, 0])
+        q = np.stack([vid(i, np.full(n, j)), vid(i + 1, np.full(n, j)), vid(i + 1, np.full(n, k)), vid(i, np.full(n, k))], 1); fold = lambda a: (1 - np.abs(a / n * 2 - 1)) * np.pi * rm; c0, c1 = fold(i), fold(i + 1); flat = abs(P[k, 1] - P[j, 1]) < .25 * abs(P[k, 0] - P[j, 0])
         if flat: xy = lambda ii, jj: np.stack([P[jj, 0] * np.cos(ii / n * 2 * np.pi), P[jj, 0] * np.sin(ii / n * 2 * np.pi)], 1); u = np.stack([xy(i, j), xy(i + 1, j), xy(i + 1, k), xy(i, k)], 1)
         else: u = np.stack([np.c_[c0, 0 * i + s[j]], np.c_[c1, 0 * i + s[j]], np.c_[c1, 0 * i + s[j + 1]], np.c_[c0, 0 * i + s[j + 1]]], 1)
         if along and not flat: u = u[..., ::-1] * (1, -1)
@@ -126,10 +126,10 @@ def pile(b, p0, p1, r, seed, mat=TIMBER, seg=16, taper=.10, amp=.010, head=.02, 
     if head: P = np.vstack([P[:-1], p0 + (p1 - p0) * (1 - head / L), p1]); rad = np.r_[rad[:-1], r, r - head * .8]
     return tube(b, P, rad, mat, seg, seed, amp=amp, freq=5, grime=grime)
 
-def fronds(b, P, N, L, W, seed, spread=.5):
+def fronds(b, P, N, L, W, seed, spread=.28):
     """Hanging weed ribbons rooted at P on surfaces with normals N. Front and back faces are both modelled."""
     P, N = np.asarray(P, float), np.asarray(N, float); n = len(P); rg = np.random.default_rng(seed); m = 5; L = np.broadcast_to(L, (n,)) * rg.uniform(.6, 1.25, n); W = np.broadcast_to(W, (n,)) * rg.uniform(.7, 1.3, n); t = np.linspace(0, 1, m); S = np.cross(N, [0, 0, 1.]); S /= np.maximum(np.linalg.norm(S, axis=1), 1e-6)[:, None]
-    drift = rg.uniform(-spread, spread, n)[:, None] * t ** 1.3 + .10 * np.sin(t * 7 + rg.uniform(0, 6, n)[:, None]) * t; out = .012 + .030 * np.sin(np.pi * np.minimum(t * 1.2, 1)) * rg.uniform(.4, 1.5, n)[:, None]; ctr = P[:, None] + N[:, None] * out[..., None] + S[:, None] * (drift * L[:, None])[..., None] - np.array([0, 0, 1.]) * (t * L[:, None])[..., None]
+    drift = rg.uniform(-spread, spread, n)[:, None] * t ** 1.6 + .07 * np.sin(t * 6 + rg.uniform(0, 6, n)[:, None]) * t; out = .012 + .030 * np.sin(np.pi * np.minimum(t * 1.2, 1)) * rg.uniform(.4, 1.5, n)[:, None]; ctr = P[:, None] + N[:, None] * out[..., None] + S[:, None] * (drift * L[:, None])[..., None] - np.array([0, 0, 1.]) * (t * L[:, None])[..., None]
     w = W[:, None] * np.array([.55, 1., .9, .7, .15]) / 2; tw = rg.uniform(-.5, .5, n)[:, None] * t; side = S[:, None] * np.cos(tw)[..., None] + N[:, None] * np.sin(tw)[..., None]; V = np.stack([ctr - side * w[..., None], ctr + side * w[..., None]], 2).reshape(-1, 3)
     i, k = [q.ravel() for q in np.meshgrid(np.arange(n), np.arange(m - 1), indexing="ij")]; a = i * m * 2 + k * 2; F = np.stack([a, a + 2, a + 3, a + 1], 1); tl = np.outer(L, t); u = lambda kk, s: np.stack([tl[i, kk], s * W[i]], 1) / TILE_M[WEED] + rg.random(2) * 0 + np.c_[i * .37, i * .61] % 1
     U = np.stack([u(k, 0), u(k + 1, 0), u(k + 1, 1), u(k, 1)], 1); C = np.zeros((len(V), 4)); C[:, 0] = .75; C[:, 2] = .25; C[:, 3] = np.repeat(rg.random(n), m * 2); b.add(V, F, U, C, WEED); b.add(V, F[:, ::-1], U[:, ::-1], C, WEED); return b
@@ -138,6 +138,15 @@ def barnacles(b, P, N, seed, r=.010):
     P, N = np.asarray(P, float), np.asarray(N, float); n = len(P); rg = np.random.default_rng(seed); R = r * rg.uniform(.5, 1.3, n); a = np.arange(6) * np.pi / 3; A = np.cross(N, [0, 0, 1.]); A /= np.maximum(np.linalg.norm(A, axis=1), 1e-6)[:, None]; B = np.cross(N, A)
     ring = lambda k, h: (P[:, None] + (A[:, None] * np.cos(a)[None, :, None] + B[:, None] * np.sin(a)[None, :, None]) * (R * k)[:, None, None] + N[:, None] * (R * h)[:, None, None]); V = np.concatenate([ring(1, -.2), ring(.5, .85), ring(.28, .55)], 1).reshape(-1, 3); i, j = [q.ravel() for q in np.meshgrid(np.arange(n), np.arange(6), indexing="ij")]; k = (j + 1) % 6; Fs = [np.stack([i * 18 + o + j, i * 18 + o + k, i * 18 + o + 6 + k, i * 18 + o + 6 + j], 1) for o in (0, 6)]; F = np.vstack(Fs)
     U = V[F][..., [0, 2]] / 2 + V[F][..., [1]] / 2; C = np.tile([.2, 0, .1, 0], (len(V), 1)).astype(float); C[:, 3] = np.repeat(rg.uniform(.7, 1, n), 18); C[np.arange(len(V)) % 18 >= 12, 2] = 1.; return b.add(V, F, U, C, LIME)
+
+def clusters(n, k, sig, lo, hi, seed, zs=None):
+    """(n clumps x k) points in the (s, z) plane: clump centres sit on course joints zs when given, members scatter sideways more than vertically."""
+    rg = np.random.default_rng(seed); c = np.stack([rg.uniform(lo[0], hi[0], n), (rg.choice(zs, n) + rg.normal(0, .02, n)) if zs is not None else rg.uniform(lo[1], hi[1], n)], 1); m = rg.integers(max(2, k // 2), k * 2, n); q = np.repeat(c, m, 0) + rg.normal(0, 1, (m.sum(), 2)) * sig; return q[(q[:, 0] > lo[0]) & (q[:, 0] < hi[0]) & (q[:, 1] < hi[1])]
+
+def wall_growth(b, x0, x1, y, seed, nw=60, nb=34, top=None):
+    """Weed fringes on the bed joints and barnacle colonies on a wall plane facing -Y. top(x) -> highest z allowed."""
+    top = top or (lambda x: 9.); zs = [z for z in np.cumsum([BED] + HARBOR_COURSES)[1:] if LOW - .35 < z < HIGH - .15]; q = np.vstack([clusters(nw // 2, 9, (.10, .015), (x0, LOW - .4), (x1, HIGH - .12), seed, zs), clusters(nw, 6, (.055, .05), (x0, LOW - .3), (x1, HIGH - .25), seed + 1)]); q = q[q[:, 1] < [top(x) - .06 for x in q[:, 0]]]; P = np.c_[q[:, 0], 0 * q[:, 0] + y, q[:, 1]]; fronds(b, P, np.tile([0, -1., 0], (len(P), 1)), .25, .026, seed + 2)
+    q = clusters(nb, 15, (.09, .07), (x0, MEAN - .7), (x1, HIGH + .06), seed + 3); q = q[q[:, 1] < [top(x) - .02 for x in q[:, 0]]]; return barnacles(b, np.c_[q[:, 0], 0 * q[:, 0] + y, q[:, 1]], np.tile([0, -1., 0], (len(q), 1)), seed + 4, .012)
 
 def pile_growth(b, p0, p1, r, seed, n=26, nb=90, lo=LOW - .5, hi=HIGH - .15):
     """Weed and barnacles on a pile, only between the tide levels."""
@@ -149,7 +158,7 @@ def tide(off=0., bleach=1.):
     """Vertex paint from the harbor datum: wet and dark below high water, algae band between the tides, splash grime above. off is added to z."""
     def fn(V, C):
         z = V[:, 2] + off + .13 * noise3(V * (1.7, 1.7, .6), 77) + .05 * noise3(V * 7, 78); wet = sstep(HIGH + .16, HIGH - .16, z); alg = sstep(HIGH + .12, HIGH - .30, z) * (1 - .7 * sstep(LOW + .3, LOW - .5, z)); C = C.copy()
-        C[:, 0] = np.maximum(C[:, 0], wet * .92); C[:, 1] = np.maximum(C[:, 1] * (1 - wet), alg * np.clip(.50 + .55 * noise3(V * 4.5, 79), 0, .9)); C[:, 2] = np.clip(C[:, 2] + .35 * sstep(-.15, HIGH, z) * (1 - .4 * wet), 0, 1); return C
+        C[:, 0] = np.maximum(C[:, 0], wet * .92); C[:, 1] = np.maximum(C[:, 1] * (1 - wet), alg * np.clip(.50 + .55 * noise3(V * 4.5, 79), 0, .9)); C[:, 2] = np.clip(C[:, 2] + .30 * sstep(-.15, HIGH, z) + .55 * wet + .5 * np.exp(-((z - HIGH) / .13) ** 2), 0, 1); C[:, 3] *= 1 - .8 * wet; return C
     return fn
 
 def streaks(spots):
@@ -175,24 +184,30 @@ def shakes(b, O, along, down, width, length, seed, mat=TIMBER, expo=.17, w=(.09,
         for wd in split_len(width, *w, rg): S.append((ln, wd - .005, .014)); c = np.asarray(O, float) + a * (x + wd / 2) + d * (top + ln / 2 + rg.uniform(-.012, .012)) + n * (.020 + rg.uniform(0, .004)); t = rg.uniform(-.02, .02) + .072; dx = d * math.cos(t) + n * math.sin(t); nz = n * math.cos(t) - d * math.sin(t); P.append(c); R.append(np.stack([dx, np.cross(nz, dx), nz], 1)); x += wd
     return lobox(b, S, P, np.array(R), mat, seed, .003, .55, moss=moss * .8)
 
-def boards(b, p0, p1, up, h, seed, mat=BLEACH, w=(.14, .19), t=.024, zlo=None, zhi=None, skip=None, grime=.45, gap=.004, moss=.0):
-    """Vertical boarding from p0 to p1 (bottom line). zlo/zhi(s) give each board's ends in metres above the line; skip(s0, s1) -> list of (z0, z1) pieces."""
+def boards(b, p0, p1, up, h, seed, mat=BLEACH, w=(.14, .19), t=.024, zlo=None, zhi=None, skip=None, grime=.45, gap=.004, moss=.0, rake=None):
+    """Vertical boarding from p0 to p1 (bottom line). rake(s) = slope of the top edge. zlo/zhi(s) give each board's ends in metres above the line; skip(s0, s1) -> list of (z0, z1) pieces."""
     p0, p1 = np.asarray(p0, float), np.asarray(p1, float); L = np.linalg.norm(p1 - p0); e = (p1 - p0) / L; rg = np.random.default_rng(seed); s = 0.
     for i, wd in enumerate(split_len(L, *w, rg)):
         a, c = s, s + wd; m = (a + c) / 2; z0, z1 = (0 if zlo is None else zlo(m)), (h if zhi is None else zhi(m))
         for k, (u, v) in enumerate(skip(a, c, z0, z1) if skip else [(z0, z1)]):
             if v - u < .05: continue
-            beam(b, p0 + e * m + (0, 0, u), p0 + e * m + (0, 0, v - rg.uniform(0, .006)), t, wd - gap, mat, key_seed(seed, i, k), up=e, step=(.28, .02, .06), r=.004, amp=.0016, chips=.004, bow=.003, grime=grime, moss=moss)
+            g = Buf(); beam(g, p0 + e * m + (0, 0, u), p0 + e * m + (0, 0, v - rg.uniform(0, .006)), t, wd - gap, mat, key_seed(seed, i, k), up=e, step=(.28, .02, .06), r=.004, amp=.0016, chips=.004, bow=.003, grime=grime * rg.uniform(.5, 1.5), moss=moss)
+            if rake and v > z1 - .01: sl = rake(m); g.deform(lambda V: V + np.array([0, 0, 1.]) * (sl * ((V - p0) @ e - m) * np.clip((V[:, 2] - p0[2] - u) / (v - u), 0, 1))[:, None])
+            b.merge(g)
         s = c
     return b
 
-T_ = dict(step=(.18, .06, .06), r=.008, amp=.002, chips=.007, grime=.5)          # sawn structural timber
+T_ = dict(step=(.18, .06, .06), r=.008, amp=.002, chips=.007, grime=.85)          # sawn structural timber
 
 def shed_hull(p, q): p, q = np.minimum(p, q), np.maximum(p, q); return box_hull(p[0], q[0], p[1], q[1], p[2], q[2])
 
 def bar_hull(p0, p1, w, h):
     """Oriented box around a bar."""
     p0, p1 = np.asarray(p0, float), np.asarray(p1, float); x = unit(p1 - p0); y = unit(np.cross([0, 0, 1.] if abs(x[2]) < .95 else [1., 0, 0], x)); z = np.cross(x, y); return [tuple(p + y * a * w / 2 + z * c * h / 2) for p in (p0, p1) for a in (-1, 1) for c in (-1, 1)]
+
+def edge_dirt(b, axis, c, w, k=.75):
+    """Darkens the long edges of the plank that was added last, so gaps read from standing height."""
+    b.C[-1][:, 2] = np.clip(b.C[-1][:, 2] + k * sstep(w / 2 - .024, w / 2 - .008, np.abs(b.V[-1][:, axis] - c)), 0, 1); return b
 
 def nails(b, P, N=(0, 0, 1), r=.0075, seed=0, mat=IRON):
     """Hand-forged nail heads: 8-sided flat domes, 32 triangles each."""
@@ -219,7 +234,7 @@ def wharf_deck(seed):
         yc = y + w / 2; y += w; c = None
         if r.random() < .6: c = r.choice([q for q in jx[1:4] if q != last])
         last = c
-        for k, (a, e) in enumerate([(0, L)] if c is None else [(0, c), (c, L)]): block(b, (e - a - .008, w - r.uniform(.008, .016), .06), ((a + e) / 2, yc, -.03 + r.uniform(-.004, .002)), rot("x", r.uniform(-.012, .012)), BLEACH, key_seed(seed, i, k), r=.007, step=(.11, .04, .03), amp=.0022, freq=12, chips=.008, bow=.005, grime=.45, moss=.10 if r.random() < .25 else 0.)
+        for k, (a, e) in enumerate([(0, L)] if c is None else [(0, c), (c, L)]): wd = w - r.uniform(.011, .021); block(b, (e - a - .009, wd, .06), ((a + e) / 2, yc, -.03 + r.uniform(-.005, .002)), rot("x", r.uniform(-.014, .014)), BLEACH, key_seed(seed, i, k), r=.008, step=(.11, .04, .03), amp=.0024, freq=12, chips=.009, bow=.005, grime=r.uniform(.2, .8), moss=.12 if r.random() < .25 else 0.); edge_dirt(b, 1, yc, wd)
         N += [(x + d + r.uniform(-.006, .006), yc + s * w * .27 + r.uniform(-.006, .006), -.001) for x in jx for s in (-1, 1) for d in ((-.03, .03) if x == c else (0,))]
     nails(b, N, seed=seed)
     for x in jx: beam(b, (x, -L + .003, -.16), (x, -.003, -.16), .10, .20, TIMBER, key_seed(seed, "j", x), **T_)
@@ -232,7 +247,7 @@ def wharf_deck(seed):
     b.paint(tide()); b.paint(streaks([(x, yb + s * .15, z, .5, .035) for yb in (-1, -3) for x in (1, 3) for s in (-1, 1) for z in (-.72,)]))
     return dict(buf=b, hulls=[box_hull(0, L, -L, 0, -.26, 0)] + [box_hull(0, L, y - .15, y + .15, -.52, -.26) for y in (-1, -3)] + [box_hull(x - .15, x + .15, y - .15, y + .15, BED, -.5) for x in (1, 3) for y in (-1, -3)], module=(4, 4, 0), tiles=("x", "y"), pivot="shore corner: x = 0 start of the run, y = 0 on the quay face, deck extends to y = -4, z = 0 at the plank tops",
         connections=[("shore", (2, 0, 0), (0, 1, 0)), ("sea", (2, -4, 0), (0, -1, 0)), ("x-", (0, -2, 0), (-1, 0, 0)), ("x+", (4, -2, 0), (1, 0, 0))] + [(f"rail {n}{k + 1}", p, d) for n, d, ps in (("x-", (-1, 0, 0), ((0, -1, 0), (0, -3, 0))), ("x+", (1, 0, 0), ((4, -1, 0), (4, -3, 0))), ("sea ", (0, -1, 0), ((1, -4, 0), (3, -4, 0)))) for k, p in enumerate(ps)],
-        view=dict(az=-58, eye=3.6, fill=.80), close=dict(at=(2.6, -3.7, -.05), az=-60, pitch=24, dist=2.4), notes="Two pile bents 2 m apart, piles 2 m apart, joists every 0.8 m: the grid carries on unbroken when modules repeat in x and y. Planks butt at x = 0 and x = 4.")
+        view=dict(az=-58, eye=4.7, fill=1.0, target_z=-1.8), close=dict(at=(2.6, -3.7, -.05), az=-60, pitch=24, dist=2.4), notes="Two pile bents 2 m apart, piles 2 m apart, joists every 0.8 m: the grid carries on unbroken when modules repeat in x and y. Planks butt at x = 0 and x = 4.")
 
 # ------------------------------------------------------------------ 082
 def quay_wall(seed):
@@ -241,11 +256,10 @@ def quay_wall(seed):
     for a, c, _, _, sid in courses(L, [.14], .45, .75, 823, 0, -.14, True, 0.): block(b, (c - a - .010, .374, .14), ((a + c) / 2, .811, -.072), mat=LIME, seed=sid, r=.012, step=.05, amp=.004, chips=.012, moss=.2, grime=.55)
     block(b, (L - .001, .90, 3.88), (L / 2, .55, BED + 1.94), mat=GRIT, r=.004, step=.5, amp=0, seed=1, grime=.9); W = [(1., -.70), (3., -.70)]
     for x, z in W: pipe(b, (x, .20, z + .012), (x, -.035, z), .062, .046, IRON, key_seed(seed, x), 18, grime=.8); rod(b, (x, .10, z + .006), (x, .09, z + .006), .05, GRIT, 3, 12, grime=1.)
-    rg = np.random.default_rng(seed + 5); n = 95; P = np.stack([rg.uniform(.16, 3.84, n), 0 * rg.random(n) + .040, LOW - .55 + (HIGH - .12 - LOW + .55) * rg.random(n) ** .8], 1); P = np.repeat(P, 6, 0) + rg.normal(0, .035, (n * 6, 3)) * (1, .1, 1); fronds(b, P, np.tile([0, -1., 0], (n * 6, 1)), .26, .030, seed + 6)
-    n = 620; barnacles(b, np.stack([rg.uniform(.05, 3.95, n), 0 * rg.random(n) + .040, rg.uniform(MEAN - .6, HIGH + .02, n)], 1), np.tile([0, -1., 0], (n, 1)), seed + 7)
+    wall_growth(b, .12, 3.88, .040, seed + 5)
     b.paint(tide()); b.paint(streaks([(x, 0, z - .03, 1.5, .10) for x, z in W]))
     return dict(buf=b, clips=tile_clips(0, L, cap=True), hulls=[box_hull(0, L, 0, 1., BED, 0)], module=(4, 0, 0), tiles=("x",), pivot="start of the run on the quay edge: y = 0 is the coping face, water on -Y, z = 0 at the walking surface", connections=[("start", (0, 0, 0), (-1, 0, 0)), ("end", (4, 0, 0), (1, 0, 0)), ("water side", (2, 0, 0), (0, -1, 0)), ("land side", (2, 1, 0), (0, 1, 0))],
-        view=dict(az=-122, eye=3.0, fill=.80), close=dict(at=(1.1, 0, -.7), az=-112, pitch=10, dist=2.5), notes="Four metres high from z = -4 to 0, 0.62 m coping plus a 0.38 m paved strip. Weed, barnacles and the wet mask follow the shared tide levels. Back and base are plain core meant to be buried.")
+        view=dict(az=-122, eye=3.6, fill=1.0), close=dict(at=(1.1, 0, -.7), az=-112, pitch=10, dist=2.5), notes="Four metres high from z = -4 to 0, 0.62 m coping plus a 0.38 m paved strip. Weed, barnacles and the wet mask follow the shared tide levels. Back and base are plain core meant to be buried.")
 
 # ------------------------------------------------------------------ 097
 def pier_railing(seed):
@@ -260,8 +274,8 @@ def pier_railing(seed):
     xs = np.linspace(-.1, L + .1, 45)
     for z in (.36, .68): tube(b, np.stack([xs, 0 * xs + yp, z - .028 * np.sin(np.pi * (xs - .5)) ** 2], 1), .0135, ROPE, 9, key_seed("rope", z), caps=False, grime=.5)
     b.paint(lambda V, C: C + np.stack([0 * V[:, 0], .25 * sstep(.2, .0, V[:, 2]) * (V[:, 1] < yp), .25 * sstep(.25, 0, V[:, 2]), 0 * V[:, 0]], 1))
-    return dict(buf=b, clips=tile_clips(0, L), hulls=[box_hull(0, L, .012, .138, 0, 1.05)], module=(2, 0, 0), tiles=("x",), pivot="start of the run on the deck edge: y = 0 is the edge, the rail stands inside it on +Y, z = 0 at the walking surface", connections=[("start", (0, 0, 0), (-1, 0, 0)), ("end", (2, 0, 0), (1, 0, 0)), ("deck edge", (1, 0, 0), (0, 1, 0))],
-        view=dict(az=-125, ground_z=0, fill=.85), close=dict(at=(.5, .07, .55), az=-120, pitch=14, dist=1.5), notes="Rail top 1.05 m, posts at 0.5 and 1.5 m so spacing stays 1 m along a chain; two rope runs and a toe board. Posts land 0.1 m from 0081's end joists, on plank, so they are fixed through the shoe plate. Rope and rail ends are open at the module border: finish a free end against a post or wall.")
+    return dict(buf=b, clips=tile_clips(0, L, cap=True), hulls=[box_hull(0, L, .012, .138, 0, 1.05)], module=(2, 0, 0), tiles=("x",), pivot="start of the run on the deck edge: y = 0 is the edge, the rail stands inside it on +Y, z = 0 at the walking surface", connections=[("start", (0, 0, 0), (-1, 0, 0)), ("end", (2, 0, 0), (1, 0, 0)), ("deck edge", (1, 0, 0), (0, 1, 0))],
+        view=dict(az=-125, ground_z=0, fill=.85), close=dict(at=(.5, .07, .55), az=-120, pitch=14, dist=1.5), notes="Rail top 1.05 m, posts at 0.5 and 1.5 m so spacing stays 1 m along a chain; two rope runs and a toe board. Posts land 0.1 m from 0081's end joists, on plank, so they are fixed through the shoe plate. Rope ends are cut flat at the module border: finish a free end against a post or wall.")
 
 # ------------------------------------------------------------------ 086
 def gangway(seed):
@@ -300,7 +314,10 @@ def service_stair(seed):
         if x < x0: return clip_poly(p, (0, 1.), .10 - ct)
         if x >= x7: return clip_poly(p, (0, 1.), land - .18)
         sl = (rake(x7 - 1e-6) - rake(x0)) / (x7 - x0); return clip_poly(p, (-sl, 1.), rake(x0) - ct - sl * x0)
-    hs = HARBOR_COURSES + [.30]; coursed(b, frame((0, -W, 0), (0, -1, 0)), 0, XE, hs, .55, 1.0, 871, BED, clip=clip, min_area=.012)
+    st = []
+    for q0, q1, z0, z1, i in courses(XE, HARBOR_COURSES + [.30], .55, 1.0, 871, 0, BED, False, 0.):
+        cut = [c for c in (x0, x7) if q0 + .02 < c < q1 - .02 and z1 > lim(q1 - .01) - .05]; e = [q0] + cut + [q1]; st += [(p, q, z0, z1, i + k) for k, (p, q) in enumerate(zip(e[:-1], e[1:]))]
+    wall_face(b, frame((0, -W, 0), (0, -1, 0)), st, clip=clip, depth=.32, rr=.022, dome=.016, spacing=.045, amp=.007, chips=.018, moss=.12, min_area=.006)
     coursed(b, frame((0, 0, 0), (-1, 0, 0)), 0, W - .02, HARBOR_COURSES, .5, .8, 872, BED, us=1); coursed(b, frame((XE, 0, 0), (1, 0, 0)), -W + .02, W - .02, HARBOR_COURSES[:5], .5, .8, 873, BED, us=1, clip=lambda p: clip_poly(p, (0, 1.), land - .18))
     core = [np.array([(.05, BED), (XE - .05, BED), (XE - .05, land - .12), (.05, land - .12)]), np.array([(.05, land - .13), (x7 - .02, land - .13), (x0 - .02, -.16), (.05, -.16)])]; [prism(b, p, frame((0, -W + .06, 0), (0, -1, 0)), W - .06, GRIT, 3, grime=.95, wet=.4) for p in core]
     y0, y1 = -W + cw - .03, -.004; ym, wd = (y0 + y1) / 2, y1 - y0
@@ -317,10 +334,10 @@ def service_stair(seed):
     for x in (2.95, 3.75):                                                    # rubbing timbers for boats coming alongside
         beam(b, (x, -W - .072, -3.3), (x, -W - .072, land + .02), .16, .13, TIMBER, key_seed(seed, "fd", x), up=(0, 1, 0), step=(.12, .05, .05), r=.018, amp=.004, chips=.014, grime=.7); [bolt(b, (x, -W - .137, z), (0, -1, 0), .017) for z in (-1.7, -2.5, -3.1)]
     eye = (3.35, -W - .02, -1.78); lathe(b, [(0, 0), (.055, 0), (.055, .012), (.020, .020), (0, .020)], (3.35, -W + .012, -1.78), (0, -1, 0), 14, IRON, 7, closed=False, grime=.9); loop(b, (3.35, -W - .040, -1.78), .026, .010, (1, 0, 0), IRON, 8, 18, 8); loop(b, (3.35, -W - .052, -1.885), .085, .011, (0, 1, .10), IRON, 9, 30, 8)
-    rg = np.random.default_rng(seed + 5); n = 62; q = np.stack([rg.uniform(.1, 3.9, n), 0 * rg.random(n) - W - .006, LOW - .5 + (HIGH - .5 - LOW + .5) * rg.random(n) ** .8], 1); q = q[q[:, 2] < [lim(x) - .1 for x in q[:, 0]]]; q = np.repeat(q, 6, 0) + rg.normal(0, .032, (len(q) * 6, 3)) * (1, .1, 1); fronds(b, q, np.tile([0, -1., 0], (len(q), 1)), .24, .028, seed + 6); n = 420; q = np.stack([rg.uniform(.05, 3.95, n), 0 * rg.random(n) - W - .006, rg.uniform(MEAN - .7, HIGH, n)], 1); q = q[q[:, 2] < [lim(x) - .02 for x in q[:, 0]]]; barnacles(b, q, np.tile([0, -1., 0], (len(q), 1)), seed + 7)
+    wall_growth(b, .1, 3.9, -W - .006, seed + 5, 46, 28, lim)
     b.paint(tide()); b.paint(streaks([(3.35, -W, -1.9, .7, .07)] + [(x, -W, z, .5, .04) for x in (.06, .56) for z in (.05,)]))
     hulls = [box_hull(0, x0, -W, 0, BED, 0), [(x, y, z) for y in (-W, 0) for x, z in ((x0, 0), (x7 + T, land), (x7 + T, BED), (x0, BED))], box_hull(x7 + T, XE, -W, 0, BED, land), [(x, y, z) for y in (-W, -W + cw) for x, z in ((0, -.1), (0, 1.0), (x0, 1.0), (x0, -.1))], [(x, y, z) for y in (-W, -W + cw) for x, z in ((x0, -.2), (x0, 1.0), (x7 + .15, top(x7)), (x7 + .15, land))]]
-    return dict(buf=b, hulls=hulls, module=(4, 0, 0), tiles=(), pivot="x = 0 start of the flight, y = 0 against the quay face, z = 0 quay level; treads fall along +X", connections=[("quay", (2, 0, 0), (0, 1, 0)), ("top side", (0, -.7, 0), (-1, 0, 0)), ("boat landing", (3.25, -1.4, -1.4), (0, -1, 0))], view=dict(az=-62, eye=3.0, fill=.80), close=dict(at=(1.5, -.8, -.6), az=-50, pitch=34, dist=2.6),
+    return dict(buf=b, hulls=hulls, module=(4, 0, 0), tiles=(), pivot="x = 0 start of the flight, y = 0 against the quay face, z = 0 quay level; treads fall along +X", connections=[("quay", (2, 0, 0), (0, 1, 0)), ("top side", (0, -.7, 0), (-1, 0, 0)), ("boat landing", (3.25, -1.4, -1.4), (0, -1, 0))], view=dict(az=-62, eye=3.6, fill=1.05), close=dict(at=(1.5, -.8, -.6), az=-50, pitch=34, dist=2.6),
         notes="Eight risers of 0.175 m, treads 0.28 m, 1.14 m between quay and cheek. Landing 1.5 m long at -1.40: 0.2 m above mean water, 0.5 m under at high water. The +Y side is open core and must stand against a quay wall. Walk collision is a 32 degree ramp.")
 
 # ------------------------------------------------------------------ 088
@@ -333,10 +350,9 @@ def cask(b, c, R, L, seed, axis=(1, 0, 0), n=22, moss=0., mat=TIMBER):
 def pontoon(seed):
     b = Buf(); r = np.random.default_rng(seed); D = .40; X, Y = 2., 1.5
     n = 25; w = 2 * X / n; jy = (-1.36, -.70, 0, .70, 1.36)
-    for k in range(n): block(b, (2 * Y - r.uniform(.0, .02), w - r.uniform(.008, .014), .046), (-X + w * (k + .5), r.uniform(-.006, .006), D - .023 + r.uniform(-.003, .001)), rot("z", math.pi / 2) @ rot("x", r.uniform(-.012, .012)), BLEACH, key_seed(seed, "pk", k), r=.006, step=(.13, .04, .03), amp=.002, freq=12, chips=.007, bow=.005, grime=.5)
+    for k in range(n): xc, wd = -X + w * (k + .5), w - r.uniform(.011, .019); block(b, (2 * Y - r.uniform(.0, .02), wd, .046), (xc, r.uniform(-.006, .006), D - .023 + r.uniform(-.004, .001)), rot("z", math.pi / 2) @ rot("x", r.uniform(-.014, .014)), BLEACH, key_seed(seed, "pk", k), r=.007, step=(.13, .04, .03), amp=.002, freq=12, chips=.008, bow=.005, grime=r.uniform(.25, .8)); edge_dirt(b, 0, xc, wd)
     nails(b, [(-X + w * (k + .5) + s * w * .26, y, D - .001) for k in range(n) for y in jy for s in (-1, 1)], seed=seed)
     for y in jy: beam(b, (-X + .01, y, .295), (X - .01, y, .295), .12, .118, TIMBER, key_seed(seed, "fr", y), step=(.14, .05, .05), r=.010, amp=.003, chips=.010, grime=.65)
-    for y in (-1.03, -.35 + .0, .35, 1.03): pass
     for y in (-1.03, 1.03):
         for i, x in enumerate((-1.47, -.49, .49, 1.47)):
             cask(b, (x, y, -.065), .30, .90, key_seed(seed, "ck", x, y), moss=.1)
@@ -362,3 +378,355 @@ def pontoon(seed):
 def cleat(b, p, yaw, seed, L=.26):
     """Two-horned iron cleat on a base plate."""
     g = Buf(); lobox(g, (.17, .07, .010), (0, 0, .005), X3, IRON, seed, .0004, .8); [rod(g, (x, 0, .008), (x * .8, 0, .062), .014, IRON, seed, 9) for x in (-.035, .035)]; xs = np.linspace(-L / 2, L / 2, 15); tube(g, np.stack([xs, 0 * xs, .066 + .022 * (np.abs(xs) / (L / 2)) ** 2], 1), .016 * (1 - .42 * (np.abs(xs) / (L / 2)) ** 2), IRON, 9, seed, grime=.35); [bolt(g, (x, 0, .010), (0, 0, 1), .009) for x in (-.068, .068)]; return b.merge(g.xform(rot("z", yaw), p))
+
+def slab_grid(b, G, t, mat, seed=0, wet=0., moss=0., grime=.4, swap=False):
+    """Closed sheet of thickness t around a grid of points G[i, j]: bent plates, hull strakes, guards."""
+    G = np.asarray(G, float); nu, nv = G.shape[:2]; n = np.cross(np.gradient(G, axis=0), np.gradient(G, axis=1)); n /= np.maximum(np.linalg.norm(n, axis=-1), 1e-9)[..., None]; V = np.concatenate([(G + n * t / 2).reshape(-1, 3), (G - n * t / 2).reshape(-1, 3)]); I = np.arange(nu * nv).reshape(nu, nv); m = nu * nv; rg = np.random.default_rng(seed); o = rg.random(2); T = TILE_M[mat]
+    su = np.concatenate([np.zeros((1, nv)), np.cumsum(np.linalg.norm(np.diff(G, axis=0), axis=-1), 0)]); sv = np.concatenate([np.zeros((nu, 1)), np.cumsum(np.linalg.norm(np.diff(G, axis=1), axis=-1), 1)], 1); uv = np.stack([sv, su] if swap else [su, sv], -1).reshape(-1, 2) / T + o
+    F = np.stack([I[:-1, :-1], I[1:, :-1], I[1:, 1:], I[:-1, 1:]], -1).reshape(-1, 4); q = np.r_[I[:-1, 0], I[-1, :-1], I[:0:-1, -1], I[0, :0:-1]]; k = np.roll(q, -1); S = np.stack([q + m, k + m, k, q], 1); e = np.r_[0, np.cumsum(np.linalg.norm(G.reshape(-1, 3)[k] - G.reshape(-1, 3)[q], axis=1))]
+    Us = np.stack([np.c_[e[:-1], 0 * e[1:]], np.c_[e[1:], 0 * e[1:]], np.c_[e[1:], 0 * e[1:] + t], np.c_[e[:-1], 0 * e[1:] + t]], 1) / T + o; C = np.zeros((2 * m, 4)); C[:, 0], C[:, 1], C[:, 2] = wet, moss, np.clip(grime * (.5 + .8 * noise3(V * 5, seed % 89)), 0, 1); C[:, 3] = rg.random(); return b.add(V, np.vstack([F, F[:, ::-1] + m, S]), np.concatenate([uv[F], uv[F[:, ::-1]], Us]), C, mat)
+
+def turned(b, prof, seed, n=64, checks=6, mat=TIMBER, amp=.006, O=(0, 0, 0), axis=(0, 0, 1), dens=.12, depth=.020, spline=False, **k):
+    """Round timber from a coarse (r, z) profile: densified, slightly out of round, with drying checks. spline=True rounds the profile."""
+    if spline:
+        q = np.asarray(prof, float); q, e0, e1 = q[1:-1], q[:1], q[-1:]; p = np.vstack([2 * q[:1] - q[1:2], q, 2 * q[-1:] - q[-2:-1]]); t = np.linspace(0, 1, 5)[:-1, None]; prof = np.vstack([e0] + [.5 * (2 * p[i] + (p[i + 1] - p[i - 1]) * t + (2 * p[i - 1] - 5 * p[i] + 4 * p[i + 1] - p[i + 2]) * t ** 2 + (3 * p[i] - p[i - 1] - 3 * p[i + 1] + p[i + 2]) * t ** 3) for i in range(1, len(q))] + [q[-1:], e1])
+    P = [np.asarray(prof[0], float)]
+    for q in np.asarray(prof, float)[1:]: m = max(1, int(np.linalg.norm(q - P[-1]) / dens)) if q[0] > 0 and P[-1][0] > 0 else 1; a = P[-1]; P += [a + (q - a) * (i + 1) / m for i in range(m)]
+    P = np.array(P); z, R = P[:, 1], P[:, 0].max(); rg = np.random.default_rng(seed); K = [(rg.uniform(0, 6.283), rg.uniform(z.min(), z.max()), rg.uniform(.12, .5) * min(1.2, np.ptp(z)), rg.uniform(.5, 1)) for _ in range(checks)]; off = rg.uniform(-9, 9, 3)
+    def rfn(th, rr):
+        p = np.stack(np.broadcast_arrays(np.cos(th) * 1.6, np.sin(th) * 1.6, z[None] * 1.3), -1).reshape(-1, 3) + off; d = amp * noise3(p, 3).reshape(rr.shape)
+        for a, zc, l, w in K: dt = (th - a + np.pi) % (2 * np.pi) - np.pi; d = d - depth * w * np.exp(-(dt / .05) ** 2) * np.exp(-((z[None] - zc) / l) ** 4)
+        return np.where(rr > .55 * R, rr + d, rr)
+    return lathe(b, P, O, axis, n, mat, seed, closed=False, rfn=rfn, along=True, **{**dict(grime=.55), **k})
+
+def band(b, r, z0, z1, t=.006, seed=0, O=(0, 0, 0), axis=(0, 0, 1), n=40, mat=IRON, grime=.7):
+    e = t * .4; return lathe(b, [(r - .012, z0), (r + t - e, z0), (r + t, z0 + e), (r + t, z1 - e), (r + t - e, z1), (r - .012, z1)], O, axis, n, mat, seed, grime=grime)
+
+def disc_hull(r, z0, z1, n=8, c=(0, 0)): return [(c[0] + r * math.cos(a), c[1] + r * math.sin(a), z) for a in np.arange(n) * 2 * math.pi / n for z in (z0, z1)]
+
+def rail_run(b, p0, p1, seed, posts, h=1.05, rope=True, mids=(.36, .68), foot=0., toe=False):
+    """Railing in the 0097 pattern along any line, level or raking. p0-p1 = walking level on the rail's centre line, posts = fractions."""
+    p0, p1 = np.asarray(p0, float), np.asarray(p1, float); at = lambda t: p0 + (p1 - p0) * t; d = p1 - p0; L = np.linalg.norm(d); e = d / L; side = unit((d[0], d[1], 0)); Z = np.array([0, 0, 1.])
+    for i, t in enumerate(posts): beam(b, at(t) - Z * foot, at(t) + Z * (h - .060), .090, .090, BLEACH, key_seed(seed, "p", i), up=side, step=(.12, .04, .04), r=.010, amp=.002, chips=.009, grime=.5)
+    beam(b, at(0) + Z * (h - .0355), at(1) + Z * (h - .0355), .115, .071, BLEACH, key_seed(seed, "t"), step=(.12, .035, .03), r=.013, amp=.002, chips=.007, bow=.002, grime=.4)
+    if toe: beam(b, at(0) + Z * .09, at(1) + Z * .09, .030, .14, BLEACH, key_seed(seed, "toe"), step=(.16, .03, .04), r=.006, amp=.002, chips=.007, grime=.6)
+    for z in mids:
+        if rope:
+            t = np.linspace(posts[0], posts[-1], int(L / .07) + 2); q = np.array(posts); j = np.clip(np.searchsorted(q, t, "right") - 1, 0, len(q) - 2); f = (t - q[j]) / (q[j + 1] - q[j]); sag = .11 * (q[j + 1] - q[j]) * L * f * (1 - f); tube(b, np.array([at(a) + Z * (z - s) for a, s in zip(t, sag)]), .0135, ROPE, 8, key_seed(seed, z), grime=.5)
+        else: beam(b, at(posts[0]) + Z * z, at(posts[-1]) + Z * z, .034, .085, BLEACH, key_seed(seed, z), step=(.16, .03, .04), r=.006, amp=.002, chips=.006, grime=.5)
+    q = np.cross(Z, side) * .055; return [tuple(p + q * s + Z * z) for p in (p0, p1) for s in (-1, 1) for z in (0, h)]
+
+# ------------------------------------------------------------------ 083
+def mooring_post(seed):
+    b = Buf(); turned(b, [(0, BED), (.188, BED), (.184, -2.6), (.177, -1.2), (.171, .12), (.158, .30), (.153, .42), (.157, .56), (.168, .70), (.169, .85), (0, .85)], seed, n=72, checks=11, dens=.13, amp=.010, grime=.9)
+    lathe(b, [(0, .835), (.182, .835), (.186, .845), (.187, .892), (.178, .905), (.060, .962), (.020, .972), (0, .974)], n=36, mat=COPPER, seed=seed + 1, closed=False, grime=.35); nails(b, [(.187 * math.cos(a), .187 * math.sin(a), .866) for a in np.arange(12) * math.pi / 6], [(math.cos(a), math.sin(a), 0) for a in np.arange(12) * math.pi / 6], .007, seed, COPPER)
+    band(b, .172, .715, .765, .008, seed + 2); band(b, .180, -.42, -.36, .008, seed + 3)
+    a = np.linspace(0, 2 * math.pi * 3.6, 120); rr = np.interp(.335 + a / 6.283 * .038, [.30, .42, .56], [.158, .153, .157]) + .019; H = np.stack([rr * np.cos(a - 1.9), rr * np.sin(a - 1.9), .335 + a / 6.283 * .038], 1); e = H[-1]; o = np.array([e[0], e[1], 0]) / np.hypot(e[0], e[1]); t = np.array([-o[1], o[0], 0])
+    tail = [e + t * .07 + o * .012 + (0, 0, -.004), e + t * .13 + o * .022 + (0, 0, -.045), e + t * .150 + o * .022 + (0, 0, -.13)] + [np.array([*(e + t * .15 + o * (.022 + .010 * math.sin(q * 4)))[:2], e[2] - .13 - q]) for q in np.linspace(.08, .86, 11)]; tube(b, np.vstack([H, tail]), .018, ROPE, 10, seed + 4, grime=.55)
+    end = tail[-1]; [tube(b, [end, end + (.010 * math.cos(q), .010 * math.sin(q), -.05), end + (.026 * math.cos(q), .026 * math.sin(q), -.12)], .0055, ROPE, 5, key_seed(seed, "fr", q)) for q in (0, 2.1, 4.2)]; tube(b, [end + (.0195 * math.cos(q), .0195 * math.sin(q), .012) for q in np.arange(10) * .628], .005, ROPE, 5, 3, closed=True)
+    pile_growth(b, (0, 0, BED), (0, 0, .85), .172, seed + 5, n=30, nb=170); b.paint(tide()); b.paint(streaks([(.18 * math.cos(q), .18 * math.sin(q), z, .55, .05) for q in (-2.4, -1.2, .3, 2.) for z in (.71, -.42)]))
+    return dict(buf=b, hulls=[disc_hull(.19, BED, .97)], module=None, pivot="post axis, z = 0 at quay level: head at +0.97, foot at -4.0", connections=[("guide collar", (0, 0, 0), (0, 0, -1))], view=dict(az=-60, eye=2.9, fill=1.12, target_z=-1.45), close=dict(at=(0, 0, .52), az=-62, pitch=14, dist=1.5), notes="Driven pile 0.34 m across with a copper weather cap, worn rope waist and one old line. Fits the 0.45 m guide collars of the 0088 pontoon.")
+
+# ------------------------------------------------------------------ 084
+def mooring_ring(seed):
+    b = Buf(); block(b, (.56, .235, .80), (0, .0825, -.15), mat=BASALT, seed=seed, r=.022, step=.032, amp=.005, freq=6, chips=.018, moss=.10, grime=.5); yp = -.062
+    p = np.array([(.15, -.12), (.15, .12), (.093, .19), (-.093, .19), (-.15, .12), (-.15, -.12), (-.093, -.19), (.093, -.19)]); fr = frame((0, yp, -.03), (0, -1, 0)); prism(b, p, fr, .030, IRON, seed + 1, grime=.6); prism(b, p * .86, (fr[0] + (0, -.006, 0), fr[1]), .008, IRON, seed + 2, grime=.4)
+    hd = np.array([(.048 * math.cos(q), .048 * math.sin(q) - .125) for q in np.linspace(0, math.pi, 13)]); prism(b, hd, (fr[0] + (0, -.013, 0), fr[1]), .010, IRON, 3, grime=.25); lobox(b, (.20, .006, .009), (0, yp - .009, -.163), X3, IRON, 4, .0002, .3)
+    for q in np.linspace(.35, math.pi - .35, 5): c, s = math.cos(q), math.sin(q); lobox(b, (.030, .006, .008), (.071 * c, yp - .009, -.155 + .071 * s), np.array([[c, 0, -s], [0, 1, 0], [s, 0, c]]), IRON, 5, .0002, .3)
+    [bolt(b, (sx * .112, yp - .006, -.03 + sz * .100), (0, -1, 0), .015, key_seed(sx, sz)) for sx in (-1, 1) for sz in (-1, 1)]
+    ez = .035; lathe(b, [(0, 0), (.046, 0), (.044, .012), (.030, .020), (0, .022)], (0, yp - .004, ez), (0, -1, 0), 20, IRON, 6, closed=False, grime=.6); loop(b, (0, yp - .058, ez), .045, .0155, (1, 0, 0), IRON, 7, 30, 12, grime=.6); yr = yp - .058; zr = ez - .045 + .0155 + .0145
+    loop(b, (0, yr, zr - .125), .125, .0145, (0, 1, 0), IRON, 8, 48, 12, grime=.55); zt = zr - .25 - .0145
+    chain(b, [(0, yr, zt + .022), (0, yr, zt - .20)], .0075, 9); loop(b, (0, yr, zt - .235), .040, .009, (0, 1, 0), IRON, 10, 24, 8)
+    b.paint(streaks([(0, yp, -.22, .36, .10), (-.11, -.03, -.17, .30, .03), (.11, -.03, -.17, .30, .03)])); b.paint(lambda V, C: C + np.stack([.15 * sstep(-.2, -.55, V[:, 2]), .4 * sstep(-.3, -.6, V[:, 2]) * (V[:, 1] > -.05), 0 * V[:, 0], 0 * V[:, 0]], 1))
+    return dict(buf=b, hulls=[box_hull(-.28, .28, -.035, .2, -.55, .25)], module=None, pivot="wall plane y = 0, water on -Y, z = 0 about the eye of the ring", connections=[("wall", (0, 0, 0), (0, 1, 0))], lod="Nanite on, or plain mesh with 2 auto LODs", view=dict(az=-68, eye=.75, ground_z=-.553, fill=.50, target_z=-.15), close=dict(at=(0, -.06, -.09), az=-66, pitch=12, dist=.95), notes="Ring stone (0.56 x 0.80 m) stands 35 mm proud of the wall and beds 0.20 m into it, so it can be pushed into quay wall 0082 or any flat wall. Ring 0.28 m outside, 29 mm bar. Useful heights on the quay: pivot at z = -0.4 and -1.3.")
+
+# ------------------------------------------------------------------ 085
+def timber_bollard(seed):
+    b = Buf(); turned(b, [(0, -.03), (.166, -.03), (.166, .10), (.152, .20), (.141, .32), (.139, .40), (.146, .47), (.170, .535), (.194, .575), (.200, .62), (.193, .675), (.160, .712), (.090, .735), (0, .738)], seed, n=72, checks=8, dens=.035, amp=.005, depth=.016, grime=.95, spline=True)
+    lathe(b, [(.160, 0), (.288, 0), (.293, .008), (.290, .026), (.282, .032), (.222, .040), (.192, .058), (.184, .108), (.178, .114), (.160, .114)], n=48, seed=seed + 1, grime=.6); [bolt(b, (.252 * math.cos(q), .252 * math.sin(q), .035), (0, 0, 1), .019, 3) for q in np.arange(8) * math.pi / 4 + .39]
+    for q in np.arange(4) * math.pi / 2 + .78: c, s = math.cos(q), math.sin(q); prism(b, np.array([(.176, .034), (.236, .034), (.186, .098), (.176, .098)]), (np.array([-s, c, 0]) * -.007, np.stack([(c, s, 0), (0, 0, 1), (s, -c, 0)], 1)), .014, IRON, 5, grime=.5)
+    band(b, .197, .592, .640, .008, seed + 2); nails(b, [(.205 * math.cos(q), .205 * math.sin(q), .616) for q in np.arange(6) * math.pi / 3], [(math.cos(q), math.sin(q), 0) for q in np.arange(6) * math.pi / 3], .010, 4)
+    for s in (-1, 1): lathe(b, [(0, 0), (.0165, 0), (.0165, .185), (.022, .196), (.024, .210), (.020, .224), (0, .230)], (s * .115, 0, .445), (s, 0, 0), 16, IRON, 6, closed=False, grime=.35); lathe(b, [(0, 0), (.040, 0), (.038, .010), (.022, .016), (0, .016)], (s * .138, 0, .445), (s, 0, 0), 18, IRON, 7, closed=False, grime=.7)
+    b.paint(streaks([(s * .15, 0, .42, .3, .05) for s in (-1, 1)] + [(.2 * math.cos(q), .2 * math.sin(q), .59, .25, .05) for q in (-2.2, -.7, 1.4)])); b.paint(lambda V, C: C + np.stack([.25 * sstep(.05, 0, V[:, 2]), .35 * sstep(.14, .02, V[:, 2]), .2 * sstep(.2, 0, V[:, 2]), 0 * V[:, 0]], 1))
+    return dict(buf=b, hulls=[disc_hull(.29, 0, .035), disc_hull(.19, .035, .74)], module=None, pivot="axis of the bollard, z = 0 on the quay or deck", lod="Nanite on, or plain mesh with 2 auto LODs", view=dict(az=-62, eye=1.2, ground_z=0, fill=.50), close=dict(at=(0, 0, .42), az=-60, pitch=20, dist=1.25), notes="0.74 m high, 0.40 m head, worn waist, cross pin 0.69 m tip to tip. On the coping keep the axis at least 0.45 m from the quay edge.")
+
+# ------------------------------------------------------------------ 089
+def grooved_stone(b, x0, w, y0, l, h, seed, n=4, depth=.017, dz=0., wet=0., moss=0., grime=.45):
+    """Dressed stone with n flat-bottomed grooves across the slope; top at z = dz. Closed shell."""
+    rg = np.random.default_rng(seed); g = .006; pr = [(g, -.10), (g, -.012), (g + .004, -.003), (g + .012, 0)]; p = w / n
+    for k in range(n): c = p * (k + .5); d = depth * rg.uniform(.65, 1.1); hw = rg.uniform(.011, .015); pr += [(c - p * .27, .0015), (c - hw - .006, 0), (c - hw, -d), (c + hw, -d), (c + hw + .006, 0), (c + p * .27, .0015)]
+    pr += [(w - g - .012, 0), (w - g - .004, -.003), (w - g, -.012), (w - g, -.10)]; P = np.array(pr); m = len(P); gy = rg.uniform(.004, .008); ys = np.r_[gy, gy + .008, np.linspace(gy + .05, l - gy - .05, max(3, int(l / .075))), l - gy - .008, l - gy]; ny = len(ys); X, Y = np.meshgrid(P[:, 0], ys, indexing="ij"); Z = np.repeat(P[:, 1:], ny, 1).copy(); q = np.stack([X.ravel(), Y.ravel(), 0 * X.ravel()], 1) + rg.uniform(-50, 50, 3); top = Z > -.05
+    Z = Z - .006 * top * ((np.arange(ny) == 0) | (np.arange(ny) == ny - 1)) + top * (.0045 * noise3(q * 5, 11) + .0018 * noise3(q * 27, 12)).reshape(X.shape); X = X + top * (.0028 * noise3(q * 13, 13)).reshape(X.shape) * ((X > .02) & (X < w - .02)); T = np.stack([X, Y, Z], -1); B = np.stack([X, Y, 0 * Z - h], -1); V = np.concatenate([T.reshape(-1, 3), B.reshape(-1, 3)]) + (x0, y0, dz); I = np.arange(m * ny).reshape(m, ny); K = m * ny
+    F = np.stack([I[:-1, :-1], I[1:, :-1], I[1:, 1:], I[:-1, 1:]], -1).reshape(-1, 4); lp = np.r_[I[:-1, 0], I[-1, :-1], I[:0:-1, -1], I[0, :0:-1]]; nx = np.roll(lp, -1); S = np.stack([lp + K, nx + K, nx, lp], 1); o = rg.random(2); TT = TILE_M[LIME]; s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; UV = np.stack(np.broadcast_arrays(ys[None], s_[:, None]), -1).reshape(-1, 2) / TT + o; pv = lambda q: np.stack([V[q][..., 0] + V[q][..., 1], V[q][..., 2]], -1) / TT + o
+    C = np.zeros((2 * K, 4)); C[:, 0], C[:, 1], C[:, 2], C[:, 3] = wet, moss, grime, rg.random(); gm = np.tile((P[:, 1] < -.008)[:, None], (1, ny)).ravel(); C[:K, 2] += .5 * gm; C[:K, 1] += .25 * gm; return b.add(V, np.vstack([F, F[:, ::-1] + K, S]), np.concatenate([UV[F], UV[F[:, ::-1]], pv(S)]), np.clip(C, 0, 1), LIME)
+
+def slipway(seed, tidal=False):
+    b = Buf(); L, HW, S = 4., 2., .125; var = 5 if tidal else 0; kw = .30; n = 8; w = L / n; g = Buf()
+    for k in range(n):
+        y = -HW + kw
+        for j, l in enumerate(split_len(2 * (HW - kw), .50, .82, np.random.default_rng(key_seed(89, k, var)))):
+            sd = key_seed(89, k, j, var); rr = np.random.default_rng(sd); grooved_stone(g, w * k, w, y, l, .20, sd, dz=rr.uniform(-.004, .004), wet=.1, moss=.08, grime=rr.uniform(.3, .6)); y += l
+    for s in (-1, 1):
+        for a, c, _, _, sid in courses(L, [.30], .75, 1.3, 892 + s, var, 0, True, 0.): block(g, (c - a - .010, kw - .006, .42), ((a + c) / 2, s * (HW - kw / 2), .12 - .21), mat=LIME, seed=sid, r=.024, step=.055, amp=.005, freq=6, chips=.020, moss=.15, grime=.5)
+        us = 1 if s < 0 else -1; hs = [.32, .30, .28]; wall_face(g, frame((0, s * (HW - .03), 0), (0, s, 0)), [(min(us * a, us * c), max(us * a, us * c), p, q, i) for a, c, p, q, i in courses(L, hs, .55, .95, 894 + s, var, -1.2, True, 0.)], depth=.25, rr=.022, dome=.016, spacing=.05, amp=.007, chips=.016, moss=.15, joint=.012)
+    block(g, (L - .001, 2 * HW - .40, 1.10), (L / 2, 0, -.63), mat=GRIT, r=.004, step=.5, amp=0, seed=1, grime=.9, wet=.3)
+    x = 2.
+    for s in (-1, 1): y = s * (HW - kw - .012); lobox(g, (.16, .012, .10), (x, y, .062), X3, IRON, 3, .0004, .8); loop(g, (x, y - s * .020, .070), .020, .008, (1, 0, 0), IRON, 4, 18, 8); loop(g, (x, y - s * .045, .030), .052, .0085, (0, 1, .55 * s), IRON, 5, 30, 8); [bolt(g, (x + e, y - s * .006, .062), (0, -s, 0), .012) for e in (-.06, .06)]
+    if tidal:
+        rg = np.random.default_rng(seed + 5); k = 90; c = np.repeat(np.stack([rg.uniform(.25, 3.75, k), rg.choice([-1, 1], k) * (HW + .002), rg.uniform(-.95, .05, k)], 1), 7, 0); P = c + rg.normal(0, 1, c.shape) * (.05, 0, .015); fronds(g, P, np.c_[0 * P[:, 0], np.sign(P[:, 1]), 0 * P[:, 0]], .24, .026, seed + 6)
+    def paint(V, C):
+        m = pnoise_xy(V[:, 0], V[:, 1], 4., 6, 896, 3, 4.); C = C.copy()
+        if tidal: C[:, 0] = np.maximum(C[:, 0], .85); C[:, 1] = np.clip(C[:, 1] + .40 + .7 * m, 0, .9); C[:, 2] = np.clip(C[:, 2] + .4, 0, 1)
+        else: C[:, 0] = np.clip(C[:, 0] + .12 + .3 * m, 0, 1); C[:, 1] = np.clip(C[:, 1] + .05 + .5 * m, 0, .7); C[:, 2] = np.clip(C[:, 2] + .15, 0, 1)
+        return C
+    g.paint(paint); b.merge(g.deform(lambda V: np.c_[V[:, :2], V[:, 2] - V[:, 0] * S])); Z = lambda x, z: z - x * S
+    return dict(buf=b, clips=tile_clips(0, L, cap=True), hulls=[[(x, y, Z(x, z)) for x in (0, L) for y in (-HW + kw, HW - kw) for z in (-1.2, 0)]] + [[(x, y, Z(x, z)) for x in (0, L) for y in ys for z in (-1.2, .12)] for ys in ((-HW, -HW + kw), (HW - kw, HW))], module=(4, 0, -.5), tiles=("x",), pivot="upper end on the centre line, z = 0 at the ramp surface; the ramp falls 1:8 along +X", connections=[("upper", (0, 0, 0), (-1, 0, 0)), ("lower", (4, 0, -.5), (1, 0, 0))], view=dict(az=-38, eye=2.3, ground_z=-1.72, fill=.72), close=dict(at=(2.2, -1.0, -.22), az=-60, pitch=30, dist=2.0),
+        notes=("Tidal module with its own stone layout (borders match the upper one), hanging weed, and wet and algae masks all over. Use it from the third module down (z = -1.0 and lower)." if tidal else "Upper, mostly dry copy for z = 0 to about -1.0.") + " Place the next module at (4, 0, -0.5). Five modules reach -2.5, just below low water. Clear width 3.4 m between 0.12 m curbs, cross grooves every 0.125 m.")
+
+# ------------------------------------------------------------------ 090
+def boat_cradle(seed):
+    b = Buf(); K = lambda *k: dict(seed=key_seed(seed, *k), **{**T_, "step": (.09, .045, .045), "r": .012, "chips": .012, "amp": .003})
+    for s in (-1, 1):                                                         # skids with upturned noses
+        beam(b, (-1.22, s * .62, .075), (1.22, s * .62, .075), .15, .15, TIMBER, **K("sk", s))
+        for e in (-1, 1): beam(b, (e * 1.20, s * .62, .078), (e * 1.52, s * .62, .165), .146, .13, TIMBER, **K("nose", s, e))
+        rod(b, (-.98, s * .30, .235), (.98, s * .30, .235), .011, IRON, 4, 10, grime=.7)
+    for x in (-.82, .82):
+        beam(b, (x, -.98, .225), (x, .98, .225), .17, .15, TIMBER, **K("bk", x)); block(b, (.40, .20, .17), (x, 0, .385), mat=TIMBER, seed=key_seed(seed, "keel", x), r=.014, step=.04, amp=.003, chips=.014, grime=.6); lobox(b, (.36, .10, .008), (x, 0, .473), X3, IRON, 5, .0004, .7)
+        for s in (-1, 1): block(b, (.30, .035, .12), (x, s * .085, .50), mat=TIMBER, seed=key_seed(seed, "cheek", x, s), r=.007, step=.05, amp=.002, chips=.008, grime=.5)
+        for s in (-1, 1):
+            p0, p1 = np.array([x, s * .13, .46]), np.array([x, s * .92, .93]); d = unit(p1 - p0); nn = np.array([0, -s * d[2], abs(d[1])]); beam(b, p0, p1, .13, .11, TIMBER, **K("bol", x, s)); beam(b, (x, s * .84, .29), (x, s * .84, .845), .12, .11, TIMBER, **K("post", x, s)); beam(b, (x, s * .30, .30), (x, s * .50, .635), .10, .08, TIMBER, **K("st", x, s))
+            for q in np.linspace(.28, .80, 14): c = p0 + (p1 - p0) * q; th = np.arange(12) * math.pi / 6; sq = lambda v, h: np.sign(v) * np.abs(v) ** .45 * h; tube(b, np.array([c + X3[0] * u + nn * v + d * .006 * math.cos(t) for t, u, v in zip(th, sq(np.cos(th), .076), sq(np.sin(th), .066))]), .0145, ROPE, 7, key_seed(seed, "wr", x, s, q), closed=True, grime=.6)
+            [bolt(b, (x + e * .061, s * .84, z), (e, 0, 0), .012) for e in (-1, 1) for z in (.40, .74)]
+        for e in (-1, 1): lobox(b, (.012, .24, .10), (x + e * .092, e * -.62, .19), X3, IRON, 6, .0004, .8); [bolt(b, (x + e * .098, e * -.62 + q, .20), (e, 0, 0), .011) for q in (-.08, .08)]
+        for s in (-1, 1): lathe(b, [(0, 0), (.024, 0), (.024, .014), (0, .014)], (x + math.copysign(.086, x), s * .30, .235), (math.copysign(1, x), 0, 0), 6, IRON, 8, closed=False, grime=.8)
+    for s in (-1, 1): beam(b, (-.70, s * .80, .32), (.70, s * .80, .80), .035, .10, TIMBER, **{**K("dg", s), "r": .006}); beam(b, (-.76, s * .915, .72), (.76, s * .915, .72), .045, .11, BLEACH, **{**K("rl", s), "r": .008})
+    loop(b, (1.46, 0, .235), .060, .012, (0, .25, 1), IRON, 9, 26, 8); beam(b, (1.30, -.70, .205), (1.30, .70, .205), .10, .10, TIMBER, **K("tow")); lobox(b, (.10, .07, .012), (1.375, 0, .235), X3, IRON, 10, .0004, .7); beam(b, (-1.30, -.70, .205), (-1.30, .70, .205), .10, .10, TIMBER, **K("tow2"))
+    b.paint(lambda V, C: C + np.stack([.2 * sstep(.1, 0, V[:, 2]), .3 * sstep(.16, 0, V[:, 2]), .25 * sstep(.2, 0, V[:, 2]), 0 * V[:, 0]], 1))
+    return dict(buf=b, hulls=[box_hull(-1.5, 1.5, s * .62 - .08, s * .62 + .08, 0, .16) for s in (-1, 1)] + [box_hull(x - .09, x + .09, -.98, .98, .15, .47) for x in (-.82, .82)] + [[(x + e, s * y, z) for e in (-.08, .08) for y, z in ((.10, .40), (.10, .52), (.95, .98), (.95, .40))] for x in (-.82, .82) for s in (-1, 1)], module=None, pivot="centre of the cradle, z = 0 under the skids; bow end and tow ring on +X", view=dict(az=-52, eye=1.6, ground_z=0, fill=.74), close=dict(at=(.82, -.45, .62), az=-50, pitch=22, dist=1.6), notes="For open boats of about 4 to 6 m: keel block 0.47 m up, bolsters at 31 degrees with rope padding. Skids slide on the 0089 slipway (outer width 1.96 m).")
+
+# ------------------------------------------------------------------ 091
+def net_rack(seed):
+    b = Buf(); X, ZP, RZ = 1.80, 1.92, 2.62; K = lambda *k: dict(seed=key_seed(seed, *k), **{**T_, "step": (.12, .05, .05)})
+    for sx in (-1, 1):                                                        # trestles
+        x = sx * X
+        for s in (-1, 1): beam(b, (x, s * .78, .0), (x, s * .075, RZ - .12), .10, .10, TIMBER, up=(1, 0, 0), **K("leg", sx, s)); block(b, (.24, .24, .07), (x, s * .775, .005), mat=LIME, seed=key_seed(seed, "pad", sx, s), r=.014, step=.05, amp=.004, chips=.014, moss=.25, grime=.7)
+        beam(b, (x, -.60, .52), (x, .60, .52), .055, .11, TIMBER, **K("tie", sx)); beam(b, (x, -.37, 1.42), (x, .37, 1.42), .055, .11, TIMBER, **K("tie2", sx)); [bolt(b, (x + sx * .050, s * (.78 - .705 * z / (RZ - .12)), z), (sx, 0, 0), .013) for s in (-1, 1) for z in (.52, 1.42)]
+        beam(b, (x - sx * .055, 0, 1.38), (x - sx * .055, 0, RZ - .10), .06, .13, TIMBER, up=(0, 1, 0), **K("king", sx))
+        for s in (-1, 1): beam(b, (x, s * .02, RZ - .015), (x, s * .72, RZ - .34), .07, .09, TIMBER, **K("raf", sx, s)); beam(b, (x, s * .27, 1.93), (x, s * .55, RZ - .30), .055, .06, TIMBER, **K("rs", sx, s))
+        beam(b, (x - sx * .06, 0, 1.66), (x - sx * .60, 0, RZ - .13), .05, .07, TIMBER, **K("kb", sx))
+    beam(b, (-X - .22, 0, RZ - .045), (X + .22, 0, RZ - .045), .06, .10, TIMBER, **K("ridge"))
+    pit = math.atan2(.325, .70); W = 2 * X + .44
+    for s in (-1, 1):
+        for q in (.10, .30, .50, .70): beam(b, (-X - .20, s * q, RZ + .038 - q * math.tan(pit)), (X + .20, s * q, RZ + .038 - q * math.tan(pit)), .07, .022, TIMBER, up=(0, s * math.sin(pit), math.cos(pit)), **{**K("bat", s, q), "r": .004})
+        shakes(b, (-X - .22, 0, RZ + .055), (1, 0, 0), (0, s * math.cos(pit), -math.sin(pit)), W, .80, key_seed(seed, "sh", s), BLEACH, expo=.155, moss=.10); x = -X - .24
+        for l in split_len(W + .04, .4, .55, np.random.default_rng(3)): lobox(b, (l - .004, .16, .018), (x + l / 2, s * .062, RZ + .083), rot("x", -s * pit), TIMBER, key_seed(seed, "cap", s, x), .002, .7); x += l
+    turned(b, [(0, 0), (.046, 0), (.050, .9), (.047, 2.6), (.044, 3.88), (0, 3.88)], seed + 2, n=20, checks=3, amp=.004, O=(-1.94, 0, ZP), axis=(1, 0, 0), depth=.006); [lobox(b, (.09, .16, .05), (sx * X, 0, ZP - .068), X3, TIMBER, 4, .002, .7) for sx in (-1, 1)]
+    # real netting: diamond mesh hung over the pole, gathered in soft folds, cork line at both hems
+    U, m = 2.9, .115; nu = int(U / m); half = 13; vs = np.arange(-half, half + 1) * m * .56; pr = .052
+    def drape(u, v):
+        s = np.abs(v); sg = np.sign(v); arc = pr * math.pi / 2; k = np.clip(s / arc, 0, 1) * math.pi / 2; y = np.where(s < arc, pr * np.sin(k), pr + .10 * np.clip((s - arc) / 1.4, 0, 1) ** .8 + (.055 * np.sin(u * 7.1 + sg * 1.3) + .03 * np.sin(u * 15 + sg)) * np.clip((s - arc) / .8, 0, 1)); hem = 1 + .055 * np.sin(u * 3.1 + sg) + .03 * np.sin(u * 8 + 2 * sg)
+        z = np.where(s < arc, pr * np.cos(k), -(s - arc) * hem); x = u * (1 - .055 * np.clip(s / 1.4, 0, 1)) + .012 * np.sin(v * 9 + u * 4); return np.stack([x, sg * y, ZP + z], -1)
+    kn = []; j = np.arange(len(vs))
+    for i in range(-1, nu + 1):
+        for e in (0, 1):                                                       # zigzag strands that meet their neighbours at every knot
+            u = -U / 2 + (i + 1 + .4925 * np.where((j + e) % 2 == 0, 1, -1)) * m
+            if u.min() < -U / 2 - .01 or u.max() > U / 2 + .01: continue
+            tube(b, drape(u, vs), .0033, ROPE, 5, key_seed(seed, "st", i, e), grime=.75); kn += list(drape(u, vs))
+    kn = np.array(kn); _, k = np.unique(np.round(kn / .02).astype(int), axis=0, return_index=True); P = kn[k]; o = np.array([(1, 0, 0), (0, 1, 0), (-1, 0, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]) * .0078; f = np.array([(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (1, 0, 5), (2, 1, 5), (3, 2, 5), (0, 3, 5)]); V = (P[:, None] + o).reshape(-1, 3); F = (f[None] + np.arange(len(P))[:, None, None] * 6).reshape(-1, 3); b.add(V, F, V[F][..., [0, 2]] * 8, [0, 0, .7, .4], ROPE)
+    for s in (-1, 1):
+        ue = np.linspace(-U / 2, U / 2, 70); e = drape(ue, np.full(70, s * vs[-1])); tube(b, e, .0075, ROPE, 7, key_seed(seed, "hem", s), grime=.6)
+        for q in np.linspace(3, 66, 10).astype(int): d = unit(e[q + 1] - e[q - 1]); lathe(b, [(0, 0), (.022, 0), (.030, .012), (.031, .055), (.022, .068), (0, .068)], e[q] - d * .034, d, 12, BLEACH, key_seed(seed, "cork", s, q), closed=False, grime=.9)
+    rl = np.linspace(0, 2 * math.pi, 40, endpoint=False); beam(b, (X, -.44, 1.05), (X, .44, 1.05), .055, .09, TIMBER, **K("tie3")); rod(b, (X + .02, .20, 1.075), (X + .16, .20, 1.09), .013, TIMBER, 5, 8)
+    for k in range(5): tube(b, np.stack([X + .070 + .016 * (k % 3) + 0 * rl, .20 + (.080 + .006 * k) * np.cos(rl), 1.087 + .013 - (.16 + .010 * k) + (.16 + .010 * k) * np.sin(rl)], 1), .0095, ROPE, 7, key_seed(seed, "coil", k), closed=True)   # spare line on a peg
+    b.paint(lambda V, C: C + np.stack([.2 * sstep(.15, 0, V[:, 2]), .3 * sstep(.35, 0, V[:, 2]) * (V[:, 2] > .02), .2 * sstep(.3, 0, V[:, 2]), 0 * V[:, 0]], 1))
+    return dict(buf=b, hulls=[[(sx * X + e, s * y, z) for e in (-.06, .06) for y, z in ((.84, 0), (.70, 0), (.02, RZ - .1), (.14, RZ - .1))] for sx in (-1, 1) for s in (-1, 1)] + [box_hull(-1.42, 1.42, -.17, .17, 1.05, 2.0), [(x, y, z) for x in (-X - .22, X + .22) for y, z in ((-.78, RZ - .33), (.78, RZ - .33), (0, RZ + .10), (0, RZ - .1))]], module=(4, 0, 0), tiles=(), pivot="centre of the rack, z = 0 at grade; ridge along X", view=dict(az=-66, eye=1.65, ground_z=0, fill=1.12), close=dict(at=(.75, -.15, 1.35), az=-70, pitch=8, dist=1.5), notes="Diamond net with real openings (knots 115 mm apart), knots and cork line. The net is static: cloth would need its own mesh. Net collision is one box so characters do not snag.")
+
+# ------------------------------------------------------------------ 092
+def gear(b, c, N, m, face, seed, phase=0., spokes=0, bore=.03, hub=.055):
+    """Spur gear on an X axis. Pitch radius = m N / 2; phase = angle of a tooth centre measured in the YZ plane from +Y."""
+    Rp = m * N / 2; Ra, Rf = Rp + m, Rp - 1.2 * m
+    def rfn(th, rr): q = np.abs(((th - phase) * N / (2 * np.pi) + .5) % 1 - .5) * 2; h = np.clip((.62 - q) / .24, 0, 1); return np.where(rr > Rf - 1e-6, Rf + (Ra - Rf) * h, rr)
+    g = Buf(); ri = Rf - 2.4 * m if spokes else bore; lathe(g, [(ri, 0), (Ra, 0), (Ra, face), (ri, face)], n=N * 8, seed=seed, rfn=rfn, grime=.8)
+    if spokes:
+        lathe(g, [(bore * .6, -.012), (hub, -.012), (hub, face + .012), (bore * .6, face + .012)], n=24, seed=seed + 1, grime=.7)
+        for a in np.arange(spokes) * 2 * math.pi / spokes + .2: d = np.array([math.cos(a), math.sin(a), 0]); t = np.array([-d[1], d[0], 0]); p0, p1 = hub * .8, ri + .4 * m; prism(g, np.array([(p0, -.026), (p1, -.017), (p1, .017), (p0, .026)]), (np.array([0, 0, face * .75]), np.stack([d, t, (0, 0, 1)], 1)), face * .5, IRON, seed + 2, grime=.6)
+    return b.merge(g.xform(np.stack([(0, 1, 0), (0, 0, 1), (1, 0, 0)], 1).astype(float), np.array(c, float) - (face / 2, 0, 0)))
+
+def cargo_winch(seed):
+    b = Buf(); K = lambda *k: dict(seed=key_seed(seed, *k), **{**T_, "step": (.09, .04, .04), "r": .011, "chips": .011}); D, C = np.array([.10, .56]), np.array([-.16, .872]); XF, XG = .44, .335
+    for s in (-1, 1):
+        x = s * XF; beam(b, (x, -.56, .08), (x, .56, .08), .13, .16, TIMBER, **K("sill", s)); beam(b, (x, -.43, .15), (x, -.215, .985), .10, .12, TIMBER, up=(1, 0, 0), **K("l1", s)); beam(b, (x, .45, .15), (x, -.105, .985), .10, .12, TIMBER, up=(1, 0, 0), **K("l2", s)); beam(b, (x, -.30, .445), (x, .30, .445), .085, .11, TIMBER, **K("mid", s)); block(b, (.24, .13, .05), (x, -.16, 1.005), rot("z", math.pi / 2), TIMBER, key_seed(seed, "hd", s), r=.010, step=.04, amp=.002, chips=.010, grime=.8)
+        for (y, z), rs, low in ((D, .034, True), (C, .026, False)):           # bearings
+            lathe(b, [(.017, 0), (rs + .020, 0), (rs + .020, .115), (.017, .115)], (x - .0575, y, z), (1, 0, 0), 22, IRON, 3, grime=.8)
+            if low: lobox(b, (.10, .19, .016), (x, y, z - rs - .022), X3, IRON, 4, .0005, .8); [bolt(b, (x, y + e, z - rs - .014), (0, 0, 1), .012) for e in (-.078, .078)]
+            else: lobox(b, (.012, .21, .115), (x + s * .056, y, z), X3, IRON, 4, .0005, .8); [bolt(b, (x + s * .062, y + e, z + q), (s, 0, 0), .010) for e in (-.085, .085) for q in (-.04, .04)]
+        for y in (-.50, .50): bolt(b, (x, y, .160), (0, 0, 1), .020)
+        for y in (-.37, .36): bolt(b, (x + s * .05, y, .30), (s, 0, 0), .014)
+    for y in (-.47, .47): beam(b, (-XF + .066, y, .085), (XF - .066, y, .085), .11, .12, TIMBER, **K("x", y))
+    rod(b, (-.53, *D), (.53, *D), .024, IRON, 6, 14, grime=.4); rod(b, (-.60, *C), (.60, *C), .0172, IRON, 7, 14, grime=.4)
+    lathe(b, [(0, 0), (.098, 0), (.098, .505), (0, .505)], (-.265, *D), (1, 0, 0), 96, TIMBER, 8, closed=False, along=True, rfn=lambda th, rr: rr - .005 * (np.abs((th * 12 / (2 * np.pi)) % 1 - .5) > .45) * (rr > .05), grime=.9)
+    for x, pr in ((-.283, [(.022, 0), (.196, 0), (.200, .005), (.200, .019), (.196, .024), (.120, .024), (.105, .034), (.022, .034)]), (.240, [(.022, -.010), (.105, -.010), (.120, 0), (.196, 0), (.200, .005), (.200, .019), (.196, .024), (.022, .024)])): lathe(b, pr, (x, *D), (1, 0, 0), 48, IRON, 9, grime=.6)
+    tw = 17; a = np.linspace(0, 2 * math.pi * tw, tw * 22); rr = .098 + .0128; H = np.stack([-.232 + a / 6.2832 * .0258, D[0] + rr * np.cos(a - 1.2), D[1] + rr * np.sin(a - 1.2)], 1); i = len(H) - 1
+    while abs(((a[i] - 1.2) % (2 * math.pi)) - math.pi * 1.5) > .16: i -= 1
+    H = H[:i + 1]; e = H[-1]; hx = e[0] + .01; lead = [e + (.003, .05, .001), (hx, .24, .400), (hx, .36, .325), (hx, .47, .262), (hx, .55, .205), (hx, .60, .13), (hx, .625, .058)]; tube(b, np.vstack([H, lead]), .0125, ROPE, 8, seed + 3, grime=.7)
+    lathe(b, [(.017, 0), (.034, .006), (.034, .018), (.017, .024)], (hx, .458, .270), (0, .86, -.5), 20, IRON, 10); lobox(b, (.09, .03, .11), (hx, .475, .190), X3, IRON, 10, .0006, .8); loop(b, (hx, .628, .043), .020, .006, (1, 0, 0), IRON, 11, 20, 8); tube(b, [(hx, .632, .022), (hx, .66, .016), (hx, .705, .014), (hx, .745, .022), (hx, .762, .046), (hx, .748, .068), (hx, .722, .070)], [.010, .011, .013, .013, .011, .008, .004], IRON, 10, 12, grime=.4)
+    m = .0125; aa = math.atan2(C[1] - D[1], C[0] - D[0]); gear(b, (XG, *D), 52, m, .050, 13, aa, 6); gear(b, (XG, *C), 13, m, .062, 14, aa + math.pi + math.pi / 13, 0, .016)
+    XR = -.352; Nr, Rr = 20, .120; g = Buf(); lathe(g, [(.022, 0), (Rr, 0), (Rr, .026), (.022, .026)], n=Nr * 10, seed=15, rfn=lambda th, r_: np.where(r_ > .09, Rr - .021 * ((th * Nr / (2 * np.pi)) % 1), r_), grime=.7); b.merge(g.xform(np.stack([(0, 1, 0), (0, 0, 1), (1, 0, 0)], 1).astype(float), (XR - .013, *D)))
+    at = 2 * math.pi * 5 / Nr; tip = D + (Rr - .017) * np.array([math.cos(at + .03), math.sin(at + .03)]); pv = np.array([-.045, .800]); Lp = np.linalg.norm(tip - pv); d = (tip - pv) / Lp; nrm = np.array([-d[1], d[0]]); q = np.array([pv + nrm * .016 - d * .012, pv - nrm * .016 - d * .012, pv + d * Lp * .8 - nrm * .011, tip - nrm * .002, tip + nrm * .010, pv + d * Lp * .75 + nrm * .013]); prism(b, q if poly_area(q) > 0 else q[::-1], frame((XR + .011, 0, 0), (1, 0, 0)), .022, IRON, 16, grime=.4); rod(b, (-XF + .03, *pv), (XR + .024, *pv), .010, IRON, 17, 10); bolt(b, (XR + .022, *pv), (1, 0, 0), .010)
+    # gear guard: one rolled sheet over both wheels, on two straps
+    R1, R2, dist = .352, .108, .406; ph = math.acos((R1 - R2) / dist); P = np.array([D + R1 * np.array([math.cos(t), math.sin(t)]) for t in np.linspace(math.radians(-42), aa - ph, 26)] + [C + R2 * np.array([math.cos(t), math.sin(t)]) for t in np.linspace(aa - ph + .02, aa + ph, 16)]); gx = np.linspace(XG - .048, XG + .048, 4); slab_grid(b, np.array([[(x, y, z) for x in gx] for y, z in P]), .003, IRON, 18, grime=.45)
+    for x in (XG - .048, XG + .048): tube(b, np.c_[0 * P[:, 0] + x, P], .0045, IRON, 6, 19, grime=.3)
+    for t in (math.radians(-36), math.radians(38)): p = D + (R1 - .004) * np.array([math.cos(t), math.sin(t)]); yl = float(np.interp(p[1], [.15, .985], [.45, -.105])); beam(b, (XF - .054, yl, p[1]), (XF - .054, p[0] + .01, p[1]), .030, .006, IRON, 20, up=(1, 0, 0), r=.0015, step=.1, amp=.0004, grime=.6)
+    for s, t in ((-1, math.radians(205)), (1, math.radians(25))):              # cranks a half turn apart
+        x = s * .585; d = np.array([0, math.cos(t), math.sin(t)]); c0 = np.array([x, *C]); tube(b, [c0 - d * .035, c0, c0 + d * .12 + (s * .012, 0, 0), c0 + d * .33 + (s * .040, 0, 0)], [.016, .021, .015, .015], IRON, 10, 22, grime=.35); lathe(b, [(0, 0), (.034, 0), (.034, .034), (0, .034)], (x - s * .017, *C), (s, 0, 0), 16, IRON, 23, closed=False, grime=.5); h = c0 + d * .33 + (s * .040, 0, 0); rod(b, h - (s * .018, 0, 0), h + (s * .27, 0, 0), .009, IRON, 24, 10); turned(b, [(0, 0), (.015, 0), (.020, .03), (.0225, .11), (.019, .19), (.021, .215), (.012, .225), (0, .225)], 25, n=18, checks=1, mat=BLEACH, amp=.0008, O=h + (s * .030, 0, 0), axis=(s, 0, 0), dens=.03, depth=.002, grime=.8)
+    b.paint(lambda V, C_: C_ + np.stack([0 * V[:, 0], .2 * sstep(.12, 0, V[:, 2]), .25 * sstep(.2, 0, V[:, 2]), 0 * V[:, 0]], 1))
+    return dict(buf=b, hulls=[box_hull(-.52, .52, -.57, .57, 0, .17), [(x, y, z) for x in (-.51, .51) for y, z in ((-.46, .17), (.50, .17), (-.24, 1.03), (.10, 1.03), (.46, .56))]], module=None, sharp=38., pivot="centre of the base, z = 0 at grade; the rope leaves toward +Y", view=dict(az=-48, eye=1.5, ground_z=0, fill=.60), close=dict(at=(.12, -.05, .70), az=-42, pitch=24, dist=1.35), notes="52:13 gear pair with one tooth size and the teeth meshed, 20 tooth ratchet with the pawl seated, guard over both wheels, cranks 0.33 m at 0.87 m height. One static mesh: drum, gears and cranks are not separate parts yet.")
+
+# ------------------------------------------------------------------ 093
+def angle_in(b, p0, p1, d1, d2, leg, t, seed, grime=.5):
+    """Angle iron whose legs point along d1 and d2 from the heel line."""
+    p0, p1 = np.asarray(p0, float), np.asarray(p1, float); return lbar(b, p0, p1, leg, t, d1, seed, IRON, grime) if np.cross(d1, p1 - p0) @ np.asarray(d2, float) > 0 else lbar(b, p1, p0, leg, t, d1, seed, IRON, grime)
+
+def box_truss(b, C, seed, chord=.09, ct=.010, brace=.05, bt=.006, cross=(), sides=(0, 1, 2, 3), plates=True):
+    """Riveted four-chord lattice. C[i, k] = corner k (counter-clockwise seen from the far end) at station i. Bays listed in `cross` get X bracing."""
+    C = np.asarray(C, float); ns = len(C); ax = unit(C[-1].mean(0) - C[0].mean(0)); mid = C[ns // 2]
+    for k in range(4): angle_in(b, C[0, k], C[-1, k], unit(mid[(k + 1) % 4] - mid[k]), unit(mid[k - 1] - mid[k]), chord, ct, key_seed(seed, "c", k), .4)
+    R, RN = [], []
+    for k in range(4):
+        k1 = (k + 1) % 4; n = np.cross(mid[k1] - mid[k], ax); n = unit(n if n @ (mid[k] - mid.mean(0)) > 0 else -n)
+        for i in range(ns):
+            e = C[i, k1] - C[i, k]; L = np.linalg.norm(e); e /= L; a = np.cross(n, e); a = a if a @ ax > 0 else -a
+            if k in sides: angle_in(b, C[i, k] + e * .012 - n * (ct + .001), C[i, k1] - e * .012 - n * (ct + .001), a if i < ns - 1 else -a, -n, brace, bt, key_seed(seed, "h", k, i))
+            if plates:
+                for c, s in ((C[i, k], 1), (C[i, k1], -1)):
+                    w, h = min(.17, L * .46), .20; o = c + e * s * (w / 2 + .004) + n * .0005; o = o + a * (h * .5 - .02 if i == 0 else -(h * .5 - .02) if i == ns - 1 else 0); pl = [o - e * w / 2 - a * h / 2, o + e * w / 2 - a * h / 2, o + e * w / 2 + a * h / 2, o - e * w / 2 + a * h / 2]; plate(b, [q + n * .008 for q in pl], n, .008, IRON, key_seed(seed, "g", k, i, s), .7)
+                    for u, v in ((-.32, -.34), (-.32, 0), (-.32, .34), (.30, -.25), (.30, .25)): R.append(o + e * s * u * w + a * v * h + n * .0085); RN.append(n)
+        if k in sides:
+            for i in range(ns - 1):
+                for m in range(2 if i in cross else 1):
+                    f = (i + k + m) % 2; p, q = (C[i, k], C[i + 1, k1]) if f else (C[i, k1], C[i + 1, k]); d = unit(q - p); sh = n * .0095 if m == 0 else -n * (ct + brace * .12 + .008); angle_in(b, p + d * .05 + sh, q - d * .05 + sh, np.cross(n, d), n if m == 0 else -n, brace, bt, key_seed(seed, "d", k, i, m)); R += [p + d * .085 + sh + n * (bt + .001) + np.cross(n, d) * brace * .55, q - d * .085 + sh + n * (bt + .001) + np.cross(n, d) * brace * .55] if m == 0 else []; RN += [n, n] if m == 0 else []
+    return nails(b, R, RN, .013, seed)
+
+def crane_frame(seed):
+    b = Buf(); zs = np.array([.30, 1.45, 2.50, 3.45, 4.30, 5.05, 5.72, 6.32]); hw = lambda z: .80 - .50 * (z - .30) / 6.02; mast = np.array([[(sx * hw(z), sy * hw(z), z) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for z in zs]); box_truss(b, mast, key_seed(seed, "m"), .10, .011, .055, .007, cross=(0, 1))
+    for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+        x, y = sx * .80, sy * .80; block(b, (.62, .62, .27), (x, y, .135), mat=LIME, seed=key_seed(seed, "ft", sx, sy), r=.024, step=.055, amp=.006, chips=.022, moss=.3, grime=.6, wet=.1); lobox(b, (.40, .40, .020), (x - sx * .03, y - sy * .03, .280), X3, IRON, 3, .0006, .8); [bolt(b, (x - sx * .03 + e * .155, y - sy * .03 + f * .155, .290), (0, 0, 1), .020, 4) for e in (-1, 1) for f in (-1, 1)]
+    A = np.array([0, 0, 7.92]); ap = lambda c: c + (A - c) * .985
+    for k in range(4): c = mast[-1, k]; i = np.array([-np.sign(c[0]), 0, 0]); j = np.array([0, -np.sign(c[1]), 0]); angle_in(b, c, ap(c) + (c - (0, 0, c[2])) * .10, i, j, .075, .009, key_seed(seed, "kp", k))
+    zk = 7.0; q = [mast[-1, k] + (A - mast[-1, k]) * (zk - 6.32) / (A[2] - 6.32) for k in range(4)]; [angle_in(b, q[k] * (1, 1, 1), q[(k + 1) % 4], (0, 0, 1), unit(-(q[k] + q[(k + 1) % 4]) * (1, 1, 0)), .045, .006, k) for k in range(4)]; lobox(b, (.24, .20, .022), A - (0, 0, .02), X3, IRON, 5, .0006, .7); lobox(b, (.30, .022, .20), A + (0, 0, .06), X3, IRON, 5, .0006, .7)
+    tip = np.array([4.95, 0, 7.42]); n = 8; t = 1 - (1 - np.linspace(0, 1, n)) ** 1.15; r0 = [np.array([hw(5.05) + .02, -.40, 5.05]), np.array([hw(5.05) + .02, .40, 5.05]), np.array([hw(6.32) + .02, .29, 6.30]), np.array([hw(6.32) + .02, -.29, 6.30])]; r1 = [tip + (0, -.09, -.12), tip + (0, .09, -.12), tip + (-.06, .09, .12), tip + (-.06, -.09, .12)]
+    jib = np.array([[a + (c - a) * u for a, c in zip(r0, r1)] for u in t]); box_truss(b, jib, key_seed(seed, "j"), .075, .009, .042, .006, cross=(), sides=(0, 1, 2, 3))
+    for s in (-1, 1): plate(b, [tip + q + (0, s * .105, 0) for q in ((-.20, 0, -.16), (.17, 0, -.13), (.22, 0, .03), (.12, 0, .16), (-.20, 0, .16))], (0, s, 0), .012, IRON, 6, .6); bolt(b, tip + (.06, s * .105, 0), (0, s, 0), .028); nails(b, [tip + (x, s * .106, z) for x, z in ((-.15, -.11), (-.15, .11), (-.05, -.11), (-.05, .12), (.13, -.08), (.12, .09))], (0, s, 0), .014, 7)
+    def sheave(c, R): g = Buf(); lathe(g, [(.02, -.022), (.045, -.028), (.045, -.012), (R - .05, -.010), (R - .035, -.028), (R, -.030), (R, -.022), (R - .024, 0), (R, .022), (R, .030), (R - .035, .028), (R - .05, .010), (.045, .012), (.045, .028), (.02, .022)], c, (0, 1, 0), 40, IRON, 8, grime=.6); rod(g, np.array(c) - (0, .10, 0), np.array(c) + (0, .10, 0), .021, IRON, 9, 12); b.merge(g)
+    hd = tip + (.06, 0, 0); sheave(hd, .165); top = A + (0, 0, -.30) + (.10, 0, 0); sheave(top, .13)
+    for s in (-1, 1): plate(b, [top + q + (0, s * .055, 0) for q in ((-.06, 0, -.07), (.07, 0, -.07), (.05, 0, .30), (-.10, 0, .30))], (0, s, 0), .010, IRON, 10, .7)
+    rs = .165 - .012; a = np.linspace(math.radians(115), math.radians(0), 14); fall = [hd + (rs * math.cos(q), 0, rs * math.sin(q)) for q in a]; hx, hz = hd[0] + rs, 4.72; a2 = np.linspace(math.radians(195), math.radians(68), 14); back = [top + ((.13 - .012) * math.cos(q), 0, (.13 - .012) * math.sin(q)) for q in a2]; tube(b, np.vstack([[(top[0] - .118, 0, 1.12), (top[0] - .119, 0, 3.0), (top[0] - .119, 0, 5.4)], back, fall, [(hx, 0, 6.5), (hx, 0, 5.6), (hx, 0, hz)]]), .0135, ROPE, 9, 11, grime=.6)
+    # swivel and hook
+    turned(b, [(0, 0), (.040, 0), (.075, .03), (.085, .10), (.070, .19), (.030, .23), (0, .23)], 12, n=26, checks=0, mat=IRON, amp=.001, O=(hx, 0, hz - .22), dens=.04, depth=0, grime=.5, spline=True); hk = [(0, 0, 0), (0, 0, -.06), (.01, 0, -.11), (.052, 0, -.150), (.080, 0, -.205), (.066, 0, -.262), (.010, 0, -.292), (-.050, 0, -.270), (-.078, 0, -.222), (-.076, 0, -.190)]; tube(b, np.array(hk) + (hx, 0, hz - .21), [.017, .017, .019, .023, .026, .027, .026, .021, .014, .006], IRON, 12, 13, grime=.4)
+    xb = top[0] - .118; th = np.arange(16) * math.pi / 8                       # fall made fast on a belaying pin inside the mast
+    beam(b, (xb, -.76, 1.40), (xb, .76, 1.40), .09, .12, TIMBER, key_seed(seed, "bel"), step=(.12, .04, .04), r=.010, amp=.002, chips=.010, grime=.9); rod(b, (xb, -.02, 1.26), (xb, -.02, 1.60), .016, IRON, 14, 10)
+    for k in range(3): tube(b, np.stack([xb + .070 * np.cos(th), .04 * (k - 1) + .012 * np.sin(th), 1.40 + .090 * np.sin(th)], 1), .0135, ROPE, 8, k, closed=True, grime=.6)
+    for s in (-1, 1):                                                         # tie rods to the jib head, stays to the anchor stones
+        for p, q in ((A + (.10, s * .014, .09), tip + (-.10, s * .10, .13)), (A + (-.10, s * .014, .09), np.array([-2.75, s * 1.55, .42]))):
+            d = unit(q - p); L = np.linalg.norm(q - p); rod(b, p, q, .014, IRON, 15, 10, grime=.45); m = p + d * L * .5; rod(b, m - d * .15, m + d * .15, .024, IRON, 16, 8, grime=.6); [loop(b, e, .032, .012, unit(np.cross(d, (0, 0, 1))), IRON, 17, 16, 7) for e in (p, q)]
+        x, y = -2.80, s * 1.58; block(b, (.80, .70, .56), (x, y, .19), rot("z", s * .06), LIME, key_seed(seed, "an", s), r=.035, step=.06, amp=.010, freq=5, chips=.03, moss=.4, grime=.6, wet=.1); lobox(b, (.24, .16, .016), (x + .02, y, .475), X3, IRON, 18, .0006, .8); loop(b, (x + .05, y - s * .03, .47), .045, .016, (0, 1, 0), IRON, 19, 20, 8); [bolt(b, (x + .02 + e * .09, y + f * .05, .483), (0, 0, 1), .014) for e in (-1, 1) for f in (-1, 1)]
+    b.paint(streaks([(sx * hw(z), sy * hw(z), z, .6, .07) for z in zs[1:5] for sx in (-1, 1) for sy in (-1, 1)] + [(sx * .8, sy * .8, .27, .3, .12) for sx in (-1, 1) for sy in (-1, 1)])); b.paint(lambda V, C: C + np.stack([.15 * sstep(.4, 0, V[:, 2]), .25 * sstep(.35, 0, V[:, 2]), .2 * sstep(1., 0, V[:, 2]), 0 * V[:, 0]], 1))
+    hu = [[(sx * hw(z), sy * hw(z), z) for z in (za, zb) for sx in (-1, 1) for sy in (-1, 1)] for za, zb in ((.0, 3.2), (3.2, 6.32))]; hu += [[tuple(p) for i in (0, -1) for p in jib[i]], [(-3.2, s * 1.58 - .36, z) for s in (1,) for z in (0, .48)] + [(-2.4, s * 1.58 + e, z) for s in (1,) for e in (-.36, .36) for z in (0, .48)] + [(-3.2, 1.94, z) for z in (0, .48)], box_hull(-3.2, -2.4, -1.94, -1.22, 0, .48)]
+    return dict(buf=b, hulls=hu, module=None, pivot="centre of the mast base, z = 0 on the quay; jib over the water on +X", connections=[("winch", (-1.6, 0, 0), (-1, 0, 0)), ("hook", (round(hx, 3), 0, round(hz - .5, 3)), (0, 0, -1))], view=dict(az=-72, eye=1.7, ground_z=0, fill=1.02), close=dict(at=(.25, -.35, 5.4), az=-58, pitch=2, dist=2.6), lod="Nanite on; thin bars alias at distance, check a far proxy in Unreal",
+        notes="Angle-iron lattice with gusset plates and rivets, 8.0 m to the head of the king post, hook reach 5.2 m from the mast. The lower mast collides as a solid, so nobody walks through the legs. Fixed jib: slewing would need a separate turntable mesh. Pair with winch 0092 behind the mast.")
+
+# ------------------------------------------------------------------ 094
+def storage_shed(seed):
+    b = Buf(); K = lambda *k: dict(seed=key_seed(seed, *k), **{**T_, "step": (.16, .06, .06)}); X0, X1, Y0, Y1, EV, RG = .12, 3.88, .12, 3.88, 2.42, 4.06; tn = (RG - EV) / 2.; zr = lambda x: EV + tn * (2 - abs(x - 2.)); ZF = .06
+    # stone sill wall, broken at the door
+    for p0, p1, k in (((X0 - .08, Y0, .30), (1.12, Y0, .30), 0), ((2.88, Y0, .30), (X1 + .08, Y0, .30), 1), ((X0 - .08, Y1, .30), (X1 + .08, Y1, .30), 2), ((X0, Y0 + .12, .30), (X0, Y1 - .12, .30), 3), ((X1, Y0 + .12, .30), (X1, Y1 - .12, .30), 4)): ledge(b, p0, p1, .26, .18, key_seed(seed, "sl", k), .42, .78, moss=.3, grime=.6); ledge(b, np.add(p0, (0, 0, -.18)), np.add(p1, (0, 0, -.18)), .28, .34, key_seed(seed, "sm", k), .42, .78, moss=.45, grime=.7)
+    block(b, (1.74, .40, .16), (2., Y0 - .02, -.02), mat=LIME, seed=seed + 2, r=.016, step=.05, amp=.004, chips=.014, grime=.6, wet=.1)          # threshold
+    y = Y0 + .14
+    for i, w in enumerate(split_len(Y1 - Y0 - .28, .17, .24, np.random.default_rng(seed))): block(b, (X1 - X0 - .26, w - .008, .04), (2., y + w / 2, ZF - .02), mat=TIMBER, seed=key_seed(seed, "fl", i), r=.005, step=(.2, .06, .04), amp=.002, chips=.006, grime=.9); y += w
+    P = .15; Z0 = .30                                                         # frame
+    for x in (X0 + .02, X1 - .02):
+        for yy in (Y0 + .05, 2., Y1 - .05): beam(b, (x, yy, Z0), (x, yy, EV - .12), P, P, TIMBER, **K("po", x, yy))
+        beam(b, (x, Y0 - .02, EV - .05), (x, Y1 + .02, EV - .05), P, .15, TIMBER, **K("pl", x)); s = 1 if x < 2 else -1
+        for yy in (.12 + .14, Y1 - .14): d = .62 if yy < 2 else -.62; beam(b, (x, yy, EV - .75), (x, yy + d, EV - .13), .09, .11, TIMBER, **K("br", x, yy))
+    for yy in (Y0 + .05, 2., Y1 - .05):
+        beam(b, (X0, yy, EV + .09), (X1, yy, EV + .09), .13, .15, TIMBER, **K("tb", yy)); beam(b, (2., yy, EV + .17), (2., yy, RG - .16), .12, .12, TIMBER, **K("kg", yy)); [beam(b, (2. + s * .06, yy, EV + .22), (2. + s * .86, yy, zr(2.86) - .15), .08, .10, TIMBER, **K("st", yy, s)) for s in (-1, 1)]
+    for x in (1.05, 2.95): beam(b, (x, Y0 + .05, .0), (x, Y0 + .05, EV + .02), .15, .15, TIMBER, **K("dj", x))
+    beam(b, (.98, Y0 + .05, 2.19), (3.02, Y0 + .05, 2.19), .15, .15, TIMBER, **K("dl"))
+    sl = lambda x: tn if x < 2 else -tn; th = .024; yf = Y0 - .040; yb = Y1 + .040; top = lambda x: zr(x) - .075
+    def gable(yw, x0, x1, z0, z1, k): boards(b, (x0, yw, 0), (x1, yw, 0), None, 3., key_seed(seed, "gb", yw, k), zlo=lambda s: z0, zhi=(lambda s: top(x0 + s)) if z1 is None else (lambda s: z1), rake=(lambda s: sl(x0 + s)) if z1 is None else None, grime=.55)
+    for q in ((X0 - .04, 1.125, .30, None, 0), (1.125, 1.62, 2.115, None, 1), (1.62, 2., 2.115, 2.74, 2), (2., 2.38, 2.115, 2.74, 3), (1.62, 2., 3.40, None, 4), (2., 2.38, 3.40, None, 5), (2.38, 2.875, 2.115, None, 6), (2.875, X1 + .04, .30, None, 7)): gable(yf, *q)
+    for q in ((X0 - .04, 1.40, .30, None, 0), (1.40, 2., .30, 1.10, 1), (2., 2.60, .30, 1.10, 2), (1.40, 2., 1.86, None, 3), (2., 2.60, 1.86, None, 4), (2.60, X1 + .04, .30, None, 5)): gable(yb, *q)
+    for x in (X0 - .055, X1 + .055): boards(b, (x, Y0 - .03, 0), (x, Y1 + .03, 0), None, 3., key_seed(seed, "sd", x), zlo=lambda s: .30, zhi=lambda s: EV - .02, grime=.55)
+    for s in (-1, 1): beam(b, (2. + s * .925, yf - .024, .10), (2. + s * .925, yf - .024, 2.16), .15, .028, PAINT, key_seed(seed, "ar", s), up=(0, 1, 0), step=(.2, .05, .03), r=.005, amp=.002, chips=.007, grime=.4)
+    beam(b, (.94, yf - .026, 2.20), (3.06, yf - .026, 2.20), .030, .17, PAINT, key_seed(seed, "ah"), step=(.2, .05, .03), r=.005, amp=.002, chips=.007, grime=.4)
+    for yy, z0, z1, x0, x1, sg in ((yf, 2.74, 3.40, 1.62, 2.38, -1), (yb, 1.10, 1.86, 1.40, 2.60, 1)):     # hatch and window casings
+        for z in (z0 - .035, z1 + .035): beam(b, (x0 - .08, yy + sg * .024, z), (x1 + .08, yy + sg * .024, z), .028, .09, PAINT, key_seed(seed, "cs", z), step=(.2, .05, .03), r=.004, amp=.0015, chips=.006, grime=.4)
+        for x in (x0 - .035, x1 + .035): beam(b, (x, yy + sg * .024, z0), (x, yy + sg * .024, z1), .09, .028, PAINT, key_seed(seed, "cv", x, yy), up=(0, 1, 0), step=(.2, .05, .03), r=.004, amp=.0015, chips=.006, grime=.4)
+    for k in range(5): z = 1.17 + k * .155; beam(b, (1.41, yb, z), (2.59, yb, z), .13, .016, BLEACH, key_seed(seed, "lv", k), up=(0, -.55, .84), step=(.2, .05, .03), r=.003, amp=.0012, grime=.6)
+    def leaf(hinge, w, h, z0, ang, sg, tag, face=PAINT):                       # boarded leaf, closed along +X * sg from the hinge, swung outwards by ang
+        g = Buf(); boards(g, (.006, 0, 0), (w - .006, 0, 0), None, h, key_seed(seed, tag), mat=face, w=(.12, .17), t=.028, grime=.4)
+        for z in (.18 * h ** .5, h - .18 * h ** .5): beam(g, (.03, .029, z), (w - .03, .029, z), .030, .13, TIMBER, key_seed(seed, tag, "l", z), step=(.16, .04, .03), r=.005, amp=.0016, grime=.8); lobox(g, (w * .72, .006, .045), (w * .36, -.018, z), X3, IRON, 3, .0006, .7); nails(g, [(w * q, -.021, z) for q in (.08, .26, .44, .64)], (0, -1, 0), .010, 4); rod(g, (0, -.018, z - .035), (0, -.018, z + .035), .014, IRON, 5, 10)
+        p0, p1 = np.array([.07, .029, .18 * h ** .5 + .08]), np.array([w - .07, .029, h - .18 * h ** .5 - .08]); beam(g, p0, p1, .028, .12, TIMBER, key_seed(seed, tag, "z"), step=(.16, .04, .03), r=.005, amp=.0016, grime=.8); g.xform(np.diag([sg, 1., 1.])); b.merge(g.xform(rot("z", -ang * sg), (*hinge, z0)))
+    leaf((1.14, yf - .045), .855, 1.98, .12, math.radians(158), 1, "dA"); leaf((2.86, yf - .045), .855, 1.98, .12, math.radians(112), -1, "dB"); leaf((1.62, yf - .055), .37, .64, 2.75, math.radians(150), 1, "hA"); leaf((2.38, yf - .055), .37, .64, 2.75, math.radians(128), -1, "hB")
+    beam(b, (2., 2.05, RG - .24), (2., -.92, RG - .24), .13, .17, TIMBER, **K("cat")); beam(b, (2., yf - .02, 3.10 + .50), (2., -.55, RG - .33), .08, .10, TIMBER, **K("cb")); loop(b, (2., -.80, RG - .385), .040, .012, (0, 1, 0), IRON, 6, 18, 8); w_ = np.array([2., -.80, RG - .53]); lathe(b, [(.012, -.020), (.065, -.022), (.070, -.016), (.052, 0), (.070, .016), (.065, .022), (.012, .020)], w_, (0, 1, 0), 24, IRON, 7); [plate(b, [w_ + (x, s * .032, z) for x, z in ((-.035, -.09), (.035, -.09), (.035, .10), (-.035, .10))], (0, s, 0), .008, IRON, 8) for s in (-1, 1)]; rod(b, w_ - (0, .045, 0), w_ + (0, .045, 0), .012, IRON, 9, 10); rod(b, w_ + (0, -.034, .092), w_ + (0, .034, .092), .010, IRON, 9, 8)
+    pit = math.atan(tn); cs, sn = math.cos(pit), math.sin(pit); SL = 2. / cs
+    for yy in np.linspace(Y0 + .05, Y1 - .05, 6):
+        for s in (-1, 1): beam(b, (2. + s * .03, yy, RG - .02), (2. + s * 1.985, yy, zr(2. + s * 1.985) - .005), .08, .11, TIMBER, **K("rf", yy, s))
+    OY0, OY1 = -.24, 4.; beam(b, (2., OY0 + .03, RG - .04), (2., OY1 - .01, RG - .04), .05, .18, TIMBER, **K("rb"))
+    for s in (-1, 1):
+        nq = 9; R = np.stack([(0, 1, 0), (s * cs, 0, -sn), (s * sn, 0, cs)], 1); R = R if np.linalg.det(R) > 0 else R * (-1, 1, 1)
+        for k in range(nq): q = (k + .5) / nq * SL; c = np.array([2. + s * q * cs, (OY0 + OY1) / 2, RG + .062 - q * sn]); block(b, (OY1 - OY0 - .01, SL / nq - .012, .022), c, R, TIMBER, key_seed(seed, "bt", s, k), r=.004, step=(.35, .1, .05), amp=.0015, grime=.9)
+        shakes(b, (2., OY0, RG + .075), (0, 1, 0), (s * cs, 0, -sn), OY1 - OY0, SL - .012, key_seed(seed, "sh", s), BLEACH, expo=.185, w=(.11, .20), moss=.35)
+        beam(b, (2. + s * .01, OY0 - .012, RG - .01), (2. + s * 1.985, OY0 - .012, zr(3.985) - .01), .030, .19, PAINT, key_seed(seed, "bg", s), step=(.2, .05, .03), r=.005, amp=.002, chips=.008, grime=.4); y = OY0 - .02
+        for l in split_len(OY1 - OY0 + .02, .45, .7, np.random.default_rng(5)): lobox(b, (l - .004, .19, .020), (2. + s * .075, y + l / 2, RG + .118), np.stack([(0, 1, 0), (-s * cs, 0, sn), (sn * s, 0, cs)], 1) if s > 0 else np.stack([(0, 1, 0), (-cs, 0, -sn), (-sn, 0, cs)], 1), TIMBER, key_seed(seed, "cp", s, y), .002, .8); y += l
+    b.paint(lambda V, C: C + np.stack([.25 * sstep(.35, 0, V[:, 2]), .35 * sstep(.45, .05, V[:, 2]), .30 * sstep(.9, .2, V[:, 2]), 0 * V[:, 0]], 1))
+    W = lambda x0, x1, y0, y1, z0, z1: box_hull(x0, x1, y0, y1, z0, z1); hulls = [W(0, 4, .0, 4., -.2, ZF), W(0, 1.125, .06, .24, 0, EV + .1), W(2.875, 4, .06, .24, 0, EV + .1), W(1.125, 2.875, .06, .24, 2.10, EV + .1), W(0, 4, 3.80, 3.96, 0, EV + .1), W(.02, .22, .1, 3.9, 0, EV), W(3.78, 3.98, .1, 3.9, 0, EV)] + [[(x, yy, z) for yy in (OY0, OY1) for x, z in ((2., RG + .1), (2., RG - .1), (2. + s * 2., EV + .1), (2. + s * 2., EV - .08))] for s in (-1, 1)]
+    return dict(buf=b, hulls=hulls, module=(4, 4, 0), tiles=(), pivot="front left corner of the 4 x 4 m plot, z = 0 at grade; gable and doors face the water on -Y", connections=[("left neighbour", (0, 2, 0), (-1, 0, 0)), ("right neighbour", (4, 2, 0), (1, 0, 0)), ("door", (2, 0, 0), (0, -1, 0))], view=dict(az=-66, eye=1.65, ground_z=0, fill=.98), close=dict(at=(1.3, 0, 1.9), az=-70, pitch=4, dist=3.2),
+        notes="Net shed with a real interior: doorway 1.75 m wide and 2.1 m high, loft hatch with a hoist beam, louvred rear window. Roof edges stop on the plot line, so sheds stand side by side every 4 m as a row of gables. Doors are modelled open in the same mesh. No loft floor.")
+
+# ------------------------------------------------------------------ 095
+def ferry_shelter(seed):
+    """Lee-side open shelter under an upturned clinker hull. Low sun comes from -Y / +X: louvres there, open side on +Y."""
+    b = Buf(); K = lambda *k: dict(seed=key_seed(seed, *k), **{**T_, "step": (.12, .05, .05)}); xa, xb = -2.30, 2.62; ZG = 2.42
+    Wd = lambda x: 1.30 * np.where(x < 0, 1 - .20 * (x / xa) ** 2, 1 - np.clip(x / xb, 0, 1) ** 3.6 * .985); Kz = lambda x: 3.26 - .02 * x - .12 * np.clip((x - 1.2) / 1.42, 0, 1) ** 2.2; Gz = lambda x: ZG + .05 * (x / 2.4) ** 2 - .10 * np.clip((x - .8) / 1.8, 0, 1) ** 2
+    def hull(x, t, off=0.): x, t = np.broadcast_arrays(np.asarray(x, float), np.asarray(t, float)); a = t * math.pi / 2; w, k, g = Wd(x), Kz(x), Gz(x); return np.stack([x, (w + off) * np.sin(a) ** .92, g + (k + off - g) * np.cos(a) ** .86], -1)
+    ns = 8; xs = np.linspace(xa, xb - .03, 34); tt = np.linspace(.035, 1, ns + 1)
+    for s in (-1, 1):
+        for i in range(ns):
+            t0, t1 = tt[i] - .006, tt[i + 1] + (.022 if i < ns - 1 else 0); m = 4; tv = np.linspace(t0, t1, m); G = np.array([hull(xs, tv[j], .030 * j / (m - 1)) for j in range(m)]).transpose(1, 0, 2) * (1, s, 1); slab_grid(b, G if s < 0 else G[:, ::-1], .017, BLEACH if i % 5 else TIMBER, key_seed(seed, "sk", s, i), moss=.25 if i < 3 else .1, grime=.6)
+            P = hull(np.linspace(xa + .06, xb - .35, 9), tv[-1] - .012, .040) * (1, s, 1); q = hull(np.linspace(xa + .06, xb - .35, 9), tv[-1] + .05 if tv[-1] < .95 else .999, .040) * (1, s, 1); nails(b, P + (0, 0, .004), (0, s * math.sin(tv[-1] * 1.5), math.cos(tv[-1] * 1.5)), .008, key_seed(seed, "nv", s, i), COPPER)
+    for x in (-2.0, -1.5, -1.0, -.5, 0, .5, 1.0, 1.5, 2.0): u = np.linspace(-.97, .97, 21); R = hull(x, np.abs(u), -.040) * np.stack([1 + 0 * u, np.sign(u), 1 + 0 * u], 1); tube(b, R, .024, TIMBER, 8, key_seed(seed, "rib", x), grime=.9)
+    kx = np.linspace(xa - .04, xb + .02, 13); [beam(b, (p, 0, float(Kz(p)) + .035), (q + .004, 0, float(Kz(q)) + .035), .075, .10, TIMBER, key_seed(seed, "kl", p), step=(.14, .04, .04), r=.010, amp=.002, chips=.008, grime=.8) for p, q in zip(kx[:-1], kx[1:])]; st = np.array([(xb + .0, float(Kz(xb)) + .06), (xb + .075, float(Kz(xb)) - .16), (xb + .10, 2.68), (xb + .07, 2.42), (xb - .02, 2.27)]); [beam(b, (p[0], 0, p[1]), (q[0], 0, q[1]), .08, .09, TIMBER, key_seed(seed, "stem", p[1]), up=(1, 0, 0), step=(.1, .04, .04), r=.010, amp=.002, grime=.8) for p, q in zip(st[:-1], st[1:])]
+    sk = np.stack([np.linspace(xa + .25, xa + .95, 6), 0 * np.arange(6), 0 * np.arange(6)], 1); slab_grid(b, np.array([[(x, 0, float(Kz(x)) + .07 + z * np.interp(x, [xa + .25, xa + .95], [.22, .03])) for z in (0, 1)] for x in sk[:, 0]]), .035, TIMBER, 5, grime=.8)
+    tr = [(y, z) for _, y, z in hull(xa + .02, np.linspace(.0, 1, 12), -.01)]; pts = np.array([(-y, z) for y, z in tr[::-1][:-1]] + tr); us = np.arange(-1.02, 1.03, .17)
+    for k, (p, q) in enumerate(zip(us[:-1], us[1:])): m = (p + q) / 2; zt = float(np.interp(abs(m), [y for y, _ in tr], [z for _, z in tr])); zt > ZG + .10 and beam(b, (xa + .015, m, ZG - .03), (xa + .015, m, zt - .01), .026, .163, PAINT, key_seed(seed, "tr", k), up=(0, 1, 0), step=(.2, .02, .05), r=.004, amp=.0015, chips=.006, grime=.4)
+    # posts, plates, floor
+    F = .10; PX, PY = (-2.02, -.60, .82, 1.92), (-1.02, 1.02); px = lambda x, y: (x, math.copysign(min(abs(y), float(Wd(x)) - .11), y))
+    for x in PX:
+        for y in PY: X_, Y_ = px(x, y); beam(b, (X_, Y_, F - .02), (X_, Y_, float(Gz(x)) - .045), .13, .13, TIMBER, **K("po", x, y)); block(b, (.26, .26, .16), (X_, Y_, .045), mat=LIME, seed=key_seed(seed, "pd", x, y), r=.014, step=.045, amp=.004, chips=.012, moss=.3, grime=.6) if y > 0 else None
+        beam(b, (*px(x, -1.02), float(Gz(x)) - .06), (*px(x, 1.02), float(Gz(x)) - .06), .10, .11, TIMBER, **K("tie", x)) if x < 1.5 else None
+    for s in (-1, 1):
+        q = np.linspace(xa + .03, 2.30, 9); g = [(x, s * (float(Wd(x)) - .03), float(Gz(x)) - .0) for x in q]; [beam(b, p, r_, .07, .13, TIMBER, key_seed(seed, "gw", s, i), step=(.14, .04, .04), r=.010, amp=.002, chips=.008, grime=.8) for i, (p, r_) in enumerate(zip(g[:-1], g[1:]))]
+        for x, d in ((-2.02, 1), (-.60, -1), (-.60, 1), (.82, -1)): X_, Y_ = px(x, s * 1.02); beam(b, (X_ + d * .05, Y_, 1.86 if s < 0 else 2.0), (X_ + d * (.42 if s < 0 else .26), Y_ + s * .10, float(Gz(x)) - .06), .06, .08, TIMBER, **K("kn", x, s, d))
+    yy = -1.16
+    for i, w in enumerate(split_len(2.20, .15, .20, np.random.default_rng(seed))): block(b, (4.36, w - .012, .05), (-.02, yy + w / 2, F - .025), mat=BLEACH, seed=key_seed(seed, "fl", i), r=.007, step=(.16, .05, .04), amp=.002, chips=.007, bow=.004, grime=.7); edge_dirt(b, 1, yy + w / 2, w - .012); yy += w
+    for x in (-1.9, -.65, .6, 1.85): beam(b, (x, -1.14, F - .095), (x, 1.02, F - .095), .12, .09, TIMBER, **K("jo", x))
+    # louvres on the sun side and the sun end, boarded back below
+    def louvre(p, q, n_out, z0, z1, k):
+        p, q = np.asarray(p, float), np.asarray(q, float); m = int((z1 - z0) / .105)
+        for i in range(m): z = z0 + (i + .5) * (z1 - z0) / m; beam(b, (*p, z), (*q, z), .135, .018, BLEACH, key_seed(seed, "lv", k, i), up=unit(np.array([*n_out, 0]) * .62 + (0, 0, .78)), step=(.2, .05, .03), r=.004, amp=.0014, chips=.005, bow=.002, grime=.6)
+        for z in (z0 - .02, z1 + .02): beam(b, (*p, z), (*q, z), .10, .05, TIMBER, **K("lr", k, z))
+    fp = [px(x, -1.02) for x in PX]
+    for i in range(3): p, q = np.array(fp[i]), np.array(fp[i + 1]); d = unit(q - p); n_ = np.array([d[1], -d[0]]); louvre(p + d * .068, q - d * .068, n_, 1.12, 2.10, i); boards(b, (*(p + d * .066 + n_ * .03), 0), (*(q - d * .066 + n_ * .03), 0), None, 1.09, key_seed(seed, "bb", i), mat=PAINT, zlo=lambda s: F, zhi=lambda s: 1.09, grime=.5)
+    p, q = np.array(px(1.92, -1.02)), np.array(px(1.92, 1.02)); q = p + (q - p) * .56; beam(b, (*q, F), (*q, 2.32), .10, .10, TIMBER, **K("ep")); d = unit(q - p); n_ = np.array([d[1], -d[0]]); louvre(p + d * .068, q - d * .052, n_, 1.12, 2.10, 7); boards(b, (*(p + d * .066 + n_ * .03), 0), (*(q - d * .05 + n_ * .03), 0), None, 1.09, key_seed(seed, "bb", 7), mat=PAINT, zlo=lambda s: F, zhi=lambda s: 1.09, grime=.5)
+    p, q = np.array((-2.02, -1.02)), np.array((-2.02, .30)); beam(b, (*q, F), (*q, 2.37), .10, .10, TIMBER, **K("wp")); boards(b, (p[0] - .03, p[1] + .066, 0), (q[0] - .03, q[1] - .05, 0), None, 2.2, key_seed(seed, "wb"), mat=PAINT, zlo=lambda s: F, zhi=lambda s: 2.2, grime=.5)
+    by = -.70                                                                  # bench: three slats on bracket frames, reclined back
+    for i, y in enumerate((-.155, 0, .155)): beam(b, (-1.93, by + y, F + .445), (1.62, by + y, F + .445), .142, .036, BLEACH, key_seed(seed, "be", i), step=(.16, .04, .03), r=.009, amp=.0018, chips=.006, grime=.5)
+    for i, z in enumerate((.68, .84)): beam(b, (-1.93, by - .215 - .03 * i, F + z), (1.60, by - .215 - .03 * i, F + z), .030, .115, BLEACH, key_seed(seed, "bk", i), step=(.16, .04, .03), r=.008, amp=.0018, chips=.006, grime=.5)
+    for x in (-1.80, -.65, .50, 1.50): beam(b, (x, by + .16, F), (x, by + .16, F + .425), .07, .07, TIMBER, **K("bl", x)); beam(b, (x, by - .17, F), (x, by - .255, F + .92), .06, .07, TIMBER, up=(1, 0, 0), **K("bb", x)); beam(b, (x, by - .20, F + .395), (x, by + .20, F + .395), .06, .062, TIMBER, **K("br", x))
+    ax, ay = px(.82, 1.02); tube(b, [(ax, ay - .06, 2.02), (ax, ay - .16, 2.06), (ax, ay - .26, 2.05), (ax, ay - .30, 1.99)], .010, IRON, 9, 6); lathe(b, [(0, 0), (.030, 0), (.075, -.09), (.088, -.105), (.088, -.112), (.072, -.108), (.024, -.012), (0, -.010)][::-1], (ax, ay - .30, 1.975), (0, 0, 1), 28, COPPER, 7, closed=False, grime=.4); tube(b, [(ax, ay - .30, 1.975), (ax, ay - .30, 1.82)], [.004, .013], IRON, 8, 8); loop(b, (ax, ay - .30, 1.985), .012, .004, (1, 0, 0), IRON, 9, 12, 6)
+    b.paint(lambda V, C: C + np.stack([.2 * sstep(.2, 0, V[:, 2]), .3 * sstep(.35, .05, V[:, 2]) * (V[:, 1] < -.9), .25 * sstep(.45, .05, V[:, 2]), 0 * V[:, 0]], 1))
+    sl = [hull(x, np.linspace(0, 1, 5), .04) for x in (xa, 0., 1.6, xb - .03)]; hulls = [box_hull(-2.20, 2.16, -1.16, 1.06, 0, F), box_hull(-2.08, .88, -1.12, -.95, F, 2.2), [(x + e, y + f, z) for (x, y), e in ((fp[2], 0), (fp[3], .05)) for f in (-.06, .06) for z in (F, 2.2)], [(1.86 + e, y, z) for e in (0, .12) for y in (fp[3][1], fp[3][1] + (px(1.92, 1.02)[1] - fp[3][1]) * .56) for z in (F, 2.2)], box_hull(-2.10, -1.96, -1.08, .36, F, 2.2), box_hull(-1.93, 1.62, -.99, -.46, F, F + .465)] + [box_hull(px(x, 1.02)[0] - .07, px(x, 1.02)[0] + .07, px(x, 1.02)[1] - .07, px(x, 1.02)[1] + .07, 0, 2.25) for x in PX]
+    hulls += [[(x, y, z) for x in (sl[i][0, 0], sl[i + 1][0, 0]) for y, z in [(v[1] * q, v[2]) for v in hull(x, np.linspace(0, 1, 5), .04) for q in (-1, 1)]] for i in range(3)]
+    return dict(buf=b, hulls=hulls, module=(4, 0, 0), tiles=(), pivot="centre of the floor, z = 0 at grade, floor 0.10 m up; open lee side on +Y, sun and louvres on -Y and +X", connections=[("entrance", (0, 1.06, .10), (0, 1, 0))], view=dict(az=52, eye=1.65, ground_z=0, fill=.95), close=dict(at=(.2, -.6, 1.05), az=62, pitch=8, dist=3.0),
+        notes="Roof is an old clinker hull turned over: strakes, ribs, keel, skeg and transom are modelled. Headroom 2.2 m under the tie beams, bench 3.55 m long. Turn the asset so that -Y faces the low sun: the louvres then throw bars of light over the bench.")
