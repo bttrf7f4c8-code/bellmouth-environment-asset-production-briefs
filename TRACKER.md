@@ -1,11 +1,11 @@
 # Production tracker
 
-Updated 2026-12-25 22:58 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-25 23:17 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
 | Completed (files exist) | 276 |
-| Validated (file checks passed) | 208 |
+| Validated (file checks passed) | 216 |
 | Uploaded (content verified on GitHub) | 208 |
 | Remaining (not started) | 2724 |
 | Total | 3000 |
@@ -36,7 +36,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Doors, windows and glazing | 120 | 20 | 0 | 0 | 100 |
 | Commerce and facade detail | 120 | 0 | 0 | 0 | 120 |
 | Harbor and coastal structures | 120 | 20 | 20 | 20 | 100 |
-| Roads, pathways and circulation | 120 | 36 | 28 | 28 | 84 |
+| Roads, pathways and circulation | 120 | 36 | 36 | 28 | 84 |
 | Terrain and geological formations | 120 | 20 | 20 | 20 | 100 |
 | Water, shore and wet ground | 120 | 20 | 20 | 20 | 100 |
 | Trees and woody vegetation | 120 | 20 | 20 | 20 | 100 |
