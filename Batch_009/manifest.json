@@ -1,0 +1,3951 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_009",
+ "title": "Farms, gardens, lighting and street furniture",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BarkFissured",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BarkFissured_BC.png",
+    "N": "textures/T_BM_BarkFissured_N.png",
+    "ORM": "textures/T_BM_BarkFissured_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrassAged",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BrassAged_BC.png",
+    "N": "textures/T_BM_BrassAged_N.png",
+    "ORM": "textures/T_BM_BrassAged_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CandleWax",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 256,
+   "textures": {
+    "BC": "textures/T_BM_CandleWax_BC.png",
+    "N": "textures/T_BM_CandleWax_N.png",
+    "ORM": "textures/T_BM_CandleWax_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClothStriped",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ClothStriped_BC.png",
+    "N": "textures/T_BM_ClothStriped_N.png",
+    "ORM": "textures/T_BM_ClothStriped_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FoliageAtlas",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoliageAtlas_BC.png",
+    "N": "textures/T_BM_FoliageAtlas_N.png",
+    "ORM": "textures/T_BM_FoliageAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCeramic",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCeramic_BC.png",
+    "N": "textures/T_BM_GlazedCeramic_N.png",
+    "ORM": "textures/T_BM_GlazedCeramic_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HarborCopperPatina",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_HarborCopperPatina_BC.png",
+    "N": "textures/T_BM_HarborCopperPatina_N.png",
+    "ORM": "textures/T_BM_HarborCopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LampGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LampGlow",
+   "kind": "emissive",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_NoticePaper",
+   "kind": "surface",
+   "tile_size_m": 0.6,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_NoticePaper_BC.png",
+    "N": "textures/T_BM_NoticePaper_N.png",
+    "ORM": "textures/T_BM_NoticePaper_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintSageGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintSageGreen_BC.png",
+    "N": "textures/T_BM_PaintSageGreen_N.png",
+    "ORM": "textures/T_BM_PaintSageGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintSlateBlue",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintSlateBlue_BC.png",
+    "N": "textures/T_BM_PaintSlateBlue_N.png",
+    "ORM": "textures/T_BM_PaintSlateBlue_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaneGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailCanvas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SoilTilled",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SoilTilled_BC.png",
+    "N": "textures/T_BM_SoilTilled_N.png",
+    "ORM": "textures/T_BM_SoilTilled_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_StrawPacked",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_StrawPacked_BC.png",
+    "N": "textures/T_BM_StrawPacked_N.png",
+    "ORM": "textures/T_BM_StrawPacked_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Terracotta",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Terracotta_BC.png",
+    "N": "textures/T_BM_Terracotta_N.png",
+    "ORM": "textures/T_BM_Terracotta_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WaterFilm",
+   "kind": "water",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_WillowRod",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_WillowRod_BC.png",
+    "N": "textures/T_BM_WillowRod_N.png",
+    "ORM": "textures/T_BM_WillowRod_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-0201",
+   "family_id": "F201",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0201_TimberVegetableBed",
+   "asset_name": "Raised timber vegetable bed",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0201_TimberVegetableBed.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0201_TimberVegetableBed.png"
+   },
+   "dimensions_m": [
+    2.4046,
+    1.3188,
+    0.8676
+   ],
+   "bounds_min_m": [
+    -1.204,
+    -0.643,
+    -0.1204
+   ],
+   "bounds_max_m": [
+    1.2006,
+    0.6757,
+    0.7472
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.4,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base at ground level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_SoilTilled",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 23776,
+   "vertices": 23022,
+   "geometry_sha256": "6b520ad51f84fe8d795c714c82476189a8261c82ba0fba7533cdb18431351c76",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1343170704,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "2.4 x 1.2 m, 0.43 m high, nailed boards on stakes. Three rows: cabbage, carrots, red-stalked chard. Beds can stand end to end. Path width between beds: 0.8 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0202",
+   "family_id": "F202",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0202_StoneHerbBed",
+   "asset_name": "Raised stone herb bed",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0202_StoneHerbBed.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0202_StoneHerbBed.png"
+   },
+   "dimensions_m": [
+    2.3283,
+    1.488,
+    0.9397
+   ],
+   "bounds_min_m": [
+    -1.1591,
+    -0.7447,
+    -0.0016
+   ],
+   "bounds_max_m": [
+    1.1692,
+    0.7433,
+    0.9381
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base at ground level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_SoilTilled",
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 39777,
+   "vertices": 41126,
+   "geometry_sha256": "cb4eb4c372fddad2c76ae4d78d6fb44ff0a4110629863feff373e738bac9120d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 304338407,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Oval bed, 2.3 x 1.5 m, 0.49 m high, three courses and a flat rim that serves as a seat. Sage, spiked purple herb, needle herb, chives and creeping thyme.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0203",
+   "family_id": "F203",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0203_FurrowedField",
+   "asset_name": "Long furrowed field strip",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0203_FurrowedField.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0203_FurrowedField.png"
+   },
+   "dimensions_m": [
+    4.0,
+    3.6,
+    0.2048
+   ],
+   "bounds_min_m": [
+    0.0,
+    -1.8,
+    -0.0789
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.8,
+    0.1258
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.0,
+     3.6,
+     0
+    ],
+    "tiles_along": [
+     "x",
+     "y"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side_a",
+      "pos_m": [
+       2.0,
+       -1.8,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "side_b",
+      "pos_m": [
+       2.0,
+       1.8,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "ridge_0",
+      "pos_m": [
+       0,
+       -1.2,
+       0.09
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "ridge_1",
+      "pos_m": [
+       0,
+       -0.6,
+       0.09
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "ridge_2",
+      "pos_m": [
+       0,
+       0.0,
+       0.09
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "ridge_3",
+      "pos_m": [
+       0,
+       0.6,
+       0.09
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "ridge_4",
+      "pos_m": [
+       0,
+       1.2,
+       0.09
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the start edge, at mean ground level",
+   "material_slots": [
+    "M_BM_SoilTilled",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 16104,
+   "vertices": 9165,
+   "geometry_sha256": "4089afdd9de274d0dd84edd72ec6dd21f1cd1a42731b3513b11f7fddba3e2836",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1656780060,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Ploughed ground, 4 x 3.6 m, repeats in both directions. Six ridges 0.6 m apart, tops about +0.09 m, furrows -0.09 m. The crop rows 0205, 0206 and 0207 stand on the `ridge` points. No collision: use the landscape below it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0204",
+   "family_id": "F204",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0204_StubbleField",
+   "asset_name": "Harvested stubble field patch",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0204_StubbleField.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0204_StubbleField.png"
+   },
+   "dimensions_m": [
+    3.0512,
+    3.0,
+    0.1765
+   ],
+   "bounds_min_m": [
+    -0.0341,
+    -1.5,
+    -0.026
+   ],
+   "bounds_max_m": [
+    3.0171,
+    1.5,
+    0.1505
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     3.0,
+     3.0,
+     0
+    ],
+    "tiles_along": [
+     "x",
+     "y"
+    ],
+    "connections": []
+   },
+   "pivot": "middle of the start edge, at mean ground level",
+   "material_slots": [
+    "M_BM_SoilTilled",
+    "M_BM_StrawPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 35672,
+   "vertices": 23049,
+   "geometry_sha256": "d7cd5595a546063fa23b7e9c786a00f832935b903d32f96f068469e27c7c16bb",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1645091481,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Field after harvest, 3 x 3 m, repeats in both directions. Rows of cut stalks 7 to 15 cm high along X, loose straw between them. No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0205",
+   "family_id": "F205",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0205_MatureGrainRow",
+   "asset_name": "Mature grain row",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0205_MatureGrainRow.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0205_MatureGrainRow.png"
+   },
+   "dimensions_m": [
+    2.5837,
+    0.8564,
+    1.235
+   ],
+   "bounds_min_m": [
+    -0.2763,
+    -0.4065,
+    -0.0203
+   ],
+   "bounds_max_m": [
+    2.3073,
+    0.4499,
+    1.2147
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the row at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 38961,
+   "vertices": 61628,
+   "geometry_sha256": "1f87eef6d67616e767c29be8f65d01eadc462687bc798ed52861b702d7e40280",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1224980128,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Ripe grain, one 2 m row along X, about 1 m high with nodding ears. Set rows 0.2 to 0.3 m apart for a closed field, or one per ridge of 0203. No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0206",
+   "family_id": "F206",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0206_YoungGrainRow",
+   "asset_name": "Young grain row",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0206_YoungGrainRow.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0206_YoungGrainRow.png"
+   },
+   "dimensions_m": [
+    2.3104,
+    0.5324,
+    0.3219
+   ],
+   "bounds_min_m": [
+    -0.1295,
+    -0.2623,
+    -0.0107
+   ],
+   "bounds_max_m": [
+    2.1809,
+    0.2701,
+    0.3111
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the row at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3640,
+   "vertices": 4680,
+   "geometry_sha256": "37a36181f42605cc8699ed8ac5755868a8c4e820335b0f9e88e2a4e32dda6366",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 753298162,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Young grain, one 2 m row along X, up to 0.3 m high. Use the same spacing as the ripe row, so a field can change over time.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0207",
+   "family_id": "F207",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0207_LeafyVegetableRow",
+   "asset_name": "Leafy vegetable row",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0207_LeafyVegetableRow.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0207_LeafyVegetableRow.png"
+   },
+   "dimensions_m": [
+    2.1439,
+    0.4009,
+    0.5597
+   ],
+   "bounds_min_m": [
+    -0.0497,
+    -0.1956,
+    -0.0623
+   ],
+   "bounds_max_m": [
+    2.0941,
+    0.2052,
+    0.4974
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the row at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4416,
+   "vertices": 3804,
+   "geometry_sha256": "33548155c1c89dbfaf2ca8919fed414087e143daf06f55c752643db91c810af4",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1784663115,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Eight planting spots in a 2 m row, 0.25 m apart: three cabbages, three lettuces and two groups of leeks. Fits the ridges of 0203 and the beds.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0208",
+   "family_id": "F208",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0208_BeanTrellis",
+   "asset_name": "Climbing bean trellis",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0208_BeanTrellis.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0208_BeanTrellis.png"
+   },
+   "dimensions_m": [
+    2.0611,
+    0.8723,
+    2.4053
+   ],
+   "bounds_min_m": [
+    -0.0308,
+    -0.4458,
+    -0.183
+   ],
+   "bounds_max_m": [
+    2.0303,
+    0.4264,
+    2.2224
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the row at ground level, centre line",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 27212,
+   "vertices": 22036,
+   "geometry_sha256": "2c38cf6dce76bb36862cc5e52d1c3b2e018a4f0d835142d24a34173a8180cae6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1574323393,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "A-frame of twelve bark poles, 2.1 m high, 2 m module along X. Climbing beans with pods and small red flowers. Blocks the player.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.83x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0209",
+   "family_id": "F209",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0209_BerryCaneRow",
+   "asset_name": "Berry cane row",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0209_BerryCaneRow.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0209_BerryCaneRow.png"
+   },
+   "dimensions_m": [
+    2.2846,
+    1.5523,
+    2.0307
+   ],
+   "bounds_min_m": [
+    0.0587,
+    -0.7534,
+    -0.3522
+   ],
+   "bounds_max_m": [
+    2.3433,
+    0.799,
+    1.6784
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.4,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the row at ground level, centre line",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 20956,
+   "vertices": 17824,
+   "geometry_sha256": "41a143797be88595b5e6b382e25e4571ecf2616f8be67dc247145ea045fcaf28",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1430820153,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Tied berry canes between two posts, 2.4 m module along X, 1.5 m high. Rows 1.6 m apart leave room to pick. Blocks the player.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.059 m outside the bounds",
+     "uv_area: 432 of 20956 triangles (2.06%) have no UV area",
+     "normals: 0 zero-length/non-finite, 1.53% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0210",
+   "family_id": "F210",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0210_OrchardStake",
+   "asset_name": "Orchard support stake",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0210_OrchardStake.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0210_OrchardStake.png"
+   },
+   "dimensions_m": [
+    0.9019,
+    0.1892,
+    1.9603
+   ],
+   "bounds_min_m": [
+    -0.4515,
+    -0.0906,
+    -0.4003
+   ],
+   "bounds_max_m": [
+    0.4503,
+    0.0987,
+    1.56
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "where the tree stem stands, at ground level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2948,
+   "vertices": 1574,
+   "geometry_sha256": "5f6344dbde96f1572ee5fce45c2c47e104795301de6fe2f6c93ced001c8a5e58",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1533998477,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two posts, two cross bars and a figure-of-eight rope tie for a young tree with a stem of up to 6 cm (ORRA-0163). 1.56 m high, posts reach 0.4 m into the ground.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.43x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0211",
+   "family_id": "F211",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0211_LogFlume",
+   "asset_name": "Primitive irrigation channel",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0211_LogFlume.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0211_LogFlume.png"
+   },
+   "dimensions_m": [
+    3.1206,
+    0.9831,
+    1.3486
+   ],
+   "bounds_min_m": [
+    -0.0604,
+    -0.4925,
+    -0.2659
+   ],
+   "bounds_max_m": [
+    3.0602,
+    0.4907,
+    1.0827
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     3,
+     0,
+     -0.06
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0.92
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       3.0,
+       0,
+       0.86
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the channel, ground level below its centre line",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RopeFibre",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3442,
+   "vertices": 2268,
+   "geometry_sha256": "7e562493d1aac2869ea11c1183b7ad1d5935ffb8ebc703b0cff79ca311b1f120",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2067996973,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hollowed log on crossed poles, 3 m long, falls 6 cm along +X (1:50). Place the next one at (3, 0, -0.06): the ends overlap by 12 cm. Water comes as a separate mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.57x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0212",
+   "family_id": "F212",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0212_WateringTrough",
+   "asset_name": "Watering trough garden",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0212_WateringTrough.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0212_WateringTrough.png"
+   },
+   "dimensions_m": [
+    2.5141,
+    1.3824,
+    1.2552
+   ],
+   "bounds_min_m": [
+    -1.2739,
+    -0.6892,
+    -0.0502
+   ],
+   "bounds_max_m": [
+    1.2403,
+    0.6932,
+    1.205
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trough at ground level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_HarborCopperPatina",
+    "M_BM_BrassAged",
+    "M_BM_WaterFilm",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7857,
+   "vertices": 5416,
+   "geometry_sha256": "7247507dd649cf344faf75739aeb0ebcdf7732be11202e69d5da229fb0a99c54",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 522985178,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stone trough for filling watering cans, 1.7 x 0.66 x 0.56 m, with an iron-cramped rim, a tap post behind it and a copper can in front. The water surface is its own material slot.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0213",
+   "family_id": "F213",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0213_PaleOrchardFence",
+   "asset_name": "Low orchard fence",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0213_PaleOrchardFence.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0213_PaleOrchardFence.png"
+   },
+   "dimensions_m": [
+    2.048,
+    0.1072,
+    1.3815
+   ],
+   "bounds_min_m": [
+    -0.0472,
+    -0.0194,
+    -0.4012
+   ],
+   "bounds_max_m": [
+    2.0009,
+    0.0878,
+    0.9803
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the fence line at ground level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8724,
+   "vertices": 4532,
+   "geometry_sha256": "a424df96b44a6b3357e94d9d996a91290cfbbc7d92ae581516b76e4bdd8b5e7f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 917551081,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cleft pales twisted into wire, 2 m module along X, 0.9 m high. It carries the post at its start and one in the middle: the next module or a gate post closes the end. Follows gentle curves and slopes.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0214",
+   "family_id": "F214",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0214_WattleFence",
+   "asset_name": "Woven field fence",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0214_WattleFence.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0214_WattleFence.png"
+   },
+   "dimensions_m": [
+    2.0757,
+    0.0821,
+    1.4254
+   ],
+   "bounds_min_m": [
+    -0.0386,
+    -0.0399,
+    -0.2207
+   ],
+   "bounds_max_m": [
+    2.0371,
+    0.0421,
+    1.2048
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the fence line at ground level",
+   "material_slots": [
+    "M_BM_WillowRod"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 26056,
+   "vertices": 13814,
+   "geometry_sha256": "6a05433aac610244089441c4aa6c7fde941bf844f96db4a93b9f0fcfb849f5a3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1955378335,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hurdle woven from willow rods round nine stakes, 2 m module along X, 1.1 m high. Every rod is modelled. Rod ends stick out about 2 cm, so neighbours mesh. Keep it upright on slopes and step it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0215",
+   "family_id": "F215",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0215_FieldGatePosts",
+   "asset_name": "Farm field gate",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0215_FieldGatePosts.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0215_FieldGatePosts.png"
+   },
+   "dimensions_m": [
+    4.4171,
+    0.1943,
+    2.024
+   ],
+   "bounds_min_m": [
+    -0.6588,
+    -0.0973,
+    -0.5022
+   ],
+   "bounds_max_m": [
+    3.7583,
+    0.097,
+    1.5218
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hinge",
+      "pos_m": [
+       0.155,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "latch",
+      "pos_m": [
+       2.955,
+       0,
+       1.0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "fence_start",
+      "pos_m": [
+       -0.1,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "fence_end",
+      "pos_m": [
+       3.2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the hinge post at ground level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 1704,
+   "vertices": 900,
+   "geometry_sha256": "bf168b2451fea1d97f37a2002c62ac7e673c50f78ba9f479ac34019a7abff43c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1529747215,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two braced oak posts, 3.1 m apart (centres), clear width 2.9 m: a hand cart passes. The swinging leaf is a separate mesh; put it on the `hinge` point.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0216",
+   "family_id": "F216",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0216_SeedlingGreenhouse",
+   "asset_name": "Small seedling greenhouse",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0216_SeedlingGreenhouse.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0216_SeedlingGreenhouse.png"
+   },
+   "dimensions_m": [
+    3.5047,
+    2.043,
+    2.3328
+   ],
+   "bounds_min_m": [
+    -1.3603,
+    -1.0216,
+    -0.0008
+   ],
+   "bounds_max_m": [
+    2.1445,
+    1.0214,
+    2.332
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "door",
+      "pos_m": [
+       1.3,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the floor at ground level; the door is on +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_PaintSageGreen",
+    "M_BM_PaneGlass",
+    "M_BM_TimberWeathered",
+    "M_BM_SoilTilled",
+    "M_BM_FoliageAtlas",
+    "M_BM_Terracotta"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 37514,
+   "vertices": 26019,
+   "geometry_sha256": "d560dbfbf5034d330c343f6548e2e8b57894302bea1742bad17cdfbe6520d8f7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1484386898,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small glasshouse, 2.6 x 1.9 m, ridge 2.3 m. Low stone wall, painted frame, overlapping panes, eight seed trays inside. Door stands open, clear width 0.8 m; headroom inside is 1.6 m at the walls and 2.2 m in the middle. Glass is its own material slot.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0217",
+   "family_id": "F217",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0217_CompostBin",
+   "asset_name": "Compost bin module",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0217_CompostBin.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0217_CompostBin.png"
+   },
+   "dimensions_m": [
+    1.2468,
+    1.9488,
+    1.4484
+   ],
+   "bounds_min_m": [
+    -0.6234,
+    -1.3254,
+    -0.4278
+   ],
+   "bounds_max_m": [
+    0.6235,
+    0.6233,
+    1.0206
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     1.2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the bin at ground level; the open front faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_SoilTilled",
+    "M_BM_StrawPacked",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 9184,
+   "vertices": 5673,
+   "geometry_sha256": "94dfd584788698b60a9de6b4dfee471b55922a7e9b6b7d9b88232f69545ec0dc",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1848443407,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Slatted compost bin, 1.25 m square, 1 m high. The front boards slide in two grooves; three are in, one lies on the ground. Set several side by side every 1.2 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0218",
+   "family_id": "F218",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0218_ToolShelter",
+   "asset_name": "Farm tool shelter",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0218_ToolShelter.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0218_ToolShelter.png"
+   },
+   "dimensions_m": [
+    2.6606,
+    1.5948,
+    2.4845
+   ],
+   "bounds_min_m": [
+    -1.3304,
+    -0.7362,
+    -0.1266
+   ],
+   "bounds_max_m": [
+    1.3302,
+    0.8586,
+    2.3579
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the floor at ground level; open side faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_WillowRod",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18674,
+   "vertices": 11045,
+   "geometry_sha256": "05298aa9b8911d222ede88737bacd68c65cc57816120a645e8308e0636d8aef6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 892499256,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Open lean-to, 2.3 x 1.05 m, front 2.2 m high. Shake roof, six tools leaning on the back rail: spade, fork, wooden rake, hoe, scythe, broom, and a bucket. Needs a wall or hedge behind it only for looks.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 4.24x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0219",
+   "family_id": "F219",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0219_FruitBasket",
+   "asset_name": "Fruit harvest basket",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0219_FruitBasket.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0219_FruitBasket.png"
+   },
+   "dimensions_m": [
+    0.5116,
+    0.4572,
+    0.365
+   ],
+   "bounds_min_m": [
+    -0.2559,
+    -0.2283,
+    -0.0016
+   ],
+   "bounds_max_m": [
+    0.2557,
+    0.2288,
+    0.3633
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base at ground level",
+   "material_slots": [
+    "M_BM_WillowRod",
+    "M_BM_StrawPacked",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 25679,
+   "vertices": 13334,
+   "geometry_sha256": "84b0439ea95df589248deba1426dd40bfc5d6d7662e4b3b286c04c53fe4faa11",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 313433175,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Woven willow basket, 0.46 m wide, 0.25 m high, with 37 picked fruits. Every rod is modelled. Matches the fruit of the orchard tree 0166.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 148 of 25679 triangles (0.58%) have no UV area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0220",
+   "family_id": "F220",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0220_StackedHayBales",
+   "asset_name": "Stacked hay bales",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0220_StackedHayBales.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0220_StackedHayBales.png"
+   },
+   "dimensions_m": [
+    2.3009,
+    1.7418,
+    1.2021
+   ],
+   "bounds_min_m": [
+    -1.0874,
+    -0.9008,
+    -0.0379
+   ],
+   "bounds_max_m": [
+    1.2134,
+    0.841,
+    1.1642
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base at ground level",
+   "material_slots": [
+    "M_BM_StrawPacked",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 32616,
+   "vertices": 18784,
+   "geometry_sha256": "2b4281cb98603ca3ad5e29804568e54647ca7dfd6d93f41e2bd1a1a62543fc5b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1491546738,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Six straw bales (0.92 x 0.46 x 0.37 m each) in three layers, 1.1 m high, loose straw on the ground. Steps of 0.37 m: climbable. A single bale comes as a companion.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.56x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0211",
+   "family_id": "F211",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0211_LogFlume_Water",
+   "asset_name": "Primitive irrigation channel",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0211_LogFlume_Water.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0211_LogFlume_Water.png"
+   },
+   "dimensions_m": [
+    3.12,
+    0.224,
+    0.0672
+   ],
+   "bounds_min_m": [
+    -0.06,
+    -0.112,
+    0.7863
+   ],
+   "bounds_max_m": [
+    3.06,
+    0.112,
+    0.8535
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     3,
+     0,
+     -0.06
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "same as ORRA-0211_LogFlume",
+   "material_slots": [
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 468,
+   "vertices": 280,
+   "geometry_sha256": "3ab25662755c42e9eeb6f5034486242ca378fb537060f5566d42551d352d8d9d",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 643610492,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water ribbon for the log channel. Same position and rotation. Flow runs along +X.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.786 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0215",
+   "family_id": "F215",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0215_FieldGateLeaf",
+   "asset_name": "Farm field gate",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0215_FieldGateLeaf.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0215_FieldGateLeaf.png"
+   },
+   "dimensions_m": [
+    2.8335,
+    0.0877,
+    1.1717
+   ],
+   "bounds_min_m": [
+    -0.0185,
+    -0.0479,
+    0.0696
+   ],
+   "bounds_max_m": [
+    2.815,
+    0.0398,
+    1.2413
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "hinge line at ground level; the leaf runs along +X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3690,
+   "vertices": 1941,
+   "geometry_sha256": "0409c32205230bcd92faa85da13bc9735b4769aba2c840800c884ce874250677",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1673924224,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Five-bar gate leaf, 2.8 m long, strap hinges at 0.38 and 1.12 m. Turns round local Z. Opens to either side by up to 100 degrees; the latch arm rests on the hook of the far post.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.070 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0220",
+   "family_id": "F220",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0220_HayBaleSingle",
+   "asset_name": "Stacked hay bales",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0220_HayBaleSingle.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0220_HayBaleSingle.png"
+   },
+   "dimensions_m": [
+    1.0165,
+    0.5633,
+    0.4465
+   ],
+   "bounds_min_m": [
+    -0.5077,
+    -0.2807,
+    -0.0311
+   ],
+   "bounds_max_m": [
+    0.5088,
+    0.2826,
+    0.4154
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base at ground level",
+   "material_slots": [
+    "M_BM_StrawPacked",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4916,
+   "vertices": 2784,
+   "geometry_sha256": "8672eb75818454fec41d68e8f4c8c95fd2eecb3d0c33d918df7640e33edae8fc",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 278806567,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Single bale for steps, seats and carts.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.56x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0261",
+   "family_id": "F261",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0261_WroughtStreetLamp",
+   "asset_name": "Freestanding wrought street lamp",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0261_WroughtStreetLamp.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0261_WroughtStreetLamp.png"
+   },
+   "dimensions_m": [
+    0.5236,
+    0.96,
+    3.4396
+   ],
+   "bounds_min_m": [
+    -0.2622,
+    -0.6967,
+    -0.0628
+   ],
+   "bounds_max_m": [
+    0.2614,
+    0.2634,
+    3.3767
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "light",
+      "pos_m": [
+       0,
+       -0.5,
+       2.98
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the base at ground level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_LampGlass",
+    "M_BM_HarborCopperPatina",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 14852,
+   "vertices": 7622,
+   "geometry_sha256": "a229321d1b555fe5cd53f42e3f3cc2c73455c7c7a4739bb413bc0b120b0990ce",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 332905979,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Four forged bars bound together, scrolled feet on a stone base, 3.4 m high. The lantern hangs 0.5 m in front of the post, its underside at 2.74 m. `light` marks the place for the point light. Flame is its own emissive slot.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0262",
+   "family_id": "F262",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0262_CourtyardBollardLight",
+   "asset_name": "Low courtyard bollard light",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0262_CourtyardBollardLight.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0262_CourtyardBollardLight.png"
+   },
+   "dimensions_m": [
+    0.425,
+    0.425,
+    1.053
+   ],
+   "bounds_min_m": [
+    -0.2114,
+    -0.2125,
+    -0.063
+   ],
+   "bounds_max_m": [
+    0.2136,
+    0.2125,
+    0.99
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "light",
+      "pos_m": [
+       0,
+       0,
+       0.78
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the base at ground level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_LampGlass",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow",
+    "M_BM_HarborCopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2328,
+   "vertices": 1250,
+   "geometry_sha256": "1cb947f7e7e198992d1585af4bce3eca911b68dc51e217d1b0502ffc8aa6b00f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 93555551,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Knee-high lamp for courtyards and garden paths, 0.99 m high, 0.42 m base. Eight-sided stone post, caged glass, copper hood that throws the light down. Space 3 to 4 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0263",
+   "family_id": "F263",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0263_SuspendedLantern",
+   "asset_name": "Small suspended lantern",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0263_SuspendedLantern.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0263_SuspendedLantern.png"
+   },
+   "dimensions_m": [
+    0.1648,
+    0.1902,
+    0.6305
+   ],
+   "bounds_min_m": [
+    -0.0824,
+    -0.0951,
+    -0.63
+   ],
+   "bounds_max_m": [
+    0.0824,
+    0.0951,
+    0.0005
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "light",
+      "pos_m": [
+       0,
+       0,
+       -0.5274
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "fixing point of the hook, the lantern hangs below it",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_LampGlass",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5200,
+   "vertices": 2634,
+   "geometry_sha256": "f0c57bd5abf83220add6bbd50a919ae2687cf18f78964dab267976ef6f305b79",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1981052426,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Four-sided hand lantern on a hook and chain, 0.63 m from hook to underside. For porches, stalls and boats. The chain can be scaled in Z as a whole asset up to 1.2 without visible stretching.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0264",
+   "family_id": "F264",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0264_GlassPendantLamp",
+   "asset_name": "Hanging glass pendant lamp",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0264_GlassPendantLamp.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0264_GlassPendantLamp.png"
+   },
+   "dimensions_m": [
+    0.3302,
+    0.3302,
+    1.1615
+   ],
+   "bounds_min_m": [
+    -0.1651,
+    -0.1651,
+    -1.1615
+   ],
+   "bounds_max_m": [
+    0.1651,
+    0.1651,
+    0.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "light",
+      "pos_m": [
+       0,
+       0,
+       -0.95
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "ceiling plate, the lamp hangs below it",
+   "material_slots": [
+    "M_BM_BrassAged",
+    "M_BM_RopeFibre",
+    "M_BM_LampGlass",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5492,
+   "vertices": 2858,
+   "geometry_sha256": "1f33b0567c0122b7a0f9844b0dbf636ea98eaa85648d55dea1c952e6dbd98544",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 690741624,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Blown glass globe, 0.34 m wide, on a twisted cord, 1.17 m from ceiling to underside. Hang it with the underside at 2.0 m or higher where people walk. Glass has its own slot; use a cheap translucent material.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.54x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0265",
+   "family_id": "F265",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0265_OilTableLantern",
+   "asset_name": "Oil-style table lantern",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0265_OilTableLantern.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0265_OilTableLantern.png"
+   },
+   "dimensions_m": [
+    0.1591,
+    0.1659,
+    0.3538
+   ],
+   "bounds_min_m": [
+    -0.0796,
+    -0.0831,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.0796,
+    0.0828,
+    0.3538
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "light",
+      "pos_m": [
+       0,
+       0,
+       0.15
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the base",
+   "material_slots": [
+    "M_BM_BrassAged",
+    "M_BM_LampGlass",
+    "M_BM_LampGlow",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4084,
+   "vertices": 2104,
+   "geometry_sha256": "148398e637e9bed05a6aa4996b93752c204cf8ef4f667586fe6597241c81a33f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1110848561,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Oil lantern for tables, sills and hands, 0.35 m to the top of the handle. Brass tank, wick knob, glass chimney in a wire guard. `light` marks the flame.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0266",
+   "family_id": "F266",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0266_ShieldWallSconce",
+   "asset_name": "Wall sconce with shield",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0266_ShieldWallSconce.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0266_ShieldWallSconce.png"
+   },
+   "dimensions_m": [
+    0.2321,
+    0.2064,
+    0.5595
+   ],
+   "bounds_min_m": [
+    -0.116,
+    -0.206,
+    -0.179
+   ],
+   "bounds_max_m": [
+    0.116,
+    0.0004,
+    0.3805
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "light",
+      "pos_m": [
+       0,
+       -0.15,
+       0.21
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "wall plane at the height of the arm; the lamp faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_HarborCopperPatina",
+    "M_BM_BrassAged",
+    "M_BM_CandleWax",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3126,
+   "vertices": 1799,
+   "geometry_sha256": "0e998da2519b6aea3cd2498a8392452318ae1bee0b018683c63ecb127d6cf2a0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1950189163,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Candle on a forged arm in front of a hammered copper shield that reflects the light and keeps soot off the wall. 0.55 m high, sticks out 0.21 m. Fix the pivot at 1.6 to 1.8 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0267",
+   "family_id": "F267",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0267_WindowCandleHolder",
+   "asset_name": "Window candle holder",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0267_WindowCandleHolder.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0267_WindowCandleHolder.png"
+   },
+   "dimensions_m": [
+    0.2417,
+    0.158,
+    0.1629
+   ],
+   "bounds_min_m": [
+    -0.1196,
+    -0.079,
+    -0.0039
+   ],
+   "bounds_max_m": [
+    0.1221,
+    0.079,
+    0.159
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "light",
+      "pos_m": [
+       0,
+       0,
+       0.14
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the dish",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_CandleWax",
+    "M_BM_LampGlow",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2172,
+   "vertices": 1210,
+   "geometry_sha256": "5872c78610b0da07a3578b140b59ae34c06cafd831144337295d9e3a89d103b1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1277894666,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Iron chamber candlestick with a finger ring, 0.16 m high with the flame, and a small brass snuffer beside it. Fits window sills from 0.17 m depth.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0268",
+   "family_id": "F268",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0268_PublicTimberBench",
+   "asset_name": "Public wooden bench",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0268_PublicTimberBench.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0268_PublicTimberBench.png"
+   },
+   "dimensions_m": [
+    1.8662,
+    0.5962,
+    0.8671
+   ],
+   "bounds_min_m": [
+    -0.9308,
+    -0.28,
+    -0.0043
+   ],
+   "bounds_max_m": [
+    0.9354,
+    0.3162,
+    0.8628
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the bench at ground level; people look towards -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7756,
+   "vertices": 4204,
+   "geometry_sha256": "577ba556b2519a4a41db56cb1caac52671dc180a714b384fc63af1caf82ac75b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1104120053,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Seven timber slats on two double-bar iron frames with scrolls, 1.86 m wide, seat height 0.44 m, back 0.86 m. Seats three.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0269",
+   "family_id": "F269",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0269_CurvedStoneBench",
+   "asset_name": "Curved stone bench",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0269_CurvedStoneBench.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0269_CurvedStoneBench.png"
+   },
+   "dimensions_m": [
+    2.942,
+    0.9474,
+    0.5219
+   ],
+   "bounds_min_m": [
+    -1.47,
+    -0.2419,
+    -0.0634
+   ],
+   "bounds_max_m": [
+    1.472,
+    0.7055,
+    0.4585
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       -1.3152,
+       0.5448,
+       0
+      ],
+      "dir": [
+       -0.7071,
+       0.7071,
+       0.0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       1.3152,
+       0.5448,
+       0
+      ],
+      "dir": [
+       0.7071,
+       0.7071,
+       0.0
+      ]
+     },
+     {
+      "name": "ring_centre",
+      "pos_m": [
+       0,
+       1.86,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the seat arc at ground level; the centre of the circle is 1.86 m along +Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6228,
+   "vertices": 3142,
+   "geometry_sha256": "bcfd8c93ead782710eb89afb0f953c9a5958068e27ac7776aecdbef2d48809e6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 684050825,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Quarter circle of stone seat, radius 1.86 m on its centre line, 0.48 m deep, 0.455 m high. Four of them turned round `ring_centre` close a ring round a tree (ORRA-0167) or a well; use two or three to leave a way in.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0270",
+   "family_id": "F270",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0270_CoveredWaitingBench",
+   "asset_name": "Covered bus-style waiting bench",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0270_CoveredWaitingBench.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0270_CoveredWaitingBench.png"
+   },
+   "dimensions_m": [
+    3.1806,
+    1.9827,
+    2.7173
+   ],
+   "bounds_min_m": [
+    -1.5905,
+    -0.9701,
+    -0.0836
+   ],
+   "bounds_max_m": [
+    1.5902,
+    1.0126,
+    2.6337
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "light",
+      "pos_m": [
+       0,
+       -0.62,
+       1.98
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the shelter at ground level; open side faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_PaintSlateBlue",
+    "M_BM_CastIron",
+    "M_BM_LampGlass",
+    "M_BM_HarborCopperPatina",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow",
+    "M_BM_CandleWax"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 21726,
+   "vertices": 11729,
+   "geometry_sha256": "600a6140482796cdf1e8563a83ff5f7904969e90a2655ea3573288f32de6959c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1369775871,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Three-sided shelter with a bench for four, 2.7 x 1.2 m between the posts, front edge of the roof 2.4 m high, headroom 2.2 m. Blue boarding, shake roof, one lantern. The wave plate on the right post is a neutral picture for a ferry or cart stop; it carries no story meaning.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0271",
+   "family_id": "F271",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0271_CourtyardPicnicTable",
+   "asset_name": "Courtyard picnic table",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0271_CourtyardPicnicTable.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0271_CourtyardPicnicTable.png"
+   },
+   "dimensions_m": [
+    1.9109,
+    1.7171,
+    0.7815
+   ],
+   "bounds_min_m": [
+    -0.9558,
+    -0.8587,
+    -0.0217
+   ],
+   "bounds_max_m": [
+    0.9551,
+    0.8584,
+    0.7598
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base at ground level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5452,
+   "vertices": 2924,
+   "geometry_sha256": "f5d902bc8bb8ede03b4574fcc6eee09fa5b710ee1ff4db482da616c2c3f883ec",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1101636683,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Table with fixed benches for six, 1.9 x 1.72 m, top 0.755 m, seats 0.46 m high. Bolted trestles; the legs are straight-cut, so stand it on level paving.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0272",
+   "family_id": "F272",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0272_DrinkingCupStand",
+   "asset_name": "Street drinking cup stand",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0272_DrinkingCupStand.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0272_DrinkingCupStand.png"
+   },
+   "dimensions_m": [
+    0.6263,
+    0.6,
+    1.3467
+   ],
+   "bounds_min_m": [
+    -0.3134,
+    -0.3,
+    -0.0527
+   ],
+   "bounds_max_m": [
+    0.3129,
+    0.3,
+    1.294
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base at ground level; people stand on the -Y side (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_HarborCopperPatina",
+    "M_BM_BrassAged",
+    "M_BM_WaterFilm",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 10196,
+   "vertices": 5182,
+   "geometry_sha256": "e3526cafcf10a4a3aa5ae18ad0c52e9a0f6be17222d74a7f2201d816986097d7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 320438613,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Public water stand, 1.29 m high. Stone bowl at 0.87 m, copper spout with a tap, two cups on chains and one left on the rim. Water is its own slot.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0273",
+   "family_id": "F273",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0273_LowStonePlanter",
+   "asset_name": "Low decorative planter",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0273_LowStonePlanter.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0273_LowStonePlanter.png"
+   },
+   "dimensions_m": [
+    1.3225,
+    0.6214,
+    0.8103
+   ],
+   "bounds_min_m": [
+    -0.6611,
+    -0.3083,
+    -0.0216
+   ],
+   "bounds_max_m": [
+    0.6614,
+    0.3131,
+    0.7887
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base at ground level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_SoilTilled",
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 16384,
+   "vertices": 12336,
+   "geometry_sha256": "30dcee528af6fd319d24d16cd9f2f292140e8d10d06b2a53c9f00c78a665565c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1835203470,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stone trough on two feet, 1.32 x 0.53 m, 0.46 m high, with a carved double-wave band. Two flower tufts, three low shrubs and creepers over the rim. The plants are part of the mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0274",
+   "family_id": "F274",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0274_TallGlazedPlanter",
+   "asset_name": "Tall ceramic street planter",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0274_TallGlazedPlanter.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0274_TallGlazedPlanter.png"
+   },
+   "dimensions_m": [
+    0.6561,
+    0.6524,
+    1.3802
+   ],
+   "bounds_min_m": [
+    -0.3337,
+    -0.3363,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.3224,
+    0.3161,
+    1.3802
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base at ground level",
+   "material_slots": [
+    "M_BM_GlazedCeramic",
+    "M_BM_SoilTilled",
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 14369,
+   "vertices": 10806,
+   "geometry_sha256": "33eb44573b1662f7c86434f0414a03c3b918d946f38381490e153e0ce945bb40",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 326960120,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Glazed jar, 0.88 m high, 0.54 m wide, planted to about 1.4 m. Slate-blue running glaze over a ribbed belly. Stands in pairs at doors and gates.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0275",
+   "family_id": "F275",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0275_CityNoticeboard",
+   "asset_name": "City noticeboard frame",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0275_CityNoticeboard.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0275_CityNoticeboard.png"
+   },
+   "dimensions_m": [
+    1.9807,
+    1.1276,
+    2.7878
+   ],
+   "bounds_min_m": [
+    -0.9904,
+    -0.5617,
+    -0.4004
+   ],
+   "bounds_max_m": [
+    0.9903,
+    0.5659,
+    2.3874
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre between the posts at ground level; the board faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LimestoneWeathered",
+    "M_BM_PaintSageGreen",
+    "M_BM_HarborCopperPatina",
+    "M_BM_NoticePaper",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 9576,
+   "vertices": 5564,
+   "geometry_sha256": "6695081dfe974cc01931de0c2bca6c558e33e2103d8041580ee0c5041de38583",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 662107692,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Roofed board for public notices, 1.9 m wide over the roof, 2.4 m high, writing area 1.45 x 1.0 m. Eight pinned sheets from one 2 x 2 atlas: the marks are pen strokes without readable text. Replace the PAPER texture to show real notices.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_BrassAged: 0.485x the density its 0.5 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0276",
+   "family_id": "F276",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0276_DirectionalSignpost",
+   "asset_name": "Town directional signpost",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0276_DirectionalSignpost.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0276_DirectionalSignpost.png"
+   },
+   "dimensions_m": [
+    1.6019,
+    1.4682,
+    3.052
+   ],
+   "bounds_min_m": [
+    -0.7371,
+    -0.7955,
+    -0.064
+   ],
+   "bounds_max_m": [
+    0.8647,
+    0.6727,
+    2.988
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base at ground level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_HarborCopperPatina",
+    "M_BM_PaintSlateBlue",
+    "M_BM_CandleWax",
+    "M_BM_CastIron",
+    "M_BM_PaintSageGreen"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5764,
+   "vertices": 3676,
+   "geometry_sha256": "2659febf977947d53983f7f5bcde949ceb3c75fd659d8d0bcbc4f67156ddb58f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 966121184,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Four pointed boards on an oak post, 3.0 m high, lowest board at 1.86 m. Each board carries a raised picture on both sides (water, garden, food, houses) and three plain bars instead of words, so no language or place name is fixed. Boards are part of the mesh; turn the whole post.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0277",
+   "family_id": "F277",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0277_RopeClothesline",
+   "asset_name": "Rope clothesline between posts",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0277_RopeClothesline.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0277_RopeClothesline.png"
+   },
+   "dimensions_m": [
+    4.2644,
+    1.0409,
+    2.6224
+   ],
+   "bounds_min_m": [
+    -0.1316,
+    -0.5203,
+    -0.5004
+   ],
+   "bounds_max_m": [
+    4.1328,
+    0.5205,
+    2.122
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "first post at ground level, line runs along +X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_HarborCopperPatina",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RopeFibre",
+    "M_BM_ClothStriped",
+    "M_BM_WillowRod",
+    "M_BM_SailCanvas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 25860,
+   "vertices": 13144,
+   "geometry_sha256": "5de356432373e58688617bc16b373752a7e3e64481795a3c6fc26ade89fbd776",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 73651222,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two T-posts 4 m apart with three ropes, seven cloths and wooden pegs, 2.1 m high. The cloths are baked in and do not move; they have no collision, so people walk through. An empty line comes as a companion.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.11x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0278",
+   "family_id": "F278",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0278_CourtyardShadeCanopy",
+   "asset_name": "Courtyard shade canopy",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0278_CourtyardShadeCanopy.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0278_CourtyardShadeCanopy.png"
+   },
+   "dimensions_m": [
+    4.9307,
+    4.935,
+    3.605
+   ],
+   "bounds_min_m": [
+    -2.4653,
+    -2.4675,
+    -0.4532
+   ],
+   "bounds_max_m": [
+    2.4653,
+    2.4675,
+    3.1518
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the shaded area at ground level",
+   "material_slots": [
+    "M_BM_SailCanvas",
+    "M_BM_RopeFibre",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 17318,
+   "vertices": 9113,
+   "geometry_sha256": "c81864b74c83d59f5f0704a2d96acfb28824e12e9755ef2333727d139607ccf3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 768869721,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Saddle-shaped sailcloth on four leaning poles, 3.3 x 3.3 m, high corners 2.95 m, low corners 2.3 m, middle about 2.6 m. Guy ropes reach 1.1 m beyond the poles; keep those strips clear of paths. Cloth and ropes have no collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.27x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0279",
+   "family_id": "F279",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0279_OutdoorDryingRack",
+   "asset_name": "Outdoor drying rack",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0279_OutdoorDryingRack.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0279_OutdoorDryingRack.png"
+   },
+   "dimensions_m": [
+    2.2005,
+    1.0968,
+    1.9584
+   ],
+   "bounds_min_m": [
+    -1.1003,
+    -0.5496,
+    -0.0301
+   ],
+   "bounds_max_m": [
+    1.1002,
+    0.5472,
+    1.9282
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base at ground level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RopeFibre",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 74573,
+   "vertices": 71151,
+   "geometry_sha256": "e718e91cd8cddebad9a87b0e9fb6ff66956d59be2e0c8ed59c1eef9f2628f924",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 296349122,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Lashed pole frame for drying food and herbs outdoors, 2.2 x 1.1 m, 1.95 m high, with 24 herb bundles and three strings of onions. Different use and shape from the net rack of the harbor kit (ORRA-0097).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.15x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0280",
+   "family_id": "F280",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0280_ShiftBellHousing",
+   "asset_name": "Street clock or shift bell housing",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0280_ShiftBellHousing.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0280_ShiftBellHousing.png"
+   },
+   "dimensions_m": [
+    1.3858,
+    1.0627,
+    3.1353
+   ],
+   "bounds_min_m": [
+    -0.6929,
+    -0.5313,
+    -0.0633
+   ],
+   "bounds_max_m": [
+    0.6929,
+    0.5313,
+    3.072
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bell_axle",
+      "pos_m": [
+       0,
+       0,
+       1.96
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "rope_cleat",
+      "pos_m": [
+       0.5,
+       0,
+       1.1
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the base at ground level; the bell sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_HarborCopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15432,
+   "vertices": 8114,
+   "geometry_sha256": "5b082c281477c9f092474416ea08e7833b4f52c5a49a2b5e56e2c2c91a158fa2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1229484746,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Open belfry on a stone pier, 3.1 m high, for shift changes and warnings. The bell with its yoke, wheel arm and rope is a separate mesh for swinging; place it on `bell_axle`. A bell was chosen instead of a clock because the day length and time system of Bellmouth are not in the brief.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0277",
+   "family_id": "F277",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0277_RopeClothesline_Empty",
+   "asset_name": "Rope clothesline between posts",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0277_RopeClothesline_Empty.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0277_RopeClothesline_Empty.png"
+   },
+   "dimensions_m": [
+    4.2669,
+    1.0407,
+    2.6223
+   ],
+   "bounds_min_m": [
+    -0.1338,
+    -0.5202,
+    -0.5003
+   ],
+   "bounds_max_m": [
+    4.133,
+    0.5205,
+    2.122
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "first post at ground level, line runs along +X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_HarborCopperPatina",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RopeFibre",
+    "M_BM_WillowRod"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7220,
+   "vertices": 3762,
+   "geometry_sha256": "cfc02cacf51259aa4b6a35ef47e32696ff56ce77c673e3b17892aa5a8507a81a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 610154098,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Companion of ORRA-0277 without washing, for posts where the cloths should be separate simulated actors.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.11x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0280",
+   "family_id": "F280",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0280_ShiftBell",
+   "asset_name": "Street clock or shift bell housing",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0280_ShiftBell.fbx",
+    "blend": "source/Batch_009.blend",
+    "preview": "previews/ORRA-0280_ShiftBell.png"
+   },
+   "dimensions_m": [
+    0.62,
+    0.5145,
+    1.0915
+   ],
+   "bounds_min_m": [
+    -0.31,
+    -0.3345,
+    -0.9945
+   ],
+   "bounds_max_m": [
+    0.31,
+    0.18,
+    0.097
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "axle of the bell; it swings round local X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6422,
+   "vertices": 3283,
+   "geometry_sha256": "9ac9df91b6b1333e65a856fe1658d8976937214f0714bdcfc03d9d947b916e66",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1125594243,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bronze-coloured bell, 0.36 m wide, with yoke, clapper, lever arm and pull rope. Swings up to 25 degrees round X without touching the posts. The rope is stiff; swap it for a cable component if it should move on its own.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.41x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  }
+ ]
+}

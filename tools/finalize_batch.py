@@ -5,6 +5,7 @@
 Reads <batch>/validation/validation_report.json (Tool M) and
   * sets an asset to "validated" only if the report covers it, has no FAIL, and the FBX on disk still has the hash that was checked
     (otherwise "failed" or "generated"); warnings are copied into the manifest entry,
+  * corrects the LOD advice of meshes with a glass or water slot,
   * rewrites status.csv, * writes README.md = README_head.md + generated tables + README_tail.md (when the batch keeps those parts),
   * updates PROGRESS.json in the staging root with the catalog IDs that are really done.
 Never touches meshes, textures or sources.
@@ -13,9 +14,18 @@ import csv, hashlib, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
 
+def lod_text(e, kind):
+    """Nanite cannot draw a mesh with a see-through slot (UNREAL_IMPORT.md, 4c): say so in the LOD advice."""
+    if not e["lod"].startswith("Nanite on") or "4c" in e["lod"]: return e["lod"]
+    k = {n for n in e["material_slots"] if kind.get(n) in ("glass", "water")}
+    if k & {"M_BM_LampGlass", "M_BM_HarborGlass"}: return "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)"
+    if k: return "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs"
+    return e["lod"]
+
 def finalize(b):
-    P = lambda *a: os.path.join(b, *a); m = json.load(open(P("manifest.json"), encoding="utf-8")); r = json.load(open(P("validation", "validation_report.json"), encoding="utf-8")); R = {x["name"]: x for x in r["assets"]}; counts = {}
+    P = lambda *a: os.path.join(b, *a); m = json.load(open(P("manifest.json"), encoding="utf-8")); r = json.load(open(P("validation", "validation_report.json"), encoding="utf-8")); R = {x["name"]: x for x in r["assets"]}; counts = {}; kind = {x["name"]: x.get("kind") for x in m["materials"]}
     for e in m["assets"]:
+        e["lod"] = lod_text(e, kind)
         x = R.get(e["name"]); f = P(e["files"]["fbx"]); warn = [f'{c["check"]}: {c["reason"]}' for c in (x or {}).get("checks", []) if c["level"] == "WARN"]; fail = [f'{c["check"]}: {c["reason"]}' for c in (x or {}).get("checks", []) if c["level"] == "FAIL"]
         if not x or not os.path.exists(f) or sha(f) != x.get("sha256"): e["status"] = "generated"
         else: e["status"] = "failed" if fail else "validated"

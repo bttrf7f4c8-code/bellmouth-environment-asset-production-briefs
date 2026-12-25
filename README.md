@@ -12,8 +12,9 @@ This is a **staging** repository. Nothing here is applied to the live Orra proje
 A catalog row counts as validated only when its FBX exists and passed the file checks, and as uploaded only when the files on GitHub were
 compared with the originals.
 
-**Unreal so far (reported by the project team):** the 1 m reference cube measures 100 x 100 x 100 cm, and a first walking test on the roads passed.
-Everything else is untested in Unreal: Nanite, collision details, materials, lighting and frame cost.
+**Unreal so far (reported by the project team):** the 1 m reference cube measures 100 x 100 x 100 cm, and two walking tests passed:
+a first one on the roads, and one of 171.88 m over the pieces of Batch_006 with slopes, crossing, pavements and kerbs (36 of 36 targets, static rigid pieces).
+Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, materials, lighting and frame cost.
 
 | Folder | Content | Catalog rows |
 |---|---|---|
@@ -25,7 +26,9 @@ Everything else is untested in Unreal: Nanite, collision details, materials, lig
 | `Batch_006` | Road integration set: pitchable 1 m sections, crossing adapters, kerb with drain, calm cobbles, light bridges and stairs | ORRA-1607, 1609, 1610, 1611, 2101, 2102, 2103, 2115 |
 | `Batch_007` | Trees, shrubs, hedge, grasses, flowers, ground cover | ORRA-0161 to 0200 |
 | `Batch_008` | Roofs, galleries, doors, windows (in production) | ORRA-0021 to 0060 |
-| `Batch_009` | Farms, gardens, lighting, street furniture (in production) | ORRA-0201 to 0220, 0261 to 0280 |
+| `Batch_009` | Farms, gardens, lighting, street furniture | ORRA-0201 to 0220, 0261 to 0280 |
+| `Batch_010` | Water, energy and town utilities, kitchen and bakery (in production) | ORRA-0241 to 0260, 0281 to 0300 |
+| `Batch_011` | Bellmouth street fit set: measured uphill section, custom lengths, quay, taper stones (in production) | ORRA-0602, 0610, 1101, 1602, 2107, 2109, 2110, 2111 |
 
 ## Where to start
 

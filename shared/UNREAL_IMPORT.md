@@ -21,7 +21,7 @@ A slope that rises by a degrees along +X is +a degrees of pitch in Unreal.
 | Import Materials / Textures | off, assign by slot name (slot name = material name) |
 | Normal Import Method | Import Normals; tangents: MikkTSpace |
 | Vertex Color Import Option | **Replace** (the masks below depend on it) |
-| Nanite | on, unless the manifest `lod` field says otherwise. Use explicit tangents off, fallback relative error about 1 |
+| Nanite | on, unless the manifest `lod` field says otherwise (glass: see 4c). Use explicit tangents off, fallback relative error about 1 |
 | Generate Lightmap UVs | off for Lumen; on only if you bake |
 
 If the importer renames hulls because of the hyphen in `ORRA-0101`, check that collision appears in the Static Mesh Editor.
@@ -76,6 +76,22 @@ Offset = WindDir * Sway * (sin(Time * 0.9 + Phase) * 0.6 + 0.4) * WindStrength  
 ```
 World position offset on Nanite costs performance: switch it off beyond about 40 m (`World Position Offset Disable Distance`).
 Vertex colour keeps its meaning (B = shade inside the crown, A = random per leaf). R and G are 0 on leaves.
+
+## 4c. Slots without textures: glass, water film, lamp glow (`kind: glass`, `water`, `emissive`)
+**Nanite and see-through materials do not mix.** Nanite draws opaque and masked materials only. If one slot of a Nanite mesh is translucent, Unreal draws the whole
+mesh from its coarse fallback, and it looks low-poly. This matches user reports for UE 5.7 and 5.8; check the release notes of 5.9. So decide per mesh:
+
+| Slot | Recommended material | Nanite on that mesh |
+|---|---|---|
+| `M_BM_WindowGlass`, `M_BM_PaneGlass` (closed buildings, sheds, solar frame) | **opaque**: base colour (0.02, 0.025, 0.025), roughness 0.06 to 0.15 with a faint noise, specular 0.5. For a lit room add emissive (1.0, 0.62, 0.30) x 0.5 to 2 | on |
+| the same glass where you must see through it (greenhouse, shop window with goods) | translucent, Surface TranslucencyVolume, opacity 0.12 to 0.25, roughness 0.1, two-sided | **off**, 2 automatic LODs |
+| `M_BM_LampGlass`, `M_BM_HarborGlass` | translucent as above, opacity 0.15, tint (0.86, 0.88, 0.80) | **off**, 2 automatic LODs. Lamps have 1k to 15k triangles |
+| `M_BM_WaterFilm` inside a trough, well, barrel or basin | **opaque**: base colour (0.015, 0.025, 0.025), roughness 0.05, ripple normal at low strength | on |
+| `M_BM_WaterFilm` as its own mesh, water surfaces of Batch_003 | translucent or Single Layer Water (Batch_003, `README.md`) | off |
+| `M_BM_LampGlow` | opaque, unlit, emissive (1.0, 0.55, 0.22) x 8 to 20; multiply by a parameter so lamps can be switched off | on |
+
+The glowing slot lights the scene only weakly through Lumen. Add a point light on the `light` point of the manifest: attenuation radius 6 to 9 m for street lamps, 3 to 4 m for table
+and wall lamps, source radius 0.03 m, about 2200 K, no shadow beyond 12 m. The strengths are starting values and were not tested in Unreal.
 
 ## 5. Budget notes for RTX 5070 at 3440 x 1440
 These are assumptions to profile, not measurements. Triangle counts are Nanite source counts. Prefer instances (ISM/HISM/PCG)

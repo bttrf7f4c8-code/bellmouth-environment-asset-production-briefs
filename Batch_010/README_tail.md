@@ -1,0 +1,9 @@
+## Known weak points
+
+* Nothing here has been seen in Unreal: scale, collision, glass and glow are untested there.
+* The rotors, the lever and all doors are not animated. Doors of cabinets, stove, sheds and ovens are closed and part of their mesh.
+* `ORRA-0245`, `ORRA-0253` and `ORRA-0260` are not enterable. Behind the shed window is no room; use the opaque window glass.
+* The catalog calls 0253 a generator housing. The model has a hut, a mast and a rotor; no machine is modelled inside.
+* The pipe kit has no T-piece and no wall bracket for vertical runs yet.
+* Loaves, roots and jars are fixed parts of their shelf or stack. Single loaves come with the food rows of the catalog.
+* `ORRA-0255` and `ORRA-0256` are close relatives of the lamps in Batch_009. They were drawn differently on purpose; the catalog asks for both.

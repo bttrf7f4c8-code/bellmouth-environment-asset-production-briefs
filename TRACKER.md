@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-25 21:48 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-25 22:10 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 148 |
+| Completed (files exist) | 188 |
 | Validated (file checks passed) | 128 |
 | Uploaded (content verified on GitHub) | 128 |
-| Remaining (not started) | 2852 |
+| Remaining (not started) | 2812 |
 | Total | 3000 |
 
 Nothing has been tested in Unreal. Row by row: `tracker/tracker.csv`.
@@ -19,7 +19,7 @@ Nothing has been tested in Unreal. Row by row: `tracker/tracker.csv`.
 | Batch | Rows | Where | Size | Date |
 |---|---|---|---:|---|
 | Batch_001 | ORRA-0101 to ORRA-0120 (20) | [commit 0e16e12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0e16e124765a28fabbc63837afcf1835580ff6c7/Batch_001) | 162 MB | 2026-12-25 21:24 |
-| Batch_002 | ORRA-0121 to ORRA-0140 (20) | [commit 0412f00](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0412f0063562e96a6d30f8ad704d5dd6ee26c291/Batch_002) | 218 MB | 2026-12-25 20:23 |
+| Batch_002 | ORRA-0121 to ORRA-0140 (20) | [commit 3fe5a31](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/3fe5a31cc3f65fba948fd8a1838ae3b21ca065c1/Batch_002) | 224 MB | 2026-12-25 22:10 |
 | Batch_003 | ORRA-0141 to ORRA-0160 (20) | [commit 0e16e12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0e16e124765a28fabbc63837afcf1835580ff6c7/Batch_003) | 176 MB | 2026-12-25 21:24 |
 | Batch_004 | ORRA-0081 to ORRA-0100 (20) | [commit 0e16e12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0e16e124765a28fabbc63837afcf1835580ff6c7/Batch_004) | 130 MB | 2026-12-25 21:24 |
 | Batch_006 | ORRA-1607 to ORRA-2115 (8) | [commit 1346594](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/13465949cd23f07ea05d2d0bd5a63ac385f50aeb/Batch_006) | 103 MB | 2026-12-25 21:25 |
@@ -39,10 +39,10 @@ Nothing has been tested in Unreal. Row by row: `tracker/tracker.csv`.
 | Water, shore and wet ground | 120 | 20 | 20 | 20 | 100 |
 | Trees and woody vegetation | 120 | 20 | 20 | 20 | 100 |
 | Understory and ground cover | 120 | 20 | 20 | 20 | 100 |
-| Farms, orchards and gardens | 120 | 0 | 0 | 0 | 120 |
+| Farms, orchards and gardens | 120 | 20 | 0 | 0 | 100 |
 | Player settlement construction kit | 120 | 0 | 0 | 0 | 120 |
 | Water, energy and town utilities | 120 | 0 | 0 | 0 | 120 |
-| Lighting and street furniture | 120 | 0 | 0 | 0 | 120 |
+| Lighting and street furniture | 120 | 20 | 0 | 0 | 100 |
 | Kitchen, bakery and dining | 120 | 0 | 0 | 0 | 120 |
 | Homes, textiles and interiors | 120 | 0 | 0 | 0 | 120 |
 | Workshop and trades | 120 | 0 | 0 | 0 | 120 |
