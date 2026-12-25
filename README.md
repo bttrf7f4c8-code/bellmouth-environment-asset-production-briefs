@@ -7,17 +7,18 @@ This is a **staging** repository. Nothing here is applied to the live Orra proje
 
 ## Status
 
-A catalog row counts as done only when its FBX exists and passed the file checks. **Nothing has been tested in Unreal yet.**
+**Current numbers: [TRACKER.md](TRACKER.md).** Row by row: `tracker/tracker.csv`.
 
-| Folder | Content | Catalog rows | State |
-|---|---|---|---|
-| `Batch_001` | Roads, paths, steps, small bridges | ORRA-0101 to 0120 | validated |
-| `Batch_002` | Terrain, cliffs, rocks | ORRA-0121 to 0140 | built, final checks running |
-| `Batch_003` | Streams, ponds, shore, water | ORRA-0141 to 0160 | validated |
-| `Batch_004` | Harbor | ORRA-0081 to 0100 | in progress, no meshes yet |
-| `Batch_005` | Town architecture | ORRA-0001 to 0020 | paused, textures only |
+A catalog row counts as validated only when its FBX exists and passed the file checks, and as uploaded only when the files on GitHub were
+compared with the originals. **Nothing has been tested in Unreal yet.**
 
-`PROGRESS.json` lists every finished row. The full plan is 3,000 rows: `catalog/Orra_Bellmouth_3000_Asset_Catalog.csv`.
+| Folder | Content | Catalog rows |
+|---|---|---|
+| `Batch_001` | Roads, paths, steps, small bridges | ORRA-0101 to 0120 |
+| `Batch_002` | Terrain, cliffs, rocks | ORRA-0121 to 0140 |
+| `Batch_003` | Streams, ponds, shore, water | ORRA-0141 to 0160 |
+| `Batch_004` | Harbor (in production) | ORRA-0081 to 0100 |
+| `Batch_005` | Town architecture (in production) | ORRA-0001 to 0020 |
 
 ## Where to start
 
@@ -28,17 +29,17 @@ A catalog row counts as done only when its FBX exists and passed the file checks
 ## Layout
 
 * `Batch_NNN/meshes` FBX, `textures` PNG, `previews` Blender renders, `validation` reports, `manifest.json` data per asset
-* `Batch_NNN/generator.py` + `orra_core.py` source code of the batch
+* `Batch_NNN/generator.py` + `orra_core.py` source code of the batch, `SHA256SUMS.txt` checksum of every file, `HANDOFF.md` short note for the importer
 * `shared/` current core library and shared textures
-* `tools/` M: FBX validator, L: manifest and duplicate checker, A: building generator (unfinished), finalize and pack scripts
+* `tools/` M: FBX validator, L: manifest and duplicate checker, A: building generator (unfinished), finalize, pack and delivery scripts
 
 ## Not in the repository
 
-Editable `.blend` files and zip packs are left out because they are large and can be rebuilt:
+Editable `.blend` files and zip packs are left out because they are large. They are sent to the owner directly and can be rebuilt:
 
 ```
 pip install bpy==5.2.6 numpy pillow
 cd Batch_001 && python generator.py --skip-textures      # writes meshes/, manifest.json and source/Batch_001.blend
 cd .. && python tools/M_fbx_validator/orra_validate.py Batch_001 && python tools/finalize_batch.py Batch_001
-python tools/pack_batch.py deliveries Batch_001          # writes the zip packs
+python tools/deliver_batch.py pack Batch_001              # completeness check, checksums, zip packs
 ```
