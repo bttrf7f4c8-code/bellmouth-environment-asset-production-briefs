@@ -1,0 +1,2138 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_002",
+ "title": "Terrain and geological formations",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.4",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BasaltRock",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_BasaltRock_BC.png",
+    "N": "textures/T_BM_BasaltRock_N.png",
+    "ORM": "textures/T_BM_BasaltRock_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClayCrust",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ClayCrust_BC.png",
+    "N": "textures/T_BM_ClayCrust_N.png",
+    "ORM": "textures/T_BM_ClayCrust_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CliffStrata",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_CliffStrata_BC.png",
+    "N": "textures/T_BM_CliffStrata_N.png",
+    "ORM": "textures/T_BM_CliffStrata_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CoastalShingle",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_CoastalShingle_BC.png",
+    "N": "textures/T_BM_CoastalShingle_N.png",
+    "ORM": "textures/T_BM_CoastalShingle_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_DistantRidge",
+   "kind": "surface",
+   "tile_size_m": 64.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_DistantRidge_BC.png",
+    "N": "textures/T_BM_DistantRidge_N.png",
+    "ORM": "textures/T_BM_DistantRidge_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_EarthPacked",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_EarthPacked_BC.png",
+    "N": "textures/T_BM_EarthPacked_N.png",
+    "ORM": "textures/T_BM_EarthPacked_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GrassSoil",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_GrassSoil_BC.png",
+    "N": "textures/T_BM_GrassSoil_N.png",
+    "ORM": "textures/T_BM_GrassSoil_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GravelCompacted",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_GravelCompacted_BC.png",
+    "N": "textures/T_BM_GravelCompacted_N.png",
+    "ORM": "textures/T_BM_GravelCompacted_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WetSilt",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_WetSilt_BC.png",
+    "N": "textures/T_BM_WetSilt_N.png",
+    "ORM": "textures/T_BM_WetSilt_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-0121",
+   "family_id": "F121",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0121_SandstoneCliff",
+   "asset_name": "Layered coastal sandstone cliff module",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0121_SandstoneCliff.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0121_SandstoneCliff.png"
+   },
+   "dimensions_m": [
+    8.0,
+    4.1096,
+    6.4582
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.1196,
+    -0.4434
+   ],
+   "bounds_max_m": [
+    8.0,
+    2.99,
+    6.0148
+   ],
+   "snap": {
+    "grid_m": 1.0,
+    "module_m": [
+     8,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0.5,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       8,
+       0.5,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "cliff top",
+      "pos_m": [
+       4,
+       3,
+       6
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run (x = 0), z = 0 at the foot; cliff line at about y = 0.3, rock runs back to y = 3 and 0.4 m below grade",
+   "material_slots": [
+    "M_BM_CliffStrata",
+    "M_BM_GrassSoil"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 157216,
+   "vertices": 80441,
+   "geometry_sha256": "e9942881841ba542ed3045287512ac64a0b13c665a01e0e50fd5784ef8178c76",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 16
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1892114015,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "End profiles match ORRA-0128 and itself, so runs can mix both. Meets terrain at z = 6 along y = 3. Not walkable except the top (about 0-5 deg)."
+  },
+  {
+   "asset_id": "ORRA-0122",
+   "family_id": "F122",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0122_BasaltOutcrop",
+   "asset_name": "Fractured basalt outcrop",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0122_BasaltOutcrop.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0122_BasaltOutcrop.png"
+   },
+   "dimensions_m": [
+    6.1303,
+    4.7459,
+    3.3578
+   ],
+   "bounds_min_m": [
+    -3.0832,
+    -2.5414,
+    -0.4
+   ],
+   "bounds_max_m": [
+    3.0471,
+    2.2045,
+    2.9578
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "base centre at ground, columns buried 0.4 m",
+   "material_slots": [
+    "M_BM_BasaltRock"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 52240,
+   "vertices": 26853,
+   "geometry_sha256": "8f3535224c79030237e6d38fd37ddbc6e3114e307eeb05bc2ed494a4392c2dde",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1161182254,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Columnar outcrop with drum joints; stepped tops 0.3 m apart are climbable from -Y. Real joints stay as 1-2 cm gaps."
+  },
+  {
+   "asset_id": "ORRA-0123",
+   "family_id": "F123",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0123_LimestoneBoulder",
+   "asset_name": "Wind-rounded limestone boulder",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0123_LimestoneBoulder.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0123_LimestoneBoulder.png"
+   },
+   "dimensions_m": [
+    1.7986,
+    1.3762,
+    1.2706
+   ],
+   "bounds_min_m": [
+    -0.8859,
+    -0.6678,
+    -0.2373
+   ],
+   "bounds_max_m": [
+    0.9127,
+    0.7084,
+    1.0332
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "base centre at ground, buried 0.34 m",
+   "material_slots": [
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 35392,
+   "vertices": 17692,
+   "geometry_sha256": "1d7662bacd277f2c325964d01007dba092754ed767de99f65919743b91f9d961",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1007019471,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wind polish and hollows face -Y and +X; turn that side to the prevailing sea wind."
+  },
+  {
+   "asset_id": "ORRA-0124",
+   "family_id": "F124",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0124_AngularRockCluster",
+   "asset_name": "Small angular rock cluster",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0124_AngularRockCluster.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0124_AngularRockCluster.png"
+   },
+   "dimensions_m": [
+    1.7579,
+    1.4502,
+    0.5876
+   ],
+   "bounds_min_m": [
+    -0.8912,
+    -0.6973,
+    -0.1293
+   ],
+   "bounds_max_m": [
+    0.8667,
+    0.7529,
+    0.4584
+   ],
+   "snap": {
+    "grid_m": 0.25,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "cluster centre at ground, stones sunk about a fifth",
+   "material_slots": [
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 14884,
+   "vertices": 7495,
+   "geometry_sha256": "369192f9c7474cda8caed79d3bff430020520b8f00a5a2e0fb17a22684690ba7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 823211724,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fresh angular debris: use at cliff feet and beside paths. Companions A-C are single stones for hand placement."
+  },
+  {
+   "asset_id": "ORRA-0124",
+   "family_id": "F124",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0124_AngularRock_A",
+   "asset_name": "Small angular rock cluster",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0124_AngularRock_A.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0124_AngularRock_A.png"
+   },
+   "dimensions_m": [
+    0.5115,
+    0.6102,
+    0.4622
+   ],
+   "bounds_min_m": [
+    -0.2628,
+    -0.2794,
+    -0.074
+   ],
+   "bounds_max_m": [
+    0.2487,
+    0.3307,
+    0.3883
+   ],
+   "snap": {
+    "grid_m": 0.25,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "base centre at ground, sunk about a sixth",
+   "material_slots": [
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4300,
+   "vertices": 2152,
+   "geometry_sha256": "c7149237136cb95e75ffcdeae833e3d677f6d76c87be84bc2c614050e457d8af",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on; fallback error 1.0 is enough at this size",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1977699150,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Single stone of the kit."
+  },
+  {
+   "asset_id": "ORRA-0124",
+   "family_id": "F124",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0124_AngularRock_B",
+   "asset_name": "Small angular rock cluster",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0124_AngularRock_B.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0124_AngularRock_B.png"
+   },
+   "dimensions_m": [
+    0.3945,
+    0.4702,
+    0.3706
+   ],
+   "bounds_min_m": [
+    -0.1779,
+    -0.2384,
+    -0.0593
+   ],
+   "bounds_max_m": [
+    0.2167,
+    0.2317,
+    0.3113
+   ],
+   "snap": {
+    "grid_m": 0.25,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "base centre at ground, sunk about a sixth",
+   "material_slots": [
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2352,
+   "vertices": 1178,
+   "geometry_sha256": "6e41bb36fbde1be8adfa8b279fb32f51ca52eaab45666fc3d31116517f9466b5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on; fallback error 1.0 is enough at this size",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1827150580,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Single stone of the kit."
+  },
+  {
+   "asset_id": "ORRA-0124",
+   "family_id": "F124",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0124_AngularRock_C",
+   "asset_name": "Small angular rock cluster",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0124_AngularRock_C.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0124_AngularRock_C.png"
+   },
+   "dimensions_m": [
+    0.4791,
+    0.391,
+    0.1552
+   ],
+   "bounds_min_m": [
+    -0.241,
+    -0.1992,
+    -0.0248
+   ],
+   "bounds_max_m": [
+    0.2381,
+    0.1918,
+    0.1304
+   ],
+   "snap": {
+    "grid_m": 0.25,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "base centre at ground, sunk about a sixth",
+   "material_slots": [
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 1920,
+   "vertices": 962,
+   "geometry_sha256": "4fe32bc392fbf363962a8075876ec24eb64d3fd9b10760a8941bf7d4a3ecd337",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on; fallback error 1.0 is enough at this size",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 468658786,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Single stone of the kit."
+  },
+  {
+   "asset_id": "ORRA-0125",
+   "family_id": "F125",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0125_TalusSlope",
+   "asset_name": "Large talus slope scatter kit",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0125_TalusSlope.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0125_TalusSlope.png"
+   },
+   "dimensions_m": [
+    7.5845,
+    5.0433,
+    3.2413
+   ],
+   "bounds_min_m": [
+    -3.9267,
+    -0.6433,
+    -0.6299
+   ],
+   "bounds_max_m": [
+    3.6578,
+    4.4,
+    2.6115
+   ],
+   "snap": {
+    "grid_m": 1.0,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "toe",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "cliff contact",
+      "pos_m": [
+       0,
+       4.4,
+       2.6
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the toe line at ground (x = 0, y = 0), slope climbs towards +Y to about z = 2.7 at y = 4.4",
+   "material_slots": [
+    "M_BM_GravelCompacted",
+    "M_BM_CliffStrata"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 83328,
+   "vertices": 42401,
+   "geometry_sha256": "5f422b924c5fe798f579970269b003a7e1dbcc06a96c5a6343d5358badf5943c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1285590024,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "33 deg angle of repose, coarse at the toe and fine at the top. Too steep and loose to be a route: treat as blocking or slow."
+  },
+  {
+   "asset_id": "ORRA-0125",
+   "family_id": "F125",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0125_TalusBlock_A",
+   "asset_name": "Large talus slope scatter kit",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0125_TalusBlock_A.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0125_TalusBlock_A.png"
+   },
+   "dimensions_m": [
+    1.4807,
+    1.4975,
+    0.9993
+   ],
+   "bounds_min_m": [
+    -0.7224,
+    -0.7825,
+    -0.1599
+   ],
+   "bounds_max_m": [
+    0.7584,
+    0.715,
+    0.8394
+   ],
+   "snap": {
+    "grid_m": 0.25,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "base centre at ground, sunk about a sixth",
+   "material_slots": [
+    "M_BM_CliffStrata"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4830,
+   "vertices": 2417,
+   "geometry_sha256": "82a03eb4cca793245433f660c575cf76ef174c49dabfea4dbb0f369a286f755d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on; fallback error 1.0 is enough at this size",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1483598272,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Single stone of the kit."
+  },
+  {
+   "asset_id": "ORRA-0125",
+   "family_id": "F125",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0125_TalusBlock_B",
+   "asset_name": "Large talus slope scatter kit",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0125_TalusBlock_B.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0125_TalusBlock_B.png"
+   },
+   "dimensions_m": [
+    1.277,
+    1.496,
+    0.4487
+   ],
+   "bounds_min_m": [
+    -0.6395,
+    -0.7878,
+    -0.0718
+   ],
+   "bounds_max_m": [
+    0.6376,
+    0.7082,
+    0.3769
+   ],
+   "snap": {
+    "grid_m": 0.25,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "base centre at ground, sunk about a sixth",
+   "material_slots": [
+    "M_BM_CliffStrata"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3490,
+   "vertices": 1747,
+   "geometry_sha256": "3ab21a767707240c3fa36224924f87c723c2281421e59033e0f4dfa4534520bb",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on; fallback error 1.0 is enough at this size",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1097119866,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Single stone of the kit."
+  },
+  {
+   "asset_id": "ORRA-0126",
+   "family_id": "F126",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0126_RiverbankBluff",
+   "asset_name": "Riverbank eroded bluff",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0126_RiverbankBluff.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0126_RiverbankBluff.png"
+   },
+   "dimensions_m": [
+    6.0,
+    4.0,
+    2.8374
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.4,
+    -0.4
+   ],
+   "bounds_max_m": [
+    6.0,
+    2.6,
+    2.4374
+   ],
+   "snap": {
+    "grid_m": 1.0,
+    "module_m": [
+     6,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0.6,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       6,
+       0.6,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bank top",
+      "pos_m": [
+       3,
+       2.6,
+       2.4
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run (x = 0), z = 0 at the bank foot, face near y = 0.6, bank top z = 2.4 from about y = 1 to 2.6; silt toe reaches y = -1.4 at z = -0.3",
+   "material_slots": [
+    "M_BM_EarthPacked",
+    "M_BM_GrassSoil",
+    "M_BM_GravelCompacted",
+    "M_BM_WetSilt",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltRock",
+    "M_BM_CoastalShingle",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 107486,
+   "vertices": 58808,
+   "geometry_sha256": "f5e5ef2f6bc0c4b9978fb62f1c3eab2755736e715e5d5a0abf366949269e068c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 913080528,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Set the river surface at about z = -0.15. Foot strip about 11 deg; the top is flat. The undercut edge should not carry gameplay weight closer than 0.4 m."
+  },
+  {
+   "asset_id": "ORRA-0127",
+   "family_id": "F127",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0127_OverhangingLedge",
+   "asset_name": "Overhanging rock ledge",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0127_OverhangingLedge.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0127_OverhangingLedge.png"
+   },
+   "dimensions_m": [
+    5.9347,
+    5.1235,
+    3.9087
+   ],
+   "bounds_min_m": [
+    -2.598,
+    -1.7049,
+    -0.3793
+   ],
+   "bounds_max_m": [
+    3.3367,
+    3.4187,
+    3.5294
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "base centre of the pedestal at ground (slab projects towards -Y), buried 0.36 m",
+   "material_slots": [
+    "M_BM_CliffStrata",
+    "M_BM_GrassSoil"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 167334,
+   "vertices": 83663,
+   "geometry_sha256": "f4551d94c072d035e44c32de7d69b800d395b88364a2d9d185aced23d033055d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1188376241,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Slab projects about 1.4 m beyond its support; measured headroom 1.5 m at the lowest, about 1.85 m typically: a crouch shelter, not a doorway. Slab top about 4 deg."
+  },
+  {
+   "asset_id": "ORRA-0128",
+   "family_id": "F128",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0128_CliffCaveMouth",
+   "asset_name": "Weathered cliff cave mouth",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0128_CliffCaveMouth.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0128_CliffCaveMouth.png"
+   },
+   "dimensions_m": [
+    8.0,
+    6.6505,
+    6.4582
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.0605,
+    -0.4434
+   ],
+   "bounds_max_m": [
+    8.0,
+    5.59,
+    6.0148
+   ],
+   "snap": {
+    "grid_m": 1.0,
+    "module_m": [
+     8,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0.5,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       8,
+       0.5,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "cave mouth",
+      "pos_m": [
+       4.05,
+       0.4,
+       0.05
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "cliff top",
+      "pos_m": [
+       4,
+       3,
+       6
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run (x = 0), z = 0 at the foot; same line and end profiles as ORRA-0121, chamber runs back to about y = 4.8, shell to y = 5.6",
+   "material_slots": [
+    "M_BM_CliffStrata",
+    "M_BM_GrassSoil",
+    "M_BM_GravelCompacted"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 213881,
+   "vertices": 108772,
+   "geometry_sha256": "82c9ea7d9f01f3d4cc78b2059cbf3a434eb1de659f3741a900aa56f4a5ed9805",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 19
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1297051070,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Dead-end chamber, floor about 1.5 deg on average. Corridor kept clear and measured: 1.8 m wide x 2.2 m high from the mouth to y = 4.0 (validation/site_checks.json)."
+  },
+  {
+   "asset_id": "ORRA-0129",
+   "family_id": "F129",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0129_RockShelter",
+   "asset_name": "Shallow rock shelter",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0129_RockShelter.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0129_RockShelter.png"
+   },
+   "dimensions_m": [
+    7.9177,
+    5.2774,
+    3.9619
+   ],
+   "bounds_min_m": [
+    -4.0287,
+    -0.8341,
+    -0.3637
+   ],
+   "bounds_max_m": [
+    3.889,
+    4.4432,
+    3.5983
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "shelter floor",
+      "pos_m": [
+       0,
+       0,
+       0.05
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the brow line (x = 0, y = 0) at ground, rock extends to +Y, buried 0.36 m",
+   "material_slots": [
+    "M_BM_CliffStrata",
+    "M_BM_GrassSoil",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 158088,
+   "vertices": 79100,
+   "geometry_sha256": "05ed6db11a92fc4d51ad52ba243f05afc51df3b8ec74a8ba667d254526274714",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 33346385,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Open-fronted hollow about 5 m wide and 1.7 m deep, headroom about 1.9 m at the brow, sinking towards the back and the ends. Floor nearly flat."
+  },
+  {
+   "asset_id": "ORRA-0130",
+   "family_id": "F130",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0130_HillsideTerrace",
+   "asset_name": "Stepped hillside terrace",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0130_HillsideTerrace.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0130_HillsideTerrace.png"
+   },
+   "dimensions_m": [
+    8.0,
+    4.1791,
+    2.4177
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.1792,
+    -0.4046
+   ],
+   "bounds_max_m": [
+    8.0,
+    3.9999,
+    2.0131
+   ],
+   "snap": {
+    "grid_m": 1.0,
+    "module_m": [
+     8,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       8,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "upper grade",
+      "pos_m": [
+       4,
+       4,
+       2
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run at the lower grade (x = 0, y = 0, z = 0); climbs 2 m over 4 m towards +Y",
+   "material_slots": [
+    "M_BM_CliffStrata",
+    "M_BM_GrassSoil",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 82008,
+   "vertices": 41888,
+   "geometry_sha256": "9072d458a43fec59d19aa604b2d72c9f93a58c9dd23e8ba7747f4ae1d0cebd80",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1097577298,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two 1.0 m risers (blocking), treads about 3 deg. Stack the next flight at (0, 4, 2). End profiles match ORRA-0139."
+  },
+  {
+   "asset_id": "ORRA-0131",
+   "family_id": "F131",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0131_GrassyMound",
+   "asset_name": "Low grassy mound",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0131_GrassyMound.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0131_GrassyMound.png"
+   },
+   "dimensions_m": [
+    6.0,
+    5.0,
+    1.1567
+   ],
+   "bounds_min_m": [
+    -3.0,
+    -2.5,
+    -0.3
+   ],
+   "bounds_max_m": [
+    3.0,
+    2.5,
+    0.8567
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at ground; all four edges of the 6 x 5 m footprint lie at z = 0 with a 0.3 m skirt",
+   "material_slots": [
+    "M_BM_GrassSoil",
+    "M_BM_EarthPacked",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 39324,
+   "vertices": 20913,
+   "geometry_sha256": "5da092db7c15ac56e6e0f84e0896a6e257d284b2f4fbee760d6dcf4854f8f9a7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 947430567,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Flanks 15-30 deg with small sheep-track steps that are locally steeper; the hulls are smooth. Grass blades are not modelled: scatter the ground-cover batch over the green channel."
+  },
+  {
+   "asset_id": "ORRA-0132",
+   "family_id": "F132",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0132_BedrockPavement",
+   "asset_name": "Exposed bedrock slab",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0132_BedrockPavement.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0132_BedrockPavement.png"
+   },
+   "dimensions_m": [
+    5.3982,
+    3.7841,
+    0.7721
+   ],
+   "bounds_min_m": [
+    -2.7033,
+    -1.8906,
+    -0.2981
+   ],
+   "bounds_max_m": [
+    2.6949,
+    1.8934,
+    0.474
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at ground, about 0.35 m proud, skirt buried 0.3 m",
+   "material_slots": [
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 154428,
+   "vertices": 77682,
+   "geometry_sha256": "904704948cd225832b093d3d3bb8cda3327ed94472333419cd5c67e215f5f9ed",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 996767444,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Walkable, 2-4 deg overall. Grikes are 5-17 cm wide: collision is flat over them on purpose so feet do not catch."
+  },
+  {
+   "asset_id": "ORRA-0133",
+   "family_id": "F133",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0133_ShingleBank",
+   "asset_name": "Coastal shingle bank",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0133_ShingleBank.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0133_ShingleBank.png"
+   },
+   "dimensions_m": [
+    8.0,
+    4.0,
+    1.2777
+   ],
+   "bounds_min_m": [
+    -0.0,
+    0.0,
+    -0.25
+   ],
+   "bounds_max_m": [
+    8.0,
+    4.0,
+    1.0277
+   ],
+   "snap": {
+    "grid_m": 1.0,
+    "module_m": [
+     8,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       2,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       8,
+       2,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run at the seaward toe (x = 0, y = 0, z = 0); landward toe at y = 4, z = 0; crest 0.75 m near y = 2.5",
+   "material_slots": [
+    "M_BM_CoastalShingle",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltRock",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 161852,
+   "vertices": 96885,
+   "geometry_sha256": "cb4a988bc531d9799a9658e6c0ed0314d1fbb99915c3fd5088a5ae4d90d9b96b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1108483976,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stones coarsen from the swash line to the storm crest; two beach cusps per module. Mean slope about 13 deg seaward, 21 deg landward; single stones are steeper, so walk on the hulls (complex collision would be bumpy)."
+  },
+  {
+   "asset_id": "ORRA-0134",
+   "family_id": "F134",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0134_SiltBankRoots",
+   "asset_name": "Silt bank with exposed roots",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0134_SiltBankRoots.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0134_SiltBankRoots.png"
+   },
+   "dimensions_m": [
+    6.4772,
+    2.7793,
+    1.9429
+   ],
+   "bounds_min_m": [
+    -3.2397,
+    -0.4769,
+    -0.3605
+   ],
+   "bounds_max_m": [
+    3.2375,
+    2.3024,
+    1.5823
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the bank lip at the foot (x = 0, y = 0, z = 0), bank body to +Y, buried 0.36 m",
+   "material_slots": [
+    "M_BM_WetSilt",
+    "M_BM_EarthPacked",
+    "M_BM_GrassSoil",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 77900,
+   "vertices": 41154,
+   "geometry_sha256": "b5da16e8448392a8343cb450adad553217a916f94782392af5240c154f6aa350",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1415115503,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Roots spread from (0.15, 0.85, 1.4): put a tree from the foliage batch there. Ends die into the ground, so it drops into any bank line."
+  },
+  {
+   "asset_id": "ORRA-0135",
+   "family_id": "F135",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0135_CrackedClayTile",
+   "asset_name": "Hexagonal cracked clay patch",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0135_CrackedClayTile.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0135_CrackedClayTile.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.0,
+    0.2132
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -2.0,
+    -0.1466
+   ],
+   "bounds_max_m": [
+    2.0,
+    2.0,
+    0.0666
+   ],
+   "snap": {
+    "grid_m": 1.0,
+    "module_m": [
+     4,
+     4,
+     0
+    ],
+    "tiles_along": [
+     "x",
+     "y"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "y-",
+      "pos_m": [
+       0,
+       -2,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "y+",
+      "pos_m": [
+       0,
+       2,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 4 x 4 m tile, z = 0 at the mean plate surface",
+   "material_slots": [
+    "M_BM_WetSilt",
+    "M_BM_ClayCrust"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 92738,
+   "vertices": 51139,
+   "geometry_sha256": "f31b0ee8663395439de9719b962a39d40a20335146149853113d273cb256ca1c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1024232152,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Tiles with itself on all four sides without rotation. Plate rims curl up to about 4 cm; damp plates (vertex R) lie flatter. Flat to walk on."
+  },
+  {
+   "asset_id": "ORRA-0136",
+   "family_id": "F136",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0136_DampDepression",
+   "asset_name": "Damp soil depression",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0136_DampDepression.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0136_DampDepression.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.0,
+    0.4807
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -2.0,
+    -0.42
+   ],
+   "bounds_max_m": [
+    2.0,
+    2.0,
+    0.0607
+   ],
+   "snap": {
+    "grid_m": 1.0,
+    "module_m": [
+     4,
+     4,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the 4 x 4 m footprint; all edges at z = 0, hollow 0.3 m deep",
+   "material_slots": [
+    "M_BM_GrassSoil",
+    "M_BM_WetSilt",
+    "M_BM_EarthPacked",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 44092,
+   "vertices": 24122,
+   "geometry_sha256": "9abf68b044117c2734806fd82b704704a59ab4a3b2d3f5df376978a6a20ca1b6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 577062918,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cut a hole in the landscape or lower it by 0.35 m under the footprint. For standing water put a puddle plane at z = -0.22. Sides about 20 deg, locally up to 40."
+  },
+  {
+   "asset_id": "ORRA-0137",
+   "family_id": "F137",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0137_TidalRockShelf",
+   "asset_name": "Tidal rock shelf",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0137_TidalRockShelf.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0137_TidalRockShelf.png"
+   },
+   "dimensions_m": [
+    8.0,
+    5.0388,
+    1.3446
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.04,
+    -1.34
+   ],
+   "bounds_max_m": [
+    8.0,
+    4.9988,
+    0.0046
+   ],
+   "snap": {
+    "grid_m": 1.0,
+    "module_m": [
+     8,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       2.5,
+       -0.4
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       8,
+       2.5,
+       -0.4
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "land",
+      "pos_m": [
+       4,
+       5,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run at the seaward edge (x = 0, y = 0); z = 0 at the landward edge y = 5, lowest bench about z = -1.0",
+   "material_slots": [
+    "M_BM_CliffStrata",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 86356,
+   "vertices": 45020,
+   "geometry_sha256": "2ee34006b7643cca92c91df1d46e71373d377b9630aeae7bb2979e52302d5a38",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1622864305,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Four benches with 0.3 m risers (climbable), treads about 5 deg. Mean water around z = -0.75; potholes hold no water plane, use ORRA-0147/0151 for that."
+  },
+  {
+   "asset_id": "ORRA-0138",
+   "family_id": "F138",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0138_GullyWall",
+   "asset_name": "Gully wall transition module",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0138_GullyWall.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0138_GullyWall.png"
+   },
+   "dimensions_m": [
+    6.0,
+    4.79,
+    3.8297
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.8,
+    -0.42
+   ],
+   "bounds_max_m": [
+    6.0,
+    3.99,
+    3.4097
+   ],
+   "snap": {
+    "grid_m": 1.0,
+    "module_m": [
+     6,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "low end, wall 1.05 m",
+      "pos_m": [
+       0,
+       0.5,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "high end, wall 3.4 m",
+      "pos_m": [
+       6,
+       0.5,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "top",
+      "pos_m": [
+       3,
+       4,
+       2.2
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "low end of the wall (x = 0), z = 0 at the gully floor; face leans back from y = 0.3, land behind to y = 4",
+   "material_slots": [
+    "M_BM_CliffStrata",
+    "M_BM_EarthPacked",
+    "M_BM_GrassSoil",
+    "M_BM_GravelCompacted",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 89964,
+   "vertices": 47282,
+   "geometry_sha256": "33938e41a4166308f09b23ad0fe106bef60ba6c9526ffc08a1ea21d51ff1f35c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1222897024,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wall height grows from 1.05 m to 3.4 m along +X. Face 55-63 deg (blocking), rim path along the top rises at about 23 deg. Mirror in X for the opposite gully side."
+  },
+  {
+   "asset_id": "ORRA-0139",
+   "family_id": "F139",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0139_TerraceEndTransition",
+   "asset_name": "Terraced slope edge transition",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0139_TerraceEndTransition.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0139_TerraceEndTransition.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.1244,
+    2.4156
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.12,
+    -0.4089
+   ],
+   "bounds_max_m": [
+    4.0,
+    4.0044,
+    2.0067
+   ],
+   "snap": {
+    "grid_m": 1.0,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "terrace",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "plain slope",
+      "pos_m": [
+       4,
+       2,
+       1
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "upper grade",
+      "pos_m": [
+       2,
+       4,
+       2
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "terrace side at the lower grade (x = 0, y = 0, z = 0)",
+   "material_slots": [
+    "M_BM_CliffStrata",
+    "M_BM_GrassSoil",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 43551,
+   "vertices": 22560,
+   "geometry_sha256": "e129d0582f0030d8d30cbb0912e68da2113f85b10d990d69739da12584e46a61",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 605809703,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Right-hand end: x = 0 mates with the x = 8 end of ORRA-0130, x = 4 is a plain 26.6 deg slope (z = y/2). For the left-hand end scale X by -1 in Unreal. The slope side measures 26.5 deg."
+  },
+  {
+   "asset_id": "ORRA-0140",
+   "family_id": "F140",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0140_FarCoastalRidge",
+   "asset_name": "Far-distance coastal ridge silhouette",
+   "category": "Terrain and geological formations",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0140_FarCoastalRidge.fbx",
+    "blend": "source/Batch_002.blend",
+    "preview": "previews/ORRA-0140_FarCoastalRidge.png"
+   },
+   "dimensions_m": [
+    400.0,
+    87.2153,
+    50.0443
+   ],
+   "bounds_min_m": [
+    -200.0,
+    -36.9961,
+    -6.7285
+   ],
+   "bounds_max_m": [
+    200.0,
+    50.2192,
+    43.3158
+   ],
+   "snap": {
+    "grid_m": 10.0,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the ridge at the waterline (z = 0); seaward cliffs face -Y",
+   "material_slots": [
+    "M_BM_DistantRidge"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 9568,
+   "vertices": 5010,
+   "geometry_sha256": "1a47b14557d563f36d3d8e790b0a2200d2ecf5ff99b9e836430efddeb19d8c71",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "No Nanite needed; one LOD, cull never, no collision, cast shadow off",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1821014571,
+   "status": "generated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Backdrop only: keep it at least 600 m from the player. The 64 m texture tile is deliberate (16 px/m)."
+  }
+ ]
+}
