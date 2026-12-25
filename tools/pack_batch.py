@@ -6,7 +6,7 @@ import json, os, sys, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); args = [a for a in sys.argv[1:] if not a.startswith("--")]; out = args[0]; os.makedirs(out, exist_ok=True)
 SKIP = ("__pycache__", ".pyc", ".blend1", "README_head.md", "README_tail.md")
 for b in args[1:]:
-    d = os.path.join(ROOT, b); m = json.load(open(f"{d}/manifest.json", encoding="utf-8")); bad = [e["name"] for e in m["assets"] if e["status"] != "validated"]; miss = [e["name"] for e in m["assets"] if not all(os.path.exists(f"{d}/{f}") for f in (e["files"]["fbx"], f'previews/{e["name"]}.png'))]
+    d = os.path.join(ROOT, b); m = json.load(open(f"{d}/manifest.json", encoding="utf-8")); bad = [e["name"] for e in m["assets"] if e["status"] != "validated"]; miss = [e["name"] for e in m["assets"] if not all(os.path.exists(f"{d}/{f}") for f in (e["files"]["fbx"], e["files"].get("preview")) if f)]
     if bad or miss:
         print(b, "NOT READY: not validated", bad, "| files missing", miss)
         if "--allow-partial" not in sys.argv: sys.exit(1)
