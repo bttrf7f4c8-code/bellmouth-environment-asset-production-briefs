@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-25 20:23 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-25 21:24 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 60 |
-| Validated (file checks passed) | 60 |
-| Uploaded (content verified on GitHub) | 60 |
-| Remaining (not started) | 2940 |
+| Completed (files exist) | 108 |
+| Validated (file checks passed) | 80 |
+| Uploaded (content verified on GitHub) | 80 |
+| Remaining (not started) | 2892 |
 | Total | 3000 |
 
 Nothing has been tested in Unreal. Row by row: `tracker/tracker.csv`.
@@ -18,20 +18,21 @@ Nothing has been tested in Unreal. Row by row: `tracker/tracker.csv`.
 
 | Batch | Rows | Where | Size | Date |
 |---|---|---|---:|---|
-| Batch_001 | ORRA-0101 to ORRA-0120 (20) | [commit a81dba4](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/a81dba42e486add61f97355400f28af3386bf504/Batch_001) | 159 MB | 2026-12-25 20:23 |
+| Batch_001 | ORRA-0101 to ORRA-0120 (20) | [commit 0e16e12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0e16e124765a28fabbc63837afcf1835580ff6c7/Batch_001) | 162 MB | 2026-12-25 21:24 |
 | Batch_002 | ORRA-0121 to ORRA-0140 (20) | [commit 0412f00](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0412f0063562e96a6d30f8ad704d5dd6ee26c291/Batch_002) | 218 MB | 2026-12-25 20:23 |
-| Batch_003 | ORRA-0141 to ORRA-0160 (20) | [commit a81dba4](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/a81dba42e486add61f97355400f28af3386bf504/Batch_003) | 176 MB | 2026-12-25 20:23 |
+| Batch_003 | ORRA-0141 to ORRA-0160 (20) | [commit 0e16e12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0e16e124765a28fabbc63837afcf1835580ff6c7/Batch_003) | 176 MB | 2026-12-25 21:24 |
+| Batch_004 | ORRA-0081 to ORRA-0100 (20) | [commit 0e16e12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0e16e124765a28fabbc63837afcf1835580ff6c7/Batch_004) | 130 MB | 2026-12-25 21:24 |
 
 ## By category
 
 | Category | Rows | Completed | Validated | Uploaded | Remaining |
 |---|---:|---:|---:|---:|---:|
-| Modular town architecture | 120 | 0 | 0 | 0 | 120 |
+| Modular town architecture | 120 | 20 | 0 | 0 | 100 |
 | Roofs, galleries and structure | 120 | 0 | 0 | 0 | 120 |
 | Doors, windows and glazing | 120 | 0 | 0 | 0 | 120 |
 | Commerce and facade detail | 120 | 0 | 0 | 0 | 120 |
-| Harbor and coastal structures | 120 | 0 | 0 | 0 | 120 |
-| Roads, pathways and circulation | 120 | 20 | 20 | 20 | 100 |
+| Harbor and coastal structures | 120 | 20 | 20 | 20 | 100 |
+| Roads, pathways and circulation | 120 | 28 | 20 | 20 | 92 |
 | Terrain and geological formations | 120 | 20 | 20 | 20 | 100 |
 | Water, shore and wet ground | 120 | 20 | 20 | 20 | 100 |
 | Trees and woody vegetation | 120 | 0 | 0 | 0 | 120 |
@@ -54,7 +55,8 @@ Nothing has been tested in Unreal. Row by row: `tracker/tracker.csv`.
 
 ## Checkpoint
 
+* Unreal feedback of 2026-12-25: cube is 100 x 100 x 100 cm, first walking test passed. Of the 20 road families 3 stay with Bellmouth's own solution, 8 are adapted, 5 missing counterparts are to be added, 4 are to be investigated. Batch_006 answers it. Which families are in which group is not known here yet.
 * In production: Batch_004 harbor (ORRA-0081 to 0100) and Batch_005 town architecture (ORRA-0001 to 0020).
 * Next in order: 0021 to 0080 (roofs, doors and windows, shopfronts), then 0161 to 0200 (trees, ground cover), then 0201 to 0500, then variants V2 to V6 of every family (0501 to 3000).
-* To resume: read this file and tracker/tracker.csv, copy shared/orra_core.py (1.0.5) and shared/textures into the new batch, write its generator.py, validate, finalize, then deliver_batch.py pack, push, record.
-* Open: nothing has been tested in Unreal. GitHub Releases cannot be created by the production session (HTTP 403).
+* To resume: read this file and tracker/tracker.csv, copy shared/orra_core.py (1.0.5) and shared/textures into the new batch, write its generator.py, validate (tools/M_fbx_validator, tools/orient_check.py), finalize, then deliver_batch.py check, pack, push, record.
+* Open: apart from scale and a first walking test, nothing has been tested in Unreal. GitHub Releases cannot be created by the production session (HTTP 403).
