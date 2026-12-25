@@ -1,0 +1,4023 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_003",
+ "title": "Water, shore and wet ground",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.4",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BasaltSett",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BasaltSett_BC.png",
+    "N": "textures/T_BM_BasaltSett_N.png",
+    "ORM": "textures/T_BM_BasaltSett_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_EarthPacked",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_EarthPacked_BC.png",
+    "N": "textures/T_BM_EarthPacked_N.png",
+    "ORM": "textures/T_BM_EarthPacked_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FoamEdge",
+   "kind": "masked",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoamEdge_BC.png",
+    "N": "textures/T_BM_FoamEdge_N.png",
+    "ORM": "textures/T_BM_FoamEdge_ORM.png"
+   },
+   "notes": "Decal / masked card, 4.0 x 1.2 m, tileable in U only. BC carries opacity in alpha (sRGB on); N DirectX; ORM linear.",
+   "texture_size_px": [
+    2048,
+    512
+   ]
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Moss",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Moss_BC.png",
+    "N": "textures/T_BM_Moss_N.png",
+    "ORM": "textures/T_BM_Moss_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PuddleFilm",
+   "kind": "water",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {},
+   "notes": "Thin translucent film. Opacity = 1 - vertex G (G = rim mask here, not foam).",
+   "shader_maps": {
+    "N": "textures/T_BM_WaterRipple_N.png"
+   }
+  },
+  {
+   "name": "M_BM_ReedBlade",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_ReedBlade_BC.png",
+    "N": "textures/T_BM_ReedBlade_N.png",
+    "ORM": "textures/T_BM_ReedBlade_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RiverPebbles",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_RiverPebbles_BC.png",
+    "N": "textures/T_BM_RiverPebbles_N.png",
+    "ORM": "textures/T_BM_RiverPebbles_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RiverStone",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RiverStone_BC.png",
+    "N": "textures/T_BM_RiverStone_N.png",
+    "ORM": "textures/T_BM_RiverStone_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ShoreRock",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_ShoreRock_BC.png",
+    "N": "textures/T_BM_ShoreRock_N.png",
+    "ORM": "textures/T_BM_ShoreRock_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SiltDark",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SiltDark_BC.png",
+    "N": "textures/T_BM_SiltDark_N.png",
+    "ORM": "textures/T_BM_SiltDark_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WaterSurface",
+   "kind": "water",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {},
+   "notes": "Water shader, see README. N = DirectX ripple normal (1 m tile), FOAM = linear foam height, 2 m tile, sample at UV0 x 0.5, threshold at 1 - G, EDGE = harbour edge mask for ORRA-0146 (8 m, UV0 / 8). No base colour map.",
+   "shader_maps": {
+    "N": "textures/T_BM_WaterRipple_N.png",
+    "FOAM": "textures/T_BM_WaterFoam_M.png",
+    "EDGE": "textures/T_BM_HarborEdgeMask_M.png"
+   }
+  },
+  {
+   "name": "M_BM_WaterfallSheet",
+   "kind": "water",
+   "tile_size_m": 2.0,
+   "texture_px": 1024,
+   "textures": {},
+   "notes": "Falling water: streak height, U runs down the fall (2 m tile), threshold at 1 - G. Pan along +U. Ripple normal at UV0 x 2.",
+   "shader_maps": {
+    "N": "textures/T_BM_WaterRipple_N.png",
+    "FOAM": "textures/T_BM_WaterfallStreaks_M.png"
+   }
+  },
+  {
+   "name": "M_BM_WetSand",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_WetSand_BC.png",
+    "N": "textures/T_BM_WetSand_N.png",
+    "ORM": "textures/T_BM_WetSand_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-0141",
+   "family_id": "F141",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0141_StreamBedStraight",
+   "asset_name": "Shallow stream bed mesh",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0141_StreamBedStraight.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0141_StreamBedStraight.png"
+   },
+   "dimensions_m": [
+    4.0,
+    3.0,
+    0.6279
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.5,
+    -0.5549
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.5,
+    0.073
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.18
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "upstream end on the channel centre line, z = 0 at bank grade; flow is +X",
+   "material_slots": [
+    "M_BM_RiverPebbles",
+    "M_BM_EarthPacked",
+    "M_BM_RiverStone",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 75521,
+   "vertices": 40122,
+   "geometry_sha256": "a82a095043ce362d675663a09539405552638a6a7459d5a45a9b1edeca906c97",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1177125773,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stream family section: 3.0 m wide, 0.44 m deep. Water level z = -0.18. Ends are identical on 0141, 0142, 0154 and the 0158 inlet, stones included.",
+   "water_level_m": -0.18
+  },
+  {
+   "asset_id": "ORRA-0141",
+   "family_id": "F141",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0141_StreamBed_WaterSurface",
+   "asset_name": "Shallow stream bed mesh",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0141_StreamBed_WaterSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0141_StreamBedStraight.png"
+   },
+   "dimensions_m": [
+    4.0,
+    2.25,
+    0.0089
+   ],
+   "bounds_min_m": [
+    0.0,
+    -1.125,
+    -0.1847
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.125,
+    -0.1758
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.18
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0141_StreamBedStraight",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4604,
+   "vertices": 2404,
+   "geometry_sha256": "22ce6016a6359054b71463d14605c4bfc61bf638680afb10df13ae51e919c8f3",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1293366875,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water sheet at z = -0.18. U = metres downstream.",
+   "water_level_m": -0.18
+  },
+  {
+   "asset_id": "ORRA-0142",
+   "family_id": "F142",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0142_RiverBend45",
+   "asset_name": "Meandering river bend mesh",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0142_RiverBend45.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0142_RiverBend45.png"
+   },
+   "dimensions_m": [
+    5.3033,
+    4.318,
+    0.7068
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.5,
+    -0.6791
+   ],
+   "bounds_max_m": [
+    5.3033,
+    2.818,
+    0.0276
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       4.2426,
+       1.7574,
+       0
+      ],
+      "dir": [
+       0.7071,
+       0.7071,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.18
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "upstream end on the centre line, z = 0 at bank grade; flow enters along +X and leaves turned 45 degrees left (+Y)",
+   "material_slots": [
+    "M_BM_RiverPebbles",
+    "M_BM_EarthPacked",
+    "M_BM_RiverStone",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_Moss",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 99675,
+   "vertices": 53079,
+   "geometry_sha256": "d6d4402553aeb072de0fa8272a73014fc7684044ee4ebf34cf11a9a436eecf07",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 15
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1392412074,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Centre-line radius 6.0 m, 45 degrees: exit at (4.2426, 1.7574), two bends turn 90 degrees on a 6 x 6 m footprint. Cut bank with roots outside, gravel point bar inside. For a right-hand turn rotate 180 degrees and reverse the flow direction in the water material.",
+   "water_level_m": -0.18
+  },
+  {
+   "asset_id": "ORRA-0142",
+   "family_id": "F142",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0142_RiverBend45_WaterSurface",
+   "asset_name": "Meandering river bend mesh",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0142_RiverBend45_WaterSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0142_RiverBend45.png"
+   },
+   "dimensions_m": [
+    5.0381,
+    3.8803,
+    0.0098
+   ],
+   "bounds_min_m": [
+    0.0,
+    -1.3274,
+    -0.1849
+   ],
+   "bounds_max_m": [
+    5.0381,
+    2.5529,
+    -0.1751
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       4.2426,
+       1.7574,
+       0
+      ],
+      "dir": [
+       0.7071,
+       0.7071,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.18
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0142_RiverBend45",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 5468,
+   "vertices": 2861,
+   "geometry_sha256": "e24806994ca9b4bb6636cc265f5fd7caa564e8c4707f21c0dd2acfcb65686f1e",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1090147071,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water sheet at z = -0.18, faster on the outside of the bend (B channel). U is stretched 6 % so it ends on a whole metre.",
+   "water_level_m": -0.18
+  },
+  {
+   "asset_id": "ORRA-0143",
+   "family_id": "F143",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0143_RockLinedDitch",
+   "asset_name": "Rock-lined drainage ditch",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0143_RockLinedDitch.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0143_RockLinedDitch.png"
+   },
+   "dimensions_m": [
+    4.0,
+    2.1179,
+    1.0009
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.0724,
+    -0.9216
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.0455,
+    0.0793
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.64
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the centre line, z = 0 at field grade; flow is +X",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_EarthPacked",
+    "M_BM_ShoreRock",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_RiverStone",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 58886,
+   "vertices": 32422,
+   "geometry_sha256": "7c1e25b6982814ac4a4ab53b73aa9d91e1628daf1070a673e6ef34eac3065127",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1889856203,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Trapezoid ditch 2.0 m wide, 0.75 m deep, 0.36 m invert, hand-pitched rubble. Water level z = -0.64 (0.10 m deep); dry version = leave the water sheet out.",
+   "water_level_m": -0.64
+  },
+  {
+   "asset_id": "ORRA-0143",
+   "family_id": "F143",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0143_Ditch_WaterSurface",
+   "asset_name": "Rock-lined drainage ditch",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0143_Ditch_WaterSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0143_RockLinedDitch.png"
+   },
+   "dimensions_m": [
+    4.0,
+    0.68,
+    0.0036
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.34,
+    -0.6416
+   ],
+   "bounds_max_m": [
+    4.0,
+    0.34,
+    -0.638
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.64
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0143_RockLinedDitch",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2560,
+   "vertices": 1377,
+   "geometry_sha256": "c0a69e9e8827d3641904ca3a16b730aabb3c8f48ff44ba2c6964240321faa136",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 142244090,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Trickle at z = -0.64.",
+   "water_level_m": -0.64
+  },
+  {
+   "asset_id": "ORRA-0144",
+   "family_id": "F144",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0144_OrnamentalPondBasin",
+   "asset_name": "Small ornamental pond basin",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0144_OrnamentalPondBasin.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0144_OrnamentalPondBasin.png"
+   },
+   "dimensions_m": [
+    3.7655,
+    3.7647,
+    1.13
+   ],
+   "bounds_min_m": [
+    -1.8828,
+    -1.8829,
+    -0.358
+   ],
+   "bounds_max_m": [
+    1.8826,
+    1.8818,
+    0.772
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       0.22
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the basin, z = 0 at paving grade",
+   "material_slots": [
+    "M_BM_RiverPebbles",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_RiverStone",
+    "M_BM_BasaltSett"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 85125,
+   "vertices": 43267,
+   "geometry_sha256": "7fa11ba5bab401ef9630e61d02191d6f595ac6eb67b5dca7d6351f56edbbc82c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 30
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 548744508,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Quatrefoil basin, 3.8 m overall, coping top 0.385 m, floor -0.25 m, water level +0.22 m. Four ball finials on the cusps, dry pedestal bowl in the middle.",
+   "water_level_m": 0.22
+  },
+  {
+   "asset_id": "ORRA-0144",
+   "family_id": "F144",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0144_Pond_WaterSurface",
+   "asset_name": "Small ornamental pond basin",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0144_Pond_WaterSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0144_OrnamentalPondBasin.png"
+   },
+   "dimensions_m": [
+    3.224,
+    3.224,
+    0.0039
+   ],
+   "bounds_min_m": [
+    -1.612,
+    -1.612,
+    0.218
+   ],
+   "bounds_max_m": [
+    1.612,
+    1.612,
+    0.2218
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       0.22
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0144_OrnamentalPondBasin",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4480,
+   "vertices": 2305,
+   "geometry_sha256": "8e088ab86d49a05e41c28b858f9a75c499cd6b1758b1e033cd320ccdfd3272fa",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 412914201,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Still water at z = +0.22.",
+   "water_level_m": 0.22
+  },
+  {
+   "asset_id": "ORRA-0145",
+   "family_id": "F145",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0145_CisternPoolSurface",
+   "asset_name": "Village cistern pool surface",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0145_CisternPoolSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0145_CisternPoolSurface.png"
+   },
+   "dimensions_m": [
+    3.95,
+    2.55,
+    0.445
+   ],
+   "bounds_min_m": [
+    -1.975,
+    -1.275,
+    -0.36
+   ],
+   "bounds_max_m": [
+    1.975,
+    1.275,
+    0.085
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     2.6,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.35
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the cistern, z = 0 at paving grade; the sheet sits at z = -0.35",
+   "material_slots": [
+    "M_BM_WaterSurface",
+    "M_BM_WaterfallSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7958,
+   "vertices": 4130,
+   "geometry_sha256": "6be4d061ff93b1c235e5da20c202b5c7571af4f62f57f3d5fe2315d116385bb2",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1332778858,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Primary = the pool surface, 3.95 x 2.55 m, a thin jet from the inlet pipe and ripples spreading from (-1.4, 0.6), cut out over the two dry steps. R = depth over 1.25 m here. Needs the _CisternBasin companion around it.",
+   "water_level_m": -0.35
+  },
+  {
+   "asset_id": "ORRA-0145",
+   "family_id": "F145",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0145_CisternBasin",
+   "asset_name": "Village cistern pool surface",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0145_CisternBasin.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0145_CisternPoolSurface.png"
+   },
+   "dimensions_m": [
+    4.7185,
+    3.3992,
+    1.9368
+   ],
+   "bounds_min_m": [
+    -2.3592,
+    -1.6997,
+    -1.725
+   ],
+   "bounds_max_m": [
+    2.3593,
+    1.6995,
+    0.2118
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.35
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "steps_top",
+      "pos_m": [
+       2,
+       -0.92,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the cistern, z = 0 at paving grade",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 130700,
+   "vertices": 68961,
+   "geometry_sha256": "a4efbcfeb5119cc3b051b2f388ba1e69a469d3036e0a70b50251250cc7913c6b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 97867533,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Companion structure: 4.0 x 2.6 m clear, 1.6 m deep, coping top +0.105 m, seven 0.20 m steps, stone inlet. Cut a 4.6 x 3.3 m hole in the landscape.",
+   "water_level_m": -0.35
+  },
+  {
+   "asset_id": "ORRA-0146",
+   "family_id": "F146",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0146_HarborWaterEdge",
+   "asset_name": "Harbor water plane with edge mask",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0146_HarborWaterEdge.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0146_HarborWaterEdge.png"
+   },
+   "dimensions_m": [
+    8.0,
+    8.0,
+    0.1512
+   ],
+   "bounds_min_m": [
+    -4.0,
+    -4.0,
+    -0.0671
+   ],
+   "bounds_max_m": [
+    4.0,
+    4.0,
+    0.084
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     8,
+     8,
+     0
+    ],
+    "tiles_along": [
+     "x",
+     "y"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -4,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "y-",
+      "pos_m": [
+       0,
+       -4,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "wall_edge",
+      "pos_m": [
+       0,
+       4,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 8 x 8 m tile, z = 0 = mean water level (place at the harbour water height)",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 8192,
+   "vertices": 4225,
+   "geometry_sha256": "640cbbccbf8f49245ea939e10f0fadeb527eeb0346976bd06583f41df6a2ae69",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 994724329,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Edge tile: put y = +4 against the quay. G holds the wall foam, R the depth tint; T_BM_HarborEdgeMask_M carries the same mask at texture resolution (sample with UV0 / 8). Edge and open tiles share one periodic surface, so any mix tiles in X and Y without rotation. No collision: use a water volume. If a UE Water body or a single large plane is used for the harbour, keep only the mask setup.",
+   "water_level_m": 0.0
+  },
+  {
+   "asset_id": "ORRA-0146",
+   "family_id": "F146",
+   "variant_id": "V1",
+   "role": "alternate",
+   "name": "ORRA-0146_HarborWaterOpen",
+   "asset_name": "Harbor water plane with edge mask",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0146_HarborWaterOpen.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0146_HarborWaterOpen.png"
+   },
+   "dimensions_m": [
+    8.0,
+    8.0,
+    0.1512
+   ],
+   "bounds_min_m": [
+    -4.0,
+    -4.0,
+    -0.0671
+   ],
+   "bounds_max_m": [
+    4.0,
+    4.0,
+    0.084
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     8,
+     8,
+     0
+    ],
+    "tiles_along": [
+     "x",
+     "y"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -4,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "y-",
+      "pos_m": [
+       0,
+       -4,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "y+",
+      "pos_m": [
+       0,
+       4,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 8 x 8 m tile, z = 0 = mean water level (place at the harbour water height)",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 8192,
+   "vertices": 4225,
+   "geometry_sha256": "640cbbccbf8f49245ea939e10f0fadeb527eeb0346976bd06583f41df6a2ae69",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1782323499,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Open-water tile (alternate): same wave heights, no foam. Edge and open tiles share one periodic surface, so any mix tiles in X and Y without rotation. No collision: use a water volume. If a UE Water body or a single large plane is used for the harbour, keep only the mask setup.",
+   "water_level_m": 0.0
+  },
+  {
+   "asset_id": "ORRA-0147",
+   "family_id": "F147",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0147_TidalPoolRim",
+   "asset_name": "Tidal pool rock rim",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0147_TidalPoolRim.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0147_TidalPoolRim.png"
+   },
+   "dimensions_m": [
+    3.756,
+    3.7133,
+    0.8842
+   ],
+   "bounds_min_m": [
+    -1.8485,
+    -1.9186,
+    -0.4384
+   ],
+   "bounds_max_m": [
+    1.9076,
+    1.7948,
+    0.4458
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       0.05
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "overflow_notch",
+      "pos_m": [
+       0.567,
+       -1.114,
+       0.05
+      ],
+      "dir": [
+       0.454,
+       -0.891,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the pool, z = 0 at the surrounding rock-shelf grade; the skirt dips to -0.35 m",
+   "material_slots": [
+    "M_BM_ShoreRock",
+    "M_BM_RiverStone",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 66957,
+   "vertices": 34808,
+   "geometry_sha256": "f06212aab60113d105bf66154b2e711e0193949a5b982111d53b1e021274a473",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1486005314,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Free-standing ring, about 4 m across, crest 0.1-0.5 m, pool floor -0.36 m, water level +0.05 m with an overflow notch. Rotate and scale freely; sink the skirt into the shelf.",
+   "water_level_m": 0.05
+  },
+  {
+   "asset_id": "ORRA-0147",
+   "family_id": "F147",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0147_TidalPool_WaterSurface",
+   "asset_name": "Tidal pool rock rim",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0147_TidalPool_WaterSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0147_TidalPoolRim.png"
+   },
+   "dimensions_m": [
+    2.1455,
+    2.2633,
+    0.0023
+   ],
+   "bounds_min_m": [
+    -1.0561,
+    -1.2169,
+    0.0487
+   ],
+   "bounds_max_m": [
+    1.0894,
+    1.0464,
+    0.051
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       0.05
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0147_TidalPoolRim",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 8156,
+   "vertices": 4160,
+   "geometry_sha256": "c0310d67b054e85241f41fdbbd711cfb20e5188aa9d483a6a5336a6bec43f64d",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1687117980,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Still pool at z = +0.05.",
+   "water_level_m": 0.05
+  },
+  {
+   "asset_id": "ORRA-0148",
+   "family_id": "F148",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0148_FoamEdgeDecalCard",
+   "asset_name": "Foam edge decal proxy",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0148_FoamEdgeDecalCard.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0148_FoamEdgeDecalCard.png"
+   },
+   "dimensions_m": [
+    4.0,
+    1.32,
+    0.0989
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -1.11,
+    -0.286
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.21,
+    -0.1871
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       -0.46,
+       -0.3
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0149_WetShoreSand (centre of its 4 x 4 m strip)",
+   "material_slots": [
+    "M_BM_FoamEdge"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2560,
+   "vertices": 1377,
+   "geometry_sha256": "9271a1e970840268c750cef848ef3b310bebe0e8435972b3875db9185ae8e80a",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite: translucent card. No shadows, no collision; cull at about 40 m.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1089124911,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Decal proxy: 4.0 x 1.2 m card draped 7 mm above the 0149 sand and waterline, UV 0..1 across (V = 1 landward), tileable in X. On other terrain use the same textures as a Deferred Decal (4.0 x 1.2 m) instead of this card.",
+   "water_level_m": -0.3
+  },
+  {
+   "asset_id": "ORRA-0149",
+   "family_id": "F149",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0149_WetShoreSand",
+   "asset_name": "Wet shoreline sand strip",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0149_WetShoreSand.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0149_WetShoreSand.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.0,
+    0.5555
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -2.0,
+    -0.5555
+   ],
+   "bounds_max_m": [
+    2.0,
+    2.0,
+    0.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "land",
+      "pos_m": [
+       0,
+       2,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "sea",
+      "pos_m": [
+       0,
+       -2,
+       -0.55
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       -0.46,
+       -0.3
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 4 x 4 m strip, z = 0 at the landward edge (y = +2); sea on -Y",
+   "material_slots": [
+    "M_BM_WetSand",
+    "M_BM_RiverStone",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_ShoreRock",
+    "M_BM_ReedBlade",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 43369,
+   "vertices": 23337,
+   "geometry_sha256": "54b8fb8bb42ba50ff1eca817537a04782186f7064263e7188e3e3c76a667046c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1585813425,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Swash strip: dry berm and wrack line at the top, rippled wet sand below. Falls 0.55 m over 4 m; waterline at z = -0.30, y about -0.46. ORRA-0148 drops in at the same transform.",
+   "water_level_m": -0.3
+  },
+  {
+   "asset_id": "ORRA-0149",
+   "family_id": "F149",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0149_WetShoreSand_WaterSurface",
+   "asset_name": "Wet shoreline sand strip",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0149_WetShoreSand_WaterSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0149_WetShoreSand.png"
+   },
+   "dimensions_m": [
+    4.0,
+    1.9,
+    0.0151
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -2.0,
+    -0.306
+   ],
+   "bounds_max_m": [
+    2.0,
+    -0.1,
+    -0.2909
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       -0.46,
+       -0.3
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0149_WetShoreSand",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7308,
+   "vertices": 3787,
+   "geometry_sha256": "76b59022fded95558fb9b63aa40fefab995abd13b1606616b6c4fff04751ca96",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1378682077,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Shallow sea edge at z = -0.30; replace by the harbour plane or a Water body where one reaches this far.",
+   "water_level_m": -0.3
+  },
+  {
+   "asset_id": "ORRA-0150",
+   "family_id": "F150",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0150_FloodedPath",
+   "asset_name": "Shallow flooded path patch",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0150_FloodedPath.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0150_FloodedPath.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.0,
+    0.3314
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -2.0,
+    -0.1956
+   ],
+   "bounds_max_m": [
+    2.0,
+    2.0,
+    0.1358
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.045
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 4 x 4 m patch, z = 0 at both verges (y = +-2); path runs along X",
+   "material_slots": [
+    "M_BM_EarthPacked",
+    "M_BM_LimestoneWeathered",
+    "M_BM_ShoreRock",
+    "M_BM_RiverStone",
+    "M_BM_BasaltSett",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 46666,
+   "vertices": 24461,
+   "geometry_sha256": "95e682b8048899a917aa77f7ea535688935d60378812c422daea6f843eb5df9a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 374595463,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Rutted earth path with standing water at z = -0.045 (up to about 0.1 m deep) and six half-sunk slabs to step on. Ends match copies of itself, not the dry path ORRA-0105.",
+   "water_level_m": -0.045
+  },
+  {
+   "asset_id": "ORRA-0150",
+   "family_id": "F150",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0150_FloodedPath_WaterSurface",
+   "asset_name": "Shallow flooded path patch",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0150_FloodedPath_WaterSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0150_FloodedPath.png"
+   },
+   "dimensions_m": [
+    4.0,
+    2.3906,
+    0.0018
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -1.2188,
+    -0.0459
+   ],
+   "bounds_max_m": [
+    2.0,
+    1.1719,
+    -0.0441
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.045
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0150_FloodedPath",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4920,
+   "vertices": 2698,
+   "geometry_sha256": "f4e0f7a4f564d18942e13b559e727a8ce03dee6a6628946a0e9d31a06525ad8e",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1331469196,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Standing water at z = -0.045, muddy: use a browner tint than the stream. R = depth over 0.2 m.",
+   "water_level_m": -0.045
+  },
+  {
+   "asset_id": "ORRA-0151",
+   "family_id": "F151",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0151_PuddleRipplePlane",
+   "asset_name": "Puddle ripple plane",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0151_PuddleRipplePlane.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0151_PuddleRipplePlane.png"
+   },
+   "dimensions_m": [
+    2.5018,
+    1.4697,
+    0.005
+   ],
+   "bounds_min_m": [
+    -1.1171,
+    -0.7096,
+    -0.0015
+   ],
+   "bounds_max_m": [
+    1.3847,
+    0.7601,
+    0.0035
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the puddle; z = 0 on the ground, the sheet floats 1 mm above it",
+   "material_slots": [
+    "M_BM_PuddleFilm"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 9520,
+   "vertices": 4817,
+   "geometry_sha256": "216eda31d1f14264ed8e0f6d6607b2aaafc126fbefcf34e7e205c63484b09634",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 252634704,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Free-form puddle, about 2.5 x 1.5 m, with four frozen raindrop rings. For this mesh G is the EDGE mask (1 at the rim): use 1 - G as opacity, not as foam. No collision. Drop it into a dip or accept a 1 mm film on flat ground.",
+   "water_level_m": 0.0
+  },
+  {
+   "asset_id": "ORRA-0152",
+   "family_id": "F152",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0152_RunoffChute",
+   "asset_name": "Rainwater runoff channel",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0152_RunoffChute.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0152_RunoffChute.png"
+   },
+   "dimensions_m": [
+    4.0,
+    1.6005,
+    1.187
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.8,
+    -1.1087
+   ],
+   "bounds_max_m": [
+    4.0,
+    0.8005,
+    0.0783
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     -0.8
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       4,
+       0,
+       -0.8
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.09
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "top of the run on the centre line, z = 0 at grade; water runs down +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_EarthPacked",
+    "M_BM_ShoreRock"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 43320,
+   "vertices": 22091,
+   "geometry_sha256": "b1f1047ad506929d3d51caae10049943a4cdd6b926184c4b64312ec1a46f55f1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 369841192,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Slope chute: 4 m run, 0.80 m drop (1:5), eight 0.10 m steps to slow the water, 0.62 m clear width, 1.6 m overall. Next module starts at (4, 0, -0.8). Water film about 15 mm over each tread; the notes value is the level at the inlet.",
+   "water_level_m": -0.09
+  },
+  {
+   "asset_id": "ORRA-0152",
+   "family_id": "F152",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0152_RunoffChute_WaterSurface",
+   "asset_name": "Rainwater runoff channel",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0152_RunoffChute_WaterSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0152_RunoffChute.png"
+   },
+   "dimensions_m": [
+    4.005,
+    0.636,
+    0.8017
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.318,
+    -0.8713
+   ],
+   "bounds_max_m": [
+    4.005,
+    0.318,
+    -0.0696
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     -0.8
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       4,
+       0,
+       -0.8
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.09
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0152_RunoffChute",
+   "material_slots": [
+    "M_BM_WaterSurface",
+    "M_BM_WaterfallSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 1320,
+   "vertices": 728,
+   "geometry_sha256": "fa4d7dfa7e45f307093d5b806d1490b02fe69232281cce78d4a86a207844388d",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1310056149,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stepped film with foam at each toe (G).",
+   "water_level_m": -0.09
+  },
+  {
+   "asset_id": "ORRA-0153",
+   "family_id": "F153",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0153_SpringSurround",
+   "asset_name": "Stone spring emergence surround",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0153_SpringSurround.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0153_SpringSurround.png"
+   },
+   "dimensions_m": [
+    4.8237,
+    3.6069,
+    1.9914
+   ],
+   "bounds_min_m": [
+    -2.4278,
+    -1.211,
+    -0.4268
+   ],
+   "bounds_max_m": [
+    2.3959,
+    2.3958,
+    1.5646
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "outflow",
+      "pos_m": [
+       0,
+       -1.1,
+       -0.16
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0.5,
+       -0.06
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the half-round basin front, z = 0 at paving grade; opens towards -Y, mound on +Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_ShoreRock",
+    "M_BM_RiverPebbles",
+    "M_BM_RiverStone",
+    "M_BM_BasaltSett",
+    "M_BM_EarthPacked",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 82481,
+   "vertices": 43705,
+   "geometry_sha256": "eb77533e51b4e3adf7879d9c40b2f3b0d9daae4d96226e63760f988e5c2792c8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 797495923,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Half-round rubble niche, 2.4 m clear, 1.5 m high, water leaves a rock cleft at z = 0.40 and spills over a sill into a basin (level -0.06 m), then out through a 0.5 m channel. The earth mound hides the wall back; sink it into a slope.",
+   "water_level_m": -0.06
+  },
+  {
+   "asset_id": "ORRA-0153",
+   "family_id": "F153",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0153_SpringSurround_WaterSurface",
+   "asset_name": "Stone spring emergence surround",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0153_SpringSurround_WaterSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0153_SpringSurround.png"
+   },
+   "dimensions_m": [
+    2.4,
+    2.8,
+    0.561
+   ],
+   "bounds_min_m": [
+    -1.2,
+    -1.1,
+    -0.136
+   ],
+   "bounds_max_m": [
+    1.2,
+    1.7,
+    0.425
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0.5,
+       -0.06
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0153_SpringSurround",
+   "material_slots": [
+    "M_BM_WaterSurface",
+    "M_BM_WaterfallSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2268,
+   "vertices": 1246,
+   "geometry_sha256": "31235fcb8a39841dd75344234d2b8612c36435c4f6c1aac230c411b6660a120b",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1430873707,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Three sheets in one mesh: cleft and fall, basin (z = -0.06), outflow.",
+   "water_level_m": -0.06
+  },
+  {
+   "asset_id": "ORRA-0154",
+   "family_id": "F154",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0154_RiverFordStones",
+   "asset_name": "River ford stone cluster",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0154_RiverFordStones.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0154_RiverFordStones.png"
+   },
+   "dimensions_m": [
+    4.0,
+    3.0,
+    0.5799
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.5,
+    -0.5593
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.5,
+    0.0206
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.18
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "walk_south",
+      "pos_m": [
+       2,
+       -1.5,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "walk_north",
+      "pos_m": [
+       2,
+       1.5,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "upstream end on the channel centre line, z = 0 at bank grade; flow is +X, walk along Y at x = 2",
+   "material_slots": [
+    "M_BM_RiverPebbles",
+    "M_BM_EarthPacked",
+    "M_BM_RiverStone",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 76066,
+   "vertices": 40291,
+   "geometry_sha256": "992b867f8d4320ebf12cc15aaed5536dca5ecbd5b4101888fcc1991e19e90401",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2043772852,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Four stepping stones, tops 0.04-0.10 m below bank grade and 0.08-0.14 m above the water. Same end section as 0141/0142.",
+   "water_level_m": -0.18
+  },
+  {
+   "asset_id": "ORRA-0154",
+   "family_id": "F154",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0154_RiverFord_WaterSurface",
+   "asset_name": "River ford stone cluster",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0154_RiverFord_WaterSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0154_RiverFordStones.png"
+   },
+   "dimensions_m": [
+    4.0,
+    2.35,
+    0.0197
+   ],
+   "bounds_min_m": [
+    0.0,
+    -1.2,
+    -0.1904
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.15,
+    -0.1707
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.18
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0154_RiverFordStones",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6912,
+   "vertices": 3590,
+   "geometry_sha256": "f0cbd46d9334360e64b43e386d42f95525e39cd2c4d19fb911bf4a558799b0af",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 609566944,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water sheet at z = -0.18 with a riffle and foam collars at the stones.",
+   "water_level_m": -0.18
+  },
+  {
+   "asset_id": "ORRA-0155",
+   "family_id": "F155",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0155_ReedMarshEdge",
+   "asset_name": "Reed-fringed marsh edge",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0155_ReedMarshEdge.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0155_ReedMarshEdge.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.0997,
+    2.0692
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -2.092,
+    -0.4709
+   ],
+   "bounds_max_m": [
+    2.0,
+    2.0077,
+    1.5983
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "land",
+      "pos_m": [
+       0,
+       2,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "marsh",
+      "pos_m": [
+       0,
+       -2,
+       -0.46
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.16
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 4 x 4 m strip, z = 0 at the dry edge (y = +2); open water on -Y",
+   "material_slots": [
+    "M_BM_SiltDark",
+    "M_BM_EarthPacked",
+    "M_BM_ReedBlade",
+    "M_BM_TimberWeathered",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 57510,
+   "vertices": 37939,
+   "geometry_sha256": "f0090355e4c5d82408e8773daf0fe4444b4410239b378e81a6c1ea0bc7640457",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite with Preserve Area on for the blades; if Nanite foliage is off, build LOD1 at 40 % and LOD2 at 12 %",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 394208840,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hummocky mud with 13 reed clumps of folded-ribbon blades (own two-sided slot M_BM_ReedBlade; put wind only on that slot). Dry edge at y = +2, bed -0.46 m at y = -2, water level z = -0.16. Reeds are part of this mesh; standalone reeds are ORRA-0186.",
+   "water_level_m": -0.16
+  },
+  {
+   "asset_id": "ORRA-0155",
+   "family_id": "F155",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0155_ReedMarsh_WaterSurface",
+   "asset_name": "Reed-fringed marsh edge",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0155_ReedMarsh_WaterSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0155_ReedMarshEdge.png"
+   },
+   "dimensions_m": [
+    4.0,
+    2.65,
+    0.0022
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -2.0,
+    -0.1612
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.65,
+    -0.159
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.16
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0155_ReedMarshEdge",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 8198,
+   "vertices": 4246,
+   "geometry_sha256": "6ec7a93ed624ed355602cbbd899f30a522df82e85581c57104953721230001e4",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2101245518,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Still, tannin-brown water at z = -0.16. R = depth over 0.3 m.",
+   "water_level_m": -0.16
+  },
+  {
+   "asset_id": "ORRA-0156",
+   "family_id": "F156",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0156_StreamGravelBed",
+   "asset_name": "Stream gravel sediment bed",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0156_StreamGravelBed.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0156_StreamGravelBed.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.0,
+    0.2817
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -2.0,
+    -0.0939
+   ],
+   "bounds_max_m": [
+    2.0,
+    2.0,
+    0.1878
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     4,
+     0
+    ],
+    "tiles_along": [
+     "x",
+     "y"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "y-",
+      "pos_m": [
+       0,
+       -2,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "y+",
+      "pos_m": [
+       0,
+       2,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 4 x 4 m tile, z = 0 = mean bed height; place it at the river floor",
+   "material_slots": [
+    "M_BM_RiverPebbles",
+    "M_BM_WetSand",
+    "M_BM_BasaltSett",
+    "M_BM_RiverStone",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 150806,
+   "vertices": 79151,
+   "geometry_sha256": "752ce80ee98e8be193176eebee31e712dc66aa79a83b282b8e88cbe3b8af0d80",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1150286033,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bed tile for rivers wider than the 3 m stream: cobble clusters, gravel and sand lenses, one waterlogged branch. Tiles on all four sides without rotation. No own water sheet: it goes under a Water body or the harbour plane, or stays dry as a gravel bar."
+  },
+  {
+   "asset_id": "ORRA-0157",
+   "family_id": "F157",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0157_CanalEdge",
+   "asset_name": "Weathered canal retaining edge",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0157_CanalEdge.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0157_CanalEdge.png"
+   },
+   "dimensions_m": [
+    4.0,
+    2.4,
+    1.9335
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.2,
+    -1.92
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.2,
+    0.0135
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       -0.6,
+       -0.5
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run at the coping face line (y = 0), z = 0 at the towpath; canal on -Y, land on +Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_CastIron",
+    "M_BM_BasaltSett",
+    "M_BM_TimberWeathered",
+    "M_BM_SiltDark",
+    "M_BM_ShoreRock"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 75787,
+   "vertices": 40312,
+   "geometry_sha256": "f5c85c631a9543c5e2b99b8bfc9494bdd50a44aa955a9210801c76cf0e486acd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1959392494,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "1.9 m wall with rounded coping, iron cramps, two timber rubbing posts, a land drain and a 0.65 m sett strip. Canal water level z = -0.50, bed about -1.7 m. Only 1.2 m of canal bed is included.",
+   "water_level_m": -0.5
+  },
+  {
+   "asset_id": "ORRA-0157",
+   "family_id": "F157",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0157_CanalEdge_WaterSurface",
+   "asset_name": "Weathered canal retaining edge",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0157_CanalEdge_WaterSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0157_CanalEdge.png"
+   },
+   "dimensions_m": [
+    4.0,
+    2.02,
+    0.0065
+   ],
+   "bounds_min_m": [
+    0.0,
+    -2.0,
+    -0.5034
+   ],
+   "bounds_max_m": [
+    4.0,
+    0.02,
+    -0.4969
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       -0.6,
+       -0.5
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0157_CanalEdge",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4096,
+   "vertices": 2145,
+   "geometry_sha256": "d98b3c01e2e4504d9ca0a8e691e57174467ba6f4a7d748380870c3601775ab06",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 657866832,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Canal surface z = -0.50 from the wall to y = -2.0; the outer edge is flat, so a mirrored copy closes a 4 m wide canal.",
+   "water_level_m": -0.5
+  },
+  {
+   "asset_id": "ORRA-0158",
+   "family_id": "F158",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0158_WaterfallSpill",
+   "asset_name": "Waterfall cliff spill mesh",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0158_WaterfallSpill.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0158_WaterfallSpill.png"
+   },
+   "dimensions_m": [
+    4.2,
+    4.2,
+    3.5726
+   ],
+   "bounds_min_m": [
+    0.0,
+    -2.1,
+    -3.75
+   ],
+   "bounds_max_m": [
+    4.2,
+    2.1,
+    -0.1774
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.18
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "pool_level",
+      "pos_m": [
+       3,
+       0,
+       -3.7
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "stream inlet on the centre line, z = 0 at bank grade (same origin as ORRA-0158_CliffRock)",
+   "material_slots": [
+    "M_BM_WaterSurface",
+    "M_BM_WaterfallSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 13076,
+   "vertices": 6977,
+   "geometry_sha256": "98fe234ec4556619cd3e8526b7610c8f4679fd28d674a62fb85aae9f552337d2",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 467162279,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Primary = the spill: inlet sheet, one main fall and five offset strands with ragged edges, plunge pool with a foam boil. U runs down the fall in metres, G rises to 1 at the foot. Drop 3.5 m, 2.0 m wide. Add mist and spray with Niagara in Unreal.",
+   "water_level_m": -0.18
+  },
+  {
+   "asset_id": "ORRA-0158",
+   "family_id": "F158",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0158_CliffRock",
+   "asset_name": "Waterfall cliff spill mesh",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0158_CliffRock.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0158_WaterfallSpill.png"
+   },
+   "dimensions_m": [
+    4.2,
+    5.2,
+    4.5072
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -2.6,
+    -4.284
+   ],
+   "bounds_max_m": [
+    4.2,
+    2.6,
+    0.2232
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "pool_level",
+      "pos_m": [
+       3,
+       0,
+       -3.7
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "outlet",
+      "pos_m": [
+       4.2,
+       0,
+       -3.7
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "stream inlet on the centre line, z = 0 at bank grade; flow is +X, fall at x about 1.1",
+   "material_slots": [
+    "M_BM_RiverPebbles",
+    "M_BM_EarthPacked",
+    "M_BM_ShoreRock",
+    "M_BM_RiverStone",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 104093,
+   "vertices": 53548,
+   "geometry_sha256": "db2c943d276847f2b9fcc38e7fa4e4bc2fa97d18bb44647c6f9d95425e86bff5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 745106346,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Companion rock for ORRA-0158: inlet matches the 3 m stream section; 3.5 m drop to a plunge pool (level -3.70, floor -4.25). 5.2 m wide, sides are open edges to bury in cliff modules.",
+   "water_level_m": -0.18
+  },
+  {
+   "asset_id": "ORRA-0159",
+   "family_id": "F159",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0159_MillraceSection",
+   "asset_name": "Waterwheel millrace section",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0159_MillraceSection.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0159_MillraceSection.png"
+   },
+   "dimensions_m": [
+    4.0,
+    1.6755,
+    2.6678
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.8375,
+    -1.09
+   ],
+   "bounds_max_m": [
+    4.0,
+    0.838,
+    1.5778
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wheel_axle",
+      "pos_m": [
+       2.7,
+       0,
+       0.45
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.2
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "tail_level",
+      "pos_m": [
+       4,
+       0,
+       -0.62
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "upstream end on the channel centre line, z = 0 at the coping; flow is +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 88660,
+   "vertices": 46312,
+   "geometry_sha256": "d140a0d9ef58871c78e6367182100f42add15eda1cc885cfd520ae2dcf2717af",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 11
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 589750048,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "No wheel included. Clear width 0.90 m, head water -0.20, tail water -0.62. Bearings take an axle of 0.06 m radius at (2.7, z = 0.45), wheel up to 2.4 m diameter and 0.80 m wide (5 cm clearance over the curved breast). Floor drops from -0.55 to -0.80, so two of these do not chain directly; masonry courses do line up. Gate is one mesh with the frame: split it if it should move.",
+   "water_level_m": -0.2
+  },
+  {
+   "asset_id": "ORRA-0159",
+   "family_id": "F159",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0159_Millrace_WaterSurface",
+   "asset_name": "Waterwheel millrace section",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0159_Millrace_WaterSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0159_MillraceSection.png"
+   },
+   "dimensions_m": [
+    4.0,
+    0.91,
+    0.4595
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.455,
+    -0.6574
+   ],
+   "bounds_max_m": [
+    4.0,
+    0.455,
+    -0.1978
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.2
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "tail_level",
+      "pos_m": [
+       4,
+       0,
+       -0.62
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0159_MillraceSection",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2560,
+   "vertices": 1394,
+   "geometry_sha256": "bac49933c2ed47b2c1b65bb71a7f6b3862ddc1e10b131ce789ef9e3eccc1a6d6",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 214856765,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Head pond, jet under the gate and tail race.",
+   "water_level_m": -0.2
+  },
+  {
+   "asset_id": "ORRA-0160",
+   "family_id": "F160",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0160_WeirCrest",
+   "asset_name": "Stone weir crest module",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0160_WeirCrest.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0160_WeirCrest.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.8,
+    1.3316
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -3.4,
+    -1.604
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.4,
+    -0.2724
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       1.4,
+       -0.18
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "tail_level",
+      "pos_m": [
+       0,
+       -3.4,
+       -1.12
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the crest line (x = 0, y = 0), z = 0 at bank grade; water flows towards -Y",
+   "material_slots": [
+    "M_BM_RiverPebbles",
+    "M_BM_LimestoneWeathered",
+    "M_BM_ShoreRock",
+    "M_BM_JointGrit",
+    "M_BM_RiverStone",
+    "M_BM_BasaltSett"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 105132,
+   "vertices": 53795,
+   "geometry_sha256": "5d8c4de6245e34f96e44d4f57f394f860c42a469067a7eee3981cc2a332d31fb",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1952351740,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "4 m of crest, 4.8 m along the flow. Crest -0.30, head water -0.18 (stream level), four rough courses down to tail water -1.12, rock toe. Chain in X for any river width; close the ends with banks or walls.",
+   "water_level_m": -0.18
+  },
+  {
+   "asset_id": "ORRA-0160",
+   "family_id": "F160",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0160_WeirCrest_WaterSurface",
+   "asset_name": "Stone weir crest module",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0160_WeirCrest_WaterSurface.fbx",
+    "blend": "source/Batch_003.blend",
+    "preview": "previews/ORRA-0160_WeirCrest.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.8,
+    0.9481
+   ],
+   "bounds_min_m": [
+    0.0,
+    -3.4,
+    -1.1264
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.4,
+    -0.1782
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       1.4,
+       -0.18
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "tail_level",
+      "pos_m": [
+       0,
+       -3.4,
+       -1.12
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0160_WeirCrest",
+   "material_slots": [
+    "M_BM_WaterSurface",
+    "M_BM_WaterfallSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 9504,
+   "vertices": 4900,
+   "geometry_sha256": "19656df411f1b8deeebac5dae618d640ddec8c2f437e8f405c6a2fec14dacd83",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1018067597,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "One continuous sheet from head water -0.18 over the steps to tail water -1.12. U runs along the flow (-Y).",
+   "water_level_m": -0.18
+  }
+ ],
+ "water_vertex_color": {
+  "name": "Col",
+  "applies_to": [
+   "M_BM_WaterSurface",
+   "M_BM_WaterfallSheet",
+   "M_BM_PuddleFilm"
+  ],
+  "R": "depth, 0 = shoreline, 1 = about 0.45 m or more",
+  "G": "foam / edge mask",
+  "B": "flow speed 0..1",
+  "A": "unused (0.5)"
+ }
+}
