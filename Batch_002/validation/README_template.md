@@ -69,6 +69,8 @@ Seven maps are new in this batch (CliffStrata, BasaltRock, WetSilt, CoastalShing
 
 ## Known weak points
 
+* Free module ends (`0121`, `0126`, `0128`, `0130`, `0137`, `0138`, `0139`): the flat end sheet sits about 3.5 cm behind the face so that it cannot poke through at a join.
+  On an uncovered end this shows as a thin slit, clearest on `0126`. Cover free ends with a rock, soil or foliage.
 * `0127` still reads a little like a pedestal rock from some angles. Sink or bury the rear against a slope.
 * `0124` stones are plain angular blocks: fine as scatter, too simple for a hero shot.
 * `0125` is a fan that needs a cliff behind it; seen from the back it is an open slope edge.
