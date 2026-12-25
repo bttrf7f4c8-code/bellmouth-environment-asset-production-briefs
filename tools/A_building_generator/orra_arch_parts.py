@@ -6,6 +6,7 @@ import orra_core as core
 SUN = np.array([.62, -.55, .42]); SUN = SUN / np.linalg.norm(SUN)      # direction TOWARDS the fixed sun, building space
 SHARP = 38.
 I3 = np.eye(3)
+def calm(buf, lo=.35, hi=.65): return buf.paint(lambda V, C: np.c_[C[:, :3], lo + (hi - lo) * C[:, 3]])     # small brightness spread from piece to piece
 
 class Ctx:
     """Everything one building collects: render buffer, collision hulls, clear volumes and checks."""
@@ -81,6 +82,12 @@ def hew(b, size, center=(0, 0, 0), R=I3, mat=LIME, seed=0, r=.014, amp=.004, chi
     n = len(V); C = np.stack([np.full(n, wet), np.clip(moss * (.6 + .9 * noise3(V * 6 + off, 7)), 0, 1), np.clip(grime * (.35 + .7 * noise3(V * 5 + off, 8) + .5 * e), 0, 1), np.full(n, rg.random())], 1)
     return b.add(V @ np.asarray(R, float).T + np.asarray(center, float), _HF, np.stack([u, v], -1) / T + o, np.clip(C, 0, 1), mat)
 
+def wedge(b, quad, fr, w1, depth, mat=LIME, seed=0, **k):
+    """Worn stone with a four-cornered face (arch ring, splayed jamb), 108 triangles. quad = CCW outline in the (u, v) plane of fr."""
+    q = np.asarray(quad, float); q = q if poly_area(q) > 0 else q[::-1]; e = np.linalg.norm(np.roll(q, -1, 0) - q, axis=1); q = np.roll(q, -1, 0) if e[1] + e[3] > e[0] + e[2] else q; W, H = (np.linalg.norm(q[1] - q[0]) + np.linalg.norm(q[2] - q[3])) / 2, (np.linalg.norm(q[3] - q[0]) + np.linalg.norm(q[2] - q[1])) / 2; t = Buf(); hew(t, (W, H, depth), mat=mat, seed=seed, **k); O, R = fr
+    def fit(V): a, c = V[:, :1] / W + .5, V[:, 1:2] / H + .5; p = (q[0] * (1 - a) + q[1] * a) * (1 - c) + (q[3] * (1 - a) + q[2] * a) * c; return np.c_[p, V[:, 2] + w1 - depth / 2] @ R.T + O
+    return b.merge(t.deform(fit))
+
 def strut(b, p0, p1, w, h, mat=TIMBER, seed=0, up=(0, 0, 1), **k):
     """Straight member from p0 to p1, w sideways and h towards `up`."""
     p0, p1 = np.asarray(p0, float), np.asarray(p1, float); d = p1 - p0; L = np.linalg.norm(d); x = d / L
@@ -128,11 +135,11 @@ def arch_z(x, x0, x1, zs, rise): h, c = (x1 - x0) / 2, (x0 + x1) / 2; Rr = (h * 
 
 def reveal(ctx, fr, o, d, mat, cfn=None, uvo=(0, 0), inner=True, floor=True, seg=14, fill=None):
     """Jambs, sill and head of one opening through depth d, including the spandrels of an arched head."""
-    b = ctx.b; O, R = fr; x0, x1, z0, z1 = o["x0"], o["x1"], o["z0"], o["z1"]; rise = o.get("arch", 0); zs = z1 - rise
+    b = ctx.b; O, R = fr; x0, x1, z0, z1 = o["x0"], o["x1"], o["z0"] - (.004 if o.get("type") in ("arch_open", "opening", "door", "double_door") else 0), o["z1"]; rise = o.get("arch", 0); zs = z1 - rise          # open passages: the sill stays just under the paving
     def quad(p, uv, rev=False):
         if rev: p, uv = p[::-1], uv[::-1]
         W = np.array(p, float) @ R.T + O; b.add(W, [[0, 1, 2, 3]], np.array([uv], float) / TILE_M[mat] + np.asarray(uvo), cfn(W) if cfn else [0, 0, .35, .52], mat)
-    quad([(x0, z0, 0), (x0, z0, -d), (x0, zs, -d), (x0, zs, 0)], [(0, z0), (-d, z0), (-d, zs), (0, zs)], True); quad([(x1, z0, 0), (x1, z0, -d), (x1, zs, -d), (x1, zs, 0)], [(0, z0), (d, z0), (d, zs), (0, zs)])
+    quad([(x0, z0, 0), (x0, z0, -d), (x0, zs, -d), (x0, zs, 0)], [(0, z0), (-d, z0), (-d, zs), (0, zs)]); quad([(x1, z0, 0), (x1, z0, -d), (x1, zs, -d), (x1, zs, 0)], [(0, z0), (d, z0), (d, zs), (0, zs)], True)
     if floor: quad([(x0, z0, 0), (x1, z0, 0), (x1, z0, -d), (x0, z0, -d)], [(x0, 0), (x1, 0), (x1, d), (x0, d)])
     if not rise: quad([(x0, z1, 0), (x1, z1, 0), (x1, z1, -d), (x0, z1, -d)], [(x0, 0), (x1, 0), (x1, -d), (x0, -d)], True); return
     t = np.linspace(0, np.pi, seg + 1); xs = (x0 + x1) / 2 - np.cos(t) * (x1 - x0) / 2; za = arch_z(xs, x0, x1, zs, rise); za[0] = za[-1] = zs; za[seg // 2] = z1; m2 = fill or mat
@@ -142,6 +149,28 @@ def reveal(ctx, fr, o, d, mat, cfn=None, uvo=(0, 0), inner=True, floor=True, seg
         elif z1 - za1 < 1e-5: q = [q[0], q[1], q[3]]
         for wz, rev in ((0., False), (-d, True)) if inner else ((0., False),):
             p = np.array([(x, y, wz) for x, y in q]) @ R.T + O; uv = np.array(q) / TILE_M[m2] + np.asarray(uvo); f = np.arange(len(q))[None]; f = f[:, ::-1] if rev else f; b.add(p, f, uv[f], cfn(p) if cfn else [0, 0, .3, .52], m2)
+
+def close_ends(b, planes, depth=.05, where=None, skip=(), upto=None):
+    """Closes the slit between a wall sheet and its core where the sheet stops at a module border: a strip lying in the border plane, from the sheet edge inwards.
+    planes = [(point, outward normal)]; parts whose open edges lie in such a plane get the strip."""
+    off = np.r_[0, np.cumsum([len(v) for v in b.V])]
+    for i in range(upto or len(b.F)):
+        F = np.asarray(b.F[i]); V = np.asarray(b.V[i]); m = b.mats[b.M[i][0]]
+        if m in skip or where and not where(V.mean(0)): continue
+        F = np.where(F >= 0, F - off[i], -1); E = {}
+        for f in F.tolist():
+            f = [q for q in f if q >= 0]
+            for p, q in zip(f, f[1:] + f[:1]): E.setdefault((min(p, q), max(p, q)), []).append((p, q))
+        P0 = V[F[:, :3]]; n = np.cross(P0[:, 1] - P0[:, 0], P0[:, 2] - P0[:, 0]).sum(0); ln = np.linalg.norm(n)
+        if ln < 1e-9: continue                                  # a closed body, not a sheet
+        n /= ln
+        for pt, pn in planes:
+            pn = np.asarray(pn, float); on = np.abs((V - pt) @ pn) < 1e-4; ed = [e[0] for e in E.values() if len(e) == 1 and on[e[0][0]] and on[e[0][1]]]
+            if not ed: continue
+            d = -(n - (n @ pn) * pn)
+            if np.linalg.norm(d) < .5 or d[2] > .3: continue          # never grow a strip upwards out of a wall head
+            d *= depth / np.linalg.norm(d); e = np.array(ed); Q = np.stack([V[e[:, 0]], V[e[:, 1]], V[e[:, 1]] + d, V[e[:, 0]] + d], 1); nq = np.cross(Q[:, 1] - Q[:, 0], Q[:, 2] - Q[:, 0]) @ pn; Q[nq < 0] = Q[nq < 0][:, ::-1]
+            t = np.cross(pn, d / depth); f = np.arange(4 * len(e)).reshape(-1, 4); W = Q.reshape(-1, 3) - pn * .0015; b.add(W, f, (np.stack([W @ t, W @ d / depth], 1) / TILE_M[m])[f], [0, 0, .5, .5], m)
 
 class ZTop:
     """Top edge of a wall as a piecewise-linear function of u."""
@@ -158,7 +187,7 @@ def wall_hulls(ctx, fr, u0, u1, v0, v1, t, holes, ztop=None):
     if x < u1 - .02: ctx.hull(fr, x, u1, v0, v1, -t, 0)
     if ztop is not None:
         for (a, za), (c, zc) in zip(ztop.p[:-1], ztop.p[1:]):
-            if max(za, zc) > v1 + .05: ctx.hulls.append([tuple(np.array((x, y, w)) @ R.T + O) for x, y in ((a, v1), (c, v1), (a, za), (c, zc)) for w in (-t, 0)])
+            if max(za, zc) > v1 + .05 and c - a > .02: ctx.hulls.append([tuple(np.array((x, y, w)) @ R.T + O) for x, y in ((a, v1), (c, v1), (a, za), (c, zc)) for w in (-t, 0)])
 
 STYLES = dict(rubble=(RUBBLE, .30, .016), plaster=(PLASTER, .30, .009), brick=(BRICK, .30, .004), frame=(PLASTER, .20, .008), boards=(TIMBER, .16, .0), partition=(PLASTER, .12, .004))
 
@@ -176,7 +205,7 @@ def wall(ctx, fr, L, v0, v1, style, ops=(), t=None, il=0., ir=0., inner=PLASTER,
         O, R = fr; fi = (O + R @ np.array([L, 0, -t]), R @ np.diag([-1, 1, -1.])); hi = [(L - h[1], L - h[0], h[2], h[3]) for h in holes]; ic = lambda P: np.broadcast_to([.0, .0, .20, .52], (len(P), 4))
         surf(ctx, fi, ir, L - il, v0, v1, hi, inner, .004, .6, ic, 0., None, uvo)
         if ztop is not None and attic: surf(ctx, fi, 0, L, v1, v1 + 1, [], inner, .003, .6, ic, 0., ZTop([(L - u, z) for u, z in ztop.p[::-1]]), uvo)
-    if hulls: wall_hulls(ctx, fr, 0, L, v0, v1, t, holes, ztop)
+    if hulls: wall_hulls(ctx, fr, 0, L, v0, v1, t, [(o["x0"], o["x1"], o["z0"], o["z1"]) for o in ops if o["type"] in ("door", "double_door", "opening", "arch_open")], ztop)          # glazed and shuttered openings stay solid
 
 def timber_frame(ctx, fr, L, v0, v1, ops, bays=2., corner=(True, True), ztop=None, pw=.18):
     """Exposed frame standing about 40 mm proud of the plaster infill; members slightly irregular, every opening trimmed."""
@@ -217,8 +246,7 @@ def board_skin(ctx, fr, L, v0, v1, holes, ztop=None, cfn=None, w=.17):
         cuts = [h for h in holes if h[0] < c - .01 and h[1] > a + .01]; tp = min(ztop(a), ztop(c)) if ztop else v1; segs = [(v0 + r.uniform(-.015, .01), tp)]
         for h in cuts: segs = [q for s in segs for q in ((s[0], min(s[1], h[2])), (max(s[0], h[3]), s[1])) if q[1] - q[0] > .04]
         for s in segs: z = r.uniform(-.004, .004); C = cfn(np.array([fr[1] @ np.array([(a + c) / 2, s[0] + .1, 0]) + fr[0]]))[0]; bx(b, fr, a + .003, c - .003, s[0], s[1], -.028 + z, z, seed=ctx.sd("bd"), grain="v", r=.004, jit=.0015, moss=C[1] * .6, wet=C[0] * .5, grime=.3 + C[2] * .4)
-    O, R = fr; u = [(0, v0), (L, v0)] + ([(q, z) for q, z in ztop.p[::-1]] if ztop else [(L, v1), (0, v1)])     # dark sheathing behind the gaps
-    for h in [None]: surf(ctx, fr, 0, L, v0, v1, holes, TIMBER, 0., 1.5, lambda P: np.broadcast_to([.0, .0, .9, .1], (len(P), 4)), -.034)
+    surf(ctx, fr, 0, L, v0, v1, holes, TIMBER, 0., 1.5, lambda P: np.broadcast_to([.0, .0, .9, .1], (len(P), 4)), -.034)
     if ztop is not None: surf(ctx, fr, 0, L, v1, v1 + 1, [], TIMBER, 0., 1.5, lambda P: np.broadcast_to([.0, .0, .9, .1], (len(P), 4)), -.034, ztop)
 
 # ---------------------------------------------------------------- stone trim
@@ -238,13 +266,13 @@ def surround(ctx, fr, o, kind, sill=True, w=.0, proud=.022):
         for side in (0, 1):
             for k in range(n):
                 q = (.27 if (k + side) % 2 else .17) * r.uniform(.92, 1.08); a, c = (x0 - q, x0 + .012) if side == 0 else (x1 - .012, x1 + q)
-                bx(b, fr, a, c, z0 + k * h + .004, z0 + (k + 1) * h - .004, w - .16, w + proud * r.uniform(.7, 1.25), LIME, ctx.sd("j"), hewn=True, step=.4, r=.010, moss=.25 if k == 0 and door_ else 0, grime=.4)
+                bx(b, fr, a, c, z0 + k * h + .004, z0 + (k + 1) * h - .004, w - .16, w + proud * r.uniform(.7, 1.25), LIME, ctx.sd("j"), r=.011, jit=.0035, moss=.25 if k == 0 and door_ else 0, grime=.4)
     if rise and kind != "none":
         h, c = (x1 - x0) / 2, (x0 + x1) / 2; Rr = (h * h + rise * rise) / (2 * rise); cz = z1 - Rr; a0 = math.pi / 2 if abs(rise - h) < 1e-6 else math.asin(min(1, h / Rr)); st = kind != "brick"; rw = o.get("ring", .24 if st else .215)
-        n = max(5, int(round(2 * a0 * Rr / (.26 if st else .078)))) | 1; e = np.linspace(-a0, a0, n + 1); O, R = fr; ff = (O + R[:, 2] * w, R)
+        n = max(5, int(round(2 * a0 * Rr / (.31 if st else .078)))) | 1; e = np.linspace(-a0, a0, n + 1); O, R = fr; ff = (O + R[:, 2] * w, R)
         for k in range(n):
             ro = Rr + rw * (1.18 if k == n // 2 and st else 1); q = np.array([(c + q_ * math.sin(t), cz + q_ * math.cos(t)) for q_, t in ((Rr - .012, e[k]), (Rr - .012, e[k + 1]), (ro, e[k + 1]), (ro, e[k]))]); p = inset_poly(q[::-1] if poly_area(q) < 0 else q, .004)
-            if st: stone(b, p, ff, proud + r.uniform(-.004, .006), .16, LIME, ctx.sd("v"), .07, rr=.012, dome=.004, amp=.003, corner=.012, back=False, grime=.5, chips=.006)
+            if st: wedge(b, p, ff, proud + r.uniform(-.004, .006), .16, LIME, ctx.sd("v"), r=.012, amp=.003, chips=.008, grime=.5)
             else: prism(b, p, (ff[0] + ff[1][:, 2] * (.006 + r.uniform(-.002, .003)), ff[1]), .12, BRICKFACE, ctx.sd("v"), back=False, grime=.4)
     elif not rise:
         if kind == "stone": bx(b, fr, x0 - .24, x1 + .24, z1 - .012, z1 + lh, w - .16, w + proud + .008, LIME, ctx.sd("lin"), hewn=True, step=.35, r=.014, grime=.45)
@@ -269,11 +297,11 @@ def window(ctx, fr, o, mat=P_BLUE, dep=.13, w=.0):
     if rise:
         t = np.linspace(0, np.pi, 13); X = (x0 + x1) / 2 - np.cos(t) * (W / 2 - fw / 2); Z = arch_z(X, x0 + fw / 2, x1 - fw / 2, zs, rise - fw / 2)
         for i in range(12): d = np.array([X[i + 1] - X[i], Z[i + 1] - Z[i], 0]); strut(b, R @ np.array([X[i], Z[i], (w0 + w1) / 2]) + O, R @ np.array([X[i + 1], Z[i + 1], (w0 + w1) / 2]) + O, w1 - w0, fw, mat, sd(), up=np.cross(R[:, 2], R @ d), shade=sh, r=.003)
-        bx(b, fr, x0 + fw, x1 - fw, zs - fw / 2, zs + fw / 2, w0, w1, mat, sd(), **K)
+        bx(b, fr, x0 + fw, x1 - fw, zs - fw / 2, zs + fw / 2, w0 + .002, w1 - .002, mat, sd(), **K)
     else: bx(b, fr, x0 + fw, x1 - fw, z1 - fw, z1, w0, w1, mat, sd(), **K)
     nl = o.get("leaves", 2 if W > .75 else 1); g0, g1 = w0 + .012, w1 - .012; xi = np.linspace(x0 + fw, x1 - fw, nl + 1); lh = zs - (fw / 2 if rise else fw); s = .042
     for i in range(nl):
-        a, c = xi[i], xi[i + 1]
+        a, c = xi[i] + (.0015 if i else 0), xi[i + 1] - (.0015 if i < nl - 1 else 0)
         bx(b, fr, a, a + s, z0 + fw, lh, g0, g1, mat, sd(), "v", **K); bx(b, fr, c - s, c, z0 + fw, lh, g0, g1, mat, sd(), "v", **K); bx(b, fr, a + s, c - s, z0 + fw + .01, z0 + fw + .075, g0, g1, mat, sd(), **K); bx(b, fr, a + s, c - s, lh - s, lh, g0, g1, mat, sd(), **K)
         nr = o.get("rows", max(1, int(round((lh - z0) / .42)))); nc = o.get("cols", max(1, int(round((c - a) / .36))))
         for k in range(1, nr): z = z0 + fw + .07 + (lh - s - z0 - fw - .07) * k / nr; bx(b, fr, a + s, c - s, z - .010, z + .010, g0 + .008, g1 - .006, mat, sd(), shade=sh, r=0)
@@ -313,7 +341,7 @@ def shutters(ctx, fr, o, kind="plank", mat=P_BLUE, w=.03, ajar=None):
 def door(ctx, fr, o, t, mat=P_RED, w=.0, enter=True):
     """Frame, threshold and one or two plank leaves. Enterable doors stand open past the inner face, so the passage is clear."""
     b = ctx.b; x0, x1, z0, z1 = o["x0"], o["x1"], o["z0"], o["z1"]; rise = o.get("arch", 0); zs = z1 - rise; two = o["type"] == "double_door"; fw = .05; opened = o.get("open", enter); w1, w0 = (w - t + .10, w - t + .02) if opened else (w - .10, w - .18)
-    for a, c in ((x0, x0 + fw), (x1 - fw, x1)): bx(b, fr, a, c, z0, zs, w0, w1, TIMBER, ctx.sd("df"), "v", r=.005, grime=.5)
+    for a, c in ((x0, x0 + fw), (x1 - fw, x1)): bx(b, fr, a, c, z0, zs - (fw if rise else 0), w0, w1, TIMBER, ctx.sd("df"), "v", r=.005, grime=.5)
     hh = zs - fw
     if rise:
         bx(b, fr, x0, x1, zs - fw, zs + .01, w0, w1, TIMBER, ctx.sd("dt"), r=.005, grime=.5); glass(b, fr, arch_poly(x0, x1, zs - .01, zs, rise, .014), (w0 + w1) / 2, 1)
@@ -324,15 +352,15 @@ def door(ctx, fr, o, t, mat=P_RED, w=.0, enter=True):
         th = -math.radians(o.get("angle", 104)) if opened else 0; f = rfr(fr, x1 - fw - .002 if mir else x0 + fw + .002, z0 + .008, w0 - .004 if opened else (w0 + w1) / 2, th, mir); leaf(ctx, f, lw, H, "plank", mat, .045); face = -1 if mir else 1
         iron_hinges(b, f, lw, H, ctx.sd("hg"), face, .045); O, R = f; tube(b, [R @ np.array([lw - .09 + .035 * math.cos(q), 1.02 + .035 * math.sin(q), face * .034]) + O for q in np.linspace(0, 2 * math.pi, 12, endpoint=False)], .005, IRON, 6, ctx.sd("ring"), closed=True, grime=.7)
     if o.get("threshold", True): bx(b, fr, x0 - .02, x1 + .02, z0 - .10, z0 + .006, -t, w + .05, LIME, ctx.sd("th"), hewn=True, step=.4, r=.012, grime=.5, wet=.1)
-    o["clear"] = (x1 - x0 - 2 * fw, hh - z0)
-    if opened: ctx.clear_box(o.get("id", "door"), fr, x0 + fw + .01, x1 - fw - .01, z0 + .02, hh - .01, -t - .02, .35)
+    lt = .056; hl, hr = (lt, lt) if two else (.0, lt) if o.get("hinge", "l") == "r" else (lt, .0)              # an open leaf still takes its own thickness off the opening
+    if opened: ctx.clear_box(o.get("id", "door"), fr, x0 + fw + hl, x1 - fw - hr, z0 + .02, hh - .01, -t - .02, .35)
     else: ctx.hull(fr, x0, x1, z0, z1, w0, w1)
 
 def shopfront(ctx, fr, o, mat=P_SAGE, w=.0):
     """Merchant display window: stall riser, slim mullions, transom lights and a blank fascia (editable sign surface)."""
     b = ctx.b; x0, x1, z0, z1 = o["x0"], o["x1"], o["z0"], o["z1"]; g = o.get("base", 0.); sh = np.random.default_rng(ctx.sd("sf")).random(); K = dict(shade=sh, r=.006); w0, w1 = w - .16, w - .08; n = max(2, int(round((x1 - x0) / .85))); zt = z1 - .46
-    for i in range(n + 1): x = x0 + .03 + (x1 - x0 - .06) * i / n; bx(b, fr, x - .03, x + .03, z0, z1, w0, w1, mat, ctx.sd("m"), "v", **K)
-    for z in (z0, zt - .03, z1 - .06): bx(b, fr, x0, x1, z, z + .06, w0 - .002, w1 + .008, mat, ctx.sd("t"), **K)
+    for i in range(n + 1): x = x0 + .03 + (x1 - x0 - .06) * i / n; bx(b, fr, x - .03, x + .03, z0 + .003, z1 - .003, w0, w1, mat, ctx.sd("m"), "v", **K)
+    for z in (z0, zt - .03, z1 - .06): bx(b, fr, x0 + .002, x1 - .002, z, z + .06, w0 - .002, w1 + .008, mat, ctx.sd("t"), **K)
     for i in range(3 * n): x = x0 + (x1 - x0) * (i + .5) / (3 * n); bx(b, fr, x - .009, x + .009, zt + .03, z1 - .05, w0 + .02, w1 - .02, mat, ctx.sd("tb"), "v", r=0, shade=sh)
     glass(b, fr, rect(x0 + .02, x1 - .02, z0 + .02, z1 - .02), w - .12, ctx.sd("g"))
     for x in (x0 - .13, x1 + .01): bx(b, fr, x, x + .12, g, z1 + .06, w - .02, w + .06, mat, ctx.sd("pil"), "v", **K); bx(b, fr, x - .02, x + .14, z1 + .04, z1 + .40, w - .02, w + .10, mat, ctx.sd("con"), "v", **K)
@@ -344,5 +372,5 @@ def hood(ctx, fr, x0, x1, z, dep=.70, mat=TIMBER, slats=6):
     """Fixed sun-screen: the sun never moves, so a slatted shelf shades the opening all year without blocking air."""
     b = ctx.b; O, R = fr; P = lambda u, v, w: R @ np.array([u, v, w]) + O
     for x in ([x0 - .16, x1 + .16] if x1 - x0 < 2.6 else [x0 - .16, (x0 + x1) / 2, x1 + .16]):
-        bx(b, fr, x - .035, x + .035, z - .04, z + .05, -.02, dep, mat, ctx.sd("arm"), "w", r=.006); strut(b, P(x, z - .52, .02), P(x, z - .03, dep * .82), .05, .06, mat, ctx.sd("brc"), up=R[:, 0]); bx(b, fr, x - .035, x + .035, z - .60, z + .05, -.01, .045, mat, ctx.sd("wp"), "v", r=.006)
+        bx(b, fr, x - .035, x + .035, z - .04, z + .05, -.02, dep, mat, ctx.sd("arm"), "w", r=.006); strut(b, P(x, z - .52, .02), P(x, z - .03, dep * .82), .05, .06, mat, ctx.sd("brc"), up=R[:, 0]); bx(b, fr, x - .041, x + .041, z - .60, z - .038, -.01, .045, mat, ctx.sd("wp"), "v", r=.006)
     for k in range(slats): box(b, (x1 - x0 + .52, .085, .020), P((x0 + x1) / 2, z + .068, .10 + (dep - .13) * k / (slats - 1)), R @ rot("x", math.pi / 2 - .55), mat, ctx.sd("slat"), r=.004, jit=.002)
