@@ -1,0 +1,37 @@
+## Snap test
+
+The FBX files were re-imported and snapped into a street (75 placed pieces). Rays were dropped on both sides of each joint.
+"Step" is the height difference across the joint. Joints between rounded stones are naturally uneven, so a step of a few
+millimetres is the stone surface, not a misfit.
+
+| Joint | Samples | Holes | Median step (mm) | 95% of steps below (mm) |
+|---|---|---|---|---|
+| cobble B to A x=-6 | 60 | 0 | 4.6 | 25.2 |
+| cobble A to setts crossing x=-2 | 60 | 0 | 5.9 | 22.1 |
+| setts crossing to cobble B x=2 | 60 | 0 | 7.0 | 23.4 |
+| cobble B to A x=6 | 60 | 0 | 4.6 | 25.2 |
+| curb to pavement y=2 | 80 | 0 | 2.9 | 9.0 |
+| pavement to pavement x=-8 | 60 | 0 | 0.8 | 2.6 |
+| ramp to pavement y=4 | 60 | 0 | 3.7 | 10.1 |
+| ramp to pavement x=2 | 40 | 0 | 3.5 | 21.0 |
+| road to channel y=-2 | 90 | 0 | 10.5 | 19.6 |
+| curb to pavement y=-2.5 | 90 | 0 | 2.7 | 13.4 |
+| curved curb to quarter paving | 40 | 0 | 4.0 | 20.1 |
+
+Not in the snap test: walls, steps, boardwalk, bridges, culvert, portal, switchback and stair landing.
+
+## About the `seam` warnings above
+
+The validator compares vertices on opposite edges of repeating modules. Three pieces were followed up by hand:
+
+* Retaining wall A: every border vertex has a partner within 1 mm on the opposite edge, tested at four tolerances. The six flagged
+  vertices look like false alarms.
+* Cobble layout A: most flagged points are ordinary stone surface points that lie within 0.5 mm of the border without being on the
+  cut. A handful on the cut itself differ by up to 8 mm; those are on cobble sides about 8 cm below the walking surface.
+* Boardwalk: the flagged points are grid points on joist ends under the deck.
+
+The straight curb ends 2-3 mm short of its module, which reads as a mortar joint. The same follow-up was not done for cobble layout B,
+the two earth paths and wall B, which show the same kind of warning.
+
+The `pivot` warning on the drain grate is expected: its frame starts 11 mm inside the module corner. The `texel_density` warning on
+the rope deck comes from thin ropes using half a rope tile.

@@ -1,0 +1,3105 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_001",
+ "title": "Roads, pathways and circulation",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.4",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BasaltSett",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BasaltSett_BC.png",
+    "N": "textures/T_BM_BasaltSett_N.png",
+    "ORM": "textures/T_BM_BasaltSett_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_EarthPacked",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_EarthPacked_BC.png",
+    "N": "textures/T_BM_EarthPacked_N.png",
+    "ORM": "textures/T_BM_EarthPacked_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GravelCompacted",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_GravelCompacted_BC.png",
+    "N": "textures/T_BM_GravelCompacted_N.png",
+    "ORM": "textures/T_BM_GravelCompacted_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Moss",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Moss_BC.png",
+    "N": "textures/T_BM_Moss_N.png",
+    "ORM": "textures/T_BM_Moss_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WaterFilm",
+   "kind": "water",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-0101",
+   "family_id": "F101",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0101_CobbleRoad_A",
+   "asset_name": "Uneven cobblestone road tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0101_CobbleRoad_A.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0101_CobbleRoad_A.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.0,
+    0.1372
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -2.0,
+    -0.1202
+   ],
+   "bounds_max_m": [
+    2.0,
+    2.0,
+    0.017
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     4,
+     0
+    ],
+    "tiles_along": [
+     "x",
+     "y"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "y-",
+      "pos_m": [
+       0,
+       -2,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "y+",
+      "pos_m": [
+       0,
+       2,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 4 x 4 m tile, z = 0 at the mean walking surface",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_BasaltSett",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 164012,
+   "vertices": 91524,
+   "geometry_sha256": "ef18c797cd3608fb872191ef1853d39eb5a75204a8dbbdeefbba5a3708db32f4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 628959946,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stones cross the tile border and are cut exactly on it, so copies and the A/B layouts interlock on all four sides. Do not rotate a tile next to an unrotated one.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_x: 2 of 1372 open seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm); 1 of 35 capped seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm): ends are closed, so a visible step, not a hole",
+     "seam_y: 7 of 1294 open seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm); 7 of 73 capped seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm): ends are closed, so a visible step, not a hole"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0101",
+   "family_id": "F101",
+   "variant_id": "V1",
+   "role": "alternate",
+   "name": "ORRA-0101_CobbleRoad_B",
+   "asset_name": "Uneven cobblestone road tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0101_CobbleRoad_B.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0101_CobbleRoad_B.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.0,
+    0.1361
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -2.0,
+    -0.1202
+   ],
+   "bounds_max_m": [
+    2.0,
+    2.0,
+    0.0159
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     4,
+     0
+    ],
+    "tiles_along": [
+     "x",
+     "y"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "y-",
+      "pos_m": [
+       0,
+       -2,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "y+",
+      "pos_m": [
+       0,
+       2,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 4 x 4 m tile, z = 0 at the mean walking surface",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_BasaltSett",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 167204,
+   "vertices": 93248,
+   "geometry_sha256": "02e17cb4ac81c3f83bd10e36cf3341eb099bfba18543cf9ec370773c8d810725",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1014266736,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stones cross the tile border and are cut exactly on it, so copies and the A/B layouts interlock on all four sides. Do not rotate a tile next to an unrotated one.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_x: 2 of 1372 open seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm); 1 of 35 capped seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm): ends are closed, so a visible step, not a hole",
+     "seam_y: 7 of 1294 open seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm); 7 of 73 capped seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm): ends are closed, so a visible step, not a hole"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0102",
+   "family_id": "F102",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0102_FlagPath_A",
+   "asset_name": "Flat stone pedestrian path tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0102_FlagPath_A.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0102_FlagPath_A.png"
+   },
+   "dimensions_m": [
+    2.0,
+    2.0,
+    0.11
+   ],
+   "bounds_min_m": [
+    -1.0,
+    -1.0,
+    -0.1025
+   ],
+   "bounds_max_m": [
+    1.0,
+    1.0,
+    0.0075
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     2,
+     0
+    ],
+    "tiles_along": [
+     "x",
+     "y"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -1,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       1,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "y-",
+      "pos_m": [
+       0,
+       -1,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "y+",
+      "pos_m": [
+       0,
+       1,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 2 x 2 m tile, z = 0 at the walking surface (place at z = +0.12 behind a curb)",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 17172,
+   "vertices": 9685,
+   "geometry_sha256": "c34ff10d713966c52461195848f619c69b1bcdf8af161556c9037b4de3fd8f59",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 84989775,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Border stones are cut on the tile edge and match on all sides and between A and B.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0102",
+   "family_id": "F102",
+   "variant_id": "V1",
+   "role": "alternate",
+   "name": "ORRA-0102_FlagPath_B",
+   "asset_name": "Flat stone pedestrian path tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0102_FlagPath_B.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0102_FlagPath_B.png"
+   },
+   "dimensions_m": [
+    2.0,
+    2.0,
+    0.11
+   ],
+   "bounds_min_m": [
+    -1.0,
+    -1.0,
+    -0.1025
+   ],
+   "bounds_max_m": [
+    1.0,
+    1.0,
+    0.0075
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     2,
+     0
+    ],
+    "tiles_along": [
+     "x",
+     "y"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -1,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       1,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "y-",
+      "pos_m": [
+       0,
+       -1,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "y+",
+      "pos_m": [
+       0,
+       1,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 2 x 2 m tile, z = 0 at the walking surface (place at z = +0.12 behind a curb)",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 17148,
+   "vertices": 9672,
+   "geometry_sha256": "9e0b7fe59450336981ed18648aa67c04fa21dc41fa477b326338a6d67332436e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 471434997,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Border stones are cut on the tile edge and match on all sides and between A and B.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0102",
+   "family_id": "F102",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0102_FlagPath_QuarterR2",
+   "asset_name": "Flat stone pedestrian path tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0102_FlagPath_QuarterR2.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0102_FlagPath_QuarterR2.png"
+   },
+   "dimensions_m": [
+    1.996,
+    1.996,
+    0.0835
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0,
+    -0.076
+   ],
+   "bounds_max_m": [
+    1.996,
+    1.996,
+    0.0075
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "arc centre, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 12545,
+   "vertices": 6981,
+   "geometry_sha256": "b660ae085c19da9e326ca6b721ae0924522ef38e7110b244630935a20d1b99c1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 905292498,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pavement infill for a street corner built from two ORRA-0107_CurvedCurb_R2Outer pieces (arc radius 2.0 m). Straight edges match the 0102 tile borders in height only, not stone by stone.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0103",
+   "family_id": "F103",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0103_WetSettsCrossing",
+   "asset_name": "Wet setts street crossing",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0103_WetSettsCrossing.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0103_WetSettsCrossing.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.0,
+    0.121
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -2.0,
+    -0.1117
+   ],
+   "bounds_max_m": [
+    2.0,
+    2.0,
+    0.0093
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     4,
+     0
+    ],
+    "tiles_along": [
+     "y"
+    ],
+    "connections": [
+     {
+      "name": "road-",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "road+",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "walk-",
+      "pos_m": [
+       0,
+       -2,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "walk+",
+      "pos_m": [
+       0,
+       2,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 4 x 4 m tile, z = 0 at the road surface",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 129019,
+   "vertices": 71511,
+   "geometry_sha256": "adca5edaf4de134184c1ec63c74544b7f52342432b04825f0e3936c2be3bd224",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 697691035,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Drops into a road run in place of one 0101/0104 tile. Straight stone edging at x = +/-2 m hides the change of paving; the pale flagged strip (x = +/-0.8 m) is the walking line. Two worn hollows match the puddle companion.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0103",
+   "family_id": "F103",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0103_WetSettsCrossing_Puddles",
+   "asset_name": "Wet setts street crossing",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0103_WetSettsCrossing_Puddles.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0103_WetSettsCrossing_Puddles.png"
+   },
+   "dimensions_m": [
+    3.2926,
+    2.7073,
+    0.0
+   ],
+   "bounds_min_m": [
+    -1.6578,
+    -1.2279,
+    -0.0085
+   ],
+   "bounds_max_m": [
+    1.6348,
+    1.4794,
+    -0.0085
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "same origin as ORRA-0103_WetSettsCrossing",
+   "material_slots": [
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 1290,
+   "vertices": 775,
+   "geometry_sha256": "a83be571a43f0f98ea61db0f3ff98e02f8451c15effcdb750779558a55eaf3cc",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "No Nanite (translucent). 1 LOD, cull at about 25 m.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 443701090,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Place at the crossing's exact transform. R = puddle depth 0..1. No collision by design.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0104",
+   "family_id": "F104",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0104_GravelLane",
+   "asset_name": "Compacted gravel lane tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0104_GravelLane.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0104_GravelLane.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.0,
+    0.1677
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -2.0,
+    -0.1055
+   ],
+   "bounds_max_m": [
+    2.0,
+    2.0,
+    0.0622
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     4,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 4 x 4 m tile, z = 0 at both side edges, crown +0.035",
+   "material_slots": [
+    "M_BM_GravelCompacted",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 65716,
+   "vertices": 37058,
+   "geometry_sha256": "eace0e72a3d4091865d60478185d9b8f46c724d3067de08d2c21600410d578e2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1282624773,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two cart ruts 1.48 m apart, mossy crown. Side edges run out at z = 0 so it can lie in landscape or against a curb.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0105",
+   "family_id": "F105",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0105_EarthPath_A",
+   "asset_name": "Packed earth footpath tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0105_EarthPath_A.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0105_EarthPath_A.png"
+   },
+   "dimensions_m": [
+    2.0,
+    2.0,
+    0.1921
+   ],
+   "bounds_min_m": [
+    -1.0,
+    -1.0,
+    -0.1492
+   ],
+   "bounds_max_m": [
+    1.0,
+    1.0,
+    0.0429
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     2,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -1,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       1,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 2 x 2 m tile, z = 0 at both side edges",
+   "material_slots": [
+    "M_BM_EarthPacked",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 23991,
+   "vertices": 13341,
+   "geometry_sha256": "6bfa545617ba97230647eb87e73d1d5c9e9fda6d93af1d4d61b163d94e7e4f6a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1344893674,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Trodden line 0.85 m wide between soft mossy shoulders. Swaps freely with the B_Roots tile.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_x: 1 of 563 open seam vertices are more than 1 mm from the opposite edge (worst 2.0 mm); all 9 capped seam vertices lie within 1 mm of the opposite edge"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0105",
+   "family_id": "F105",
+   "variant_id": "V1",
+   "role": "alternate",
+   "name": "ORRA-0105_EarthPath_B_Roots",
+   "asset_name": "Packed earth footpath tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0105_EarthPath_B_Roots.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0105_EarthPath_B_Roots.png"
+   },
+   "dimensions_m": [
+    2.0,
+    2.0,
+    0.1921
+   ],
+   "bounds_min_m": [
+    -1.0,
+    -1.0,
+    -0.1492
+   ],
+   "bounds_max_m": [
+    1.0,
+    1.0,
+    0.0429
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     2,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -1,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       1,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the 2 x 2 m tile, z = 0 at both side edges",
+   "material_slots": [
+    "M_BM_EarthPacked",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 26983,
+   "vertices": 14933,
+   "geometry_sha256": "0f4c1b4ad56f3f40c48176615c7d39f97fcf138d7c8971883368611a3b17fbc9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 419114948,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Trodden line 0.85 m wide between soft mossy shoulders. Surface roots stay inside the tile, so it swaps freely with A.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_x: 1 of 563 open seam vertices are more than 1 mm from the opposite edge (worst 2.0 mm); all 9 capped seam vertices lie within 1 mm of the opposite edge"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0106",
+   "family_id": "F106",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0106_MossySteps",
+   "asset_name": "Mossy stairs path tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0106_MossySteps.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0106_MossySteps.png"
+   },
+   "dimensions_m": [
+    2.3614,
+    2.5161,
+    1.2268
+   ],
+   "bounds_min_m": [
+    -0.2147,
+    -1.2714,
+    -0.35
+   ],
+   "bounds_max_m": [
+    2.1467,
+    1.2447,
+    0.8768
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0.8
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bottom",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "top",
+      "pos_m": [
+       2,
+       0,
+       0.8
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "foot of the flight on the centre line: x = 0 is the first riser, z = 0 lower grade",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_Moss",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 94305,
+   "vertices": 48833,
+   "geometry_sha256": "529cf4f3ff59ee6c09bbfe11be73aed7264aa107ef54b922ba761d0f37765c74",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1126555695,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "5 risers of 0.16 m, treads 0.40 m, clear width 1.9 m. Chain by placing the next pivot at (2.0, 0, 0.8). Collision is one ramp through the nosings that starts 0.40 m before the first riser.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0107",
+   "family_id": "F107",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0107_CurvedCurb_R2Outer",
+   "asset_name": "Curved curb segment",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0107_CurvedCurb_R2Outer.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0107_CurvedCurb_R2Outer.png"
+   },
+   "dimensions_m": [
+    1.5165,
+    0.7373,
+    0.3053
+   ],
+   "bounds_min_m": [
+    0.0018,
+    -0.162,
+    -0.1841
+   ],
+   "bounds_max_m": [
+    1.5184,
+    0.5753,
+    0.1212
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       1.4142,
+       0.5858,
+       0.0
+      ],
+      "dir": [
+       0.7071,
+       0.7071,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the arc, back edge on y = 0, tangent along +X, z = 0 road level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3992,
+   "vertices": 2002,
+   "geometry_sha256": "2a04bb99a0475d8704eb6b8aa4ddd37da9e08d88419691410a57783022967f2a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1046084504,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "45 degree arc, back-edge radius 2.0 m, pavement inside the bend. Two pieces make 90 degrees: place the second at the 'end' connection turned by +45 degrees. The corner is filled by ORRA-0102_FlagPath_QuarterR2.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0107",
+   "family_id": "F107",
+   "variant_id": "V1",
+   "role": "alternate",
+   "name": "ORRA-0107_CurvedCurb_R4Inner",
+   "asset_name": "Curved curb segment",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0107_CurvedCurb_R4Inner.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0107_CurvedCurb_R4Inner.png"
+   },
+   "dimensions_m": [
+    2.8162,
+    1.2756,
+    0.3071
+   ],
+   "bounds_min_m": [
+    0.0037,
+    -1.2769,
+    -0.185
+   ],
+   "bounds_max_m": [
+    2.8198,
+    -0.0013,
+    0.1221
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2.8284,
+       -1.1716,
+       0.0
+      ],
+      "dir": [
+       0.7071,
+       -0.7071,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the arc, back edge on y = 0, tangent along +X, z = 0 road level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7644,
+   "vertices": 3834,
+   "geometry_sha256": "e8fe2ba94807e5ae60f95188e278556ce8deac26a49859f793cbfc9964c3fe35",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1911102237,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "45 degree arc, back-edge radius 4.0 m, pavement outside the bend. Two pieces make 90 degrees: place the second at the 'end' connection turned by -45 degrees.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0107",
+   "family_id": "F107",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0107_CurbStraight_2m",
+   "asset_name": "Curved curb segment",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0107_CurbStraight_2m.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0107_CurbStraight_2m.png"
+   },
+   "dimensions_m": [
+    1.9947,
+    0.166,
+    0.3079
+   ],
+   "bounds_min_m": [
+    0.0033,
+    -0.162,
+    -0.1838
+   ],
+   "bounds_max_m": [
+    1.9981,
+    0.004,
+    0.1241
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run, back edge (pavement side) on y = 0, z = 0 road level; road on -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4604,
+   "vertices": 2308,
+   "geometry_sha256": "7e64bef7dafd6c252100b322774558502ae22a930590cb6c9fff70034329bcbb",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 965298661,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Companion: the catalog lists only curved and corner curbs, but neither is usable without a straight run.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_x: 3 of 3 capped seam vertices are more than 1 mm from the opposite edge (worst inf mm): ends are closed, so a visible step, not a hole"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0108",
+   "family_id": "F108",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0108_CornerCurb",
+   "asset_name": "Corner curb segment",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0108_CornerCurb.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0108_CornerCurb.png"
+   },
+   "dimensions_m": [
+    1.1623,
+    1.1621,
+    0.3091
+   ],
+   "bounds_min_m": [
+    0.003,
+    -0.164,
+    -0.1848
+   ],
+   "bounds_max_m": [
+    1.1653,
+    0.9982,
+    0.1243
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       1,
+       1,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the first leg, back edge on y = 0, z = 0 road level; the pavement corner is at (1, 0)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 5496,
+   "vertices": 2758,
+   "geometry_sha256": "dd2d3542ac1108df0a4ac3bb5d810748d686436f183cb94e189b935af1d39c22",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1603738462,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Tight 90 degree corner around a square pavement tile, legs 1.0 m, rounded quoin stone of 0.16 m radius.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0109",
+   "family_id": "F109",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0109_CurbCutRamp",
+   "asset_name": "Curb cut accessibility ramp",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0109_CurbCutRamp.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0109_CurbCutRamp.png"
+   },
+   "dimensions_m": [
+    4.0,
+    2.1654,
+    0.3116
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.1654,
+    -0.1848
+   ],
+   "bounds_max_m": [
+    4.0,
+    2.0,
+    0.1268
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     2,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "curb start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "curb end",
+      "pos_m": [
+       4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "pavement",
+      "pos_m": [
+       2,
+       2,
+       0.12
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "road",
+      "pos_m": [
+       2,
+       -0.16,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the curb run, back edge on y = 0, z = 0 road level",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 51152,
+   "vertices": 26975,
+   "geometry_sha256": "bb90979b5642e42da466297dfbb655bfab224d213198fe295738d309ba095fc0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 843736667,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Ramp 1:12 (0.12 m over 1.44 m), 1.6 m wide, flares 1:10, 0.56 m level strip behind, 8 mm upstand at the road. Replaces 4 m of curb and two 0102 pavement tiles.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0110",
+   "family_id": "F110",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0110_DrainageChannel",
+   "asset_name": "Roadside drainage channel",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0110_DrainageChannel.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0110_DrainageChannel.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.4994,
+    0.1854
+   ],
+   "bounds_min_m": [
+    0.0,
+    0.0001,
+    -0.182
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.4995,
+    0.0034
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the road edge (y = 0), z = 0 road level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 12552,
+   "vertices": 6396,
+   "geometry_sha256": "a493285ab71f91371bb773448b6446e3d15cbb11b538ee6d9254987a5fd73f33",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1069906131,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "0.5 m wide strip: 0.34 m dish, 70 mm deep, plus a 0.16 m ledge that the curb stands on (put the curb pivot at y = 0.5).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0111",
+   "family_id": "F111",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0111_DrainGrate",
+   "asset_name": "Cast drainage grate",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0111_DrainGrate.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0111_DrainGrate.png"
+   },
+   "dimensions_m": [
+    0.5006,
+    0.3402,
+    0.1238
+   ],
+   "bounds_min_m": [
+    -0.0003,
+    0.0001,
+    -0.1353
+   ],
+   "bounds_max_m": [
+    0.5003,
+    0.3403,
+    -0.0115
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0.5,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       0.5,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start corner on the road edge (y = 0), z = 0 road level; grate face 12 mm below",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7680,
+   "vertices": 4024,
+   "geometry_sha256": "8c44c37fb155d6f9a72b347c1dc01c052773a9465d8256384858636a4768f6cf",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on or plain mesh with 2 auto LODs; cull at about 40 m",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 266874667,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Real through-slots of 22-30 mm. Sits in a 0.5 m gap left in an 0110 channel run; shallow dark sump included, so no hole in the ground is needed.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.011 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0112",
+   "family_id": "F112",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0112_CulvertEntrance",
+   "asset_name": "Covered culvert entrance",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0112_CulvertEntrance.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0112_CulvertEntrance.png"
+   },
+   "dimensions_m": [
+    5.8004,
+    4.2449,
+    2.5564
+   ],
+   "bounds_min_m": [
+    -2.9018,
+    -2.1949,
+    -0.612
+   ],
+   "bounds_max_m": [
+    2.8986,
+    2.05,
+    1.9444
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "stream out",
+      "pos_m": [
+       0,
+       -2.1,
+       -0.1
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "road surface",
+      "pos_m": [
+       0,
+       0.24,
+       1.94
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the opening at the face of the headwall, z = 0 water invert; channel leaves along -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_BasaltSett"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 182808,
+   "vertices": 92685,
+   "geometry_sha256": "d82e934793d8af76a1d32cc87057e4c905c837f59a526cde8f610579f11fd8a6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 11
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 634226410,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Opening 1.2 m wide x 1.2 m high, vault 2.0 m deep with a closed dark back wall (scenery, not a passage). Bank soil goes behind the wing walls; road level is the coping top at 1.94 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0113",
+   "family_id": "F113",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0113_LowRetainingWall_A",
+   "asset_name": "Low retaining wall",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0113_LowRetainingWall_A.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0113_LowRetainingWall_A.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.4576,
+    1.0845
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0513,
+    -0.2
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.4062,
+    0.8845
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run (x = 0), front face line y = 0, z = 0 at the lower grade; retained earth on +Y at z = 0.8",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 16680,
+   "vertices": 8434,
+   "geometry_sha256": "d4a9ed6936bd147863e24eded8d2e8676dd35a64f5a6dee3cae395f896924a8f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 788741850,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "One-sided: the +Y side is plain core meant to be buried. Cut stone ends are capped, so a free end is closed.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_x: 6 of 514 capped seam vertices are more than 1 mm from the opposite edge (worst 110.8 mm): ends are closed, so a visible step, not a hole"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0113",
+   "family_id": "F113",
+   "variant_id": "V1",
+   "role": "alternate",
+   "name": "ORRA-0113_LowRetainingWall_B",
+   "asset_name": "Low retaining wall",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0113_LowRetainingWall_B.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0113_LowRetainingWall_B.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.4592,
+    1.0879
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0544,
+    -0.2
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.4048,
+    0.8879
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run (x = 0), front face line y = 0, z = 0 at the lower grade; retained earth on +Y at z = 0.8",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 16620,
+   "vertices": 8404,
+   "geometry_sha256": "1c300674ca54ba4203be2b557a28c453913749fc007cf3c081e7572a793ed710",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 906653536,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "One-sided: the +Y side is plain core meant to be buried. Cut stone ends are capped, so a free end is closed.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_x: 6 of 514 capped seam vertices are more than 1 mm from the opposite edge (worst 110.8 mm): ends are closed, so a visible step, not a hole"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0114",
+   "family_id": "F114",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0114_TerracedWall",
+   "asset_name": "Tall terraced retaining wall",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0114_TerracedWall.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0114_TerracedWall.png"
+   },
+   "dimensions_m": [
+    4.0,
+    1.661,
+    2.6561
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0564,
+    -0.25
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.6047,
+    2.4061
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "upper grade",
+      "pos_m": [
+       2,
+       1.6,
+       2.4
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run, lower face on y = 0, z = 0 lower grade; retained earth beyond y = 1.6",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_EarthPacked",
+    "M_BM_BasaltSett",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 81362,
+   "vertices": 41810,
+   "geometry_sha256": "d5bb96763c0f3a5978f605ca7d5d9790c4dfc56914c94e311f8113906030695f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2099345949,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Lower wall 1.34 m, 0.8 m planting ledge (soil surface included, plants are not), upper grade at 2.40 m. Three weep pipes with stain masks.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0115",
+   "family_id": "F115",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0115_TimberBoardwalk",
+   "asset_name": "Timber boardwalk section",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0115_TimberBoardwalk.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0115_TimberBoardwalk.png"
+   },
+   "dimensions_m": [
+    2.0021,
+    2.0276,
+    1.6743
+   ],
+   "bounds_min_m": [
+    -0.001,
+    -1.0131,
+    -1.5024
+   ],
+   "bounds_max_m": [
+    2.0011,
+    1.0145,
+    0.172
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the centre line, z = 0 at the deck surface; piles reach 1.5 m below",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 32988,
+   "vertices": 16756,
+   "geometry_sha256": "369879a5667b04463dc9802590a399fb1c2cbe522f70a21ba380046e3da9f796",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 550600725,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Joists butt at x = 0 and x = 2; one pile bent per module.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_x: 18 of 42 capped seam vertices are more than 1 mm from the opposite edge (worst 94.0 mm): ends are closed, so a visible step, not a hole"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0116",
+   "family_id": "F116",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0116_StoneFootbridge",
+   "asset_name": "Stone footbridge span",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0116_StoneFootbridge.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0116_StoneFootbridge.png"
+   },
+   "dimensions_m": [
+    6.0,
+    2.7859,
+    3.0323
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.3927,
+    -1.7
+   ],
+   "bounds_max_m": [
+    6.0,
+    1.3932,
+    1.3323
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     6,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       6,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the span on the centre line, z = 0 path level at both ends",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 269946,
+   "vertices": 138825,
+   "geometry_sha256": "347a5ecd65cd290efd7f24a0e70f621b50ac2d7a63fe24aecf19312060d8e253",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 26
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 623108763,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Clear deck 2.0 m, parapet 0.77 m, deck rises 0.55 m (steepest slope 16 degrees). Arch opening 4.0 m wide, soffit crown at z = 0.07, abutments reach z = -1.7. Headroom depends on how deep the water is set.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0117",
+   "family_id": "F117",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0117_RopeDeck_Bay2m",
+   "asset_name": "Suspended footbridge deck",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0117_RopeDeck_Bay2m.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0117_RopeDeck_Bay2m.png"
+   },
+   "dimensions_m": [
+    2.0,
+    1.4237,
+    1.1375
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.7119,
+    -0.0857
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.7119,
+    1.0519
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the span on the centre line, z = 0 at the plank tops",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 19808,
+   "vertices": 10118,
+   "geometry_sha256": "0c237aef9d6ab0d440840dfb03e356af3b488b4d1e2920772a7367c95c355f72",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 944349774,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Straight repeatable 2 m bay for spline meshes or long crossings; bend it with the spline to get sag. Clear width 1.2 m, hand rope at 1.0 m. Static mesh: sway needs a material offset or rig in Unreal.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.03x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0117",
+   "family_id": "F117",
+   "variant_id": "V1",
+   "role": "alternate",
+   "name": "ORRA-0117_RopeDeck_Span8m",
+   "asset_name": "Suspended footbridge deck",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0117_RopeDeck_Span8m.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0117_RopeDeck_Span8m.png"
+   },
+   "dimensions_m": [
+    10.8142,
+    2.1316,
+    2.1215
+   ],
+   "bounds_min_m": [
+    -1.4182,
+    -1.049,
+    -0.7005
+   ],
+   "bounds_max_m": [
+    9.396,
+    1.0827,
+    1.421
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       8.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the span on the centre line, z = 0 at the plank tops",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RopeFibre",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 93090,
+   "vertices": 47517,
+   "geometry_sha256": "0377c20a60a32257d64cac9ad7b00557ddc75773c89ddd6e250a45c65372f4ce",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 30
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1385216484,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Complete 8 m crossing with 0.45 m sag, end posts, sills and stone anchors. Clear width 1.2 m, hand rope at 1.0 m. Static mesh: sway needs a material offset or rig in Unreal.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0118",
+   "family_id": "F118",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0118_CoveredBridgePortal",
+   "asset_name": "Covered bridge entrance",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0118_CoveredBridgePortal.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0118_CoveredBridgePortal.png"
+   },
+   "dimensions_m": [
+    2.4847,
+    4.7924,
+    5.366
+   ],
+   "bounds_min_m": [
+    -0.4606,
+    -2.3951,
+    -0.302
+   ],
+   "bounds_max_m": [
+    2.024,
+    2.3973,
+    5.064
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "road",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bridge bay",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front of the deck on the centre line, z = 0 road level; the bridge continues along +X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 126570,
+   "vertices": 75925,
+   "geometry_sha256": "83fc869a786d8e72247006c49e577ff8bde00dba85dd0410f36121aefadfc2e8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 564886288,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Clear opening 2.78 m wide between the plinths, 3.0 m high. Back end (x = 2.0) is open and square so roof, plates and deck can continue in a later bridge bay module. Shingled roof, louvred gable vent.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0119",
+   "family_id": "F119",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0119_SwitchbackLanding",
+   "asset_name": "Switchback trail landing",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0119_SwitchbackLanding.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0119_SwitchbackLanding.png"
+   },
+   "dimensions_m": [
+    4.0041,
+    4.0,
+    2.2103
+   ],
+   "bounds_min_m": [
+    0.0,
+    -2.0,
+    -1.0288
+   ],
+   "bounds_max_m": [
+    4.0041,
+    2.0,
+    1.1815
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "lower trail",
+      "pos_m": [
+       4,
+       -1,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "upper trail",
+      "pos_m": [
+       4,
+       1,
+       0.8
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "outer edge of the turn on the axis between the legs, z = 0 at the lower leg",
+   "material_slots": [
+    "M_BM_EarthPacked",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 103679,
+   "vertices": 53770,
+   "geometry_sha256": "c7e84c414706a87411918870caeabe18a5c54a53c07509be7b5ea1710dd489a7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 11
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1605290471,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "180 degree turn climbing 0.80 m; legs 1.4 m wide, slope 4 to 10 degrees with four log risers. Border has a 1.0 m skirt to sink into landscape; outer lumps are not periodic because it is a one-off piece.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0120",
+   "family_id": "F120",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0120_StairRestLanding",
+   "asset_name": "Public stair rest landing",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0120_StairRestLanding.fbx",
+    "blend": "source/Batch_001.blend",
+    "preview": "previews/ORRA-0120_StairRestLanding.png"
+   },
+   "dimensions_m": [
+    4.4273,
+    3.1829,
+    2.3439
+   ],
+   "bounds_min_m": [
+    -0.4273,
+    -1.5917,
+    -0.2538
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.5912,
+    2.0901
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     1.2
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bottom",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "top",
+      "pos_m": [
+       4,
+       0,
+       1.2
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "foot of the flight on the centre line: x = 0 first riser, z = 0 lower grade",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 162512,
+   "vertices": 82848,
+   "geometry_sha256": "e8e8e9db9cb2b25f8e86a128fed09df583b85750d5cbdc50b40cfbbdb6350e8d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 119378719,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two flights of 4 risers (0.15 x 0.30 m) around a 1.9 m landing with a stone bench; clear width 2.3 m. Walk collision is two ramps and a flat; the lower ramp starts 0.30 m before the first riser.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ]
+}
