@@ -382,7 +382,7 @@ def check_topology(ck, raw, name, m):
 
 def check_ucx(ck, hulls, a, m):
     want = int((a.get("collision") or {}).get("hulls") or 0); name = a["name"]
-    names = sorted(h.name for h in hulls); exp = [f"UCX_{name}_{i:02d}" for i in range(want)]
+    names = sorted((h.name for h in hulls), key=lambda q: (len(q), q)); exp = [f"UCX_{name}_{i:02d}" for i in range(want)]
     if len(hulls) != want: ck.add("ucx_count", "FAIL", f"manifest says {want} hull(s), file has {len(hulls)}", names=names[:40])
     elif names != exp: ck.add("ucx_count", "FAIL", f"hull names should be {exp[:3]}..., got {names[:3]}...")
     elif not want: return ck.add("ucx_count", "SKIP" if (a.get("collision") or {}).get("type") else "WARN", f"no collision hulls; manifest collision type: {(a.get('collision') or {}).get('type')}")
