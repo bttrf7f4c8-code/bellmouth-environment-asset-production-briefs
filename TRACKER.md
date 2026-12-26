@@ -1,11 +1,11 @@
 # Production tracker
 
-Updated 2026-12-26 19:52 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-26 20:33 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
 | Completed (files exist) | 1753 |
-| Validated (file checks passed) | 1372 |
+| Validated (file checks passed) | 1393 |
 | Uploaded (content verified on GitHub) | 1393 |
 | Remaining (not started) | 1247 |
 | Total | 3000 |
@@ -20,42 +20,42 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 |---|---|---|---:|---|
 | Batch_001 | ORRA-0101 to ORRA-0120 (20) | [commit 0e16e12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0e16e124765a28fabbc63837afcf1835580ff6c7/Batch_001) | 162 MB | 2026-12-25 21:24 |
 | Batch_002 | ORRA-0121 to ORRA-0140 (20) | [commit 3fe5a31](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/3fe5a31cc3f65fba948fd8a1838ae3b21ca065c1/Batch_002) | 224 MB | 2026-12-25 22:10 |
-| Batch_003 | ORRA-0141 to ORRA-0160 (20) | [commit 0e16e12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0e16e124765a28fabbc63837afcf1835580ff6c7/Batch_003) | 176 MB | 2026-12-25 21:24 |
+| Batch_003 | ORRA-0141 to ORRA-0160 (20) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_003) | 174 MB | 2026-12-26 20:32 |
 | Batch_004 | ORRA-0081 to ORRA-0100 (20) | [commit 0e16e12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0e16e124765a28fabbc63837afcf1835580ff6c7/Batch_004) | 130 MB | 2026-12-25 21:24 |
 | Batch_005 | ORRA-0001 to ORRA-0020 (20) | [commit 11d19e7](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/11d19e7d57f63126384a7305d018be5b8bff1e17/Batch_005) | 174 MB | 2026-12-25 23:26 |
 | Batch_006 | ORRA-1607 to ORRA-2115 (8) | [commit 1346594](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/13465949cd23f07ea05d2d0bd5a63ac385f50aeb/Batch_006) | 103 MB | 2026-12-25 21:25 |
 | Batch_007 | ORRA-0161 to ORRA-0200 (40) | [commit 37a51ff](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/37a51ffbf9a8a65899e7de8204887297069a7843/Batch_007) | 169 MB | 2026-12-25 21:48 |
-| Batch_008 | ORRA-0021 to ORRA-0060 (40) | [commit 8dc7a36](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/8dc7a36bf95eca09a6b066543be6d70ed0506fe9/Batch_008) | 254 MB | 2026-12-26 01:37 |
+| Batch_008 | ORRA-0021 to ORRA-0060 (40) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_008) | 245 MB | 2026-12-26 20:32 |
 | Batch_009 | ORRA-0201 to ORRA-0280 (40) | [commit be4dba3](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/be4dba3899734f320b76d0a4c2dd8a86e5bc4b87/Batch_009) | 147 MB | 2026-12-25 22:37 |
 | Batch_010 | ORRA-0241 to ORRA-0300 (40) | [commit c3b5f91](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/c3b5f910699333543f9bb28bf2630ed9f302d488/Batch_010) | 145 MB | 2026-12-26 01:15 |
 | Batch_011 | ORRA-0602 to ORRA-2111 (8) | [commit c32bc1d](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/c32bc1df8abe960e01ffa9f05d4371f53e53265a/Batch_011) | 103 MB | 2026-12-25 23:17 |
-| Batch_012 | ORRA-0301 to ORRA-0340 (40) | [commit a92009d](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/a92009ddd0090a984cbbd4da84e7a915086beac4/Batch_012) | 196 MB | 2026-12-26 00:08 |
-| Batch_013 | ORRA-0341 to ORRA-0380 (40) | [commit ddc521f](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/ddc521f59377037e836515d39c4ea4612bfb54f6/Batch_013) | 205 MB | 2026-12-26 01:15 |
-| Batch_014 | ORRA-0381 to ORRA-0400 (20) | [commit 7de0560](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/7de0560974872cd0b61f1b3143d7ed7d9654c776/Batch_014) | 123 MB | 2026-12-26 00:44 |
+| Batch_012 | ORRA-0301 to ORRA-0340 (40) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_012) | 191 MB | 2026-12-26 20:32 |
+| Batch_013 | ORRA-0341 to ORRA-0380 (40) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_013) | 201 MB | 2026-12-26 20:32 |
+| Batch_014 | ORRA-0381 to ORRA-0400 (20) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_014) | 119 MB | 2026-12-26 20:32 |
 | Batch_015 | ORRA-0401 to ORRA-0420 (20) | [commit 0854a9c](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0854a9c751d3a8735ab09946b4d8df3bf6c01321/Batch_015) | 201 MB | 2026-12-26 01:07 |
 | Batch_016 | ORRA-0461 to ORRA-0500 (40) | [commit 77de24d](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/77de24d50eecb2053af2bf390663ceb84ecd33d9/Batch_016) | 370 MB | 2026-12-26 02:43 |
 | Batch_017 | ORRA-0421 to ORRA-0460 (40) | [commit b9927c9](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/b9927c9fa44fe03846ed4a5b8aed924512af5667/Batch_017) | 397 MB | 2026-12-26 04:12 |
-| Batch_018 | ORRA-0061 to ORRA-0240 (40) | [commit 79ddf90](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/79ddf90d4af6f40f64ff154a5b08d69870a0eaf2/Batch_018) | 294 MB | 2026-12-26 06:02 |
-| Batch_019 | ORRA-0501 to ORRA-1020 (40) | [commit 7129ae9](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/7129ae916b4b40dc667a6e83e308569e97118032/Batch_019) | 314 MB | 2026-12-26 06:11 |
-| Batch_020 | ORRA-0521 to ORRA-1040 (40) | [commit a95a034](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/a95a034fb8b37cbb8b04da048cd3698ed690adc9/Batch_020) | 203 MB | 2026-12-26 04:47 |
-| Batch_021 | ORRA-0581 to ORRA-1100 (40) | [commit 5da0b12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/5da0b127a89d33b00f52167ba3a19ed0c10f084d/Batch_021) | 204 MB | 2026-12-26 05:39 |
-| Batch_022 | ORRA-0541 to ORRA-1060 (40) | [commit 49eb09f](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/49eb09ff2e7376813fdb33b3016e3da9dc217e93/Batch_022) | 216 MB | 2026-12-26 07:17 |
+| Batch_018 | ORRA-0061 to ORRA-0240 (40) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_018) | 287 MB | 2026-12-26 20:32 |
+| Batch_019 | ORRA-0501 to ORRA-1020 (40) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_019) | 311 MB | 2026-12-26 20:32 |
+| Batch_020 | ORRA-0521 to ORRA-1040 (40) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_020) | 200 MB | 2026-12-26 20:32 |
+| Batch_021 | ORRA-0581 to ORRA-1100 (40) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_021) | 203 MB | 2026-12-26 20:32 |
+| Batch_022 | ORRA-0541 to ORRA-1060 (40) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_022) | 206 MB | 2026-12-26 20:32 |
 | Batch_023 | ORRA-0741 to ORRA-1260 (40) | [commit 5f459c2](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/5f459c2ecb331b9994e940d69c16663ef401c862/Batch_023) | 199 MB | 2026-12-26 06:51 |
 | Batch_024 | ORRA-0901 to ORRA-1420 (40) | [commit 0caf8d3](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0caf8d3a30518901c48103ebda503a4f6d75f703/Batch_024) | 308 MB | 2026-12-26 07:42 |
 | Batch_025 | ORRA-0701 to ORRA-1220 (40) | [commit ad241c9](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/ad241c90275daee9986435717946a94cbedc7d12/Batch_025) | 284 MB | 2026-12-26 07:59 |
 | Batch_026 | ORRA-0761 to ORRA-1280 (40) | [commit 6e67237](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/6e672370d7185743d79914697f1f6b1a472ef620/Batch_026) | 182 MB | 2026-12-26 08:24 |
-| Batch_027 | ORRA-0601 to ORRA-1120 (37) | [commit fd83031](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/fd83031cec866aa16cfdb32c2e33ab213026bba2/Batch_027) | 270 MB | 2026-12-26 09:17 |
-| Batch_028 | ORRA-0781 to ORRA-1300 (40) | [commit 429b046](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/429b04625e58e61cb196181aa9e9ba96984baff6/Batch_028) | 231 MB | 2026-12-26 10:03 |
-| Batch_029 | ORRA-0561 to ORRA-1080 (40) | [commit 3044c8b](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/3044c8ba19bd2d56cf03a1427ae2a7995cee78c5/Batch_029) | 227 MB | 2026-12-26 12:15 |
+| Batch_027 | ORRA-0601 to ORRA-1120 (37) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_027) | 268 MB | 2026-12-26 20:32 |
+| Batch_028 | ORRA-0781 to ORRA-1300 (40) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_028) | 228 MB | 2026-12-26 20:32 |
+| Batch_029 | ORRA-0561 to ORRA-1080 (40) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_029) | 227 MB | 2026-12-26 20:32 |
 | Batch_030 | ORRA-0661 to ORRA-1180 (40) | [commit 815ab10](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/815ab1060a61def340a6265a39bd27dd8f9e87ef/Batch_030) | 280 MB | 2026-12-26 10:41 |
 | Batch_031 | ORRA-0681 to ORRA-1200 (40) | [commit c4d3710](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/c4d37109c743c2654bb81a423a1fd8e60e41e7fc/Batch_031) | 149 MB | 2026-12-26 11:07 |
 | Batch_032 | ORRA-0621 to ORRA-1140 (40) | [commit 1fc4c69](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1fc4c692bc992a091aae26bdfc24e0e9c7f1f045/Batch_032) | 274 MB | 2026-12-26 12:46 |
 | Batch_033 | ORRA-0641 to ORRA-1160 (40) | [commit ab9e7cb](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/ab9e7cb49d5b410e07c4c15bb68431f771cffb7f/Batch_033) | 309 MB | 2026-12-26 15:01 |
-| Batch_034 | ORRA-0721 to ORRA-1240 (40) | [commit 61810e2](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/61810e2e6974d94490583f19394d24d63281954f/Batch_034) | 140 MB | 2026-12-26 14:43 |
+| Batch_034 | ORRA-0721 to ORRA-1240 (40) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_034) | 140 MB | 2026-12-26 20:32 |
 | Batch_035 | ORRA-0801 to ORRA-1320 (40) | [commit 0f52160](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0f52160723d102eeb341ec97e70cd98a6c8bf3db/Batch_035) | 179 MB | 2026-12-26 16:49 |
 | Batch_036 | ORRA-0821 to ORRA-1340 (40) | [commit 79e2258](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/79e22584baf0f32460fdf79dc1cbf3fe9949b783/Batch_036) | 188 MB | 2026-12-26 16:27 |
 | Batch_037 | ORRA-0841 to ORRA-1360 (40) | [commit 3600ee8](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/3600ee8a2ccba45bfa486f8aeb3bb4a41baf84b6/Batch_037) | 149 MB | 2026-12-26 19:51 |
-| Batch_038 | ORRA-0861 to ORRA-1380 (40) | [commit 785fcaa](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/785fcaafadb5b645313d389cfb18d4073c4e53e6/Batch_038) | 206 MB | 2026-12-26 17:01 |
+| Batch_038 | ORRA-0861 to ORRA-1380 (40) | [commit 1203968](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1203968238bbe2050117f037461f1408a33e2546/Batch_038) | 206 MB | 2026-12-26 20:32 |
 | Batch_041 | ORRA-0941 to ORRA-1460 (40) | [commit 76f2d58](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/76f2d58c8c3f52a608629d0ceb04688604b6de5c/Batch_041) | 437 MB | 2026-12-26 17:56 |
 | Batch_042 | ORRA-0961 to ORRA-1480 (40) | [commit 5c9cfbd](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/5c9cfbd9749021ff10a5b9faed9b3f8c1c1c86f3/Batch_042) | 302 MB | 2026-12-26 18:09 |
 
@@ -63,26 +63,26 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 
 | Category | Rows | Completed | Validated | Uploaded | Remaining |
 |---|---:|---:|---:|---:|---:|
-| Modular town architecture | 120 | 120 | 58 | 60 | 0 |
-| Roofs, galleries and structure | 120 | 120 | 58 | 60 | 0 |
-| Doors, windows and glazing | 120 | 120 | 57 | 60 | 0 |
+| Modular town architecture | 120 | 120 | 60 | 60 | 0 |
+| Roofs, galleries and structure | 120 | 120 | 60 | 60 | 0 |
+| Doors, windows and glazing | 120 | 120 | 60 | 60 | 0 |
 | Commerce and facade detail | 120 | 60 | 60 | 60 | 60 |
-| Harbor and coastal structures | 120 | 120 | 59 | 60 | 0 |
-| Roads, pathways and circulation | 120 | 73 | 71 | 73 | 47 |
+| Harbor and coastal structures | 120 | 120 | 60 | 60 | 0 |
+| Roads, pathways and circulation | 120 | 73 | 73 | 73 | 47 |
 | Terrain and geological formations | 120 | 60 | 60 | 60 | 60 |
-| Water, shore and wet ground | 120 | 60 | 58 | 60 | 60 |
+| Water, shore and wet ground | 120 | 60 | 60 | 60 | 60 |
 | Trees and woody vegetation | 120 | 60 | 60 | 60 | 60 |
 | Understory and ground cover | 120 | 60 | 60 | 60 | 60 |
 | Farms, orchards and gardens | 120 | 60 | 60 | 60 | 60 |
-| Player settlement construction kit | 120 | 60 | 58 | 60 | 60 |
+| Player settlement construction kit | 120 | 60 | 60 | 60 | 60 |
 | Water, energy and town utilities | 120 | 60 | 60 | 60 | 60 |
 | Lighting and street furniture | 120 | 60 | 60 | 60 | 60 |
-| Kitchen, bakery and dining | 120 | 60 | 58 | 60 | 60 |
-| Homes, textiles and interiors | 120 | 60 | 59 | 60 | 60 |
+| Kitchen, bakery and dining | 120 | 60 | 60 | 60 | 60 |
+| Homes, textiles and interiors | 120 | 60 | 60 | 60 | 60 |
 | Workshop and trades | 120 | 60 | 60 | 60 | 60 |
 | Education, medicine and community | 120 | 60 | 60 | 60 | 60 |
-| Markets and food supplies | 120 | 60 | 58 | 60 | 60 |
-| Containers, resources and inventory props | 120 | 60 | 18 | 20 | 60 |
+| Markets and food supplies | 120 | 60 | 60 | 60 | 60 |
+| Containers, resources and inventory props | 120 | 60 | 20 | 20 | 60 |
 | Vehicles and travel scenery | 120 | 60 | 60 | 60 | 60 |
 | Local wildlife and environmental life | 120 | 60 | 20 | 20 | 60 |
 | Lore, ruins and old infrastructure | 120 | 60 | 60 | 60 | 60 |
