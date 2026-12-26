@@ -116,7 +116,7 @@ class Checker:
                 s.add("FAIL", "file_missing", b, who, f"{rel} is in the manifest but not on disk" + (f" (there is {near}: letter case differs)" if near else ""))
         for m in man.get("materials", []):
             mats[m.get("name")] = m
-            for k, rel in (m.get("textures") or {}).items(): ref(rel, f"{m.get('name')}:{k}")
+            for k, rel in [*(m.get("textures") or {}).items(), *(m.get("shader_maps") or {}).items()]: ref(rel, f"{m.get('name')}:{k}")          # shader_maps: maps of a material recipe, such as water
         used, seen = set(), set()
         for a in man.get("assets", []):
             n, aid = a.get("name"), a.get("asset_id"); f = a.get("files") or {}
