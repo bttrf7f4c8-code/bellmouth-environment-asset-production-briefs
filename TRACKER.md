@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-26 08:00 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-26 08:24 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 953 |
-| Validated (file checks passed) | 796 |
-| Uploaded (content verified on GitHub) | 796 |
-| Remaining (not started) | 2047 |
+| Completed (files exist) | 1033 |
+| Validated (file checks passed) | 836 |
+| Uploaded (content verified on GitHub) | 836 |
+| Remaining (not started) | 1967 |
 | Total | 3000 |
 
 Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.
@@ -43,6 +43,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_023 | ORRA-0741 to ORRA-1260 (40) | [commit 5f459c2](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/5f459c2ecb331b9994e940d69c16663ef401c862/Batch_023) | 199 MB | 2026-12-26 06:51 |
 | Batch_024 | ORRA-0901 to ORRA-1420 (40) | [commit 0caf8d3](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0caf8d3a30518901c48103ebda503a4f6d75f703/Batch_024) | 308 MB | 2026-12-26 07:42 |
 | Batch_025 | ORRA-0701 to ORRA-1220 (40) | [commit ad241c9](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/ad241c90275daee9986435717946a94cbedc7d12/Batch_025) | 284 MB | 2026-12-26 07:59 |
+| Batch_026 | ORRA-0761 to ORRA-1280 (40) | [commit 6e67237](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/6e672370d7185743d79914697f1f6b1a472ef620/Batch_026) | 182 MB | 2026-12-26 08:24 |
 
 ## By category
 
@@ -54,14 +55,14 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Commerce and facade detail | 120 | 20 | 20 | 20 | 100 |
 | Harbor and coastal structures | 120 | 60 | 60 | 60 | 60 |
 | Roads, pathways and circulation | 120 | 73 | 36 | 36 | 47 |
-| Terrain and geological formations | 120 | 20 | 20 | 20 | 100 |
+| Terrain and geological formations | 120 | 60 | 20 | 20 | 60 |
 | Water, shore and wet ground | 120 | 20 | 20 | 20 | 100 |
 | Trees and woody vegetation | 120 | 60 | 20 | 20 | 60 |
-| Understory and ground cover | 120 | 20 | 20 | 20 | 100 |
+| Understory and ground cover | 120 | 60 | 20 | 20 | 60 |
 | Farms, orchards and gardens | 120 | 60 | 60 | 60 | 60 |
 | Player settlement construction kit | 120 | 20 | 20 | 20 | 100 |
 | Water, energy and town utilities | 120 | 60 | 60 | 60 | 60 |
-| Lighting and street furniture | 120 | 60 | 20 | 20 | 60 |
+| Lighting and street furniture | 120 | 60 | 60 | 60 | 60 |
 | Kitchen, bakery and dining | 120 | 60 | 20 | 20 | 60 |
 | Homes, textiles and interiors | 120 | 20 | 20 | 20 | 100 |
 | Workshop and trades | 120 | 20 | 20 | 20 | 100 |
