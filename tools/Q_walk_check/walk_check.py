@@ -53,7 +53,7 @@ def levels(S, lo, hi, least=.6):
     S = S[(S[:, 0] > lo[0]) & (S[:, 0] < hi[0]) & (S[:, 1] > lo[1]) & (S[:, 1] < hi[1])]; z, n = np.unique(np.round(S[:, 2], 1), return_counts=True); return {float(a): round(float(b) * G * G, 2) for a, b in zip(z, n) if b * G * G >= least}
 
 def main():
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("batch"); a.add_argument("--only"); a.add_argument("--radius", type=float, default=.36); a.add_argument("--height", type=float, default=1.92); a.add_argument("--ground", type=float, default=0.); a.add_argument("--floors"); a = a.parse_args(); want = a.only.split(",") if a.only else None; rep = {}; p = os.path.join(a.batch, "validation", "walk_report.json")
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("batch"); a.add_argument("--only"); a.add_argument("--radius", type=float, default=.36); a.add_argument("--height", type=float, default=1.92); a.add_argument("--ground", type=float, default=0.); a.add_argument("--least", type=float, default=.6, help="smallest floor area in square metres that counts; .05 for single steps"); a.add_argument("--floors"); a = a.parse_args(); want = a.only.split(",") if a.only else None; rep = {}; p = os.path.join(a.batch, "validation", "walk_report.json")
     if want and os.path.exists(p): rep = json.load(open(p)).get("assets", {})
     exp = {}; f = os.path.join(a.batch, "walk_floors.json")
     if os.path.exists(f): exp = json.load(open(f))
@@ -63,7 +63,7 @@ def main():
         e = exp.get(n, {}); need = [float(q) for q in a.floors.split(",")] if a.floors else e.get("floors", []); ground = e.get("ground", a.ground); D = load(path); rec = dict(needed_floors=need)
         for k in ("hulls", "visible"):
             if D[k] is None: rec[k] = None; continue
-            S, lo, hi = flood(*D[k], a.radius, a.height, ground); L = levels(S, lo, hi); rec[k] = dict(levels_m2=L, missing=[q for q in need if not any(abs(z - q) <= .11 for z in L)])
+            S, lo, hi = flood(*D[k], a.radius, a.height, ground); L = levels(S, lo, hi, a.least); rec[k] = dict(levels_m2=L, missing=[q for q in need if not any(abs(z - q) <= .11 for z in L)])
         rec["result"] = "FAIL" if any(rec[k] and rec[k]["missing"] for k in ("hulls", "visible")) else "PASS" if need else "INFO"; rep[n] = rec; print(rec["result"], n, *(f"| {k}: missing {rec[k]['missing']} reached {rec[k]['levels_m2']}" if rec[k] else f"| {k}: none" for k in ("hulls", "visible")), flush=True)
     os.makedirs(os.path.dirname(p), exist_ok=True); json.dump(dict(tool="walk_check 1.0", body=dict(radius_m=a.radius, height_m=a.height, step_m=.45), assets=rep), open(p, "w"), indent=1); bad = [n for n, r in rep.items() if r["result"] == "FAIL"]; print(f"{a.batch}: {len(rep) - len(bad)} of {len(rep)} pieces have no unreachable floor" + (": " + ", ".join(bad) if bad else "")); return 1 if bad else 0
 

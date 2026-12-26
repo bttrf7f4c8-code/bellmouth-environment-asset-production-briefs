@@ -1,0 +1,29 @@
+## Materials to set up by hand
+* **Tinted instance:** `M_BM_IronPaintGreen_MainPipe` uses the textures of `M_BM_IronPaintGreen` with the colour multiplied by 0.96 / 1.27 / 1.48 (linear). Make it a Material Instance with one colour parameter, the same as in Batch_023.
+* **Glass and flame:** lamp panes (`M_BM_LampGlass`) have no texture and need a translucent material; Nanite does not render translucent sections. `M_BM_LampGlow` is emissive. Every lamp has a `light` point for a warm point light.
+* **Water** is not part of the meshes. The points `water` in the manifest give the level.
+* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage. The vertex colours carry the wind data as in Batch_009: see `UNREAL_IMPORT.md`.
+
+## Pictures
+`previews/<name>.png` shows each piece from its better side, `<name>_detail.png` a close view. The grey figure is 1.75 m tall, the cube 1 m. The `_assembly_*.png` pictures join the finished meshes
+on their connection points; ground, water and banks are stand-ins and not part of the delivery.
+
+## Rebuild
+`python generator.py --previews --closeups` rebuilds everything in this folder, `python scenes.py` the assembly pictures.
+
+## Tests
+* **Re-import:** all 49 FBX files were loaded into an empty Blender scene; names, scale, materials, collision hulls and pivots were compared with the manifest (`validation/`).
+* **Orientation and faces:** every mesh was checked for surfaces that are turned inside out or missing from behind.
+* **Walking test** with a body of 0.36 m radius and 1.92 m height, on the collision hulls and on the visible mesh: 24 walkable pieces pass. Tested were the steps `0606`, `0614`, `0619`, `0620`,
+  `1106`, `1119` and `1120` from the lower to the upper level, the boardwalks `0615` and `1115`, the cart entry `1109` and every piece of the bridges `0616`, `0617`, `0618`, `1116`, `1117` and `1118`.
+  The test counts single steps as floors only with `--least .05`. It has no slope limit and does not replace a walk in Unreal.
+* **Found by this test and changed:** the hand rail of the plank walk `0615` stood too close; it is now 0.52 m beside the middle line, so a player capsule passes.
+
+## Known weak points
+* Nothing here has been seen in Unreal.
+* **Bridges are looks, not calculations.** Sizes were chosen by eye and by comparison with real bridges of the kind.
+* **Nothing moves.** The hanging bridges do not swing, grates and the round iron door do not open.
+* **The big stone bridge pieces are heavy** (see the triangle table): use Nanite. As ordinary static meshes they need reduced LODs.
+* **Joints between different pieces** are straight vertical joints. Between the parts of the stone bridge a fine line can be seen in the parapet when the light is low.
+* **Stepped streets and stairs** have a ramp as collision, so feet do not follow the single steps unless foot IK is on.
+* Thin parts (hangers, hand wires, chains, rack bars) may shimmer in the distance.
