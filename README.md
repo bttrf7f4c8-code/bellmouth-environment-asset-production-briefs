@@ -45,6 +45,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_025` | Farms and gardens, household and communal versions: herb circle, kitchen plots, bean tunnel, stone sluice channel, garden glass hall in bays, cart barn, hay rick | ORRA-0701 to 0720, 1201 to 1220 |
 | `Batch_026` | Lighting and street furniture, lane and square versions: hook lamp, pulley lantern, fold-down bench, five-lantern lamp, lantern line, vine arbour, cup fountain, notice drum, market tent, clock pillar with horned bell | ORRA-0761 to 0780, 1261 to 1280 |
 | `Batch_027` | Roads, stairs and bridges: narrow footpath and wide service versions, with the river bridge and the pipe bridge from the concept pictures | ORRA-0601 to 0620, 1102 to 1120 |
+| `Batch_028` | Kitchen, bakery and dining: cottage and bakery versions | ORRA-0781 to 0800, ORRA-1281 to 1300 |
 
 ## Where to start
 
