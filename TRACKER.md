@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-26 07:17 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-26 07:43 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 873 |
-| Validated (file checks passed) | 716 |
-| Uploaded (content verified on GitHub) | 716 |
-| Remaining (not started) | 2127 |
+| Completed (files exist) | 913 |
+| Validated (file checks passed) | 756 |
+| Uploaded (content verified on GitHub) | 756 |
+| Remaining (not started) | 2087 |
 | Total | 3000 |
 
 Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.
@@ -41,6 +41,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_021 | ORRA-0581 to ORRA-1100 (40) | [commit 5da0b12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/5da0b127a89d33b00f52167ba3a19ed0c10f084d/Batch_021) | 204 MB | 2026-12-26 05:39 |
 | Batch_022 | ORRA-0541 to ORRA-1060 (40) | [commit 49eb09f](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/49eb09ff2e7376813fdb33b3016e3da9dc217e93/Batch_022) | 216 MB | 2026-12-26 07:17 |
 | Batch_023 | ORRA-0741 to ORRA-1260 (40) | [commit 5f459c2](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/5f459c2ecb331b9994e940d69c16663ef401c862/Batch_023) | 199 MB | 2026-12-26 06:51 |
+| Batch_024 | ORRA-0901 to ORRA-1420 (40) | [commit 0caf8d3](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0caf8d3a30518901c48103ebda503a4f6d75f703/Batch_024) | 308 MB | 2026-12-26 07:42 |
 
 ## By category
 
@@ -60,13 +61,13 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Player settlement construction kit | 120 | 20 | 20 | 20 | 100 |
 | Water, energy and town utilities | 120 | 60 | 60 | 60 | 60 |
 | Lighting and street furniture | 120 | 60 | 20 | 20 | 60 |
-| Kitchen, bakery and dining | 120 | 20 | 20 | 20 | 100 |
+| Kitchen, bakery and dining | 120 | 60 | 20 | 20 | 60 |
 | Homes, textiles and interiors | 120 | 20 | 20 | 20 | 100 |
 | Workshop and trades | 120 | 20 | 20 | 20 | 100 |
 | Education, medicine and community | 120 | 20 | 20 | 20 | 100 |
 | Markets and food supplies | 120 | 20 | 20 | 20 | 100 |
 | Containers, resources and inventory props | 120 | 20 | 20 | 20 | 100 |
-| Vehicles and travel scenery | 120 | 60 | 20 | 20 | 60 |
+| Vehicles and travel scenery | 120 | 60 | 60 | 60 | 60 |
 | Local wildlife and environmental life | 120 | 20 | 20 | 20 | 100 |
 | Lore, ruins and old infrastructure | 120 | 20 | 20 | 20 | 100 |
 | Tileable visual surfaces and decals | 120 | 20 | 20 | 20 | 100 |
