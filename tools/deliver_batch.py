@@ -39,16 +39,19 @@ def api(path, method="GET", fields=None, upload=None, tries=4):
 
 def png_fault(p):
     """What is wrong with a PNG file (cut off, damaged), or None. Reads every byte: checksums of all chunks and the complete picture data."""
-    s = open(p, "rb").read(); i, end, z = 8, False, zlib.decompressobj()
+    s = open(p, "rb").read(); i, end, z, raw = 8, False, zlib.decompressobj(), []
     if s[:8] != b"\x89PNG\r\n\x1a\n": return "not a PNG"
     try:
         while i < len(s) and not end:
             n, k = struct.unpack(">I4s", s[i:i + 8]); c = s[i + 8:i + 8 + n]
             if len(c) != n or zlib.crc32(k + c) != struct.unpack(">I", s[i + 8 + n:i + 12 + n])[0]: return f"damaged {k.decode('latin-1')} block"
-            if k == b"IDAT": z.decompress(c)
+            if k == b"IHDR": w, h, depth, colour, _, _, lace = struct.unpack(">IIBBBBB", c)
+            if k == b"IDAT": raw.append(z.decompress(c))
             end = k == b"IEND"; i += 12 + n
     except (struct.error, zlib.error) as e: return str(e)[:60]
-    return None if end and z.eof else "incomplete picture data"
+    if not (end and z.eof): return "incomplete picture data"
+    raw = b"".join(raw); row = 1 + (w * depth * {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[colour] + 7) // 8                      # one filter byte (0 to 4) in front of every row
+    return None if lace or (len(raw) == h * row and max(raw[::row]) <= 4) else "rows do not match the stated picture format"
 
 def problems(b):
     d = os.path.join(ROOT, b); P = lambda *a: os.path.join(d, *a); m = load(P("manifest.json")); r = load(P("validation", "validation_report.json")); bad = []

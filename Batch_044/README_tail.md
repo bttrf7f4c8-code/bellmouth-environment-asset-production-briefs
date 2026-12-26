@@ -1,0 +1,32 @@
+## Pictures
+`previews/<name>.png` shows the sunny side, `<name>_rear.png` the other side (exposure raised), `<name>_detail.png` a close view. The white figure is 1.75 m tall, the cube 1 m. Hillside pieces stand on
+the slope they are made for. `_assembly_quay.png`, `_assembly_hill.png` and `_assembly_repaired.png` place pieces only by their connection points. The `scene_*.png` pictures show groups with a simple ground; ground, water and
+figures in them are not part of the batch.
+
+## Rebuild
+`python generator.py --previews --closeups` rebuilds everything in this folder. The buildings come from the 34 JSON files in `specs/`; `building_generator.py` and the `orra_arch_*.py` files are the building generator of
+`tools/A_building_generator`, extended here by `site_parts.py` (porches, docks, damp courses, retaining walls, patches, shores). Wall panels, corners, bays, gateways and market halls come from `wall_sites.py` (quayside),
+`wall_hill.py` (hillside) and `wall_repair.py` (repaired).
+
+## What was measured
+On the 35 buildings made from `specs/` (all measured on the finished mesh): no wall, post or stair stands in a door or passage, clear sizes of at least 0.95 x 2.10 m, wall skins at the stated thickness, a walking
+surface at every floor height, roof over the whole footprint, stair risers of 0.150 to 0.195 m. The first run of this test found real faults, which are corrected: an inner wall in a front door (1516), gallery and hoist
+brackets in front of doors (1508, 1516, 2008), upper galleries without an end rail (1516, 2516) and slates coming through the clay tiles at a roof joint (2510). Left on purpose: the flood boards in the arcade ends of 1512
+and the walled-up arcade bays of 2512. Small remainders on six buildings: parts that lie in one plane over 0.05 to 0.11 m2, at porch feet and behind the stair of 2009.
+
+A body of 0.36 m radius and 1.92 m height walks from the street through every open door and up every stair of the 32 pieces with floors, once against the collision hulls and once against the visible surface
+(`validation/walk_report.json`, tool: `tools/Q_walk_check`). It reaches every floor of all 32. It is a grid test, not a replacement for a walk with the real character in Unreal.
+
+On all 62 meshes: faces point outward (`validation/orientation_report.json`); names, sizes, collision hulls, UVs and normals were compared after re-importing the FBX files (`validation/validation_report.md`).
+Wall ends meet their neighbours; where rubble or repaired stones end a wall, single stones are cut a little differently on both sides (listed as `seam_x` notes in the report).
+
+## Known weak points
+* **Triangle counts:** 17 of the 62 meshes are above 100,000 (`1508`, `1509`, `1511`, `1512`, `1513`, `1516`, `1520`, `2009` to `2013`, `2509`, `2512`, `2513`, `2516`, `2520`); the heaviest is `1516` with 224,054. Roof tiles, corner stones and patch bricks are single modelled pieces. Fine for Nanite, too heavy without it. There are no manual LODs.
+* **Ground is not included.** Hillside pieces need terrain that follows the heights in the table; otherwise the stepped footings hang free or are buried. Their undersides are not made to be seen.
+* **Retaining walls end** where the plot ends. Their free ends are finished, but they need the next wall or a bank of earth behind them.
+* **Rubble** on the buildings is a texture on a slightly uneven sheet; 1501, 2001 and 2501 are built stone by stone. Side by side, close up, the difference shows.
+* **Repairs are modelled in place.** Patches, cracks, tie plates and shores cannot be switched off. If you place the same repaired piece twice in one street, the same patch shows twice.
+* **Family likeness:** windows, shutters, hoods, gutters and chimneys are the designs of Batch_005.
+* **Council halls 1512, 2012 and 2512** can only be entered as far as the arcade; the windows show dark backing, not rooms.
+* **Interiors** are bare and need light in Unreal: with the low sun alone they are very dark. Doors do not move.
+* **Collision** is a simple hull per wall section. Shutters, hoods, signs and the balusters of railings are only roughly covered or not at all.

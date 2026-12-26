@@ -35,7 +35,7 @@ T = dict(
     uv_zero_warn=0.005, uv_zero_fail=0.05,
     texel_warn=(0.5, 2.0), texel_fail=(0.1, 10.0),   # measured / expected UV density
     dup_fail=0.01,
-    normal_flip_warn=0.01, normal_flip_fail=0.20,    # stored normal opposes the face
+    normal_flip_warn=0.01, normal_flip_fail=0.20, normal_flip_fur=0.30,    # stored normal opposes the face
     shell_noise=1e-3,          # |V| / A^1.5 below this: treated as flat, no winding verdict
     open_shell_ratio=0.03,     # same ratio, for the informational open-shell heuristic
     convex_abs_m=0.001, convex_rel=0.005,
@@ -345,7 +345,7 @@ def check_colors(ck, raw, name, m, want):
     ck.add("vertex_colors", "PASS", f"{m.colnames[0]} present, 0..1", min=rnd(lo, 3), max=rnd(hi, 3), constant_channels=[x for x, l, h in zip("RGBA", lo, hi) if h - l < 1e-4])
 
 
-def check_topology(ck, raw, name, m):
+def check_topology(ck, raw, name, m, a=None):
     n = len(m.t); bad = m.alt < T["degenerate_alt_m"]; k = int(bad.sum()); share = k / max(n, 1)
     ck.add("degenerate_triangles", "FAIL" if share > T["degenerate_fail"] else "WARN" if k else "PASS",
            f"{k} of {n} triangles have (near) zero area" if k else "none", **({"where_m": at(m, np.flatnonzero(bad))} if k else {}))
@@ -364,8 +364,9 @@ def check_topology(ck, raw, name, m):
     else:
         zero = int((~np.isfinite(N).all(1) | (np.linalg.norm(np.nan_to_num(N), axis=1) < 1e-3)).sum())
         dot = np.einsum("ij,ikj->ik", m.fn, m.cn[m.tl]); ok = m.alt > T["degenerate_alt_m"] * 10; fl = float((dot[ok] < 0).mean()) if ok.any() else 0
-        lv = "FAIL" if zero or fl > T["normal_flip_fail"] else "WARN" if fl > T["normal_flip_warn"] else "PASS"
-        ck.add("normals", lv, f"{zero} zero-length/non-finite, {fl:.2%} of corners oppose their face", corners=len(N))
+        fur = (a or {}).get("custom_normals"); lim = T["normal_flip_fur"] if fur else T["normal_flip_fail"]          # declared in the manifest: locks of hair shaded with the normal of the coat below them
+        lv = "FAIL" if zero or fl > lim else "WARN" if fl > T["normal_flip_warn"] else "PASS"
+        ck.add("normals", lv, f"{zero} zero-length/non-finite, {fl:.2%} of corners oppose their face" + (f" (declared: {fur})" if fur else ""), corners=len(N))
     s = m.shells(); cl = s["closed"]; big = np.abs(s["ratio"]) > T["shell_noise"]
     inv = cl & big & (s["V"] < 0); inc = (s["same"] > 0)
     msg = []
@@ -502,7 +503,7 @@ def validate_asset(batch, a, mats, colname):
         nt, nv = len(m.t), len(m.v); cb = [f"{k} manifest {a.get(k)} vs file {g}" for k, g in (("triangles", nt), ("vertices", nv)) if a.get(k) != g]
         ck.add("counts", "FAIL" if any(c.startswith("tri") for c in cb) else "WARN" if cb else "PASS", "; ".join(cb) or f"{nt} triangles, {nv} vertices")
         check_materials(ck, m, a, mats); check_uv(ck, m, a, mats); check_colors(ck, raw, ob.name, m, colname)
-        check_topology(ck, raw, ob.name, m); check_ucx(ck, hulls, a, m); check_seams(ck, m, a)
+        check_topology(ck, raw, ob.name, m, a); check_ucx(ck, hulls, a, m); check_seams(ck, m, a)
         res.update(triangles=nt, vertices=nv, bounds_min_m=rnd(lo), bounds_max_m=rnd(hi), dimensions_m=rnd(hi - lo), surface_area_m2=rnd(m.area.sum(), 3),
                    material_slots=m.slots, ucx_hulls=len(ucx), geometry_fingerprint=fingerprint(m))
     except Exception as ex:

@@ -59,6 +59,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_039` | Containers, resources and inventory props: carryable and freight versions | ORRA-0881 to 0900, ORRA-1381 to 1400 |
 | `Batch_041` | Lore, ruins and old infrastructure: small fragments and broad exposed sections | ORRA-0941 to 0960, ORRA-1441 to 1460 |
 | `Batch_042` | Tileable surfaces and decals: fine and coarse versions | ORRA-0961 to 0980, ORRA-1461 to 1480 |
+| `Batch_044` | Town architecture: quayside, hillside and repaired versions, 62 meshes | ORRA-1501 to 1520, ORRA-2001 to 2020, ORRA-2501 to 2520 |
 
 ## Where to start
 
