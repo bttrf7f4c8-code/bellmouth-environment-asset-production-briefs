@@ -1,12 +1,12 @@
 # Production tracker
 
-Updated 2026-12-26 06:03 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-26 06:12 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
 | Completed (files exist) | 796 |
-| Validated (file checks passed) | 596 |
-| Uploaded (content verified on GitHub) | 596 |
+| Validated (file checks passed) | 636 |
+| Uploaded (content verified on GitHub) | 636 |
 | Remaining (not started) | 2204 |
 | Total | 3000 |
 
@@ -36,6 +36,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_016 | ORRA-0461 to ORRA-0500 (40) | [commit 77de24d](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/77de24d50eecb2053af2bf390663ceb84ecd33d9/Batch_016) | 370 MB | 2026-12-26 02:43 |
 | Batch_017 | ORRA-0421 to ORRA-0460 (40) | [commit b9927c9](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/b9927c9fa44fe03846ed4a5b8aed924512af5667/Batch_017) | 397 MB | 2026-12-26 04:12 |
 | Batch_018 | ORRA-0061 to ORRA-0240 (40) | [commit 79ddf90](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/79ddf90d4af6f40f64ff154a5b08d69870a0eaf2/Batch_018) | 294 MB | 2026-12-26 06:02 |
+| Batch_019 | ORRA-0501 to ORRA-1020 (40) | [commit 7129ae9](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/7129ae916b4b40dc667a6e83e308569e97118032/Batch_019) | 314 MB | 2026-12-26 06:11 |
 | Batch_020 | ORRA-0521 to ORRA-1040 (40) | [commit a95a034](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/a95a034fb8b37cbb8b04da048cd3698ed690adc9/Batch_020) | 203 MB | 2026-12-26 04:47 |
 | Batch_021 | ORRA-0581 to ORRA-1100 (40) | [commit 5da0b12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/5da0b127a89d33b00f52167ba3a19ed0c10f084d/Batch_021) | 204 MB | 2026-12-26 05:39 |
 
@@ -43,7 +44,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 
 | Category | Rows | Completed | Validated | Uploaded | Remaining |
 |---|---:|---:|---:|---:|---:|
-| Modular town architecture | 120 | 60 | 20 | 20 | 60 |
+| Modular town architecture | 120 | 60 | 60 | 60 | 60 |
 | Roofs, galleries and structure | 120 | 60 | 60 | 60 | 60 |
 | Doors, windows and glazing | 120 | 60 | 20 | 20 | 60 |
 | Commerce and facade detail | 120 | 20 | 20 | 20 | 100 |
