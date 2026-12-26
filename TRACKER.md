@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-26 17:57 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-26 18:10 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 1633 |
-| Validated (file checks passed) | 1303 |
-| Uploaded (content verified on GitHub) | 1313 |
-| Remaining (not started) | 1367 |
+| Completed (files exist) | 1693 |
+| Validated (file checks passed) | 1341 |
+| Uploaded (content verified on GitHub) | 1353 |
+| Remaining (not started) | 1307 |
 | Total | 3000 |
 
 Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.
@@ -56,6 +56,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_036 | ORRA-0821 to ORRA-1340 (40) | [commit 79e2258](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/79e22584baf0f32460fdf79dc1cbf3fe9949b783/Batch_036) | 188 MB | 2026-12-26 16:27 |
 | Batch_038 | ORRA-0861 to ORRA-1380 (40) | [commit 785fcaa](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/785fcaafadb5b645313d389cfb18d4073c4e53e6/Batch_038) | 206 MB | 2026-12-26 17:01 |
 | Batch_041 | ORRA-0941 to ORRA-1460 (40) | [commit 76f2d58](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/76f2d58c8c3f52a608629d0ceb04688604b6de5c/Batch_041) | 437 MB | 2026-12-26 17:56 |
+| Batch_042 | ORRA-0961 to ORRA-1480 (40) | [commit 5c9cfbd](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/5c9cfbd9749021ff10a5b9faed9b3f8c1c1c86f3/Batch_042) | 302 MB | 2026-12-26 18:09 |
 
 ## By category
 
@@ -65,17 +66,17 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Roofs, galleries and structure | 120 | 120 | 59 | 60 | 0 |
 | Doors, windows and glazing | 120 | 60 | 59 | 60 | 60 |
 | Commerce and facade detail | 120 | 60 | 60 | 60 | 60 |
-| Harbor and coastal structures | 120 | 60 | 60 | 60 | 60 |
+| Harbor and coastal structures | 120 | 120 | 60 | 60 | 0 |
 | Roads, pathways and circulation | 120 | 73 | 71 | 73 | 47 |
 | Terrain and geological formations | 120 | 60 | 60 | 60 | 60 |
 | Water, shore and wet ground | 120 | 60 | 60 | 60 | 60 |
 | Trees and woody vegetation | 120 | 60 | 60 | 60 | 60 |
 | Understory and ground cover | 120 | 60 | 60 | 60 | 60 |
 | Farms, orchards and gardens | 120 | 60 | 60 | 60 | 60 |
-| Player settlement construction kit | 120 | 60 | 59 | 60 | 60 |
+| Player settlement construction kit | 120 | 60 | 58 | 60 | 60 |
 | Water, energy and town utilities | 120 | 60 | 60 | 60 | 60 |
 | Lighting and street furniture | 120 | 60 | 60 | 60 | 60 |
-| Kitchen, bakery and dining | 120 | 60 | 59 | 60 | 60 |
+| Kitchen, bakery and dining | 120 | 60 | 58 | 60 | 60 |
 | Homes, textiles and interiors | 120 | 60 | 60 | 60 | 60 |
 | Workshop and trades | 120 | 60 | 60 | 60 | 60 |
 | Education, medicine and community | 120 | 60 | 20 | 20 | 60 |
@@ -84,7 +85,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Vehicles and travel scenery | 120 | 60 | 60 | 60 | 60 |
 | Local wildlife and environmental life | 120 | 60 | 20 | 20 | 60 |
 | Lore, ruins and old infrastructure | 120 | 60 | 60 | 60 | 60 |
-| Tileable visual surfaces and decals | 120 | 60 | 20 | 20 | 60 |
+| Tileable visual surfaces and decals | 120 | 60 | 60 | 60 | 60 |
 | Wayfinding and civic identity | 120 | 60 | 20 | 20 | 60 |
 
 ## Checkpoint
