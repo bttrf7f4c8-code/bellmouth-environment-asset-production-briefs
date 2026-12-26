@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-26 12:15 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-26 12:47 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 1273 |
-| Validated (file checks passed) | 1033 |
-| Uploaded (content verified on GitHub) | 1033 |
-| Remaining (not started) | 1727 |
+| Completed (files exist) | 1313 |
+| Validated (file checks passed) | 1073 |
+| Uploaded (content verified on GitHub) | 1073 |
+| Remaining (not started) | 1687 |
 | Total | 3000 |
 
 Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.
@@ -49,6 +49,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_029 | ORRA-0561 to ORRA-1080 (40) | [commit 3044c8b](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/3044c8ba19bd2d56cf03a1427ae2a7995cee78c5/Batch_029) | 227 MB | 2026-12-26 12:15 |
 | Batch_030 | ORRA-0661 to ORRA-1180 (40) | [commit 815ab10](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/815ab1060a61def340a6265a39bd27dd8f9e87ef/Batch_030) | 280 MB | 2026-12-26 10:41 |
 | Batch_031 | ORRA-0681 to ORRA-1200 (40) | [commit c4d3710](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/c4d37109c743c2654bb81a423a1fd8e60e41e7fc/Batch_031) | 149 MB | 2026-12-26 11:07 |
+| Batch_032 | ORRA-0621 to ORRA-1140 (40) | [commit 1fc4c69](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1fc4c692bc992a091aae26bdfc24e0e9c7f1f045/Batch_032) | 274 MB | 2026-12-26 12:46 |
 
 ## By category
 
@@ -60,7 +61,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Commerce and facade detail | 120 | 60 | 60 | 60 | 60 |
 | Harbor and coastal structures | 120 | 60 | 60 | 60 | 60 |
 | Roads, pathways and circulation | 120 | 73 | 73 | 73 | 47 |
-| Terrain and geological formations | 120 | 60 | 20 | 20 | 60 |
+| Terrain and geological formations | 120 | 60 | 60 | 60 | 60 |
 | Water, shore and wet ground | 120 | 60 | 20 | 20 | 60 |
 | Trees and woody vegetation | 120 | 60 | 60 | 60 | 60 |
 | Understory and ground cover | 120 | 60 | 60 | 60 | 60 |
@@ -73,7 +74,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Workshop and trades | 120 | 60 | 20 | 20 | 60 |
 | Education, medicine and community | 120 | 60 | 20 | 20 | 60 |
 | Markets and food supplies | 120 | 20 | 20 | 20 | 100 |
-| Containers, resources and inventory props | 120 | 20 | 20 | 20 | 100 |
+| Containers, resources and inventory props | 120 | 60 | 20 | 20 | 60 |
 | Vehicles and travel scenery | 120 | 60 | 60 | 60 | 60 |
 | Local wildlife and environmental life | 120 | 20 | 20 | 20 | 100 |
 | Lore, ruins and old infrastructure | 120 | 20 | 20 | 20 | 100 |
