@@ -77,6 +77,7 @@ def load_spec(src):
             a0, a1, c0, c1 = (f["x"], f["x"] + run, f["y"], f["y"] + sy) if d[1] == "x" else (f["y"], f["y"] + run, f["x"], f["x"] + sx); a0, a1 = (a0 - .50, a1 + .96) if d[0] == "+" else (a0 - .96, a1 + .50); under = (a0, a1 - .96) if d[0] == "+" else (a0 + .96, a1)          # on the ground floor the landing is overhead
             for q in sp["features"]:                                                        # a partition across the stair or its landing closes it
                 if q.get("type") == "partition" and q.get("wing", ws[0]["name"]) == w["name"] and q["axis"] != d[1]: a, c = under if q.get("floor", 0) == 0 else (a0, a1); _need(not a < q["at"] < c, f"partition at {q['axis']} line {q['at']} on floor {q.get('floor', 0)} stands across the stair or its landing ({a:.2f} to {c:.2f})")
+                if q.get("type") == "chimney" and q.get("wing", ws[0]["name"]) == w["name"] and (sp["enterable"] or "z0" in q): hw, hd = q.get("w", .62) / 2, q.get("d", .50) / 2; sh, al = ((q["y"], hd), (q["x"], hw)) if d[1] == "x" else ((q["x"], hw), (q["y"], hd)); _need(sh[0] + sh[1] < c0 + .02 or sh[0] - sh[1] > c1 - .02 or al[0] + al[1] < a0 or al[0] - al[1] > a1, f"chimney at ({q['x']},{q['y']}) stands in the stair or on its landing")
     sp["openings"] = ops; return sp
 
 def touches(a, s, b):
@@ -87,6 +88,9 @@ def touches(a, s, b):
     return abs(ax0 - bx1) < e and min(ay1, by1) - max(ay0, by0) > .5
 
 def stair_dims(H, tread=.27, target=.175): n = int(round(H / target)); return n, tread, (n - 1) * tread
+def stair_edge(H, n, tr, slab=.2, body=1.94):
+    """Where the opening above a flight begins, measured from the first step: early enough for a 1.92 m tall body to pass under its edge."""
+    return max(0., min(.75, math.floor((H - slab - body) / (H / n)) * tr - .22))
 def side_frame(r, s): x0, x1, y0, y1 = r; O, d, L = dict(S=((x0, y0, 0), (0, -1, 0), x1 - x0), E=((x1, y0, 0), (1, 0, 0), y1 - y0), N=((x1, y1, 0), (0, 1, 0), x1 - x0), W=((x0, y1, 0), (-1, 0, 0), y1 - y0))[s]; return frame(O, d), L
 
 def rect_at(w, k):
@@ -109,11 +113,11 @@ def build(spec):
             for s in w["attach"]:
                 for o_, pls in planes.items():
                     ow = info["wings"][o_]
-                    if touches(w, s, ow) and pls and abs(ow["floors"] * ow["storey"] - ze) < .6 and w["roof"]["style"] == "gable": against = [p for p in pls if p.u @ dict(S=(0, 1.), N=(0, -1.), E=(-1., 0), W=(1., 0))[s] < -.5]
+                    if touches(w, s, ow) and pls and abs(ow["floors"] * ow["storey"] - ze) < .6 and w["roof"]["style"] == "gable": against = [p for p in pls if p.u @ dict(S=(0, 1.), N=(0, -1.), E=(-1., 0), W=(1., 0))[s] < -.5] or against
             rs = dict(w["roof"], party=tuple(w["party"])); rs.setdefault("open_rafters", ent and not w.get("ceiling", True)); tops, zr, pls = roof(ctx, *rt, ze, rs, tuple(w["attach"]) + tuple(w["party"]), against, base + .45 if not on_piles else 0.); planes[nm] = pls; info.setdefault("planes", {})[nm] = pls; info["ridges"][nm] = zr; info["roofs"][nm] = dict(rect=rt, eave=ze, style=rs["style"], overhang={s: (-.08 if rs["style"] == "hip" else 0) if s in w["attach"] or s in w["party"] else 0 if rs["style"] in ("flat", "sawtooth") else .05 for s in SIDES})
         stairs = [dict(f) for f in feats("inner_stair", nm)]
         for f in stairs:
-            n, tr, run = stair_dims(H, f.get("tread", .27), f.get("rise", .175)); sw = f.get("w", 1.0); d = f.get("dir", "+x"); x, y = f["x"], f["y"]; f["fr"] = {"+x": ((x, y), (1, 0, 0)), "-x": ((x + run, y + sw), (-1, 0, 0)), "+y": ((x + sw, y), (0, 1, 0)), "-y": ((x, y + run), (0, -1, 0))}[d]; f["dims"] = (n, tr, run, sw); a, c = .75, run          # .75: a 1.92 m tall body passes under the edge of the opening
+            n, tr, run = stair_dims(H, f.get("tread", .27), f.get("rise", .175)); sw = f.get("w", 1.0); d = f.get("dir", "+x"); x, y = f["x"], f["y"]; f["fr"] = {"+x": ((x, y), (1, 0, 0)), "-x": ((x + run, y + sw), (-1, 0, 0)), "+y": ((x + sw, y), (0, 1, 0)), "-y": ((x, y + run), (0, -1, 0))}[d]; f["dims"] = (n, tr, run, sw); a, c = stair_edge(H, n, tr), run
             f["hole"] = {"+x": (x + a, x + c, y, y + sw), "-x": (x + run - c, x + run - a, y, y + sw), "+y": (x, x + sw, y + a, y + c), "-y": (x, x + sw, y + run - c, y + run - a)}[d]
         for k in range(nf):
             r = rect_at(w, k); st = style(k); t = STYLES[st][1]; z0, z1 = k * H, (k + 1) * H; mat = colr(k)
@@ -147,15 +151,16 @@ def build(spec):
                 if k == 0 and on_piles and ent: ctx.hull(fr, 0, L, -.20, 0, -t, 0)          # walkable threshold; other houses have their plinth there
                 if k == 0 and w.get("plinth", True) and not on_piles and s in w["party"]: surf(ctx, fr, 0, L, min(gu(0), gu(L)) - .4, 0, [], RUBBLE, 0., .6); ctx.hull(fr, 0, L, min(gu(0), gu(L)) - .4, 0, -t, 0)
                 elif k == 0 and w.get("plinth", True) and not on_piles:
-                    gaps = [(o["x0"] - .01, o["x1"] + .01) for o in ops if o["sill"] < .1]; tp = w["plinth"] if isinstance(w.get("plinth"), (int, float)) and not isinstance(w.get("plinth"), bool) else .30; lo = min(gu(0), gu(L)) - .40; nop = w["attach"] + w["party"]; e = (0. if _P[s] in nop else .045, 0. if _N[s] in nop else .045)
-                    plinth(ctx, fr, L, tp, lo, gaps, ground=gu, ends=e); [bx(ctx.b, fr, a, c, lo, -.095, -.12, .035, LIME, ctx.sd("ut"), hewn=True, step=.5, moss=.2) for a, c in gaps]; ctx.hull(fr, 0, L, lo, 0, -t, .02)
+                    gaps = [(o["x0"] - .01, o["x1"] + .01) for o in ops if o["sill"] < .1]; high = [(o["u"] - .04, o["u"] + o["w"] + .04) for o in sp["openings"] if (o["wing"], o["side"], o["floor"]) == (nm, s, 1) and o["sill"] < .1 and gu(L / 2) > H - .5]; tp = w["plinth"] if isinstance(w.get("plinth"), (int, float)) and not isinstance(w.get("plinth"), bool) else .30; lo = min(gu(0), gu(L)) - .40; nop = w["attach"] + w["party"]; e = (0. if _P[s] in nop else .045, 0. if _N[s] in nop else .045)
+                    plinth(ctx, fr, L, tp, lo, sorted(gaps + high), ground=gu, ends=e); [bx(ctx.b, fr, a, c, lo, -.095, -.12, .035, LIME, ctx.sd("ut"), hewn=True, step=.5, moss=.2) for a, c in gaps]; ctx.hull(fr, 0, L, lo, 0, -t, .02)
             sides_on = [s for s in SIDES if s not in w["attach"] and s not in w["omit"] and f"{s}{k}" not in w["omit"]]
             if w["quoins"] and st in ("rubble", "plaster", "brick"):
                 for s in SIDES:
                     if s in sides_on and _N[s] in sides_on and s not in w["party"] and _N[s] not in w["party"]: fr, L = side_frame(r, s); f2, _ = side_frame(r, _N[s]); c = (fr[0] + fr[1] @ np.array([L, 0, 0]))[:2]; lo = z0 + (.30 if k == 0 and w.get("plinth", True) and not on_piles else 0); lo = max(lo, math.ceil((gz(*c) + .28) / .30) * .30) if k == 0 else lo; quoins(ctx, c, -fr[1][:2, 0], f2[1][:2, 0], lo, z1, LIME if st != "brick" or w.get("quoins") == "stone" else LIME, moss=.35 * (1 - max(sunlit(ctx, fr), sunlit(ctx, f2))) if k == 0 else 0)
             if w.get("string") and k < nf - 1:
                 for s in sides_on:
-                    fr, L = side_frame(r, s); n = max(1, int(round(L / 1.1))); [bx(ctx.b, fr, L * i / n - (.05 if i == 0 else 0), L * (i + 1) / n - .005 + (.05 if i == n - 1 else 0), z1 - .13, z1 + .03, -.10, .055, LIME, ctx.sd("sc"), hewn=True, step=.6, r=.014, grime=.5, moss=.1) for i in range(n)]
+                    fr, L = side_frame(r, s); n = max(1, int(round(L / 1.1))); dr = [(o["u"] - .12, o["u"] + o["w"] + .12) for o in sp["openings"] if (o["wing"], o["side"], o["floor"]) == (nm, s, k + 1) and o["sill"] < .1]      # under a door the course stays flush with its threshold
+                    [bx(ctx.b, fr, L * i / n - (.05 if i == 0 else 0), L * (i + 1) / n - .005 + (.05 if i == n - 1 else 0), z1 - .13, z1 + (0. if any(a < L * (i + 1) / n and c > L * i / n for a, c in dr) else .03), -.10, .055, LIME, ctx.sd("sc"), hewn=True, step=.6, r=.014, grime=.5, moss=.1) for i in range(n)]
             # floors
             ri = (r[0] + (0 if "W" in w["attach"] else t), r[1] - (0 if "E" in w["attach"] else t), r[2] + (0 if "S" in w["attach"] else t), r[3] - (0 if "N" in w["attach"] else t)); holes = [f["hole"] for f in stairs]
             if k == 0 and ent and w.get("ground_floor_slab", True):
@@ -298,7 +303,7 @@ def feature(ctx, sp, info, f, gz, base, paint):
         c = P(u, zs - .10, (w0 + w1) / 2); bell(ctx, *c, f.get("r", .24), op / 2 + .06); ctx.hull(fr, u - Wb / 2, u + Wb / 2, zb, zs + .26, w0, w1)
     elif T == "emblem": emblem(ctx, fr, f["u"], f["z"], f.get("r", .55))
     elif T == "winder_stair":
-        ri = info["floors"][0]["inner"]; rv = f.get("revs", w["floors"] - 1); wd = f.get("w", 1.0); rise, tr, nw = winder(ctx, *ri, 0., H, rv, wd); info.setdefault("stairs", []).append(dict(rise=rise, tread=tr, run=tr * 3, side="in", wing=w["name"])); zt = rv * H; f0 = (np.zeros(3), np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0.]]))
+        ri = info["floors"][0]["inner"]; rv = f.get("revs", w["floors"] - 1); wd = f.get("w", 1.0); nt = f.get("treads", 3); rise, tr, nw = winder(ctx, *ri, 0., H, rv, wd, nt); info.setdefault("stairs", []).append(dict(rise=rise, tread=tr, run=tr * nt, side="in", wing=w["name"])); zt = rv * H; f0 = (np.zeros(3), np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0.]]))
         cut = .44                                                                       # the slab stops short over the last flight, so that a 1.92 m tall body passes below it
         for a, c, d, e_ in ((ri[0] + wd - .02, nw[1], ri[2] - .06, ri[2] + wd), (nw[1], ri[1] + .06, ri[2] - .06, ri[2] + wd - cut), (nw[0], nw[1], nw[2] - .01, nw[3])): bx(b, f0, a, c, zt - .12, zt, -e_, -d, LIME, ctx.sd("lk"), hewn=True, r=.012); ctx.hbox(max(a, ri[0]), min(c, ri[1]), max(d, ri[2]), e_, zt - .12, zt)      # lookout floor over the first flight and the newel
         for p, q in (((ri[1], nw[2] - cut - .05), (nw[1], nw[2] - cut - .05)), ((nw[1] - .05, nw[2] - cut), (nw[1] - .05, nw[3])), ((nw[1], nw[3] - .05), (nw[0], nw[3] - .05)), ((nw[0] + .05, nw[3]), (nw[0] + .05, nw[2]))): railing(ctx, (*p, zt), (*q, zt), .98, "baluster")

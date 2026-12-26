@@ -179,11 +179,13 @@ def roof(ctx, x0, x1, y0, y1, ze, spec, abut=(), against=None, z_ground=0.):
             fp, L = (np.r_[side[s][0], 0.], np.stack([np.r_[side[s][1], 0], up, np.r_[-side[s][2], 0]], 1)), side[s][3]; bx(ctx.b, fp, .003, L - .003, ze - .03, ze + .075 * T + .012, -.30, -.003, LIME, ctx.sd("bed"), hewn=True, step=.5, r=.006, grime=.5)
         h = DECK / math.cos(pitch) + .012; cz = lambda q, z: np.r_[q, z + h]
         for a, b_, ez in hips: ridge(ctx, cz(a, ez), cz(b_, zr), kind, T * .7)
-        if abs(W - D) > .05: ridge(ctx, cz(r0, zr), cz(r1, zr), kind, T)
+        if abs(W - D) > .05:
+            ridge(ctx, cz(r0, zr), cz(r1, zr), kind, T)
+            if kind in ("shingle", "copper"): [tube(ctx.b, [(*q, zr + h + z) for z in (-.10, -.02, .06, .105, .125)], np.array([.150, .140, .118, .070, .012]), COPPER, 14, ctx.sd("boss"), grime=.3) for q in (r0, r1)]          # beaten copper cap over the point where the hips meet the ridge
         elif spec.get("finial", True): tube(ctx.b, [(*r0, zr + z) for z in (.02, .10, .14, .30, .46)], np.array([.10, .07, .03, .035, .008]), COPPER, 10, ctx.sd("fin"), grime=.3)
         return tops, zr, planes
     if st == "shed":                                      # low = side of the low eave
-        s = spec.get("low", "S"); o, e, u, L, dp = side[s]; opp = dict(S="N", N="S", E="W", W="E")[s]; far = dp + (oe[opp] if opp not in abut else 0); pl = Plane(np.r_[o - u * oe[s], ze - oe[s] * T], e, u, T); a0, a1 = -ov[prv[s]], L + ov[nxt[s]]; pp = [o + e * a0 - u * oe[s], o + e * a1 - u * oe[s], o + e * a1 + u * far, o + e * a0 + u * far]
+        s = spec.get("low", "S"); o, e, u, L, dp = side[s]; opp = dict(S="N", N="S", E="W", W="E")[s]; far = dp + (oe[opp] if opp not in abut else .03); pl = Plane(np.r_[o - u * oe[s], ze - oe[s] * T], e, u, T); a0, a1 = -ov[prv[s]], L + ov[nxt[s]]; pp = [o + e * a0 - u * oe[s], o + e * a1 - u * oe[s], o + e * a1 + u * far, o + e * a0 + u * far]
         lay_plane(ctx, pl, pp, kind, tails=oe[s] / math.cos(pitch) + .25 if oe[s] else None, rafters=raf); eave_line(s, a0, a1); zh = ze + dp * T; tops[opp] = ZTop([(0, zh), (side[opp][3], zh)]); tops[prv[s]] = ZTop([(0, zh), (dp, ze)]) ; tops[nxt[s]] = ZTop([(0, ze), (dp, zh)])
         for q in (prv[s], nxt[s]):
             if q in abut: continue
@@ -337,10 +339,10 @@ def truss(ctx, p0, p1, ze, apex, slope, sect=.18):
     for s in (-1, 1): strut(b, q(L / 2 + s * (L / 2 - a0), apex - (L / 2 - a0) * slope), q(L / 2, apex), sect * .9, sect * 1.1, TIMBER, ctx.sd("pr"), **K); strut(b, q(L / 2 + s * .06, top + sect * .3), q(L / 2 + s * L * .22, apex - L * .22 * slope - sect * .3), sect * .7, sect * .7, TIMBER, ctx.sd("sb"), **K)
     strut(b, q(L / 2, ze + sect), q(L / 2, apex), sect, sect, TIMBER, ctx.sd("kp"), **K)
 
-def winder(ctx, x0, x1, y0, y1, z0, H, revs, w=1.0):
-    """Stone stair climbing counter-clockwise round a solid square newel: three treads per side and one quarter landing per corner, 16 risers per storey.
+def winder(ctx, x0, x1, y0, y1, z0, H, revs, w=1.0, nt=3):
+    """Stone stair climbing counter-clockwise round a solid square newel: nt treads per side and one quarter landing per corner, 4 * (nt + 1) risers per storey.
     Starts and ends on the south-west landing. Returns (rise, tread, newel rectangle)."""
-    b = ctx.b; rise = H / 16; cx0, cx1, cy0, cy1 = x0 + w, x1 - w, y0 + w, y1 - w; tx, ty = (cx1 - cx0) / 3, (cy1 - cy0) / 3; top = z0 + revs * H; f = (np.zeros(3), np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0.]])); K = dict(hewn=True, r=.012, amp=.003, chips=.006, grime=.5)
+    b = ctx.b; rise = H / (4 * (nt + 1)); cx0, cx1, cy0, cy1 = x0 + w, x1 - w, y0 + w, y1 - w; tx, ty = (cx1 - cx0) / nt, (cy1 - cy0) / nt; top = z0 + revs * H; f = (np.zeros(3), np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0.]])); K = dict(hewn=True, r=.012, amp=.003, chips=.006, grime=.5)
     bx(b, f, cx0, cx1, z0 - .1, top - .10, -cy1, -cy0, RUBBLE, ctx.sd("newel"), r=.02, grime=.5); ctx.hbox(cx0, cx1, cy0, cy1, z0, top); e = .02
     def slab(a, c, d, g, z): bx(b, f, a, c, z - .20, z, -g, -d, LIME, ctx.sd("ws"), **K)
     runs = ((lambda j: (cx0 + tx * j - e, cx0 + tx * (j + 1), y0 - .06, cy0 + e), (x1 - w, x1 + .06, y0 - .06, y0 + w), (cx0, cx1, y0, cy0), 0, 1), (lambda j: (cx1 - e, x1 + .06, cy0 + ty * j - e, cy0 + ty * (j + 1)), (x1 - w, x1 + .06, y1 - w, y1 + .06), (cx1, x1, cy0, cy1), 1, 1), (lambda j: (cx1 - tx * (j + 1), cx1 - tx * j + e, cy1 - e, y1 + .06), (x0 - .06, x0 + w, y1 - w, y1 + .06), (cx0, cx1, cy1, y1), 0, -1), (lambda j: (x0 - .06, cx0 + e, cy1 - ty * (j + 1), cy1 - ty * j + e), (x0 - .06, x0 + w, y0 - .06, y0 + w), (x0, cx0, cy0, cy1), 1, -1))
@@ -348,7 +350,7 @@ def winder(ctx, x0, x1, y0, y1, z0, H, revs, w=1.0):
         n = 0
         for tr, land, ramp, ax, sg in runs:
             za = z0 + k * H + n * rise
-            for j in range(3): n += 1; slab(*tr(j), z0 + k * H + n * rise)
+            for j in range(nt): n += 1; slab(*tr(j), z0 + k * H + n * rise)
             n += 1; zl = z0 + k * H + n * rise; slab(*land, zl); ctx.hbox(*(np.clip(land[0], x0, x1), np.clip(land[1], x0, x1), np.clip(land[2], y0, y1), np.clip(land[3], y0, y1)), zl - .2, zl)
             lo, hi = (ramp[0], ramp[1]) if ax == 0 else (ramp[2], ramp[3]); a, c = (lo, hi) if sg > 0 else (hi, lo); pts = [(q, z) for q, z in ((a, za - .15), (a, za), (c, zl - .15), (c, zl))]; ctx.hulls.append([(q, y, z) if ax == 0 else (x, q, z) for q, z in pts for x, y in (((0, ramp[2]), (0, ramp[3])) if ax == 0 else ((ramp[0], 0), (ramp[1], 0)))])
     return rise, tx, (cx0, cx1, cy0, cy1)

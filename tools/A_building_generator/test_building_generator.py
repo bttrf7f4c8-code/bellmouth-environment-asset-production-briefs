@@ -110,6 +110,15 @@ class Examples(unittest.TestCase):
 
 class Repeatable(unittest.TestCase):
     def test_same_spec_same_mesh(self): p = SPECS[1]; self.assertEqual(digest(build(p)[0]), digest(build(p)[0]))
+    def test_headroom_under_the_stair_opening(self):
+        """Whatever the storey height, a 1.92 m tall body passes under the edge of the opening above the flight."""
+        for H in np.arange(2.5, 4.01, .1):
+            for rise in (.165, .175, .19):
+                for tread in (.24, .27, .30): n, tr, run = stair_dims(H, tread, rise); a = stair_edge(H, n, tr); under = math.ceil((a + .20) / tr) * H / n; self.assertGreaterEqual(H - .2 - under, 1.92, f"storey {H:.1f}, riser {rise}, tread {tread}: edge at {a:.2f} m")
+    def test_gable_against_a_gable_end(self):
+        """A lower gable roof that meets the blind gable end of its neighbour stops at that wall (it once ran on for 40 m)."""
+        g = dict(style="gable", axis="x", pitch_deg=40, cover="slate"); s = dict(name="join", seed=1, wings=[dict(name="a", x=0, y=0, w=7, d=5, storey=2.9, roof=dict(g)), dict(name="b", x=7, y=.5, w=4, d=4, storey=2.5, attach=["W"], roof=dict(g))], openings=[dict(type="door", side="S", u=2.0, w=1.15, h=2.25)])
+        V = np.asarray(build(s)[0].b.arrays()[0]); self.assertGreater(V[:, 0].min(), -.6); self.assertLess(V[:, 0].max(), 11.8)
     def test_seed_changes_mesh(self): s = json.load(open(SPECS[1])); a = digest(build(s)[0]); s["seed"] += 1; self.assertNotEqual(a, digest(build(s)[0]))
 
 class Rejects(unittest.TestCase):
@@ -123,7 +132,7 @@ class Rejects(unittest.TestCase):
         o, w = (lambda s: s["openings"][0]), (lambda s: s["wings"][0])
         for text, fn in (("0.95 m minimum", lambda s: o(s).update(w=.9)), ("2.10 m minimum", lambda s: o(s).update(h=2.0)), ("clear at each corner", lambda s: o(s).update(u=5.5)), ("only 2 floor(s)", lambda s: o(s).update(floor=4)), ("unknown opening type", lambda s: o(s).update(type="portal")), ("needs side", lambda s: o(s).pop("side")),
             ("leave", lambda s: s["openings"].append(dict(type="window", side="S", u=2.2))), ("does not fit a", lambda s: s["openings"].append(dict(type="window", side="S", u=3.5, h=2.4))), ("too small to be a room", lambda s: w(s).update(w=1)), ("outside 2.4-6.0", lambda s: w(s).update(storey=9)), ("unknown wall style", lambda s: w(s).update(walls=["glass"])),
-            ("clay tiles need", lambda s: w(s).update(roof=dict(cover="clay", pitch_deg=12))), ("unknown roof style", lambda s: w(s).update(roof=dict(style="onion"))), ("overlap in plan", lambda s: s["wings"].append(dict(x=3, y=2, w=6, d=5))), ("touches no other wing", lambda s: w(s).update(attach=["E"])), ("does not fit inside the walls", lambda s: s["features"].append(dict(type="inner_stair", x=4, y=1))),
+            ("clay tiles need", lambda s: w(s).update(roof=dict(cover="clay", pitch_deg=12))), ("stands in the stair", lambda s: s.update(enterable=True, features=s["features"] + [dict(type="inner_stair", x=.9, y=1.5, dir="+x", w=1., tread=.24), dict(type="chimney", x=1.6, y=1.9)])), ("unknown roof style", lambda s: w(s).update(roof=dict(style="onion"))), ("overlap in plan", lambda s: s["wings"].append(dict(x=3, y=2, w=6, d=5))), ("touches no other wing", lambda s: w(s).update(attach=["E"])), ("does not fit inside the walls", lambda s: s["features"].append(dict(type="inner_stair", x=4, y=1))),
             ("unknown feature", lambda s: s["features"].append(dict(type="moat"))), ("unknown spec keys", lambda s: s.update(colour="red")), ("unknown footprint shape", lambda s: (s.pop("wings"), s.update(footprint=dict(shape="star", w=9, d=9)))), ("ground heights", lambda s: s.update(ground=dict(front=-9)))):
             with self.subTest(message=text): self.bad(text, fn)
     def test_passage_minimum(self):

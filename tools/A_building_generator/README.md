@@ -90,8 +90,8 @@ All take `wing`; those on a wall take `side`. Sizes in metres, defaults in brack
 
 | `type` | Keys |
 |---|---|
-| `inner_stair` | `x`, `y`, `dir` `+x -x +y -y`, `w` (1.0), `tread` (0.27), `rise` (target 0.175), `open` side. Leave 0.50 m free before the first step and 0.90 m behind the last |
-| `winder_stair` | square spiral round a newel: `revs`, `w` (1.0) |
+| `inner_stair` | `x`, `y`, `dir` `+x -x +y -y`, `w` (1.0), `tread` (0.27), `rise` (target 0.175), `open` side. Leave 0.50 m free before the first step and 0.90 m behind the last. The opening above the flight is sized from the storey height, so that a 1.92 m tall body passes under its edge; a chimney or partition in the flight or on its landing is refused |
+| `winder_stair` | square spiral round a newel: `revs`, `w` (1.0), `treads` (corner steps per quarter turn, 3; use 4 for a wide stair so that the outer treads stay walkable) |
 | `ext_stair` | `to_floor`, `u0`, `w` (1.1), `dir`, `tread`, `landing`, `kind` `stone`/`timber` |
 | `gallery` | `floor`, `u0`, `u1`, `dep`, `rail` `baluster`/`louver`/`cross`, `brackets`, `z_to`, `roofed`, `gaps`, `ends`, `bays`, `screen`, `on_piles` |
 | `arcade` | open arches under a recessed floor: `n`, `pier` (0.55), `h`, `arch`, `ends`; needs `recess` of 1.2 m or more |
@@ -112,7 +112,7 @@ openings closer than 0.30 m to a corner or to each other, openings taller than t
 under 18 degrees, arcades under 1.2 m, unknown keys.
 
 ## Tests
-`python test_building_generator.py` (about 60 s, 21 tests). Measured on the finished mesh of all 16 specs: passages free of triangles and hulls, clear
+`python test_building_generator.py` (about 60 s, 23 tests). Measured on the finished mesh of all 16 specs: passages free of triangles and hulls, clear
 sizes, outer and inner wall skin at the stated thickness, walking surface at every floor height, roof over the whole footprint, stair rise and tread,
 solid hulls, jambs that face the opening, no turned faces, no flickering overlaps, determinism, 20 refused specs with their messages, FBX re-import with size and front direction.
 

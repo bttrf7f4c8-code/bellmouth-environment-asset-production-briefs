@@ -1,0 +1,5182 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_019",
+ "title": "Modular town architecture, narrow and wide",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BasaltSett",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BasaltSett_BC.png",
+    "N": "textures/T_BM_BasaltSett_N.png",
+    "ORM": "textures/T_BM_BasaltSett_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrickCoursed",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_BrickCoursed_BC.png",
+    "N": "textures/T_BM_BrickCoursed_N.png",
+    "ORM": "textures/T_BM_BrickCoursed_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrickFace",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BrickFace_BC.png",
+    "N": "textures/T_BM_BrickFace_N.png",
+    "ORM": "textures/T_BM_BrickFace_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClayRoofTile",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ClayRoofTile_BC.png",
+    "N": "textures/T_BM_ClayRoofTile_N.png",
+    "ORM": "textures/T_BM_ClayRoofTile_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPatina",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperPatina_BC.png",
+    "N": "textures/T_BM_CopperPatina_N.png",
+    "ORM": "textures/T_BM_CopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPatina_Downpipe",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperPatina_BC.png",
+    "N": "textures/T_BM_CopperPatina_N.png",
+    "ORM": "textures/T_BM_CopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimePlaster",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimePlaster_BC.png",
+    "N": "textures/T_BM_LimePlaster_N.png",
+    "ORM": "textures/T_BM_LimePlaster_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimePlaster_Ochre",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimePlaster_BC.png",
+    "N": "textures/T_BM_LimePlaster_N.png",
+    "ORM": "textures/T_BM_LimePlaster_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimePlaster_Rose",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimePlaster_BC.png",
+    "N": "textures/T_BM_LimePlaster_N.png",
+    "ORM": "textures/T_BM_LimePlaster_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimePlaster_SeaGrey",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimePlaster_BC.png",
+    "N": "textures/T_BM_LimePlaster_N.png",
+    "ORM": "textures/T_BM_LimePlaster_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_Cream",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_HarborBlue",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_OxideRed",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_SageGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RoofSlate",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RoofSlate_BC.png",
+    "N": "textures/T_BM_RoofSlate_N.png",
+    "ORM": "textures/T_BM_RoofSlate_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RubbleMasonry",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_RubbleMasonry_BC.png",
+    "N": "textures/T_BM_RubbleMasonry_N.png",
+    "ORM": "textures/T_BM_RubbleMasonry_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WindowGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-0501",
+   "family_id": "F001",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0501_LimestoneWallSlit",
+   "asset_name": "Rough limestone wall panel",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0501_LimestoneWallSlit.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0501_LimestoneWallSlit.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.3793,
+    3.0
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0793,
+    0.0
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.3,
+    3.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     3.0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "wall_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run (x = 0), outer face y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.30",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_WindowGlass",
+    "M_BM_CastIron",
+    "M_BM_RubbleMasonry"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 16058,
+   "vertices": 8436,
+   "geometry_sha256": "130fb70bed6d096fa6130af82a91881ed9e0a32c02b1ff3355037f98519d1e3d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 690541542,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Half-width panel, 2 m: two of them fill one 4 m bay, and it repeats every 2 m along +X. One barred slit window, 0.36 x 1.10 m, does not open. One stone per course bridges the joint. Joins 0001 and 1001 at both ends.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0502",
+   "family_id": "F002",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0502_PlasterWallNiche",
+   "asset_name": "Whitewashed lime-plaster wall panel",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0502_PlasterWallNiche.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0502_PlasterWallNiche.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.4315,
+    3.0
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.1315,
+    0.0
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.3,
+    3.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     3.0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "wall_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run (x = 0), plaster face y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.30",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4292,
+   "vertices": 2805,
+   "geometry_sha256": "eadcfa01a3a89de5cf14e346204ad239d86253b0d841d83d607ccbb042c2a02d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 569909531,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Half-width panel, 2 m, with a stone-framed lamp niche (0.52 x 0.76 m, 0.19 m deep) on two corbels. A ring for a hanging lamp is there, the lamp itself is not. The soot above it is vertex colour, so it can be masked out. Low plinth, 0.34 m: next to the 0.48 m plinth of 0002 it makes a step, which is fine at a house boundary. Street level only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0503",
+   "family_id": "F003",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0503_TimberFrameClose",
+   "asset_name": "Weathered timber-frame wall panel",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0503_TimberFrameClose.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0503_TimberFrameClose.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.549,
+    3.0
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.349,
+    0.0
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.2,
+    3.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     3.0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "wall_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run (x = 0), face of the posts y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.20",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_TimberWeathered",
+    "M_BM_PaintedTimber_Cream",
+    "M_BM_WindowGlass"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2682,
+   "vertices": 1970,
+   "geometry_sha256": "1e1d65a0a7c1792518231de2fb2c4ce13405d58a359dce2434beeefd66a25a4f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1030505200,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Half-width panel, 2 m, close studding instead of the wide bays of 0003, with one narrow window under a small rain hood (does not open). Half a post at each end, as on 0003 and 1003, so the three widths mix freely. Upper floors, or on 0504 at street level.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0504",
+   "family_id": "F004",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0504_BrickFoundationCellar",
+   "asset_name": "Dark fired-brick foundation wall",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0504_BrickFoundationCellar.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0504_BrickFoundationCellar.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.4042,
+    1.002
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0617,
+    -1.0
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.3424,
+    0.002
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "wall_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run (x = 0), brick face y = 0 facing -Y, z = 0 = TOP of the wall (floor level); wall reaches z = -1.0 and y = 0.34",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_BrickFace",
+    "M_BM_BrickCoursed",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_WindowGlass"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6630,
+   "vertices": 4272,
+   "geometry_sha256": "a56ea24dfbde3032668844a8312de4ac53b1fcca245f14b9b6b938b5c5caa020",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1257351212,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Half-width foundation, 2 m, with a barred cellar light (0.78 x 0.45 m, dark behind, does not open). Its sill is 0.74 m below the floor: show at least 0.8 m of the wall there, elsewhere use 0004. Under 0501 to 0503, repeats every 2 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0504",
+   "family_id": "F004",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0504_BrickFoundationCellar_Curve1m",
+   "asset_name": "Dark fired-brick foundation wall",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0504_BrickFoundationCellar_Curve1m.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0504_BrickFoundationCellar_Curve1m.png"
+   },
+   "dimensions_m": [
+    1.0497,
+    1.047,
+    1.0036
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.047,
+    -1.0
+   ],
+   "bounds_max_m": [
+    1.0497,
+    1.0,
+    0.0036
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     1.0,
+     1.0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall_in",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_out",
+      "pos_m": [
+       1.0,
+       1.0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 1 facing +X, starting at y = 1; z = 0 = TOP of the wall (floor level), wall reaches z = -1.0",
+   "material_slots": [
+    "M_BM_BrickFace",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BrickCoursed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6642,
+   "vertices": 3961,
+   "geometry_sha256": "bc8b48e84860f5f3d8059d39e5f086bfce7f297e832ac84c0c5c92ff11f54f0f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 383402544,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Quarter-round brick foundation, outer radius 1 m, 1 m deep, for the round corner ORRA-0505: same pivot, same turn. Joins 0004, 0504 and 1004 at both ends.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0504",
+   "family_id": "F004",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0504_BrickFoundationCellar_Curve2m",
+   "asset_name": "Dark fired-brick foundation wall",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0504_BrickFoundationCellar_Curve2m.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0504_BrickFoundationCellar_Curve2m.png"
+   },
+   "dimensions_m": [
+    2.0563,
+    2.0554,
+    1.0035
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0554,
+    -1.0
+   ],
+   "bounds_max_m": [
+    2.0563,
+    2.0,
+    0.0035
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     2.0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall_in",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_out",
+      "pos_m": [
+       2.0,
+       2.0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 2 facing +X, starting at y = 2; z = 0 = TOP of the wall (floor level), wall reaches z = -1.0",
+   "material_slots": [
+    "M_BM_BrickFace",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BrickCoursed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 12892,
+   "vertices": 7627,
+   "geometry_sha256": "eed8eef107bd9b09eb969369304dd991a3cc3032319c4f22a26ab179db79194f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1039602163,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Quarter-round brick foundation, outer radius 2 m, 1 m deep, for the round corner ORRA-0005: same pivot, same turn. Joins 0004, 0504 and 1004 at both ends.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0505",
+   "family_id": "F005",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0505_CurvedCornerCorbelled",
+   "asset_name": "Curved corner masonry module",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0505_CurvedCornerCorbelled.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0505_CurvedCornerCorbelled.png"
+   },
+   "dimensions_m": [
+    1.0477,
+    1.0424,
+    3.25
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.0414,
+    -0.25
+   ],
+   "bounds_max_m": [
+    1.0477,
+    1.001,
+    3.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     1.0,
+     1.0,
+     3.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall_in",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_out",
+      "pos_m": [
+       1.0,
+       1.0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 1 facing +X, starting at y = 1",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RubbleMasonry",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6492,
+   "vertices": 3880,
+   "geometry_sha256": "a545692a6b06d74ceb628cf3ee94d71d87754b5d6795e183035611a83a3a6b47",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1717207533,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Tight quarter-round corner, outer radius 1.0 m, blind. The top 0.66 m steps out in three courses to a square corner, so a square upper floor (0006, 0506, or two panels meeting) stands on it. Ground floor only. Joins 0501, 0001 and 1001 at both ends; the outgoing wall is turned +90 degrees (Blender) and placed at (1, 1).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0506",
+   "family_id": "F006",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0506_ChamferedCornerSmall",
+   "asset_name": "Chamfered street corner facade",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0506_ChamferedCornerSmall.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0506_ChamferedCornerSmall.png"
+   },
+   "dimensions_m": [
+    2.2449,
+    2.2394,
+    6.5122
+   ],
+   "bounds_min_m": [
+    -0.0219,
+    -0.2168,
+    -0.5022
+   ],
+   "bounds_max_m": [
+    2.223,
+    2.0226,
+    6.01
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     2.0,
+     6.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall_in",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_out",
+      "pos_m": [
+       2.0,
+       2.0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "(0, 0, 0) = start of the street face (y = 0, facing -Y), z = 0 = ground-floor level, street grade z = -0.15; the side-street face is x = 2 facing +X and ends at y = 2",
+   "material_slots": [
+    "M_BM_RubbleMasonry",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_WindowGlass",
+    "M_BM_LimePlaster_Ochre",
+    "M_BM_JointGrit",
+    "M_BM_CopperPatina",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 9688,
+   "vertices": 7472,
+   "geometry_sha256": "c99bf1758b6114462d144f79c562dce32206df3e5e45d4342e6e852f3aff4284",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 11
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1668764140,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two-storey corner on a 2 x 2 m footprint, the cut corner is 1.41 m wide. The corner door stands open (1.0 m clear). NOT a closed building: the back is open, both wall ends are finished as butt joints, and there is no floor slab or roof.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0507",
+   "family_id": "F007",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0507_Rowhouse3m",
+   "asset_name": "Ground-floor narrow rowhouse shell",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0507_Rowhouse3m.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0507_Rowhouse3m.png"
+   },
+   "dimensions_m": [
+    3.0065,
+    10.2062,
+    4.5624
+   ],
+   "bounds_min_m": [
+    -0.0029,
+    -0.6284,
+    -0.5524
+   ],
+   "bounds_max_m": [
+    3.0036,
+    9.5777,
+    4.01
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     3.0,
+     0.0,
+     3.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "party_left",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "party_right",
+      "pos_m": [
+       3.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "storey_above",
+      "pos_m": [
+       0,
+       0,
+       3
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "main_S_floor0_door",
+      "pos_m": [
+       0.915,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor0_door",
+      "pos_m": [
+       2.035,
+       9.5,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_LimePlaster_Ochre",
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_CastIron",
+    "M_BM_RubbleMasonry",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 16634,
+   "vertices": 12241,
+   "geometry_sha256": "0ee8fc4a7c4ec356f2c5728f0ac4c4ebc63793cb72bf2305f20295dc9a278038",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 22
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1368923598,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. Ground floor only: one storey of a terrace, 3 x 9.5 m, front room, back room and an open stair. The top at z = 3.0 is a board floor. Side walls are blind party walls: rows repeat every 3 m. Do not stack a second copy. No roof of its own.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0508",
+   "family_id": "F008",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0508_FishermansHouseGable",
+   "asset_name": "Two-storey fisherman's house shell",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0508_FishermansHouseGable.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0508_FishermansHouseGable.png"
+   },
+   "dimensions_m": [
+    5.0333,
+    11.3266,
+    9.6057
+   ],
+   "bounds_min_m": [
+    -0.4034,
+    -1.0,
+    -0.5522
+   ],
+   "bounds_max_m": [
+    4.6299,
+    10.3266,
+    9.0535
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_door",
+      "pos_m": [
+       1.015,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor0_door",
+      "pos_m": [
+       2.735,
+       7.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "netloft_E_floor0_double_door",
+      "pos_m": [
+       3.5,
+       8.63,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CopperPatina",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered",
+    "M_BM_WindowGlass",
+    "M_BM_JointGrit",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_RubbleMasonry",
+    "M_BM_ClayRoofTile",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 65144,
+   "vertices": 47606,
+   "geometry_sha256": "55a5f24df503ec33c4974a4d53321f9792555fe0f6fae542a8406f2fbf5f29ad",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 39
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 540229832,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. Gable to the street, 4 m wide, boarded. Steep inner stair, net loft behind with its own double doors, hoist beam in the gable. Attic closed.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0509",
+   "family_id": "F009",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0509_MerchantHouseNarrow",
+   "asset_name": "Three-storey merchant house shell",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0509_MerchantHouseNarrow.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0509_MerchantHouseNarrow.png"
+   },
+   "dimensions_m": [
+    5.7456,
+    11.69,
+    13.5226
+   ],
+   "bounds_min_m": [
+    -0.1152,
+    -1.35,
+    -0.5527
+   ],
+   "bounds_max_m": [
+    5.6305,
+    10.34,
+    12.9699
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_door",
+      "pos_m": [
+       3.975,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor0_door",
+      "pos_m": [
+       3.84,
+       10.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_RubbleMasonry",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_OxideRed",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_Cream",
+    "M_BM_CopperPatina",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 107536,
+   "vertices": 79163,
+   "geometry_sha256": "97372e7cc089f2a5268aa9f9033838a8f9aa59b0007ad83231ffc2eca002d5ec",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 33
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1727559433,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. 5 m plot. The two timber-framed floors stand 0.45 m out over the shop front. West side is a blind party wall. Stair through all three levels, attic closed. About 108k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0510",
+   "family_id": "F010",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0510_HillsideHouseSplit",
+   "asset_name": "Terraced hillside cottage shell",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0510_HillsideHouseSplit.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0510_HillsideHouseSplit.png"
+   },
+   "dimensions_m": [
+    5.5969,
+    8.1971,
+    9.7999
+   ],
+   "bounds_min_m": [
+    -0.4663,
+    -0.6432,
+    -1.0
+   ],
+   "bounds_max_m": [
+    5.1306,
+    7.5539,
+    8.7999
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_door",
+      "pos_m": [
+       1.26,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor1_door",
+      "pos_m": [
+       3.285,
+       6.0,
+       2.7
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_RubbleMasonry",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_OxideRed",
+    "M_BM_WindowGlass",
+    "M_BM_LimePlaster_Rose"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 65530,
+   "vertices": 44048,
+   "geometry_sha256": "b38ce41d2bb1e6b4b2c4320eba724485415f36eb0f94f844264efe140b98544f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 31
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1182209980,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. For a steep slope: ground 0.55 m below the lower floor at the front and 2.55 m above it at the back, so the lower door opens to the front and the upper door to the uphill side. Attic closed.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0511",
+   "family_id": "F011",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0511_ChapelOratory",
+   "asset_name": "Small stone chapel exterior",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0511_ChapelOratory.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0511_ChapelOratory.png"
+   },
+   "dimensions_m": [
+    5.1257,
+    9.3124,
+    9.5125
+   ],
+   "bounds_min_m": [
+    -0.5632,
+    0.2576,
+    -0.703
+   ],
+   "bounds_max_m": [
+    4.5624,
+    9.57,
+    8.8095
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "nave_S_floor0_double_door",
+      "pos_m": [
+       2.0,
+       2.4,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "porch_S_floor0_arch_open",
+      "pos_m": [
+       2.0,
+       0.6,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_RubbleMasonry",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 67747,
+   "vertices": 44585,
+   "geometry_sha256": "519ba9be1ed39186a7be5ed84b4096eab96dae6dd9ce5fb8839e0c22a6d2accd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 33
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 423267984,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. 4 m wide nave with open trusses behind a gabled porch, no furniture. The half-sun emblem is an original motif and stands for no real faith.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.258 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0512",
+   "family_id": "F012",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0512_CouncilHouseNarrow",
+   "asset_name": "Council hall exterior module",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0512_CouncilHouseNarrow.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0512_CouncilHouseNarrow.png"
+   },
+   "dimensions_m": [
+    9.2926,
+    11.5966,
+    17.4607
+   ],
+   "bounds_min_m": [
+    -0.6463,
+    -0.95,
+    -0.604
+   ],
+   "bounds_max_m": [
+    8.6463,
+    10.6466,
+    16.8567
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_RubbleMasonry",
+    "M_BM_LimestoneWeathered",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_OxideRed",
+    "M_BM_LimePlaster_SeaGrey",
+    "M_BM_CopperPatina",
+    "M_BM_PaintedTimber_Cream"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 131521,
+   "vertices": 87185,
+   "geometry_sha256": "02e110bc1df898743e46596f66eb867a94f6fc3fc22fd85ae2f390fa98b7d74b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 42
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2068869678,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed shell, NOT enterable. 8 m front, three storeys, bell stage on the roof. Only the arcade on the street side can be walked through (2 m deep). Windows have dark backing right behind the glass. About 132k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0513",
+   "family_id": "F013",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0513_WarehouseTall",
+   "asset_name": "Harbor warehouse shell",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0513_WarehouseTall.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0513_WarehouseTall.png"
+   },
+   "dimensions_m": [
+    6.5435,
+    16.09,
+    13.0639
+   ],
+   "bounds_min_m": [
+    -0.0972,
+    -1.5,
+    -0.5521
+   ],
+   "bounds_max_m": [
+    6.4463,
+    14.59,
+    12.5117
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_double_door",
+      "pos_m": [
+       3.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor0_double_door",
+      "pos_m": [
+       3.05,
+       14.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_BrickCoursed",
+    "M_BM_LimePlaster",
+    "M_BM_BrickFace",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RubbleMasonry",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 106368,
+   "vertices": 78939,
+   "geometry_sha256": "9c9cf960eee31f50d7cf1780e472496e544523eea5faf7a053060184c9de27dd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 43
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1879512951,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. 6 m front, three floors and a hoist gable. West side is a blind party wall. Hatches and hoist are fixed. About 106k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0514",
+   "family_id": "F014",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0514_GranarySmall",
+   "asset_name": "Sloped-roof granary shell",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0514_GranarySmall.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0514_GranarySmall.png"
+   },
+   "dimensions_m": [
+    3.882,
+    6.2038,
+    6.2951
+   ],
+   "bounds_min_m": [
+    -0.4423,
+    -1.5624,
+    -1.25
+   ],
+   "bounds_max_m": [
+    3.4397,
+    4.6414,
+    5.0451
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_door",
+      "pos_m": [
+       1.505,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CopperPatina",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RubbleMasonry",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 20100,
+   "vertices": 16796,
+   "geometry_sha256": "1409bf230eee27380eb8e3cf66827eef86fb0248bf4f95aaadb50423b7be13d3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 20
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1780251289,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. One room on six staddle stones, 0.85 m above ground, steep shingled hip. The steps stop 0.38 m short of the wall on purpose (keeps rats out): check that the character step-over works, or close the gap with a plank.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0515",
+   "family_id": "F015",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0515_PierCabin",
+   "asset_name": "Raised pier dwelling shell",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0515_PierCabin.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0515_PierCabin.png"
+   },
+   "dimensions_m": [
+    5.9756,
+    13.5391,
+    8.7113
+   ],
+   "bounds_min_m": [
+    -1.345,
+    -5.7991,
+    -3.41
+   ],
+   "bounds_max_m": [
+    4.6306,
+    7.74,
+    5.3014
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_double_door",
+      "pos_m": [
+       1.2,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_W_floor0_door",
+      "pos_m": [
+       0.0,
+       1.535,
+       0.0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CopperPatina",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_OxideRed",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered",
+    "M_BM_WindowGlass",
+    "M_BM_BrickCoursed",
+    "M_BM_ClayRoofTile",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 49344,
+   "vertices": 40018,
+   "geometry_sha256": "c6b9b23c3191a704d409ef62ea41ab1592fa51e5abe6dd784ca9567303281b71",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 39
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1340757248,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. 4 m wide, gable to the water. Floor 2.7 m above the sea bed (piles go to z = -3.4; water line painted at z = -1.7). Deck in front and along the west side, timber flight down.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0516",
+   "family_id": "F016",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0516_ApartmentsNarrow",
+   "asset_name": "Courtyard apartment wing",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0516_ApartmentsNarrow.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0516_ApartmentsNarrow.png"
+   },
+   "dimensions_m": [
+    8.657,
+    8.0348,
+    14.9911
+   ],
+   "bounds_min_m": [
+    -0.0264,
+    -0.6311,
+    -0.5538
+   ],
+   "bounds_max_m": [
+    8.6306,
+    7.4036,
+    14.4373
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_door",
+      "pos_m": [
+       1.325,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor0_door",
+      "pos_m": [
+       6.54,
+       6.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor1_door",
+      "pos_m": [
+       6.54,
+       6.0,
+       2.8
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor2_door",
+      "pos_m": [
+       6.54,
+       6.0,
+       5.6
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor3_door",
+      "pos_m": [
+       6.54,
+       6.0,
+       8.4
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_RubbleMasonry",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_LimePlaster_SeaGrey"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 110918,
+   "vertices": 84471,
+   "geometry_sha256": "e05ca7ee6f18a089b2b70a253be6fccebbabaca48de09811f90d698ede751d29",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 80
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 518195951,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. 8 m front, four floors, one stair, three short galleries on the yard side (+Y). West side is a blind party wall. Attic closed. About 111k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0517",
+   "family_id": "F017",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0517_ArcadeBayColumns",
+   "asset_name": "Covered passage arcade bay",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0517_ArcadeBayColumns.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0517_ArcadeBayColumns.png"
+   },
+   "dimensions_m": [
+    2.0,
+    3.1031,
+    4.5078
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.1031,
+    -0.5042
+   ],
+   "bounds_max_m": [
+    2.0,
+    3.0,
+    4.0036
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "bay_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bay_end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "storey_above",
+      "pos_m": [
+       0,
+       0,
+       4.0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run in the middle of the first pier (x = 0), arcade face y = 0 facing -Y, z = 0 = passage floor, street grade z = -0.15",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RubbleMasonry",
+    "M_BM_TimberWeathered",
+    "M_BM_CopperPatina",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 10208,
+   "vertices": 5804,
+   "geometry_sha256": "60d298c2171e06c8b282f73fc74206862c41f045873b18abba466eab635cae27",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 15
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1722438634,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Walk-through. Repeats every 2 m along +X on round columns; each bay ends in the middle of a column; close both ends of a row with the end pier (_EndPier), a wall or a gateway. Passage 2.2 m wide and 3.2 m to the beams; arches 1.4 m wide, 2.9 m at the crown. Same depth and height as 0017, so both rhythms can be mixed.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0517",
+   "family_id": "F017",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0517_ArcadeBayColumns_EndPier",
+   "asset_name": "Covered passage arcade bay",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0517_ArcadeBayColumns_EndPier.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0517_ArcadeBayColumns_EndPier.png"
+   },
+   "dimensions_m": [
+    0.6033,
+    0.6668,
+    4.5065
+   ],
+   "bounds_min_m": [
+    -0.0013,
+    -0.1035,
+    -0.504
+   ],
+   "bounds_max_m": [
+    0.602,
+    0.5632,
+    4.0025
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "arcade_left",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "arcade_right",
+      "pos_m": [
+       0.6,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "lower left corner of the face, y = 0 = arcade face, z = 0 = passage floor. Place it at x = the end of the last bay, or at x = -0.60 before the first",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 1524,
+   "vertices": 848,
+   "geometry_sha256": "6c3adb8d46b78985efa396e48ba404b17f0a0d58f976d2efb8cfc1f37935b009",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 351232497,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closes a row of 0517 at either end. 0.60 m wide, same face, kerb, band and coping.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0518",
+   "family_id": "F018",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0518_FootGateway",
+   "asset_name": "Masonry archway module",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0518_FootGateway.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0518_FootGateway.png"
+   },
+   "dimensions_m": [
+    2.1843,
+    0.7858,
+    3.8715
+   ],
+   "bounds_min_m": [
+    -0.0925,
+    -0.0934,
+    -0.5015
+   ],
+   "bounds_max_m": [
+    2.0918,
+    0.6924,
+    3.37
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0.6,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "left end of the street face (x = 0, y = 0 facing -Y), z = 0 = street paving, foundations to z = -0.5",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster",
+    "M_BM_JointGrit",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 15580,
+   "vertices": 8340,
+   "geometry_sha256": "95038a86c59e229fe73c1a32a2849dafd6c8b699cf1c177e49d76ee06776c7f5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 303667150,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Walk-through for people on foot. Free-standing or between two garden walls. Clear opening 1.1 m wide, 2.5 m at the crown; four iron pintles are ready for a gate (no gate included). Finished on all four sides.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0519",
+   "family_id": "F019",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0519_StairTowerStraight",
+   "asset_name": "Exterior stair tower module",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0519_StairTowerStraight.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0519_StairTowerStraight.png"
+   },
+   "dimensions_m": [
+    2.9888,
+    7.8291,
+    7.5813
+   ],
+   "bounds_min_m": [
+    -0.0625,
+    -0.6291,
+    -0.5532
+   ],
+   "bounds_max_m": [
+    2.9263,
+    7.2,
+    7.0281
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.5,
+     7.0,
+     3.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_door",
+      "pos_m": [
+       1.315,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_W_floor1_opening",
+      "pos_m": [
+       0.0,
+       5.87,
+       3.0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_RubbleMasonry",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_WindowGlass",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 30716,
+   "vertices": 20645,
+   "geometry_sha256": "d692d417d0d8bdd76e3aff39d75e262e17a112293b35b52e8ba2ed66c8cea81c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 25
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1748025801,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. Stair wing 2.5 m wide with one straight flight. The west side is a party side with one opening at z = 3.0: it needs a matching opening in the building beside it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0520",
+   "family_id": "F020",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0520_MarketHallNarrow",
+   "asset_name": "Public market hall shell",
+   "category": "Modular town architecture",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0520_MarketHallNarrow.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-0520_MarketHallNarrow.png"
+   },
+   "dimensions_m": [
+    9.7926,
+    16.828,
+    8.8647
+   ],
+   "bounds_min_m": [
+    -0.8963,
+    -0.408,
+    -0.5051
+   ],
+   "bounds_max_m": [
+    8.8963,
+    16.42,
+    8.3596
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "side_S",
+      "pos_m": [
+       4.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "side_N",
+      "pos_m": [
+       4.0,
+       16.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "side_W",
+      "pos_m": [
+       0.0,
+       8.0,
+       0.0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side_E",
+      "pos_m": [
+       8.0,
+       8.0,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the floor (x = 0, y = 0), z = 0 = paving, street grade z = -0.15",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CopperPatina",
+    "M_BM_BasaltSett"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 76518,
+   "vertices": 59114,
+   "geometry_sha256": "373d80acc19902e7ed231556673a4bd7872c53d6b1bc10228ef9975b447fa1ec",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 45
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1508362492,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Open on all four sides, walk-through. 8 m front: nave 3.0 m clear between the inner posts, aisles about 1.7 m. Steep slate roof with a louvred lantern (a real opening). No stalls included.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1001",
+   "family_id": "F001",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1001_LimestoneWallWide",
+   "asset_name": "Rough limestone wall panel",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1001_LimestoneWallWide.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1001_LimestoneWallWide.png"
+   },
+   "dimensions_m": [
+    8.0,
+    0.3904,
+    3.001
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0904,
+    -0.001
+   ],
+   "bounds_max_m": [
+    8.0,
+    0.3,
+    3.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     8.0,
+     0,
+     3.0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "wall_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_end",
+      "pos_m": [
+       8.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run (x = 0), outer face y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.30",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_WindowGlass",
+    "M_BM_TimberWeathered",
+    "M_BM_RubbleMasonry"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 59017,
+   "vertices": 30599,
+   "geometry_sha256": "10c9a6e22adb79bc912722ff9a6e22424d11fb23a4fd7752407f7348e3bbcdc6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1704213248,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Double-width panel, 8 m, repeats every 8 m along +X. Left bay: three-light window with stone mullions (does not open), a flat stone lintel relieved by a rough arch. Right bay: an old doorway, walled up, still under its timber lintel. The three kinds of head are the point of the panel, so do not run more than two in a row.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1002",
+   "family_id": "F002",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1002_PlasterWallBays",
+   "asset_name": "Whitewashed lime-plaster wall panel",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1002_PlasterWallBays.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1002_PlasterWallBays.png"
+   },
+   "dimensions_m": [
+    8.0,
+    0.3878,
+    3.0
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0878,
+    0.0
+   ],
+   "bounds_max_m": [
+    8.0,
+    0.3,
+    3.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     8.0,
+     0,
+     3.0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "wall_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_end",
+      "pos_m": [
+       8.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run (x = 0), plaster face y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.30",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_WindowGlass",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 14766,
+   "vertices": 8974,
+   "geometry_sha256": "e13c71571d2df145501f24b8d0a70abac66ed2f20c0d833844b11bf64401bea9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1725937084,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Double-width panel, 8 m, repeats every 8 m along +X. Two 3 m bays set back 75 mm under flat arches, with piers and a moulding above. The left bay holds a wide three-part window with an arched head (does not open), the right one is blind and carries a tie plate. Street level only (plinth).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_x: all 66 open seam vertices lie within 1 mm of the opposite edge; 33 of 203 capped seam vertices are more than 1 mm from the opposite edge (worst 30.1 mm): ends are closed, so a visible step, not a hole"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1003",
+   "family_id": "F003",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1003_TimberFrameBand",
+   "asset_name": "Weathered timber-frame wall panel",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1003_TimberFrameBand.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1003_TimberFrameBand.png"
+   },
+   "dimensions_m": [
+    8.0,
+    0.2772,
+    3.0
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.0772,
+    -0.0
+   ],
+   "bounds_max_m": [
+    8.0,
+    0.2,
+    3.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     8.0,
+     0,
+     3.0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "wall_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_end",
+      "pos_m": [
+       8.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run (x = 0), face of the posts y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.20",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_TimberWeathered",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_WindowGlass"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 5196,
+   "vertices": 3936,
+   "geometry_sha256": "862e811608585aa8899228da613e694e2dcfdf9785e8494b0d64d821848e1738",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1258070378,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Double-width panel, 8 m: a four-light window band under one shaped head beam (does not open), a saltire in the left bay and two bent braces over close studs in the right one. Half a post at each end like 0003 and 0503. Upper floors, or on a stone base.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_x: all 54 open seam vertices lie within 1 mm of the opposite edge; 8 of 16 capped seam vertices are more than 1 mm from the opposite edge (worst 47.0 mm): ends are closed, so a visible step, not a hole"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1004",
+   "family_id": "F004",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1004_BrickFoundationArches",
+   "asset_name": "Dark fired-brick foundation wall",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1004_BrickFoundationArches.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1004_BrickFoundationArches.png"
+   },
+   "dimensions_m": [
+    8.0,
+    0.4031,
+    1.0038
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0601,
+    -1.0
+   ],
+   "bounds_max_m": [
+    8.0,
+    0.3431,
+    0.0038
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     8.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "wall_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_end",
+      "pos_m": [
+       8.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run (x = 0), brick face y = 0 facing -Y, z = 0 = TOP of the wall (floor level); wall reaches z = -1.0 and y = 0.34",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_BrickFace",
+    "M_BM_BrickCoursed",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 22354,
+   "vertices": 17579,
+   "geometry_sha256": "18ae18130c5848ca08a55909250e2a73f70262759566e19c6133b14cddbe8669",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 550728655,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Double-width foundation, 8 m, on two flat brick arches of 2.6 m span: the left one is walled up with headers set back 0.1 m, the right one closes a low cellar with board doors (fixed, nothing behind). Show the full metre of wall for the doors to make sense. Repeats every 8 m, under 1001 to 1003 or 0001 to 0003.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1004",
+   "family_id": "F004",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1004_BrickFoundationArches_Curve4m",
+   "asset_name": "Dark fired-brick foundation wall",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1004_BrickFoundationArches_Curve4m.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1004_BrickFoundationArches_Curve4m.png"
+   },
+   "dimensions_m": [
+    4.0545,
+    4.0551,
+    1.0036
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0551,
+    -1.0
+   ],
+   "bounds_max_m": [
+    4.0545,
+    4.0,
+    0.0036
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.0,
+     4.0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall_in",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_out",
+      "pos_m": [
+       4.0,
+       4.0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 4 facing +X, starting at y = 4; z = 0 = TOP of the wall (floor level), wall reaches z = -1.0",
+   "material_slots": [
+    "M_BM_BrickFace",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BrickCoursed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 25416,
+   "vertices": 14989,
+   "geometry_sha256": "03b08fde2f5ff1eb15c367caf7dfabd2c1c18e055af50eaa161fe9763c9e754a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1456474265,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Quarter-round brick foundation, outer radius 4 m, 1 m deep, for the round corner ORRA-1005: same pivot, same turn. Joins 0004, 0504 and 1004 at both ends.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1005",
+   "family_id": "F005",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1005_CurvedCornerBow",
+   "asset_name": "Curved corner masonry module",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1005_CurvedCornerBow.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1005_CurvedCornerBow.png"
+   },
+   "dimensions_m": [
+    4.0469,
+    4.0449,
+    3.0
+   ],
+   "bounds_min_m": [
+    -0.0014,
+    -0.0433,
+    0.0
+   ],
+   "bounds_max_m": [
+    4.0455,
+    4.0015,
+    3.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.0,
+     4.0,
+     3.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall_in",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_out",
+      "pos_m": [
+       4.0,
+       4.0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 4 facing +X, starting at y = 4",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_WindowGlass",
+    "M_BM_RubbleMasonry",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 29568,
+   "vertices": 16028,
+   "geometry_sha256": "b75865754515da9642781c7b0ef222617681675c3a897ce3e3deb965fe05c3e6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1648073338,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wide quarter-round corner, outer radius 4.0 m, inner radius 3.7 m, three windows under flat arches that do not open. Joins 0001 to 0003, 0501 and 1001 at both ends; the outgoing wall is turned +90 degrees (Blender) and placed at (4, 4). Stacks every 3 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1006",
+   "family_id": "F006",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1006_ChamferedCornerLarge",
+   "asset_name": "Chamfered street corner facade",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1006_ChamferedCornerLarge.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1006_ChamferedCornerLarge.png"
+   },
+   "dimensions_m": [
+    6.6829,
+    6.6832,
+    6.5118
+   ],
+   "bounds_min_m": [
+    -0.0029,
+    -0.6802,
+    -0.5018
+   ],
+   "bounds_max_m": [
+    6.6799,
+    6.0029,
+    6.01
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     6.0,
+     6.0,
+     6.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall_in",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_out",
+      "pos_m": [
+       6.0,
+       6.0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "(0, 0, 0) = start of the street face (y = 0, facing -Y), z = 0 = ground-floor level, street grade z = -0.15; the side-street face is x = 6 facing +X and ends at y = 6",
+   "material_slots": [
+    "M_BM_RubbleMasonry",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_OxideRed",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_Cream",
+    "M_BM_CopperPatina",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 30072,
+   "vertices": 22288,
+   "geometry_sha256": "a99e71ce8baae698f2097c0466f584145e426581d0476838f60a80257ad7cae0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 18
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 49412407,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two-storey corner on a 6 x 6 m footprint, the cut corner is 2.83 m wide, with shop windows on both streets and a balcony over the doors. Timber-framed upper floor. The double doors stand open, the balcony door is closed. NOT a closed building: the back is open, both wall ends are finished as butt joints, and there is no floor slab or roof.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1007",
+   "family_id": "F007",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1007_RowhouseCartPassage",
+   "asset_name": "Ground-floor narrow rowhouse shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1007_RowhouseCartPassage.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1007_RowhouseCartPassage.png"
+   },
+   "dimensions_m": [
+    7.0068,
+    8.8102,
+    4.5629
+   ],
+   "bounds_min_m": [
+    -0.0038,
+    -0.6313,
+    -0.5529
+   ],
+   "bounds_max_m": [
+    7.003,
+    8.1789,
+    4.01
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     7.0,
+     0.0,
+     3.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "party_left",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "party_right",
+      "pos_m": [
+       7.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "storey_above",
+      "pos_m": [
+       0,
+       0,
+       3
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "main_S_floor0_double_door",
+      "pos_m": [
+       1.55,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_S_floor0_door",
+      "pos_m": [
+       3.91,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor0_double_door",
+      "pos_m": [
+       1.55,
+       8.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor0_door",
+      "pos_m": [
+       3.685,
+       8.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_LimePlaster_Rose",
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_CastIron",
+    "M_BM_RubbleMasonry",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 27674,
+   "vertices": 18124,
+   "geometry_sha256": "9736d2f607f17fff6be74529fd5dbe99136c2b6a712d5dde73b6570b9299cf5b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 25
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 468224550,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. Ground floor only: 7 x 8 m, a cart passage straight through to the yard beside two rooms, open stair. The top at z = 3.0 is a board floor. Side walls are blind party walls: rows repeat every 7 m. Do not stack a second copy. No roof of its own.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1008",
+   "family_id": "F008",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1008_FishermansHouseBoatshed",
+   "asset_name": "Two-storey fisherman's house shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1008_FishermansHouseBoatshed.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1008_FishermansHouseBoatshed.png"
+   },
+   "dimensions_m": [
+    14.3563,
+    7.9592,
+    9.8139
+   ],
+   "bounds_min_m": [
+    -2.7263,
+    -1.0192,
+    -0.5537
+   ],
+   "bounds_max_m": [
+    11.63,
+    6.94,
+    9.2602
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_door",
+      "pos_m": [
+       3.525,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "boatshed_S_floor0_double_door",
+      "pos_m": [
+       9.0,
+       -0.5,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "boatshed_N_floor0_double_door",
+      "pos_m": [
+       9.0,
+       6.5,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "smoke_S_floor0_door",
+      "pos_m": [
+       -1.105,
+       1.2,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_RubbleMasonry",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_WindowGlass",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 118510,
+   "vertices": 85544,
+   "geometry_sha256": "dac70315fdf053ad3b6209b439726799a3619cd135c711489cf67da50591439a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 54
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 236244716,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. Two floors with a smokehouse on the left and a boat shed on the right that is open to both ends (doors 2.5 m wide). Attic closed. About 119k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1009",
+   "family_id": "F009",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1009_MerchantHouseArcade",
+   "asset_name": "Three-storey merchant house shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1009_MerchantHouseArcade.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1009_MerchantHouseArcade.png"
+   },
+   "dimensions_m": [
+    14.4926,
+    10.8436,
+    15.7756
+   ],
+   "bounds_min_m": [
+    -0.7463,
+    -1.097,
+    -0.6041
+   ],
+   "bounds_max_m": [
+    13.7463,
+    9.7466,
+    15.1715
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_double_door",
+      "pos_m": [
+       6.5,
+       2.2,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor0_double_door",
+      "pos_m": [
+       6.6,
+       9.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "main_S_floor1_door",
+      "pos_m": [
+       6.5,
+       0.0,
+       3.2
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_RubbleMasonry",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_PaintedTimber_Cream",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 224542,
+   "vertices": 163949,
+   "geometry_sha256": "61b114a43f88e36b319f6118683135370cd4a2bda09241bf494dcefe2c078f4b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 66
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1282180030,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. 13 m front. Arcade 2.2 m deep along the street, two shop windows behind it, balcony over the entrance (its door is closed). Stair through all three levels, attic closed. About 225k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1010",
+   "family_id": "F010",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1010_HillsideHouseWide",
+   "asset_name": "Terraced hillside cottage shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1010_HillsideHouseWide.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1010_HillsideHouseWide.png"
+   },
+   "dimensions_m": [
+    13.8782,
+    7.8006,
+    7.821
+   ],
+   "bounds_min_m": [
+    -0.248,
+    -2.254,
+    -1.6
+   ],
+   "bounds_max_m": [
+    13.6302,
+    5.5466,
+    6.221
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_door",
+      "pos_m": [
+       3.975,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "low_S_floor0_door",
+      "pos_m": [
+       9.165,
+       0.6,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_RubbleMasonry",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_WindowGlass",
+    "M_BM_LimePlaster_Ochre",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 84750,
+   "vertices": 56802,
+   "geometry_sha256": "b9d612b490913318f4480e147153449fe083019e8c4866e1420f04c91510aa93",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 43
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 861230086,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. 13 m front on a gentle slope: ground 1.15 m below the floor at the front and 0.75 m above it at the back. Two rooms, a lower wing with its own door, two terraces in front. Attic closed.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1011",
+   "family_id": "F011",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1011_ChapelTransept",
+   "asset_name": "Small stone chapel exterior",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1011_ChapelTransept.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1011_ChapelTransept.png"
+   },
+   "dimensions_m": [
+    12.268,
+    12.4835,
+    10.9523
+   ],
+   "bounds_min_m": [
+    -0.128,
+    -0.3435,
+    -0.7327
+   ],
+   "bounds_max_m": [
+    12.14,
+    12.14,
+    10.2196
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "nave_S_floor0_double_door",
+      "pos_m": [
+       6.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "nave_E_floor0_arch_open",
+      "pos_m": [
+       9.0,
+       7.5,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "nave_W_floor0_arch_open",
+      "pos_m": [
+       3.0,
+       7.5,
+       0.0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "east_S_floor0_door",
+      "pos_m": [
+       10.515,
+       5.5,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_RubbleMasonry",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_OxideRed",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 118767,
+   "vertices": 79811,
+   "geometry_sha256": "41782852b4499714fe3db4c8490bcb0f557f20069adc97dc6471575a29b6d931",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 45
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 528569880,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. Nave with open trusses and a side room behind an arch on both sides, 12 m wide in all, no furniture. The half-sun emblem is an original motif and stands for no real faith. About 119k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1012",
+   "family_id": "F012",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1012_CouncilHallPavilions",
+   "asset_name": "Council hall exterior module",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1012_CouncilHallPavilions.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1012_CouncilHallPavilions.png"
+   },
+   "dimensions_m": [
+    21.1773,
+    10.4919,
+    14.6727
+   ],
+   "bounds_min_m": [
+    -0.5463,
+    -0.7453,
+    -0.6037
+   ],
+   "bounds_max_m": [
+    20.631,
+    9.7466,
+    14.069
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CopperPatina",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_RubbleMasonry",
+    "M_BM_LimestoneWeathered",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_JointGrit",
+    "M_BM_LimePlaster_Ochre",
+    "M_BM_RoofSlate",
+    "M_BM_ClayRoofTile"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 168736,
+   "vertices": 110368,
+   "geometry_sha256": "2b300b47bed05942a90e6ac2b9dfd60d961d8dd11a70fef08b642d2ef50e55be",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 63
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 104247287,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed shell, NOT enterable. 20 m front: hall with copper hip roof and bell stage between two lower pavilions. Only the arcade can be walked through (2.4 m deep, its ends are closed by the pavilions). Windows have dark backing right behind the glass. About 169k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1013",
+   "family_id": "F013",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1013_WarehouseTwinGable",
+   "asset_name": "Harbor warehouse shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1013_WarehouseTwinGable.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1013_WarehouseTwinGable.png"
+   },
+   "dimensions_m": [
+    16.8926,
+    14.46,
+    10.8611
+   ],
+   "bounds_min_m": [
+    -0.4463,
+    -1.3,
+    -0.553
+   ],
+   "bounds_max_m": [
+    16.4463,
+    13.16,
+    10.3081
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "left_S_floor0_double_door",
+      "pos_m": [
+       4.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "left_E_floor0_arch_open",
+      "pos_m": [
+       8.0,
+       10.1,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "left_N_floor0_double_door",
+      "pos_m": [
+       4.0,
+       13.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "left_E_floor1_opening",
+      "pos_m": [
+       8.0,
+       10.05,
+       3.6
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "right_S_floor0_double_door",
+      "pos_m": [
+       12.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "right_N_floor0_double_door",
+      "pos_m": [
+       12.0,
+       13.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_BrickCoursed",
+    "M_BM_LimePlaster",
+    "M_BM_BrickFace",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 232360,
+   "vertices": 177934,
+   "geometry_sha256": "225fc435c7d80b13392332345f2ea90f86263abb732c92ba86c5281ebbfa56b3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 53
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1924743877,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. Two 8 m halls under two gables, joined by an arch below and an opening above. Timber posts, one stair, double doors front and back in both. Hatches and hoists are fixed. About 232k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1014",
+   "family_id": "F014",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1014_GranaryLong",
+   "asset_name": "Sloped-roof granary shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1014_GranaryLong.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1014_GranaryLong.png"
+   },
+   "dimensions_m": [
+    10.028,
+    7.7291,
+    7.5703
+   ],
+   "bounds_min_m": [
+    -0.578,
+    -1.5625,
+    -1.35
+   ],
+   "bounds_max_m": [
+    9.45,
+    6.1666,
+    6.2203
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_door",
+      "pos_m": [
+       1.33,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_S_floor0_door_2",
+      "pos_m": [
+       7.13,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor0_double_door",
+      "pos_m": [
+       4.25,
+       5.5,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RubbleMasonry",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 56964,
+   "vertices": 44189,
+   "geometry_sha256": "d2ffab6ed9520ee7ac9fcbb38be272d410e67cdcc71e188fc5fd614cf61ee6e6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 37
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1074571572,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. Two rooms on fifteen staddle stones, 0.95 m above ground, with a loading hatch and hoist in the east gable. The steps stop 0.38 m short of the wall on purpose (keeps rats out): check that the character step-over works, or close the gap with a plank.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1015",
+   "family_id": "F015",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1015_PierHouseDouble",
+   "asset_name": "Raised pier dwelling shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1015_PierHouseDouble.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1015_PierHouseDouble.png"
+   },
+   "dimensions_m": [
+    12.0579,
+    11.4957,
+    8.23
+   ],
+   "bounds_min_m": [
+    -0.428,
+    -5.7991,
+    -3.4167
+   ],
+   "bounds_max_m": [
+    11.6299,
+    5.6966,
+    4.8134
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_door",
+      "pos_m": [
+       1.575,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_S_floor0_door_2",
+      "pos_m": [
+       6.425,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_E_floor0_opening",
+      "pos_m": [
+       8.0,
+       2.53,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CopperPatina",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_LimestoneWeathered",
+    "M_BM_PaintedTimber_Cream",
+    "M_BM_WindowGlass",
+    "M_BM_RubbleMasonry",
+    "M_BM_ClayRoofTile"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 44540,
+   "vertices": 31512,
+   "geometry_sha256": "852e6b3f1ab1afd48c0334bda40d10ed5bf32f368140704d467bd12456bb75d0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 50
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 778341225,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. Two rooms with a door each and a lower kitchen, 11 m wide in all. Floor 2.7 m above the sea bed (piles go to z = -3.4; water line painted at z = -1.7). One deck along the front, timber flight down.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1016",
+   "family_id": "F016",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1016_ApartmentsCorner",
+   "asset_name": "Courtyard apartment wing",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1016_ApartmentsCorner.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1016_ApartmentsCorner.png"
+   },
+   "dimensions_m": [
+    18.8791,
+    12.9053,
+    12.1981
+   ],
+   "bounds_min_m": [
+    -0.2488,
+    -0.6453,
+    -0.5535
+   ],
+   "bounds_max_m": [
+    18.6303,
+    12.26,
+    11.6446
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_double_door",
+      "pos_m": [
+       9.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor0_door",
+      "pos_m": [
+       9.84,
+       6.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor0_door_2",
+      "pos_m": [
+       5.04,
+       6.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor1_door",
+      "pos_m": [
+       9.84,
+       6.0,
+       2.9
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor1_door_2",
+      "pos_m": [
+       5.04,
+       6.0,
+       2.9
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor2_door",
+      "pos_m": [
+       9.84,
+       6.0,
+       5.8
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "main_N_floor2_door_2",
+      "pos_m": [
+       5.04,
+       6.0,
+       5.8
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "wing_W_floor0_door",
+      "pos_m": [
+       12.5,
+       9.04,
+       0.0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_RubbleMasonry",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_OxideRed",
+    "M_BM_LimePlaster_Ochre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 263104,
+   "vertices": 195868,
+   "geometry_sha256": "5da75586f36b92bf27874f38e6ea98b21c9a91c039d7a267689a95c64cd023e7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 97
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 916763328,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. 18 m front with a lower wing that closes one side of the yard. Three floors, two rows of galleries on the yard side (+Y), partitions, inner stair. Attics closed. About 263k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1017",
+   "family_id": "F017",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1017_ArcadeBayWide",
+   "asset_name": "Covered passage arcade bay",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1017_ArcadeBayWide.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1017_ArcadeBayWide.png"
+   },
+   "dimensions_m": [
+    6.0,
+    3.1045,
+    4.5079
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.1045,
+    -0.5049
+   ],
+   "bounds_max_m": [
+    6.0,
+    3.0,
+    4.003
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     6.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "bay_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bay_end",
+      "pos_m": [
+       6.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "storey_above",
+      "pos_m": [
+       0,
+       0,
+       4.0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run in the middle of the first pier (x = 0), arcade face y = 0 facing -Y, z = 0 = passage floor, street grade z = -0.15",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RubbleMasonry",
+    "M_BM_TimberWeathered",
+    "M_BM_CopperPatina",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 22850,
+   "vertices": 12453,
+   "geometry_sha256": "5506d29f918946aadbf7dd8382f950cd9ed2c2d73eccaba80e16c00293c28d8f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 14
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 887993578,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Walk-through. Repeats every 6 m along +X; each bay ends in the middle of a pier, so the first and last pier of a row need a wall or a gateway against them. Passage 2.2 m wide and 3.2 m to the beams; a flat arch 5.0 m wide, 3.15 m at the crown. Same depth and height as 0017 and 0517.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1018",
+   "family_id": "F018",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1018_GatehouseArch",
+   "asset_name": "Masonry archway module",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1018_GatehouseArch.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1018_GatehouseArch.png"
+   },
+   "dimensions_m": [
+    6.548,
+    3.4218,
+    6.3253
+   ],
+   "bounds_min_m": [
+    -0.268,
+    -0.5107,
+    -0.5015
+   ],
+   "bounds_max_m": [
+    6.28,
+    2.9111,
+    5.8238
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     6.0,
+     2.4,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_end",
+      "pos_m": [
+       6.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "left end of the street face (x = 0, y = 0 facing -Y), z = 0 = street paving, foundations to z = -0.5",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimePlaster",
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 56204,
+   "vertices": 32751,
+   "geometry_sha256": "e918d07e3c7178033fca451157e37132b6ed41556d4b1f94bc59b5d04f0fe3bd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 17
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 284157231,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Walk-through and wide enough for a cart. A vaulted passage 2.4 m long under its own tiled roof. Clear opening 3.8 m wide, 2.1 m to the springing, 4.0 m at the crown; pintles for a gate (no gate included). Finished on all four sides.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1019",
+   "family_id": "F019",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1019_StairTowerLookout",
+   "asset_name": "Exterior stair tower module",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1019_StairTowerLookout.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1019_StairTowerLookout.png"
+   },
+   "dimensions_m": [
+    5.7238,
+    6.3919,
+    12.8638
+   ],
+   "bounds_min_m": [
+    -0.0275,
+    -0.6953,
+    -0.5528
+   ],
+   "bounds_max_m": [
+    5.6963,
+    5.6966,
+    12.311
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     5.0,
+     5.0,
+     3.2
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_arch_open",
+      "pos_m": [
+       1.1,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "main_W_floor1_opening",
+      "pos_m": [
+       0.0,
+       1.075,
+       3.2
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "main_W_floor2_opening",
+      "pos_m": [
+       0.0,
+       1.075,
+       6.4
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_CopperPatina",
+    "M_BM_RubbleMasonry",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_WindowGlass"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 62982,
+   "vertices": 44749,
+   "geometry_sha256": "6ee0982a5b8cd69b02a79bd466e40673a0347e5fe1d5dcbe54dc86c7a94164ba",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 48
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 522280803,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Enterable. Stone stair 1.6 m wide round a solid newel, two full turns, lookout room on top. The west side is a party side: two openings at z = 3.2 and z = 6.4 need matching openings in the building beside it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1020",
+   "family_id": "F020",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1020_MarketHallWide",
+   "asset_name": "Public market hall shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1020_MarketHallWide.fbx",
+    "blend": "source/Batch_019.blend",
+    "preview": "previews/ORRA-1020_MarketHallWide.png"
+   },
+   "dimensions_m": [
+    19.7926,
+    12.828,
+    9.8365
+   ],
+   "bounds_min_m": [
+    -0.8963,
+    -0.408,
+    -0.5051
+   ],
+   "bounds_max_m": [
+    18.8963,
+    12.42,
+    9.3314
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "side_S",
+      "pos_m": [
+       9.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "side_N",
+      "pos_m": [
+       9.0,
+       12.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "side_W",
+      "pos_m": [
+       0.0,
+       6.0,
+       0.0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side_E",
+      "pos_m": [
+       18.0,
+       6.0,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the floor (x = 0, y = 0), z = 0 = paving, street grade z = -0.15",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CopperPatina",
+    "M_BM_BasaltSett"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 143050,
+   "vertices": 111306,
+   "geometry_sha256": "c48db8bc3c6aee1c0a39cda45687a2dbd04cba937f081132a2ed46b7cf9c5239",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 37
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 370969516,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Open on all four sides, walk-through. 18 m front: nave 5.0 m clear between the inner posts, aisles about 5.5 m. Low tiled roof with a louvred lantern (a real opening). No stalls included. About 143k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ]
+}
