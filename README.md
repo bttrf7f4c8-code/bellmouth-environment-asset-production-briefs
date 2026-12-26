@@ -57,6 +57,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_037` | Education, medicine and community: compact and larger versions | ORRA-0841 to 0860, ORRA-1341 to 1360 |
 | `Batch_038` | Markets, food and trade: household and communal versions | ORRA-0861 to 0880, ORRA-1361 to 1380 |
 | `Batch_039` | Containers, resources and inventory props: carryable and freight versions | ORRA-0881 to 0900, ORRA-1381 to 1400 |
+| `Batch_040` | Local wildlife: young and full-grown versions, 50 meshes | ORRA-0921 to 0940, ORRA-1421 to 1440 |
 | `Batch_041` | Lore, ruins and old infrastructure: small fragments and broad exposed sections | ORRA-0941 to 0960, ORRA-1441 to 1460 |
 | `Batch_042` | Tileable surfaces and decals: fine and coarse versions | ORRA-0961 to 0980, ORRA-1461 to 1480 |
 | `Batch_044` | Town architecture: quayside, hillside and repaired versions, 62 meshes | ORRA-1501 to 1520, ORRA-2001 to 2020, ORRA-2501 to 2520 |
