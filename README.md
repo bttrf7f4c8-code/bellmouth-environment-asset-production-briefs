@@ -52,6 +52,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_032` | Terrain: compact near-path and broad forms | ORRA-0621 to 0640, ORRA-1121 to 1140 |
 | `Batch_033` | Water and shore: narrow stream and wide river or harbour versions | ORRA-0641 to 0660, ORRA-1141 to 1160 |
 | `Batch_034` | Construction kit: half-bay and double-width versions | ORRA-0721 to 0740, ORRA-1221 to 1240 |
+| `Batch_036` | Workshop and trades: compact and expanded versions | ORRA-0821 to 0840, ORRA-1321 to 1340 |
 
 ## Where to start
 

@@ -36,7 +36,7 @@ def run(*_, **__):
     L = getattr(G.B, "items", None) or getattr(G.B, "assets", None) or G.B.defs; fail = 0
     for it in L:
         num, desc, fn = (it.get("num"), it.get("desc"), it.get("fn")) if isinstance(it, dict) else (it[0], it[1], next(x for x in it if callable(x))); now[0] = f"ORRA-{int(num):04d}_{desc}"
-        try: fn(1)
+        try: fn(1, **(it.get("kw") or {} if isinstance(it, dict) else {}))
         except Exception as e: fail += 1; print("not built:", now[0], type(e).__name__, str(e)[:120])
     print(f"{a.batch}: {len(L)} pieces, {seen[0]} long boards looked at, {sum(map(len, bad.values()))} with the grain across in {len(bad)} pieces, {fail} pieces not built")
     for n, v in sorted(bad.items()):
