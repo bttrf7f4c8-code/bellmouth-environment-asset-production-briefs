@@ -41,6 +41,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_021` | Harbour, small-craft and cargo versions: jetties, quays, cranes, iron halls, sea marks | ORRA-0581 to 0600, 1081 to 1100 |
 | `Batch_022` | Doors, windows and gates, compact and wide versions | ORRA-0541 to 0560, 1041 to 1060 |
 | `Batch_023` | Water and town utilities, household and communal versions | ORRA-0741 to 0760, 1241 to 1260 |
+| `Batch_024` | Vehicles and travel, compact and larger versions: tram with stop, shelter and street track, workboat, steam ferry, barge, small boats, wagons, cargo platform, trail shelters | ORRA-0901 to 0920, 1401 to 1420 |
 
 ## Where to start
 
