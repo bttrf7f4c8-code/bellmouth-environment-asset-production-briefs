@@ -1,6 +1,6 @@
 # Manifest check: Batch_018
 
-**PASS**: 0 fail, 0 warn, 104 info across 94 assets and 404 files. 94 meshes compared for repeated geometry.
+**PASS**: 0 fail, 0 warn, 104 info across 94 assets and 405 files. 94 meshes compared for repeated geometry.
 
 Catalog progress: **40 of 3000 rows completed**, 0 made but not validated, 460 P1 rows not started.
 
