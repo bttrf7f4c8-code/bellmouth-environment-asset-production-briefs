@@ -54,6 +54,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_034` | Construction kit: half-bay and double-width versions | ORRA-0721 to 0740, ORRA-1221 to 1240 |
 | `Batch_035` | Homes, textiles and interiors: compact and larger versions | ORRA-0801 to 0820, ORRA-1301 to 1320 |
 | `Batch_036` | Workshop and trades: compact and expanded versions | ORRA-0821 to 0840, ORRA-1321 to 1340 |
+| `Batch_038` | Markets, food and trade: household and communal versions | ORRA-0861 to 0880, ORRA-1361 to 1380 |
 
 ## Where to start
 
