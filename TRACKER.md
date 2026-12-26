@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-26 04:48 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-26 05:40 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 676 |
-| Validated (file checks passed) | 516 |
-| Uploaded (content verified on GitHub) | 516 |
-| Remaining (not started) | 2324 |
+| Completed (files exist) | 716 |
+| Validated (file checks passed) | 556 |
+| Uploaded (content verified on GitHub) | 556 |
+| Remaining (not started) | 2284 |
 | Total | 3000 |
 
 Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.
@@ -36,6 +36,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_016 | ORRA-0461 to ORRA-0500 (40) | [commit 77de24d](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/77de24d50eecb2053af2bf390663ceb84ecd33d9/Batch_016) | 370 MB | 2026-12-26 02:43 |
 | Batch_017 | ORRA-0421 to ORRA-0460 (40) | [commit b9927c9](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/b9927c9fa44fe03846ed4a5b8aed924512af5667/Batch_017) | 397 MB | 2026-12-26 04:12 |
 | Batch_020 | ORRA-0521 to ORRA-1040 (40) | [commit a95a034](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/a95a034fb8b37cbb8b04da048cd3698ed690adc9/Batch_020) | 203 MB | 2026-12-26 04:47 |
+| Batch_021 | ORRA-0581 to ORRA-1100 (40) | [commit 5da0b12](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/5da0b127a89d33b00f52167ba3a19ed0c10f084d/Batch_021) | 204 MB | 2026-12-26 05:39 |
 
 ## By category
 
@@ -43,9 +44,9 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 |---|---:|---:|---:|---:|---:|
 | Modular town architecture | 120 | 60 | 20 | 20 | 60 |
 | Roofs, galleries and structure | 120 | 60 | 60 | 60 | 60 |
-| Doors, windows and glazing | 120 | 20 | 20 | 20 | 100 |
+| Doors, windows and glazing | 120 | 60 | 20 | 20 | 60 |
 | Commerce and facade detail | 120 | 20 | 0 | 0 | 100 |
-| Harbor and coastal structures | 120 | 60 | 20 | 20 | 60 |
+| Harbor and coastal structures | 120 | 60 | 60 | 60 | 60 |
 | Roads, pathways and circulation | 120 | 36 | 36 | 36 | 84 |
 | Terrain and geological formations | 120 | 20 | 20 | 20 | 100 |
 | Water, shore and wet ground | 120 | 20 | 20 | 20 | 100 |
@@ -72,7 +73,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 * Unreal feedback 1 of 2026-12-25: cube is 100 x 100 x 100 cm, first walking test passed.
 * Unreal feedback 2 of 2026-12-25 (map Reach123): 36 of 36 targets walked over 171.88 m of Batch_006 pieces, static rigid pieces. Families: reuse Bellmouth's own 0103, 0104, 0113; adapt 0101, 0102, 0106, 0107, 0110, 0111, 0114, 0120; missing in Bellmouth 0108, 0109, 0112, 0116, 0118; uncertain 0105, 0115, 0117, 0119.
 * Measured: uphill street road span 4.166 m, gutter 0.152 m, kerb face at 2.235 m, kerb 0.206 m, total 4.882 m, kerb top 0.065 m above the crown; pitch down to -19.7151 degrees, break of 5.2101 degrees at the foot; quay roadbed 4.00 m including drainage, module 6 m. Batch_011 answers this.
-* In production: Batch_005 town architecture (stairs of 0008, 0009, 0016 open), Batch_008 roofs, doors, windows (0021 to 0060), Batch_010 utilities and kitchen, Batch_011 street fit set, Batch_012 homes and workshop (0301 to 0340, first half of the homes written).
-* Next in order: 0061 to 0080 with 0221 to 0240, then 0341 to 0500, then variants V2 to V6 of every family (0501 to 3000).
+* In production on 2026-12-26: Batch_018 shopfronts and construction kit (0061 to 0080, 0221 to 0240), Batch_022 doors and windows narrow and wide (0541 to 0560, 1041 to 1060), Batch_023 water and utilities small and large (0741 to 0760, 1241 to 1260), Batch_024 vehicles small and large (0901 to 0920, 1401 to 1420, with a street tram, its track and stops).
+* Next in order, by the concept pictures of 2026-12-26 (green riveted iron, pipes, tram, greenhouses, bridges): farms and lighting V2 and V3, roads and bridges V2 and V3, then the other categories V2 and V3, then V4 to V6 (up to 3000).
 * To resume: read this file and tracker/tracker.csv, copy shared/orra_core.py into the new batch, write its generator.py, validate (tools/orient_check.py, tools/M_fbx_validator, tools/L_manifest_checker, tools/view_check.py, tools/A_building_generator/facecheck.py), look at every preview, finalize, then deliver_batch.py check, pack, push, record.
 * Open: spline deformation, bridge swap, Nanite, materials and frame cost are untested in Unreal. GitHub Releases cannot be created by the production session (HTTP 403).
