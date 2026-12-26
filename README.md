@@ -42,6 +42,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_022` | Doors, windows and gates, compact and wide versions | ORRA-0541 to 0560, 1041 to 1060 |
 | `Batch_023` | Water and town utilities, household and communal versions | ORRA-0741 to 0760, 1241 to 1260 |
 | `Batch_024` | Vehicles and travel, compact and larger versions: tram with stop, shelter and street track, workboat, steam ferry, barge, small boats, wagons, cargo platform, trail shelters | ORRA-0901 to 0920, 1401 to 1420 |
+| `Batch_025` | Farms and gardens, household and communal versions: herb circle, kitchen plots, bean tunnel, stone sluice channel, garden glass hall in bays, cart barn, hay rick | ORRA-0701 to 0720, 1201 to 1220 |
 
 ## Where to start
 
