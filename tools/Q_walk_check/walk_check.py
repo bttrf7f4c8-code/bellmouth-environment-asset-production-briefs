@@ -65,7 +65,7 @@ def main():
         e = exp.get(n, {}); need = [float(q) for q in a.floors.split(",")] if a.floors else e.get("floors", []); ground = e.get("ground", a.ground); D = load(path); rec = dict(needed_floors=need)
         for k in ("hulls", "visible"):
             if D[k] is None: rec[k] = None; continue
-            S, lo, hi = flood(*D[k], a.radius, a.height, ground, start=e.get("start")); L = levels(S, lo, hi, a.least); rec[k] = dict(levels_m2=L, missing=[q for q in need if not any(abs(z - q) <= .11 for z in L)])
+            S, lo, hi = flood(*D[k], a.radius, a.height, ground, start=e.get("start")); L = levels(S, lo, hi, e.get("least", a.least)); rec[k] = dict(levels_m2=L, missing=[q for q in need if not any(abs(z - q) <= .11 for z in L)])
         rec["result"] = "FAIL" if any(rec[k] and rec[k]["missing"] for k in ("hulls", "visible")) else "PASS" if need else "INFO"; rep[n] = rec; print(rec["result"], n, *(f"| {k}: missing {rec[k]['missing']} reached {rec[k]['levels_m2']}" if rec[k] else f"| {k}: none" for k in ("hulls", "visible")), flush=True)
     os.makedirs(os.path.dirname(p), exist_ok=True); json.dump(dict(tool="walk_check 1.0", body=dict(radius_m=a.radius, height_m=a.height, step_m=.45), assets=rep), open(p, "w"), indent=1); bad = [n for n, r in rep.items() if r["result"] == "FAIL"]; print(f"{a.batch}: {len(rep) - len(bad)} of {len(rep)} pieces have no unreachable floor" + (": " + ", ".join(bad) if bad else "")); return 1 if bad else 0
 
