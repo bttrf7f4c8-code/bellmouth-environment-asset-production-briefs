@@ -29,6 +29,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_009` | Farms, gardens, lighting, street furniture | ORRA-0201 to 0220, 0261 to 0280 |
 | `Batch_010` | Water, energy and town utilities, kitchen and bakery | ORRA-0241 to 0260, 0281 to 0300 |
 | `Batch_011` | Bellmouth street fit set: measured uphill section, custom lengths, quay, taper stones | ORRA-0602, 0610, 1101, 1602, 2107, 2109, 2110, 2111 |
+| `Batch_012` | Homes, textiles, workshop and trades | ORRA-0301 to 0340 |
 
 ## Where to start
 
