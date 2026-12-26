@@ -31,6 +31,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_011` | Bellmouth street fit set: measured uphill section, custom lengths, quay, taper stones | ORRA-0602, 0610, 1101, 1602, 2107, 2109, 2110, 2111 |
 | `Batch_012` | Homes, textiles, workshop and trades | ORRA-0301 to 0340 |
 | `Batch_014` | Containers, resources and inventory props | ORRA-0381 to 0400 |
+| `Batch_015` | Vehicles, boats, narrow-gauge station, trail shelter | ORRA-0401 to 0420 |
 
 ## Where to start
 
