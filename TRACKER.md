@@ -1,12 +1,12 @@
 # Production tracker
 
-Updated 2026-12-26 10:41 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-26 11:08 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
 | Completed (files exist) | 1153 |
-| Validated (file checks passed) | 953 |
-| Uploaded (content verified on GitHub) | 953 |
+| Validated (file checks passed) | 993 |
+| Uploaded (content verified on GitHub) | 993 |
 | Remaining (not started) | 1847 |
 | Total | 3000 |
 
@@ -47,6 +47,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_027 | ORRA-0601 to ORRA-1120 (37) | [commit fd83031](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/fd83031cec866aa16cfdb32c2e33ab213026bba2/Batch_027) | 270 MB | 2026-12-26 09:17 |
 | Batch_028 | ORRA-0781 to ORRA-1300 (40) | [commit 429b046](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/429b04625e58e61cb196181aa9e9ba96984baff6/Batch_028) | 231 MB | 2026-12-26 10:03 |
 | Batch_030 | ORRA-0661 to ORRA-1180 (40) | [commit 815ab10](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/815ab1060a61def340a6265a39bd27dd8f9e87ef/Batch_030) | 280 MB | 2026-12-26 10:41 |
+| Batch_031 | ORRA-0681 to ORRA-1200 (40) | [commit c4d3710](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/c4d37109c743c2654bb81a423a1fd8e60e41e7fc/Batch_031) | 149 MB | 2026-12-26 11:07 |
 
 ## By category
 
@@ -61,7 +62,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Terrain and geological formations | 120 | 60 | 20 | 20 | 60 |
 | Water, shore and wet ground | 120 | 60 | 20 | 20 | 60 |
 | Trees and woody vegetation | 120 | 60 | 60 | 60 | 60 |
-| Understory and ground cover | 120 | 60 | 20 | 20 | 60 |
+| Understory and ground cover | 120 | 60 | 60 | 60 | 60 |
 | Farms, orchards and gardens | 120 | 60 | 60 | 60 | 60 |
 | Player settlement construction kit | 120 | 60 | 20 | 20 | 60 |
 | Water, energy and town utilities | 120 | 60 | 60 | 60 | 60 |
