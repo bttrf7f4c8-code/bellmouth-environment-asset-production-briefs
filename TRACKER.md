@@ -1,12 +1,12 @@
 # Production tracker
 
-Updated 2026-12-26 22:16 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-26 22:20 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
 | Completed (files exist) | 1753 |
-| Validated (file checks passed) | 1493 |
-| Uploaded (content verified on GitHub) | 1493 |
+| Validated (file checks passed) | 1553 |
+| Uploaded (content verified on GitHub) | 1553 |
 | Remaining (not started) | 1247 |
 | Total | 3000 |
 
@@ -60,6 +60,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_041 | ORRA-0941 to ORRA-1460 (40) | [commit 76f2d58](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/76f2d58c8c3f52a608629d0ceb04688604b6de5c/Batch_041) | 437 MB | 2026-12-26 17:56 |
 | Batch_042 | ORRA-0961 to ORRA-1480 (40) | [commit 5c9cfbd](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/5c9cfbd9749021ff10a5b9faed9b3f8c1c1c86f3/Batch_042) | 302 MB | 2026-12-26 18:09 |
 | Batch_044 | ORRA-1501 to ORRA-2520 (60) | [commit 39d6fcf](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/39d6fcfd262f2865ddfa125aad186edcb4955198/Batch_044) | 360 MB | 2026-12-26 22:15 |
+| Batch_047 | ORRA-1541 to ORRA-2560 (60) | [commit 2585614](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/2585614e11468351923d6c02515bb07e77fcbb81/Batch_047) | 162 MB | 2026-12-26 22:20 |
 
 ## By category
 
@@ -67,7 +68,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 |---|---:|---:|---:|---:|---:|
 | Modular town architecture | 120 | 120 | 120 | 120 | 0 |
 | Roofs, galleries and structure | 120 | 120 | 60 | 60 | 0 |
-| Doors, windows and glazing | 120 | 120 | 60 | 60 | 0 |
+| Doors, windows and glazing | 120 | 120 | 120 | 120 | 0 |
 | Commerce and facade detail | 120 | 60 | 60 | 60 | 60 |
 | Harbor and coastal structures | 120 | 120 | 60 | 60 | 0 |
 | Roads, pathways and circulation | 120 | 73 | 73 | 73 | 47 |
