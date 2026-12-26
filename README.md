@@ -35,6 +35,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_015` | Vehicles, boats, narrow-gauge station, trail shelter | ORRA-0401 to 0420 |
 | `Batch_016` | Tileable materials, decals and wayfinding signs | ORRA-0461 to 0500 |
 | `Batch_017` | Wildlife (static poses, no rigs) and lore ruins | ORRA-0421 to 0460 |
+| `Batch_018` | Shopfronts, facade details, settlement construction kit | ORRA-0061 to 0080, 0221 to 0240 |
 | `Batch_020` | Roofs, rainwater, balconies, galleries and stairs, narrow and wide versions | ORRA-0521 to 0540, 1021 to 1040 |
 | `Batch_021` | Harbour, small-craft and cargo versions: jetties, quays, cranes, iron halls, sea marks | ORRA-0581 to 0600, 1081 to 1100 |
 
