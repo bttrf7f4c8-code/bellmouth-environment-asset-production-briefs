@@ -1,0 +1,6962 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_020",
+ "title": "Roofs, rainwater goods, balconies, galleries and stairs: narrow and wide",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BrickCoursed",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_BrickCoursed_BC.png",
+    "N": "textures/T_BM_BrickCoursed_N.png",
+    "ORM": "textures/T_BM_BrickCoursed_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrickFace",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BrickFace_BC.png",
+    "N": "textures/T_BM_BrickFace_N.png",
+    "ORM": "textures/T_BM_BrickFace_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClayRoofTile",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ClayRoofTile_BC.png",
+    "N": "textures/T_BM_ClayRoofTile_N.png",
+    "ORM": "textures/T_BM_ClayRoofTile_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPatina",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperPatina_BC.png",
+    "N": "textures/T_BM_CopperPatina_N.png",
+    "ORM": "textures/T_BM_CopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPatina_Downpipe",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperPatina_BC.png",
+    "N": "textures/T_BM_CopperPatina_N.png",
+    "ORM": "textures/T_BM_CopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LeadSheet",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LeadSheet_BC.png",
+    "N": "textures/T_BM_LeadSheet_N.png",
+    "ORM": "textures/T_BM_LeadSheet_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimePlaster",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimePlaster_BC.png",
+    "N": "textures/T_BM_LimePlaster_N.png",
+    "ORM": "textures/T_BM_LimePlaster_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_HarborBlue",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_OxideRed",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_SageGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RoofSlate",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RoofSlate_BC.png",
+    "N": "textures/T_BM_RoofSlate_N.png",
+    "ORM": "textures/T_BM_RoofSlate_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RubbleMasonry",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_RubbleMasonry_BC.png",
+    "N": "textures/T_BM_RubbleMasonry_N.png",
+    "ORM": "textures/T_BM_RubbleMasonry_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TernePlate",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TernePlate_BC.png",
+    "N": "textures/T_BM_TernePlate_N.png",
+    "ORM": "textures/T_BM_TernePlate_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberEndGrain",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_TimberEndGrain_BC.png",
+    "N": "textures/T_BM_TimberEndGrain_N.png",
+    "ORM": "textures/T_BM_TimberEndGrain_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WindowGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-0521",
+   "family_id": "F021",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0521_ClayGableRoof_SteepBay",
+   "asset_name": "Clay tile gable roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0521_ClayGableRoof_SteepBay.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0521_ClayGableRoof_SteepBay.png"
+   },
+   "dimensions_m": [
+    2.4113,
+    3.0032,
+    1.9714
+   ],
+   "bounds_min_m": [
+    -0.0063,
+    -0.0011,
+    -0.0053
+   ],
+   "bounds_max_m": [
+    2.405,
+    3.0021,
+    1.966
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.375,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "bay_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bay_end",
+      "pos_m": [
+       2.375,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "ridge",
+      "pos_m": [
+       0,
+       1.5,
+       1.8420612650648303
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "valley",
+      "pos_m": [
+       0,
+       0,
+       0.07
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner of the bay: x = 0 on the bay line, y = 0 on the outer face of one side wall, z = 0 on the wall head",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_ClayRoofTile",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 16800,
+   "vertices": 14355,
+   "geometry_sha256": "187be3bc4f8a40881c00f753a98c0efe3e8680643174e38fa5eb34c04be9cc0d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1436041989,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bay for a house 3.0 m wide whose gable faces the street; the ridge runs away from the street. 52 degrees, flat clay tiles, rafter pairs every 0.40 m with a collar each, no purlins. Repeats every 2.375 m along +X; four bays cover the 9.5 m of ORRA-0507. Stone kerb and lead gutter on each side wall: next to a neighbour of the same kind the two gutters share the wall line, on a free side the kerb is the finished edge. Collars at 0.98 m, so nobody stands upright without the wall ring (ORRA-0521 KneeWall).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_x: 8 of 872 open seam vertices are more than 1 mm from the opposite edge (worst 19.7 mm); 6 of 22 capped seam vertices are more than 1 mm from the opposite edge (worst 100.6 mm): ends are closed, so a visible step, not a hole"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0521",
+   "family_id": "F021",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0521_ClayGableRoof_SteepGable",
+   "asset_name": "Clay tile gable roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0521_ClayGableRoof_SteepGable.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0521_ClayGableRoof_SteepGable.png"
+   },
+   "dimensions_m": [
+    1.48,
+    3.1051,
+    2.1848
+   ],
+   "bounds_min_m": [
+    -0.86,
+    -0.0529,
+    -0.11
+   ],
+   "bounds_max_m": [
+    0.62,
+    3.0523,
+    2.0747
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "round_window",
+      "pos_m": [
+       0,
+       1.5,
+       0.74
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same corner as the bay it closes: x = 0 on the bay line, z = 0 wall head",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 5680,
+   "vertices": 3409,
+   "geometry_sha256": "635d03d525f53a87c5927eb2de1270ccd37e842771c000f2e5dc3aa4ae6fea70",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2138591637,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stepped gable for the narrow roof, 0.30 m thick, plastered, with stone copings and a hoist beam. It stands inside the first bay (x = 0 to 0.30). The round opening is 0.80 m and takes the round window ORRA-0051; it is empty without it. For the back of the house turn the piece by 180 degrees and put it at (9.5, 3, 0).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0521",
+   "family_id": "F021",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0521_ClayGableRoof_KneeWall3x9",
+   "asset_name": "Clay tile gable roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0521_ClayGableRoof_KneeWall3x9.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0521_ClayGableRoof_KneeWall3x9.png"
+   },
+   "dimensions_m": [
+    3.008,
+    9.6544,
+    1.5073
+   ],
+   "bounds_min_m": [
+    -0.004,
+    -0.0775,
+    -0.0073
+   ],
+   "bounds_max_m": [
+    3.004,
+    9.5768,
+    1.5
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "house",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "roof_bay",
+      "pos_m": [
+       3.0,
+       0,
+       1.5
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner of the plan of ORRA-0507: x = 0, y = 0 front wall face, z = 0 on its wall head",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_WindowGlass",
+    "M_BM_JointGrit",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4410,
+   "vertices": 2774,
+   "geometry_sha256": "89835ae31391d4db6e46268c7423507107d480773776f710fe8c25273ccf0623",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1913133978,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wall ring 3 x 9.5 m, 1.50 m high, for the row house ORRA-0507: with it the attic under the steep roof can be entered from the stair. Set it on the wall heads at z = 3.0. The roof bays and gables go 1.50 m higher, turned by +90 degrees (Blender) with their pivot on the point `roof_bay`. Side walls are blind party walls.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0522",
+   "family_id": "F022",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0522_SeamMetalRoof_BracketCanopy",
+   "asset_name": "Weathered standing-seam metal roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0522_SeamMetalRoof_BracketCanopy.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0522_SeamMetalRoof_BracketCanopy.png"
+   },
+   "dimensions_m": [
+    2.0,
+    1.371,
+    1.41
+   ],
+   "bounds_min_m": [
+    0.0,
+    -1.3723,
+    -0.62
+   ],
+   "bounds_max_m": [
+    2.0,
+    -0.0013,
+    0.79
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "bay_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bay_end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall",
+      "pos_m": [
+       1.0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face at the bay line, z = 0 at the eave",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CopperPatina",
+    "M_BM_TimberEndGrain",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4491,
+   "vertices": 3294,
+   "geometry_sha256": "848ed5a743f4d31175d2f9d9e2a862152210d7f1caf3d4c1d9dbdd04850ce362",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2143316428,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bent copper canopy 2 m long and 1.3 m deep for shop fronts and doors in narrow lanes, on two forged brackets 1 m apart; seams every 0.33 m. Repeats every 2 m along +X, both ends are finished. Hang the eave at 2.5 m or higher: the lowest point of the brackets is 0.62 m below it, at the wall. No posts, so the lane stays free.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0523",
+   "family_id": "F023",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0523_ShallowHipRoof_Pavilion4x4",
+   "asset_name": "Shallow hipped roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0523_ShallowHipRoof_Pavilion4x4.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0523_ShallowHipRoof_Pavilion4x4.png"
+   },
+   "dimensions_m": [
+    5.2717,
+    5.2733,
+    2.0485
+   ],
+   "bounds_min_m": [
+    -0.6358,
+    -0.6372,
+    -0.3081
+   ],
+   "bounds_max_m": [
+    4.6359,
+    4.6361,
+    1.7405
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall_head",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "top",
+      "pos_m": [
+       2.0,
+       2.0,
+       0.8904573706170724
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner of the building: x = 0 and y = 0 on the wall faces, z = 0 wall head",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_TimberEndGrain",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 19976,
+   "vertices": 19994,
+   "geometry_sha256": "74f6f75b4e3e7b146d183dfc08f0a412a9b248f022863630b014334cd273dee9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1650384922,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Complete hipped roof for a square building 4 x 4 m (two 2 m wall panels a side): 24 degrees, narrow slates, 0.55 m eaves on bare rafter feet every 0.42 m, copper finial. Stone band under the eaves and boarded ceiling at the wall head are included.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0524",
+   "family_id": "F024",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0524_SawtoothRoof_NarrowBay2m5",
+   "asset_name": "Sawtooth workshop roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0524_SawtoothRoof_NarrowBay2m5.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0524_SawtoothRoof_NarrowBay2m5.png"
+   },
+   "dimensions_m": [
+    2.6459,
+    6.2573,
+    1.8148
+   ],
+   "bounds_min_m": [
+    -0.02,
+    -0.1132,
+    -0.2209
+   ],
+   "bounds_max_m": [
+    2.6259,
+    6.1441,
+    1.5939
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.5,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bay_end",
+      "pos_m": [
+       2.5,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner of the bay: x = 0 in the valley gutter, y = 0 front wall face, z = 0 wall head",
+   "material_slots": [
+    "M_BM_LeadSheet",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_ClayRoofTile",
+    "M_BM_WindowGlass",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 22302,
+   "vertices": 17264,
+   "geometry_sha256": "6159d95bcd930131e704dd4f547954acbd0bbd2bfaf76a45e98ccef52100f93c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 429666081,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Short tooth, 2.5 m along +X and 6 m across, for small workshops: tiled slope, almost upright glazing with eight lights, rafters every 0.49 m. Repeats every 2.5 m along +X; the low edge laps over the valley gutter of the next tooth, so the two edges are not meant to match. The glazing faces -X, away from the fixed sun. The last tooth needs ORRA-0524 EndEave. All lights are fixed. Underside open and modelled.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0524",
+   "family_id": "F024",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0524_SawtoothRoof_NarrowEndEave",
+   "asset_name": "Sawtooth workshop roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0524_SawtoothRoof_NarrowEndEave.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0524_SawtoothRoof_NarrowEndEave.png"
+   },
+   "dimensions_m": [
+    0.1499,
+    6.2,
+    0.2194
+   ],
+   "bounds_min_m": [
+    2.3836,
+    -0.1,
+    -0.1352
+   ],
+   "bounds_max_m": [
+    2.5335,
+    6.1,
+    0.0841
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       2.5,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "gutter",
+      "pos_m": [
+       2.597,
+       0,
+       0.045
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same corner as the last bay, x = 0 in its valley gutter",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 1358,
+   "vertices": 773,
+   "geometry_sha256": "656a6b43692c98b4a4813768c56d5b351d3e86d28111a628179c483ac27478a2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 722293956,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wall plate and fascia for the outer low side of the last bay of ORRA-0524; without it a slot stays open under the boards. A gutter fits on the point `gutter`.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 2.384 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0525",
+   "family_id": "F025",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0525_FlatParapetRoof_TerraceHood",
+   "asset_name": "Flat parapet roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0525_FlatParapetRoof_TerraceHood.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0525_FlatParapetRoof_TerraceHood.png"
+   },
+   "dimensions_m": [
+    3.1,
+    9.7621,
+    2.5825
+   ],
+   "bounds_min_m": [
+    -0.05,
+    -0.0221,
+    0.0
+   ],
+   "bounds_max_m": [
+    3.05,
+    9.74,
+    2.5825
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "house",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "scupper",
+      "pos_m": [
+       1.5,
+       9.74,
+       0.11
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "hood_door",
+      "pos_m": [
+       1.762,
+       7.012,
+       0.175
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "walk_height",
+      "pos_m": [
+       0.8,
+       5.0,
+       0.1338962472406181
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner of the house: x = 0, y = 0 on the wall faces, z = 0 on the wall head (3.0 m above the floor of ORRA-0507)",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_LeadSheet",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 30114,
+   "vertices": 21730,
+   "geometry_sha256": "747721c976606c3df7992fe3a905e225c9609f96c9a26be9d018794c3516a865",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 15
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 802500653,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Roof terrace for the row house ORRA-0507 (3 x 9.5 m), an alternative to its steep roof. A boarded hood with a copper roof covers the stair and lets out to the back; the passage beside it is 1.2 m wide. Clay paving falling to a scupper at the back, parapet 0.95 m plus tile coping, with two panels of half-round tiles set on edge at the front. Lies on the board floor of the house: no ceiling of its own. The door leaf is ORRA-0525 HoodDoor.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0525",
+   "family_id": "F025",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0525_FlatParapetRoof_HoodDoor",
+   "asset_name": "Flat parapet roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0525_FlatParapetRoof_HoodDoor.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0525_FlatParapetRoof_HoodDoor.png"
+   },
+   "dimensions_m": [
+    0.7277,
+    0.0768,
+    1.835
+   ],
+   "bounds_min_m": [
+    0.001,
+    -0.0508,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.7287,
+    0.026,
+    1.835
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hinge",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "hinge line at the bottom edge",
+   "material_slots": [
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 1278,
+   "vertices": 887,
+   "geometry_sha256": "2cea303993c07cf8dacbcfb09acb7409ab73b7e781fa1b66ad86eacae8ad27fa",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 873690312,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Turns about Z, opens outwards (0 to 100 degrees). Place it on the point `hood_door` of ORRA-0525.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0526",
+   "family_id": "F026",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0526_CurvedSlateRoof_PointedBay2m",
+   "asset_name": "Curved slate roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0526_CurvedSlateRoof_PointedBay2m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0526_CurvedSlateRoof_PointedBay2m.png"
+   },
+   "dimensions_m": [
+    2.039,
+    4.555,
+    3.5661
+   ],
+   "bounds_min_m": [
+    -0.0062,
+    -0.2765,
+    -0.3527
+   ],
+   "bounds_max_m": [
+    2.0328,
+    4.2785,
+    3.2134
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "bay_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bay_end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "ridge",
+      "pos_m": [
+       0,
+       2.0,
+       3.1509164660842837
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner of the bay: y = 0 front wall face, z = 0 wall head",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 8566,
+   "vertices": 8774,
+   "geometry_sha256": "a8466779505619cb99c022abfd0a654ff034d4b1a196a30cee9098a17afee056",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 787288620,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Tall pointed bow roof for a building 4 m deep, 3.1 m high, bent ribs every 0.40 m with a collar at 2.28 m: a full attic storey under a narrow roof. The slope runs from 80 degrees at the wall to 34 at the ridge. Repeats every 2 m along +X; ORRA-0526 GableEnd closes it. Underside open and modelled.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0526",
+   "family_id": "F026",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0526_CurvedSlateRoof_PointedGable",
+   "asset_name": "Curved slate roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0526_CurvedSlateRoof_PointedGable.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0526_CurvedSlateRoof_PointedGable.png"
+   },
+   "dimensions_m": [
+    0.4905,
+    4.5516,
+    3.5756
+   ],
+   "bounds_min_m": [
+    -0.1893,
+    -0.2747,
+    -0.367
+   ],
+   "bounds_max_m": [
+    0.3013,
+    4.2768,
+    3.2085
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same corner as the bay it closes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_LeadSheet",
+    "M_BM_BrickCoursed",
+    "M_BM_LimePlaster",
+    "M_BM_BrickFace",
+    "M_BM_LimestoneWeathered",
+    "M_BM_PaintedTimber_OxideRed",
+    "M_BM_WindowGlass",
+    "M_BM_TimberEndGrain"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4996,
+   "vertices": 4506,
+   "geometry_sha256": "7ee25de9932036eeac25d7c92dfa152158e86398bcc5bda965924d2970d55734",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1553803557,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pointed brick gable 0.30 m thick with a round-headed window (fixed) and bent verge boards. For the other end turn it by 180 degrees and put it at (2 n, 4, 0).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0527",
+   "family_id": "F027",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0527_RidgeCap_NarrowComb2m",
+   "asset_name": "Ridge cap modular strip",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0527_RidgeCap_NarrowComb2m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0527_RidgeCap_NarrowComb2m.png"
+   },
+   "dimensions_m": [
+    2.03,
+    0.3395,
+    0.34
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.1689,
+    -0.1589
+   ],
+   "bounds_max_m": [
+    2.03,
+    0.1706,
+    0.1811
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "strip_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "strip_end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the strip on the ridge line of the roof (point `ridge` of ORRA-0521)",
+   "material_slots": [
+    "M_BM_ClayRoofTile",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2816,
+   "vertices": 1572,
+   "geometry_sha256": "9af98058882b2382a00816fee4ec1060914eabfcd54e04d43003d824b0333792",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 259606631,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Eight short ridge tiles, 0.25 m each, for the 52 degree roof ORRA-0521; every second one carries a small comb. Repeats every 2 m along +X. Lay it over the plain ridge of the bay to dress it up.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0527",
+   "family_id": "F027",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0527_RidgeCap_NarrowSpike",
+   "asset_name": "Ridge cap modular strip",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0527_RidgeCap_NarrowSpike.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0527_RidgeCap_NarrowSpike.png"
+   },
+   "dimensions_m": [
+    0.3268,
+    0.333,
+    0.9038
+   ],
+   "bounds_min_m": [
+    0.004,
+    -0.1672,
+    -0.1578
+   ],
+   "bounds_max_m": [
+    0.3308,
+    0.1658,
+    0.746
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "strip",
+      "pos_m": [
+       0.3,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "outer end on the ridge line; the tile runs along +X",
+   "material_slots": [
+    "M_BM_ClayRoofTile"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2316,
+   "vertices": 1263,
+   "geometry_sha256": "8036a452393f2f092cd6f215f2b3fa3a8727cc3c958546586d2524bae360c030",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1491267358,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed end tile with a tall turned spike for steep gables. For the other end turn it by 180 degrees.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0528",
+   "family_id": "F028",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0528_RainGutter_TimberTrough2m",
+   "asset_name": "Rain gutter straight section",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0528_RainGutter_TimberTrough2m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0528_RainGutter_TimberTrough2m.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.1429,
+    0.165
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.0715,
+    -0.12
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.0715,
+    0.045
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "gutter_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "gutter_end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece, middle of the channel at rim height (point `gutter_front` of the roofs)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 1060,
+   "vertices": 694,
+   "geometry_sha256": "9ca2b1be824d8099a088be798e0c5e658dea71a2afd7267c58de88d55732481c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 864029582,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Channel hollowed from a trunk, 0.13 m wide, in iron straps every 0.40 m, for cottages and lanes. Same axis as the copper gutter ORRA-0028, but do not mix the two in one run: the sections differ. Repeats every 2 m along +X.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0528",
+   "family_id": "F028",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0528_RainGutter_TroughOutlet",
+   "asset_name": "Rain gutter straight section",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0528_RainGutter_TroughOutlet.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0528_RainGutter_TroughOutlet.png"
+   },
+   "dimensions_m": [
+    0.5,
+    0.1429,
+    0.245
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.0715,
+    -0.2
+   ],
+   "bounds_max_m": [
+    0.5,
+    0.0715,
+    0.045
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0.5,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "gutter_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "gutter_end",
+      "pos_m": [
+       0.5,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "outlet",
+      "pos_m": [
+       0.25,
+       0,
+       -0.2
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece, middle of the channel at rim height",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 852,
+   "vertices": 559,
+   "geometry_sha256": "f774beace0f48fb64e7302265064a077235ad3d6a3e0c38fb733eee5638518c7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1593759233,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Half-metre piece with a lead spout through the bottom. ORRA-0530 SquareNeck hangs on the point `outlet`.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0528",
+   "family_id": "F028",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0528_RainGutter_TroughStop",
+   "asset_name": "Rain gutter straight section",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0528_RainGutter_TroughStop.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0528_RainGutter_TroughStop.png"
+   },
+   "dimensions_m": [
+    0.142,
+    0.1429,
+    0.165
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.0715,
+    -0.12
+   ],
+   "bounds_max_m": [
+    0.142,
+    0.0715,
+    0.045
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "gutter_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "joint with the gutter, middle of the channel at rim height",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 268,
+   "vertices": 248,
+   "geometry_sha256": "371ff548d8ecb3fba1a3e5e31f8e8d0f1b11d55c93f6fd5199587de8c350eede",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1413585890,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed end. Right-hand end seen from the street; turn it by 180 degrees for a run on the back of the house, use a mirrored instance (scale X = -1) for the left-hand end.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0529",
+   "family_id": "F029",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0529_RainGutter_TroughOutsideCorner",
+   "asset_name": "Rain gutter corner section",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0529_RainGutter_TroughOutsideCorner.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0529_RainGutter_TroughOutsideCorner.png"
+   },
+   "dimensions_m": [
+    0.5715,
+    0.5715,
+    0.165
+   ],
+   "bounds_min_m": [
+    -0.5,
+    -0.0715,
+    -0.12
+   ],
+   "bounds_max_m": [
+    0.0715,
+    0.5,
+    0.045
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "gutter_start",
+      "pos_m": [
+       -0.5,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "gutter_end",
+      "pos_m": [
+       0,
+       0.5,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "crossing of the two gutter axes at rim height",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 568,
+   "vertices": 426,
+   "geometry_sha256": "81b609ec204527f922a771b2f6b284827da47df1cfaad5b8079a188555ea125b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 501083213,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Outside corner: the gutter comes along +X with the street at -Y and turns to +Y. Mitred joint wrapped and lined with lead. Legs 0.5 m from the axis crossing.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0529",
+   "family_id": "F029",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0529_RainGutter_TroughInsideCorner",
+   "asset_name": "Rain gutter corner section",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0529_RainGutter_TroughInsideCorner.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0529_RainGutter_TroughInsideCorner.png"
+   },
+   "dimensions_m": [
+    0.5715,
+    0.5715,
+    0.165
+   ],
+   "bounds_min_m": [
+    -0.5,
+    -0.5,
+    -0.12
+   ],
+   "bounds_max_m": [
+    0.0715,
+    0.0715,
+    0.045
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "gutter_start",
+      "pos_m": [
+       -0.5,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "gutter_end",
+      "pos_m": [
+       0,
+       -0.5,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "crossing of the two gutter axes at rim height",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 568,
+   "vertices": 426,
+   "geometry_sha256": "f0b67d8e70d3b0682e6af129c7f73bb3d4e3243bcf4ae6cc465f6246e114aaff",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1670438828,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Inside corner: the gutter comes along +X with the street at -Y and turns to -Y. Mitred joint wrapped and lined with lead. Legs 0.5 m from the axis crossing.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0530",
+   "family_id": "F030",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0530_Downspout_SquareLeadShoe",
+   "asset_name": "Downspout with drain shoe",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0530_Downspout_SquareLeadShoe.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0530_Downspout_SquareLeadShoe.png"
+   },
+   "dimensions_m": [
+    0.23,
+    0.799,
+    1.6825
+   ],
+   "bounds_min_m": [
+    -0.115,
+    -0.8,
+    -0.1805
+   ],
+   "bounds_max_m": [
+    0.115,
+    -0.001,
+    1.502
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pipe_joint",
+      "pos_m": [
+       0,
+       -0.075,
+       1.5
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face on the pipe axis at floor level; the street is 0.15 m lower",
+   "material_slots": [
+    "M_BM_LeadSheet",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 610,
+   "vertices": 562,
+   "geometry_sha256": "a8df24405640036e6b96d011d94e53d542280fb553dc4229a55b419cdf2e79b6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 140363648,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Square lead pipe, 58 mm, with cast ears every 0.7 m and a hollowed stone at the foot that throws the water into the street. For narrow lanes: sticks out 0.10 m from the wall. Pipe axis and joint height as ORRA-0030.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0530",
+   "family_id": "F030",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0530_Downspout_SquareNeck",
+   "asset_name": "Downspout with drain shoe",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0530_Downspout_SquareNeck.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0530_Downspout_SquareNeck.png"
+   },
+   "dimensions_m": [
+    0.2337,
+    0.4921,
+    1.0731
+   ],
+   "bounds_min_m": [
+    -0.1169,
+    -0.484,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.1169,
+    0.0081,
+    1.0731
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pipe_joint_low",
+      "pos_m": [
+       0,
+       -0.075,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "outlet",
+      "pos_m": [
+       0,
+       -0.448,
+       1.0181114619274472
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face at the pipe joint",
+   "material_slots": [
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 512,
+   "vertices": 332,
+   "geometry_sha256": "2edd73ba7643dbea90d0107d60b900554a5cb59d067bd01e8144ac6a18564f2b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 95620250,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small box head with a bent square neck. Reaches the outlet of ORRA-0528 on a 38 degree eave with 0.38 m overhang, wall head 3.0 m above the floor line, pipe joint at 1.5 m. On the steep roof ORRA-0521 the gutter lies inside the wall: there the pipe starts at a scupper instead.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0530",
+   "family_id": "F030",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0530_Downspout_SquarePipe3m",
+   "asset_name": "Downspout with drain shoe",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0530_Downspout_SquarePipe3m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0530_Downspout_SquarePipe3m.png"
+   },
+   "dimensions_m": [
+    0.224,
+    0.11,
+    3.0
+   ],
+   "bounds_min_m": [
+    -0.112,
+    -0.111,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.112,
+    -0.001,
+    3.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0,
+     0,
+     3.0
+    ],
+    "tiles_along": [
+     "z"
+    ],
+    "connections": [
+     {
+      "name": "pipe_joint_low",
+      "pos_m": [
+       0,
+       -0.075,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "pipe_joint",
+      "pos_m": [
+       0,
+       -0.075,
+       3.0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face at the lower joint",
+   "material_slots": [
+    "M_BM_LeadSheet",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 760,
+   "vertices": 760,
+   "geometry_sha256": "9b09361c8018f93bd8eb5def58e15e56c97f2f380b7464456564f741029767d7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 817306291,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "One storey of square lead pipe. Repeats every 3 m along +Z.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_z: all 32 open seam vertices lie within 1 mm of the opposite edge; 4 of 4 capped seam vertices are more than 1 mm from the opposite edge (worst 6.5 mm): ends are closed, so a visible step, not a hole"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0531",
+   "family_id": "F031",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0531_TimberTruss_KingPost5m",
+   "asset_name": "Timber roof truss",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0531_TimberTruss_KingPost5m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0531_TimberTruss_KingPost5m.png"
+   },
+   "dimensions_m": [
+    0.2868,
+    4.9064,
+    1.7732
+   ],
+   "bounds_min_m": [
+    -0.1429,
+    0.0472,
+    -0.15
+   ],
+   "bounds_max_m": [
+    0.1438,
+    4.9536,
+    1.6232
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay_line",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "purlin_front",
+      "pos_m": [
+       0,
+       1.34,
+       0.7569227395190012
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "purlin_back",
+      "pos_m": [
+       0,
+       3.66,
+       0.7569227395190012
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "ridge",
+      "pos_m": [
+       0,
+       2.5,
+       1.6432140662667933
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the truss at the front wall face, z = 0 wall head",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3488,
+   "vertices": 2161,
+   "geometry_sha256": "fb8cb72dd0095ae11d31750e10c64ca27b3c2e1ca502b225dc3bb1508ab65e67",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 575752049,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Light king-post truss for a building 5 m deep under a 38 degree roof. Meant for close spacing, one every 1.2 to 1.5 m, so the purlins can stay thin. Its top lies 0.29 m (measured upright) below the roof boarding of ORRA-0021; turned drop under the tie beam as ornament. Clear height under the tie beam = wall head.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.047 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0532",
+   "family_id": "F032",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0532_RoofLantern_Hexagon",
+   "asset_name": "Raised roof lantern skylight",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0532_RoofLantern_Hexagon.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0532_RoofLantern_Hexagon.png"
+   },
+   "dimensions_m": [
+    1.4513,
+    1.2601,
+    2.0131
+   ],
+   "bounds_min_m": [
+    -0.7256,
+    -0.6301,
+    0.0105
+   ],
+   "bounds_max_m": [
+    0.7257,
+    0.63,
+    2.0236
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "roof",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the kerb on the roof surface",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LeadSheet",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_WindowGlass",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 5010,
+   "vertices": 4463,
+   "geometry_sha256": "209df52b303da188a590a797cda712b79bdaf48d2c6118f47936f8d50bc5bb93",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 871665502,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Six-sided lantern, 0.92 m across the flats, for stair heads and small rooms: a post at every corner, steep glass roof, 2.0 m high with the spike. Needs a round or six-sided opening of about 0.8 m in a flat roof; all lights are fixed. Glass: opaque dark material with Nanite on; see-through version (Nanite off, 2 automatic LODs) only if the room below is open to the player.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.011 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0533",
+   "family_id": "F033",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0533_ChimneyStack_SlimBrick",
+   "asset_name": "Masonry chimney stack",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0533_ChimneyStack_SlimBrick.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0533_ChimneyStack_SlimBrick.png"
+   },
+   "dimensions_m": [
+    0.69,
+    0.754,
+    3.0586
+   ],
+   "bounds_min_m": [
+    -0.345,
+    -0.377,
+    -0.66
+   ],
+   "bounds_max_m": [
+    0.345,
+    0.377,
+    2.3986
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "ridge",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the stack on the ridge line (point `ridge` of ORRA-0521)",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_LimePlaster",
+    "M_BM_BrickFace",
+    "M_BM_LimestoneWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 12066,
+   "vertices": 7393,
+   "geometry_sha256": "790ac2b505d6a6dabe7aff772b7d1e2befeb018ea5fd72707c1bf70d4747a580",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 846826592,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Slim brick stack, 0.47 m square, one flue with a louvred clay pot, for the 52 degree ridge ORRA-0521. The lead flashing is shaped for that slope. The part below the ridge line is meant to disappear in the roof. No smoke and no flue inside.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0534",
+   "family_id": "F034",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0534_RoofCowl_RoundNeck",
+   "asset_name": "Ventilated roof cowling",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0534_RoofCowl_RoundNeck.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0534_RoofCowl_RoundNeck.png"
+   },
+   "dimensions_m": [
+    0.6407,
+    0.6542,
+    1.2759
+   ],
+   "bounds_min_m": [
+    -0.3,
+    -0.3654,
+    -0.3359
+   ],
+   "bounds_max_m": [
+    0.3407,
+    0.2888,
+    0.94
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hood_axis",
+      "pos_m": [
+       0,
+       0,
+       0.74
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "ridge",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre on the ridge line of a 52 degree roof (point `ridge` of ORRA-0521)",
+   "material_slots": [
+    "M_BM_LeadSheet",
+    "M_BM_CopperPatina",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2012,
+   "vertices": 1205,
+   "geometry_sha256": "759abc29c3290a4434bfc23d104574ebcd68c8892ee66ac817a9b873a2530d76",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 936435961,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Slim copper vent for the steep ridge, lead saddle and three iron stays. The bent hood is a separate mesh on the point `hood_axis` and turns with the wind.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0534",
+   "family_id": "F034",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0534_RoofCowl_ElbowHood",
+   "asset_name": "Ventilated roof cowling",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0534_RoofCowl_ElbowHood.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0534_RoofCowl_ElbowHood.png"
+   },
+   "dimensions_m": [
+    0.7317,
+    0.34,
+    0.5252
+   ],
+   "bounds_min_m": [
+    -0.2917,
+    -0.17,
+    -0.0552
+   ],
+   "bounds_max_m": [
+    0.44,
+    0.17,
+    0.47
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hood_axis",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "turning axis at the top of the neck",
+   "material_slots": [
+    "M_BM_CopperPatina",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2804,
+   "vertices": 1492,
+   "geometry_sha256": "be10030c9ae6f02e0d4ee9377414e656fd712e88cde587ced1b1b2424abcbdd6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 728620162,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bent hood made of folded rings with a small vane. Turns freely about Z; the opening looks to -X, the vane to +X, so the wind keeps the opening on the lee side.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0535",
+   "family_id": "F035",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0535_TimberBalcony_NarrowBoarded",
+   "asset_name": "Cantilevered wooden balcony",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0535_TimberBalcony_NarrowBoarded.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0535_TimberBalcony_NarrowBoarded.png"
+   },
+   "dimensions_m": [
+    1.6,
+    0.989,
+    1.615
+   ],
+   "bounds_min_m": [
+    -0.8,
+    -0.749,
+    -0.391
+   ],
+   "bounds_max_m": [
+    0.8,
+    0.24,
+    1.224
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "door",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the balcony on the wall face, z = 0 finished floor",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_PaintedTimber_SageGreen"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 8312,
+   "vertices": 5154,
+   "geometry_sha256": "99d8a123aa4627790bb99a62823e9bcb22eeb617dc5b4d02c254ed68214aeaf8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1788431168,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "1.6 x 0.75 m, for lanes and narrow fronts: five double joists only 0.33 m apart run 0.24 m into the wall, no brackets underneath. Closed breast of sawn boards, rail at 1.0 m. Give the door behind it the same floor level.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0536",
+   "family_id": "F036",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0536_StoneCorbelBalcony_BowFront",
+   "asset_name": "Stone corbel balcony",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0536_StoneCorbelBalcony_BowFront.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0536_StoneCorbelBalcony_BowFront.png"
+   },
+   "dimensions_m": [
+    1.6688,
+    0.8871,
+    1.958
+   ],
+   "bounds_min_m": [
+    -0.8338,
+    -0.8731,
+    -0.958
+   ],
+   "bounds_max_m": [
+    0.835,
+    0.014,
+    1.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "door",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the balcony on the wall face, z = 0 finished floor",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 10381,
+   "vertices": 5773,
+   "geometry_sha256": "ad07c5a9fb470aaa03932e09b833d37e98569881b238bbf8faf1cc1141f668dd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 89979757,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Half-oval balcony 1.64 m wide and 0.86 m deep for a single tall window: one slab on a corbel of four stacked stones, iron rail 1.0 m with a frieze of rings. The corbel ends at the wall face; place it on a stone, brick or plaster wall at least 0.30 m thick.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0537",
+   "family_id": "F037",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0537_TimberGallery_NarrowBay2m5",
+   "asset_name": "Shaded timber gallery module",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0537_TimberGallery_NarrowBay2m5.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0537_TimberGallery_NarrowBay2m5.png"
+   },
+   "dimensions_m": [
+    2.5,
+    1.6669,
+    3.3617
+   ],
+   "bounds_min_m": [
+    0.0,
+    -1.668,
+    -0.1729
+   ],
+   "bounds_max_m": [
+    2.5,
+    -0.0011,
+    3.1888
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.5,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "bay_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bay_end",
+      "pos_m": [
+       2.5,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "screen",
+      "pos_m": [
+       1.25,
+       -1.26,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "post_1",
+      "pos_m": [
+       0.625,
+       -1.26,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "post_2",
+      "pos_m": [
+       1.875,
+       -1.26,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face at the bay line, z = 0 finished floor (street 0.15 m lower)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_TimberWeathered",
+    "M_BM_TernePlate",
+    "M_BM_TimberEndGrain",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_ClayRoofTile"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 10695,
+   "vertices": 6723,
+   "geometry_sha256": "d60084f570347ab7d55605be4225e638b6e8da75da1e1699b5e1d5840c654e1b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 948910813,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Light gallery 1.4 m deep for lanes: turned posts only 1.25 m apart, sawn arches between them, flat metal roof, clay floor behind a stone kerb. Repeats every 2.5 m along +X. Free height 2.13 m at the posts and 2.30 m in the middle of each arch. The roof meets the wall at 3.05 m: keep windows of the next storey above 3.25 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0537",
+   "family_id": "F037",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0537_TimberGallery_NarrowEnd",
+   "asset_name": "Shaded timber gallery module",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0537_TimberGallery_NarrowEnd.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0537_TimberGallery_NarrowEnd.png"
+   },
+   "dimensions_m": [
+    0.338,
+    1.6742,
+    3.3617
+   ],
+   "bounds_min_m": [
+    -0.3048,
+    -1.668,
+    -0.1729
+   ],
+   "bounds_max_m": [
+    0.0332,
+    0.0062,
+    3.1888
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same corner as the bay it closes",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_TimberWeathered",
+    "M_BM_TernePlate",
+    "M_BM_TimberEndGrain",
+    "M_BM_LeadSheet",
+    "M_BM_JointGrit",
+    "M_BM_ClayRoofTile"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3840,
+   "vertices": 2724,
+   "geometry_sha256": "dc379c5954b0bfcb70c83a32c7fb5eebdd5ac0593ee462d63cda15500025869b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 825131313,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Left end with post, breast and boarded cheek. For the right-hand end use a mirrored instance (scale X = -1) at the last bay line.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0538",
+   "family_id": "F038",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0538_GalleryScreen_FoldingLeaf",
+   "asset_name": "Louvered gallery screen",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0538_GalleryScreen_FoldingLeaf.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0538_GalleryScreen_FoldingLeaf.png"
+   },
+   "dimensions_m": [
+    0.5608,
+    0.047,
+    1.985
+   ],
+   "bounds_min_m": [
+    -0.0103,
+    -0.0245,
+    0.035
+   ],
+   "bounds_max_m": [
+    0.5505,
+    0.0225,
+    2.02
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hinge",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "next_leaf",
+      "pos_m": [
+       0.552,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "hinge line at floor level; the leaf runs along +X, its outside looks to -Y",
+   "material_slots": [
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3724,
+   "vertices": 2328,
+   "geometry_sha256": "a52938ce53bafe9ebc87d530826180312c9888b32342d64e51da76af43693e07",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 719739998,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "First leaf of a folding screen for the 1.25 m post spacing of ORRA-0537: put it at x = 0.071 m beside a post, floor level, on the post line. Woven laths let the air through and break the low sun; boards below. Turns about Z. Two leaves close the gap of 1.11 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.035 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0538",
+   "family_id": "F038",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0538_GalleryScreen_FoldingOuterLeaf",
+   "asset_name": "Louvered gallery screen",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0538_GalleryScreen_FoldingOuterLeaf.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0538_GalleryScreen_FoldingOuterLeaf.png"
+   },
+   "dimensions_m": [
+    0.5571,
+    0.0564,
+    1.985
+   ],
+   "bounds_min_m": [
+    -0.0103,
+    -0.038,
+    0.035
+   ],
+   "bounds_max_m": [
+    0.5468,
+    0.0184,
+    2.02
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hinge",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "hinge line at floor level; the leaf runs along +X, its outside looks to -Y",
+   "material_slots": [
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3928,
+   "vertices": 2432,
+   "geometry_sha256": "6ab3a3d6d631a3025fb793b1d8b86e9840c9b8225ee40dd2fce5459bdd78be5a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 199410079,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Second leaf, hinged to the first at its point `next_leaf`; drop bolt and ring. Folds back against the first leaf (0 to 178 degrees about Z).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.035 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0539",
+   "family_id": "F039",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0539_TimberStair_Winding",
+   "asset_name": "Exterior timber staircase",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0539_TimberStair_Winding.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0539_TimberStair_Winding.png"
+   },
+   "dimensions_m": [
+    2.5683,
+    2.5785,
+    4.4227
+   ],
+   "bounds_min_m": [
+    -1.877,
+    -2.5818,
+    -0.2377
+   ],
+   "bounds_max_m": [
+    0.6913,
+    -0.0033,
+    4.185
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "door_platform",
+      "pos_m": [
+       0,
+       0,
+       3.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "foot",
+      "pos_m": [
+       0.09999968585125096,
+       -1.2806725876149951,
+       -0.15
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "stair_axis",
+      "pos_m": [
+       -0.62,
+       -1.28,
+       0.0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face on the axis of the upper door, z = 0 ground-floor level; street at -0.15 m, platform at 3.0 m",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 15384,
+   "vertices": 9527,
+   "geometry_sha256": "2682de498d220afe7f131847083fe58924137e65cdd8e80251ab1b7c73fd01cc",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 42
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 731148369,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Winding stair for back yards and narrow lanes, needs only 2.5 x 2.6 m: 18 risers of 0.175, treads of 20 degrees, clear width 0.98 m, going 0.26 m on the walking line. Runs counter-clockwise going up and arrives on a platform 1.3 m wide and deep in front of the door. Every tread has its own collision block. Use a door whose leaf opens inwards: there is no room for a leaf on the platform.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0540",
+   "family_id": "F040",
+   "variant_id": "V2",
+   "role": "primary",
+   "name": "ORRA-0540_StoneStair_WallTreads",
+   "asset_name": "Exterior stone staircase",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0540_StoneStair_WallTreads.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-0540_StoneStair_WallTreads.png"
+   },
+   "dimensions_m": [
+    6.1459,
+    1.4076,
+    4.1645
+   ],
+   "bounds_min_m": [
+    -5.4039,
+    -1.1636,
+    -0.2145
+   ],
+   "bounds_max_m": [
+    0.742,
+    0.244,
+    3.95
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "door_platform",
+      "pos_m": [
+       0,
+       0,
+       3.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "foot",
+      "pos_m": [
+       -5.380000000000001,
+       -0.475,
+       -0.15
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face in the middle of the upper platform, z = 0 ground-floor level; street at -0.15 m, platform at 3.0 m",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7552,
+   "vertices": 4576,
+   "geometry_sha256": "3fda495347b285af865a2ad7392aeb9057ffe042aebb1955911af3a1b5671a3c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 24
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1950911875,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stones 0.95 m long that grow out of the wall, nothing underneath: the lane or a cellar window below stays open. 18 risers of 0.175, going 0.28, platform 1.36 x 1.16 m on two corbels, iron rail. The stones run 0.24 m into the wall: use it only on stone, brick or plaster walls 0.30 m thick, not on timber frames. Needs 5.4 m of wall to the left of the door axis. Use a door whose leaf opens to the right.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1021",
+   "family_id": "F021",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1021_ClayGableRoof_ShedDormer7m",
+   "asset_name": "Clay tile gable roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1021_ClayGableRoof_ShedDormer7m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1021_ClayGableRoof_ShedDormer7m.png"
+   },
+   "dimensions_m": [
+    7.051,
+    9.0244,
+    3.7316
+   ],
+   "bounds_min_m": [
+    -0.021,
+    -0.512,
+    -0.4027
+   ],
+   "bounds_max_m": [
+    7.03,
+    8.5124,
+    3.3289
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     7.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "bay_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bay_end",
+      "pos_m": [
+       7.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "gutter_front",
+      "pos_m": [
+       0,
+       -0.448,
+       -0.2818885380725526
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "gutter_back",
+      "pos_m": [
+       7.0,
+       8.448,
+       -0.2818885380725526
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "ridge",
+      "pos_m": [
+       0,
+       4.0,
+       3.204938507855861
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner of the bay: x = 0 on the bay line, y = 0 on the front wall face, z = 0 on the wall head",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_LimePlaster",
+    "M_BM_LeadSheet",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_WindowGlass",
+    "M_BM_TernePlate"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 85622,
+   "vertices": 63515,
+   "geometry_sha256": "6eb459f3d7fb9bbe5533631ccb27f8cf0c5cb8faf81cb3b7c92d4ea327a217e4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 481475898,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bay for a house 7 m wide and 8 m deep, 38 degrees, same eaves and ridge height as ORRA-0021, so the two can stand in one row. A dormer 2.8 m wide with four casements breaks the front slope. The purlins span the full 7 m between the gable walls and are stiffened by iron tie rods; rafters every 0.50 m. Both ends take the gable end ORRA-0021 GableEnd (Batch_008). Underside open and modelled.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1021",
+   "family_id": "F021",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1021_ClayGableRoof_KneeWall7x8",
+   "asset_name": "Clay tile gable roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1021_ClayGableRoof_KneeWall7x8.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1021_ClayGableRoof_KneeWall7x8.png"
+   },
+   "dimensions_m": [
+    7.008,
+    8.1534,
+    1.1078
+   ],
+   "bounds_min_m": [
+    -0.004,
+    -0.0765,
+    -0.0078
+   ],
+   "bounds_max_m": [
+    7.004,
+    8.0769,
+    1.1
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "house",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "roof_bay",
+      "pos_m": [
+       0,
+       0,
+       1.1
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner of the plan of ORRA-1007: x = 0, y = 0 front wall face, z = 0 on its wall head",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_TimberWeathered",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_WindowGlass",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7510,
+   "vertices": 4510,
+   "geometry_sha256": "f6a81b92c485268c8bba4b2d7ae69d9c240251d44aae707b0fbe0a87036f67f6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 168811309,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wall ring 7 x 8 m, 1.10 m high, with a row of low windows under the eaves, for the row house ORRA-1007: with it the attic can be entered from the stair. Set it on the wall heads at z = 3.0 and the roof 1.10 m higher. Side walls are blind party walls.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1022",
+   "family_id": "F022",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1022_SeamMetalRoof_ClearSpan6m",
+   "asset_name": "Weathered standing-seam metal roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1022_SeamMetalRoof_ClearSpan6m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1022_SeamMetalRoof_ClearSpan6m.png"
+   },
+   "dimensions_m": [
+    6.0,
+    5.4446,
+    1.7914
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.4454,
+    -0.7217
+   ],
+   "bounds_max_m": [
+    6.0,
+    4.9992,
+    1.0697
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     6.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "bay_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bay_end",
+      "pos_m": [
+       6.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall_line",
+      "pos_m": [
+       0,
+       5.0,
+       0.8027041735119572
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "gutter_front",
+      "pos_m": [
+       0,
+       -0.468,
+       0.04378366611904342
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner: x = 0 bay line, y = 0 outer face of the low front wall, z = 0 wall head",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TernePlate",
+    "M_BM_LeadSheet",
+    "M_BM_WindowGlass",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 11270,
+   "vertices": 8534,
+   "geometry_sha256": "eb0cb88b6bc8b90381bca11560f48337abd4ee3e8d52a8a01896d8057a1b770c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2064463531,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Lean-to roof 6 m long and 5 m deep at 8 degrees for workshops and stores, against a wall at y = 5. One trussed beam per 6 m carries four purlins, so the floor below has no posts. Sheets with capped wooden rolls every 0.75 m and one skylight. Repeats every 6 m along +X; ORRA-1022 EndInfill closes the triangle over the side wall. The rods hang down to 0.55 m below the wall head at the middle of the beam: keep the wall at 2.9 m or higher.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1022",
+   "family_id": "F022",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1022_SeamMetalRoof_ClearSpanEnd",
+   "asset_name": "Weathered standing-seam metal roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1022_SeamMetalRoof_ClearSpanEnd.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1022_SeamMetalRoof_ClearSpanEnd.png"
+   },
+   "dimensions_m": [
+    0.452,
+    5.4648,
+    1.0271
+   ],
+   "bounds_min_m": [
+    -0.15,
+    -0.4509,
+    -0.0941
+   ],
+   "bounds_max_m": [
+    0.302,
+    5.0139,
+    0.9329
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same corner as the bay it closes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TernePlate",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3282,
+   "vertices": 3107,
+   "geometry_sha256": "c402ecb4160e39539815810b0ae705850a97982fe708402efcd66952538d309a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 607696976,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Boarded triangle over a level side wall with verge board, for the left end. For the right end use a mirrored instance (scale X = -1) at the last bay line.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1023",
+   "family_id": "F023",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1023_ShallowHipRoof_GabletEnd10m",
+   "asset_name": "Shallow hipped roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1023_ShallowHipRoof_GabletEnd10m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1023_ShallowHipRoof_GabletEnd10m.png"
+   },
+   "dimensions_m": [
+    5.9069,
+    11.7379,
+    2.8649
+   ],
+   "bounds_min_m": [
+    -0.8695,
+    -0.8702,
+    -0.893
+   ],
+   "bounds_max_m": [
+    5.0374,
+    10.8677,
+    1.972
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "ridge_joint",
+      "pos_m": [
+       5.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner of the building: x = 0 and y = 0 on the wall faces, z = 0 wall head",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_LeadSheet",
+    "M_BM_JointGrit",
+    "M_BM_TimberEndGrain"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 18808,
+   "vertices": 20916,
+   "geometry_sha256": "dfddb8d4cc1bcf1e15241aa26a43a3e86fc12962189ebaa64f948c3ca146d338",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 732612607,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Half of a hipped roof for a building 10 m deep, 20 degrees, 0.75 m eaves on pairs of shaped brackets 1.67 m apart. A louvred gablet above the hip airs the loft. Two ends, the second turned by 180 degrees at (10, 10, 0), cover a 10 x 10 m building; put ORRA-1023 Mid5m between them for longer ones. Boarded ceiling at wall-head level.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1023",
+   "family_id": "F023",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1023_ShallowHipRoof_GabletMid5m",
+   "asset_name": "Shallow hipped roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1023_ShallowHipRoof_GabletMid5m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1023_ShallowHipRoof_GabletMid5m.png"
+   },
+   "dimensions_m": [
+    5.0637,
+    11.664,
+    2.8674
+   ],
+   "bounds_min_m": [
+    -0.0296,
+    -0.832,
+    -0.893
+   ],
+   "bounds_max_m": [
+    5.0342,
+    10.832,
+    1.9744
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     5.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "bay_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bay_end",
+      "pos_m": [
+       5.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner of the bay, z = 0 wall head",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_LeadSheet",
+    "M_BM_TimberEndGrain"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 13460,
+   "vertices": 15586,
+   "geometry_sha256": "ebc5940549b062459e9cb1106775efd1fd0ac155f413d69b72599361bbd5b8a9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 679562577,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Middle bay between two ends of ORRA-1023. Repeats every 5 m along +X.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1024",
+   "family_id": "F024",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1024_SawtoothRoof_WideBay6m",
+   "asset_name": "Sawtooth workshop roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1024_SawtoothRoof_WideBay6m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1024_SawtoothRoof_WideBay6m.png"
+   },
+   "dimensions_m": [
+    6.0862,
+    12.2272,
+    3.3988
+   ],
+   "bounds_min_m": [
+    -0.02,
+    -0.1134,
+    -0.3415
+   ],
+   "bounds_max_m": [
+    6.0662,
+    12.1138,
+    3.0573
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     6.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bay_end",
+      "pos_m": [
+       6.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner of the bay: x = 0 in the valley gutter, y = 0 front wall face, z = 0 wall head",
+   "material_slots": [
+    "M_BM_LeadSheet",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TernePlate",
+    "M_BM_CastIron",
+    "M_BM_WindowGlass"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 41438,
+   "vertices": 33212,
+   "geometry_sha256": "59ae6ecb3e6263a294504c73894182d17cf8f5fb735a9c36938e5d56c419439a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 219905627,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Large tooth, 6 m along +X and 12 m across, for a shipyard hall: a timber girder with iron rods stands behind the glass and carries the crest from wall to wall, so the hall needs no posts under it; principal rafters every 1.97 m, sheet-metal slope. Repeats every 6 m along +X. The glazing faces -X, away from the fixed sun. The last tooth needs ORRA-1024 EndEave. All lights are fixed. Underside open and modelled.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1024",
+   "family_id": "F024",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1024_SawtoothRoof_WideEndEave",
+   "asset_name": "Sawtooth workshop roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1024_SawtoothRoof_WideEndEave.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1024_SawtoothRoof_WideEndEave.png"
+   },
+   "dimensions_m": [
+    0.15,
+    12.2,
+    0.2214
+   ],
+   "bounds_min_m": [
+    5.8835,
+    -0.1,
+    -0.1362
+   ],
+   "bounds_max_m": [
+    6.0335,
+    12.1,
+    0.0852
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       6.0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "gutter",
+      "pos_m": [
+       6.097,
+       0,
+       0.045
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same corner as the last bay, x = 0 in its valley gutter",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2010,
+   "vertices": 1115,
+   "geometry_sha256": "da8eda9233aa1494ae97024fd4c584047369eea66591cf58dbf532c1a45b2cce",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 931636633,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wall plate and fascia for the outer low side of the last bay of ORRA-1024; without it a slot stays open under the boards. A gutter fits on the point `gutter`.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 5.883 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1025",
+   "family_id": "F025",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1025_FlatParapetRoof_TerracePergola",
+   "asset_name": "Flat parapet roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1025_FlatParapetRoof_TerracePergola.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1025_FlatParapetRoof_TerracePergola.png"
+   },
+   "dimensions_m": [
+    7.1246,
+    8.3276,
+    2.8742
+   ],
+   "bounds_min_m": [
+    -0.0624,
+    -0.0676,
+    -0.003
+   ],
+   "bounds_max_m": [
+    7.0622,
+    8.26,
+    2.8712
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "house",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "scupper_1",
+      "pos_m": [
+       1.6,
+       8.26,
+       0.11
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "scupper_2",
+      "pos_m": [
+       5.4,
+       8.26,
+       0.11
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "walk_height",
+      "pos_m": [
+       2.0,
+       4.0,
+       0.14250000000000002
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner of the house: x = 0, y = 0 on the wall faces, z = 0 on the wall head (3.0 m above the floor of ORRA-1007)",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 26860,
+   "vertices": 15899,
+   "geometry_sha256": "2bed49e577e18a8af35b879b8ba26758fbeddf49182e06c522b07c7205149386",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 26
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1344793194,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Roof terrace for the row house ORRA-1007 (7 x 8 m), an alternative to its gable roof. Four posts 3.45 x 4.6 m apart carry a pergola; front with four piers and iron rails, solid parapets on the other sides, stone flags falling to two scuppers at the back, masonry bench. The stair opening has a low stone kerb; the guard rail of the house stands inside it. Lies on the board floor of the house: no ceiling of its own.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1026",
+   "family_id": "F026",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1026_CurvedSlateRoof_SegmentBay5m",
+   "asset_name": "Curved slate roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1026_CurvedSlateRoof_SegmentBay5m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1026_CurvedSlateRoof_SegmentBay5m.png"
+   },
+   "dimensions_m": [
+    5.0242,
+    10.88,
+    2.7031
+   ],
+   "bounds_min_m": [
+    -0.0075,
+    -0.4394,
+    -0.3209
+   ],
+   "bounds_max_m": [
+    5.0167,
+    10.4407,
+    2.3822
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     5.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "bay_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bay_end",
+      "pos_m": [
+       5.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "ridge",
+      "pos_m": [
+       0,
+       5.0,
+       2.348631277662923
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner of the bay: y = 0 front wall face, z = 0 wall head",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_LeadSheet",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 22616,
+   "vertices": 19091,
+   "geometry_sha256": "658a06c6711e21396bceff124a468948d349c5126de722b8bb2e8e7a835a1456",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 14
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1421601358,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low segmental roof for halls and boat sheds 10 m deep, 2.2 m high: laminated timber arches 2.5 m apart with iron ties, slates on the steeper part and lead sheet with rolls over the flat crown. The iron ties hang 0.13 m above the wall head. Repeats every 5 m along +X; ORRA-1026 GableEnd closes it. Underside open and modelled.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1026",
+   "family_id": "F026",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1026_CurvedSlateRoof_SegmentGable",
+   "asset_name": "Curved slate roof",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1026_CurvedSlateRoof_SegmentGable.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1026_CurvedSlateRoof_SegmentGable.png"
+   },
+   "dimensions_m": [
+    0.5321,
+    10.8597,
+    2.7167
+   ],
+   "bounds_min_m": [
+    -0.231,
+    -0.4309,
+    -0.3683
+   ],
+   "bounds_max_m": [
+    0.3011,
+    10.4288,
+    2.3484
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same corner as the bay it closes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_LeadSheet",
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_PaintedTimber_HarborBlue",
+    "M_BM_WindowGlass",
+    "M_BM_TimberEndGrain"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 8956,
+   "vertices": 6689,
+   "geometry_sha256": "052c072a6bb1fe6e65c0a73df47641fb5119fd9426cd438156d10cf3af5b269c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1770669952,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Plastered gable 0.30 m thick with a fan window 2.4 m wide (fixed) and bent verge boards. For the other end turn it by 180 degrees and put it at (5 n, 10, 0).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1027",
+   "family_id": "F027",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1027_RidgeCap_VentRidge3m",
+   "asset_name": "Ridge cap modular strip",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1027_RidgeCap_VentRidge3m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1027_RidgeCap_VentRidge3m.png"
+   },
+   "dimensions_m": [
+    3.0,
+    0.7454,
+    0.4761
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.3727,
+    -0.2113
+   ],
+   "bounds_max_m": [
+    3.0,
+    0.3727,
+    0.2649
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     3.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "strip_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "strip_end",
+      "pos_m": [
+       3,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the strip on the ridge line of the roof (point `ridge` of ORRA-0021 and 1021)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2354,
+   "vertices": 1625,
+   "geometry_sha256": "f53f35489e3e12c7b6574b2de48a98b18317d50ef014e8b2402f054debf1fc3c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1594602429,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Raised ridge that airs the loft of a wide 38 degree roof: two boards a side on bearers 1 m apart, lead roll on top, copper strip against birds in the gap. Repeats every 3 m along +X; close both ends with ORRA-1027 EndCap. Goes over the clay ridge of the bays.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1027",
+   "family_id": "F027",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1027_RidgeCap_VentEndCap",
+   "asset_name": "Ridge cap modular strip",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1027_RidgeCap_VentEndCap.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1027_RidgeCap_VentEndCap.png"
+   },
+   "dimensions_m": [
+    0.4847,
+    0.88,
+    0.7927
+   ],
+   "bounds_min_m": [
+    -0.0847,
+    -0.44,
+    -0.3138
+   ],
+   "bounds_max_m": [
+    0.4,
+    0.44,
+    0.4789
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "strip",
+      "pos_m": [
+       0.4,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "joint with the strip lies at x = 0.40; outer end at x = 0 on the ridge line",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 1038,
+   "vertices": 796,
+   "geometry_sha256": "f6b640201280a402f65796d7fe8171e4c618396ad74f01c0a9f398caece0dcb5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2084101062,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Boarded end of the ventilating ridge. For the other end turn it by 180 degrees.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1028",
+   "family_id": "F028",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1028_RainGutter_LeadBox3m",
+   "asset_name": "Rain gutter straight section",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1028_RainGutter_LeadBox3m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1028_RainGutter_LeadBox3m.png"
+   },
+   "dimensions_m": [
+    3.0,
+    0.2968,
+    0.5524
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.2303,
+    -0.47
+   ],
+   "bounds_max_m": [
+    3.0,
+    0.0665,
+    0.0824
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     3.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "gutter_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "gutter_end",
+      "pos_m": [
+       3.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece at rim height; the axis lies 68 mm in front of the fascia, as for ORRA-0028",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 562,
+   "vertices": 498,
+   "geometry_sha256": "53c4c892d6569b0a501ba93f58920834ccc43399e2712eb5ceade8d61b152009",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1426402252,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Timber box gutter 0.27 m wide with a moulded front and lead lining, on shaped consoles 1.5 m apart, for wide roofs, halls and quay buildings. The consoles need a wall or fascia behind them down to 0.47 m below the rim. Repeats every 3 m along +X. Same axis as ORRA-0028.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1028",
+   "family_id": "F028",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1028_RainGutter_BoxOutlet",
+   "asset_name": "Rain gutter straight section",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1028_RainGutter_BoxOutlet.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1028_RainGutter_BoxOutlet.png"
+   },
+   "dimensions_m": [
+    0.6,
+    0.28,
+    0.363
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.214,
+    -0.293
+   ],
+   "bounds_max_m": [
+    0.6,
+    0.066,
+    0.07
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0.6,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "gutter_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "gutter_end",
+      "pos_m": [
+       0.6,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "outlet",
+      "pos_m": [
+       0.3,
+       -0.042,
+       -0.29
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece at rim height",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 820,
+   "vertices": 500,
+   "geometry_sha256": "104374eb25a45876816e64454068d0b07b4f55b330cafe26dbcfad5deafc4a94",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 345386440,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "0.6 m piece with a round outlet, 0.16 m, and a leaf cage. ORRA-1030 HopperHead hangs on the point `outlet`.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1028",
+   "family_id": "F028",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1028_RainGutter_BoxStop",
+   "asset_name": "Rain gutter straight section",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1028_RainGutter_BoxStop.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1028_RainGutter_BoxStop.png"
+   },
+   "dimensions_m": [
+    0.234,
+    0.28,
+    0.235
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.214,
+    -0.165
+   ],
+   "bounds_max_m": [
+    0.234,
+    0.066,
+    0.07
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "gutter_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "joint with the gutter at rim height",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 148,
+   "vertices": 184,
+   "geometry_sha256": "76979527e0b92f47562eccfb104f3512d2d21eea09b599379b06fa2826a0c8b7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1619498948,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed end, right-hand end seen from the street. Mirrored instance (scale X = -1) for the left-hand end.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1029",
+   "family_id": "F029",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1029_RainGutter_BoxOutsideCorner",
+   "asset_name": "Rain gutter corner section",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1029_RainGutter_BoxOutsideCorner.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1029_RainGutter_BoxOutsideCorner.png"
+   },
+   "dimensions_m": [
+    0.9803,
+    0.9803,
+    0.5524
+   ],
+   "bounds_min_m": [
+    -0.75,
+    -0.2303,
+    -0.47
+   ],
+   "bounds_max_m": [
+    0.2303,
+    0.75,
+    0.0824
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "gutter_start",
+      "pos_m": [
+       -0.75,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "gutter_end",
+      "pos_m": [
+       0,
+       0.75,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "crossing of the two gutter axes at rim height",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 438,
+   "vertices": 404,
+   "geometry_sha256": "ee08700ee726a2b6932caa9a7244965f039bac7b6872945be569a93aa2fe2595",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 425865647,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Outside corner: the gutter comes along +X with the street at -Y and turns to +Y. Mitred box with one console a side. Legs 0.75 m from the axis crossing.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1029",
+   "family_id": "F029",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1029_RainGutter_BoxInsideCorner",
+   "asset_name": "Rain gutter corner section",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1029_RainGutter_BoxInsideCorner.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1029_RainGutter_BoxInsideCorner.png"
+   },
+   "dimensions_m": [
+    0.8165,
+    0.8165,
+    0.601
+   ],
+   "bounds_min_m": [
+    -0.75,
+    -0.75,
+    -0.47
+   ],
+   "bounds_max_m": [
+    0.0665,
+    0.0665,
+    0.131
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "gutter_start",
+      "pos_m": [
+       -0.75,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "gutter_end",
+      "pos_m": [
+       0,
+       -0.75,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "crossing of the two gutter axes at rim height",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 462,
+   "vertices": 452,
+   "geometry_sha256": "71a08f46c52b06fe4e9f7e839522a0a92686807a443d9664c83f45cb9d818f3f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 124463146,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Inside corner: the gutter comes along +X with the street at -Y and turns to -Y. Splash guards where two roof slopes pour in. Mitred box with one console a side. Legs 0.75 m from the axis crossing.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1030",
+   "family_id": "F030",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1030_Downspout_CastBootDrain",
+   "asset_name": "Downspout with drain shoe",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1030_Downspout_CastBootDrain.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1030_Downspout_CastBootDrain.png"
+   },
+   "dimensions_m": [
+    0.8429,
+    0.8438,
+    1.7037
+   ],
+   "bounds_min_m": [
+    -0.4215,
+    -0.8418,
+    -0.2037
+   ],
+   "bounds_max_m": [
+    0.4214,
+    0.002,
+    1.5
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pipe_joint",
+      "pos_m": [
+       0,
+       -0.105,
+       1.5
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face on the pipe axis at floor level; the street is 0.15 m lower",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2504,
+   "vertices": 1420,
+   "geometry_sha256": "db3b6240a9431a18aa0943e6c75d0a3f153d8347121919e4a8c67dcbe8ddd362",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2032985712,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cast rectangular pipe 0.16 x 0.12 m with a boot, cleaning plate and an iron grate 0.54 m square in a stone frame, for halls and quay buildings. The grate lies 0.08 m above street level: sink the piece by that much where people walk.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1030",
+   "family_id": "F030",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1030_Downspout_HopperHead",
+   "asset_name": "Downspout with drain shoe",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1030_Downspout_HopperHead.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1030_Downspout_HopperHead.png"
+   },
+   "dimensions_m": [
+    0.48,
+    0.574,
+    1.0281
+   ],
+   "bounds_min_m": [
+    -0.24,
+    -0.572,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.24,
+    0.002,
+    1.0281
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pipe_joint_low",
+      "pos_m": [
+       0,
+       -0.105,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "outlet",
+      "pos_m": [
+       0,
+       -0.49,
+       0.9281114619274473
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face at the pipe joint",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 1080,
+   "vertices": 670,
+   "geometry_sha256": "a3a3ea7cac66a661dde20ab1eb0a5798c794b6bcc56f051ada6f4b3362671dcf",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 837764208,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hopper head 0.48 m wide with a lead neck. Reaches the outlet of ORRA-1028 on a 38 degree eave with 0.38 m overhang, wall head 3.0 m above the floor line, pipe joint at 1.5 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1030",
+   "family_id": "F030",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1030_Downspout_CastPipe3m",
+   "asset_name": "Downspout with drain shoe",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1030_Downspout_CastPipe3m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1030_Downspout_CastPipe3m.png"
+   },
+   "dimensions_m": [
+    0.38,
+    0.1785,
+    3.0
+   ],
+   "bounds_min_m": [
+    -0.19,
+    -0.1765,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.19,
+    0.002,
+    3.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0,
+     0,
+     3.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pipe_joint_low",
+      "pos_m": [
+       0,
+       -0.105,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "pipe_joint",
+      "pos_m": [
+       0,
+       -0.105,
+       3.0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face at the lower joint",
+   "material_slots": [
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 900,
+   "vertices": 500,
+   "geometry_sha256": "1a8529dd3787b9bf253917a40a44b6b019ae697ac8d581417c6a343feb16cc55",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2084839508,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "One storey of cast pipe in two lengths, a collar every 1.5 m. Repeats every 3 m along +Z.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1031",
+   "family_id": "F031",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1031_TimberTruss_RodTied12m",
+   "asset_name": "Timber roof truss",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1031_TimberTruss_RodTied12m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1031_TimberTruss_RodTied12m.png"
+   },
+   "dimensions_m": [
+    0.4267,
+    11.8058,
+    3.046
+   ],
+   "bounds_min_m": [
+    -0.2132,
+    0.0972,
+    -0.4596
+   ],
+   "bounds_max_m": [
+    0.2134,
+    11.903,
+    2.5864
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay_line",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "purlin_front",
+      "pos_m": [
+       0,
+       3.05,
+       1.1475843951258773
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "purlin_back",
+      "pos_m": [
+       0,
+       8.95,
+       1.1475843951258773
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "ridge",
+      "pos_m": [
+       0,
+       6.0,
+       2.5863955313951688
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the truss at the front wall face, z = 0 wall head",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7372,
+   "vertices": 4186,
+   "geometry_sha256": "9f9795dacbd75a4e8b39f776effe166e38f11d5e60f5a103df4a90865ed78773",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1017504984,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Truss for halls 12 m deep under a 26 degree roof: two timber rafters, each stiffened by a cast strut and iron rods, joined by a double iron tie high above the floor. For wide spacing, 4 to 6 m. The tie hangs -0.10 m above the wall head, so the hall stays open to the roof. Purlins sit on the struts and at the ridge.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.097 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1032",
+   "family_id": "F032",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1032_RoofLantern_Monitor2x4",
+   "asset_name": "Raised roof lantern skylight",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1032_RoofLantern_Monitor2x4.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1032_RoofLantern_Monitor2x4.png"
+   },
+   "dimensions_m": [
+    2.9894,
+    5.0452,
+    1.8962
+   ],
+   "bounds_min_m": [
+    -1.4947,
+    -2.5225,
+    0.0119
+   ],
+   "bounds_max_m": [
+    1.4947,
+    2.5227,
+    1.9081
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "roof",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the kerb on the roof surface",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_LeadSheet",
+    "M_BM_WindowGlass",
+    "M_BM_CastIron",
+    "M_BM_TernePlate"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 16492,
+   "vertices": 14300,
+   "geometry_sha256": "14aa92c91e1642fe67f39998efb1b3fa45a810fe84a0e2b7a7f56820747cc1b2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 950131236,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Long lantern 2.4 x 4.4 m for halls: tall lights on all four sides under a low sheet-metal roof with a louvred ridge. Posts 1.1 to 1.4 m apart. Opening in the roof below: 2.2 x 4.2 m. All lights are fixed. Glass: opaque dark material with Nanite on; see-through version (Nanite off, 2 automatic LODs) only if the hall below is open to the player.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.012 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1033",
+   "family_id": "F033",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1033_ChimneyStack_PartyWallSix",
+   "asset_name": "Masonry chimney stack",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1033_ChimneyStack_PartyWallSix.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1033_ChimneyStack_PartyWallSix.png"
+   },
+   "dimensions_m": [
+    0.8,
+    2.8371,
+    3.2738
+   ],
+   "bounds_min_m": [
+    -0.4,
+    -1.4182,
+    -1.1888
+   ],
+   "bounds_max_m": [
+    0.4,
+    1.4189,
+    2.085
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "ridge",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the stack on the ridge line (point `ridge` of ORRA-0021 and 1021)",
+   "material_slots": [
+    "M_BM_LimePlaster",
+    "M_BM_BrickFace",
+    "M_BM_LimestoneWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 11220,
+   "vertices": 7146,
+   "geometry_sha256": "162213e6486a71d00033d814fa949e523ec023dfa252402e0caf0ff68b84ad88",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1354402044,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Broad stack 0.58 x 2.48 m across the ridge of a 38 degree roof, for the party wall between two houses: six flues with clay pots of three makes, plastered with stone corners and three shallow recesses a side. The lead flashing is shaped for that slope. The part below the roof is meant to disappear in it. No smoke and no flues inside.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1034",
+   "family_id": "F034",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1034_RoofCowl_RidgeVent",
+   "asset_name": "Ventilated roof cowling",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1034_RoofCowl_RidgeVent.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1034_RoofCowl_RidgeVent.png"
+   },
+   "dimensions_m": [
+    3.1016,
+    1.2216,
+    1.6834
+   ],
+   "bounds_min_m": [
+    -1.5508,
+    -0.6108,
+    -0.4013
+   ],
+   "bounds_max_m": [
+    1.5508,
+    0.6108,
+    1.2821
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "ridge",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre on the ridge line of a 38 degree roof (point `ridge` of ORRA-0021 and 1021)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LeadSheet",
+    "M_BM_JointGrit",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7448,
+   "vertices": 5584,
+   "geometry_sha256": "41fac87a2da7442a969ecd2382e1453ec968c3bd5d9845d97144511185b120c5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1468536736,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Louvred vent 2.6 m long that sits astride a 38 degree ridge, for barns, granaries and halls: two bays of louvres a side, copper hipped roof. Fixed, no moving parts. The boarded foot is shaped for that slope and disappears in the roof.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1035",
+   "family_id": "F035",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1035_TimberBalcony_Wide5m",
+   "asset_name": "Cantilevered wooden balcony",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1035_TimberBalcony_Wide5m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1035_TimberBalcony_Wide5m.png"
+   },
+   "dimensions_m": [
+    5.0209,
+    1.7668,
+    3.2688
+   ],
+   "bounds_min_m": [
+    -2.5141,
+    -1.5068,
+    -2.1338
+   ],
+   "bounds_max_m": [
+    2.5068,
+    0.26,
+    1.135
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "door",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "strut_feet",
+      "pos_m": [
+       0,
+       0,
+       -2.13
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the balcony on the wall face, z = 0 finished floor",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 21924,
+   "vertices": 13902,
+   "geometry_sha256": "e511cd7f1cbae2a2d64bdb5e8eeb9ea170dc025e384ec128f97da00c096feba0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 438037582,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "5.0 x 1.5 m on only three struts 2.3 m apart, so shop windows below stay free. The struts reach 2.13 m under the floor: clear height under them is 1.0 m at the wall and full height from 0.9 m out, with a street 3.15 m below. Rail 1.02 m, crossed panels. Needs a flat wall down to z = -2.15 at the three posts.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1036",
+   "family_id": "F036",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1036_StoneCorbelBalcony_Balustrade",
+   "asset_name": "Stone corbel balcony",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1036_StoneCorbelBalcony_Balustrade.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1036_StoneCorbelBalcony_Balustrade.png"
+   },
+   "dimensions_m": [
+    4.2276,
+    1.268,
+    2.282
+   ],
+   "bounds_min_m": [
+    -2.1141,
+    -1.2638,
+    -0.965
+   ],
+   "bounds_max_m": [
+    2.1135,
+    0.0042,
+    1.317
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "door",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the balcony on the wall face, z = 0 finished floor",
+   "material_slots": [
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 30740,
+   "vertices": 16426,
+   "geometry_sha256": "3f09156455f102bfeb3e64910c91ca0a8e8cf77c95d74a7f6254d22ed47138e3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1656792330,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "4.2 x 1.25 m for a double door on a public building: slabs on four scrolled consoles 1.2 m apart, balustrade of 18 turned balusters between five pedestals, rail 1.02 m. Heavy: place it on a stone wall. Free walking depth 0.98 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1037",
+   "family_id": "F037",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1037_TimberGallery_WideBay5m",
+   "asset_name": "Shaded timber gallery module",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1037_TimberGallery_WideBay5m.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1037_TimberGallery_WideBay5m.png"
+   },
+   "dimensions_m": [
+    5.0303,
+    3.4109,
+    4.2627
+   ],
+   "bounds_min_m": [
+    -0.0114,
+    -3.4003,
+    -0.1737
+   ],
+   "bounds_max_m": [
+    5.0189,
+    0.0106,
+    4.089
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     5.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "bay_start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bay_end",
+      "pos_m": [
+       5.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "post",
+      "pos_m": [
+       2.5,
+       -2.78,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "screen",
+      "pos_m": [
+       0,
+       -2.78,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face at the bay line, z = 0 finished floor (street 0.15 m lower)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_LeadSheet",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 27616,
+   "vertices": 18748,
+   "geometry_sha256": "65f3e3cc1327cd45d7ffd90cd3c7ab402000ae56577c0312fd94d61eab8ce0ee",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 936164185,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Deep gallery for market halls and inns: 3 m deep, a single heavy post on a stone base every 5 m, long curved braces, a cross tie with a purlin, clay tiles, stone floor. Repeats every 5 m along +X (post in the middle of the bay). Free height 2.42 m under the beam. The roof meets the wall at 3.94 m: use it on tall ground floors or keep windows of the next storey above 4.15 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1037",
+   "family_id": "F037",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1037_TimberGallery_WideEnd",
+   "asset_name": "Shaded timber gallery module",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1037_TimberGallery_WideEnd.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1037_TimberGallery_WideEnd.png"
+   },
+   "dimensions_m": [
+    1.4135,
+    3.4236,
+    4.2628
+   ],
+   "bounds_min_m": [
+    -0.6658,
+    -3.4012,
+    -0.1738
+   ],
+   "bounds_max_m": [
+    0.7477,
+    0.0225,
+    4.089
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same corner as the bay it closes",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_LeadSheet",
+    "M_BM_JointGrit",
+    "M_BM_RubbleMasonry"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7040,
+   "vertices": 5121,
+   "geometry_sha256": "74b2517aec13dff6611bafe86783adeb701273fc62e674714bd42afb3299329d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 96980437,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Left end with post, low wall with a stone seat 0.51 m high and boarded gable. For the right-hand end use a mirrored instance (scale X = -1) at the last bay line.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1038",
+   "family_id": "F038",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1038_GalleryScreen_SlidingTrack",
+   "asset_name": "Louvered gallery screen",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1038_GalleryScreen_SlidingTrack.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1038_GalleryScreen_SlidingTrack.png"
+   },
+   "dimensions_m": [
+    4.7503,
+    0.2266,
+    2.4337
+   ],
+   "bounds_min_m": [
+    -2.3753,
+    -0.1804,
+    -0.0173
+   ],
+   "bounds_max_m": [
+    2.375,
+    0.0462,
+    2.4164
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     5.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "post_left",
+      "pos_m": [
+       -2.375,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "post_right",
+      "pos_m": [
+       2.375,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "leaf_closed",
+      "pos_m": [
+       0,
+       -0.118,
+       0.0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "leaf_open",
+      "pos_m": [
+       1.56,
+       -0.118,
+       0.0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the gap between two posts, floor level, plane of the posts",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4933,
+   "vertices": 3614,
+   "geometry_sha256": "35e7031e55abba06bc3b7b1193cf389b2d241da1679e07da381a983be18103ce",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1279670914,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Screen for the 5 m post spacing of ORRA-1037 (4.75 m between the posts): two fixed lattices, a passage of 1.59 m in the middle and an iron rail for the sliding leaf ORRA-1038 SlidingLeaf. Its side posts disappear in the stone bases of the gallery posts, and the braces of the gallery pass through the lattices; the leaf runs in front of the braces. Free height 2.29 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1038",
+   "family_id": "F038",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1038_GalleryScreen_SlidingLeaf",
+   "asset_name": "Louvered gallery screen",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1038_GalleryScreen_SlidingLeaf.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1038_GalleryScreen_SlidingLeaf.png"
+   },
+   "dimensions_m": [
+    1.6184,
+    0.1012,
+    2.3423
+   ],
+   "bounds_min_m": [
+    -0.8098,
+    -0.071,
+    0.075
+   ],
+   "bounds_max_m": [
+    0.8086,
+    0.0302,
+    2.4173
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "rail",
+      "pos_m": [
+       0,
+       0,
+       2.329
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the leaf at floor level, hanging plane",
+   "material_slots": [
+    "M_BM_PaintedTimber_OxideRed",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2020,
+   "vertices": 1384,
+   "geometry_sha256": "e52c3ab8a4acf85c1150035feb76f7aff5b217ffb38be4182b062c07dade4234",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1559138918,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Leaf 1.62 x 2.09 m with upright louvres on two iron rollers. Place it on the point `leaf_closed` of ORRA-1038 and slide it up to 1.56 m along +X or -X.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.075 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1039",
+   "family_id": "F039",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1039_TimberStair_DoubleFlight",
+   "asset_name": "Exterior timber staircase",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1039_TimberStair_DoubleFlight.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1039_TimberStair_DoubleFlight.png"
+   },
+   "dimensions_m": [
+    12.9649,
+    1.9187,
+    4.5772
+   ],
+   "bounds_min_m": [
+    -6.4824,
+    -1.8552,
+    -0.2542
+   ],
+   "bounds_max_m": [
+    6.4825,
+    0.0635,
+    4.323
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "door_platform",
+      "pos_m": [
+       0,
+       0,
+       3.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "foot_left",
+      "pos_m": [
+       -6.090000000000001,
+       -0.65,
+       -0.15
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "foot_right",
+      "pos_m": [
+       6.090000000000001,
+       -0.65,
+       -0.15
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "passage",
+      "pos_m": [
+       0,
+       -1.75,
+       -0.15
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face on the axis of the upper door, z = 0 ground-floor level; street at -0.15 m, platform at 3.0 m",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 32874,
+   "vertices": 19481,
+   "geometry_sha256": "da5d6d36c3089dec4286e301a2aa7186695d31569845ea9b9a4ee3155a8386cf",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 20
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1873462660,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two flights along the wall meet on a platform 2.7 x 1.75 m on two posts 2.5 m apart; the ground-floor door between them stays free, clear height 2.74 m. 18 risers of 0.175, going 0.28, clear width 1.15 m. Needs 6.1 m of wall on each side of the door axis and 2.0 m of street depth.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1040",
+   "family_id": "F040",
+   "variant_id": "V3",
+   "role": "primary",
+   "name": "ORRA-1040_StoneStair_BroadLanding",
+   "asset_name": "Exterior stone staircase",
+   "category": "Roofs, galleries and structure",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1040_StoneStair_BroadLanding.fbx",
+    "blend": "source/Batch_020.blend",
+    "preview": "previews/ORRA-1040_StoneStair_BroadLanding.png"
+   },
+   "dimensions_m": [
+    4.8019,
+    8.2946,
+    4.3715
+   ],
+   "bounds_min_m": [
+    -2.4008,
+    -8.2932,
+    -0.2048
+   ],
+   "bounds_max_m": [
+    2.4011,
+    0.0015,
+    4.1667
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "door_platform",
+      "pos_m": [
+       0,
+       0,
+       3.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "foot",
+      "pos_m": [
+       0,
+       -8.27,
+       -0.15
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "recess_left",
+      "pos_m": [
+       -1.88,
+       -0.89,
+       -0.15
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "recess_right",
+      "pos_m": [
+       1.88,
+       -0.89,
+       -0.15
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face in the middle of the upper platform, z = 0 ground-floor level; street at -0.15 m, platform at 3.0 m",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_RubbleMasonry",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 21288,
+   "vertices": 11524,
+   "geometry_sha256": "475f9529e4e944f4f1f45c900685716c2821b5e62e4da9fd147750737f78c871",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 39
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 681113352,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Broad stair straight out from the building, 3 m wide and 8.3 m long, for halls and squares: twice nine risers of 0.175, going 0.32, half landing 1.45 m deep, solid side walls with piers, the three lowest steps wider than the rest. Arched recesses 0.85 m deep under the platform on both sides are real openings. For a double door. The back towards the house is open: it needs the wall behind it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ]
+}

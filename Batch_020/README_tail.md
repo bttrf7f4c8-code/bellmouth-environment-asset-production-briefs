@@ -1,0 +1,23 @@
+## Pictures
+`previews/<name>.png` shows each piece from its better side, `<name>_detail.png` a close view. The white figure is 1.75 m tall, the cube 1 m. Fixed parts are shown with their
+moving parts in place. The `_assembly_*.png` pictures join the finished meshes by their connection points; plain walls in them are stand-ins and not part of the delivery.
+
+## Rebuild
+`python generator.py --previews` rebuilds everything in this folder, `python scenes.py` the assembly pictures (needs Batch_008 and Batch_019 with their .blend files).
+
+## Tests
+* **Walking:** the four stairs (0539, 0540, 1039, 1040) were checked with the walk checker of Tool Q against the finished files, once on the collision hulls and once on the visible mesh: 4 of 4 connect the street at
+  -0.15 m with the floor at 3.0 m. This is a geometric check with a stand-in for the character, not a walk in Unreal.
+* **Direction of the faces:** a ray test finds 67 of 67 pieces facing outward. Seven had single parts turned inside out and were corrected before delivery.
+* **Files:** every FBX was imported again into an empty Blender scene. Results per piece are in `validation/`.
+
+## Known weak points
+* Nothing here has been seen in Unreal.
+* **Stairs and cantilevers are designed by eye and rule of thumb.** Riser, going and headroom were checked, strength was not calculated.
+* **0539:** the winding stair is tight. The treads are 0.98 m wide, but only 0.12 m deep next to the post. In the grid test the body passes; the real character may still brush the post.
+* **0525:** the hood covers the stair of ORRA-0507 only in the place where that house has it.
+* **1037:** the roof meets the wall at 3.94 m. Under a house with a 3.0 m storey it covers the sills of the next floor.
+* **Lead** looks brownish in the low amber sun and can be taken for stone from a distance, most of all on the pipes 0530.
+* **0541 onwards** (doors and windows, narrow and wide) are not made yet; the openings here take the windows of Batch_008.
+* Long rows of the same roof bay repeat the same tiles. Break them up with chimneys, vents and lanterns.
+* The leaves have simple box collision. A leaf that moves in the game needs its own movable actor.
