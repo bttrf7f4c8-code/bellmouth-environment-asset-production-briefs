@@ -12,12 +12,12 @@ Anyone with a normal login to the repository can run "release" later; it needs t
 
 Rules
   * A batch is refused when an asset is not "validated", when an FBX no longer has the hash that was validated, or when a required part is
-    missing (FBX, .blend, textures, previews, manifest, validation report, README, import guide, provenance).
+    missing (FBX, .blend, textures, previews, manifest, validation report, README, import guide, provenance) or a picture file is damaged.
   * A release stays a draft until every attachment reports state "uploaded" and GitHub's own SHA-256 and size equal the local file.
   * "record" needs origin/main to hold exactly the local files of the batch (git compares content hashes) and no uncommitted file.
   * "uploaded" in the tracker is only set after one of these two comparisons. Nothing is ever deleted from the staging folders.
 """
-import csv, datetime, glob, hashlib, json, os, subprocess, sys, time
+import csv, datetime, glob, hashlib, json, os, struct, subprocess, sys, time, zlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "deliveries"); STATE = os.path.join(ROOT, "tracker", "releases.json"); CAT = os.path.join(ROOT, "catalog", "Orra_Bellmouth_3000_Asset_Catalog.csv")
 REPO = subprocess.run(["git", "-C", ROOT, "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip().removesuffix(".git").split("github.com")[-1].strip("/:")
 
@@ -36,6 +36,19 @@ def api(path, method="GET", fields=None, upload=None, tries=4):
         if r.returncode == 0: return json.loads(r.stdout) if r.stdout.strip() else {}
         if "404" in r.stderr or "422" in r.stderr or t == tries - 1: raise RuntimeError(f"{method} {path.split('?')[0]}: {(r.stderr or r.stdout).strip()[:300]}")
         time.sleep(2 ** (t + 1))
+
+def png_fault(p):
+    """What is wrong with a PNG file (cut off, damaged), or None. Reads every byte: checksums of all chunks and the complete picture data."""
+    s = open(p, "rb").read(); i, end, z = 8, False, zlib.decompressobj()
+    if s[:8] != b"\x89PNG\r\n\x1a\n": return "not a PNG"
+    try:
+        while i < len(s) and not end:
+            n, k = struct.unpack(">I4s", s[i:i + 8]); c = s[i + 8:i + 8 + n]
+            if len(c) != n or zlib.crc32(k + c) != struct.unpack(">I", s[i + 8 + n:i + 12 + n])[0]: return f"damaged {k.decode('latin-1')} block"
+            if k == b"IDAT": z.decompress(c)
+            end = k == b"IEND"; i += 12 + n
+    except (struct.error, zlib.error) as e: return str(e)[:60]
+    return None if end and z.eof else "incomplete picture data"
 
 def problems(b):
     d = os.path.join(ROOT, b); P = lambda *a: os.path.join(d, *a); m = load(P("manifest.json")); r = load(P("validation", "validation_report.json")); bad = []
@@ -57,6 +70,9 @@ def problems(b):
         if not os.path.exists(P(want)): bad.append(f"{want} is missing")
     if not glob.glob(P("source", "*.blend")): bad.append("source/*.blend is missing")
     if not glob.glob(P("textures", "*_BC.png")): bad.append("textures are missing")
+    for p in sorted(glob.glob(P("textures", "*.png")) + glob.glob(P("previews", "*.png"))):
+        x = png_fault(p)
+        if x: bad.append(f"{os.path.relpath(p, d)}: {x}")
     if not os.path.exists(os.path.join(ROOT, "shared", "UNREAL_IMPORT.md")): bad.append("shared/UNREAL_IMPORT.md is missing")
     return bad
 
