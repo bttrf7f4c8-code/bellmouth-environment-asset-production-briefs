@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-26 12:47 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-26 14:44 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 1313 |
-| Validated (file checks passed) | 1073 |
-| Uploaded (content verified on GitHub) | 1073 |
-| Remaining (not started) | 1687 |
+| Completed (files exist) | 1393 |
+| Validated (file checks passed) | 1107 |
+| Uploaded (content verified on GitHub) | 1113 |
+| Remaining (not started) | 1607 |
 | Total | 3000 |
 
 Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.
@@ -50,14 +50,15 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_030 | ORRA-0661 to ORRA-1180 (40) | [commit 815ab10](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/815ab1060a61def340a6265a39bd27dd8f9e87ef/Batch_030) | 280 MB | 2026-12-26 10:41 |
 | Batch_031 | ORRA-0681 to ORRA-1200 (40) | [commit c4d3710](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/c4d37109c743c2654bb81a423a1fd8e60e41e7fc/Batch_031) | 149 MB | 2026-12-26 11:07 |
 | Batch_032 | ORRA-0621 to ORRA-1140 (40) | [commit 1fc4c69](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1fc4c692bc992a091aae26bdfc24e0e9c7f1f045/Batch_032) | 274 MB | 2026-12-26 12:46 |
+| Batch_034 | ORRA-0721 to ORRA-1240 (40) | [commit 61810e2](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/61810e2e6974d94490583f19394d24d63281954f/Batch_034) | 140 MB | 2026-12-26 14:43 |
 
 ## By category
 
 | Category | Rows | Completed | Validated | Uploaded | Remaining |
 |---|---:|---:|---:|---:|---:|
 | Modular town architecture | 120 | 60 | 60 | 60 | 60 |
-| Roofs, galleries and structure | 120 | 60 | 60 | 60 | 60 |
-| Doors, windows and glazing | 120 | 60 | 60 | 60 | 60 |
+| Roofs, galleries and structure | 120 | 60 | 59 | 60 | 60 |
+| Doors, windows and glazing | 120 | 60 | 59 | 60 | 60 |
 | Commerce and facade detail | 120 | 60 | 60 | 60 | 60 |
 | Harbor and coastal structures | 120 | 60 | 60 | 60 | 60 |
 | Roads, pathways and circulation | 120 | 73 | 73 | 73 | 47 |
@@ -66,18 +67,18 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Trees and woody vegetation | 120 | 60 | 60 | 60 | 60 |
 | Understory and ground cover | 120 | 60 | 60 | 60 | 60 |
 | Farms, orchards and gardens | 120 | 60 | 60 | 60 | 60 |
-| Player settlement construction kit | 120 | 60 | 20 | 20 | 60 |
+| Player settlement construction kit | 120 | 60 | 59 | 60 | 60 |
 | Water, energy and town utilities | 120 | 60 | 60 | 60 | 60 |
 | Lighting and street furniture | 120 | 60 | 60 | 60 | 60 |
-| Kitchen, bakery and dining | 120 | 60 | 60 | 60 | 60 |
+| Kitchen, bakery and dining | 120 | 60 | 59 | 60 | 60 |
 | Homes, textiles and interiors | 120 | 60 | 20 | 20 | 60 |
 | Workshop and trades | 120 | 60 | 20 | 20 | 60 |
 | Education, medicine and community | 120 | 60 | 20 | 20 | 60 |
-| Markets and food supplies | 120 | 20 | 20 | 20 | 100 |
-| Containers, resources and inventory props | 120 | 60 | 20 | 20 | 60 |
+| Markets and food supplies | 120 | 60 | 19 | 20 | 60 |
+| Containers, resources and inventory props | 120 | 60 | 19 | 20 | 60 |
 | Vehicles and travel scenery | 120 | 60 | 60 | 60 | 60 |
 | Local wildlife and environmental life | 120 | 20 | 20 | 20 | 100 |
-| Lore, ruins and old infrastructure | 120 | 20 | 20 | 20 | 100 |
+| Lore, ruins and old infrastructure | 120 | 60 | 20 | 20 | 60 |
 | Tileable visual surfaces and decals | 120 | 20 | 20 | 20 | 100 |
 | Wayfinding and civic identity | 120 | 20 | 20 | 20 | 100 |
 
