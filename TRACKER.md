@@ -1,12 +1,12 @@
 # Production tracker
 
-Updated 2026-12-26 16:28 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-26 16:50 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
 | Completed (files exist) | 1573 |
-| Validated (file checks passed) | 1183 |
-| Uploaded (content verified on GitHub) | 1193 |
+| Validated (file checks passed) | 1223 |
+| Uploaded (content verified on GitHub) | 1233 |
 | Remaining (not started) | 1427 |
 | Total | 3000 |
 
@@ -52,6 +52,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_032 | ORRA-0621 to ORRA-1140 (40) | [commit 1fc4c69](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1fc4c692bc992a091aae26bdfc24e0e9c7f1f045/Batch_032) | 274 MB | 2026-12-26 12:46 |
 | Batch_033 | ORRA-0641 to ORRA-1160 (40) | [commit ab9e7cb](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/ab9e7cb49d5b410e07c4c15bb68431f771cffb7f/Batch_033) | 309 MB | 2026-12-26 15:01 |
 | Batch_034 | ORRA-0721 to ORRA-1240 (40) | [commit 61810e2](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/61810e2e6974d94490583f19394d24d63281954f/Batch_034) | 140 MB | 2026-12-26 14:43 |
+| Batch_035 | ORRA-0801 to ORRA-1320 (40) | [commit 0f52160](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0f52160723d102eeb341ec97e70cd98a6c8bf3db/Batch_035) | 179 MB | 2026-12-26 16:49 |
 | Batch_036 | ORRA-0821 to ORRA-1340 (40) | [commit 79e2258](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/79e22584baf0f32460fdf79dc1cbf3fe9949b783/Batch_036) | 188 MB | 2026-12-26 16:27 |
 
 ## By category
@@ -73,7 +74,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Water, energy and town utilities | 120 | 60 | 60 | 60 | 60 |
 | Lighting and street furniture | 120 | 60 | 60 | 60 | 60 |
 | Kitchen, bakery and dining | 120 | 60 | 59 | 60 | 60 |
-| Homes, textiles and interiors | 120 | 60 | 20 | 20 | 60 |
+| Homes, textiles and interiors | 120 | 60 | 60 | 60 | 60 |
 | Workshop and trades | 120 | 60 | 60 | 60 | 60 |
 | Education, medicine and community | 120 | 60 | 20 | 20 | 60 |
 | Markets and food supplies | 120 | 60 | 19 | 20 | 60 |
