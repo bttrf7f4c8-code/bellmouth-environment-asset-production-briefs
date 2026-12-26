@@ -1,6 +1,6 @@
 # Production tracker
 
-Updated 2026-12-26 01:36 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-26 01:37 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
@@ -25,7 +25,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_005 | ORRA-0001 to ORRA-0020 (20) | [commit 11d19e7](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/11d19e7d57f63126384a7305d018be5b8bff1e17/Batch_005) | 174 MB | 2026-12-25 23:26 |
 | Batch_006 | ORRA-1607 to ORRA-2115 (8) | [commit 1346594](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/13465949cd23f07ea05d2d0bd5a63ac385f50aeb/Batch_006) | 103 MB | 2026-12-25 21:25 |
 | Batch_007 | ORRA-0161 to ORRA-0200 (40) | [commit 37a51ff](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/37a51ffbf9a8a65899e7de8204887297069a7843/Batch_007) | 169 MB | 2026-12-25 21:48 |
-| Batch_008 | ORRA-0021 to ORRA-0060 (40) | [commit 5b23130](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/5b23130f88b3370cd3f8ee7f8d02ecb4efa51391/Batch_008) | 249 MB | 2026-12-26 01:36 |
+| Batch_008 | ORRA-0021 to ORRA-0060 (40) | [commit 8dc7a36](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/8dc7a36bf95eca09a6b066543be6d70ed0506fe9/Batch_008) | 254 MB | 2026-12-26 01:37 |
 | Batch_009 | ORRA-0201 to ORRA-0280 (40) | [commit be4dba3](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/be4dba3899734f320b76d0a4c2dd8a86e5bc4b87/Batch_009) | 147 MB | 2026-12-25 22:37 |
 | Batch_010 | ORRA-0241 to ORRA-0300 (40) | [commit c3b5f91](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/c3b5f910699333543f9bb28bf2630ed9f302d488/Batch_010) | 145 MB | 2026-12-26 01:15 |
 | Batch_011 | ORRA-0602 to ORRA-2111 (8) | [commit c32bc1d](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/c32bc1df8abe960e01ffa9f05d4371f53e53265a/Batch_011) | 103 MB | 2026-12-25 23:17 |
