@@ -39,6 +39,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_019` | Town architecture, narrow and wide versions | ORRA-0501 to 0520, 1001 to 1020 |
 | `Batch_020` | Roofs, rainwater, balconies, galleries and stairs, narrow and wide versions | ORRA-0521 to 0540, 1021 to 1040 |
 | `Batch_021` | Harbour, small-craft and cargo versions: jetties, quays, cranes, iron halls, sea marks | ORRA-0581 to 0600, 1081 to 1100 |
+| `Batch_022` | Doors, windows and gates, compact and wide versions | ORRA-0541 to 0560, 1041 to 1060 |
 | `Batch_023` | Water and town utilities, household and communal versions | ORRA-0741 to 0760, 1241 to 1260 |
 
 ## Where to start
