@@ -50,6 +50,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_030` | Trees and woody plants: young and old forms | ORRA-0661 to 0680, ORRA-1161 to 1180 |
 | `Batch_031` | Understory: young and full-grown forms | ORRA-0681 to 0700, ORRA-1181 to 1200 |
 | `Batch_032` | Terrain: compact near-path and broad forms | ORRA-0621 to 0640, ORRA-1121 to 1140 |
+| `Batch_034` | Construction kit: half-bay and double-width versions | ORRA-0721 to 0740, ORRA-1221 to 1240 |
 
 ## Where to start
 
