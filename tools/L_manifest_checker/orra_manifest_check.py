@@ -124,6 +124,8 @@ class Checker:
             seen.add(n); ref(f.get("fbx"), n); ref(f.get("blend"), n, False); ref(f.get("preview"), n, False)
             if not NAME_RE.match(str(n)) or not str(n).startswith(f"{aid}_"): s.add("FAIL", "name_format", b, n, f"expected {aid}_ShortDescriptiveName")
             if a.get("role") not in ("primary", "alternate", "companion"): s.add("FAIL", "role", b, n, f"role is {a.get('role')!r}")
+            mod = (a.get("snap") or {}).get("module_m")
+            if mod is not None and not (isinstance(mod, list) and len(mod) == 3 and all(isinstance(v, (int, float)) for v in mod)): s.add("FAIL", "module_size", b, n, f"module_m must be three numbers in metres or null, not {str(mod)[:60]}")
             if not str(a.get("provenance") or "").strip(): s.add("FAIL", "provenance_missing", b, n, "no provenance given")
             elif re.search(r"https?://", str(a["provenance"])) and not re.search(r"licen[cs]e|CC0|CC-BY|public domain", str(a["provenance"]), re.I): s.add("WARN", "licence_unclear", b, n, "external source without a licence name")
             row = s.cat.get(aid)
