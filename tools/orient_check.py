@@ -6,6 +6,7 @@
 An asset fails when more than 1 % of its surface or more than 0.02 m2 is turned.
 
 Method: rays come in from all directions above the ground and hit the finished asset. A connected shell that shows (nearly) only its back side is turned.
+Single rays that slip into the thin gap between the front and back of a paper sheet do not count: at least 3 % as many hits as rays aimed at one shell are needed.
 Hollow shapes (ditches, ponds, tunnels) are judged correctly. Water, leaves and other two-sided sheets are skipped, and so are shells nobody can see."""
 import sys, os, json, math, hashlib, subprocess; import numpy as np, bpy; from mathutils import Vector; from mathutils.bvhtree import BVHTree
 def shells(n, F):
@@ -28,7 +29,7 @@ def check(path, name, two_sided=()):
         for o_, d in zip(P + D * far, -D):
             h = tree.ray_cast(Vector(o_), Vector(d), 2 * far)
             if h[0] is not None: (front if N[h[2]] @ d < 0 else back)[sh[h[2]]] += 1
-    ar = np.bincount(sh, A, ns); mt0 = mt[order[cuts[:-1]]]; turned = [q for q in range(ns) if back[q] >= 8 and front[q] < .15 * back[q] and slot[mt0[q]] not in two_sided]; worst = {}
+    ar = np.bincount(sh, A, ns); mt0 = mt[order[cuts[:-1]]]; turned = [q for q in range(ns) if back[q] >= max(8, .03 * per) and front[q] < .15 * back[q] and slot[mt0[q]] not in two_sided]; worst = {}
     for q in turned: worst[slot[mt0[q]]] = worst.get(slot[mt0[q]], 0) + 1
     return ar[turned].sum() / max(ar.sum(), 1e-12), float(ar[turned].sum()), worst
 def main():

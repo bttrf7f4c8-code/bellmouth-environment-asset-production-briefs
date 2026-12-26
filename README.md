@@ -43,6 +43,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_023` | Water and town utilities, household and communal versions | ORRA-0741 to 0760, 1241 to 1260 |
 | `Batch_024` | Vehicles and travel, compact and larger versions: tram with stop, shelter and street track, workboat, steam ferry, barge, small boats, wagons, cargo platform, trail shelters | ORRA-0901 to 0920, 1401 to 1420 |
 | `Batch_025` | Farms and gardens, household and communal versions: herb circle, kitchen plots, bean tunnel, stone sluice channel, garden glass hall in bays, cart barn, hay rick | ORRA-0701 to 0720, 1201 to 1220 |
+| `Batch_026` | Lighting and street furniture, lane and square versions: hook lamp, pulley lantern, fold-down bench, five-lantern lamp, lantern line, vine arbour, cup fountain, notice drum, market tent, clock pillar with horned bell | ORRA-0761 to 0780, 1261 to 1280 |
 
 ## Where to start
 
