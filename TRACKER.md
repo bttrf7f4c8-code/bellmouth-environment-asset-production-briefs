@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-26 08:24 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-26 09:18 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 1033 |
-| Validated (file checks passed) | 836 |
-| Uploaded (content verified on GitHub) | 836 |
-| Remaining (not started) | 1967 |
+| Completed (files exist) | 1073 |
+| Validated (file checks passed) | 873 |
+| Uploaded (content verified on GitHub) | 873 |
+| Remaining (not started) | 1927 |
 | Total | 3000 |
 
 Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.
@@ -44,6 +44,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_024 | ORRA-0901 to ORRA-1420 (40) | [commit 0caf8d3](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0caf8d3a30518901c48103ebda503a4f6d75f703/Batch_024) | 308 MB | 2026-12-26 07:42 |
 | Batch_025 | ORRA-0701 to ORRA-1220 (40) | [commit ad241c9](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/ad241c90275daee9986435717946a94cbedc7d12/Batch_025) | 284 MB | 2026-12-26 07:59 |
 | Batch_026 | ORRA-0761 to ORRA-1280 (40) | [commit 6e67237](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/6e672370d7185743d79914697f1f6b1a472ef620/Batch_026) | 182 MB | 2026-12-26 08:24 |
+| Batch_027 | ORRA-0601 to ORRA-1120 (37) | [commit fd83031](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/fd83031cec866aa16cfdb32c2e33ab213026bba2/Batch_027) | 270 MB | 2026-12-26 09:17 |
 
 ## By category
 
@@ -52,9 +53,9 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Modular town architecture | 120 | 60 | 60 | 60 | 60 |
 | Roofs, galleries and structure | 120 | 60 | 60 | 60 | 60 |
 | Doors, windows and glazing | 120 | 60 | 60 | 60 | 60 |
-| Commerce and facade detail | 120 | 20 | 20 | 20 | 100 |
+| Commerce and facade detail | 120 | 60 | 20 | 20 | 60 |
 | Harbor and coastal structures | 120 | 60 | 60 | 60 | 60 |
-| Roads, pathways and circulation | 120 | 73 | 36 | 36 | 47 |
+| Roads, pathways and circulation | 120 | 73 | 73 | 73 | 47 |
 | Terrain and geological formations | 120 | 60 | 20 | 20 | 60 |
 | Water, shore and wet ground | 120 | 20 | 20 | 20 | 100 |
 | Trees and woody vegetation | 120 | 60 | 20 | 20 | 60 |
