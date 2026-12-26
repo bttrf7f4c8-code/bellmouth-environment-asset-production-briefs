@@ -100,6 +100,11 @@ class Flaws(Base):
     def geo(s, **o): g = fp(5); h = copy.deepcopy(g); h.update(hash="other", **o); return s.one(asset("ORRA-0101", "A"), asset("ORRA-0102", "B"), prints={"ORRA-0101_A": g, "ORRA-0102_B": h})
     def test_repeated_geometry(s): s.has(s.geo(area_m2=6.0001), "FAIL", "repeated_geometry", "same mesh")
     def test_scaled_copy(s): s.has(s.geo(area_m2=24.0, dims_m=[12, 2, .4], moments=[20.4, .4, .04, 0, 0, 0]), "WARN", "repeated_geometry", "scaled")
+    def boards(s, k2="material_sample", m2=("M_BM_B",)):
+        g = fp(5); return s.one(asset("ORRA-0101", "A", kind="material_sample"), asset("ORRA-0102", "B", kind=k2, material_slots=list(m2)), prints={"ORRA-0101_A": g, "ORRA-0102_B": copy.deepcopy(g)})
+    def test_sample_boards_may_share_a_shape(s): r = s.boards(); s.assertNotIn("repeated_geometry", s.codes(r)); s.has(r, "INFO", "shared_sample_mesh")
+    def test_a_model_may_not_hide_behind_a_sample_board(s): s.has(s.boards(k2="static_mesh"), "FAIL", "repeated_geometry")
+    def test_two_boards_with_the_same_material_still_fail(s): s.has(s.boards(m2=("M_BM_A",)), "FAIL", "repeated_geometry")
     def test_same_counts_but_different_shape(s): s.assertNotIn("repeated_geometry", s.codes(s.geo(area_m2=9.0, shape=[.2, .3, .5, 3.0])))
 
     def test_example_with_many_flaws(s):

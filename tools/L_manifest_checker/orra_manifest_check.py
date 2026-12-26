@@ -197,6 +197,8 @@ class Checker:
                     k = same_mesh(g[j][1], g[i][1])
                     if not k: continue
                     A, B = g[j][0], g[i][0]; diff = A["asset"].get("asset_id") != B["asset"].get("asset_id")
+                    if {A["asset"].get("kind"), B["asset"].get("kind")} <= {"material_sample", "decal_card"} and A["asset"].get("material_slots") != B["asset"].get("material_slots"):
+                        s.add("INFO", "shared_sample_mesh", "*", B["asset"]["name"], f"sample board or decal card of the same shape as {A['batch']}/{A['asset']['name']}: the deliverable of these rows is the texture set, not the mesh"); continue
                     s.add("FAIL" if diff and k == "copy" else "WARN", "repeated_geometry", "*", B["asset"]["name"],
                           f"{'same mesh as' if k == 'copy' else 'looks like a rotated, mirrored or scaled copy of'} {A['batch']}/{A['asset']['name']}: ship a material or placement variant instead of a second mesh")
 

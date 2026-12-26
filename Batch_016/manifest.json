@@ -1,0 +1,5499 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_016",
+ "title": "Tileable surfaces, decals and wayfinding",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BarkFissured",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BarkFissured_BC.png",
+    "N": "textures/T_BM_BarkFissured_N.png",
+    "ORM": "textures/T_BM_BarkFissured_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BasaltSett",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BasaltSett_BC.png",
+    "N": "textures/T_BM_BasaltSett_N.png",
+    "ORM": "textures/T_BM_BasaltSett_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrassAged",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BrassAged_BC.png",
+    "N": "textures/T_BM_BrassAged_N.png",
+    "ORM": "textures/T_BM_BrassAged_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CandleWax",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 256,
+   "textures": {
+    "BC": "textures/T_BM_CandleWax_BC.png",
+    "N": "textures/T_BM_CandleWax_N.png",
+    "ORM": "textures/T_BM_CandleWax_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CivicFlag",
+   "kind": "surface",
+   "tile_size_m": 1.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CivicFlag_BC.png",
+    "N": "textures/T_BM_CivicFlag_N.png",
+    "ORM": "textures/T_BM_CivicFlag_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClayRoofWave",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_ClayRoofWave_BC.png",
+    "N": "textures/T_BM_ClayRoofWave_N.png",
+    "ORM": "textures/T_BM_ClayRoofWave_ORM.png",
+    "H": "textures/T_BM_ClayRoofWave_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 56.4
+  },
+  {
+   "name": "M_BM_CliffThinBeds",
+   "kind": "surface",
+   "tile_size_m": 3.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_CliffThinBeds_BC.png",
+    "N": "textures/T_BM_CliffThinBeds_N.png",
+    "ORM": "textures/T_BM_CliffThinBeds_ORM.png",
+    "H": "textures/T_BM_CliffThinBeds_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 72.6
+  },
+  {
+   "name": "M_BM_CobbleWet",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_CobbleWet_BC.png",
+    "N": "textures/T_BM_CobbleWet_N.png",
+    "ORM": "textures/T_BM_CobbleWet_ORM.png",
+    "H": "textures/T_BM_CobbleWet_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 27.5
+  },
+  {
+   "name": "M_BM_CopperSheetPatina",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_CopperSheetPatina_BC.png",
+    "N": "textures/T_BM_CopperSheetPatina_N.png",
+    "ORM": "textures/T_BM_CopperSheetPatina_ORM.png",
+    "H": "textures/T_BM_CopperSheetPatina_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 5.3
+  },
+  {
+   "name": "M_BM_DecalDampStreaks",
+   "kind": "masked",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_DecalDampStreaks_BC.png",
+    "N": "textures/T_BM_DecalDampStreaks_N.png",
+    "ORM": "textures/T_BM_DecalDampStreaks_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_DecalDirtBoots",
+   "kind": "masked",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_DecalDirtBoots_BC.png",
+    "N": "textures/T_BM_DecalDirtBoots_N.png",
+    "ORM": "textures/T_BM_DecalDirtBoots_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_DecalMoss",
+   "kind": "masked",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_DecalMoss_BC.png",
+    "N": "textures/T_BM_DecalMoss_N.png",
+    "ORM": "textures/T_BM_DecalMoss_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_DecalPlasterCracks",
+   "kind": "masked",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_DecalPlasterCracks_BC.png",
+    "N": "textures/T_BM_DecalPlasterCracks_N.png",
+    "ORM": "textures/T_BM_DecalPlasterCracks_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_DryStonePath",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_DryStonePath_BC.png",
+    "N": "textures/T_BM_DryStonePath_N.png",
+    "ORM": "textures/T_BM_DryStonePath_ORM.png",
+    "H": "textures/T_BM_DryStonePath_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 27.5
+  },
+  {
+   "name": "M_BM_FarmSoilPacked",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FarmSoilPacked_BC.png",
+    "N": "textures/T_BM_FarmSoilPacked_N.png",
+    "ORM": "textures/T_BM_FarmSoilPacked_ORM.png",
+    "H": "textures/T_BM_FarmSoilPacked_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 19.3
+  },
+  {
+   "name": "M_BM_FoliageAtlas",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoliageAtlas_BC.png",
+    "N": "textures/T_BM_FoliageAtlas_N.png",
+    "ORM": "textures/T_BM_FoliageAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCeramic",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCeramic_BC.png",
+    "N": "textures/T_BM_GlazedCeramic_N.png",
+    "ORM": "textures/T_BM_GlazedCeramic_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCream",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCream_BC.png",
+    "N": "textures/T_BM_GlazedCream_N.png",
+    "ORM": "textures/T_BM_GlazedCream_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedWallTile",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_GlazedWallTile_BC.png",
+    "N": "textures/T_BM_GlazedWallTile_N.png",
+    "ORM": "textures/T_BM_GlazedWallTile_ORM.png",
+    "H": "textures/T_BM_GlazedWallTile_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 4.6
+  },
+  {
+   "name": "M_BM_HarborCopperPatina",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_HarborCopperPatina_BC.png",
+    "N": "textures/T_BM_HarborCopperPatina_N.png",
+    "ORM": "textures/T_BM_HarborCopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPanelRusted",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_IronPanelRusted_BC.png",
+    "N": "textures/T_BM_IronPanelRusted_N.png",
+    "ORM": "textures/T_BM_IronPanelRusted_ORM.png",
+    "H": "textures/T_BM_IronPanelRusted_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 11.3
+  },
+  {
+   "name": "M_BM_KitchenTimber",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_KitchenTimber_BC.png",
+    "N": "textures/T_BM_KitchenTimber_N.png",
+    "ORM": "textures/T_BM_KitchenTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LampGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LampGlow",
+   "kind": "emissive",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LeatherTan",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LeatherTan_BC.png",
+    "N": "textures/T_BM_LeatherTan_N.png",
+    "ORM": "textures/T_BM_LeatherTan_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneMasonry",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneMasonry_BC.png",
+    "N": "textures/T_BM_LimestoneMasonry_N.png",
+    "ORM": "textures/T_BM_LimestoneMasonry_ORM.png",
+    "H": "textures/T_BM_LimestoneMasonry_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 18.4
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LinenClay",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LinenClay_BC.png",
+    "N": "textures/T_BM_LinenClay_N.png",
+    "ORM": "textures/T_BM_LinenClay_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_MapSheet",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_MapSheet_BC.png",
+    "N": "textures/T_BM_MapSheet_N.png",
+    "ORM": "textures/T_BM_MapSheet_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintRedClay",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintRedClay_BC.png",
+    "N": "textures/T_BM_PaintRedClay_N.png",
+    "ORM": "textures/T_BM_PaintRedClay_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PlasterDamp",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_PlasterDamp_BC.png",
+    "N": "textures/T_BM_PlasterDamp_N.png",
+    "ORM": "textures/T_BM_PlasterDamp_ORM.png",
+    "H": "textures/T_BM_PlasterDamp_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 8.4
+  },
+  {
+   "name": "M_BM_RiverSedimentDark",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_RiverSedimentDark_BC.png",
+    "N": "textures/T_BM_RiverSedimentDark_N.png",
+    "ORM": "textures/T_BM_RiverSedimentDark_ORM.png",
+    "H": "textures/T_BM_RiverSedimentDark_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 8.9
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeMat",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RopeMat_BC.png",
+    "N": "textures/T_BM_RopeMat_N.png",
+    "ORM": "textures/T_BM_RopeMat_ORM.png",
+    "H": "textures/T_BM_RopeMat_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 15.5
+  },
+  {
+   "name": "M_BM_SailclothRough",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailclothRough_BC.png",
+    "N": "textures/T_BM_SailclothRough_N.png",
+    "ORM": "textures/T_BM_SailclothRough_ORM.png",
+    "H": "textures/T_BM_SailclothRough_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 2.0
+  },
+  {
+   "name": "M_BM_ShingleBeach",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_ShingleBeach_BC.png",
+    "N": "textures/T_BM_ShingleBeach_N.png",
+    "ORM": "textures/T_BM_ShingleBeach_ORM.png",
+    "H": "textures/T_BM_ShingleBeach_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 17.6
+  },
+  {
+   "name": "M_BM_SignField",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SignField_BC.png",
+    "N": "textures/T_BM_SignField_N.png",
+    "ORM": "textures/T_BM_SignField_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SignPaintBlue",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SignPaintBlue_BC.png",
+    "N": "textures/T_BM_SignPaintBlue_N.png",
+    "ORM": "textures/T_BM_SignPaintBlue_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SignPaintGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SignPaintGreen_BC.png",
+    "N": "textures/T_BM_SignPaintGreen_N.png",
+    "ORM": "textures/T_BM_SignPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SoilTilled",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SoilTilled_BC.png",
+    "N": "textures/T_BM_SoilTilled_N.png",
+    "ORM": "textures/T_BM_SoilTilled_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_StovePolish",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_StovePolish_BC.png",
+    "N": "textures/T_BM_StovePolish_N.png",
+    "ORM": "textures/T_BM_StovePolish_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_StrawPacked",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_StrawPacked_BC.png",
+    "N": "textures/T_BM_StrawPacked_N.png",
+    "ORM": "textures/T_BM_StrawPacked_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberPaintChipped",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberPaintChipped_BC.png",
+    "N": "textures/T_BM_TimberPaintChipped_N.png",
+    "ORM": "textures/T_BM_TimberPaintChipped_ORM.png",
+    "H": "textures/T_BM_TimberPaintChipped_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 14.8
+  },
+  {
+   "name": "M_BM_TimberPlanksOld",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberPlanksOld_BC.png",
+    "N": "textures/T_BM_TimberPlanksOld_N.png",
+    "ORM": "textures/T_BM_TimberPlanksOld_ORM.png",
+    "H": "textures/T_BM_TimberPlanksOld_H.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off); H = height, black = lowest (Grayscale, sRGB off), full range in height_range_mm",
+   "height_range_mm": 22.0
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-0461",
+   "family_id": "F461",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0461_LimestoneMasonry",
+   "asset_name": "Coastal limestone masonry PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0461_LimestoneMasonry.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0461_LimestoneMasonry.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.04,
+    2.0
+   ],
+   "bounds_min_m": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.04,
+    2.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     2.0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneMasonry"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "e13ca552db0f28512f03f99e3fce5be69f748ec77e300f211776ad5a984d3ac2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 893567150,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Coursed coastal limestone with lime mortar, blocks 36 to 78 cm long in seven courses. Best on walls seen from more than 5 m; close up use the modelled wall pieces.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0462",
+   "family_id": "F462",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0462_PlasterDamp",
+   "asset_name": "Damp weathered plaster PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0462_PlasterDamp.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0462_PlasterDamp.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.04,
+    2.0
+   ],
+   "bounds_min_m": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.04,
+    2.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     2.0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_PlasterDamp"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "e13ca552db0f28512f03f99e3fce5be69f748ec77e300f211776ad5a984d3ac2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1125453704,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old lime plaster with damp areas, salt lines, hairlines and a few places where the top coat has come off. The rows of the kit's clean plaster (M_BM_LimePlaster) go well beside it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0463",
+   "family_id": "F463",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0463_TimberPaintChipped",
+   "asset_name": "Chipped painted timber PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0463_TimberPaintChipped.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0463_TimberPaintChipped.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.04,
+    2.0
+   ],
+   "bounds_min_m": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.04,
+    2.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     2.0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberPaintChipped"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "e13ca552db0f28512f03f99e3fce5be69f748ec77e300f211776ad5a984d3ac2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 738487206,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Upright painted boards, 15 to 18 cm wide, the paint chipped down to grey wood, with rust below the nails.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0464",
+   "family_id": "F464",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0464_CopperSheetPatina",
+   "asset_name": "Weathered copper patina PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0464_CopperSheetPatina.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0464_CopperSheetPatina.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.04,
+    2.0
+   ],
+   "bounds_min_m": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.04,
+    2.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     2.0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_CopperSheetPatina"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "e13ca552db0f28512f03f99e3fce5be69f748ec77e300f211776ad5a984d3ac2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1997542225,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Copper sheets of 0.5 x 1 m with folded seams, mostly green, brown where the rain does not reach. Metallic is 0 on the green and up to 0.9 on the bare parts.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0465",
+   "family_id": "F465",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0465_IronPanelRusted",
+   "asset_name": "Oxidized iron panel PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0465_IronPanelRusted.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0465_IronPanelRusted.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.04,
+    2.0
+   ],
+   "bounds_min_m": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.04,
+    2.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     2.0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_IronPanelRusted"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "e13ca552db0f28512f03f99e3fce5be69f748ec77e300f211776ad5a984d3ac2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 74264537,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Riveted iron plates of 1 m, black skin going over to rust, with run-off below the rivets. Metallic follows the black skin.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0466",
+   "family_id": "F466",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0466_GlazedWallTile",
+   "asset_name": "Glazed ceramic tile PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0466_GlazedWallTile.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0466_GlazedWallTile.png"
+   },
+   "dimensions_m": [
+    1.0,
+    0.04,
+    1.0
+   ],
+   "bounds_min_m": [
+    -0.5,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.5,
+    0.04,
+    1.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     1.0,
+     0,
+     1.0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_GlazedWallTile"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "518a67cddb2431430851925ccc4fd74dfae95d781a95a4b5ea784c3f5f14b0ca",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 941443115,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hand-glazed wall tiles of 12.5 cm in slate blue, bone and sage; every fourth tile carries raised waves. Roughness about 0.2 on the glaze.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0467",
+   "family_id": "F467",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0467_ClayRoofWave",
+   "asset_name": "Clay roof tile PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0467_ClayRoofWave.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0467_ClayRoofWave.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.04,
+    2.0
+   ],
+   "bounds_min_m": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.04,
+    2.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     2.0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_ClayRoofWave"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "e13ca552db0f28512f03f99e3fce5be69f748ec77e300f211776ad5a984d3ac2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1934696345,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Whole roof surface of wavy clay tiles, ten rows of ten on 2 m. For distant roofs and LODs only; near roofs use the modelled tiles.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0468",
+   "family_id": "F468",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0468_SailclothRough",
+   "asset_name": "Rough woven sailcloth PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0468_SailclothRough.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0468_SailclothRough.png"
+   },
+   "dimensions_m": [
+    0.5,
+    0.04,
+    0.5
+   ],
+   "bounds_min_m": [
+    -0.25,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.25,
+    0.04,
+    0.5
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0.5,
+     0,
+     0.5
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_SailclothRough"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "eb73ce05de80cc4579efd2f1270c556a850bb1a939325ad89fa2ef1f16070c7d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 523892786,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Coarse sailcloth with single threads and one stitched seam per tile, 0.5 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0469",
+   "family_id": "F469",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0469_RopeMat",
+   "asset_name": "Weathered rope fiber PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0469_RopeMat.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0469_RopeMat.png"
+   },
+   "dimensions_m": [
+    0.25,
+    0.04,
+    0.25
+   ],
+   "bounds_min_m": [
+    -0.125,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.125,
+    0.04,
+    0.25
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0.25,
+     0,
+     0.25
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_RopeMat"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "b716b4adabf3d7456bf5123060acb9e56fc7e6f771068551b32bf475096313a2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1748860728,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Weathered hemp rope: eight ropes of 31 mm side by side. For a rope mesh use one eighth of the V range per turn.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0470",
+   "family_id": "F470",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0470_RiverSedimentDark",
+   "asset_name": "Dark river sediment PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0470_RiverSedimentDark.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0470_RiverSedimentDark.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.04,
+    2.0
+   ],
+   "bounds_min_m": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.04,
+    2.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     2.0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_RiverSedimentDark"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "e13ca552db0f28512f03f99e3fce5be69f748ec77e300f211776ad5a984d3ac2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1912853174,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Dark river silt with ripple marks, half-buried pebbles and a wet film in the hollows. The wet film is in the roughness, not in the colour alone.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0471",
+   "family_id": "F471",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0471_FarmSoilPacked",
+   "asset_name": "Packed farm soil PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0471_FarmSoilPacked.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0471_FarmSoilPacked.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.04,
+    2.0
+   ],
+   "bounds_min_m": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.04,
+    2.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     2.0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_FarmSoilPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "e13ca552db0f28512f03f99e3fce5be69f748ec77e300f211776ad5a984d3ac2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 832029874,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Trodden farm track: crumbs, small stones, straw and drying cracks.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0472",
+   "family_id": "F472",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0472_CobbleWet",
+   "asset_name": "Wet cobblestone PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0472_CobbleWet.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0472_CobbleWet.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.04,
+    2.0
+   ],
+   "bounds_min_m": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.04,
+    2.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     2.0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_CobbleWet"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "e13ca552db0f28512f03f99e3fce5be69f748ec77e300f211776ad5a984d3ac2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2125318479,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Rounded sea cobbles of 12 to 17 cm with rain standing in the joints. For flat streets seen from a distance; walkable streets use the modelled road pieces.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0473",
+   "family_id": "F473",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0473_DryStonePath",
+   "asset_name": "Dry stone path PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0473_DryStonePath.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0473_DryStonePath.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.04,
+    2.0
+   ],
+   "bounds_min_m": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.04,
+    2.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     2.0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_DryStonePath"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "e13ca552db0f28512f03f99e3fce5be69f748ec77e300f211776ad5a984d3ac2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 437084203,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Path of irregular flat stones laid dry in sand, stones of about 40 cm.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0474",
+   "family_id": "F474",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0474_TimberPlanksOld",
+   "asset_name": "Old timber planks PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0474_TimberPlanksOld.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0474_TimberPlanksOld.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.04,
+    2.0
+   ],
+   "bounds_min_m": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.04,
+    2.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     2.0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberPlanksOld"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "e13ca552db0f28512f03f99e3fce5be69f748ec77e300f211776ad5a984d3ac2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1081254752,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Unpainted deck planks, silver grey, 20 cm wide, with butt joints and nails.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0475",
+   "family_id": "F475",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0475_ShingleBeach",
+   "asset_name": "Gravel and small shingle PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0475_ShingleBeach.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0475_ShingleBeach.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.04,
+    2.0
+   ],
+   "bounds_min_m": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.04,
+    2.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     2.0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_ShingleBeach"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "e13ca552db0f28512f03f99e3fce5be69f748ec77e300f211776ad5a984d3ac2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 910865995,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Beach shingle of 1 to 7 cm in finer and coarser drifts.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0476",
+   "family_id": "F476",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0476_CliffThinBeds",
+   "asset_name": "Cliff layered sediment PBR material",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "material_sample",
+   "files": {
+    "fbx": "meshes/ORRA-0476_CliffThinBeds.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0476_CliffThinBeds.png"
+   },
+   "dimensions_m": [
+    3.0,
+    0.04,
+    3.0
+   ],
+   "bounds_min_m": [
+    -1.5,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.5,
+    0.04,
+    3.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     3.0,
+     0,
+     3.0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, at ground level; the surface faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_CliffThinBeds"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "840ba84c0c476cc1700e3bb2dc9d26d3b57a32e47fc6532f4a9d1b78342e1893",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Sample panel, not for placing in the level",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1864196172,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Thin-bedded cliff: sandstone ledges, crumbling shale and two shell beds, 3 m. Use world-aligned mapping so that the beds stay level.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0477",
+   "family_id": "F477",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0477_DecalMoss",
+   "asset_name": "Moss coverage decal",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "decal_card",
+   "files": {
+    "fbx": "meshes/ORRA-0477_DecalMoss.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0477_DecalMoss.png"
+   },
+   "dimensions_m": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "bounds_min_m": [
+    -0.5,
+    -0.5,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.5,
+    0.5,
+    0.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre, on the ground",
+   "material_slots": [
+    "M_BM_DecalMoss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2,
+   "vertices": 4,
+   "geometry_sha256": "f8db6d36113a4d1093064e7e81b130fc0ccd9e9c4dbe49085a9412bfbcbeaaf4",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite off; use the maps in a decal material, or the card as a mesh decal",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 398098075,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Moss cushions, thick in the middle and broken up at the edge, 1 m. Turn it freely.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0478",
+   "family_id": "F478",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0478_DecalDampStreaks",
+   "asset_name": "Damp wall streak decal",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "decal_card",
+   "files": {
+    "fbx": "meshes/ORRA-0478_DecalDampStreaks.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0478_DecalDampStreaks.png"
+   },
+   "dimensions_m": [
+    1.0,
+    0.0,
+    1.0
+   ],
+   "bounds_min_m": [
+    -0.5,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.5,
+    0.0,
+    1.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, on the wall line y = 0",
+   "material_slots": [
+    "M_BM_DecalDampStreaks"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2,
+   "vertices": 4,
+   "geometry_sha256": "4f90055a7862cf6f654644abcf7aad8b97f76d924c1097c062a445369fb7de85",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite off; use the maps in a decal material, or the card as a mesh decal",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 607183194,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Run-off stains, 1 m wide and high. The wet line is at the top edge: place it right below the sill or the gutter and do not turn it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0479",
+   "family_id": "F479",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0479_DecalDirtBoots",
+   "asset_name": "Dirt and boot wear decal",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "decal_card",
+   "files": {
+    "fbx": "meshes/ORRA-0479_DecalDirtBoots.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0479_DecalDirtBoots.png"
+   },
+   "dimensions_m": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "bounds_min_m": [
+    -0.5,
+    -0.5,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.5,
+    0.5,
+    0.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre, on the ground",
+   "material_slots": [
+    "M_BM_DecalDirtBoots"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2,
+   "vertices": 4,
+   "geometry_sha256": "f8db6d36113a4d1093064e7e81b130fc0ccd9e9c4dbe49085a9412bfbcbeaaf4",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite off; use the maps in a decal material, or the card as a mesh decal",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1472219021,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Trodden dirt with scuffs and four prints of nailed leather soles, 1 m; the walker goes towards +Y (Unreal: -Y). Do not repeat it closely, prints are noticed.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0480",
+   "family_id": "F480",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0480_DecalPlasterCracks",
+   "asset_name": "Hairline plaster crack decal",
+   "category": "Tileable visual surfaces and decals",
+   "priority": "P1_Map_Core",
+   "kind": "decal_card",
+   "files": {
+    "fbx": "meshes/ORRA-0480_DecalPlasterCracks.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0480_DecalPlasterCracks.png"
+   },
+   "dimensions_m": [
+    1.0,
+    0.0,
+    1.0
+   ],
+   "bounds_min_m": [
+    -0.5,
+    0.0,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.5,
+    0.0,
+    1.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "lower edge, middle, on the wall line y = 0",
+   "material_slots": [
+    "M_BM_DecalPlasterCracks"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2,
+   "vertices": 4,
+   "geometry_sha256": "4f90055a7862cf6f654644abcf7aad8b97f76d924c1097c062a445369fb7de85",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite off; use the maps in a decal material, or the card as a mesh decal",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 282617949,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hairline crack across the plaster with branches and two small chips, 1 m. Turn, mirror and scale it between 0.6 and 1.5.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0481",
+   "family_id": "F481",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0481_WelcomeSign",
+   "asset_name": "Bellmouth district welcome sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0481_WelcomeSign.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0481_WelcomeSign.png"
+   },
+   "dimensions_m": [
+    3.307,
+    0.9095,
+    2.3336
+   ],
+   "bounds_min_m": [
+    -1.6531,
+    -0.6176,
+    -0.1036
+   ],
+   "bounds_max_m": [
+    1.6539,
+    0.2919,
+    2.23
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre between the piers at ground level; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_LampGlass",
+    "M_BM_HarborCopperPatina",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow",
+    "M_BM_SignPaintBlue",
+    "M_BM_KitchenTimber",
+    "M_BM_CandleWax",
+    "M_BM_SoilTilled",
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 36940,
+   "vertices": 29940,
+   "geometry_sha256": "741d2f88d8184cf4dfddca7288648e26dd52e24119a6387204745aedd8d41b60",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1978217551,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Sign for the way into town: painted oak board between two limestone piers with lamps, a planted strip at its foot, 3.3 m wide, 2.4 m high. Raised letters: WELCOME TO BELLMOUTH.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0482",
+   "family_id": "F482",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0482_CooperativeSignboard",
+   "asset_name": "Harbor cooperative signboard",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0482_CooperativeSignboard.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0482_CooperativeSignboard.png"
+   },
+   "dimensions_m": [
+    3.12,
+    0.1605,
+    0.6299
+   ],
+   "bounds_min_m": [
+    -1.5599,
+    -0.1542,
+    -0.2881
+   ],
+   "bounds_max_m": [
+    1.5601,
+    0.0063,
+    0.3418
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_SignPaintBlue",
+    "M_BM_KitchenTimber",
+    "M_BM_RopeFibre",
+    "M_BM_GlazedCream",
+    "M_BM_StovePolish",
+    "M_BM_CandleWax",
+    "M_BM_HarborCopperPatina",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 16332,
+   "vertices": 8308,
+   "geometry_sha256": "95672c4af1c78418da6520330a42f97cafa2b3dfa0b2b57e97c51ba23349ae7b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 771346710,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Long sign for the front of the harbor cooperative, 3.1 x 0.64 m, with a rope moulding, two round picture plates (fish, boat) and a copper cap. Raised letters: HARBOR COOPERATIVE.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 6 of 16332 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0483",
+   "family_id": "F483",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0483_MarketDirectionSign",
+   "asset_name": "Town market direction sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0483_MarketDirectionSign.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0483_MarketDirectionSign.png"
+   },
+   "dimensions_m": [
+    1.3514,
+    0.3633,
+    2.8779
+   ],
+   "bounds_min_m": [
+    -0.1814,
+    -0.1809,
+    -0.0529
+   ],
+   "bounds_max_m": [
+    1.17,
+    0.1824,
+    2.825
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the post at ground level; the arrow points along +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_HarborCopperPatina",
+    "M_BM_CastIron",
+    "M_BM_PaintRedClay",
+    "M_BM_CandleWax"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 10356,
+   "vertices": 5394,
+   "geometry_sha256": "875047f1d0a45481610f2546a2e890fd6d5b17eaffd552cafa02152731243f03",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1568351956,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Single direction sign: red arrow board on chains under a forged bracket, 2.8 m high, underside of the board at 1.96 m. Both faces are finished; the arrow points along +X. Raised letters: MARKET.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0484",
+   "family_id": "F484",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0484_RiverCrossingMarker",
+   "asset_name": "River crossing direction marker",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0484_RiverCrossingMarker.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0484_RiverCrossingMarker.png"
+   },
+   "dimensions_m": [
+    1.5166,
+    0.8944,
+    1.8673
+   ],
+   "bounds_min_m": [
+    -0.6389,
+    -0.4404,
+    -0.2003
+   ],
+   "bounds_max_m": [
+    0.8778,
+    0.454,
+    1.667
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the stone at ground level; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_StovePolish",
+    "M_BM_BrassAged",
+    "M_BM_KitchenTimber",
+    "M_BM_CandleWax",
+    "M_BM_PaintRedClay",
+    "M_BM_HarborCopperPatina",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12366,
+   "vertices": 6887,
+   "geometry_sha256": "faad49a12aa8fddb9412391b8274c4668143236b358988897211691b61a84966",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1327396936,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Marker stone for the way to a ford or bridge, 1.2 m high, with a slate plate, a raised arrow and a water gauge beside it (marks every 10 cm from the ground, red every metre). The arrow points along +X; turn it by hand in the source for the other direction. Raised letters: RIVER CROSSING.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0485",
+   "family_id": "F485",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0485_FarmRouteMarker",
+   "asset_name": "Farm route marker",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0485_FarmRouteMarker.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0485_FarmRouteMarker.png"
+   },
+   "dimensions_m": [
+    1.0403,
+    0.7415,
+    2.0136
+   ],
+   "bounds_min_m": [
+    -0.4107,
+    -0.3667,
+    -0.3527
+   ],
+   "bounds_max_m": [
+    0.6296,
+    0.3749,
+    1.6609
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the foot at ground level; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_SignPaintGreen",
+    "M_BM_CandleWax",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_StrawPacked",
+    "M_BM_RopeFibre",
+    "M_BM_LimestoneWeathered",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 9388,
+   "vertices": 5867,
+   "geometry_sha256": "9ffa40e4ae0893160ac52db69aa0fa8f51449ed6011cb1801da2e491dfa44788",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 652568035,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Country marker: a natural pole with two hand-cut boards and a sheaf of straw tied to it, 1.7 m high. The boards point along +X. Raised letters: FARMS; the small board shows a house.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.14x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0486",
+   "family_id": "F486",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0486_MountainTrailMarker",
+   "asset_name": "Mountain trail marker",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0486_MountainTrailMarker.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0486_MountainTrailMarker.png"
+   },
+   "dimensions_m": [
+    1.3617,
+    1.0465,
+    2.0166
+   ],
+   "bounds_min_m": [
+    -0.6953,
+    -0.5258,
+    -0.0116
+   ],
+   "bounds_max_m": [
+    0.6664,
+    0.5207,
+    2.005
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the foot at ground level; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_TimberWeathered",
+    "M_BM_CandleWax",
+    "M_BM_PaintRedClay",
+    "M_BM_HarborCopperPatina",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 23712,
+   "vertices": 12375,
+   "geometry_sha256": "e65d4a44739a6d3b92e68f2e284de9f94ebaff9162c73762abf295225d852189",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1239296845,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Trail marker: a cairn of about 33 stones round a pole with a pale-red-pale paint band, 2.0 m high. The band is the trail mark; repeat it on trees and rocks. The board points along +X and a little uphill. Raised letters: TRAIL.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.86x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0487",
+   "family_id": "F487",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0487_LaneNumberSign",
+   "asset_name": "Residential lane number sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0487_LaneNumberSign.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0487_LaneNumberSign.png"
+   },
+   "dimensions_m": [
+    0.3484,
+    0.0474,
+    0.2697
+   ],
+   "bounds_min_m": [
+    -0.1742,
+    -0.0469,
+    -0.1032
+   ],
+   "bounds_max_m": [
+    0.1742,
+    0.0005,
+    0.1665
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_GlazedCeramic",
+    "M_BM_GlazedCream",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4192,
+   "vertices": 2180,
+   "geometry_sha256": "da81e8945c06bb73182fc222aebab8bcea69127b8f7d5ed4c789dfe7a8708fac",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 672296495,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "House and lane number in glazed tiles under a forged frame, 35 x 28 cm. Shows a house and the number 12; for other numbers take the empty frame and the ten loose tiles.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0488",
+   "family_id": "F488",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0488_TownMapBoard",
+   "asset_name": "Town map board with replaceable insert",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0488_TownMapBoard.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0488_TownMapBoard.png"
+   },
+   "dimensions_m": [
+    1.8167,
+    1.2597,
+    2.4192
+   ],
+   "bounds_min_m": [
+    -0.9085,
+    -0.4209,
+    -0.0529
+   ],
+   "bounds_max_m": [
+    0.9082,
+    0.8388,
+    2.3664
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the two posts' front at ground level; readers stand on the -Y side (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_MapSheet",
+    "M_BM_KitchenTimber",
+    "M_BM_BrassAged",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_LampGlass",
+    "M_BM_HarborCopperPatina",
+    "M_BM_LampGlow",
+    "M_BM_SignPaintBlue"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 13172,
+   "vertices": 6978,
+   "geometry_sha256": "ce5d7c7a503247783d6e2063da158126e04010f96717aec7c0697ad4577e5f42",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1582582771,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Map desk under a small shingled roof with a lamp, 1.8 m wide, 2.4 m high; the desk is tilted by 38 degrees and its middle stands at 1.02 m. With the map sheet; the sheet has its own material slot.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0489",
+   "family_id": "F489",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0489_BerthNumberPlate",
+   "asset_name": "Dock berth number plate",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0489_BerthNumberPlate.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0489_BerthNumberPlate.png"
+   },
+   "dimensions_m": [
+    0.4,
+    0.0607,
+    0.5365
+   ],
+   "bounds_min_m": [
+    -0.2,
+    -0.0607,
+    -0.3715
+   ],
+   "bounds_max_m": [
+    0.2,
+    0.0,
+    0.165
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the plate's back on the wall line y = 0; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_SignPaintBlue",
+    "M_BM_CandleWax"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2860,
+   "vertices": 1840,
+   "geometry_sha256": "995b4b763e97171c1e8fd20d3cb53ff7c11921b7b7f78ab36e5481478d5b573c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 451342121,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Painted board in a cast iron frame for a berth on a quay wall or a flat pile, 40 x 54 cm with its mooring ring. Shows the number 7.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0490",
+   "family_id": "F490",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0490_FerryTimetableBoard",
+   "asset_name": "Ferry timetable board with blank fields",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0490_FerryTimetableBoard.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0490_FerryTimetableBoard.png"
+   },
+   "dimensions_m": [
+    2.3603,
+    0.4808,
+    2.8693
+   ],
+   "bounds_min_m": [
+    -1.18,
+    -0.3455,
+    -0.45
+   ],
+   "bounds_max_m": [
+    1.1803,
+    0.1353,
+    2.4193
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre between the piles at ground level; the board faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_HarborCopperPatina",
+    "M_BM_RopeFibre",
+    "M_BM_KitchenTimber",
+    "M_BM_SignPaintBlue",
+    "M_BM_CandleWax",
+    "M_BM_SignField",
+    "M_BM_BrassAged",
+    "M_BM_CastIron",
+    "M_BM_LampGlass",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 24472,
+   "vertices": 12576,
+   "geometry_sha256": "f055eaee316da34244d174b2312efcfba93e7b9c725c610a0624fd2cd7ada8c1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1601576641,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Ferry board on two harbor piles, 2.4 m wide and high, with a lamp. Six lines of four slats, all blank: 24 writing fields (`M_BM_SignField`), each showing the texture once. The heading shows a ferry, out and back. The station board ORRA-0417 has pegs on rails instead.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.24x the density its 0.125 m tile implies; M_BM_SignField: 4.87x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0491",
+   "family_id": "F491",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0491_ClinicHoursSign",
+   "asset_name": "Clinic opening-hours sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0491_ClinicHoursSign.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0491_ClinicHoursSign.png"
+   },
+   "dimensions_m": [
+    0.5644,
+    0.1,
+    1.0157
+   ],
+   "bounds_min_m": [
+    -0.2823,
+    -0.086,
+    -0.5472
+   ],
+   "bounds_max_m": [
+    0.2821,
+    0.014,
+    0.4685
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_SignPaintGreen",
+    "M_BM_KitchenTimber",
+    "M_BM_HarborCopperPatina",
+    "M_BM_BrassAged",
+    "M_BM_CandleWax",
+    "M_BM_StovePolish",
+    "M_BM_GlazedCream",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 9400,
+   "vertices": 4966,
+   "geometry_sha256": "b7c0d313b92a67655881da590aee8a0a382ba1c0df33d63703f442006ec322ec",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1084561430,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wall sign for the clinic, 0.62 x 1.04 m: leaf mark, slate with five lines (one to five strokes, the rest left free for the hours) and a small hanging board. Raised letters: CLINIC and OPEN.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0492",
+   "family_id": "F492",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0492_SchoolEntranceSign",
+   "asset_name": "School entrance sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0492_SchoolEntranceSign.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0492_SchoolEntranceSign.png"
+   },
+   "dimensions_m": [
+    2.1631,
+    0.325,
+    2.3782
+   ],
+   "bounds_min_m": [
+    -1.0813,
+    -0.1624,
+    -0.0522
+   ],
+   "bounds_max_m": [
+    1.0818,
+    0.1626,
+    2.326
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre between the posts at ground level; both faces are finished",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintRedClay",
+    "M_BM_SignPaintBlue",
+    "M_BM_SignPaintGreen",
+    "M_BM_CandleWax",
+    "M_BM_BrassAged",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18692,
+   "vertices": 9802,
+   "geometry_sha256": "c7a4d4bbe1887ef5e392082c9227b3c2f32c282ff21950b9a4afdf84bc528f04",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 361195885,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "School sign on two posts, 2.0 m wide, 2.3 m high, with cut-out houses, trees and a low sun along the top and a counting frame at children's height. The beads are fixed (three, five and seven on the left). Raised letters on both faces: SCHOOL.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0493",
+   "family_id": "F493",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0493_LibrarySign",
+   "asset_name": "Public library sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0493_LibrarySign.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0493_LibrarySign.png"
+   },
+   "dimensions_m": [
+    0.0646,
+    1.0365,
+    0.8358
+   ],
+   "bounds_min_m": [
+    -0.0335,
+    -1.0362,
+    -0.273
+   ],
+   "bounds_max_m": [
+    0.0311,
+    0.0003,
+    0.5628
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "wall line y = 0 below the bracket; the sign stands out from the wall along -Y (Unreal: +Y) and is read from both sides",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_LeatherTan",
+    "M_BM_GlazedCream",
+    "M_BM_StovePolish",
+    "M_BM_BrassAged",
+    "M_BM_KitchenTimber",
+    "M_BM_CandleWax"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11424,
+   "vertices": 5986,
+   "geometry_sha256": "be10d37996d406e3ebc2cb73d58174b778ac42120aa8f428ec67c2de03ba7994",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1613600964,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Library sign on a forged wall bracket, reaches 1.05 m out: a carved open book, pages towards +X and covers towards -X, with a name board below. Hang it with the lowest edge at 2.4 m or more. Raised letters on both faces: LIBRARY.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 88 of 11424 triangles (0.77%) have no UV area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0494",
+   "family_id": "F494",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0494_CraftsEmblem",
+   "asset_name": "Crafts cooperative doorway emblem",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0494_CraftsEmblem.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0494_CraftsEmblem.png"
+   },
+   "dimensions_m": [
+    0.91,
+    0.1635,
+    1.085
+   ],
+   "bounds_min_m": [
+    -0.455,
+    -0.1623,
+    -0.63
+   ],
+   "bounds_max_m": [
+    0.455,
+    0.0012,
+    0.455
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the round on the wall line y = 0; it faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_SignPaintBlue",
+    "M_BM_BrassAged",
+    "M_BM_KitchenTimber",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5920,
+   "vertices": 3708,
+   "geometry_sha256": "03f0b26d62b2bc51b8813cac4cd10cb247d47b654a420d50450085725dc46f99",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 987251704,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Carved round for the space over a doorway, 0.91 m across, 1.1 m high with its small ledge: mallet and chisel before a cog ring over two waves. No words. Leave 0.6 m between the door head and the centre.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_CastIron: 0.5x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0495",
+   "family_id": "F495",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0495_WaterSourceMarker",
+   "asset_name": "Public water source marker",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0495_WaterSourceMarker.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0495_WaterSourceMarker.png"
+   },
+   "dimensions_m": [
+    0.4,
+    0.4,
+    1.36
+   ],
+   "bounds_min_m": [
+    -0.2,
+    -0.2,
+    -0.06
+   ],
+   "bounds_max_m": [
+    0.2,
+    0.2,
+    1.3
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the foot at ground level; both faces are finished",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_GlazedCeramic",
+    "M_BM_CandleWax",
+    "M_BM_HarborCopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5836,
+   "vertices": 2962,
+   "geometry_sha256": "64689307face8763d3d5734de1c96827daf2fe760fbc63d3006bc814800c283b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2073152354,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cast post with a glazed drop on both sides, 1.3 m high, for wells, taps and fountains (ORRA-0241 and following). No words.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0496",
+   "family_id": "F496",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0496_VergeMarker",
+   "asset_name": "Protected planted verge marker",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0496_VergeMarker.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0496_VergeMarker.png"
+   },
+   "dimensions_m": [
+    1.3375,
+    0.3705,
+    0.8716
+   ],
+   "bounds_min_m": [
+    -0.6254,
+    -0.1255,
+    -0.1999
+   ],
+   "bounds_max_m": [
+    0.7121,
+    0.2451,
+    0.6717
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     1.12,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the hoop row at ground level; the plate faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_SignPaintGreen",
+    "M_BM_CandleWax",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3612,
+   "vertices": 2604,
+   "geometry_sha256": "a69cb3b8b8a5e944e2e0e2f9ad5afc60c0cc25f1536819103c2f758c96560fdc",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1597130232,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small enamel plate with a leaf on a twisted stake, behind a low row of iron hoops, 1.25 m long, 0.67 m high. Repeat every 1.12 m along a verge. No words.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0497",
+   "family_id": "F497",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0497_ClosedGateSign",
+   "asset_name": "Closed maintenance gate sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0497_ClosedGateSign.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0497_ClosedGateSign.png"
+   },
+   "dimensions_m": [
+    0.8613,
+    0.0402,
+    0.7406
+   ],
+   "bounds_min_m": [
+    -0.4312,
+    -0.0201,
+    -0.7306
+   ],
+   "bounds_max_m": [
+    0.43,
+    0.0201,
+    0.01
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle between the two hooks, at the bar they hang on (0.81 m apart); the sign hangs down",
+   "material_slots": [
+    "M_BM_PaintRedClay",
+    "M_BM_CandleWax",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 9448,
+   "vertices": 4842,
+   "geometry_sha256": "3431de3744ac1020c9d715cfa761f62be4bb3b07b8ee7ae17548bedbc6ff692c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 754475961,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Red board on two chains with hooks, 0.78 x 0.42 m, for a closed gate, a barrier or a works entrance: no-entry ring and two wrenches on both faces. Raised letters: CLOSED.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0498",
+   "family_id": "F498",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0498_PlotMarker",
+   "asset_name": "Settlement plot marker",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0498_PlotMarker.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0498_PlotMarker.png"
+   },
+   "dimensions_m": [
+    0.7143,
+    0.48,
+    1.3507
+   ],
+   "bounds_min_m": [
+    -0.2728,
+    -0.2366,
+    -0.3003
+   ],
+   "bounds_max_m": [
+    0.4415,
+    0.2435,
+    1.0503
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the foot at ground level; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_PaintRedClay",
+    "M_BM_CastIron",
+    "M_BM_GlazedCream",
+    "M_BM_StovePolish",
+    "M_BM_RopeFibre",
+    "M_BM_LinenClay",
+    "M_BM_LimestoneWeathered",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3882,
+   "vertices": 2337,
+   "geometry_sha256": "0d108d20095b0250fc4409fccec10bb651bb6caf3e66915f4eac93e000677545",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 117535178,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Corner peg of a building plot, 0.9 m high, 0.3 m of it continues into the ground, with a number plate, a string and a flagged lath. Shows the number 14.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 4.01x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0499",
+   "family_id": "F499",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0499_MeridianTrailSign",
+   "asset_name": "Meridian research trail sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0499_MeridianTrailSign.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0499_MeridianTrailSign.png"
+   },
+   "dimensions_m": [
+    0.94,
+    0.94,
+    2.4002
+   ],
+   "bounds_min_m": [
+    -0.47,
+    -0.47,
+    -0.05
+   ],
+   "bounds_max_m": [
+    0.47,
+    0.47,
+    2.3502
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the foot at ground level; the sign faces -Y (Unreal: +Y), the brass line runs along Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_BrassAged",
+    "M_BM_StovePolish",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_SignField"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8176,
+   "vertices": 4380,
+   "geometry_sha256": "ce29526324e3d66e8e1a7211ba4261a6f61b054e7fa083908e1e4f98247c36e6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1778003428,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Trail sign for the survey line: a pale and a dark stone half with a brass line between them, a round head and a small desk with one blank writing field (42 x 27 cm). 2.4 m high. Turn it so that the pale half looks to the sun. Raised letters: MERIDIAN TRAIL.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SignField: 2.97x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0500",
+   "family_id": "F500",
+   "variant_id": "V1",
+   "role": "primary",
+   "name": "ORRA-0500_CivicFlag",
+   "asset_name": "Original civic flag and mounting pole",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0500_CivicFlag.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0500_CivicFlag.png"
+   },
+   "dimensions_m": [
+    2.8419,
+    1.48,
+    7.4527
+   ],
+   "bounds_min_m": [
+    -0.74,
+    -0.74,
+    -0.1
+   ],
+   "bounds_max_m": [
+    2.1019,
+    0.74,
+    7.3527
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the foot at ground level; the flag flies along +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_CandleWax",
+    "M_BM_BrassAged",
+    "M_BM_RopeFibre",
+    "M_BM_CivicFlag"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11208,
+   "vertices": 5886,
+   "geometry_sha256": "87538f87b84f927f0cba37b612d1d47d57d4a8a33f65bb180580c25a04451d60",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1221400759,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Flagpole on a stepped stone foot, 7.35 m high, with cleat, rope and the civic mark in brass on top. The flag (2.1 x 1.4 m) is part of the mesh and does not move; take pole and flat flag separately for moving cloth.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.44x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0481",
+   "family_id": "F481",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0481_WelcomeSign_Blank",
+   "asset_name": "Bellmouth district welcome sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0481_WelcomeSign_Blank.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0481_WelcomeSign_Blank.png"
+   },
+   "dimensions_m": [
+    3.3045,
+    0.9104,
+    2.3337
+   ],
+   "bounds_min_m": [
+    -1.6526,
+    -0.618,
+    -0.1037
+   ],
+   "bounds_max_m": [
+    1.6518,
+    0.2924,
+    2.23
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre between the piers at ground level; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_LampGlass",
+    "M_BM_HarborCopperPatina",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow",
+    "M_BM_SignPaintBlue",
+    "M_BM_KitchenTimber",
+    "M_BM_SoilTilled",
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 31444,
+   "vertices": 27102,
+   "geometry_sha256": "0ba52721889840e2e43651f48ed4c697122dd0c60dfa9a4cc05f19454c2a3ea7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 607126795,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Sign for the way into town: painted oak board between two limestone piers with lamps, a planted strip at its foot, 3.3 m wide, 2.4 m high. Board without words; the field between the mark and the waves is 2.0 x 0.55 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0482",
+   "family_id": "F482",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0482_CooperativeSignboard_Blank",
+   "asset_name": "Harbor cooperative signboard",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0482_CooperativeSignboard_Blank.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0482_CooperativeSignboard_Blank.png"
+   },
+   "dimensions_m": [
+    3.12,
+    0.1604,
+    0.6298
+   ],
+   "bounds_min_m": [
+    -1.56,
+    -0.1542,
+    -0.2881
+   ],
+   "bounds_max_m": [
+    1.5601,
+    0.0062,
+    0.3417
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_SignPaintBlue",
+    "M_BM_KitchenTimber",
+    "M_BM_RopeFibre",
+    "M_BM_GlazedCream",
+    "M_BM_StovePolish",
+    "M_BM_HarborCopperPatina",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 10892,
+   "vertices": 5508,
+   "geometry_sha256": "59ad31ec8c03e269b8ded239d5b273889e898d66688a9d2a6e44c00fda731fcb",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1007036300,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Long sign for the front of the harbor cooperative, 3.1 x 0.64 m, with a rope moulding, two round picture plates (fish, boat) and a copper cap. Field for your own words: 1.8 x 0.45 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 6 of 10892 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0483",
+   "family_id": "F483",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0483_MarketDirectionSign_Blank",
+   "asset_name": "Town market direction sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0483_MarketDirectionSign_Blank.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0483_MarketDirectionSign_Blank.png"
+   },
+   "dimensions_m": [
+    1.351,
+    0.3655,
+    2.8788
+   ],
+   "bounds_min_m": [
+    -0.181,
+    -0.1826,
+    -0.0538
+   ],
+   "bounds_max_m": [
+    1.17,
+    0.1828,
+    2.825
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the post at ground level; the arrow points along +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_HarborCopperPatina",
+    "M_BM_CastIron",
+    "M_BM_PaintRedClay",
+    "M_BM_CandleWax"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6636,
+   "vertices": 3458,
+   "geometry_sha256": "df567bd5756c9e7abcb63a2ed1f5b50a8a6d0fe7dfd902c90c3f151deaccc2c0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 160629406,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Single direction sign: red arrow board on chains under a forged bracket, 2.8 m high, underside of the board at 1.96 m. Both faces are finished; the arrow points along +X. Without the word.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0484",
+   "family_id": "F484",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0484_RiverCrossingMarker_Blank",
+   "asset_name": "River crossing direction marker",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0484_RiverCrossingMarker_Blank.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0484_RiverCrossingMarker_Blank.png"
+   },
+   "dimensions_m": [
+    1.5763,
+    0.8268,
+    1.8677
+   ],
+   "bounds_min_m": [
+    -0.6771,
+    -0.4239,
+    -0.2007
+   ],
+   "bounds_max_m": [
+    0.8992,
+    0.403,
+    1.667
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the stone at ground level; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_StovePolish",
+    "M_BM_BrassAged",
+    "M_BM_KitchenTimber",
+    "M_BM_CandleWax",
+    "M_BM_PaintRedClay",
+    "M_BM_HarborCopperPatina",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8330,
+   "vertices": 4815,
+   "geometry_sha256": "3f3aeb687223f175ba2d820513d75888fee38b383fb4ed0226f35fc65687bd88",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2001655075,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Marker stone for the way to a ford or bridge, 1.2 m high, with a slate plate, a raised arrow and a water gauge beside it (marks every 10 cm from the ground, red every metre). The arrow points along +X; turn it by hand in the source for the other direction. Without words.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0485",
+   "family_id": "F485",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0485_FarmRouteMarker_Blank",
+   "asset_name": "Farm route marker",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0485_FarmRouteMarker_Blank.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0485_FarmRouteMarker_Blank.png"
+   },
+   "dimensions_m": [
+    0.9869,
+    0.8516,
+    2.0119
+   ],
+   "bounds_min_m": [
+    -0.3573,
+    -0.387,
+    -0.3505
+   ],
+   "bounds_max_m": [
+    0.6296,
+    0.4646,
+    1.6613
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the foot at ground level; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_SignPaintGreen",
+    "M_BM_CandleWax",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_StrawPacked",
+    "M_BM_RopeFibre",
+    "M_BM_LimestoneWeathered",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7684,
+   "vertices": 4987,
+   "geometry_sha256": "5958d783ecf272ab12ea6d805a8589ab9b616802200681e5d979b75c338348e0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1806769588,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Country marker: a natural pole with two hand-cut boards and a sheaf of straw tied to it, 1.7 m high. The boards point along +X. Without the word.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.14x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0486",
+   "family_id": "F486",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0486_MountainTrailMarker_Blank",
+   "asset_name": "Mountain trail marker",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0486_MountainTrailMarker_Blank.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0486_MountainTrailMarker_Blank.png"
+   },
+   "dimensions_m": [
+    1.3395,
+    1.0025,
+    2.0188
+   ],
+   "bounds_min_m": [
+    -0.6731,
+    -0.4982,
+    -0.0138
+   ],
+   "bounds_max_m": [
+    0.6664,
+    0.5043,
+    2.005
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the foot at ground level; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_BasaltSett",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_CandleWax",
+    "M_BM_PaintRedClay",
+    "M_BM_HarborCopperPatina",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22588,
+   "vertices": 11791,
+   "geometry_sha256": "47b0dde728a067769a7679d938858c2b154908cc128283a7cde42cd2a1eb43a7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1271232703,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Trail marker: a cairn of about 33 stones round a pole with a pale-red-pale paint band, 2.0 m high. The band is the trail mark; repeat it on trees and rocks. The board points along +X and a little uphill. Without the word.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.86x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0487",
+   "family_id": "F487",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0487_LaneNumberSign_Blank",
+   "asset_name": "Residential lane number sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0487_LaneNumberSign_Blank.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0487_LaneNumberSign_Blank.png"
+   },
+   "dimensions_m": [
+    0.3484,
+    0.0473,
+    0.2697
+   ],
+   "bounds_min_m": [
+    -0.1742,
+    -0.0469,
+    -0.1032
+   ],
+   "bounds_max_m": [
+    0.1742,
+    0.0004,
+    0.1665
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_GlazedCeramic",
+    "M_BM_GlazedCream",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3352,
+   "vertices": 1748,
+   "geometry_sha256": "89d5ba86e9d27f35e5aeb969058410bec5badec119a3355429cf50d232171250",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1801777534,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "House and lane number in glazed tiles under a forged frame, 35 x 28 cm. Two empty fields for the loose number tiles.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0489",
+   "family_id": "F489",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0489_BerthNumberPlate_Blank",
+   "asset_name": "Dock berth number plate",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0489_BerthNumberPlate_Blank.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0489_BerthNumberPlate_Blank.png"
+   },
+   "dimensions_m": [
+    0.4,
+    0.0608,
+    0.5365
+   ],
+   "bounds_min_m": [
+    -0.2,
+    -0.0607,
+    -0.3715
+   ],
+   "bounds_max_m": [
+    0.2,
+    0.0001,
+    0.165
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the plate's back on the wall line y = 0; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_SignPaintBlue",
+    "M_BM_CandleWax"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2676,
+   "vertices": 1744,
+   "geometry_sha256": "fc3e0aa4a2faddcf5c231c220248531935de17b730e3b864e128e5f418370b0e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 525351759,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Painted board in a cast iron frame for a berth on a quay wall or a flat pile, 40 x 54 cm with its mooring ring. Without the number: put a loose tile of ORRA-0487 at 1.3 times size on the field, or your own.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0491",
+   "family_id": "F491",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0491_ClinicHoursSign_Blank",
+   "asset_name": "Clinic opening-hours sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0491_ClinicHoursSign_Blank.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0491_ClinicHoursSign_Blank.png"
+   },
+   "dimensions_m": [
+    0.5648,
+    0.1,
+    1.0158
+   ],
+   "bounds_min_m": [
+    -0.2823,
+    -0.086,
+    -0.5473
+   ],
+   "bounds_max_m": [
+    0.2825,
+    0.014,
+    0.4685
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_SignPaintGreen",
+    "M_BM_KitchenTimber",
+    "M_BM_HarborCopperPatina",
+    "M_BM_BrassAged",
+    "M_BM_StovePolish",
+    "M_BM_CandleWax",
+    "M_BM_GlazedCream",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6932,
+   "vertices": 3694,
+   "geometry_sha256": "aa1bc67b7c5a13c821538de30483693b77e6ceabb231f546f8e3a4b3e2949c0a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2028101327,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wall sign for the clinic, 0.62 x 1.04 m: leaf mark, slate with five lines (one to five strokes, the rest left free for the hours) and a small hanging board. Without words.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0492",
+   "family_id": "F492",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0492_SchoolEntranceSign_Blank",
+   "asset_name": "School entrance sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0492_SchoolEntranceSign_Blank.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0492_SchoolEntranceSign_Blank.png"
+   },
+   "dimensions_m": [
+    2.1626,
+    0.3249,
+    2.3782
+   ],
+   "bounds_min_m": [
+    -1.0813,
+    -0.1627,
+    -0.0522
+   ],
+   "bounds_max_m": [
+    1.0814,
+    0.1622,
+    2.326
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre between the posts at ground level; both faces are finished",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintRedClay",
+    "M_BM_SignPaintBlue",
+    "M_BM_SignPaintGreen",
+    "M_BM_CandleWax",
+    "M_BM_BrassAged",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 14860,
+   "vertices": 7850,
+   "geometry_sha256": "d2207f914142691df5c0fbd424330793f31d5c3716936a6394d51f7f196ceac3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1039786332,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "School sign on two posts, 2.0 m wide, 2.3 m high, with cut-out houses, trees and a low sun along the top and a counting frame at children's height. The beads are fixed (three, five and seven on the left). Without the word.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0493",
+   "family_id": "F493",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0493_LibrarySign_Blank",
+   "asset_name": "Public library sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0493_LibrarySign_Blank.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0493_LibrarySign_Blank.png"
+   },
+   "dimensions_m": [
+    0.0646,
+    1.0364,
+    0.8354
+   ],
+   "bounds_min_m": [
+    -0.0335,
+    -1.0362,
+    -0.2726
+   ],
+   "bounds_max_m": [
+    0.0311,
+    0.0002,
+    0.5628
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "wall line y = 0 below the bracket; the sign stands out from the wall along -Y (Unreal: +Y) and is read from both sides",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_LeatherTan",
+    "M_BM_GlazedCream",
+    "M_BM_StovePolish",
+    "M_BM_BrassAged",
+    "M_BM_KitchenTimber"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7248,
+   "vertices": 3826,
+   "geometry_sha256": "04d027197405711ffbf573b8556ba47583c7cd0af58d603c80d7287e77c2aba8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 106072909,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Library sign on a forged wall bracket, reaches 1.05 m out: a carved open book, pages towards +X and covers towards -X, with a name board below. Hang it with the lowest edge at 2.4 m or more. Without the word.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 88 of 7248 triangles (1.21%) have no UV area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0497",
+   "family_id": "F497",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0497_ClosedGateSign_Blank",
+   "asset_name": "Closed maintenance gate sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0497_ClosedGateSign_Blank.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0497_ClosedGateSign_Blank.png"
+   },
+   "dimensions_m": [
+    0.8613,
+    0.0402,
+    0.7404
+   ],
+   "bounds_min_m": [
+    -0.4312,
+    -0.0201,
+    -0.7304
+   ],
+   "bounds_max_m": [
+    0.43,
+    0.0201,
+    0.01
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle between the two hooks, at the bar they hang on (0.81 m apart); the sign hangs down",
+   "material_slots": [
+    "M_BM_PaintRedClay",
+    "M_BM_CandleWax",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5664,
+   "vertices": 2906,
+   "geometry_sha256": "c97f28ab9b4ea91f9550ca73a00b23603634b6035ca0bca4857dc4aed62ded77",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1711327505,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Red board on two chains with hooks, 0.78 x 0.42 m, for a closed gate, a barrier or a works entrance: no-entry ring and two wrenches on both faces. Without the word.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0498",
+   "family_id": "F498",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0498_PlotMarker_Blank",
+   "asset_name": "Settlement plot marker",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0498_PlotMarker_Blank.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0498_PlotMarker_Blank.png"
+   },
+   "dimensions_m": [
+    0.7233,
+    0.512,
+    1.3503
+   ],
+   "bounds_min_m": [
+    -0.2818,
+    -0.2622,
+    -0.3
+   ],
+   "bounds_max_m": [
+    0.4415,
+    0.2498,
+    1.0502
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the foot at ground level; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_PaintRedClay",
+    "M_BM_CastIron",
+    "M_BM_GlazedCream",
+    "M_BM_StovePolish",
+    "M_BM_RopeFibre",
+    "M_BM_LinenClay",
+    "M_BM_LimestoneWeathered",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3422,
+   "vertices": 2097,
+   "geometry_sha256": "43540f3d42e548eb9ccabf23e12b9926fbbeb532bfc7ff391bbf204060da87da",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1054900912,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Corner peg of a building plot, 0.9 m high, 0.3 m of it continues into the ground, with a number plate, a string and a flagged lath. Without the number: the loose tiles of ORRA-0487 fit at 0.75 times size.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 4.01x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0499",
+   "family_id": "F499",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0499_MeridianTrailSign_Blank",
+   "asset_name": "Meridian research trail sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0499_MeridianTrailSign_Blank.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0499_MeridianTrailSign_Blank.png"
+   },
+   "dimensions_m": [
+    0.94,
+    0.94,
+    2.4001
+   ],
+   "bounds_min_m": [
+    -0.47,
+    -0.47,
+    -0.05
+   ],
+   "bounds_max_m": [
+    0.47,
+    0.47,
+    2.3501
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the foot at ground level; the sign faces -Y (Unreal: +Y), the brass line runs along Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_BrassAged",
+    "M_BM_StovePolish",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_SignField"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4896,
+   "vertices": 2676,
+   "geometry_sha256": "20668e41e82ad29cf5e267e38c294e063474bcc56d75379a85739d6ec1465827",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1837872048,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Trail sign for the survey line: a pale and a dark stone half with a brass line between them, a round head and a small desk with one blank writing field (42 x 27 cm). 2.4 m high. Turn it so that the pale half looks to the sun. Without words.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SignField: 2.97x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0491",
+   "family_id": "F491",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0491_ClinicHoursSign_Closed",
+   "asset_name": "Clinic opening-hours sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0491_ClinicHoursSign_Closed.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0491_ClinicHoursSign_Closed.png"
+   },
+   "dimensions_m": [
+    0.5645,
+    0.1,
+    1.0156
+   ],
+   "bounds_min_m": [
+    -0.2821,
+    -0.086,
+    -0.5471
+   ],
+   "bounds_max_m": [
+    0.2823,
+    0.014,
+    0.4685
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_SignPaintGreen",
+    "M_BM_KitchenTimber",
+    "M_BM_HarborCopperPatina",
+    "M_BM_BrassAged",
+    "M_BM_CandleWax",
+    "M_BM_StovePolish",
+    "M_BM_GlazedCream",
+    "M_BM_PaintRedClay",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 9940,
+   "vertices": 5238,
+   "geometry_sha256": "4fddaf6eb2d9cb7dff572fff0c750084411fb7f138235b17b66e6e68a74ac51f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 838913672,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wall sign for the clinic, 0.62 x 1.04 m: leaf mark, slate with five lines (one to five strokes, the rest left free for the hours) and a small hanging board. Raised letters: CLINIC and CLOSED.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0488",
+   "family_id": "F488",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0488_TownMapBoard_Empty",
+   "asset_name": "Town map board with replaceable insert",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0488_TownMapBoard_Empty.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0488_TownMapBoard_Empty.png"
+   },
+   "dimensions_m": [
+    1.8169,
+    1.2604,
+    2.4193
+   ],
+   "bounds_min_m": [
+    -0.9085,
+    -0.4209,
+    -0.053
+   ],
+   "bounds_max_m": [
+    0.9084,
+    0.8395,
+    2.3663
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the two posts' front at ground level; readers stand on the -Y side (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_BrassAged",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_LampGlass",
+    "M_BM_HarborCopperPatina",
+    "M_BM_LampGlow",
+    "M_BM_SignPaintBlue"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 13160,
+   "vertices": 6970,
+   "geometry_sha256": "424cd79f3db135ea9e634d83c74200b51799c32f2822bbe4096debcbec9c72e5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1550023804,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Map desk under a small shingled roof with a lamp, 1.8 m wide, 2.4 m high; the desk is tilted by 38 degrees and its middle stands at 1.02 m. Empty frame; the sheet is a separate mesh with the same origin.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0488",
+   "family_id": "F488",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0488_TownMapBoard_MapSheet",
+   "asset_name": "Town map board with replaceable insert",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0488_TownMapBoard_MapSheet.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0488_TownMapBoard_MapSheet.png"
+   },
+   "dimensions_m": [
+    1.11,
+    0.5836,
+    0.4575
+   ],
+   "bounds_min_m": [
+    -0.555,
+    -0.3543,
+    0.7944
+   ],
+   "bounds_max_m": [
+    0.555,
+    0.2293,
+    1.2519
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "same origin as ORRA-0488_TownMapBoard: put both at the same place",
+   "material_slots": [
+    "M_BM_MapSheet"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12,
+   "vertices": 8,
+   "geometry_sha256": "7b2f1600b782bde2419fe78c9da6b4bbbf1467584e2374d13565ac2e99076035",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2070208321,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Loose map sheet for the board, 1.11 x 0.74 m, UV 0 to 1, one material slot. The drawing is a made-up coast, not Bellmouth: swap the texture when the map is final.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.794 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0500",
+   "family_id": "F500",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0500_CivicFlag_Pole",
+   "asset_name": "Original civic flag and mounting pole",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0500_CivicFlag_Pole.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0500_CivicFlag_Pole.png"
+   },
+   "dimensions_m": [
+    1.48,
+    1.48,
+    7.4527
+   ],
+   "bounds_min_m": [
+    -0.74,
+    -0.74,
+    -0.1
+   ],
+   "bounds_max_m": [
+    0.74,
+    0.74,
+    7.3527
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the foot at ground level; the flag flies along +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_CandleWax",
+    "M_BM_BrassAged",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7808,
+   "vertices": 4148,
+   "geometry_sha256": "eb3bff9b5e85a0c84736ad1f7bc7a152954bdc63fd40eddafc09763c8de3c340",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 384497326,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Flagpole on a stepped stone foot, 7.35 m high, with cleat, rope and the civic mark in brass on top. Pole without flag. The flag's upper corner belongs at (0.075, -0.052, 6.72) m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.44x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0500",
+   "family_id": "F500",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0500_CivicFlag_Cloth",
+   "asset_name": "Original civic flag and mounting pole",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0500_CivicFlag_Cloth.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0500_CivicFlag_Cloth.png"
+   },
+   "dimensions_m": [
+    2.1,
+    0.0022,
+    1.4
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.0011,
+    -1.4
+   ],
+   "bounds_max_m": [
+    2.1,
+    0.0011,
+    0.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "upper corner at the pole; the cloth runs along +X and hangs down",
+   "material_slots": [
+    "M_BM_CivicFlag"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2920,
+   "vertices": 1462,
+   "geometry_sha256": "70fe5261385db0cedf31e55dd66893a2b50ccc36d9c5d4f54923cdecedf9beac",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite off for simulated cloth; LOD1 at half the grid",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1157217547,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The flag alone, flat, 2.1 x 1.4 m, 42 x 16 quads, for cloth simulation or a wind material. Pin the vertices at x = 0. No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0487",
+   "family_id": "F487",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0487_LaneNumberSign_Tile0",
+   "asset_name": "Residential lane number sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0487_LaneNumberSign_Tile0.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0487_LaneNumberSign_Tile0.png"
+   },
+   "dimensions_m": [
+    0.0943,
+    0.0178,
+    0.1503
+   ],
+   "bounds_min_m": [
+    -0.0472,
+    -0.0176,
+    -0.0751
+   ],
+   "bounds_max_m": [
+    0.0472,
+    0.0002,
+    0.0752
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back; fits the fields of ORRA-0487 at x = 0 and x = 0.100, y = -0.026",
+   "material_slots": [
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCeramic"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 904,
+   "vertices": 456,
+   "geometry_sha256": "ab824a603b213cbf5c61f8ba9eeea1d7b21607079d62ec0210e481c019a04c5c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 613392778,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Loose number tile with the digit 0, 9.4 x 15 cm, for lane signs, plot markers and berths. Scale it up for larger plates.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0487",
+   "family_id": "F487",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0487_LaneNumberSign_Tile1",
+   "asset_name": "Residential lane number sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0487_LaneNumberSign_Tile1.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0487_LaneNumberSign_Tile1.png"
+   },
+   "dimensions_m": [
+    0.094,
+    0.018,
+    0.15
+   ],
+   "bounds_min_m": [
+    -0.047,
+    -0.0179,
+    -0.075
+   ],
+   "bounds_max_m": [
+    0.047,
+    0.0001,
+    0.075
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back; fits the fields of ORRA-0487 at x = 0 and x = 0.100, y = -0.026",
+   "material_slots": [
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCeramic"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 708,
+   "vertices": 360,
+   "geometry_sha256": "85a290d0e93e8542dcf6c393d66f629a6e89d8e77c1e8986df0ffe09f2b39e61",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1401458972,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Loose number tile with the digit 1, 9.4 x 15 cm, for lane signs, plot markers and berths. Scale it up for larger plates.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0487",
+   "family_id": "F487",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0487_LaneNumberSign_Tile2",
+   "asset_name": "Residential lane number sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0487_LaneNumberSign_Tile2.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0487_LaneNumberSign_Tile2.png"
+   },
+   "dimensions_m": [
+    0.0941,
+    0.018,
+    0.1503
+   ],
+   "bounds_min_m": [
+    -0.0471,
+    -0.0179,
+    -0.0751
+   ],
+   "bounds_max_m": [
+    0.0471,
+    0.0002,
+    0.0752
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back; fits the fields of ORRA-0487 at x = 0 and x = 0.100, y = -0.026",
+   "material_slots": [
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCeramic"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 804,
+   "vertices": 408,
+   "geometry_sha256": "73aeac76e1fa082ba7e39569fcee9887b6933256168365bb51643f2e01f115bd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1250017446,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Loose number tile with the digit 2, 9.4 x 15 cm, for lane signs, plot markers and berths. Scale it up for larger plates.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0487",
+   "family_id": "F487",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0487_LaneNumberSign_Tile3",
+   "asset_name": "Residential lane number sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0487_LaneNumberSign_Tile3.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0487_LaneNumberSign_Tile3.png"
+   },
+   "dimensions_m": [
+    0.0942,
+    0.018,
+    0.1501
+   ],
+   "bounds_min_m": [
+    -0.0471,
+    -0.0179,
+    -0.0751
+   ],
+   "bounds_max_m": [
+    0.0471,
+    0.0001,
+    0.075
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back; fits the fields of ORRA-0487 at x = 0 and x = 0.100, y = -0.026",
+   "material_slots": [
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCeramic"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 932,
+   "vertices": 472,
+   "geometry_sha256": "c2c1b42bd70d0ba48238579e89e7d84b916669a8a96cf14a608e0ea12cca9bcd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1032253488,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Loose number tile with the digit 3, 9.4 x 15 cm, for lane signs, plot markers and berths. Scale it up for larger plates.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0487",
+   "family_id": "F487",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0487_LaneNumberSign_Tile4",
+   "asset_name": "Residential lane number sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0487_LaneNumberSign_Tile4.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0487_LaneNumberSign_Tile4.png"
+   },
+   "dimensions_m": [
+    0.0942,
+    0.0183,
+    0.1503
+   ],
+   "bounds_min_m": [
+    -0.0472,
+    -0.0181,
+    -0.0751
+   ],
+   "bounds_max_m": [
+    0.047,
+    0.0002,
+    0.0752
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back; fits the fields of ORRA-0487 at x = 0 and x = 0.100, y = -0.026",
+   "material_slots": [
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCeramic"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 800,
+   "vertices": 408,
+   "geometry_sha256": "d8ff36218f489b7968c0fd2d32dbe4d8e9210b87001dd321f5c2064d7cdb8765",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 602039699,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Loose number tile with the digit 4, 9.4 x 15 cm, for lane signs, plot markers and berths. Scale it up for larger plates.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0487",
+   "family_id": "F487",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0487_LaneNumberSign_Tile5",
+   "asset_name": "Residential lane number sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0487_LaneNumberSign_Tile5.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0487_LaneNumberSign_Tile5.png"
+   },
+   "dimensions_m": [
+    0.0942,
+    0.0184,
+    0.1503
+   ],
+   "bounds_min_m": [
+    -0.0472,
+    -0.0181,
+    -0.075
+   ],
+   "bounds_max_m": [
+    0.047,
+    0.0003,
+    0.0752
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back; fits the fields of ORRA-0487 at x = 0 and x = 0.100, y = -0.026",
+   "material_slots": [
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCeramic"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 944,
+   "vertices": 480,
+   "geometry_sha256": "48ac5077e7b2218ada576a3a8be460b43c988605a6facffb9ca0a53270a43f67",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1424315653,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Loose number tile with the digit 5, 9.4 x 15 cm, for lane signs, plot markers and berths. Scale it up for larger plates.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0487",
+   "family_id": "F487",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0487_LaneNumberSign_Tile6",
+   "asset_name": "Residential lane number sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0487_LaneNumberSign_Tile6.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0487_LaneNumberSign_Tile6.png"
+   },
+   "dimensions_m": [
+    0.0943,
+    0.0179,
+    0.1502
+   ],
+   "bounds_min_m": [
+    -0.0473,
+    -0.0176,
+    -0.075
+   ],
+   "bounds_max_m": [
+    0.0471,
+    0.0002,
+    0.0752
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back; fits the fields of ORRA-0487 at x = 0 and x = 0.100, y = -0.026",
+   "material_slots": [
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCeramic"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 936,
+   "vertices": 472,
+   "geometry_sha256": "56db08e5fd51f96cc272a1828d8829ba176dbe21b8334e40f7e4f526df402bb6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1307313343,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Loose number tile with the digit 6, 9.4 x 15 cm, for lane signs, plot markers and berths. Scale it up for larger plates.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0487",
+   "family_id": "F487",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0487_LaneNumberSign_Tile7",
+   "asset_name": "Residential lane number sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0487_LaneNumberSign_Tile7.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0487_LaneNumberSign_Tile7.png"
+   },
+   "dimensions_m": [
+    0.0943,
+    0.0181,
+    0.1504
+   ],
+   "bounds_min_m": [
+    -0.0472,
+    -0.0179,
+    -0.0752
+   ],
+   "bounds_max_m": [
+    0.0472,
+    0.0002,
+    0.0752
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back; fits the fields of ORRA-0487 at x = 0 and x = 0.100, y = -0.026",
+   "material_slots": [
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCeramic"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 708,
+   "vertices": 360,
+   "geometry_sha256": "3d6e9e1bc96fe016a900b28d0f6b07566775fe9ff2f4520492facc1f6c842de4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 988492841,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Loose number tile with the digit 7, 9.4 x 15 cm, for lane signs, plot markers and berths. Scale it up for larger plates.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0487",
+   "family_id": "F487",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0487_LaneNumberSign_Tile8",
+   "asset_name": "Residential lane number sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0487_LaneNumberSign_Tile8.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0487_LaneNumberSign_Tile8.png"
+   },
+   "dimensions_m": [
+    0.0942,
+    0.018,
+    0.1501
+   ],
+   "bounds_min_m": [
+    -0.0471,
+    -0.0179,
+    -0.075
+   ],
+   "bounds_max_m": [
+    0.0471,
+    0.0001,
+    0.0751
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back; fits the fields of ORRA-0487 at x = 0 and x = 0.100, y = -0.026",
+   "material_slots": [
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCeramic"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 1188,
+   "vertices": 600,
+   "geometry_sha256": "1ec9dc024662ce6d9f445b51a2ced09c6bbcfec1e5f7c6dc41dae04a94dc8e66",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 710158776,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Loose number tile with the digit 8, 9.4 x 15 cm, for lane signs, plot markers and berths. Scale it up for larger plates.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0487",
+   "family_id": "F487",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0487_LaneNumberSign_Tile9",
+   "asset_name": "Residential lane number sign",
+   "category": "Wayfinding and civic identity",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0487_LaneNumberSign_Tile9.fbx",
+    "blend": "source/Batch_016.blend",
+    "preview": "previews/ORRA-0487_LaneNumberSign_Tile9.png"
+   },
+   "dimensions_m": [
+    0.0943,
+    0.0178,
+    0.1501
+   ],
+   "bounds_min_m": [
+    -0.0471,
+    -0.0176,
+    -0.075
+   ],
+   "bounds_max_m": [
+    0.0471,
+    0.0001,
+    0.0751
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the back; fits the fields of ORRA-0487 at x = 0 and x = 0.100, y = -0.026",
+   "material_slots": [
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCeramic"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 936,
+   "vertices": 472,
+   "geometry_sha256": "24644cc07d7ebc45f31b835eddaa17968e7c3262b05af0c0704dbb6c84176753",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1565727022,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Loose number tile with the digit 9, 9.4 x 15 cm, for lane signs, plot markers and berths. Scale it up for larger plates.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ]
+}
