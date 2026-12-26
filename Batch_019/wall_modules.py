@@ -174,6 +174,7 @@ def bricks(ctx, L, zb, zt, n, seed, rects=(), rings=(), ks=4.5):
             r = np.random.default_rng(key_seed(seed, k, i % m)); a = (i - .5) * w; p = rect(a, a + w, z, z + ch); q = shave(p, rects)
             for c, ri, ro, a0, zs in rings:
                 if q is None: break
+                if np.hypot(*(p.mean(0) - c)) < ri and p[:, 1].mean() > zs - ch: q = None; break          # brick inside the opening
                 q = cut_ring(q, c, ri, ro, a0, .002)
             if q is None or poly_area(q) < 6e-4: continue
             zz = z + ch / 2; d = float(sstep(-.45, -1., zz)); br = r.random() < .05; off = r.uniform(-.0025, .0035) - (.004 if br else 0); C = dict(grime=.35 + .35 * d, wet=.12 + .42 * d); lo, hi = q.min(0), q.max(0)

@@ -542,7 +542,7 @@ def dried_fruit(seed):
 def lid(b, R, t, z, seed, c=(0, 0), R_=np.eye(3)):
     """Round board lid made of four planks with two battens; local, then turned by R_ and moved to (c, z)."""
     q = PBuf(); xs = np.linspace(-R, R, 5)
-    for x0, x1 in zip(xs[:-1], xs[1:]): u = np.linspace(x0 + .0012, x1 - .0012, 8); h = np.sqrt(np.clip(R * R - u * u, 0, None)); P = [(x, -k) for x, k in zip(u, h)] + [(x, k) for x, k in zip(u[::-1], h[::-1])]; P = [p for i, p in enumerate(P) if i == 0 or math.dist(p, P[i - 1]) > 1e-4]; P = P[:-1] if math.dist(P[0], P[-1]) < 1e-4 else P; prism(q, P, (A([0, 0, t]), X3), t, OILED, key_seed(seed, x0))
+    for x0, x1 in zip(xs[:-1], xs[1:]): u = np.linspace(x0 + .0012, x1 - .0012, 8); h = np.sqrt(np.clip(R * R - u * u, 0, None)); P = [(x, -k) for x, k in zip(u, h)] + [(x, k) for x, k in zip(u[::-1], h[::-1])]; P = [p for i, p in enumerate(P) if i == 0 or math.dist(p, P[i - 1]) > 1e-4]; P = P[:-1] if math.dist(P[0], P[-1]) < 1e-4 else P; prism(q, P, (A([0, 0, t]), X3), t, OILED, key_seed(seed, x0), uvang=np.pi / 2)
     [beam(q, (-R * .82, y, t + .008), (R * .82, y, t + .008), .040, .016, OILED, key_seed(seed, "b", y), **OK) for y in (-R * .45, R * .45)]; [beam(q, (x, -R * .20, t + .044), (x, R * .20, t + .044), .024, .018, OILED, key_seed(seed, "h", x), **OK) for x in (0,)]; [beam(q, (0, y, t), (0, y, t + .040), .022, .020, OILED, key_seed(seed, "g", y), up=X, **OK) for y in (-R * .15, R * .15)]
     return b.merge(q.xform(A(R_, float), A([c[0], c[1], z])))
 def scoop(b, p, R, seed, mat=OILED, L=.15, W=.036):

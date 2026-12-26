@@ -45,12 +45,12 @@ def tex_riverstone(out, n=1024):
 def tex_wetsand(out, n=2048):
     """Ripple crests run along U (parallel to the shore), about 7 cm apart, with forks and faded patches."""
     lo, mid, fine = fbm(n, 3, 3, 5, 161), fbm(n, 24, 24, 4, 162), fbm(n, 330, 330, 2, 163); v = np.arange(n, dtype=np.float32)[:, None] / n
-    ph = (v * 28 + fbm(n, 4, 3, 4, 164) * 2.6 + fbm(n, 9, 14, 3, 165) * .55); f = ph % 1; rip = np.where(f < .66, f / .66, (1 - f) / .34); rip = blur(sstep(0, 1, rip).astype(np.float32), 5); rip2 = rip * (.35 + .65 * sstep(-.45, .15, fbm(n, 4, 4, 3, 166)))
-    H = rip2 * 7.5 + lo * 5 + mid * .9 + fine * .35; ID = np.zeros((n, n), np.float32) - 1; Hp, ID = pebble_layer(n, 520, 2.5, 7, 167, H * n / 2000, ID, .4, .5); s = ID >= 0; H = np.where(s, Hp * 2000 / n, H)
-    rgb = ramp(np.clip(.42 + .30 * rip2 + .32 * lo + .16 * mid + .22 * fine, 0, 1), [(0, (.275, .235, .185)), (.4, (.405, .355, .285)), (.75, (.525, .47, .385)), (1, (.625, .57, .475))])
-    trough = sstep(.35, .0, rip2) * sstep(-.1, .4, fbm(n, 6, 6, 4, 168)); rgb = mix(rgb, col(.20, .175, .145), trough * .45)                      # dark organic fines settle in the troughs
+    ph = (v * 28 + fbm(n, 5, 3, 4, 164) * 1.7 + fbm(n, 11, 9, 3, 165) * .80); f = ph % 1; rip = np.where(f < .66, f / .66, (1 - f) / .34); rip = blur(sstep(0, 1, rip).astype(np.float32), 5); rip2 = rip * (.12 + .88 * sstep(-.30, .22, fbm(n, 7, 5, 4, 166)))
+    H = rip2 * 5.0 + lo * 5 + mid * 1.1 + fine * .45; ID = np.zeros((n, n), np.float32) - 1; Hp, ID = pebble_layer(n, 520, 2.5, 7, 167, H * n / 2000, ID, .4, .5); s = ID >= 0; H = np.where(s, Hp * 2000 / n, H)
+    rgb = ramp(np.clip(.52 + .07 * rip2 + .30 * lo + .20 * mid + .26 * fine, 0, 1), [(0, (.300, .270, .225)), (.4, (.420, .380, .320)), (.75, (.530, .485, .412)), (1, (.625, .580, .500))])
+    trough = sstep(.35, .0, rip2) * sstep(-.1, .4, fbm(n, 6, 6, 4, 168)); rgb = mix(rgb, col(.24, .215, .180), trough * .14)                      # dark organic fines settle in the troughs
     rgb = np.where(s[..., None], ramp(np.clip(ID, 0, 1), [(0, (.30, .30, .29)), (.5, (.52, .47, .40)), (.8, (.70, .66, .60)), (1, (.78, .74, .68))]), rgb)
-    finish(out, "WetSand", 2.0, rgb, H, .60 + .10 * lo + .10 * rip2 - .12 * trough, ao_k=.6)
+    finish(out, "WetSand", 2.0, rgb, H, .60 + .10 * lo + .10 * rip2 - .12 * trough, ao_k=.35)
 
 def tex_silt(out, n=1024):
     lo, mid, hi, fine = fbm(n, 3, 3, 6, 171), fbm(n, 12, 12, 6, 172, .58), fbm(n, 50, 50, 4, 173), fbm(n, 200, 200, 2, 174); F1, _, I = worley(n, 26, 175); hole = sstep(.16, .05, warp(F1, mid * .01, lo * .01)) * (I > .72)

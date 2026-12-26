@@ -31,8 +31,8 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0520_MarketHallNarrow | PASS | 76518 | 45 | 9.79 x 16.83 x 8.86 |  |
 | ORRA-1001_LimestoneWallWide | PASS | 59017 | 1 | 8.00 x 0.39 x 3.00 |  |
 | ORRA-1002_PlasterWallBays | WARN | 14766 | 2 | 8.00 x 0.39 x 3.00 | WARN `seam_x`: all 66 open seam vertices lie within 1 mm of the opposite edge; 33 of 203 capped seam vertices are more than 1 mm from the opposite edge (worst 30.1 mm): ends are closed, so a visible step, not a hole |
-| ORRA-1003_TimberFrameBand | WARN | 5196 | 1 | 8.00 x 0.28 x 3.00 | WARN `seam_x`: all 54 open seam vertices lie within 1 mm of the opposite edge; 8 of 16 capped seam vertices are more than 1 mm from the opposite edge (worst 47.0 mm): ends are closed, so a visible step, not a hole |
-| ORRA-1004_BrickFoundationArches | PASS | 22354 | 1 | 8.00 x 0.40 x 1.00 |  |
+| ORRA-1003_TimberFrameBand | WARN | 5198 | 1 | 8.00 x 0.28 x 3.00 | WARN `seam_x`: all 54 open seam vertices lie within 1 mm of the opposite edge; 8 of 16 capped seam vertices are more than 1 mm from the opposite edge (worst 47.0 mm): ends are closed, so a visible step, not a hole |
+| ORRA-1004_BrickFoundationArches | PASS | 19098 | 1 | 8.00 x 0.40 x 1.00 |  |
 | ORRA-1004_BrickFoundationArches_Curve4m | PASS | 25416 | 8 | 4.05 x 4.06 x 1.00 |  |
 | ORRA-1005_CurvedCornerBow | PASS | 29568 | 13 | 4.05 x 4.04 x 3.00 |  |
 | ORRA-1006_ChamferedCornerLarge | PASS | 30072 | 18 | 6.68 x 6.68 x 6.51 |  |

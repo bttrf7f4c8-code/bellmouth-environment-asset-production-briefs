@@ -612,10 +612,28 @@ def field(b, x0, x1, y0, y1, step, zfn, mat, cfn=None, uv_off=(0, 0), skirt=0., 
             uu = np.vstack([np.c_[s, top[:, 2]], np.c_[s, lo[:, 2]]]) / T; b.add(np.vstack([top, lo]), f, uu[f], np.vstack([C[e], C[e]]), mat)
     return b
 
+def cap_tris(p):
+    """Triangles of a flat outline: a fan for convex shapes, ear cutting (shortest cut first) when there is an inward corner."""
+    n = len(p); k = np.arange(1, n - 1); fan = np.stack([0 * k, k, k + 1], 1); x2 = lambda u, v: u[..., 0] * v[..., 1] - u[..., 1] * v[..., 0]; s = 1. if x2(p, np.roll(p, -1, 0)).sum() >= 0 else -1.
+    if n < 4 or (s * x2(p - np.roll(p, 1, 0), np.roll(p, -1, 0) - p)).min() > -1e-9: return fan
+    ix, out = list(range(n)), []
+    while len(ix) > 3:
+        best = None
+        for m in range(len(ix)):
+            i, j, l = ix[m - 1], ix[m], ix[(m + 1) % len(ix)]
+            if s * x2(p[j] - p[i], p[l] - p[j]) <= 1e-12: continue
+            q = p[[o for o in ix if o not in (i, j, l)]]; e = np.stack([s * x2(p[b_] - p[a_], q - p[a_]) for a_, b_ in ((i, j), (j, l), (l, i))])
+            if (e > -1e-12).all(0).any(): continue
+            d = float(np.hypot(*(p[l] - p[i])))
+            if best is None or d < best[0]: best = (d, m, (i, j, l))
+        if best is None: return fan
+        out.append(best[2]); del ix[best[1]]
+    return np.array(out + [tuple(ix)])
+
 def prism(b, poly, fr, depth, mat, seed=0, uvang=0., wet=0., moss=0., grime=.4, back=True, uv_off=None):
-    """Plain extruded convex polygon (sharp edges): cores, hidden backing, panes, cut boards. Front at w=0, body towards -w."""
+    """Plain extruded polygon (sharp edges, inward corners allowed): cores, hidden backing, panes, cut boards. Front at w=0, body towards -w."""
     p = np.asarray(poly, float); n = len(p); O, R = fr; T = TILE_M[mat]; rg = np.random.default_rng(seed); o = rg.random(2) if uv_off is None else np.asarray(uv_off, float); ca, sa = math.cos(uvang), math.sin(uvang); W = np.array([[ca, sa], [-sa, ca]]); c = np.array([wet, moss, grime, rg.random()])
-    cap = np.c_[p, np.zeros(n)]; k = np.arange(1, n - 1); f = np.stack([0 * k, k, k + 1], 1); u = (p @ W) / T + o; b.add(cap @ R.T + O, f, u[f], c, mat)
+    cap = np.c_[p, np.zeros(n)]; f = cap_tris(p); u = (p @ W) / T + o; b.add(cap @ R.T + O, f, u[f], c, mat)
     if back: b.add((cap - (0, 0, depth)) @ R.T + O, f[:, ::-1], u[f[:, ::-1]], c, mat)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.roll(p, -1, 0) - p, axis=1))]; i = np.arange(n); j = (i + 1) % n
     V = np.stack([np.c_[p, np.zeros(n)][i], np.c_[p, np.full(n, -depth)][i], np.c_[p, np.full(n, -depth)][j], np.c_[p, np.zeros(n)][j]], 1).reshape(-1, 3); f = np.arange(4 * n).reshape(-1, 4)

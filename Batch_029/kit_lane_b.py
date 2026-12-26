@@ -169,7 +169,7 @@ def join2_leaf(seed):
             for i in range(n):
                 P = A([d * 3 * h + nn * v + 0 for h, v in ((-1, e[i] + .0012), (1, e[i] + .0012), (1, e[i + 1] - .0012), (-1, e[i + 1] - .0012))]); P = P if poly_area(P) > 0 else P[::-1]
                 for nn_, dd in R4: P = clip_poly(P, nn_, dd)
-                if P is not None and poly_area(P) > 4e-4: prism(b, P, (f[0] - f[1][:, 2] * (.010 + .0012 * (i % 3)), f[1]), .012, m, s("hb", sg, p, i), uvang=sg * math.pi / 4, grime=.5)
+                if P is not None and poly_area(P) > 4e-4: prism(b, P, (f[0] - f[1][:, 2] * (.010 + .0012 * (i % 3)), f[1]), .012, m, s("hb", sg, p, i), uvang=-sg * math.pi / 4, grime=.5)
     for x in (-a + .16, a - .16):                           # hangers with rollers on the rail
         bx(b, FR, x - .022, x + .022, H - .26, 2.242, .0765, .0835, IRON, 5, "v", r=.002, grime=.6); [dbolt(b, W(x, z, .0835), (0, -1, 0), .009, 6) for z in (H - .21, H - .09)]; lathe(b, [(0, -.011), (.026, -.011), (.020, -.0065), (.020, .0065), (.026, .011), (0, .011)], (x, -.057, 2.216 + .050 + .0212), (0, 1, 0), 20, IRON, 7); rod(b, (x, -.044, 2.286), (x, -.090, 2.286), .008, IRON, 6, 8); bx(b, FR, x - .022, x + .022, 2.240, 2.310, .0765, .0835, IRON, 8, "v", r=.002)
     x = a - .055; bx(b, f, x - .022, x + .022, .90, 1.22, -.002, .004, IRON, 9, "v", r=.002); tube(b, [P3(f, x, 1.00, .0), P3(f, x, 1.00, .034), P3(f, x, 1.12, .034), P3(f, x, 1.12, .0)], .007, IRON, 8, 5); footed(b, .5, .45)

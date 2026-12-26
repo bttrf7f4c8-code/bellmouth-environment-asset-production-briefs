@@ -93,7 +93,7 @@ def _ware_leaf(seed, sg):
         for k in range(n):
             c0 = x0 + z0 + bw * s2 * k + .003; c1 = c0 + bw * s2 - .006; p = clip_poly(clip_poly(box_, np.array([1, 1]) / s2, c1 / s2), np.array([-1, -1]) / s2, -c0 / s2)
             if p is None or poly_area(p) < 2e-3: continue
-            p = p * (sg, 1); p = p if poly_area(p) > 0 else p[::-1]; prism(b, p, (O + R[:, 2] * (-.010 + r.uniform(-.002, .002)), R), .021, TIMBER, key_seed(seed, "d", q, k), math.radians(-45 * sg), grime=r.uniform(.3, .65))
+            p = p * (sg, 1); p = p if poly_area(p) > 0 else p[::-1]; prism(b, p, (O + R[:, 2] * (-.010 + r.uniform(-.002, .002)), R), .021, TIMBER, key_seed(seed, "d", q, k), math.radians(45 * sg), grime=r.uniform(.3, .65))
     for z in (.412, 1.292, 2.112): strap_hinge(b, f, 0, z, .74, .004, key_seed(seed, "h", z) % 999, .015, .060, sg, 5)
     if sg > 0: ring_pull(b, f, W - .058, 1.02, .004, 5, .055); lock_plate(b, f, W - .058, 1.30, .004, 6); tb(b, f, *u(W - .012, W + .034), .020, H - .002, .005, .022, TIMBER, key_seed(seed, "cov"), "v", checks=0, step=.5)      # cover strip over the joint
     else: ring_pull(b, f, -(W - .070), 1.02, .004, 5, .055)

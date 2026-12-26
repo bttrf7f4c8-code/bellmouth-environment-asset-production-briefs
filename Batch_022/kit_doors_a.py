@@ -56,7 +56,7 @@ def _iron_leaf(seed, sg, WD):
         for k in range(int((d.max() - d.min()) / bw) + 1):
             p = clip_poly(clip_poly(box_, n, d.min() + bw * (k + 1) - .0012), -n, -(d.min() + bw * k + .0012))
             if p is None or poly_area(p) < 4e-4: continue
-            r = np.random.default_rng(s("h", side, k)); prism(b, p, (f[0] + f[1][:, 2] * (-.0068 + r.uniform(-.0012, .0012)), f[1]), .026, P_DEEP if WD > 9 else TIMBER, s("h", side, k), math.radians(45 * sl), grime=r.uniform(.3, .6))
+            r = np.random.default_rng(s("h", side, k)); prism(b, p, (f[0] + f[1][:, 2] * (-.0068 + r.uniform(-.0012, .0012)), f[1]), .026, P_DEEP if WD > 9 else TIMBER, s("h", side, k), math.radians(-45 * sl), grime=r.uniform(.3, .6))
     plate(b, f, *u(e + aw + .010, WD - aw - .010), .105, .335, -.0035, .003, s("kick"), rv=None)      # kicking plate
     [rivets(b, [P3(f, x, z, -.0035) for x in np.linspace(*u(e + aw + .035, WD - aw - .035), 6 if WD > .7 else 3)], f[1][:, 2], .0075, 5) for z in (.125, .315)]
     for z in (.30, 1.09, 1.86): bx(b, f, *u(-.002, .150), z - .024, z + .024, .0002, .0052, GIRON, s("hi", z), r=.0015); lathe(b, [(.0085, -.027), (.0135, -.026), (.0135, .026), (.0085, .027)], (0, 0, z), n=10, mat=GIRON, seed=5, grime=.6); [bolt(b, P3(f, sg * x, z, .0052), f[1][:, 2], .0080, 6, GIRON) for x in (.050, .085, .125)]

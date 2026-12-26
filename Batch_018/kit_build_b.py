@@ -10,7 +10,7 @@ SW, NR = 1.0, 9; SR, SG = 1.5 / NR, 2.0 / NR
 def stair_flight(ctx, seed, x0=0., W_=SW, y0=0., z0=0., n=NR):
     b = ctx.b; s = lambda *k: key_seed(seed, *k); a, c = x0 + .004, x0 + W_ - .004; st = .052; L = lambda y: z0 + (y - y0) * .75
     for x in (a, c - st):                                  # closed strings between two plumb cuts, so that modules join flush
-        y1 = y0 + n * SG; prism(b, ccw([(y0 + .0008, L(y0) - .115), (y1 - .0008, L(y1) - .115), (y1 - .0008, L(y1) + .185), (y0 + .0008, L(y0) + .185)]), sf(x + st), st, TIMBER, s("st", x), math.atan2(3, 4), grime=.6)
+        y1 = y0 + n * SG; prism(b, ccw([(y0 + .0008, L(y0) - .115), (y1 - .0008, L(y1) - .115), (y1 - .0008, L(y1) + .185), (y0 + .0008, L(y0) + .185)]), sf(x + st), st, TIMBER, s("st", x), -math.atan2(3, 4), grime=.6)
         [peg(b, (x + (st + .0005 if x > x0 + .5 else -.0005), y0 + (k + .5) * SG, L(y0 + (k + .5) * SG) + .058), (1 if x > x0 + .5 else -1, 0, 0), s("pg", x, k), .011) for k in range(n)]
     for k in range(n):                                     # step k + 1; the last one is level with the floor above
         zt = z0 + (k + 1) * SR; T(b, a + st - .012, c - st + .012, zt - .044, zt, -(y0 + (k + 1) * SG + .010 if k < n - 1 else y0 + n * SG - .001), -(y0 + k * SG - .028), TIMBER, s("tr", k), "u", r=.009, wear=.009, checks=int(k % 3 == 0), shade=.45 + .1 * (k % 2))

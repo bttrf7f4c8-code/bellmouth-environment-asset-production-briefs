@@ -1,6 +1,6 @@
 # Manifest check: Batch_003
 
-**WARN**: 0 fail, 5 warn, 1 info across 37 assets and 123 files. 37 meshes compared for repeated geometry.
+**WARN**: 0 fail, 1 warn, 1 info across 37 assets and 126 files. 37 meshes compared for repeated geometry.
 
 Catalog progress: **20 of 3000 rows completed**, 0 made but not validated, 460 P1 rows not started.
 
@@ -19,8 +19,4 @@ Next P1 rows in catalog order: ORRA-0001 Rough limestone wall panel, ORRA-0002 W
 
 ## Findings
 
-- WARN `file_unlisted` Batch_003 / textures/T_BM_HarborEdgeMask_M.png: on disk but not referenced by the manifest
-- WARN `file_unlisted` Batch_003 / textures/T_BM_WaterFoam_M.png: on disk but not referenced by the manifest
-- WARN `file_unlisted` Batch_003 / textures/T_BM_WaterRipple_N.png: on disk but not referenced by the manifest
-- WARN `file_unlisted` Batch_003 / textures/T_BM_WaterfallStreaks_M.png: on disk but not referenced by the manifest
 - WARN `repeated_geometry` * / ORRA-0146_HarborWaterOpen: same mesh as Batch_003/ORRA-0146_HarborWaterEdge: ship a material or placement variant instead of a second mesh
