@@ -25,7 +25,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_005` | Town architecture: wall kit, houses, chapel, council hall, warehouse, tower, market hall | ORRA-0001 to 0020 |
 | `Batch_006` | Road integration set: pitchable 1 m sections, crossing adapters, kerb with drain, calm cobbles, light bridges and stairs | ORRA-1607, 1609, 1610, 1611, 2101, 2102, 2103, 2115 |
 | `Batch_007` | Trees, shrubs, hedge, grasses, flowers, ground cover | ORRA-0161 to 0200 |
-| `Batch_008` | Roofs, galleries, doors, windows (in production) | ORRA-0021 to 0060 |
+| `Batch_008` | Roofs, galleries, stairs, doors, windows | ORRA-0021 to 0060 |
 | `Batch_009` | Farms, gardens, lighting, street furniture | ORRA-0201 to 0220, 0261 to 0280 |
 | `Batch_010` | Water, energy and town utilities, kitchen and bakery | ORRA-0241 to 0260, 0281 to 0300 |
 | `Batch_011` | Bellmouth street fit set: measured uphill section, custom lengths, quay, taper stones | ORRA-0602, 0610, 1101, 1602, 2107, 2109, 2110, 2111 |

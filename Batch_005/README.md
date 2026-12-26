@@ -22,8 +22,9 @@ Staging only. Nothing here touches the live Orra project.
 ## ORRA-0007: what goes on top
 The shell ends at z = 3.0 with a board floor, levelled wall heads and an open stair hole. The footprint is 4 x 8 m.
 * **Roof straight on top:** the 4 m roof bays of Batch_008 (`ORRA-0021` clay gable, for example) are drawn for the same 4 x 8 m plan with their z = 0 on the
-  wall head. Place one at (0, 0, 3.0) with the same rotation as the house. The stair then leads into the attic. Batch_008 was still being built when this was
-  written: its own README has the last word, and the two have not been tried together yet.
+  wall head. Placed at (0, 0, 3.0) with the same rotation as the house it looks right, but under the clay roof the slope is **too low above the stair: a player
+  cannot get into the attic** (an earlier version of this text said the opposite; that was wrong). For a usable attic put `ORRA-0021_ClayGableRoof_AtticWall4x8` at
+  z = 3.0 and the roof with its gable ends at z = 3.75. The curved roof `ORRA-0026` has enough headroom without that ring. Tested in Batch_008 (`fit_test.py`).
 * **Upper floor first:** put a 4 m panel (`ORRA-0001`, `0002` or `0003`) at (0, 0, 3.0) as the front, and one at (4, 8, 3.0) turned 180 degrees as the back. The roof
   bay then goes to z = 6.0. The party walls are hidden by the neighbours; at the free end of a row, two panels are needed on that side. These panels have
   **no window openings**, so a real upper storey with windows is not part of this batch.
