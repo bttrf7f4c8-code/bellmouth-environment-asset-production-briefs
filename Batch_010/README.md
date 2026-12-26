@@ -44,7 +44,7 @@ Four companion meshes come with them: the pump lever, the gutter outlet and the 
 | ORRA-0253_WindHouse | primary | 3.04 x 2.81 x 6.12 | one-off | 33,056 | 3 | centre of the hut at ground level; the door is on -Y, the wind comes from +X |
 | ORRA-0254_SolarWaterFrame | primary | 1.23 x 2.25 x 1.78 | one-off | 4,952 | 2 | centre between the feet at ground level; the glass faces +X, towards the sun |
 | ORRA-0255_LampPostFluted | primary | 0.46 x 0.65 x 3.35 | one-off | 4,704 | 3 | centre of the base at ground level |
-| ORRA-0256_HoodedWallLantern | primary | 0.31 x 0.51 x 0.54 | one-off | 5,296 | 1 | wall plane at the height of the hood rim; the lamp faces -Y (Unreal: +Y) |
+| ORRA-0256_HoodedWallLantern | primary | 0.31 x 0.48 x 0.54 | one-off | 5,296 | 1 | wall plane at the height of the hood rim; the lamp faces -Y (Unreal: +Y) |
 | ORRA-0257_UtilityCabinet | primary | 1.26 x 0.64 x 1.83 | one-off | 10,148 | 1 | centre at ground level; the doors are on -Y (Unreal: +Y) |
 | ORRA-0258_SlattedWasteBin | primary | 0.63 x 0.62 x 1.22 | one-off | 9,580 | 1 | centre of the base at ground level |
 | ORRA-0259_StormDrainOutlet | primary | 2.71 x 2.75 x 1.84 | one-off | 18,876 | 9 | centre of the wall face at the apron floor; water leaves towards -Y (Unreal: +Y) |
@@ -61,7 +61,7 @@ Four companion meshes come with them: the pump lever, the gutter outlet and the 
 | ORRA-0286_KneadingBoard | primary | 0.72 x 0.5 x 0.13 | one-off | 4,064 | 2 | centre; it rests on the table at z = 0, the front lip hangs over the edge on -Y |
 | ORRA-0287_RollingPin | primary | 0.45 x 0.07 x 0.07 | one-off | 1,744 | 1 | centre of the resting line; the pin lies along X |
 | ORRA-0288_BreadLoafStack | primary | 0.6 x 0.43 x 0.24 | one-off | 13,180 | 3 | centre of the base at ground level |
-| ORRA-0289_CookwareWallRack | primary | 1.13 x 0.32 x 0.78 | one-off | 8,888 | 1 | wall plane at the height of the front rail; it faces -Y (Unreal: +Y) |
+| ORRA-0289_CookwareWallRack | primary | 1.13 x 0.3 x 0.78 | one-off | 8,888 | 1 | wall plane at the height of the front rail; it faces -Y (Unreal: +Y) |
 | ORRA-0290_CastPotLidded | primary | 0.34 x 0.28 x 0.25 | one-off | 4,880 | 2 | centre of the base at ground level |
 | ORRA-0291_CopperKettle | primary | 0.31 x 0.22 x 0.28 | one-off | 4,456 | 3 | centre of the bottom; the spout points to +X |
 | ORRA-0292_StoneMortar | primary | 0.28 x 0.24 x 0.23 | one-off | 2,696 | 1 | centre of the base at ground level |
@@ -183,3 +183,7 @@ Warnings:
 * The pipe kit has no T-piece and no wall bracket for vertical runs yet.
 * Loaves, roots and jars are fixed parts of their shelf or stack. Single loaves come with the food rows of the catalog.
 * `ORRA-0255` and `ORRA-0256` are close relatives of the lamps in Batch_009. They were drawn differently on purpose; the catalog asks for both.
+
+## Changes
+
+* 2026-12-26: the wall plates of ORRA-0256 (lantern) and ORRA-0289 (cookware rack) had stuck 3 cm and 1.2 cm into the wall. They now lie flat on y = 0. No other mesh changed.

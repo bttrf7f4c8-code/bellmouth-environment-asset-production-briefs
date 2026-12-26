@@ -7,3 +7,7 @@
 * The pipe kit has no T-piece and no wall bracket for vertical runs yet.
 * Loaves, roots and jars are fixed parts of their shelf or stack. Single loaves come with the food rows of the catalog.
 * `ORRA-0255` and `ORRA-0256` are close relatives of the lamps in Batch_009. They were drawn differently on purpose; the catalog asks for both.
+
+## Changes
+
+* 2026-12-26: the wall plates of ORRA-0256 (lantern) and ORRA-0289 (cookware rack) had stuck 3 cm and 1.2 cm into the wall. They now lie flat on y = 0. No other mesh changed.

@@ -21,7 +21,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0253_WindHouse | PASS | 33056 | 3 | 3.04 x 2.81 x 6.12 |  |
 | ORRA-0254_SolarWaterFrame | PASS | 4952 | 2 | 1.23 x 2.25 x 1.78 |  |
 | ORRA-0255_LampPostFluted | PASS | 4704 | 3 | 0.46 x 0.65 x 3.35 |  |
-| ORRA-0256_HoodedWallLantern | PASS | 5296 | 1 | 0.31 x 0.51 x 0.54 |  |
+| ORRA-0256_HoodedWallLantern | PASS | 5296 | 1 | 0.31 x 0.48 x 0.54 |  |
 | ORRA-0257_UtilityCabinet | PASS | 10148 | 1 | 1.26 x 0.64 x 1.83 |  |
 | ORRA-0258_SlattedWasteBin | PASS | 9580 | 1 | 0.63 x 0.62 x 1.22 |  |
 | ORRA-0259_StormDrainOutlet | WARN | 18876 | 9 | 2.71 x 2.75 x 1.84 | WARN `degenerate_triangles`: 16 of 18876 triangles have (near) zero area |
@@ -38,7 +38,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0286_KneadingBoard | WARN | 4064 | 2 | 0.72 x 0.50 x 0.13 | WARN `texel_density`: M_BM_CandleWax: 8.04x the density its 0.25 m tile implies |
 | ORRA-0287_RollingPin | PASS | 1744 | 1 | 0.45 x 0.07 x 0.07 |  |
 | ORRA-0288_BreadLoafStack | PASS | 13180 | 3 | 0.60 x 0.43 x 0.24 |  |
-| ORRA-0289_CookwareWallRack | PASS | 8888 | 1 | 1.13 x 0.32 x 0.78 |  |
+| ORRA-0289_CookwareWallRack | PASS | 8888 | 1 | 1.13 x 0.30 x 0.78 |  |
 | ORRA-0290_CastPotLidded | PASS | 4880 | 2 | 0.34 x 0.28 x 0.25 |  |
 | ORRA-0291_CopperKettle | PASS | 4456 | 3 | 0.31 x 0.22 x 0.28 |  |
 | ORRA-0292_StoneMortar | WARN | 2696 | 1 | 0.28 x 0.24 x 0.23 | WARN `uv_area`: 36 of 2696 triangles (1.34%) have no UV area |
