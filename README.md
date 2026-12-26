@@ -34,6 +34,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_014` | Containers, resources and inventory props | ORRA-0381 to 0400 |
 | `Batch_015` | Vehicles, boats, narrow-gauge station, trail shelter | ORRA-0401 to 0420 |
 | `Batch_016` | Tileable materials, decals and wayfinding signs | ORRA-0461 to 0500 |
+| `Batch_017` | Wildlife (static poses, no rigs) and lore ruins | ORRA-0421 to 0460 |
 
 ## Where to start
 

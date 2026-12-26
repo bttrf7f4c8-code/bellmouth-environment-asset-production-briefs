@@ -1,0 +1,11 @@
+## Known weak points
+
+* Nothing here has been seen in Unreal: scale, collision, materials and frame time are untested there.
+* **No animal is rigged or animated.** An animal that stands perfectly still is noticed after a few seconds. Use them far off, asleep or for a moment, until there is a rig.
+* The coat of the mammals is a painted surface with a few cards, not fur. Closer than about 2 m it looks smooth.
+* The large ruins are heavy (up to about 430,000 triangles) because every stone is a separate body. They are meant for Nanite. Without Nanite they need LODs before they can be used.
+* The broken window panes use the translucent glass of the kit: no Nanite on that part, and it costs overdraw.
+* Doors, gate leaf, signal arms, levers and the wind cup do not move.
+* The collision of the ruins follows walls, steps and floors. Loose stones, ivy, fallen sheets and glass have none.
+* Rubble and weeds are part of the meshes. When you place the same ruin twice, turn it and cover one side.
+* The figure and the cube in the previews are for scale only; they are not part of any file.
