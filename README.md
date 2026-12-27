@@ -72,6 +72,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_054` | Water and town utilities: roofed, coastal and repaired versions, 74 meshes | ORRA-1741 to 1760, ORRA-2241 to 2260, ORRA-2741 to 2760 |
 | `Batch_055` | Settlement construction kit: sloping-site, coastal and repaired pieces, 74 meshes | ORRA-1721 to 1740, ORRA-2221 to 2240, ORRA-2721 to 2740 |
 | `Batch_056` | Lighting and street furniture: sheltered, rain-exposed and repaired versions, 62 meshes | ORRA-1761 to 1780, ORRA-2261 to 2280, ORRA-2761 to 2780 |
+| `Batch_057` | Kitchen, bakery and dining: in use, washed and worn, 60 meshes | ORRA-1781 to 1800, ORRA-2281 to 2300, ORRA-2781 to 2800 |
 
 ## Where to start
 
