@@ -1,0 +1,5740 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_062",
+ "title": "Markets and food supplies, full, half sold and covered versions",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_AmberGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_AwningStriped",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_AwningStriped_BC.png",
+    "N": "textures/T_BM_AwningStriped_N.png",
+    "ORM": "textures/T_BM_AwningStriped_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BasaltSett",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BasaltSett_BC.png",
+    "N": "textures/T_BM_BasaltSett_N.png",
+    "ORM": "textures/T_BM_BasaltSett_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrassAged",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BrassAged_BC.png",
+    "N": "textures/T_BM_BrassAged_N.png",
+    "ORM": "textures/T_BM_BrassAged_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BreadCrumb",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BreadCrumb_BC.png",
+    "N": "textures/T_BM_BreadCrumb_N.png",
+    "ORM": "textures/T_BM_BreadCrumb_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BreadCrust",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BreadCrust_BC.png",
+    "N": "textures/T_BM_BreadCrust_N.png",
+    "ORM": "textures/T_BM_BreadCrust_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CandleWax",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 256,
+   "textures": {
+    "BC": "textures/T_BM_CandleWax_BC.png",
+    "N": "textures/T_BM_CandleWax_N.png",
+    "ORM": "textures/T_BM_CandleWax_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CheeseAtlas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CheeseAtlas_BC.png",
+    "N": "textures/T_BM_CheeseAtlas_N.png",
+    "ORM": "textures/T_BM_CheeseAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClothStriped",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ClothStriped_BC.png",
+    "N": "textures/T_BM_ClothStriped_N.png",
+    "ORM": "textures/T_BM_ClothStriped_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClothStripedYellow",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ClothStripedYellow_BC.png",
+    "N": "textures/T_BM_ClothStripedYellow_N.png",
+    "ORM": "textures/T_BM_ClothStripedYellow_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CrushedIce",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CrushedIce_BC.png",
+    "N": "textures/T_BM_CrushedIce_N.png",
+    "ORM": "textures/T_BM_CrushedIce_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FishSkins",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_FishSkins_BC.png",
+    "N": "textures/T_BM_FishSkins_N.png",
+    "ORM": "textures/T_BM_FishSkins_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FishSkins_Smoked",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_FishSkins_BC.png",
+    "N": "textures/T_BM_FishSkins_N.png",
+    "ORM": "textures/T_BM_FishSkins_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FlourHeap",
+   "kind": "surface",
+   "tile_size_m": 0.4,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_FlourHeap_BC.png",
+    "N": "textures/T_BM_FlourHeap_N.png",
+    "ORM": "textures/T_BM_FlourHeap_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FoliageAtlas",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoliageAtlas_BC.png",
+    "N": "textures/T_BM_FoliageAtlas_N.png",
+    "ORM": "textures/T_BM_FoliageAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FoodSkins",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_FoodSkins_BC.png",
+    "N": "textures/T_BM_FoodSkins_N.png",
+    "ORM": "textures/T_BM_FoodSkins_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCeramic_LeafGreen",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCeramic_BC.png",
+    "N": "textures/T_BM_GlazedCeramic_N.png",
+    "ORM": "textures/T_BM_GlazedCeramic_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCream",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCream_BC.png",
+    "N": "textures/T_BM_GlazedCream_N.png",
+    "ORM": "textures/T_BM_GlazedCream_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCream_SlateBlue",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCream_BC.png",
+    "N": "textures/T_BM_GlazedCream_N.png",
+    "ORM": "textures/T_BM_GlazedCream_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCream_White",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCream_BC.png",
+    "N": "textures/T_BM_GlazedCream_N.png",
+    "ORM": "textures/T_BM_GlazedCream_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GrainHeap",
+   "kind": "surface",
+   "tile_size_m": 0.2,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GrainHeap_BC.png",
+    "N": "textures/T_BM_GrainHeap_N.png",
+    "ORM": "textures/T_BM_GrainHeap_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GrainHeap_Dark",
+   "kind": "surface",
+   "tile_size_m": 0.2,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GrainHeap_BC.png",
+    "N": "textures/T_BM_GrainHeap_N.png",
+    "ORM": "textures/T_BM_GrainHeap_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GrainHeap_Green",
+   "kind": "surface",
+   "tile_size_m": 0.2,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GrainHeap_BC.png",
+    "N": "textures/T_BM_GrainHeap_N.png",
+    "ORM": "textures/T_BM_GrainHeap_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GrainHeap_Red",
+   "kind": "surface",
+   "tile_size_m": 0.2,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GrainHeap_BC.png",
+    "N": "textures/T_BM_GrainHeap_N.png",
+    "ORM": "textures/T_BM_GrainHeap_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GrainHeap_White",
+   "kind": "surface",
+   "tile_size_m": 0.2,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GrainHeap_BC.png",
+    "N": "textures/T_BM_GrainHeap_N.png",
+    "ORM": "textures/T_BM_GrainHeap_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HarborCopperPatina",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_HarborCopperPatina_BC.png",
+    "N": "textures/T_BM_HarborCopperPatina_N.png",
+    "ORM": "textures/T_BM_HarborCopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen_Black",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_KitchenCopper",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_KitchenCopper_BC.png",
+    "N": "textures/T_BM_KitchenCopper_N.png",
+    "ORM": "textures/T_BM_KitchenCopper_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_KitchenTimber",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_KitchenTimber_BC.png",
+    "N": "textures/T_BM_KitchenTimber_N.png",
+    "ORM": "textures/T_BM_KitchenTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LampGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LampGlow",
+   "kind": "emissive",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LeadSheet",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LeadSheet_BC.png",
+    "N": "textures/T_BM_LeadSheet_N.png",
+    "ORM": "textures/T_BM_LeadSheet_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LeatherTan",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LeatherTan_BC.png",
+    "N": "textures/T_BM_LeatherTan_N.png",
+    "ORM": "textures/T_BM_LeatherTan_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LeatherTan_Dark",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LeatherTan_BC.png",
+    "N": "textures/T_BM_LeatherTan_N.png",
+    "ORM": "textures/T_BM_LeatherTan_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LinenClay",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LinenClay_BC.png",
+    "N": "textures/T_BM_LinenClay_N.png",
+    "ORM": "textures/T_BM_LinenClay_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LinenOat",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LinenOat_BC.png",
+    "N": "textures/T_BM_LinenOat_N.png",
+    "ORM": "textures/T_BM_LinenOat_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LinenOat_Clay",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LinenOat_BC.png",
+    "N": "textures/T_BM_LinenOat_N.png",
+    "ORM": "textures/T_BM_LinenOat_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LinenOat_Ochre",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LinenOat_BC.png",
+    "N": "textures/T_BM_LinenOat_N.png",
+    "ORM": "textures/T_BM_LinenOat_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LinenOat_Sage",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LinenOat_BC.png",
+    "N": "textures/T_BM_LinenOat_N.png",
+    "ORM": "textures/T_BM_LinenOat_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LinenOat_Slate",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LinenOat_BC.png",
+    "N": "textures/T_BM_LinenOat_N.png",
+    "ORM": "textures/T_BM_LinenOat_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LinenOat_Washed",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LinenOat_BC.png",
+    "N": "textures/T_BM_LinenOat_N.png",
+    "ORM": "textures/T_BM_LinenOat_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LinenSprig",
+   "kind": "surface",
+   "tile_size_m": 0.6,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LinenSprig_BC.png",
+    "N": "textures/T_BM_LinenSprig_N.png",
+    "ORM": "textures/T_BM_LinenSprig_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Moss",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Moss_BC.png",
+    "N": "textures/T_BM_Moss_N.png",
+    "ORM": "textures/T_BM_Moss_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_NoticePaper",
+   "kind": "surface",
+   "tile_size_m": 0.6,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_NoticePaper_BC.png",
+    "N": "textures/T_BM_NoticePaper_N.png",
+    "ORM": "textures/T_BM_NoticePaper_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_NoticePaper_Buff",
+   "kind": "surface",
+   "tile_size_m": 0.6,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_NoticePaper_BC.png",
+    "N": "textures/T_BM_NoticePaper_N.png",
+    "ORM": "textures/T_BM_NoticePaper_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_NoticePaper_Rose",
+   "kind": "surface",
+   "tile_size_m": 0.6,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_NoticePaper_BC.png",
+    "N": "textures/T_BM_NoticePaper_N.png",
+    "ORM": "textures/T_BM_NoticePaper_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_NoticePaper_Sage",
+   "kind": "surface",
+   "tile_size_m": 0.6,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_NoticePaper_BC.png",
+    "N": "textures/T_BM_NoticePaper_N.png",
+    "ORM": "textures/T_BM_NoticePaper_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_OvenBrick_Sooted",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_OvenBrick_BC.png",
+    "N": "textures/T_BM_OvenBrick_N.png",
+    "ORM": "textures/T_BM_OvenBrick_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintBoneWhite",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintBoneWhite_BC.png",
+    "N": "textures/T_BM_PaintBoneWhite_N.png",
+    "ORM": "textures/T_BM_PaintBoneWhite_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintOchre",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintOchre_BC.png",
+    "N": "textures/T_BM_PaintOchre_N.png",
+    "ORM": "textures/T_BM_PaintOchre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintRedClay",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintRedClay_BC.png",
+    "N": "textures/T_BM_PaintRedClay_N.png",
+    "ORM": "textures/T_BM_PaintRedClay_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintSageGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintSageGreen_BC.png",
+    "N": "textures/T_BM_PaintSageGreen_N.png",
+    "ORM": "textures/T_BM_PaintSageGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintSlateBlue",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintSlateBlue_BC.png",
+    "N": "textures/T_BM_PaintSlateBlue_N.png",
+    "ORM": "textures/T_BM_PaintSlateBlue_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaneGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_PineRaw",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PineRaw_BC.png",
+    "N": "textures/T_BM_PineRaw_N.png",
+    "ORM": "textures/T_BM_PineRaw_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre_DyedBlue",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre_DyedOchre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre_DyedRed",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre_Tarred",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RushCord",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RushCord_BC.png",
+    "N": "textures/T_BM_RushCord_N.png",
+    "ORM": "textures/T_BM_RushCord_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SackJute",
+   "kind": "surface",
+   "tile_size_m": 0.4,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SackJute_BC.png",
+    "N": "textures/T_BM_SackJute_N.png",
+    "ORM": "textures/T_BM_SackJute_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailCanvas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailCanvas_Tarred",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailTanned",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailTanned_BC.png",
+    "N": "textures/T_BM_SailTanned_N.png",
+    "ORM": "textures/T_BM_SailTanned_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SoilTilled",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SoilTilled_BC.png",
+    "N": "textures/T_BM_SoilTilled_N.png",
+    "ORM": "textures/T_BM_SoilTilled_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SteelWorn",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_SteelWorn_BC.png",
+    "N": "textures/T_BM_SteelWorn_N.png",
+    "ORM": "textures/T_BM_SteelWorn_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_StovePolish",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_StovePolish_BC.png",
+    "N": "textures/T_BM_StovePolish_N.png",
+    "ORM": "textures/T_BM_StovePolish_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_StrawPacked",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_StrawPacked_BC.png",
+    "N": "textures/T_BM_StrawPacked_N.png",
+    "ORM": "textures/T_BM_StrawPacked_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Terracotta",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Terracotta_BC.png",
+    "N": "textures/T_BM_Terracotta_N.png",
+    "ORM": "textures/T_BM_Terracotta_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberVarnished",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_TimberVarnished_BC.png",
+    "N": "textures/T_BM_TimberVarnished_N.png",
+    "ORM": "textures/T_BM_TimberVarnished_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered_Charred",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered_Replaced",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered_Silver",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TrackBallast",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TrackBallast_BC.png",
+    "N": "textures/T_BM_TrackBallast_N.png",
+    "ORM": "textures/T_BM_TrackBallast_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WaterFilm",
+   "kind": "water",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_WaxedCanvas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_WaxedCanvas_BC.png",
+    "N": "textures/T_BM_WaxedCanvas_N.png",
+    "ORM": "textures/T_BM_WaxedCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WillowRod",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_WillowRod_BC.png",
+    "N": "textures/T_BM_WillowRod_N.png",
+    "ORM": "textures/T_BM_WillowRod_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WoolCheck",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_WoolCheck_BC.png",
+    "N": "textures/T_BM_WoolCheck_N.png",
+    "ORM": "textures/T_BM_WoolCheck_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-1861",
+   "family_id": "F361",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1861_CrossLegTray_FiveRows",
+   "asset_name": "Produce market display crate",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1861_CrossLegTray_FiveRows.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1861_CrossLegTray_FiveRows.png"
+   },
+   "dimensions_m": [
+    1.3606,
+    0.8059,
+    1.0037
+   ],
+   "bounds_min_m": [
+    -0.6804,
+    -0.4259,
+    -0.0122
+   ],
+   "bounds_max_m": [
+    0.6802,
+    0.38,
+    0.9916
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_PineRaw",
+    "M_BM_CastIron",
+    "M_BM_StrawPacked",
+    "M_BM_FoodSkins",
+    "M_BM_TimberWeathered",
+    "M_BM_StovePolish",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 42674,
+   "vertices": 22853,
+   "geometry_sha256": "e8aed365cac37a81ecb1ef7e787878af2af872bd2148b231c8b5abbeda98c2ab",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1167456249,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Sloping display tray on crossed legs, filled for the morning: tomatoes, pears, green apples, onions and plums laid out one by one in rows on straw, a chalk slate for each. A crate of ribbed squashes stands below. 1.36 x 0.80 m, front edge at 0.66 m, back edge at 0.98 m. Slates carry pictures and strokes, no letters.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FoodSkins: 2.61x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1862",
+   "family_id": "F362",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1862_FishStep_FourRoundBaskets",
+   "asset_name": "Stack of fish baskets",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1862_FishStep_FourRoundBaskets.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1862_FishStep_FourRoundBaskets.png"
+   },
+   "dimensions_m": [
+    1.3211,
+    1.1074,
+    0.9008
+   ],
+   "bounds_min_m": [
+    -0.6604,
+    -0.5908,
+    -0.0004
+   ],
+   "bounds_max_m": [
+    0.6607,
+    0.5166,
+    0.9005
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_WillowRod",
+    "M_BM_CrushedIce",
+    "M_BM_FishSkins",
+    "M_BM_Moss",
+    "M_BM_StovePolish",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintBoneWhite",
+    "M_BM_RopeFibre",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 59134,
+   "vertices": 31849,
+   "geometry_sha256": "464e993b8464eeed8fa7182b26cfcb0c6b99d00098627e735816276f6cbf02a1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 924962167,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fishmonger's step early in the morning: four round baskets tilted towards the buyers, filled with crushed ice, twenty-eight fish in three kinds and weed. The planks are wet, water has dripped on the ground. 1.32 x 1.11 m, steps at 0.34 and 0.64 m, 0.93 m high. The puddles use the project's still-water material. No real species is shown.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FishSkins: 4.14x the density its 1.0 m tile implies; M_BM_RopeFibre: 5.16x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1863",
+   "family_id": "F363",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1863_CounterScale_WeightBlock",
+   "asset_name": "Wooden weighing scale model",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1863_CounterScale_WeightBlock.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1863_CounterScale_WeightBlock.png"
+   },
+   "dimensions_m": [
+    0.6134,
+    0.3471,
+    0.3103
+   ],
+   "bounds_min_m": [
+    -0.3774,
+    -0.2011,
+    -0.0011
+   ],
+   "bounds_max_m": [
+    0.236,
+    0.146,
+    0.3093
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_BrassAged",
+    "M_BM_CastIron",
+    "M_BM_FoodSkins",
+    "M_BM_KitchenTimber",
+    "M_BM_WoolCheck"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15216,
+   "vertices": 7702,
+   "geometry_sha256": "c40aed82af19bc371c843bed371db326fb667423c5a668bbfc60311ef9a9c566",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 124045371,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Counter scale with the pans above the beam, so nothing hangs in the way: green cast foot with a brass line, pointer in a brass arch, a deep pan of potatoes against three brass weights. Five more weights stand in their block by size. 0.62 x 0.33 m with the block and the folded cloth, 0.35 m high. The pans do not move.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FoodSkins: 2.45x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1864",
+   "family_id": "F364",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1864_FruitCrown_RoundBasket",
+   "asset_name": "Market basket of fruit",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1864_FruitCrown_RoundBasket.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1864_FruitCrown_RoundBasket.png"
+   },
+   "dimensions_m": [
+    0.6265,
+    0.6265,
+    0.3367
+   ],
+   "bounds_min_m": [
+    -0.3133,
+    -0.3132,
+    -0.0047
+   ],
+   "bounds_max_m": [
+    0.3133,
+    0.3133,
+    0.3319
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table",
+   "material_slots": [
+    "M_BM_WillowRod",
+    "M_BM_WoolCheck",
+    "M_BM_FoodSkins",
+    "M_BM_TimberWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 33782,
+   "vertices": 17832,
+   "geometry_sha256": "b5d36c12ef817df69d4053b0877d649f2b16c951db793b19046a6171b4355a60",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1703818401,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Shallow round basket for the middle of a stall: apples, quinces, green apples, pears and figs built up in rings to a point, plums in the gaps, three bunches of dark berries over the rim, a checked cloth below. Willow, 0.61 m across, 0.33 m high. The fruit is one mesh with the basket.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FoodSkins: 2.67x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1865",
+   "family_id": "F365",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1865_BunchBasket_OnCrate",
+   "asset_name": "Market basket of root vegetables",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1865_BunchBasket_OnCrate.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1865_BunchBasket_OnCrate.png"
+   },
+   "dimensions_m": [
+    0.8078,
+    0.5902,
+    0.6008
+   ],
+   "bounds_min_m": [
+    -0.3952,
+    -0.2713,
+    -0.0004
+   ],
+   "bounds_max_m": [
+    0.4125,
+    0.3189,
+    0.6004
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_WillowRod",
+    "M_BM_StrawPacked",
+    "M_BM_RopeFibre",
+    "M_BM_FoliageAtlas",
+    "M_BM_FoodSkins",
+    "M_BM_StovePolish",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 39524,
+   "vertices": 25269,
+   "geometry_sha256": "6aaa9419e756e6e23e318d92b42241f5d86e8b2fd5e1a5be4ab3e08b326b42a8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 374912383,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low basket with two handles on an upturned crate: five bunches of carrots and three of beet with fresh leaves, tips to the front, ten small turnips beside them and a row of onions behind. 0.81 x 0.59 m, rim at 0.43 m, leaves up to 0.65 m. Slate with a carrot and five strokes.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 4.8x the density its 0.125 m tile implies; M_BM_FoodSkins: 2.67x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1866",
+   "family_id": "F366",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1866_PotterTree_RoundTable",
+   "asset_name": "Pottery vendor display",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1866_PotterTree_RoundTable.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1866_PotterTree_RoundTable.png"
+   },
+   "dimensions_m": [
+    1.237,
+    1.24,
+    1.8928
+   ],
+   "bounds_min_m": [
+    -0.6185,
+    -0.62,
+    -0.0028
+   ],
+   "bounds_max_m": [
+    0.6185,
+    0.62,
+    1.89
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_GlazedCeramic_LeafGreen",
+    "M_BM_GlazedCream",
+    "M_BM_Terracotta",
+    "M_BM_GlazedCream_SlateBlue"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 42218,
+   "vertices": 21809,
+   "geometry_sha256": "6b1c0b389d443b52ca82e95fb5859d3912ccedeee8b019c909fa6f5703f9c752",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 294242240,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Potter's tree: a turned post through a round table, eight jugs and thirteen mugs hang on its pegs by their handles, bowls, plates and crocks stand in a ring below, three big pots on the ground between the legs. Four glazes. Table 1.24 m across at 0.58 m, 1.89 m high. Made to be seen from all sides.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1867",
+   "family_id": "F367",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1867_ClothTrough_TenRolls",
+   "asset_name": "Textile vendor cloth pile",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1867_ClothTrough_TenRolls.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1867_ClothTrough_TenRolls.png"
+   },
+   "dimensions_m": [
+    1.448,
+    0.56,
+    1.3064
+   ],
+   "bounds_min_m": [
+    -0.724,
+    -0.3,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.724,
+    0.26,
+    1.3064
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_LinenClay",
+    "M_BM_LinenOat_Clay",
+    "M_BM_LinenOat_Ochre",
+    "M_BM_WoolCheck",
+    "M_BM_LinenOat_Sage",
+    "M_BM_LinenOat_Slate",
+    "M_BM_LinenSprig",
+    "M_BM_LinenOat",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 63576,
+   "vertices": 32160,
+   "geometry_sha256": "42e29d000b5036d1c7ce570aeb7ee3c4c1d03f9eeb65def24535fdd649038fac",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 757672290,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cloth dealer's trough: ten rolls stand upright behind a rail, ordered by colour, and lean a little backwards; on the bench in front three piles of folded lengths and a yard stick with brass marks. 1.48 x 0.58 m, bench at 0.40 m, rolls up to 1.30 m. Six cloth materials of the home sets.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1868",
+   "family_id": "F368",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1868_SlantFrame_FiveSacks",
+   "asset_name": "Dry goods sack stack",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1868_SlantFrame_FiveSacks.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1868_SlantFrame_FiveSacks.png"
+   },
+   "dimensions_m": [
+    1.6409,
+    0.9503,
+    0.8748
+   ],
+   "bounds_min_m": [
+    -0.8204,
+    -0.5457,
+    -0.0003
+   ],
+   "bounds_max_m": [
+    0.8204,
+    0.4045,
+    0.8746
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_SackJute",
+    "M_BM_GrainHeap_Green",
+    "M_BM_KitchenTimber",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite",
+    "M_BM_GrainHeap_Red",
+    "M_BM_GrainHeap_White",
+    "M_BM_GrainHeap",
+    "M_BM_KitchenCopper",
+    "M_BM_GrainHeap_Dark",
+    "M_BM_NoticePaper_Buff",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 21546,
+   "vertices": 11509,
+   "geometry_sha256": "6a2b6b3de942df361d9ec7051ddb02e1836a6600dd8ac4ae225ae45d67596077",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 428732799,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Dry goods in two sloping rows so that every buyer looks into the sacks: green peas, red lentils and white beans in front, wheat and dark beans behind, filled to a cone, a scoop in each and a slate with a picture on every sack. Corn measure and two filled paper bags at the ends. 1.64 x 0.92 m, 0.84 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1869",
+   "family_id": "F369",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1869_StepBench_SealedJars",
+   "asset_name": "Ceramic oil jar set",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1869_StepBench_SealedJars.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1869_StepBench_SealedJars.png"
+   },
+   "dimensions_m": [
+    1.4419,
+    0.7511,
+    1.095
+   ],
+   "bounds_min_m": [
+    -0.721,
+    -0.432,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.7209,
+    0.3191,
+    1.095
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_Terracotta",
+    "M_BM_CandleWax",
+    "M_BM_RopeFibre_DyedRed",
+    "M_BM_StrawPacked",
+    "M_BM_RopeFibre",
+    "M_BM_GlazedCream",
+    "M_BM_LinenOat",
+    "M_BM_SailCanvas",
+    "M_BM_GlazedCeramic_LeafGreen",
+    "M_BM_GlazedCream_SlateBlue",
+    "M_BM_KitchenCopper",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 34470,
+   "vertices": 19255,
+   "geometry_sha256": "93c72ace5e5b0a6b6c99b12e8d231ff6b2ea9b5dac74a77e26a367198ab806be",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1097512637,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Oil seller's bench at the start of the day: three tall jars in straw sleeves behind, three small ones in front, every mouth closed with wax or tied cloth, an upturned copper funnel and three copper measures ready. 1.44 x 0.74 m, steps at 0.20 and 0.46 m, 1.10 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.97x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1870",
+   "family_id": "F370",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1870_RopeLadder_FreshHerbs",
+   "asset_name": "Hanging dried herb bundles",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1870_RopeLadder_FreshHerbs.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1870_RopeLadder_FreshHerbs.png"
+   },
+   "dimensions_m": [
+    1.0202,
+    0.2728,
+    1.5618
+   ],
+   "bounds_min_m": [
+    -0.5101,
+    -0.139,
+    -1.5608
+   ],
+   "bounds_max_m": [
+    0.5101,
+    0.1338,
+    0.001
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "at the hook or beam it hangs from; everything is below it",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_KitchenTimber",
+    "M_BM_WillowRod",
+    "M_BM_FoliageAtlas",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 40613,
+   "vertices": 36377,
+   "geometry_sha256": "3f883618eabbc23b94d80120769cb219797c394d7d3e3c6f62a0dc6301028bee",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 959415897,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Rope ladder with three rungs, full of freshly cut herbs: seventeen bundles in three kinds, green, purple and broad-leaved, each on its own loop so that it can be taken off. 1.02 m wide, 1.54 m long, hangs from one hook; behind a counter 2.5 m is enough, over a walkway hang it at 3.7 m. No price is written, the slate shows a sprig and three strokes.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.79x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1871",
+   "family_id": "F371",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1871_FishWheel_BarrelTop",
+   "asset_name": "Bundles of cured fish model",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1871_FishWheel_BarrelTop.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1871_FishWheel_BarrelTop.png"
+   },
+   "dimensions_m": [
+    1.2455,
+    1.2364,
+    1.1412
+   ],
+   "bounds_min_m": [
+    -0.6246,
+    -0.6183,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.6209,
+    0.6181,
+    1.1412
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_PineRaw",
+    "M_BM_FishSkins",
+    "M_BM_RopeFibre",
+    "M_BM_FishSkins_Smoked",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 41226,
+   "vertices": 21535,
+   "geometry_sha256": "6e359e7ae66b0ac1f8f81ebd3cf376d57b674022a7d03e6d32d681f980fccb83",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 222627254,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "A barrel with a round board becomes the smoker's counter: fifty-four split fish laid like the spokes of a wheel in three rings, a standing bundle in the middle, eight small bundles on hooks round the edge. Board 1.12 m across at 0.69 m, 1.15 m high. No real species is shown. Smoked fish needs no ice, so the piece can stand anywhere under a roof.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.81x the density its 0.125 m tile implies; M_BM_FishSkins_Smoked: 4.13x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1872",
+   "family_id": "F372",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1872_ArchFrame_FruitCurtain",
+   "asset_name": "Hanging dried fruit strings",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1872_ArchFrame_FruitCurtain.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1872_ArchFrame_FruitCurtain.png"
+   },
+   "dimensions_m": [
+    1.0974,
+    0.481,
+    1.8424
+   ],
+   "bounds_min_m": [
+    -0.5485,
+    -0.2404,
+    -0.0006
+   ],
+   "bounds_max_m": [
+    0.5489,
+    0.2405,
+    1.8418
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_BrassAged",
+    "M_BM_RopeFibre",
+    "M_BM_FoodSkins",
+    "M_BM_GlazedCeramic_LeafGreen",
+    "M_BM_GlazedCream",
+    "M_BM_Terracotta",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 64348,
+   "vertices": 33470,
+   "geometry_sha256": "5def2fc0d9a060d945c2d0b4f81a83ddf52bf3dff2da1c3fddc39ef53ad1530e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 558196159,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wooden arch with eleven strings of dried fruit that hang like a curtain: apple rings, plums, apricots and figs, 0.74 to 0.84 m long, each on a loop over the rail. Three bowls of loose fruit on the shelf below. 1.10 x 0.48 m, 1.82 m high. The leaf in the arch is the brass mark used on the other sets, not a sign of a group.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 5.95x the density its 0.125 m tile implies; M_BM_FoodSkins: 3.68x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1873",
+   "family_id": "F373",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1873_FlourBarrel_RingShelf",
+   "asset_name": "Wooden flour barrel",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1873_FlourBarrel_RingShelf.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1873_FlourBarrel_RingShelf.png"
+   },
+   "dimensions_m": [
+    1.0,
+    1.2025,
+    1.1034
+   ],
+   "bounds_min_m": [
+    -0.5,
+    -0.6825,
+    -0.0004
+   ],
+   "bounds_max_m": [
+    0.5,
+    0.52,
+    1.103
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the barrel at ground level; the lid leans at -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_FlourHeap",
+    "M_BM_NoticePaper_Buff",
+    "M_BM_NoticePaper"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 23656,
+   "vertices": 12871,
+   "geometry_sha256": "39a166c3d7bc0262cfb57ba77652ee94bb4271879213e378fcf96bdc3648de69",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1518189005,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Flour barrel filled to a cone, with a ring shelf on iron brackets round its belly: twelve filled paper bags ready to hand out, all closed with a rolled top. Wooden scoop in the flour, the lid leans against the shelf. Shelf 1.04 m across at 0.50 m, 1.05 m high. The barrel stands on two skids and stays dry.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1874",
+   "family_id": "F374",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1874_BreadSteps_ThreeCrates",
+   "asset_name": "Crate with bread assortment",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1874_BreadSteps_ThreeCrates.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1874_BreadSteps_ThreeCrates.png"
+   },
+   "dimensions_m": [
+    0.8611,
+    1.1159,
+    1.1649
+   ],
+   "bounds_min_m": [
+    -0.4304,
+    -0.5659,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.4307,
+    0.55,
+    1.1649
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_PineRaw",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_WoolCheck",
+    "M_BM_LinenOat",
+    "M_BM_ClothStripedYellow",
+    "M_BM_BreadCrust",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 38328,
+   "vertices": 19480,
+   "geometry_sha256": "69518c9ead0d4847ed616d5d3454f0b2561705769f5bf2ee186557da7a55f88a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1682851808,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The first baking of the day in three low crates on a stepped stand: twenty-four small loaves on end like books in front, seven round loaves on edge in the middle, eleven long ones standing behind, every crate lined with another cloth. 0.86 x 1.11 m, long loaves up to 1.12 m. Forty-two loaves, each with its own shape.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1875",
+   "family_id": "F375",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1875_TwoFloorStand_WholeCheeses",
+   "asset_name": "Cheese wheel display model",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1875_TwoFloorStand_WholeCheeses.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1875_TwoFloorStand_WholeCheeses.png"
+   },
+   "dimensions_m": [
+    0.704,
+    0.704,
+    0.5538
+   ],
+   "bounds_min_m": [
+    -0.352,
+    -0.352,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.352,
+    0.352,
+    0.5538
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_RushCord",
+    "M_BM_NoticePaper",
+    "M_BM_CheeseAtlas",
+    "M_BM_FoliageAtlas",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 24353,
+   "vertices": 13478,
+   "geometry_sha256": "0bf8b3d0c4e47bddaa119d20d43af3ae23a63323557bddba330027bfaa6fef73",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 669106527,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Turned stand with two floors for the middle of a cheese counter: eight whole small cheeses in a ring on paper, above them a tower of three wheels on a rush mat, a green sprig on top. Nothing has been cut yet. 0.70 m across, 0.55 m high. Four little slates show a cheese and strokes.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1876",
+   "family_id": "F376",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1876_SlopingTill_CoinGrooves",
+   "asset_name": "Small merchant till box",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1876_SlopingTill_CoinGrooves.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1876_SlopingTill_CoinGrooves.png"
+   },
+   "dimensions_m": [
+    0.4201,
+    0.4428,
+    0.4783
+   ],
+   "bounds_min_m": [
+    -0.21,
+    -0.165,
+    -0.0001
+   ],
+   "bounds_max_m": [
+    0.2101,
+    0.2778,
+    0.4782
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the underside; the merchant sits at -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberVarnished",
+    "M_BM_KitchenTimber",
+    "M_BM_KitchenCopper",
+    "M_BM_BrassAged",
+    "M_BM_SteelWorn",
+    "M_BM_LeatherTan",
+    "M_BM_RopeFibre",
+    "M_BM_LinenOat_Clay",
+    "M_BM_NoticePaper_Buff",
+    "M_BM_NoticePaper_Sage",
+    "M_BM_NoticePaper_Rose",
+    "M_BM_LinenOat_Sage",
+    "M_BM_OvenBrick_Sooted"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22596,
+   "vertices": 11686,
+   "geometry_sha256": "ef66bf763776cac0e34efb1d8031fdf2a9946774cc96e5ab4eeabd8814bd4069",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1890582753,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Till box made ready for the day: a sloping board with eight grooves holds 152 coins on edge, sorted by metal and size, behind it nine rolls of coins in coloured paper and two purses. Lid open, lined with green cloth. 0.42 x 0.32 m, 0.15 m high, 0.47 m with the open lid. The coins show a plain ring, no portrait and no writing.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 5.15x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1877",
+   "family_id": "F377",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1877_SignPost_SixSawnSigns",
+   "asset_name": "Market price placard stand",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1877_SignPost_SixSawnSigns.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1877_SignPost_SixSawnSigns.png"
+   },
+   "dimensions_m": [
+    1.2014,
+    0.48,
+    2.4065
+   ],
+   "bounds_min_m": [
+    -0.6006,
+    -0.24,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.6008,
+    0.24,
+    2.4065
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_PaintSlateBlue",
+    "M_BM_PaintBoneWhite",
+    "M_BM_RopeFibre",
+    "M_BM_StovePolish",
+    "M_BM_PaintOchre",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_PaintSageGreen",
+    "M_BM_PaintRedClay"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15588,
+   "vertices": 8186,
+   "geometry_sha256": "e00196b2ab936239640655c91887e3a8494539099c1a5e2a0fbf019de206bf2e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1004613583,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Price post for the market: six signs sawn out in the shape of the goods, fish, loaf, jug, apple, cheese wheel and carrot, painted in five colours on both sides, below each a slate with strokes for the price. They hang on cords from three pairs of arms. Stone foot 0.48 m across, 1.20 m wide, 2.41 m high; the lowest signs hang at 0.7 m. Pictures only, no letters.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 4.96x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1878",
+   "family_id": "F378",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1878_FullTray_RainCloth",
+   "asset_name": "Rain-covered produce tray",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1878_FullTray_RainCloth.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1878_FullTray_RainCloth.png"
+   },
+   "dimensions_m": [
+    2.2087,
+    1.4709,
+    1.724
+   ],
+   "bounds_min_m": [
+    -1.1044,
+    -1.0706,
+    -0.104
+   ],
+   "bounds_max_m": [
+    1.1043,
+    0.4002,
+    1.62
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the table at ground level; the open side is -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_PineRaw",
+    "M_BM_FoliageAtlas",
+    "M_BM_FoodSkins",
+    "M_BM_TimberWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_SailCanvas",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 47236,
+   "vertices": 28298,
+   "geometry_sha256": "49ea3bbfd6eee7607bc2975c2159a7b1d22f5e628e2253f39b79e2af5bf7cb34",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1089779245,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Greengrocer's tray under a rain cloth on a showery morning: cabbages, salad heads and a heap of tomatoes in three compartments, two more crates below. The cloth falls from the back to the front so that the rain drips clear of the goods; two poles, cords and pegs hold it. Tray 1.60 x 0.84 m at 0.70 m, the cloth ends 1.27 m above the ground in front, so buyers stand outside. 1.62 m high; pegs reach 1.04 m in front of the middle.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FoodSkins: 2.69x the density its 1.0 m tile implies; M_BM_RopeFibre: 3.44x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1879",
+   "family_id": "F379",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1879_ClosedStall_BulgingCloth",
+   "asset_name": "Closed stall canvas cover",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1879_ClosedStall_BulgingCloth.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1879_ClosedStall_BulgingCloth.png"
+   },
+   "dimensions_m": [
+    2.2782,
+    1.1617,
+    0.9617
+   ],
+   "bounds_min_m": [
+    -1.1391,
+    -0.5809,
+    -0.0005
+   ],
+   "bounds_max_m": [
+    1.1391,
+    0.5809,
+    0.9612
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_PineRaw",
+    "M_BM_CastIron",
+    "M_BM_FoodSkins",
+    "M_BM_ClothStripedYellow",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 48614,
+   "vertices": 24919,
+   "geometry_sha256": "5f840b7fa28519543fd864826cea3c235fc0cb40b51b5be3d3e51a48ae17a125",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 3389482,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed stall that is still full: the yellow striped cloth bulges over heaps of goods, and below its hem stand crates of potatoes, squashes and onions. Two ropes across and one along hold it, with cast weights at the ends. The shapes under the cloth are closed; there is nothing on the table inside, so do not open it. 2.28 x 1.16 m with the ropes, 0.96 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.93x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1880",
+   "family_id": "F380",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1880_CartCanopy_HungGoods",
+   "asset_name": "Vendor handcart canopy",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1880_CartCanopy_HungGoods.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-1880_CartCanopy_HungGoods.png"
+   },
+   "dimensions_m": [
+    1.8011,
+    1.2643,
+    1.7441
+   ],
+   "bounds_min_m": [
+    -0.9004,
+    -0.6898,
+    -0.1603
+   ],
+   "bounds_max_m": [
+    0.9006,
+    0.5745,
+    1.5838
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "clamp_0",
+      "pos_m": [
+       -0.74,
+       -0.43,
+       -0.08
+      ],
+      "dir": [
+       0,
+       1.0,
+       0
+      ]
+     },
+     {
+      "name": "clamp_1",
+      "pos_m": [
+       -0.74,
+       0.43,
+       -0.08
+      ],
+      "dir": [
+       0,
+       -1.0,
+       0
+      ]
+     },
+     {
+      "name": "clamp_2",
+      "pos_m": [
+       0.74,
+       -0.43,
+       -0.08
+      ],
+      "dir": [
+       0,
+       1.0,
+       0
+      ]
+     },
+     {
+      "name": "clamp_3",
+      "pos_m": [
+       0.74,
+       0.43,
+       -0.08
+      ],
+      "dir": [
+       0,
+       -1.0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the cart bed at the height of the side rails' upper edge; the posts reach 0.16 m below it",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_ClothStripedYellow",
+    "M_BM_StrawPacked",
+    "M_BM_FoodSkins",
+    "M_BM_RopeFibre",
+    "M_BM_FoliageAtlas",
+    "M_BM_LampGlass",
+    "M_BM_LinenOat",
+    "M_BM_Terracotta",
+    "M_BM_GlazedCeramic_LeafGreen",
+    "M_BM_GlazedCream"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 48822,
+   "vertices": 26931,
+   "geometry_sha256": "9b1ddc68bf7de0d58d88a280e60cf5dd8649e2dee01aae0acafac616cd1b6ec4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1707450900,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Sloping yellow striped roof for the vendor's handcart ORRA-0401, high in front and low at the back, hung full of goods: three plaits of bulbs, three strings of peppers, two bundles of herbs, and a shelf with nine jars at the back. It clamps to the outside of the side rails like ORRA-0380 and needs a bed of 1.60 x 0.86 m with rails up to 5 cm thick. 1.80 x 1.25 m, roof 1.60 m above the rails in front.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FoodSkins: 4.48x the density its 1.0 m tile implies; M_BM_RopeFibre: 4.21x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2361",
+   "family_id": "F361",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2361_TippedCrate_FourEmpties",
+   "asset_name": "Produce market display crate",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2361_TippedCrate_FourEmpties.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2361_TippedCrate_FourEmpties.png"
+   },
+   "dimensions_m": [
+    0.8664,
+    0.5875,
+    0.9601
+   ],
+   "bounds_min_m": [
+    -0.3121,
+    -0.3358,
+    -0.0007
+   ],
+   "bounds_max_m": [
+    0.5543,
+    0.2517,
+    0.9594
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_PineRaw",
+    "M_BM_CastIron",
+    "M_BM_StrawPacked",
+    "M_BM_TimberWeathered",
+    "M_BM_FoodSkins",
+    "M_BM_StovePolish",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintBoneWhite",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 14758,
+   "vertices": 7866,
+   "geometry_sha256": "fe8c5d38e140cb8bf06da1a1b45a52877f495106248ee55c9ae1b47fcf828ac7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1630588617,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Late in the day: the last fourteen apples have been shaken to the front of a crate that is propped up on a block, three empties below it and a fourth stands on end beside them. One apple has rolled to the ground. 0.87 x 0.59 m, 0.96 m high. The crates are nailed boxes of 0.60 x 0.40 m and stack with the ones of the other batches of this family.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FoodSkins: 2.51x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2362",
+   "family_id": "F362",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2362_MeltedIceTub_ThreeFish",
+   "asset_name": "Stack of fish baskets",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2362_MeltedIceTub_ThreeFish.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2362_MeltedIceTub_ThreeFish.png"
+   },
+   "dimensions_m": [
+    1.3156,
+    0.8523,
+    0.4053
+   ],
+   "bounds_min_m": [
+    -0.3423,
+    -0.5127,
+    -0.0066
+   ],
+   "bounds_max_m": [
+    0.9733,
+    0.3396,
+    0.3987
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the tub at ground level; the baskets stand at +X",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_WaterFilm",
+    "M_BM_CrushedIce",
+    "M_BM_FishSkins",
+    "M_BM_Moss",
+    "M_BM_WillowRod",
+    "M_BM_LinenOat"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 49808,
+   "vertices": 26798,
+   "geometry_sha256": "0c3b31bbaa91f3b4c4be6acda64febed72782fffcf9b59cc835a40acd300e827",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 46859097,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "What is left at the fishmonger's in the evening: three fish and a few lumps of ice in a tub of cold water, a wooden scoop, a cloth over the rim. Four empty baskets are stacked upside down and drip. 1.32 x 0.84 m with the puddles, tub 0.68 m across, 0.40 m high with the scoop. Water and puddles use the project's still-water material.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FishSkins: 3.55x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2363",
+   "family_id": "F363",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2363_BalanceCase_PackedAway",
+   "asset_name": "Wooden weighing scale model",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2363_BalanceCase_PackedAway.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2363_BalanceCase_PackedAway.png"
+   },
+   "dimensions_m": [
+    0.7402,
+    0.3005,
+    0.3623
+   ],
+   "bounds_min_m": [
+    -0.4355,
+    -0.1468,
+    -0.0013
+   ],
+   "bounds_max_m": [
+    0.3046,
+    0.1537,
+    0.361
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the underside of the case; the merchant sits at -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_TimberVarnished",
+    "M_BM_LinenOat_Sage",
+    "M_BM_BrassAged",
+    "M_BM_OvenBrick_Sooted",
+    "M_BM_LeatherTan",
+    "M_BM_CastIron",
+    "M_BM_WoolCheck"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12814,
+   "vertices": 6521,
+   "geometry_sha256": "e935b39b09fa07e9d7f2684db3a4f262f2c52fd60eb7b5814a4f2959c0546bed",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 592816227,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The market is over and the scale goes home: beam, two brass pans, rolled chains, unscrewed stand and four weights lie in a lined case, the fifth weight still stands beside it, its place is empty. The lid is open. Case 0.46 x 0.27 m, 0.085 m high, 0.36 m with the open lid. It is the travelling version of the scales in this family, not the same parts as ORRA-1863.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2364",
+   "family_id": "F364",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2364_BasketOnSide_LastFruit",
+   "asset_name": "Market basket of fruit",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2364_BasketOnSide_LastFruit.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2364_BasketOnSide_LastFruit.png"
+   },
+   "dimensions_m": [
+    0.4588,
+    0.5704,
+    0.4316
+   ],
+   "bounds_min_m": [
+    -0.2256,
+    -0.3575,
+    -0.0113
+   ],
+   "bounds_max_m": [
+    0.2332,
+    0.2129,
+    0.4203
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table",
+   "material_slots": [
+    "M_BM_WillowRod",
+    "M_BM_WoolCheck",
+    "M_BM_FoodSkins",
+    "M_BM_TimberWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_BreadCrumb",
+    "M_BM_TimberWeathered_Charred",
+    "M_BM_SteelWorn",
+    "M_BM_BrassAged",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18366,
+   "vertices": 9796,
+   "geometry_sha256": "a76540020426356af80166ffe9ef5ff9efc5896922b7ab39f57ed6968b3de61e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 193620110,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fruit basket laid on its side to show that it is nearly empty: two apples and a quince in its mouth, a pear and an apple in front, a board with pieces to taste and a knife. The checked cloth has slipped. 0.46 x 0.57 m, 0.42 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FoodSkins: 2.52x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2365",
+   "family_id": "F365",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2365_WillowTrug_LastRoots",
+   "asset_name": "Market basket of root vegetables",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2365_WillowTrug_LastRoots.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2365_WillowTrug_LastRoots.png"
+   },
+   "dimensions_m": [
+    1.1113,
+    0.6301,
+    0.4018
+   ],
+   "bounds_min_m": [
+    -0.3492,
+    -0.43,
+    -0.0026
+   ],
+   "bounds_max_m": [
+    0.7621,
+    0.2,
+    0.3992
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_WillowRod",
+    "M_BM_RopeFibre",
+    "M_BM_CastIron",
+    "M_BM_SoilTilled",
+    "M_BM_FoodSkins",
+    "M_BM_FoliageAtlas",
+    "M_BM_BrassAged",
+    "M_BM_StrawPacked",
+    "M_BM_LinenOat_Washed",
+    "M_BM_SteelWorn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12874,
+   "vertices": 7541,
+   "geometry_sha256": "4be2db3278e6b570f8b8c0e59d0363a6e5cf30a564a76042268e294e074fc86f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1635535069,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Boat-shaped trug of willow boards at closing time: earth on its bottom, five potatoes, two carrots and a beet are all that is left. Cut leaves, a knife, a scrubbing brush and a damp cloth beside it. Trug 0.66 x 0.38 m, 0.40 m high with the handle, 1.11 x 0.63 m with everything.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 4.13x the density its 0.125 m tile implies; M_BM_FoodSkins: 2.29x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2366",
+   "family_id": "F366",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2366_PotCrate_StrawPacking",
+   "asset_name": "Pottery vendor display",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2366_PotCrate_StrawPacking.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2366_PotCrate_StrawPacking.png"
+   },
+   "dimensions_m": [
+    1.3216,
+    1.1871,
+    0.5333
+   ],
+   "bounds_min_m": [
+    -0.5215,
+    -0.7229,
+    -0.0052
+   ],
+   "bounds_max_m": [
+    0.8001,
+    0.4641,
+    0.5281
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_PineRaw",
+    "M_BM_RopeFibre",
+    "M_BM_StrawPacked",
+    "M_BM_GlazedCeramic_LeafGreen",
+    "M_BM_Terracotta",
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCream_SlateBlue",
+    "M_BM_LinenOat_Sage"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 23196,
+   "vertices": 13610,
+   "geometry_sha256": "72e2baed234253a614298378188b34884cec69c423928b504cc9bdd7f7d1f77b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 957402808,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The potter packs up: a crate on two battens, straw two thirds up, five pots already bedded in it, four bowls, a jug, a crock and one pot half wrapped in a cloth still wait on the ground. The lid leans behind the crate. Rope handles at both ends. Crate 0.92 x 0.54 m, 0.49 m high, 1.32 x 1.20 m with everything, 0.53 m to the edge of the leaning lid.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.88x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2367",
+   "family_id": "F367",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2367_MeasuringTable_ClothRunout",
+   "asset_name": "Textile vendor cloth pile",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2367_MeasuringTable_ClothRunout.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2367_MeasuringTable_ClothRunout.png"
+   },
+   "dimensions_m": [
+    1.6013,
+    1.0437,
+    0.9584
+   ],
+   "bounds_min_m": [
+    -0.8007,
+    -0.6639,
+    -0.0034
+   ],
+   "bounds_max_m": [
+    0.8006,
+    0.3798,
+    0.955
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_LinenOat_Clay",
+    "M_BM_TimberVarnished",
+    "M_BM_OvenBrick_Sooted",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LinenOat_Sage",
+    "M_BM_LinenOat_Ochre",
+    "M_BM_LinenSprig",
+    "M_BM_LinenOat",
+    "M_BM_LinenClay",
+    "M_BM_WoolCheck",
+    "M_BM_LinenOat_Slate"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 40066,
+   "vertices": 20401,
+   "geometry_sha256": "adf8d60f429e331dc45af83bf39e20033c57e3a2597745e5234d1f60ebdbd465",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1404226921,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "A length is being measured off: the red-clay cloth runs from its roll over the table and hangs down in front, a yard stick lies on it, shears and chalk are ready. Only a few pieces are left on the shelf and on the table, thread ends on the floor. 1.60 x 1.04 m with the thread ends on the floor, table 0.82 m high. The hanging cloth is a rigid mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2368",
+   "family_id": "F368",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2368_ThreeSacks_RolledLow",
+   "asset_name": "Dry goods sack stack",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2368_ThreeSacks_RolledLow.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2368_ThreeSacks_RolledLow.png"
+   },
+   "dimensions_m": [
+    1.801,
+    0.9219,
+    0.4896
+   ],
+   "bounds_min_m": [
+    -1.0943,
+    -0.6215,
+    -0.012
+   ],
+   "bounds_max_m": [
+    0.7066,
+    0.3004,
+    0.4776
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_SackJute",
+    "M_BM_GrainHeap",
+    "M_BM_GrainHeap_Red",
+    "M_BM_GrainHeap_White",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_StrawPacked",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 29492,
+   "vertices": 15393,
+   "geometry_sha256": "9c48318fedae4388a1fdc2f99993fbfa835ea974fac532fb87b1cc6078f64b79",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 702959762,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Three sacks at the end of the day, their rims rolled down as they were emptied: wheat, lentils and beans, each lower than the last. The corn measure has been laid down, spilled grain waits for brush and pan, four empty sacks are folded beside the platform. 1.80 x 0.92 m, 0.48 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2369",
+   "family_id": "F369",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2369_JarCradle_LastOil",
+   "asset_name": "Ceramic oil jar set",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2369_JarCradle_LastOil.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2369_JarCradle_LastOil.png"
+   },
+   "dimensions_m": [
+    1.1199,
+    1.0164,
+    0.8028
+   ],
+   "bounds_min_m": [
+    -0.552,
+    -0.304,
+    -0.0043
+   ],
+   "bounds_max_m": [
+    0.5679,
+    0.7125,
+    0.7986
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_Terracotta",
+    "M_BM_RopeFibre",
+    "M_BM_AmberGlass",
+    "M_BM_GlazedCeramic_LeafGreen",
+    "M_BM_KitchenCopper",
+    "M_BM_GlazedCream",
+    "M_BM_CandleWax",
+    "M_BM_GlazedCream_SlateBlue",
+    "M_BM_LinenOat_Washed"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 14304,
+   "vertices": 7344,
+   "geometry_sha256": "4c7f7e7546622a89820de1172af2818164c2bfceb845e9ee50dafa6b1f014bd1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1417046807,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The oil seller empties the jars before going home: one lies tied in a cradle and lets the last thread of oil run through a funnel into a bottle, one drains upside down in its frame over a copper dish, the third is corked again. Two filled bottles, a cloth. 1.12 x 1.02 m, 0.80 m high. The thread of oil is a separate part of the mesh with its own amber material; hide it when nobody is at work.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.01x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2370",
+   "family_id": "F370",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2370_HerbHorse_EmptyStrings",
+   "asset_name": "Hanging dried herb bundles",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2370_HerbHorse_EmptyStrings.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2370_HerbHorse_EmptyStrings.png"
+   },
+   "dimensions_m": [
+    1.092,
+    1.187,
+    1.4671
+   ],
+   "bounds_min_m": [
+    -0.546,
+    -0.8302,
+    -0.004
+   ],
+   "bounds_max_m": [
+    0.546,
+    0.3568,
+    1.4631
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_FoliageAtlas",
+    "M_BM_WillowRod",
+    "M_BM_LinenOat",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 26379,
+   "vertices": 19080,
+   "geometry_sha256": "b9a62e2a242944ed39eaddb2056056c9fd20edd73dc4c739fc739ff72784c5e5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1886348265,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Folding wooden horse for herbs at closing time: five bundles are left, empty strings hang where the others were. A sheet below has caught leaves and stalks, the trimmings lie in an oval basket, shears beside it. 1.09 m wide, 0.73 m deep between the feet, 1.46 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 4.8x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2371",
+   "family_id": "F371",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2371_ChoppingBlock_LastBundles",
+   "asset_name": "Bundles of cured fish model",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2371_ChoppingBlock_LastBundles.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2371_ChoppingBlock_LastBundles.png"
+   },
+   "dimensions_m": [
+    1.2805,
+    0.898,
+    1.4449
+   ],
+   "bounds_min_m": [
+    -0.6402,
+    -0.4676,
+    -0.0047
+   ],
+   "bounds_max_m": [
+    0.6402,
+    0.4304,
+    1.4402
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_FishSkins_Smoked",
+    "M_BM_KitchenTimber",
+    "M_BM_FishSkins",
+    "M_BM_SteelWorn",
+    "M_BM_BrassAged",
+    "M_BM_NoticePaper_Buff",
+    "M_BM_NoticePaper"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 13102,
+   "vertices": 6963,
+   "geometry_sha256": "3f44e9b915105611a381261c1d69bd8009708fc174c7d0c16bebd085898c7de1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 436437232,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The smoker's stall in the evening: three bundles are left on a rail with eight hooks. A fish has been cut on the round chopping block, one portion is wrapped and tied, paper and string lie ready, a small tub takes the tails. 1.28 x 0.90 m, 1.44 m high, block 0.58 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.62x the density its 0.125 m tile implies; M_BM_FishSkins_Smoked: 3.41x the density its 1.0 m tile implies; M_BM_FishSkins: 2.08x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2372",
+   "family_id": "F372",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2372_StringStand_CutLengths",
+   "asset_name": "Hanging dried fruit strings",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2372_StringStand_CutLengths.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2372_StringStand_CutLengths.png"
+   },
+   "dimensions_m": [
+    0.6671,
+    0.6293,
+    0.667
+   ],
+   "bounds_min_m": [
+    -0.2805,
+    -0.4143,
+    -0.003
+   ],
+   "bounds_max_m": [
+    0.3866,
+    0.215,
+    0.664
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_RopeFibre",
+    "M_BM_FoodSkins",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_NoticePaper_Buff",
+    "M_BM_NoticePaper"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 13938,
+   "vertices": 7439,
+   "geometry_sha256": "42a9e3416476f3598465d34388a504cad9cace5d341c8eef37219aebd40b51d5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1555834614,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Turned stand on the counter with five fruit strings at the end of the day: customers bought by the length, three have been cut short and end in a bare cord. Loose plums, apricots and figs in a divided tray, shears, a stack of paper cones. 0.63 x 0.43 m, 0.66 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 5.95x the density its 0.125 m tile implies; M_BM_FoodSkins: 3.59x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2373",
+   "family_id": "F373",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2373_TiltedBarrel_LastFlour",
+   "asset_name": "Wooden flour barrel",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2373_TiltedBarrel_LastFlour.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2373_TiltedBarrel_LastFlour.png"
+   },
+   "dimensions_m": [
+    1.3748,
+    0.9967,
+    0.8483
+   ],
+   "bounds_min_m": [
+    -0.6423,
+    -0.5365,
+    -0.0003
+   ],
+   "bounds_max_m": [
+    0.7325,
+    0.4602,
+    0.8479
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_FlourHeap",
+    "M_BM_TimberWeathered",
+    "M_BM_NoticePaper",
+    "M_BM_NoticePaper_Buff",
+    "M_BM_LinenOat_Washed"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15348,
+   "vertices": 8236,
+   "geometry_sha256": "0b9df3b8cb61b621e32da2796ec521e4ad2ef823e8a86450424a97eb830cb6a7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 718582886,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The flour barrel is nearly empty and has been laid forward on a cradle so that the scoop still reaches the rest. The lid lies on the ground, a sieve and three filled bags stand by, flour dust on the paving. 1.37 x 1.00 m, 0.85 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2374",
+   "family_id": "F374",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2374_BreadTray_CrumbsAndRest",
+   "asset_name": "Crate with bread assortment",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2374_BreadTray_CrumbsAndRest.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2374_BreadTray_CrumbsAndRest.png"
+   },
+   "dimensions_m": [
+    0.7904,
+    0.8308,
+    0.1786
+   ],
+   "bounds_min_m": [
+    -0.42,
+    -0.2368,
+    -0.0025
+   ],
+   "bounds_max_m": [
+    0.3704,
+    0.594,
+    0.1761
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_ClothStripedYellow",
+    "M_BM_BreadCrust",
+    "M_BM_BreadCrumb",
+    "M_BM_SteelWorn",
+    "M_BM_BrassAged",
+    "M_BM_WillowRod",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite",
+    "M_BM_NoticePaper_Buff"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 33046,
+   "vertices": 17899,
+   "geometry_sha256": "f773babc6f7abbe759a18f11719dd7ff0010fabe5b6553603cd41760c6848114",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1333120550,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bread tray in the late afternoon: a round loaf, a long one and a cut loaf with four slices are left among the crumbs on a yellow striped cloth, with a bread knife. Two empty baskets and two bags put by for someone behind it. 0.80 x 0.81 m, 0.17 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2375",
+   "family_id": "F375",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2375_CheeseBoard_CutWheels",
+   "asset_name": "Cheese wheel display model",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2375_CheeseBoard_CutWheels.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2375_CheeseBoard_CutWheels.png"
+   },
+   "dimensions_m": [
+    0.73,
+    0.6934,
+    0.1076
+   ],
+   "bounds_min_m": [
+    -0.36,
+    -0.2058,
+    -0.0015
+   ],
+   "bounds_max_m": [
+    0.37,
+    0.4876,
+    0.1061
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CheeseAtlas",
+    "M_BM_NoticePaper",
+    "M_BM_CandleWax",
+    "M_BM_SteelWorn",
+    "M_BM_BrassAged",
+    "M_BM_LinenOat_Washed",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18684,
+   "vertices": 10130,
+   "geometry_sha256": "dc8fd11e2a50da855858c95be1de9f846cc569c5ba908c8f861d8bc7d412f2f3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1012749528,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cheese board at the end of the market: a red waxed wheel with less than half left, a washed one down to a wedge, two pieces cut off, rinds on paper, a cutting wire and a knife. Behind the board a last piece, and a whole wheel under a damp cloth. 0.73 x 0.69 m, 0.11 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2376",
+   "family_id": "F376",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2376_CountingBoard_EmptiedTill",
+   "asset_name": "Small merchant till box",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2376_CountingBoard_EmptiedTill.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2376_CountingBoard_EmptiedTill.png"
+   },
+   "dimensions_m": [
+    0.6813,
+    0.6467,
+    0.2811
+   ],
+   "bounds_min_m": [
+    -0.336,
+    -0.2285,
+    -0.0016
+   ],
+   "bounds_max_m": [
+    0.3453,
+    0.4182,
+    0.2795
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_BrassAged",
+    "M_BM_KitchenCopper",
+    "M_BM_SteelWorn",
+    "M_BM_TimberVarnished",
+    "M_BM_LinenOat_Sage",
+    "M_BM_LeatherTan",
+    "M_BM_RopeFibre",
+    "M_BM_LeatherTan_Dark",
+    "M_BM_NoticePaper",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_OvenBrick_Sooted",
+    "M_BM_CandleWax",
+    "M_BM_TimberWeathered_Charred",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 21702,
+   "vertices": 11499,
+   "geometry_sha256": "ec5a32c1500885947be8f45151b281c7418073f9262ba7730e16bf3cae88325f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 190015540,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Counting the day's money: the box stands empty except for one purse, its tray lies beside it. On a counting board with a spout 113 coins are stacked in tens, 17 more wait to be sorted. An open account book holds strokes only, no figures. Candle and pencil. The coins show a plain ring, no portrait and no writing. 0.68 x 0.65 m, 0.28 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 5.15x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2377",
+   "family_id": "F377",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2377_SlateRack_WipedSlates",
+   "asset_name": "Market price placard stand",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2377_SlateRack_WipedSlates.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2377_SlateRack_WipedSlates.png"
+   },
+   "dimensions_m": [
+    0.8722,
+    0.6476,
+    0.3332
+   ],
+   "bounds_min_m": [
+    -0.4302,
+    -0.532,
+    -0.001
+   ],
+   "bounds_max_m": [
+    0.442,
+    0.1156,
+    0.3323
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite",
+    "M_BM_LinenOat_Washed",
+    "M_BM_GlazedCream_White",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15688,
+   "vertices": 8054,
+   "geometry_sha256": "5dc0d29be49bc8ff77ec064c9a4a23b4cda874e61938a40fdb38b83ca18b3395",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 985332889,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Price slates at closing time: five are clean and stand in a rack for nine, one lies flat and is half wiped with a damp cloth, one still shows a pear and its strokes. Bowl of water, chalk box. Pictures and strokes only, no letters or figures.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 120 of 15688 triangles (0.76%) have no UV area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2378",
+   "family_id": "F378",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2378_WoundCover_LastCabbages",
+   "asset_name": "Rain-covered produce tray",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2378_WoundCover_LastCabbages.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2378_WoundCover_LastCabbages.png"
+   },
+   "dimensions_m": [
+    1.5774,
+    1.3228,
+    0.8558
+   ],
+   "bounds_min_m": [
+    -0.7205,
+    -0.7028,
+    -0.0064
+   ],
+   "bounds_max_m": [
+    0.8569,
+    0.62,
+    0.8494
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the tray at ground level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_WaxedCanvas",
+    "M_BM_KitchenTimber",
+    "M_BM_RopeFibre",
+    "M_BM_FoliageAtlas",
+    "M_BM_FoodSkins",
+    "M_BM_SoilTilled",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite",
+    "M_BM_PineRaw",
+    "M_BM_CastIron",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 20056,
+   "vertices": 11530,
+   "geometry_sha256": "98a0c1580d70c492cf8c22c56aa7c0e3f0bf9dfa4833b4df03c6ce881bf32243",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1045335104,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The shower is over and most is sold: the waxed cover has been wound back on its pole and still shields a third of the tray. Four cabbages, six beets, loose leaves and earth are left, a crate with one more head below, a tub has caught the drips.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.96x the density its 0.125 m tile implies; M_BM_FoodSkins: 2.04x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2379",
+   "family_id": "F379",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2379_HalfShutStall_LacedSide",
+   "asset_name": "Closed stall canvas cover",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2379_HalfShutStall_LacedSide.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2379_HalfShutStall_LacedSide.png"
+   },
+   "dimensions_m": [
+    2.4406,
+    1.4382,
+    2.256
+   ],
+   "bounds_min_m": [
+    -1.2202,
+    -0.7679,
+    -0.0008
+   ],
+   "bounds_max_m": [
+    1.2204,
+    0.6703,
+    2.2551
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the stall at ground level; the open side is -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_AwningStriped",
+    "M_BM_SailCanvas",
+    "M_BM_RopeFibre",
+    "M_BM_ClothStripedYellow",
+    "M_BM_ClothStriped",
+    "M_BM_LinenOat",
+    "M_BM_PineRaw",
+    "M_BM_TimberWeathered",
+    "M_BM_NoticePaper"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 59262,
+   "vertices": 30239,
+   "geometry_sha256": "a0d4fa862946e6232b9bb3a9a9e9396335bf2ec06a4aa089d7661d7c7560a502",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1299316155,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Market stall while it is being closed: back and right side curtains are down, the right one is laced to the front post, the front curtain hangs half way in two cords and the left side is still open. Table cleared: folded cloths, two crates, a rope. The cloths are rigid meshes and have no collision of their own.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.16x the density its 0.125 m tile implies; M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2380",
+   "family_id": "F380",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2380_SlidingCanopy_PushedBack",
+   "asset_name": "Vendor handcart canopy",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2380_SlidingCanopy_PushedBack.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2380_SlidingCanopy_PushedBack.png"
+   },
+   "dimensions_m": [
+    1.7422,
+    1.0446,
+    1.6237
+   ],
+   "bounds_min_m": [
+    -0.8711,
+    -0.5373,
+    -0.1601
+   ],
+   "bounds_max_m": [
+    0.8711,
+    0.5073,
+    1.4636
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "clamp_0",
+      "pos_m": [
+       -0.74,
+       -0.43,
+       -0.08
+      ],
+      "dir": [
+       0,
+       1.0,
+       0
+      ]
+     },
+     {
+      "name": "clamp_1",
+      "pos_m": [
+       -0.74,
+       0.43,
+       -0.08
+      ],
+      "dir": [
+       0,
+       -1.0,
+       0
+      ]
+     },
+     {
+      "name": "clamp_2",
+      "pos_m": [
+       0.74,
+       -0.43,
+       -0.08
+      ],
+      "dir": [
+       0,
+       1.0,
+       0
+      ]
+     },
+     {
+      "name": "clamp_3",
+      "pos_m": [
+       0.74,
+       0.43,
+       -0.08
+      ],
+      "dir": [
+       0,
+       -1.0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the cart bed at the height of the side rails' upper edge; the posts reach 0.16 m below it",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_ClothStripedYellow",
+    "M_BM_RopeFibre",
+    "M_BM_StrawPacked",
+    "M_BM_FoodSkins",
+    "M_BM_GlazedCeramic_LeafGreen",
+    "M_BM_LinenOat",
+    "M_BM_LampGlass",
+    "M_BM_WoolCheck"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 50960,
+   "vertices": 26272,
+   "geometry_sha256": "36a8f9e4fa998f73b4f8befa56ae3c1db2ab0b06ca4e9266c0ca18bf0ab600c9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1063090597,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Canopy of a vendor's handcart pushed together at the end of the day: nine cross bars slide with brass rings on two iron rods, the yellow striped cloth hangs between them in eight folds. Nine hooks, on two of them the last plait and a few peppers; two jars and folded cloths on the shelf. Clamps to the side rails of the handcart ORRA-0401 like ORRA-0380.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.71x the density its 0.125 m tile implies; M_BM_FoodSkins: 4.3x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2861",
+   "family_id": "F361",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2861_PropLidCrate_MoneyTin",
+   "asset_name": "Produce market display crate",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2861_PropLidCrate_MoneyTin.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2861_PropLidCrate_MoneyTin.png"
+   },
+   "dimensions_m": [
+    0.982,
+    0.8631,
+    0.826
+   ],
+   "bounds_min_m": [
+    -0.4705,
+    -0.2968,
+    -0.0025
+   ],
+   "bounds_max_m": [
+    0.5115,
+    0.5663,
+    0.8235
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_StrawPacked",
+    "M_BM_FoodSkins",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintSageGreen",
+    "M_BM_OvenBrick_Sooted",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 19794,
+   "vertices": 10632,
+   "geometry_sha256": "a374bab27c75043aeade448be32485b0ae64503cc6df2907ef916de5581e2a58",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 566247271,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wayside crate for a wet day, nobody has to stand beside it: apples and pears lie on straw under a hinged lid of lapped boards, which is propped open and sheds the rain to the back. A tin box with a slot takes the money, two slates show picture and price. It stands on two stones.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FoodSkins: 2.45x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2862",
+   "family_id": "F362",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2862_NettedBaskets_FourStones",
+   "asset_name": "Stack of fish baskets",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2862_NettedBaskets_FourStones.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2862_NettedBaskets_FourStones.png"
+   },
+   "dimensions_m": [
+    0.911,
+    0.9357,
+    0.8803
+   ],
+   "bounds_min_m": [
+    -0.512,
+    -0.5137,
+    -0.0005
+   ],
+   "bounds_max_m": [
+    0.399,
+    0.4219,
+    0.8798
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_WillowRod",
+    "M_BM_SailTanned",
+    "M_BM_RopeFibre_Tarred",
+    "M_BM_BasaltSett",
+    "M_BM_RopeFibre",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TrackBallast",
+    "M_BM_Moss",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 83480,
+   "vertices": 43700,
+   "geometry_sha256": "576ec1011b849c195aea0705d8dacc7bc0b50b03fd1108ce5f590b5f546de2b5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1782374712,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Three round fish baskets kept cool and dry in bad weather: a tanned sailcloth lies over the stack, a net over it is weighed down by a stone at each corner. The lowest basket shows below the hem. The cloth is a rigid mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.75x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2863",
+   "family_id": "F363",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2863_GlazedScaleHouse_CopperRoof",
+   "asset_name": "Wooden weighing scale model",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2863_GlazedScaleHouse_CopperRoof.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2863_GlazedScaleHouse_CopperRoof.png"
+   },
+   "dimensions_m": [
+    0.7811,
+    0.7113,
+    0.785
+   ],
+   "bounds_min_m": [
+    -0.3905,
+    -0.4605,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.3905,
+    0.2507,
+    0.785
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table",
+   "material_slots": [
+    "M_BM_TimberVarnished",
+    "M_BM_PaneGlass",
+    "M_BM_PineRaw",
+    "M_BM_BrassAged",
+    "M_BM_HarborCopperPatina",
+    "M_BM_CastIron",
+    "M_BM_FoodSkins"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 40596,
+   "vertices": 20504,
+   "geometry_sha256": "474823fc73ae5b3881e6564612cfbc5aff0ba01adfd15ab63e6e31f0b159ecbc",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 533010536,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Balance of a stall that trades in all weathers: it stands in a small varnished house with glass on three sides, a hipped copper roof and two glazed doors, the right one ajar, so that neither rain nor wind reaches the pans. Dried plums on one side, two brass weights on the other, four more in front. The beam does not move.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FoodSkins: 6.14x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2864",
+   "family_id": "F364",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2864_HoodedBasket_WaxedCloth",
+   "asset_name": "Market basket of fruit",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2864_HoodedBasket_WaxedCloth.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2864_HoodedBasket_WaxedCloth.png"
+   },
+   "dimensions_m": [
+    0.7545,
+    0.9048,
+    0.4688
+   ],
+   "bounds_min_m": [
+    -0.3578,
+    -0.4114,
+    -0.003
+   ],
+   "bounds_max_m": [
+    0.3968,
+    0.4934,
+    0.4658
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table",
+   "material_slots": [
+    "M_BM_WillowRod",
+    "M_BM_WaxedCanvas",
+    "M_BM_RopeFibre",
+    "M_BM_StrawPacked",
+    "M_BM_FoodSkins",
+    "M_BM_TimberWeathered",
+    "M_BM_StovePolish",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintBoneWhite",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 41834,
+   "vertices": 22114,
+   "geometry_sha256": "1208670af7d5909025c24cd1330ee7cfeb4e61fd11e1d4c722d4586ff4f77e8e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1633214500,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fruit basket with a hood like a cradle: three willow hoops carry a waxed cloth, so quinces and plums stay dry while the front stays open for the buyers. Rope handles at both sides, a small slate with picture and price leans in front.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.18x the density its 0.125 m tile implies; M_BM_FoodSkins: 2.75x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2865",
+   "family_id": "F365",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2865_StrawNestHamper_WetSack",
+   "asset_name": "Market basket of root vegetables",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2865_StrawNestHamper_WetSack.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2865_StrawNestHamper_WetSack.png"
+   },
+   "dimensions_m": [
+    0.9826,
+    0.893,
+    0.531
+   ],
+   "bounds_min_m": [
+    -0.5052,
+    -0.501,
+    -0.0003
+   ],
+   "bounds_max_m": [
+    0.4774,
+    0.392,
+    0.5307
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_WillowRod",
+    "M_BM_StrawPacked",
+    "M_BM_FoodSkins",
+    "M_BM_RopeFibre",
+    "M_BM_FoliageAtlas",
+    "M_BM_SackJute",
+    "M_BM_TrackBallast",
+    "M_BM_StovePolish",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintBoneWhite",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 51076,
+   "vertices": 29497,
+   "geometry_sha256": "d5f5deb5a4016bafd26f0497a95659de1dea91e01f8c9c57cd37874b86df74c0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 677434432,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hamper of roots on a cold wet morning: potatoes, beets and three bunches of carrots lie in a thick nest of straw that hangs over the rim, a wet sack with two stones covers the back half. The duckboard keeps the hamper out of the puddles.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FoodSkins: 2.26x the density its 1.0 m tile implies; M_BM_RopeFibre: 4.68x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2866",
+   "family_id": "F366",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2866_DrainRack_RainBowls",
+   "asset_name": "Pottery vendor display",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2866_DrainRack_RainBowls.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2866_DrainRack_RainBowls.png"
+   },
+   "dimensions_m": [
+    1.3606,
+    1.4786,
+    1.118
+   ],
+   "bounds_min_m": [
+    -0.6803,
+    -1.0391,
+    -0.0072
+   ],
+   "bounds_max_m": [
+    0.6804,
+    0.4395,
+    1.1107
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_Terracotta",
+    "M_BM_GlazedCeramic_LeafGreen",
+    "M_BM_GlazedCream_SlateBlue",
+    "M_BM_GlazedCream",
+    "M_BM_LimestoneWeathered",
+    "M_BM_WaterFilm",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 19436,
+   "vertices": 10066,
+   "geometry_sha256": "302c0be8d5dc3a3e8605ffc137c69845be246b0dffff50d46cdad112f48a3b2a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1890378577,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The potter does not mind the rain: jugs, crocks and cups hang upside down on the pegs of a sloping rack and drain, two pegs are free. Four bowls stand the right way up on a low plank and have filled with rainwater. Water in the bowls and on the ground uses the project's still-water material.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2867",
+   "family_id": "F367",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2867_RidgeTent_ClothRolls",
+   "asset_name": "Textile vendor cloth pile",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2867_RidgeTent_ClothRolls.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2867_RidgeTent_ClothRolls.png"
+   },
+   "dimensions_m": [
+    2.1884,
+    1.0108,
+    1.0033
+   ],
+   "bounds_min_m": [
+    -1.0943,
+    -0.4127,
+    -0.1026
+   ],
+   "bounds_max_m": [
+    1.0941,
+    0.598,
+    0.9007
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the platform at ground level; the open side is -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LinenOat_Ochre",
+    "M_BM_KitchenTimber",
+    "M_BM_ClothStriped",
+    "M_BM_LinenOat_Sage",
+    "M_BM_LinenOat_Clay",
+    "M_BM_LinenOat_Slate",
+    "M_BM_LinenOat",
+    "M_BM_ClothStripedYellow",
+    "M_BM_RopeFibre",
+    "M_BM_WaxedCanvas",
+    "M_BM_CastIron",
+    "M_BM_TimberVarnished",
+    "M_BM_BrassAged",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 25870,
+   "vertices": 13637,
+   "geometry_sha256": "1d7713e922b90ee1bc8bd53f65283c658ac666e70dafbf0f491ff22d8cd52f12",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 722134853,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cloth on a rainy market day: nine rolls lie on a raised platform under a small ridge tent of waxed cloth. Crossed poles at both ends carry it, the back slope is pegged down, the front slope is rolled up and tied so that people can choose. Yard stick and slate. The tent is a rigid mesh; its open ends have no cloth.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.8x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2868",
+   "family_id": "F368",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2868_StaddleDeck_BoardRoof",
+   "asset_name": "Dry goods sack stack",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2868_StaddleDeck_BoardRoof.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2868_StaddleDeck_BoardRoof.png"
+   },
+   "dimensions_m": [
+    1.7607,
+    1.5682,
+    1.8541
+   ],
+   "bounds_min_m": [
+    -0.8803,
+    -0.6733,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.8804,
+    0.8949,
+    1.8541
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Silver",
+    "M_BM_SackJute",
+    "M_BM_GrainHeap",
+    "M_BM_GrainHeap_Red",
+    "M_BM_GrainHeap_White",
+    "M_BM_KitchenTimber",
+    "M_BM_RopeFibre",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite",
+    "M_BM_WaterFilm",
+    "M_BM_WaxedCanvas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22758,
+   "vertices": 11732,
+   "geometry_sha256": "23c5d13b3bc5b2f70b463ffc12ffe59ee23d65493d6b57fa787100ff98a3a362",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 85361770,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Grain seller's deck for wet weather: four stones with projecting caps keep damp and mice away, a roof of lapped boards drops the rain behind the deck. Three open sacks with wheat, lentils and beans in front, five closed ones behind and beside them. A waxed rain curtain hangs rolled up under the front edge.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.3x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2869",
+   "family_id": "F369",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2869_WrappedJars_LeadTray",
+   "asset_name": "Ceramic oil jar set",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2869_WrappedJars_LeadTray.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2869_WrappedJars_LeadTray.png"
+   },
+   "dimensions_m": [
+    1.3238,
+    0.579,
+    0.7757
+   ],
+   "bounds_min_m": [
+    -0.6616,
+    -0.2968,
+    -0.0026
+   ],
+   "bounds_max_m": [
+    0.6622,
+    0.2821,
+    0.7731
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_WaxedCanvas",
+    "M_BM_RopeFibre_DyedRed",
+    "M_BM_SailCanvas",
+    "M_BM_RopeFibre_DyedBlue",
+    "M_BM_GlazedCeramic_LeafGreen",
+    "M_BM_LeatherTan",
+    "M_BM_RopeFibre",
+    "M_BM_BrassAged",
+    "M_BM_KitchenCopper",
+    "M_BM_StovePolish",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 52690,
+   "vertices": 26525,
+   "geometry_sha256": "64f4c046973feac68e99a221cedbc8670fdef1cd90b44dfc1ab35d3fe5fa7175",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1535088690,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Three oil jars that stand outside in any weather: two are wrapped in waxed cloth and sailcloth, drawn up and tied at the neck, the third is in use and wears a leather cap; its brass tap drips into a small copper pan. Stone block with a lead tray, upturned funnel, slate.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 4.75x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2870",
+   "family_id": "F370",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2870_RoundShakeRoof_HerbRing",
+   "asset_name": "Hanging dried herb bundles",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2870_RoundShakeRoof_HerbRing.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2870_RoundShakeRoof_HerbRing.png"
+   },
+   "dimensions_m": [
+    1.2596,
+    1.2614,
+    2.2299
+   ],
+   "bounds_min_m": [
+    -0.6275,
+    -0.6325,
+    -0.0009
+   ],
+   "bounds_max_m": [
+    0.6321,
+    0.6288,
+    2.229
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_HarborCopperPatina",
+    "M_BM_WillowRod",
+    "M_BM_RopeFibre",
+    "M_BM_FoliageAtlas",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 44594,
+   "vertices": 32156,
+   "geometry_sha256": "ea676848854f7aabf8be0b4dcc3b89fdd70aeb230d4e4f5bbad094dda6509274",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 60071447,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Herb seller's round roof: a cone of split shakes on an eight-sided post keeps the rain off eleven bundles that hang on a willow ring with twelve hooks, one hook is free. A tub with fresh herbs stands behind it. Slate with picture and price at the post. The bundles have no collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 4.35x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2871",
+   "family_id": "F371",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2871_GableRack_BirdNets",
+   "asset_name": "Bundles of cured fish model",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2871_GableRack_BirdNets.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2871_GableRack_BirdNets.png"
+   },
+   "dimensions_m": [
+    1.5402,
+    1.274,
+    1.9396
+   ],
+   "bounds_min_m": [
+    -0.7701,
+    -0.645,
+    -0.0004
+   ],
+   "bounds_max_m": [
+    0.7701,
+    0.6289,
+    1.9392
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_KitchenTimber",
+    "M_BM_RopeFibre",
+    "M_BM_FishSkins",
+    "M_BM_FishSkins_Smoked",
+    "M_BM_RopeFibre_Tarred",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 48148,
+   "vertices": 26231,
+   "geometry_sha256": "f75eb08cee82a5b8af6644abf0ba789b271c6f5ed5c7c7cd34188755e56d8a8a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1095259327,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Smoked and split fish on three rails under a small roof of split shakes with a lead ridge. Nets on both long sides keep gulls away and let the wind through; the narrow ends stay open for the seller. The nets are real cords, not a texture.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 4.1x the density its 0.125 m tile implies; M_BM_FishSkins_Smoked: 3.41x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2872",
+   "family_id": "F372",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2872_GauzeCase_SixStrings",
+   "asset_name": "Hanging dried fruit strings",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2872_GauzeCase_SixStrings.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2872_GauzeCase_SixStrings.png"
+   },
+   "dimensions_m": [
+    0.9302,
+    1.1073,
+    0.9125
+   ],
+   "bounds_min_m": [
+    -0.4651,
+    -0.8358,
+    -0.0004
+   ],
+   "bounds_max_m": [
+    0.4651,
+    0.2714,
+    0.912
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_LinenOat",
+    "M_BM_BrassAged",
+    "M_BM_WaxedCanvas",
+    "M_BM_RopeFibre",
+    "M_BM_FoodSkins"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 42014,
+   "vertices": 22133,
+   "geometry_sha256": "ac2acde9875d7e9370dc199eae6182fa1177606f72a135fd340bcaa49e87bb1e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1053388827,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Case for dried fruit that hangs in the open air: six strings on a rod behind walls of gauze, so that air comes in but no wasps. A waxed cloth lies over the small board roof, the gauze door stands open to the left. The gauze is made of real threads 1.1 mm thick, 13.5 mm apart, coarser than real gauze to keep the mesh light.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 5.95x the density its 0.125 m tile implies; M_BM_FoodSkins: 3.68x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2873",
+   "family_id": "F373",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2873_ConeLidBarrel_WaxedSkirt",
+   "asset_name": "Wooden flour barrel",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2873_ConeLidBarrel_WaxedSkirt.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2873_ConeLidBarrel_WaxedSkirt.png"
+   },
+   "dimensions_m": [
+    1.0252,
+    0.7938,
+    1.3046
+   ],
+   "bounds_min_m": [
+    -0.4989,
+    -0.349,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.5262,
+    0.4447,
+    1.3046
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_TimberWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_FlourHeap",
+    "M_BM_WaxedCanvas",
+    "M_BM_RopeFibre",
+    "M_BM_HarborCopperPatina",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22864,
+   "vertices": 11706,
+   "geometry_sha256": "1694798f6027104e6578302071370a451aee7d934ea703282e6464a987a2ed24",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 544056783,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Flour barrel that can stand in the rain: a copper cone lid throws the water off, a waxed skirt is tied round the staves and leaves the front free. It stands on a board and three stones. The lid is propped open, the scoop is in the flour.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.18x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2874",
+   "family_id": "F374",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2874_BreadHutch_CanvasBlind",
+   "asset_name": "Crate with bread assortment",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2874_BreadHutch_CanvasBlind.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2874_BreadHutch_CanvasBlind.png"
+   },
+   "dimensions_m": [
+    1.2807,
+    0.9194,
+    1.6027
+   ],
+   "bounds_min_m": [
+    -0.6404,
+    -0.4118,
+    -0.0003
+   ],
+   "bounds_max_m": [
+    0.6403,
+    0.5077,
+    1.6024
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_PaintSageGreen",
+    "M_BM_TimberWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_ClothStripedYellow",
+    "M_BM_LinenOat",
+    "M_BM_BreadCrust",
+    "M_BM_TimberWeathered_Silver",
+    "M_BM_AwningStriped",
+    "M_BM_RopeFibre",
+    "M_BM_PineRaw",
+    "M_BM_CastIron",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 29070,
+   "vertices": 15070,
+   "geometry_sha256": "b6164d3e770525a31c8ba368b87c847218e5261a89bbf777a8a9ee4468b39895",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2068996185,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bread hutch for wet days: green box on legs with three shelves, round loaves, long loaves, two rings and two plaits lie dry on cloths. The board roof drops the rain behind the hutch, a striped canvas blind rolls down over the front and is tied two thirds up.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.84x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2875",
+   "family_id": "F375",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2875_CheeseSafe_LeadRoof",
+   "asset_name": "Cheese wheel display model",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2875_CheeseSafe_LeadRoof.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2875_CheeseSafe_LeadRoof.png"
+   },
+   "dimensions_m": [
+    0.9586,
+    0.9534,
+    1.2396
+   ],
+   "bounds_min_m": [
+    -0.475,
+    -0.617,
+    -0.0008
+   ],
+   "bounds_max_m": [
+    0.4836,
+    0.3364,
+    1.2388
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_CheeseAtlas",
+    "M_BM_LeadSheet",
+    "M_BM_WaterFilm",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 39532,
+   "vertices": 21791,
+   "geometry_sha256": "aad32958dac1499f9d06d5cfd6bc31cfd771b126235c997b67a4bdb1248fbd60",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1246465754,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cheese safe for the open market: wire mesh on three sides and in both doors keeps flies out and lets the air through, a sloping lead roof with three rolls keeps the rain off. Eleven cheeses on three shelves, two of them cut; the right door is open. A tub with water under it keeps the air cool. The mesh is made of real wires 1.5 mm thick, 16.5 mm apart.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2876",
+   "family_id": "F376",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2876_PostTill_CopperRoof",
+   "asset_name": "Small merchant till box",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2876_PostTill_CopperRoof.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2876_PostTill_CopperRoof.png"
+   },
+   "dimensions_m": [
+    0.66,
+    0.6008,
+    1.7122
+   ],
+   "bounds_min_m": [
+    -0.33,
+    -0.3006,
+    -0.0005
+   ],
+   "bounds_max_m": [
+    0.33,
+    0.3002,
+    1.7117
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_TimberVarnished",
+    "M_BM_BrassAged",
+    "M_BM_KitchenCopper",
+    "M_BM_SteelWorn",
+    "M_BM_LeatherTan",
+    "M_BM_HarborCopperPatina",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 31362,
+   "vertices": 15949,
+   "geometry_sha256": "091a79c7ded637ca27453105f7491b595e1cdf4a939961bf6d2b9c0e3bb09bba",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 858959978,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Till for a stall that stays open in the rain: the box sits on an oak post under its own small copper roof, a leather flap on its front edge hangs over the drawer when it rains; here it is thrown back. The drawer is half open and shows coins in five compartments, a small bell hangs at the roof. The coins show a plain ring, no portrait and no writing. The drawer does not move.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2877",
+   "family_id": "F377",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2877_RoofedPriceBoard_RunChalk",
+   "asset_name": "Market price placard stand",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2877_RoofedPriceBoard_RunChalk.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2877_RoofedPriceBoard_RunChalk.png"
+   },
+   "dimensions_m": [
+    1.5802,
+    1.0975,
+    2.1917
+   ],
+   "bounds_min_m": [
+    -0.79,
+    -0.5478,
+    -0.0024
+   ],
+   "bounds_max_m": [
+    0.7901,
+    0.5497,
+    2.1892
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_PaintSageGreen",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite",
+    "M_BM_RopeFibre",
+    "M_BM_TimberWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_LinenOat_Washed",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 39484,
+   "vertices": 20484,
+   "geometry_sha256": "0d7d2855d911231044807d571aadae9a54fa3a21296e45c8fc6804fa5403b987",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1152581679,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Price board of a market in the rain: six slates with chalk pictures and strokes hang under a small shake roof. The upper row stayed dry, on the lower row the chalk has started to run, one price has been washed off. Chalk and a wet cloth lie on the shelf. Pictures and strokes only, no letters or figures.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2878",
+   "family_id": "F378",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2878_GutterTray_RainTub",
+   "asset_name": "Rain-covered produce tray",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2878_GutterTray_RainTub.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2878_GutterTray_RainTub.png"
+   },
+   "dimensions_m": [
+    2.0525,
+    1.528,
+    2.1539
+   ],
+   "bounds_min_m": [
+    -0.951,
+    -0.6363,
+    -0.0009
+   ],
+   "bounds_max_m": [
+    1.1015,
+    0.8917,
+    2.153
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the tray at ground level; the open side is -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_AwningStriped",
+    "M_BM_WaxedCanvas",
+    "M_BM_RopeFibre",
+    "M_BM_KitchenCopper",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_WaterFilm",
+    "M_BM_FoodSkins",
+    "M_BM_StovePolish",
+    "M_BM_PaintBoneWhite",
+    "M_BM_PineRaw"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 48644,
+   "vertices": 26096,
+   "geometry_sha256": "6a548f2cf66d9b0120a18f3a4e058072bf52e97b89f2d90adf3a7705734ffce4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 328018365,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Vegetable tray built for rain: a striped cloth with a waxed one tied over it falls to the back, a copper gutter takes the water through a pipe into a tub. Seven squashes, a heap of beets and turnips, onions in a crate below. The water in the tub uses the project's still-water material.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.44x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2879",
+   "family_id": "F379",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2879_StormStall_LashedNet",
+   "asset_name": "Closed stall canvas cover",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2879_StormStall_LashedNet.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2879_StormStall_LashedNet.png"
+   },
+   "dimensions_m": [
+    2.6001,
+    2.1284,
+    1.3295
+   ],
+   "bounds_min_m": [
+    -1.3,
+    -1.0569,
+    -0.0006
+   ],
+   "bounds_max_m": [
+    1.3,
+    1.0715,
+    1.3289
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre at floor level; the front is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_SailCanvas_Tarred",
+    "M_BM_RopeFibre_Tarred",
+    "M_BM_RopeFibre",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TrackBallast",
+    "M_BM_BasaltSett",
+    "M_BM_CastIron",
+    "M_BM_PineRaw",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 54222,
+   "vertices": 28158,
+   "geometry_sha256": "4c16fd7aa47e946383de304c40c481fa995a6ef8e3fdbc6e0d9a445fe9a88e5c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1955551506,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Market stall lashed down before a storm: the roof poles are taken off, a tarred sheet runs over a ridge pole and the table, a net lies over it and three ropes hold everything, each with a stone at both ends. Empty crates stand under the table. Cloth and net are rigid meshes.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.16x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2880",
+   "family_id": "F380",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2880_CurtainCanopy_LacedCorner",
+   "asset_name": "Vendor handcart canopy",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2880_CurtainCanopy_LacedCorner.fbx",
+    "blend": "source/Batch_062.blend",
+    "preview": "previews/ORRA-2880_CurtainCanopy_LacedCorner.png"
+   },
+   "dimensions_m": [
+    1.8233,
+    1.1514,
+    1.8522
+   ],
+   "bounds_min_m": [
+    -0.9117,
+    -0.5757,
+    -0.1604
+   ],
+   "bounds_max_m": [
+    0.9117,
+    0.5757,
+    1.6918
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "clamp_0",
+      "pos_m": [
+       -0.74,
+       -0.43,
+       -0.08
+      ],
+      "dir": [
+       0,
+       1.0,
+       0
+      ]
+     },
+     {
+      "name": "clamp_1",
+      "pos_m": [
+       -0.74,
+       0.43,
+       -0.08
+      ],
+      "dir": [
+       0,
+       -1.0,
+       0
+      ]
+     },
+     {
+      "name": "clamp_2",
+      "pos_m": [
+       0.74,
+       -0.43,
+       -0.08
+      ],
+      "dir": [
+       0,
+       1.0,
+       0
+      ]
+     },
+     {
+      "name": "clamp_3",
+      "pos_m": [
+       0.74,
+       0.43,
+       -0.08
+      ],
+      "dir": [
+       0,
+       -1.0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the cart bed at the height of the side rails' upper edge; the posts reach 0.16 m below it",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_WaxedCanvas",
+    "M_BM_RopeFibre_DyedOchre",
+    "M_BM_RopeFibre",
+    "M_BM_StrawPacked",
+    "M_BM_FoodSkins"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 56970,
+   "vertices": 28775,
+   "geometry_sha256": "c3089760e6433d44c35f018a884d1e6f2ef23a62eb978d422c43dfc6ff6d7a0b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 489844148,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Rain canopy for the vendor's handcart ORRA-0401: hipped roof of waxed cloth, back and right side closed by curtains that are laced round the corner post, the left curtain is gathered and tied, the front one rolled up. A plait of bulbs and a string of peppers hang dry on cords from the ridge. Clamps to the side rails like ORRA-0380.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FoodSkins: 3.02x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  }
+ ]
+}
