@@ -4,6 +4,12 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
+**Corrected on 2026-12-27, after this check:**
+
+- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
+
+Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
+
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1861_CrossLegTray_FiveRows | WARN | 42674 | 2 | 1.36 x 0.81 x 1.00 | WARN `texel_density`: M_BM_FoodSkins: 2.61x the density its 1.0 m tile implies |

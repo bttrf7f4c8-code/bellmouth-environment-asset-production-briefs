@@ -252,12 +252,12 @@ def tex_moss(out, n=1024):
     finish(out, "Moss", 1.0, rgb, H, .93 - .06 * leaf, ao_k=.7)
 
 def tex_rope(out, n=512):
-    """V = once around the circumference, U = 0.25 m of length. Three-strand lay."""
+    """V = once around the circumference, U = 0.25 m of length. Three-strand lay. The tone follows one strand through three lengths, so it repeats without a step."""
     v, u = np.meshgrid(np.arange(n) / n, np.arange(n) / n, indexing="ij")
     ph = (3 * v + 5 * u) % 1; strand = np.sqrt(np.clip(1 - (2 * ph - 1) ** 2, 0, 1)); sid = np.floor(3 * v + 5 * u) % 3
     fib = warp(fbm(n, 4, 90, 2, 91), 0 * u, (-2.2 * u % 1).astype(np.float32)).astype(np.float32); fine = fbm(n, 60, 60, 2, 92)
     H = strand * 2.4 + fib * .5 + fine * .2
-    rgb = ramp(np.clip(.32 + .42 * strand + .35 * fib + .08 * (sid - 1), 0, 1), [(0, (.20, .165, .115)), (.5, (.44, .375, .275)), (1, (.64, .565, .43))])
+    rgb = ramp(np.clip(.32 + .42 * strand + .35 * fib + .08 * np.cos(2 * np.pi * (sid + u) / 3), 0, 1), [(0, (.20, .165, .115)), (.5, (.44, .375, .275)), (1, (.64, .565, .43))])
     finish(out, "RopeFibre", .125, rgb, H.astype(np.float32) * .5, .90 + 0 * u, ao_px=(3, 10))
 
 TEXTURE_BUILDERS = dict(LimestoneWeathered=tex_limestone, BasaltSett=tex_basalt, JointGrit=tex_grit, GravelCompacted=tex_gravel,

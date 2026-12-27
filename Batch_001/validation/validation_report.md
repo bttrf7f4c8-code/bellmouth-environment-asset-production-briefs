@@ -4,6 +4,12 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
+**Corrected on 2026-12-27, after this check:**
+
+- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
+
+Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
+
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0101_CobbleRoad_A | WARN | 164012 | 1 | 4.00 x 4.00 x 0.14 | WARN `seam_x`: 2 of 1372 open seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm); 1 of 35 capped seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm): ends are closed, so a visible step, not a hole<br>WARN `seam_y`: 7 of 1294 open seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm); 7 of 73 capped seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm): ends are closed, so a visible step, not a hole |

@@ -4,6 +4,15 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
+**Corrected on 2026-12-27, after this check:**
+
+- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
+- `T_BM_ClamShell_BC.png`, `T_BM_ClamShell_N.png`, `T_BM_ClamShell_ORM.png`: invalid values in a few pixels at the hinge had left black pixels in BC and N and turned the occlusion channel of the whole picture black, so that shells came out far too dark; repaired, and the hinge edge now meets the rim edge.
+- `T_BM_Anemone_BC.png`: feeler tips that run over the edge of the picture ended in a hard dark spot; the upper and lower edge now meet.
+- `T_BM_DragonflyWing_BC.png`, `T_BM_DragonflyWing_N.png`, `T_BM_DragonflyWing_ORM.png`: wing tips and hinges that run over the edge of the picture; the upper and lower edge of both wings now meet.
+
+Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
+
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0921_ShorebirdChick | WARN | 29868 | 1 | 0.09 x 0.06 x 0.09 | WARN `texel_density`: M_BM_SkinShoreChick: 0.288x the density its 0.1429 m tile implies |

@@ -45,6 +45,8 @@ All values are read from the files: manifests, PNG headers and pixels, FBX meshe
 
 The index covers the batches. The three trim sheets go through the same measurements in the tests.
 
+State on 2026-12-27: nothing is marked wrong. The seam check had found `RopeFibre`, `ClamShell`, `Anemone` and `DragonflyWing`; they were corrected in all batches on that day.
+
 Limits of the method: the seam check sees hard lines, not a pattern that repeats visibly. The light check needs relief in the normal map; on a flat one it can say nothing.
 
 ## Trim sheets

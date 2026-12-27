@@ -4,6 +4,12 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
+**Corrected on 2026-12-27, after this check:**
+
+- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
+
+Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
+
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1661_WaveOak_PathArch | PASS | 113207 | 6 | 8.86 x 5.71 x 5.27 |  |

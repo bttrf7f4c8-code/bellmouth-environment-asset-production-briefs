@@ -75,11 +75,16 @@ def butterfly_mesh(seed, up=38.):
 # =====================================================================================
 # 0427 DRAGONFLY on a reed
 # =====================================================================================
+def close_v(a, band):
+    """Lets a texture repeat top to bottom: towards both edges it is mixed with its own mirror image, half and half at the edge itself."""
+    n = len(a); d = np.minimum(np.arange(n) + .5, n - .5 - np.arange(n)) / n; w = (.5 * sstep(band, 0, d)).reshape((n,) + (1,) * (a.ndim - 1)); return a * (1 - w) + a[::-1] * w
 def tex_dragonwing(out, n=1024):
     """Two wings: upper half fore wing, lower half hind wing; u = across, v = hinge to tip. Alpha = opacity of the thin skin between the veins."""
     rgb = np.zeros((n, n, 3), np.float32); al = np.zeros((n, n), np.float32); H = np.zeros((n, n), np.float32)
     x, y = (np.arange(n) + .5) / n, 1 - (np.arange(n) + .5) / n; U, V = np.meshgrid(x, y); half = V > .5; v = np.where(half, V * 2 - 1, V * 2); d1, d2 = worley2(n, 26, 92, 991)[:2]; e = sstep(.10, .03, d2 - d1); long_ = np.max([sstep(.012, .005, np.abs(U - (c + k * np.sin(v * np.pi * .9) + .05 * v))) for c, k in ((.94, 0), (.86, .02), (.70, .05), (.46, .07), (.22, .05))], 0); rung = sstep(.10, .04, np.abs((v * 34) % 1 - .5) * 2) * (U > .86); rim = np.maximum(sstep(.03, .012, U), sstep(.97, .985, U)); ve = np.clip(np.maximum.reduce([e * .85, long_, rung * .7, rim]), 0, 1); st = (np.abs(v - .84) < .045) & (U > .875)
-    c = ramp(np.clip(.5 + .3 * np.sin(U * 9 + v * 14), 0, 1), [(0, (.52, .57, .56)), (1, (.72, .72, .62))]); c = over(c, (.105, .095, .080), ve); c = np.where(st[..., None], A((.30, .165, .09)), c); c = over(c, (.50, .36, .18), sstep(.16, .02, v) * .7); a = np.maximum(.20 + .22 * sstep(.14, .02, v), ve * .95); a = np.where(st, .97, a); finish(out, "DragonflyWing", .06, c, ve * .03, .22 + .3 * ve, ao_k=0.); write_png(f"{out}/T_BM_DragonflyWing_BC.png", (np.concatenate([np.clip(c, 0, 1), a[..., None]], -1) * 255 + .5).astype(np.uint8))
+    c = ramp(np.clip(.5 + .3 * np.sin(U * 9 + v * 14), 0, 1), [(0, (.52, .57, .56)), (1, (.72, .72, .62))]); c = over(c, (.105, .095, .080), ve); c = np.where(st[..., None], A((.30, .165, .09)), c); c = over(c, (.50, .36, .18), sstep(.16, .02, v) * .7); a = np.maximum(.20 + .22 * sstep(.14, .02, v), ve * .95); a = np.where(st, .97, a)
+    for k in (0, n // 2): c, a, ve = [np.roll(close_v(np.roll(q, k, 0), .03), -k, 0) for q in (c, a, ve)]                 # both wings: hinge and tip meet without a line
+    finish(out, "DragonflyWing", .06, c, ve * .03, .22 + .3 * ve, ao_k=0.); write_png(f"{out}/T_BM_DragonflyWing_BC.png", (np.concatenate([np.clip(c, 0, 1), a[..., None]], -1) * 255 + .5).astype(np.uint8))
 register_material(WINGS, .06, tex_dragonwing, kind="masked")
 @animal("Dragonfly", .00075, extra=(("leg", .0030, .018),))
 def dragonfly():
@@ -171,12 +176,17 @@ def tex_snail(out, n=1024):
     y, x = (np.mgrid[0:n, 0:n] + .5) / n; L, F = fbm(n, 5, 3, 4, 921), fbm(n, 90, 5, 3, 922); v = 1 - y + .008 * L; c = ramp(np.clip(.5 + .35 * L + .25 * F, 0, 1), [(0, (.440, .345, .245)), (.5, (.600, .500, .375)), (1, (.735, .655, .530))]); bd = sum(sstep(w, w * .55, np.abs(v - c0)) for c0, w in ((.30, .035), (.52, .050), (.72, .022))); c = over(c, (.225, .140, .090), np.clip(bd * (.75 + .5 * F), 0, 1) * .85); gl = .5 + .5 * np.sin(2 * np.pi * (x * 34 + .6 * L)); c = c * (1 - .16 * sstep(.7, 1., gl))[..., None]; finish(out, "SnailShell", .04, c, .16 * gl + .10 * F, .34 + .12 * gl, ao_px=(2, 5))
 def tex_clam(out, n=1024):
     """Left half: outside (u = round the shell, v = hinge to rim). Right half: inside, pale and smooth."""
-    y, x = (np.mgrid[0:n, 0:n] + .5) / n; L, F = fbm(n, 5, 4, 4, 931), fbm(n, 40, 40, 3, 932); v = 1 - y; u = (x * 2) % 1; o = x < .5; g = (v + .010 * L) ** 1.4 * 17; gl = .5 + .5 * np.cos(2 * np.pi * g); a = ramp(np.clip(.40 + .30 * gl + .35 * L + .15 * F, 0, 1), [(0, (.300, .275, .245)), (.5, (.520, .470, .400)), (1, (.720, .670, .580))]); a = over(a, (.245, .275, .290), sstep(.15, .5, L + .5 * np.sin(g * 1.3)) * .55); a = over(a, (.46, .30, .21), sstep(.16, .03, v) * .7); i = ramp(np.clip(.55 + .35 * L + .1 * F, 0, 1), [(0, (.62, .585, .54)), (1, (.83, .805, .755))]); i = over(i, (.355, .315, .365), sstep(.80, .95, v + .05 * L) * .65); s1 = np.hypot((u - .20) * .8, v - .55); s2 = np.hypot((u - .80) * .8, v - .55); i = over(i, (.70, .66, .62), sstep(.10, .07, np.minimum(s1, s2)) * .8); c = np.where(o[..., None], a, i); finish(out, "ClamShell", .10, c, np.where(o, .28 * gl + .12 * F, .02 * F), np.where(o, .55 + .1 * F, .24), ao_px=(2, 5))
+    y, x = (np.mgrid[0:n, 0:n] + .5) / n; L, F = fbm(n, 5, 4, 4, 931), fbm(n, 40, 40, 3, 932); u = (x * 2) % 1; o = x < .5
+    def shell(v):
+        """Colour and relief at the height v; beyond the rim (v > 1) the rings simply run on."""
+        g = np.maximum(v + .010 * L, 0) ** 1.4 * 17; gl = .5 + .5 * np.cos(2 * np.pi * g); a = ramp(np.clip(.40 + .30 * gl + .35 * L + .15 * F, 0, 1), [(0, (.300, .275, .245)), (.5, (.520, .470, .400)), (1, (.720, .670, .580))]); a = over(a, (.245, .275, .290), sstep(.15, .5, L + .5 * np.sin(g * 1.3)) * .55); a = over(a, (.46, .30, .21), sstep(.16, .03, v) * .7); i = ramp(np.clip(.55 + .35 * L + .1 * F, 0, 1), [(0, (.62, .585, .54)), (1, (.83, .805, .755))]); i = over(i, (.355, .315, .365), sstep(.80, .95, v + .05 * L) * .65); s1 = np.hypot((u - .20) * .8, v - .55); s2 = np.hypot((u - .80) * .8, v - .55); i = over(i, (.70, .66, .62), sstep(.10, .07, np.minimum(s1, s2)) * .8); return np.where(o[..., None], a, i), np.where(o, .28 * gl + .12 * F, .02 * F)
+    v = 1 - y; (c, H), (c1, H1), w = shell(v), shell(v + 1), sstep(.05, 0, v)                 # at the hinge the rim runs on, so the picture repeats top to bottom
+    finish(out, "ClamShell", .10, c + (c1 - c) * w[..., None], H + (H1 - H) * w, np.where(o, .55 + .1 * F, .24), ao_px=(2, 5))
 def tex_anemone(out, n=1024):
     """Left half: column (u round, v up). Middle: feelers from root to tip. Right: mouth disc from the rim to the centre."""
     y, x = (np.mgrid[0:n, 0:n] + .5) / n; v = 1 - y; L, F = fbm(n, 6, 6, 4, 941), fbm(n, 60, 60, 3, 942)
     st = .5 + .5 * np.sin(x * 2 * np.pi * 48); a = ramp(np.clip(.45 + .3 * L + .25 * st + .2 * F, 0, 1), [(0, (.165, .195, .165)), (.5, (.285, .330, .270)), (1, (.430, .465, .375))]); a = over(a, (.52, .34, .27), sstep(.82, 1., v) * .6); t = ramp(np.clip(v + .06 * F, 0, 1), [(0, (.345, .315, .270)), (.35, (.560, .420, .345)), (.8, (.700, .505, .430)), (1, (.800, .700, .620))]); t = over(t, (.30, .24, .21), sstep(.35, .7, np.sin(v * 44)) * sstep(.7, .3, v) * .6); r = .5 + .5 * np.sin(x * 4 * 2 * np.pi * 24); q = ramp(np.clip(v + .15 * (r - .5) + .1 * F, 0, 1), [(0, (.50, .38, .315)), (.55, (.375, .385, .315)), (1, (.62, .405, .345))])
-    c = np.where((x < .5)[..., None], a, np.where((x < .75)[..., None], t, q)); finish(out, "Anemone", .10, c, .35 * F + .25 * st * (x < .5), .26 + .08 * F, ao_px=(2, 5))
+    c = close_v(np.where((x < .5)[..., None], a, np.where((x < .75)[..., None], t, q)), .08); finish(out, "Anemone", .10, c, .35 * F + .25 * st * (x < .5), .26 + .08 * F, ao_px=(2, 5))
 register_material(SHELL, .04, tex_snail); register_material(CLAM, .10, tex_clam); register_material(ANEM, .10, tex_anemone)
 
 def snail(b, c, R, M, seed, turns=4.1, per=26, k=14, high=.55, flat=1.):

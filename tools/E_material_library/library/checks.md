@@ -5,14 +5,14 @@
 | Check | ok | look | wrong |
 |---|---|---|---|
 | textures | 11 | 0 | 0 |
-| seam | 456 | 3 | 10 |
+| seam | 466 | 3 | 0 |
 | normal length | 469 | 0 | 0 |
-| normal blue | 468 | 0 | 1 |
+| normal blue | 469 | 0 | 0 |
 | normal tilt | 463 | 6 | 0 |
 | normal green | 469 | 0 | 0 |
 | normal strength | 461 | 8 | 0 |
 | roughness | 464 | 2 | 0 |
-| occlusion | 465 | 0 | 1 |
+| occlusion | 466 | 0 | 0 |
 | metallic | 447 | 19 | 0 |
 | albedo | 417 | 35 | 0 |
 | baked light | 466 | 0 | 0 |
@@ -23,26 +23,7 @@
 
 ## Wrong
 
-**seam** (10)
-
-* Anemone: ORM left-right 2.26 (worst piece 2.10); BC top-bottom 24.61 (worst piece 22.41); 5 of 6 meshes run over the edge in V, ORRA-2937_Anemones_InTheCurrent by 0.22 of the sheet
-* ClamShell: BC top-bottom 5.10 (worst piece 1.81); 5 of 10 meshes run over the edge in V, ORRA-0938_Clams_Small by 0.19 of the sheet
-* DragonflyWing: ORM top-bottom 1.20 (worst piece 0.70); 7 of 9 meshes run over the edge in V, ORRA-1427_Dragonfly_OnStickTip by 0.16 of the sheet
-* RopeFibre: BC left-right 1.51 (worst piece 1.33); 638 of 640 meshes run over the edge in U, ORRA-1093_CraneLatticeFrame_QuayJib by 204.15 of the sheet
-* RopeFibre_DyedBlue: BC left-right 1.51 (worst piece 1.33); 6 of 7 meshes run over the edge in U, ORRA-2801_SplicedBed_RopeLaced by 7.95 of the sheet
-* RopeFibre_DyedGreen: BC left-right 1.51 (worst piece 1.33); 3 of 8 meshes run over the edge in U, ORRA-2335_DentedTin_TangledSpools by 5.62 of the sheet
-* RopeFibre_DyedOchre: BC left-right 1.51 (worst piece 1.33); 8 of 9 meshes run over the edge in U, ORRA-2777_OldPosts_SplicedRope by 9.71 of the sheet
-* RopeFibre_DyedRed: BC left-right 1.51 (worst piece 1.33); 14 of 22 meshes run over the edge in U, ORRA-2960_BuriedFoundation_CoveredTrench by 18.66 of the sheet
-* RopeFibre_Tanned: BC left-right 1.51 (worst piece 1.33); 6 of 6 meshes run over the edge in U, ORRA-1091_NetDryingRack_DryingHall by 39.09 of the sheet
-* RopeFibre_Tarred: BC left-right 1.51 (worst piece 1.33); 31 of 31 meshes run over the edge in U, ORRA-2489_BerthPileCap_Blank by 19.86 of the sheet
-
-**normal blue** (1)
-
-* ClamShell: lowest -1.00
-
-**occlusion** (1)
-
-* ClamShell: mean 0.00, darkest 0.00
+None.
 
 ## To look at
 
@@ -116,7 +97,7 @@
 * DecalMossWetCushions: mean sRGB 43, below 30: 22.2%, above 240: 0.0%
 * DecalPlasterCracks: mean sRGB 50, below 30: 66.1%, above 240: 0.0%
 * DecalScuffsFine: mean sRGB 113, below 30: 20.7%, above 240: 0.0%
-* DragonflyWing: mean sRGB 52, below 30: 27.7%, above 240: 0.0%
+* DragonflyWing: mean sRGB 55, below 30: 25.9%, above 240: 0.0%
 * Eyes: mean sRGB 46, below 30: 73.6%, above 240: 0.0%
 * IronPanelRainWet: mean sRGB 34, below 30: 14.2%, above 240: 0.0%
 * LeatherTan_Dark: mean sRGB 29, below 30: 0.0%, above 240: 0.0%

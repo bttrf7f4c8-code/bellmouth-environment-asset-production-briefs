@@ -4,6 +4,14 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
+**Corrected on 2026-12-27, after this check:**
+
+- `T_BM_ClamShell_BC.png`, `T_BM_ClamShell_N.png`, `T_BM_ClamShell_ORM.png`: invalid values in a few pixels at the hinge had left black pixels in BC and N and turned the occlusion channel of the whole picture black, so that shells came out far too dark; repaired, and the hinge edge now meets the rim edge.
+- `T_BM_Anemone_BC.png`: feeler tips that run over the edge of the picture ended in a hard dark spot; the upper and lower edge now meet.
+- `T_BM_DragonflyWing_BC.png`, `T_BM_DragonflyWing_N.png`, `T_BM_DragonflyWing_ORM.png`: wing tips and hinges that run over the edge of the picture; the upper and lower edge of both wings now meet.
+
+Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
+
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1921_Shorebird_BehindStone | WARN | 72260 | 3 | 0.61 x 0.47 x 0.13 | WARN `texel_density`: M_BM_SkinShorebirdCrouch: 0.297x the density its 0.4008 m tile implies |

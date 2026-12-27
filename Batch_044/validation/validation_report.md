@@ -4,6 +4,12 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
+**Corrected on 2026-12-27, after this check:**
+
+- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
+
+Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
+
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1501_LimestoneWallQuay | WARN | 28446 | 12 | 4.00 x 2.98 x 4.30 | WARN `seam_x`: all 34 open seam vertices lie within 1 mm of the opposite edge; 49 of 626 capped seam vertices are more than 1 mm from the opposite edge (worst 334.3 mm): ends are closed, so a visible step, not a hole |

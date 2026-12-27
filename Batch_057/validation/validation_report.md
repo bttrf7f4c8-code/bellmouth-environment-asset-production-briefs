@@ -4,6 +4,12 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
+**Corrected on 2026-12-27, after this check:**
+
+- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
+
+Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
+
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1781_DinnerRange_LidUp | WARN | 26728 | 7 | 1.56 x 0.83 x 2.30 | WARN `pivot`: origin is 0.058 m outside the bounds<br>WARN `uv_area`: 336 of 26728 triangles (1.26%) have no UV area<br>WARN `texel_density`: M_BM_FoodSkins: 3.22x the density its 1.0 m tile implies |
