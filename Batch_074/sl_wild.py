@@ -1,0 +1,14 @@
+"""Records of the cat, the swallows and the mud nests; the shapes are in sl_beasts.py."""
+from sl_beasts import *
+CAT = "Local wildlife and environmental life"
+def rec(fn, pivot, view, close=None, notes="", hulls=None, conn=None):
+    def build(seed, **kw): d = fn(seed); k = dict(close=close) if close else {}; k.update(connections=conn) if conn else None; return res(d["buf"], d.get("hulls") if hulls is None else hulls, pivot=pivot, view=view, notes=notes, **k)
+    return build
+ROWS = [
+    (311, "Cat_AsleepCurled", rec(cat_mesh, "centre of the curled body on the seat, 4 mm below the coat so that it sinks into a cushion; head at -X -Y (Unreal: -X +Y)", dict(small(.05, 74, .86, .42), az=-104, eye=.26), dict(at=(-.040, -.100, .050), dist=.25, az=-108, pitch=16), "Tabby cat asleep, rolled up on its side, chin on the forepaws, tail laid round the front. 0.32 x 0.36 m, 0.14 m high. Still mesh with short fur locks; joint points are in rig_joints.json. Lies on WindowSeat_Bench1m6.")),
+    (424, "Swallow_Gliding", rec(swallow_glide, "middle of the body, flying towards +X", dict(small(.0, 78, .86, .1), az=-52, eye=.16, ground_z=-.25), dict(at=(.03, 0, .01), dist=.26, az=-48, pitch=26), "Swallow in a glide, wings open, forked tail closed. Span 0.39 m, 0.23 m long. Slate-blue back, clay-red throat, pale belly. Move it along a spline; the wings do not beat.")),
+    (424, "Swallow_TightTurn", rec(swallow_bank, "middle of the body, flying towards +X and turning to the right", dict(small(.0, 78, .86, .1), az=-52, eye=.16, ground_z=-.25), dict(at=(.03, 0, .01), dist=.27, az=-48, pitch=20), "The same species in a steep turn: wings drawn back, body rolled to the side, tail feathers spread. For the inside of a curve in the flight path.")),
+    (424, "Swallow_OnTheWire", rec(swallow_rest, "top of the wire or ledge under the feet; looks along +X, the wire runs along Y", dict(small(.03, 78, .84, .1), az=-58, eye=.10, ground_z=-.085), dict(at=(.0, 0, .05), dist=.24, az=-52, pitch=8), "Swallow at rest, wings folded over the root of the forked tail. 0.10 m above the wire, tail 0.07 m below it. The toes close round a wire of 10 mm; on a flat ledge they sink in by 5 mm.")),
+    (439, "SwallowNest_OnTheWall", rec(nest_one, "middle of the rim on the wall; the wall lies at +Y, the nest reaches 12 mm into it", dict(NEST_VIEW), dict(at=(0, -.05, -.03), dist=.33, az=-70, pitch=26), "Mud nest of a swallow: half a bowl of pellets with straw, stuck to a wall under an overhang. 0.15 m wide, 0.10 m deep.", conn=[("wall", (0, 0, -.04), (0, 1, 0))])),
+    (439, "SwallowNest_RowOfThree", rec(nest_three, "middle of the rim of the middle nest on the wall; the nests reach 12 mm into it", dict(NEST_VIEW), dict(at=(0, -.05, -.03), dist=.62, az=-76, pitch=24), "Three mud nests of different age side by side and the first pellets of a fourth. 0.55 m wide. Set it into the shoulder of a bridge arch or under a beam.", conn=[("wall", (0, 0, -.04), (0, 1, 0))])),
+]
