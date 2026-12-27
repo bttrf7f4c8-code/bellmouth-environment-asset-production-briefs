@@ -60,6 +60,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_040` | Local wildlife: young and full-grown versions, 50 meshes | ORRA-0921 to 0940, ORRA-1421 to 1440 |
 | `Batch_041` | Lore, ruins and old infrastructure: small fragments and broad exposed sections | ORRA-0941 to 0960, ORRA-1441 to 1460 |
 | `Batch_042` | Tileable surfaces and decals: fine and coarse versions | ORRA-0961 to 0980, ORRA-1461 to 1480 |
+| `Batch_043` | Wayfinding and civic identity: footpath and large versions | ORRA-0981 to 1000, 1481 to 1500 |
 | `Batch_044` | Town architecture: quayside, hillside and repaired versions, 62 meshes | ORRA-1501 to 1520, ORRA-2001 to 2020, ORRA-2501 to 2520 |
 | `Batch_047` | Doors, windows and gates: courtyard, coast-facing and repaired versions, 119 meshes | ORRA-1541 to 1560, ORRA-2041 to 2060, ORRA-2541 to 2560 |
 

@@ -144,7 +144,9 @@ def build(spec):
                     elif o["type"] == "shopfront":
                         o["base"] = max(gu(o["x0"]), base); shopfront(ctx, fr, o, pm)
                         if not ent: dark_back(ctx, fr, o, .215)
-                    elif o["type"] in ("arch_open", "opening"): walk_box(ctx, o["id"], fr, o, t)
+                    elif o["type"] in ("arch_open", "opening"):
+                        walk_box(ctx, o["id"], fr, o, t)
+                        if st in ("frame", "boards") and o["sill"] < .1: bx(ctx.b, fr, o["x0"] + .004, o["x1"] - .004, o["z0"] - .045, o["z0"] + .011, -t - .06, -.004, TIMBER, key_seed(o["id"], "threshold"), r=.006, grime=.5)          # threshold board over the full depth of the timber wall
                     if k == 0 and o["type"] in ("door", "double_door", "arch_open") and not on_piles:   # doorstep(s) down to the local ground
                         hh = z0 + o["sill"] - gu((o["x0"] + o["x1"]) / 2); ns = max(1, int(round(hh / .165)))
                         for q in range(1, ns): zt = -hh * q / ns; bx(ctx.b, fr, o["x0"] - .18, o["x1"] + .18, -hh - .30, zt, -.02 if q == 1 else .30 * (q - 1) - .02, .30 * q + .04, LIME, ctx.sd("step"), hewn=True, step=.4, r=.016, moss=.25, grime=.55); ctx.hull(fr, o["x0"] - .18, o["x1"] + .18, -hh - .3, zt, 0, .30 * q + .04)
