@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests a finished layout with the real collision hulls of the pieces:   python tools/placement/layout_check.py <layout folder> [--tol 0.04]
 
-1. Do hulls of two pieces stand in each other by more than --tol metres? Pairs that were joined or allowed on purpose are left out (layout.json, "may_touch").
+1. Do hulls of two pieces stand in each other by more than --tol metres? Pairs that were joined or allowed on purpose (layout.json, "may_touch") do not count as faults, but the ones that really overlap are counted and written to layout_check.json with their depth; --strict lists them on the screen. Look at them: a pair allowed by a careless rule hides a real collision.
 2. Can a player-sized body (radius 0.36 m, height 1.92 m, step 0.45 m, as in tool Q) walk from "walk": {"start": [[x, y, z], ...]} to every {"reach": [{"name": ..., "at": [x, y, z]}]}? "cell": 0.25 in "walk" makes the search coarser and faster for large open ground.
    Stand-in ground comes from "view": {"ground": [{"points": [[x, y], ...], "z": 0}]} or, if it is uneven, from "ground_file"; "walk": false keeps a wide polygon out of the walk. Generated pieces without hulls (land) are walked on as they are.
 Writes layout_check.json. Needs Blender's Python module (bpy). This is not a test in Unreal."""
@@ -38,7 +38,7 @@ def depth(A, B):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("folder"); p.add_argument("--tol", type=float, default=.04); p.add_argument("--no-walk", action="store_true"); a = p.parse_args(); D = json.load(open(os.path.join(a.folder, "layout.json"), encoding="utf-8")); R = D["placements"]; free = {tuple(x) for x in D.get("may_touch", [])}; lib = {}
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("folder"); p.add_argument("--tol", type=float, default=.04); p.add_argument("--no-walk", action="store_true"); p.add_argument("--strict", action="store_true", help="list the overlapping pairs that were allowed on purpose as well"); a = p.parse_args(); D = json.load(open(os.path.join(a.folder, "layout.json"), encoding="utf-8")); R = D["placements"]; free = {tuple(x) for x in D.get("may_touch", [])}; lib = {}
     own = {}
     for n, b in sorted({(r["asset"], r["batch"]) for r in R}):
         f = os.path.join(a.folder, "generated", n + ".fbx") if b == "generated" else os.path.join(ROOT, b, "meshes", n + ".fbx"); lib[n] = hulls(f)
@@ -46,17 +46,17 @@ def main():
     S = []
     for r in R:
         M = np.array(O.matrix(r["yaw_deg"], r["pitch_deg"], r["roll_deg"])); T = np.array([r["x_m"], r["y_m"], r["z_m"]]); h = [(V * r["scale"] @ M.T + T, F) for V, F in lib[r["asset"]]]; S.append((r, [(V, normals(V, F), F) for V, F in h], np.min([V.min(0) for V, _ in h], 0) if h else None, np.max([V.max(0) for V, _ in h], 0) if h else None))
-    hits = []
+    hits, meant = [], []
     for i, (r, A, l0, h0) in enumerate(S):
         for q, B, l1, h1 in S[i + 1:]:
-            if not A or not B or (r["id"], q["id"]) in free or (np.minimum(h0, h1) - np.maximum(l0, l1) <= a.tol).any(): continue
+            if not A or not B or (np.minimum(h0, h1) - np.maximum(l0, l1) <= a.tol).any(): continue
             d, at = 0., None
             for V, N, _ in A:
                 for W, M, _ in B:
                     lo, hi = np.maximum(V.min(0), W.min(0)), np.minimum(V.max(0), W.max(0))
                     if (hi - lo > a.tol).all(): e = depth((V, N), (W, M)); d, at = (e, (lo + hi) / 2) if e > d else (d, at)
-            if d > a.tol: hits.append(dict(a=r["id"], b=q["id"], a_name=r["asset"], b_name=q["asset"], depth_m=round(d, 3), at_m=[round(float(v), 2) for v in at]))
-    out = dict(layout=D["name"], pieces=len(R), without_hulls=sorted(n for n, h in lib.items() if not h), hulls=sum(len(x[1]) for x in S), stand_in_each_other=hits, walk=None); W = D.get("walk")
+            if d > a.tol: (meant if (r["id"], q["id"]) in free or (q["id"], r["id"]) in free else hits).append(dict(a=r["id"], b=q["id"], a_name=r["asset"], b_name=q["asset"], depth_m=round(d, 3), at_m=[round(float(v), 2) for v in at]))
+    out = dict(layout=D["name"], pieces=len(R), without_hulls=sorted(n for n, h in lib.items() if not h), hulls=sum(len(x[1]) for x in S), stand_in_each_other=hits, overlap_on_purpose=meant, walk=None); W = D.get("walk")
     if W and not a.no_walk:
         V, F, n = [], [], 0
         for _, H, _, _ in S:
@@ -72,7 +72,8 @@ def main():
         for q in W["reach"]: d = way - np.array(q["at"]); near = (np.hypot(d[:, 0], d[:, 1]) < .45) & (abs(d[:, 2]) < .5); res.append(dict(name=q["name"], at=q["at"], reached=bool(near.any())))
         out["walk"] = dict(cells=len(way), reach=res)
     out["passed"] = not hits and all(q["reached"] for q in (out["walk"] or {}).get("reach", [])); json.dump(out, open(os.path.join(a.folder, "layout_check.json"), "w"), indent=1)
-    print("%s: %d pieces, %d hulls, %d pairs stand in each other%s" % (D["name"], len(R), out["hulls"], len(hits), "" if not out["walk"] else ", %d of %d places reached on foot" % (sum(q["reached"] for q in res), len(res)))); [print("  ", h["a"], h["a_name"], "/", h["b"], h["b_name"], h["depth_m"], "m at", h["at_m"]) for h in sorted(hits, key=lambda h: -h["depth_m"])[:40]]
+    print("%s: %d pieces, %d hulls, %d pairs stand in each other (%d more overlap on purpose)%s" % (D["name"], len(R), out["hulls"], len(hits), len(meant), "" if not out["walk"] else ", %d of %d places reached on foot" % (sum(q["reached"] for q in res), len(res)))); [print("  ", h["a"], h["a_name"], "/", h["b"], h["b_name"], h["depth_m"], "m at", h["at_m"]) for h in sorted(hits, key=lambda h: -h["depth_m"])[:40]]
+    if a.strict: [print("   on purpose:", h["a"], h["a_name"], "/", h["b"], h["b_name"], h["depth_m"], "m at", h["at_m"]) for h in sorted(meant, key=lambda h: -h["depth_m"])]
     if out["walk"]: [print("   not reached:", q["name"], q["at"]) for q in res if not q["reached"]]
     sys.exit(0 if out["passed"] else 1)
 

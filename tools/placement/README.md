@@ -6,6 +6,7 @@ What the layout tools have in common (D settlement, F scatter, H harbour, I inte
 |---|---|---|
 | `orra_place.py` | `Pieces` reads the manifests; `Layout` places, joins, checks and writes | plain Python 3 |
 | `layout_check.py <folder>` | tests the real `UCX_` collision hulls against each other and walks the layout with a player body (radius 0.36 m, step 0.35 m) | `pip install bpy` |
+| `layout_seams.py <folder>` | looks at the joints with the visible meshes: faces of two neighbouring pieces that lie in one plane and look the same way (they flicker in Unreal) | `pip install bpy` |
 | `layout_view.py <folder>` | pictures of a layout with the finished meshes and textures, under the fixed sun | `pip install bpy` |
 | `test_orra_place.py` | tests | plain Python 3 |
 
@@ -29,7 +30,7 @@ L.check("joints closed", all(g["gap_mm"] < 1 for g in L.gaps()))
 L.write("out", {}, {})
 ```
 
-`allow(a, b)` says that two pieces may touch or stand in each other, such as a post in its deck. `overlaps()` compares bounding boxes only; `layout_check.py` is the exact test.
+`allow(a, b)` says that two pieces may touch or stand in each other, such as a post in its deck. `overlaps()` compares bounding boxes only; `layout_check.py` is the exact test. It leaves joined and allowed pairs out of the verdict, but prints how many of them really overlap and writes them to `layout_check.json` (`overlap_on_purpose`, with depth). `--strict` lists them. Read that list before you trust a clean result: a rule such as "every piece may touch every other piece" makes the verdict worthless.
 
 ## Placing a layout in Unreal
 
