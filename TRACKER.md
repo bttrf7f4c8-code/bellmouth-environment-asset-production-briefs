@@ -1,11 +1,11 @@
 # Production tracker
 
-Updated 2026-12-27 22:02 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-27 23:49 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
 | Completed (files exist) | 3000 |
-| Validated (file checks passed) | 3000 |
+| Validated (file checks passed) | 2987 |
 | Uploaded (content verified on GitHub) | 3000 |
 | Remaining (not started) | 0 |
 | Total | 3000 |
@@ -91,6 +91,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_071 | companion pieces, no catalog rows of their own | [commit f5351fd](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/f5351fd3b6ebbebfc2329641b4dac5b9f3fdd4b5/Batch_071) | 116 MB | 2026-12-27 20:40 |
 | Batch_072 | companion pieces, no catalog rows of their own | [commit fcd123d](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/fcd123da4341c9ddc1db7ba629fbe6dbf654057d/Batch_072) | 141 MB | 2026-12-27 21:49 |
 | Batch_073 | companion pieces, no catalog rows of their own | [commit a25cdeb](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/a25cdeb1d1d8dd329fb7d2551136cc898d5d277b/Batch_073) | 108 MB | 2026-12-27 22:01 |
+| Batch_074 | companion pieces, no catalog rows of their own | [commit 0340eab](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0340eab7e8f70f819427faf7c8f1641b5cf2b47b/Batch_074) | 222 MB | 2026-12-27 23:48 |
 
 ## By category
 
@@ -103,7 +104,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Harbor and coastal structures | 120 | 120 | 120 | 120 | 0 |
 | Roads, pathways and circulation | 120 | 120 | 120 | 120 | 0 |
 | Terrain and geological formations | 120 | 120 | 120 | 120 | 0 |
-| Water, shore and wet ground | 120 | 120 | 120 | 120 | 0 |
+| Water, shore and wet ground | 120 | 120 | 107 | 120 | 0 |
 | Trees and woody vegetation | 120 | 120 | 120 | 120 | 0 |
 | Understory and ground cover | 120 | 120 | 120 | 120 | 0 |
 | Farms, orchards and gardens | 120 | 120 | 120 | 120 | 0 |
