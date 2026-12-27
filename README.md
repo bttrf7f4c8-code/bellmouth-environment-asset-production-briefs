@@ -99,7 +99,36 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 * `Batch_NNN/meshes` FBX, `textures` PNG, `previews` Blender renders, `validation` reports, `manifest.json` data per asset
 * `Batch_NNN/generator.py` + `orra_core.py` source code of the batch, `SHA256SUMS.txt` checksum of every file, `HANDOFF.md` short note for the importer
 * `shared/` current core library and shared textures
-* `tools/` M: FBX validator, N: Unreal staging helper (plan and dry run; its Unreal half has never run in Unreal), `orient_check.py`: finds surfaces turned inside out, L: manifest and duplicate checker, A: building generator (unfinished), finalize, pack and delivery scripts
+* `tools/` the working tools, `design/` papers without assets: see the next section
+* `tracker/` what is made, checked and uploaded
+
+## Tools and design papers
+
+Each folder has a `README.md` with commands, example and known limits. All of them write into a folder of your choice and none of them touches an Unreal project by itself. None was run inside Unreal.
+
+| | Folder | What it does |
+|---|---|---|
+| A | `tools/A_building_generator` | a house from a short description: walls, roof, stairs, hulls |
+| B | `tools/B_terrain_biome` | terrain tiles, masks, water, roads and plants for a site, five test sites |
+| C | `tools/C_street_fitter` | fills a measured street with the road pieces |
+| D | `tools/D_settlement_planner` | a quarter with streets, plots, houses and yards |
+| E | `tools/E_material_library` | index of all materials, trim sheets, wear and wetness inputs, master material recipe |
+| F | `tools/F_foliage_scatter` | plants on any ground, by zones, repeatable |
+| G | `tools/G_shore_kit` | shores, streams and springs from finished pieces |
+| H | `tools/H_harbor_maker` | quays, piers, moorings and boats along a shore line |
+| I | `tools/I_interior_placer` | furnishes rooms and keeps the ways free |
+| J | `tools/J_construction_kit` | in work |
+| K | `tools/K_wayfinding` | icons, letters, sign faces, numbering |
+| L | `tools/L_manifest_checker` | manifests, licences, duplicates |
+| M | `tools/M_fbx_validator` | FBX meshes: scale, UV, hulls, normals |
+| N | `tools/N_unreal_staging` | import plan and dry run for a staging folder |
+| O | `tools/O_lod_audit` | triangles, texture memory, LOD advice for all batches |
+| P | `tools/P_matched_views` | the same camera before and after a change, with records |
+| Q | `tools/Q_walk_check` | can a player walk there: steps, width, slope, headroom |
+| R | `design/R_world_atlas` | ten square miles as districts, proposal |
+| S | `design/S_progression_schemas` | resources and progression as data, proposal |
+| T | `design/T_milestone_plan` | steps from the map to the later game, proposal |
+| | `tools/placement`, `*_check` | shared placement library and the single checks |
 
 ## Not in the repository
 
