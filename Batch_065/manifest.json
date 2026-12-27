@@ -1,0 +1,6746 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_065",
+ "title": "Vehicles and travel scenery, waiting, wet weather and repaired",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_AwningStriped",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_AwningStriped_BC.png",
+    "N": "textures/T_BM_AwningStriped_N.png",
+    "ORM": "textures/T_BM_AwningStriped_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BasaltSett",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BasaltSett_BC.png",
+    "N": "textures/T_BM_BasaltSett_N.png",
+    "ORM": "textures/T_BM_BasaltSett_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrassAged",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BrassAged_BC.png",
+    "N": "textures/T_BM_BrassAged_N.png",
+    "ORM": "textures/T_BM_BrassAged_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BreadCrust",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BreadCrust_BC.png",
+    "N": "textures/T_BM_BreadCrust_N.png",
+    "ORM": "textures/T_BM_BreadCrust_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CandleWax",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 256,
+   "textures": {
+    "BC": "textures/T_BM_CandleWax_BC.png",
+    "N": "textures/T_BM_CandleWax_N.png",
+    "ORM": "textures/T_BM_CandleWax_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClothStriped",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ClothStriped_BC.png",
+    "N": "textures/T_BM_ClothStriped_N.png",
+    "ORM": "textures/T_BM_ClothStriped_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperBrowned",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperBrowned_BC.png",
+    "N": "textures/T_BM_CopperBrowned_N.png",
+    "ORM": "textures/T_BM_CopperBrowned_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FoliageAtlas",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoliageAtlas_BC.png",
+    "N": "textures/T_BM_FoliageAtlas_N.png",
+    "ORM": "textures/T_BM_FoliageAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCeramic",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCeramic_BC.png",
+    "N": "textures/T_BM_GlazedCeramic_N.png",
+    "ORM": "textures/T_BM_GlazedCeramic_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCream",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCream_BC.png",
+    "N": "textures/T_BM_GlazedCream_N.png",
+    "ORM": "textures/T_BM_GlazedCream_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HarborCopperPatina",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_HarborCopperPatina_BC.png",
+    "N": "textures/T_BM_HarborCopperPatina_N.png",
+    "ORM": "textures/T_BM_HarborCopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_KitchenTimber",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_KitchenTimber_BC.png",
+    "N": "textures/T_BM_KitchenTimber_N.png",
+    "ORM": "textures/T_BM_KitchenTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LampGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LampGlow",
+   "kind": "emissive",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LeatherTan",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LeatherTan_BC.png",
+    "N": "textures/T_BM_LeatherTan_N.png",
+    "ORM": "textures/T_BM_LeatherTan_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LinenClay",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LinenClay_BC.png",
+    "N": "textures/T_BM_LinenClay_N.png",
+    "ORM": "textures/T_BM_LinenClay_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LinenClay_CarpetGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LinenClay_BC.png",
+    "N": "textures/T_BM_LinenClay_N.png",
+    "ORM": "textures/T_BM_LinenClay_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_LinenClay",
+    "multiply_linear_rgb": [
+     0.42,
+     0.6,
+     0.46
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_Moss",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Moss_BC.png",
+    "N": "textures/T_BM_Moss_N.png",
+    "ORM": "textures/T_BM_Moss_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintBoneWhite",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintBoneWhite_BC.png",
+    "N": "textures/T_BM_PaintBoneWhite_N.png",
+    "ORM": "textures/T_BM_PaintBoneWhite_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintHullBlack",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintHullBlack_BC.png",
+    "N": "textures/T_BM_PaintHullBlack_N.png",
+    "ORM": "textures/T_BM_PaintHullBlack_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintHullGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintHullGreen_BC.png",
+    "N": "textures/T_BM_PaintHullGreen_N.png",
+    "ORM": "textures/T_BM_PaintHullGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintOchre",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintOchre_BC.png",
+    "N": "textures/T_BM_PaintOchre_N.png",
+    "ORM": "textures/T_BM_PaintOchre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintRedClay",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintRedClay_BC.png",
+    "N": "textures/T_BM_PaintRedClay_N.png",
+    "ORM": "textures/T_BM_PaintRedClay_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintSageGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintSageGreen_BC.png",
+    "N": "textures/T_BM_PaintSageGreen_N.png",
+    "ORM": "textures/T_BM_PaintSageGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintSlateBlue",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintSlateBlue_BC.png",
+    "N": "textures/T_BM_PaintSlateBlue_N.png",
+    "ORM": "textures/T_BM_PaintSlateBlue_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaneGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_PineRaw",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PineRaw_BC.png",
+    "N": "textures/T_BM_PineRaw_N.png",
+    "ORM": "textures/T_BM_PineRaw_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PineRaw_Seasoned",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PineRaw_BC.png",
+    "N": "textures/T_BM_PineRaw_N.png",
+    "ORM": "textures/T_BM_PineRaw_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PineRaw",
+    "multiply_linear_rgb": [
+     0.76,
+     0.84,
+     1.0
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_RailIron",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RailIron_BC.png",
+    "N": "textures/T_BM_RailIron_N.png",
+    "ORM": "textures/T_BM_RailIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SackJute",
+   "kind": "surface",
+   "tile_size_m": 0.4,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SackJute_BC.png",
+    "N": "textures/T_BM_SackJute_N.png",
+    "ORM": "textures/T_BM_SackJute_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailCanvas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailCanvas_Oiled",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_SailCanvas",
+    "multiply_linear_rgb": [
+     0.84,
+     0.77,
+     0.6
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_SailTanned",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailTanned_BC.png",
+    "N": "textures/T_BM_SailTanned_N.png",
+    "ORM": "textures/T_BM_SailTanned_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailTanned_NewPatch",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailTanned_BC.png",
+    "N": "textures/T_BM_SailTanned_N.png",
+    "ORM": "textures/T_BM_SailTanned_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_SailTanned",
+    "multiply_linear_rgb": [
+     1.55,
+     1.75,
+     1.8
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_SoilTilled",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SoilTilled_BC.png",
+    "N": "textures/T_BM_SoilTilled_N.png",
+    "ORM": "textures/T_BM_SoilTilled_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SteelWorn",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_SteelWorn_BC.png",
+    "N": "textures/T_BM_SteelWorn_N.png",
+    "ORM": "textures/T_BM_SteelWorn_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_StovePolish",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_StovePolish_BC.png",
+    "N": "textures/T_BM_StovePolish_N.png",
+    "ORM": "textures/T_BM_StovePolish_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_StrawPacked",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_StrawPacked_BC.png",
+    "N": "textures/T_BM_StrawPacked_N.png",
+    "ORM": "textures/T_BM_StrawPacked_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Terracotta",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Terracotta_BC.png",
+    "N": "textures/T_BM_Terracotta_N.png",
+    "ORM": "textures/T_BM_Terracotta_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberVarnished",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_TimberVarnished_BC.png",
+    "N": "textures/T_BM_TimberVarnished_N.png",
+    "ORM": "textures/T_BM_TimberVarnished_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered_Tarred",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_TimberWeathered",
+    "multiply_linear_rgb": [
+     0.26,
+     0.24,
+     0.23
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_TrackBallast",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TrackBallast_BC.png",
+    "N": "textures/T_BM_TrackBallast_N.png",
+    "ORM": "textures/T_BM_TrackBallast_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WaterFilm",
+   "kind": "water",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_WaxedCanvas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_WaxedCanvas_BC.png",
+    "N": "textures/T_BM_WaxedCanvas_N.png",
+    "ORM": "textures/T_BM_WaxedCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WaxedCanvas_Tarred",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_WaxedCanvas_BC.png",
+    "N": "textures/T_BM_WaxedCanvas_N.png",
+    "ORM": "textures/T_BM_WaxedCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_WaxedCanvas",
+    "multiply_linear_rgb": [
+     0.5,
+     0.5,
+     0.52
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_WillowRod",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_WillowRod_BC.png",
+    "N": "textures/T_BM_WillowRod_N.png",
+    "ORM": "textures/T_BM_WillowRod_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-1901",
+   "family_id": "F401",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1901_Handcart_MarketStand",
+   "asset_name": "Two-wheeled wooden handcart",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1901_Handcart_MarketStand.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1901_Handcart_MarketStand.png"
+   },
+   "dimensions_m": [
+    2.6592,
+    1.4981,
+    2.342
+   ],
+   "bounds_min_m": [
+    -1.035,
+    -0.7831,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.6242,
+    0.715,
+    2.342
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground under the axle; the handles point to +X, the counter side is -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_PaintHullGreen",
+    "M_BM_PaintSageGreen",
+    "M_BM_AwningStriped",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_Terracotta",
+    "M_BM_BrassAged",
+    "M_BM_GlazedCream",
+    "M_BM_WillowRod",
+    "M_BM_BreadCrust",
+    "M_BM_LampGlass",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 58728,
+   "vertices": 30242,
+   "geometry_sha256": "f0bae3284eff76c13219d68026e5a522cd5f480a3d3845e5e3a930c4fff26714",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1545808410,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Handcart turned into a market stand: 1.60 x 0.82 m bed on 0.90 m wheels as on ORRA-0401, held level by two pairs of folded-down legs and wheel chocks. One side is let down as a counter at 0.90 m on two chains, a tent roof of striped cloth stands on four posts, 2.34 m high, 1.86 m headroom under its edge. Goods are part of the mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1902",
+   "family_id": "F402",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1902_FreightWagon_LowBed_RampDown",
+   "asset_name": "Four-wheeled freight wagon",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1902_FreightWagon_LowBed_RampDown.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1902_FreightWagon_LowBed_RampDown.png"
+   },
+   "dimensions_m": [
+    6.6205,
+    1.9,
+    1.3386
+   ],
+   "bounds_min_m": [
+    -3.292,
+    -0.95,
+    0.0
+   ],
+   "bounds_max_m": [
+    3.3285,
+    0.95,
+    1.3386
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground in the middle of the wagon bed; the drawbar points to +X, the ramp to -X",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_SackJute",
+    "M_BM_RopeFibre",
+    "M_BM_PaintHullGreen",
+    "M_BM_LeatherTan"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 69096,
+   "vertices": 35256,
+   "geometry_sha256": "6a3319e978a21fe57000dd2973dc514a22ede72885f8bc7cf9174515a5d165ac",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 15
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 248499779,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low-loading wagon waiting to be filled: cranked side timbers bring the bed down to 0.46 m between the wheels, a tail ramp 1.24 m long lies on the ground, the drawbar rests on a prop and the wheels are chocked. Two casks and three sacks are on board, one cask waits behind. 1.12 m wide bed, wheels 0.80 and 1.12 m, seat box at the front. No draught animal, because the brief names none.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 384 of 69096 triangles (0.56%) have no UV area",
+     "texel_density: M_BM_RopeFibre: 4.94x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1903",
+   "family_id": "F403",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1903_Wheelbarrow_WickerTub",
+   "asset_name": "Farm wheelbarrow",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1903_Wheelbarrow_WickerTub.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1903_Wheelbarrow_WickerTub.png"
+   },
+   "dimensions_m": [
+    1.9135,
+    0.6658,
+    0.9843
+   ],
+   "bounds_min_m": [
+    -0.9435,
+    -0.3329,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.97,
+    0.3329,
+    0.9843
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground under the middle of the tub; the wheel points to +X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_WillowRod",
+    "M_BM_SoilTilled",
+    "M_BM_Terracotta",
+    "M_BM_FoliageAtlas",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 32962,
+   "vertices": 17272,
+   "geometry_sha256": "ac4ee1b34798bf113cfc2fb332ae59b440da86060db2f9c13af07b58de7a786f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1436708356,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Garden barrow at rest, full and waiting: an oval willow tub, 0.8 m long, on two slender shafts with a solid plank wheel. The tub lifts off the frame in the idea, not in the mesh. 1.9 m long, 0.67 m wide, handles at 0.63 m; the roots in the tub are part of the mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1904",
+   "family_id": "F404",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1904_PushCart_CopperUrn",
+   "asset_name": "Compact market pushcart",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1904_PushCart_CopperUrn.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1904_PushCart_CopperUrn.png"
+   },
+   "dimensions_m": [
+    2.7244,
+    2.3827,
+    2.565
+   ],
+   "bounds_min_m": [
+    -0.993,
+    -0.9114,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.7314,
+    1.4714,
+    2.565
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground in the middle of the cart; people are served on the -Y side (Unreal: +Y), the handle points to -X",
+   "material_slots": [
+    "M_BM_PaintHullGreen",
+    "M_BM_PaintBoneWhite",
+    "M_BM_TimberVarnished",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_LampGlow",
+    "M_BM_PaintRedClay",
+    "M_BM_CopperBrowned",
+    "M_BM_BrassAged",
+    "M_BM_GlazedCream",
+    "M_BM_BreadCrust",
+    "M_BM_AwningStriped"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 32034,
+   "vertices": 16647,
+   "geometry_sha256": "f93e6d8357d8d0ee3744c07dd69712e712543fbd518eb5af4f497d953201ddcb",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 418053564,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small serving cart, 1.24 x 0.60 m, counter at 0.82 m as on ORRA-0404: a copper urn of 0.66 m with two brass taps over a little fire box with a glowing grate, stacked cups, jar and buns. A round parasol 2.36 m across stands in an iron ring at the back corner, 1.93 m clear below its edge. The chimney reaches 1.92 m, well below the cloth.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 208 of 32034 triangles (0.65%) have no UV area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1909",
+   "family_id": "F409",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1909_OarSet_RingStand",
+   "asset_name": "Boat oar set",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1909_OarSet_RingStand.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1909_OarSet_RingStand.png"
+   },
+   "dimensions_m": [
+    1.0011,
+    0.9064,
+    2.8289
+   ],
+   "bounds_min_m": [
+    -0.5003,
+    -0.4531,
+    -0.0008
+   ],
+   "bounds_max_m": [
+    0.5008,
+    0.4533,
+    2.8282
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the stand on the ground",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_LeatherTan",
+    "M_BM_PaintSlateBlue",
+    "M_BM_PaintRedClay",
+    "M_BM_PaintBoneWhite",
+    "M_BM_RopeFibre",
+    "M_BM_CopperBrowned",
+    "M_BM_CandleWax"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 16800,
+   "vertices": 8778,
+   "geometry_sha256": "0e5c07e426e75a73e921c3e0c3c41599ff261a2effe7920fcb0c1111ad2702b0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 322668301,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Eight oars waiting for their boats, blades up in a round stand: cross feet, foot board with iron cups, double ring at 1 m. Three pairs carry a coloured band on the blade. Lengths 2.40 to 2.70 m as on ORRA-0409; the stand is 1.0 m across. A pot with grease for the leathers stands inside.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.55x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1910",
+   "family_id": "F410",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1910_Rudder_OnSheerLegs",
+   "asset_name": "Boat wooden rudder model",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1910_Rudder_OnSheerLegs.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1910_Rudder_OnSheerLegs.png"
+   },
+   "dimensions_m": [
+    2.2052,
+    2.1382,
+    3.2281
+   ],
+   "bounds_min_m": [
+    -1.1026,
+    -0.9374,
+    -0.0209
+   ],
+   "bounds_max_m": [
+    1.1026,
+    1.2009,
+    3.2073
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground under the middle of the three legs",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintHullGreen"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 9500,
+   "vertices": 5108,
+   "geometry_sha256": "538a5e1c8aa74cd15dd04d149c82560cd140dab41a453e82cc55f15cd9bc82b3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1454987185,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Rudder waiting to be hung: a three-legged lifting frame of round poles, 3.2 m high, holds the green blade by a rope sling and two blocks. Blade 1.38 m high and 0.66 m wide, two iron straps, three pintles 0.44 and 0.54 m apart. The tiller lies ready on two timbers. The rope end is made fast on one leg.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.37x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1905",
+   "family_id": "F405",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1905_PassengerFerry_RopeHauled",
+   "asset_name": "Passenger ferry exterior model",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1905_PassengerFerry_RopeHauled.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1905_PassengerFerry_RopeHauled.png"
+   },
+   "dimensions_m": [
+    9.2,
+    4.253,
+    3.466
+   ],
+   "bounds_min_m": [
+    -4.6,
+    -2.15,
+    -0.4305
+   ],
+   "bounds_max_m": [
+    4.6,
+    2.103,
+    3.0355
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hinge_a",
+      "pos_m": [
+       4.58,
+       0,
+       0.59
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "hinge_b",
+      "pos_m": [
+       -4.58,
+       0,
+       0.59
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "rope_a",
+      "pos_m": [
+       4.6,
+       -2.03,
+       1.12
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "rope_b",
+      "pos_m": [
+       -4.6,
+       -2.03,
+       1.12
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the waterline amidships; the ferry goes along +X and -X, the guide rope lies on the -Y side",
+   "material_slots": [
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_PaintHullGreen",
+    "M_BM_PaintBoneWhite",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberVarnished",
+    "M_BM_IronPaintGreen",
+    "M_BM_RopeFibre",
+    "M_BM_SailCanvas",
+    "M_BM_LampGlass",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow",
+    "M_BM_PaintRedClay"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 83572,
+   "vertices": 42794,
+   "geometry_sha256": "8403bdd2395ce1c7f934657e26a2ac66c9cafb1581fc055161d7cf64bd83705d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 183796510,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Passenger ferry for a narrow crossing, waiting at the landing: a flat double-ended hull 9 x 3.8 m, deck 0.62 m above the water, draught 0.42 m. People haul it along a guide rope with a hand wheel and drum or with two wooden grips; it has no engine. Bench under a cloth roof on the +Y side with 2.3 m headroom, less under the lantern, railing 1.05 m high, four mooring posts. The two boarding ramps are separate leaves.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1905",
+   "family_id": "F405",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1905_PassengerFerry_RopeHauled_Ramp",
+   "asset_name": "Passenger ferry exterior model",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1905_PassengerFerry_RopeHauled_Ramp.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1905_PassengerFerry_RopeHauled_Ramp.png"
+   },
+   "dimensions_m": [
+    1.9483,
+    2.7016,
+    0.1543
+   ],
+   "bounds_min_m": [
+    -0.0202,
+    -1.3508,
+    -0.0883
+   ],
+   "bounds_max_m": [
+    1.9281,
+    1.3508,
+    0.066
+   ],
+   "snap": {
+    "grid_m": 0.01,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hinge",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the hinge line; the leaf points to +X. Turn it about Y",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 10292,
+   "vertices": 5250,
+   "geometry_sha256": "0ce98c28cdfd498c164d384195d775d82ca9e20c5d6259d87aa5ffb1f5a4fd1e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 129709588,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Boarding ramp of the rope ferry ORRA-1905, 1.9 x 2.7 m, with foot battens and three strap hinges. Put it on hinge_a, a second one turned by 180 degrees on hinge_b. Level is 0 degrees, +6 degrees (Blender, about Y) reaches a landing 0.40 m above the water, -65 degrees is the sailing position.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1905",
+   "family_id": "F405",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1905_PassengerFerry_RopeHauled_Rope6m",
+   "asset_name": "Passenger ferry exterior model",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1905_PassengerFerry_RopeHauled_Rope6m.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1905_PassengerFerry_RopeHauled_Rope6m.png"
+   },
+   "dimensions_m": [
+    6.001,
+    0.0295,
+    0.0802
+   ],
+   "bounds_min_m": [
+    -0.0005,
+    -0.014,
+    -0.0651
+   ],
+   "bounds_max_m": [
+    6.0005,
+    0.0155,
+    0.0151
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     6.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       6.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the rope",
+   "material_slots": [
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 574,
+   "vertices": 303,
+   "geometry_sha256": "6a2e40c00c589596d09fbb1de314225f7dd7664605d21de2da2ae40ca695d6ff",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 494668704,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Guide rope for the ferry ORRA-1905, 6 m, 31 mm thick, hanging through by 5 cm. Pieces join end to end on the points rope_a and rope_b of the ferry and on the shore post. No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1905",
+   "family_id": "F405",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1905_PassengerFerry_RopeHauled_ShorePost",
+   "asset_name": "Passenger ferry exterior model",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1905_PassengerFerry_RopeHauled_ShorePost.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1905_PassengerFerry_RopeHauled_ShorePost.png"
+   },
+   "dimensions_m": [
+    1.9505,
+    1.09,
+    1.2263
+   ],
+   "bounds_min_m": [
+    -0.9505,
+    -0.47,
+    -0.0007
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.62,
+    1.2256
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "rope",
+      "pos_m": [
+       1.0,
+       0,
+       0.723
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the ground between the sills; the rope leaves towards +X",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11072,
+   "vertices": 5890,
+   "geometry_sha256": "d9e0e1bddfb550c084dcb89e58aa4449656fd28fe3ab44e0e9164e21dcdcb92f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1669735815,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Shore end of the ferry rope: timber frame weighted with stones, a drum with a pawl wheel that keeps the rope taut. The rope leaves 0.72 m above the ground, so on a landing 0.40 m above the water it meets the ferry at the right height. 1.9 m long, 1.23 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1906",
+   "family_id": "F406",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1906_FishingSkiff_OnTrestles",
+   "asset_name": "Open fishing skiff exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1906_FishingSkiff_OnTrestles.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1906_FishingSkiff_OnTrestles.png"
+   },
+   "dimensions_m": [
+    5.9363,
+    2.3839,
+    1.8935
+   ],
+   "bounds_min_m": [
+    -2.8799,
+    -1.3255,
+    -0.016
+   ],
+   "bounds_max_m": [
+    3.0564,
+    1.0584,
+    1.8775
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground under the middle of the boat; the bow points to +X",
+   "material_slots": [
+    "M_BM_PaintRedClay",
+    "M_BM_PaintHullGreen",
+    "M_BM_PaintBoneWhite",
+    "M_BM_TimberVarnished",
+    "M_BM_KitchenTimber",
+    "M_BM_TimberWeathered",
+    "M_BM_LeatherTan",
+    "M_BM_BrassAged",
+    "M_BM_WaxedCanvas",
+    "M_BM_RopeFibre",
+    "M_BM_SackJute",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 52912,
+   "vertices": 27198,
+   "geometry_sha256": "629d6fa957c5eebd30f17e6103caad742ddbf0fd0b5ceb139dbd19a802b6b553",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 943076876,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fishing skiff laid up ashore: 5.6 x 1.95 m as ORRA-0406 but smooth-planked and painted, on two trestles with sacking pads. A waxed cover over a ridge pole is laced down forward and rolled back over the stern half, so thwarts, floorboards and the two oars can be seen. The keel stands 0.46 m, the gunwale about 1.4 m above the ground. To float it use one of the other skiffs.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1907",
+   "family_id": "F407",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1907_Riverboat_LanternRoof",
+   "asset_name": "Covered riverboat exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1907_Riverboat_LanternRoof.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1907_Riverboat_LanternRoof.png"
+   },
+   "dimensions_m": [
+    10.2575,
+    2.6387,
+    4.0073
+   ],
+   "bounds_min_m": [
+    -5.0004,
+    -1.3193,
+    -1.1502
+   ],
+   "bounds_max_m": [
+    5.2571,
+    1.3194,
+    2.857
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "boarding",
+      "pos_m": [
+       3.62,
+       -0.69,
+       0.932
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the waterline amidships; the bow points to +X",
+   "material_slots": [
+    "M_BM_PaintRedClay",
+    "M_BM_PaintHullGreen",
+    "M_BM_PaintBoneWhite",
+    "M_BM_KitchenTimber",
+    "M_BM_TimberVarnished",
+    "M_BM_LinenClay",
+    "M_BM_ClothStriped",
+    "M_BM_BrassAged",
+    "M_BM_SailCanvas",
+    "M_BM_PaneGlass",
+    "M_BM_LampGlow",
+    "M_BM_GlazedCream",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 88416,
+   "vertices": 46190,
+   "geometry_sha256": "3f29f8fe7a5672a4d9a872ca3192b1bb462057ae5995cb96245277297b7109cc",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 41
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 260024306,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Covered riverboat waiting for guests, 9.4 x 2.4 m, draught 0.36 m: smooth green hull with a cream strake, eight turned posts, a varnished roof with a raised glazed lantern, curtains tied back, benches on both sides of a laid table. It is held by two poles pushed into the river bed; they reach 1.15 m below the waterline. People come aboard over the bow deck and go down a step to the first posts. Headroom above the floor boards 2.4 m in the middle and 2.15 m under the end beams.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1907",
+   "family_id": "F407",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1907_Riverboat_BoardingPlank",
+   "asset_name": "Covered riverboat exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1907_Riverboat_BoardingPlank.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1907_Riverboat_BoardingPlank.png"
+   },
+   "dimensions_m": [
+    2.6015,
+    0.85,
+    1.0512
+   ],
+   "bounds_min_m": [
+    -0.001,
+    -0.425,
+    -0.1012
+   ],
+   "bounds_max_m": [
+    2.6005,
+    0.425,
+    0.95
+   ],
+   "snap": {
+    "grid_m": 0.01,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "boat",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "shore",
+      "pos_m": [
+       2.6,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the upper end where it rests on the boat; it points to +X. Tilt it about Y to reach the quay",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5144,
+   "vertices": 2666,
+   "geometry_sha256": "bdc0d121b0fd7e9399269bcd63fc84dac213e1f7a6177bea846f288ef1d4209c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1431876670,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Boarding plank, 2.6 x 0.72 m, foot battens every 0.38 m, a rope rail on one side, two small rollers at the shore end that let it move with the boat. Made for the riverboat ORRA-1907, fits any deck.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1908",
+   "family_id": "F408",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1908_HarborRowboat_Ready",
+   "asset_name": "Harbor rowboat exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1908_HarborRowboat_Ready.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1908_HarborRowboat_Ready.png"
+   },
+   "dimensions_m": [
+    4.013,
+    1.46,
+    1.0364
+   ],
+   "bounds_min_m": [
+    -1.96,
+    -0.73,
+    -0.2504
+   ],
+   "bounds_max_m": [
+    2.053,
+    0.73,
+    0.786
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hook a",
+      "pos_m": [
+       1.32,
+       0,
+       0.78
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "hook b",
+      "pos_m": [
+       -1.32,
+       0,
+       0.78
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "on the waterline amidships; the bow points to +X",
+   "material_slots": [
+    "M_BM_PaintBoneWhite",
+    "M_BM_TimberVarnished",
+    "M_BM_PaintHullGreen",
+    "M_BM_KitchenTimber",
+    "M_BM_RopeFibre",
+    "M_BM_BrassAged",
+    "M_BM_LeatherTan",
+    "M_BM_CastIron",
+    "M_BM_CopperBrowned"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 30716,
+   "vertices": 15980,
+   "geometry_sha256": "949e9288b801dcfe9e908c3a4f45f1abafd3388b3d75727b3717e12dbecc1a0d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 15
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1936685985,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Harbor rowboat kept ready for use: the 3.8 x 1.4 m boat of ORRA-0408 with smooth varnished sides, white bottom, grab lines all round, two iron lifting rods, oars lashed along the thwarts and a small water cask. It hangs on the davits or floats. Water inside the hull must be masked in Unreal.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.63x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1908",
+   "family_id": "F408",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1908_HarborRowboat_Davits",
+   "asset_name": "Harbor rowboat exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1908_HarborRowboat_Davits.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1908_HarborRowboat_Davits.png"
+   },
+   "dimensions_m": [
+    3.1042,
+    1.278,
+    2.4774
+   ],
+   "bounds_min_m": [
+    -1.5519,
+    -0.495,
+    -0.0028
+   ],
+   "bounds_max_m": [
+    1.5523,
+    0.783,
+    2.4746
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "boat",
+      "pos_m": [
+       0,
+       -0.45,
+       0.58
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "hook a",
+      "pos_m": [
+       1.32,
+       -0.45,
+       1.36
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "hook b",
+      "pos_m": [
+       -1.32,
+       -0.45,
+       1.36
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "on the quay between the two davits, 0.55 m in front of their feet; the water side is -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_IronPaintGreen",
+    "M_BM_KitchenTimber",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 13480,
+   "vertices": 6978,
+   "geometry_sha256": "aaf7dad844b898c0019943ae9026d0df1ec0c97f11bac6743838cca4d1211017",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1788606064,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pair of curved iron davits on stone feet, 2.45 m high, reaching 1 m over the edge, with block tackle, cleats and coiled falls. The rowboat ORRA-1908 hangs on the point `boat`, its waterline 0.58 m above the quay.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.4x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1913",
+   "family_id": "F413",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1913_RailStraight_EndStop",
+   "asset_name": "Narrow-gauge rail straight visual section",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1913_RailStraight_EndStop.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1913_RailStraight_EndStop.png"
+   },
+   "dimensions_m": [
+    4.0329,
+    2.3,
+    1.965
+   ],
+   "bounds_min_m": [
+    0.0,
+    -1.15,
+    0.0
+   ],
+   "bounds_max_m": [
+    4.0329,
+    1.15,
+    1.965
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "stop face",
+      "pos_m": [
+       2.528,
+       0,
+       0.8
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece on the centre line, on the ground; the track runs along +X",
+   "material_slots": [
+    "M_BM_TrackBallast",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_TimberWeathered",
+    "M_BM_RailIron",
+    "M_BM_SteelWorn",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintRedClay",
+    "M_BM_LeatherTan",
+    "M_BM_PaintBoneWhite",
+    "M_BM_LampGlass",
+    "M_BM_LampGlow",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 36032,
+   "vertices": 19512,
+   "geometry_sha256": "a82ef923b9907b353fe112af33d8ce33d7ada9a99c15ca2c2f68732e3b2a5aa6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1034883814,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "End of a siding, 4 m: the track of ORRA-0413 runs into a timber stop weighted with stones. Its padded beam stands at 0.80 m, the buffer height of the carriages, 2.53 m from the start; a carriage of this set stands with its middle at x = 0.36 m or further back. White and red disc, small lamp. Only the start joins other track.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 4 of 36032 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1914",
+   "family_id": "F414",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1914_RailCurve_FootCrossing",
+   "asset_name": "Narrow-gauge rail curved visual section",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1914_RailCurve_FootCrossing.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1914_RailCurve_FootCrossing.png"
+   },
+   "dimensions_m": [
+    5.0323,
+    4.3185,
+    1.1239
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.921,
+    -0.0339
+   ],
+   "bounds_max_m": [
+    5.0323,
+    2.3975,
+    1.09
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.5922,
+       0.9134,
+       0.0
+      ],
+      "dir": [
+       0.9239,
+       0.3827,
+       0
+      ]
+     },
+     {
+      "name": "way south",
+      "pos_m": [
+       2.74,
+       -1.75,
+       0.0
+      ],
+      "dir": [
+       0.1954,
+       -0.9807,
+       -0.0
+      ]
+     },
+     {
+      "name": "way north",
+      "pos_m": [
+       1.95,
+       2.212,
+       0.0
+      ],
+      "dir": [
+       -0.1954,
+       0.9807,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece on the centre line, on the ground; it leaves along +X and turns to +Y (Unreal: -Y)",
+   "material_slots": [
+    "M_BM_TrackBallast",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_JointGrit",
+    "M_BM_TimberWeathered",
+    "M_BM_RailIron",
+    "M_BM_SteelWorn",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintBoneWhite",
+    "M_BM_PaintRedClay"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 37622,
+   "vertices": 19978,
+   "geometry_sha256": "c28dc2010b9201d8d0ea38f3761770c8bc0ac0e1e6b399b60225666cfc37719f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 17
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 565055259,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Curve of ORRA-0414 with a boarded foot crossing in the middle: planks between and beside the rails, 1.96 m wide, flush with the rail head, and a ramp of 1.25 m on each side down to the ground. Four white posts with a red band stand 1.52 m from the centre line; the chains are hooked back, the way is open.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 4 of 37622 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1915",
+   "family_id": "F415",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1915_RailSwitch_BranchLamp",
+   "asset_name": "Rail switch visual scenery",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1915_RailSwitch_BranchLamp.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1915_RailSwitch_BranchLamp.png"
+   },
+   "dimensions_m": [
+    6.0278,
+    4.5818,
+    1.9921
+   ],
+   "bounds_min_m": [
+    -0.0188,
+    -2.0324,
+    -0.0221
+   ],
+   "bounds_max_m": [
+    6.009,
+    2.5494,
+    1.97
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "main end",
+      "pos_m": [
+       6.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "branch end",
+      "pos_m": [
+       5.8394,
+       1.4301,
+       0.0
+      ],
+      "dir": [
+       0.9239,
+       0.3827,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece on the centre line, on the ground; the main track runs along +X, the branch leaves to +Y (Unreal: -Y)",
+   "material_slots": [
+    "M_BM_TrackBallast",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_RailIron",
+    "M_BM_SteelWorn",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintRedClay",
+    "M_BM_PaintBoneWhite",
+    "M_BM_IronPaintGreen",
+    "M_BM_LampGlass",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 60678,
+   "vertices": 32625,
+   "geometry_sha256": "3d38d3deffc3efc6a621e7f0babd48bd543ba346b1b6c15ed616f33f4baaaead",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1580904270,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Switch with the geometry of ORRA-0415, but set and locked for the branch: the blades lie the other way, the weight of the lever lies back and a chain with a lock holds it. A signal with a red and a white pair of discs and a lamp, 1.97 m high, stands 1.78 m from the centre line and is joined to the lever by a rod. Boarded walk of 0.5 m beside the blades. Nothing moves; it is a visual piece.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 4 of 60678 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2413",
+   "family_id": "F413",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2413_RailStraight_CrossDrain",
+   "asset_name": "Narrow-gauge rail straight visual section",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2413_RailStraight_CrossDrain.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2413_RailStraight_CrossDrain.png"
+   },
+   "dimensions_m": [
+    4.0,
+    3.1767,
+    0.4219
+   ],
+   "bounds_min_m": [
+    0.0,
+    -1.5885,
+    -0.1419
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.5882,
+    0.28
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "drain in",
+      "pos_m": [
+       2.0,
+       1.4,
+       0.016
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "drain out",
+      "pos_m": [
+       2.0,
+       -1.4,
+       0.016
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece on the centre line, on the ground; the track runs along +X",
+   "material_slots": [
+    "M_BM_TrackBallast",
+    "M_BM_BasaltSett",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_RailIron",
+    "M_BM_SteelWorn",
+    "M_BM_CastIron",
+    "M_BM_WaterFilm",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 30528,
+   "vertices": 16446,
+   "geometry_sha256": "21d6ef04c608781ebf545a98baac425a3636b2f229758220ce9df931b791f138",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 539108822,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Straight track, 4 m, for wet ground: a stone drain 0.40 m wide crosses under the rails, which are carried there by two tarred timbers with tie rods. An iron grating lies between the rails, a sheet of water stands in the drain. The floor of the drain lies level with the ground, the slabs reach 7.5 cm below it: press the landscape down a little under the piece. Tarred sleepers. Joins ORRA-0413 at both ends.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 4 of 30528 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2414",
+   "family_id": "F414",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2414_RailCurve_CheckRailGutter",
+   "asset_name": "Narrow-gauge rail curved visual section",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2414_RailCurve_CheckRailGutter.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2414_RailCurve_CheckRailGutter.png"
+   },
+   "dimensions_m": [
+    5.1644,
+    3.6485,
+    0.397
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.6726,
+    -0.117
+   ],
+   "bounds_max_m": [
+    5.1644,
+    1.9759,
+    0.28
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.5922,
+       0.9134,
+       0.0
+      ],
+      "dir": [
+       0.9239,
+       0.3827,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece on the centre line, on the ground; it leaves along +X and turns to +Y (Unreal: -Y)",
+   "material_slots": [
+    "M_BM_TrackBallast",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_JointGrit",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_RailIron",
+    "M_BM_SteelWorn",
+    "M_BM_CastIron",
+    "M_BM_WaterFilm",
+    "M_BM_StovePolish"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 32916,
+   "vertices": 17743,
+   "geometry_sha256": "e7de2e4b41b35bc2ba5bcf53065b3e1de6c73fd13692924b07699887d9fc03f9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1227565085,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Curve of ORRA-0414 made for a wet shore: tarred sleepers, a check rail bolted beside the inner rail, three tie bars that hold the gauge, and a gutter of hollow stones with a kerb along the outer foot of the bank. The gutter carries a thin sheet of water to a grate at the end. It lies 1.19 to 1.67 m from the centre line on the right-hand side; the plain pieces have none.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 4 of 32916 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2415",
+   "family_id": "F415",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2415_RailSwitch_HoodedLever",
+   "asset_name": "Rail switch visual scenery",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2415_RailSwitch_HoodedLever.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2415_RailSwitch_HoodedLever.png"
+   },
+   "dimensions_m": [
+    6.0592,
+    4.3504,
+    1.4265
+   ],
+   "bounds_min_m": [
+    -0.0502,
+    -1.801,
+    -0.0003
+   ],
+   "bounds_max_m": [
+    6.009,
+    2.5494,
+    1.4262
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "main end",
+      "pos_m": [
+       6.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "branch end",
+      "pos_m": [
+       5.8394,
+       1.4301,
+       0.0
+      ],
+      "dir": [
+       0.9239,
+       0.3827,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece on the centre line, on the ground; the main track runs along +X, the branch leaves to +Y (Unreal: -Y)",
+   "material_slots": [
+    "M_BM_TrackBallast",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_RailIron",
+    "M_BM_SteelWorn",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintRedClay",
+    "M_BM_PaintBoneWhite",
+    "M_BM_CopperBrowned"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 60302,
+   "vertices": 32675,
+   "geometry_sha256": "68eee75aeda613fbcfda6d44682ceb6b177c1cdf3beaf5b18e9f76810ef71e69",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 55362694,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Switch of ORRA-0415 for a wet and salty place, set for the main track. The lever stands in a small housing with tarred walls and a copper roof with gutter and spout, open towards the track; the throw rod runs in a covered wooden trough and iron plates lie over the rods between the blades. Tarred sleepers and a sand box with a sloping lid. The housing ends 0.70 m from the outer face of the nearest rail, clear of the carriages of this set. Nothing moves.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 4 of 60302 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2913",
+   "family_id": "F413",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2913_RailStraight_ShortRails",
+   "asset_name": "Narrow-gauge rail straight visual section",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2913_RailStraight_ShortRails.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2913_RailStraight_ShortRails.png"
+   },
+   "dimensions_m": [
+    4.0,
+    2.654,
+    0.2943
+   ],
+   "bounds_min_m": [
+    0.0,
+    -1.15,
+    -0.0123
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.504,
+    0.282
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece on the centre line, on the ground; the track runs along +X",
+   "material_slots": [
+    "M_BM_TrackBallast",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_JointGrit",
+    "M_BM_TimberWeathered",
+    "M_BM_RailIron",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_CastIron",
+    "M_BM_SteelWorn",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 28628,
+   "vertices": 16031,
+   "geometry_sha256": "da6b866442e80506e908cd747f6dec567b735aff9c9f2c3ed85cd8cf5bc969ce",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1966187044,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Straight track, 4 m, kept going piece by piece: the right-hand rail is made up of three lengths joined with bolted bars of different size, extra short timbers lie under both joints, three sleepers are new and pale, one old one is held together with iron straps. Fresh stone lies in small heaps, a worn sleeper was left beside the bed on the +Y side. Joins ORRA-0413 at both ends.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 4 of 28628 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2914",
+   "family_id": "F414",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2914_RailCurve_ShoredRail",
+   "asset_name": "Narrow-gauge rail curved visual section",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2914_RailCurve_ShoredRail.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2914_RailCurve_ShoredRail.png"
+   },
+   "dimensions_m": [
+    5.0323,
+    3.1259,
+    0.4746
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.15,
+    -0.1224
+   ],
+   "bounds_max_m": [
+    5.0323,
+    1.9759,
+    0.3521
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.5922,
+       0.9134,
+       0.0
+      ],
+      "dir": [
+       0.9239,
+       0.3827,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece on the centre line, on the ground; it leaves along +X and turns to +Y (Unreal: -Y)",
+   "material_slots": [
+    "M_BM_TrackBallast",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_JointGrit",
+    "M_BM_TimberWeathered",
+    "M_BM_RailIron",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_SteelWorn",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 33667,
+   "vertices": 18417,
+   "geometry_sha256": "406c2c419c2cfdda36859992f47a4bc0cc1c8892b7eedf95cebfb7aa7787cc5e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1421030694,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Curve of ORRA-0414 that has moved and was held again: stakes and wedges at the outer sleeper ends with a plank behind them, iron props against the outer rail, two sleepers replaced by pairs of stone blocks with a tie bar, two new sleepers. The outer rail and its joints lie where they lie on the plain curve; stakes reach 0.36 m above the ground.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 4 of 33667 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2915",
+   "family_id": "F415",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2915_RailSwitch_OldStub",
+   "asset_name": "Rail switch visual scenery",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2915_RailSwitch_OldStub.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2915_RailSwitch_OldStub.png"
+   },
+   "dimensions_m": [
+    6.009,
+    4.4709,
+    1.4999
+   ],
+   "bounds_min_m": [
+    0.0,
+    -1.9215,
+    0.0
+   ],
+   "bounds_max_m": [
+    6.009,
+    2.5494,
+    1.4999
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "main end",
+      "pos_m": [
+       6.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "branch end",
+      "pos_m": [
+       5.8394,
+       1.4301,
+       0.0
+      ],
+      "dir": [
+       0.9239,
+       0.3827,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece on the centre line, on the ground; the main track runs along +X, the branch leaves to +Y (Unreal: -Y)",
+   "material_slots": [
+    "M_BM_TrackBallast",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_JointGrit",
+    "M_BM_RailIron",
+    "M_BM_SteelWorn",
+    "M_BM_TimberWeathered",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 54557,
+   "vertices": 29806,
+   "geometry_sha256": "35c9745fd7634b9a3fcf0132ff871a09001bf5e9911f28d3a05e37a9dc2210ff",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1694656798,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Switch of an older kind that is still in use, on the geometry of ORRA-0415. It has no blades: the first 1.69 m of both rails swing together on slide plates and point at the main or at the branch rails; here they are set for the main track. A tall hand lever stands in an iron hoop with a pin on a chain. New sleepers, straps and one joint bar show the repairs. Nothing moves.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 4 of 54557 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1911",
+   "family_id": "F411",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1911_CargoPallet_CollarsJars",
+   "asset_name": "Cargo pallet module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1911_CargoPallet_CollarsJars.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1911_CargoPallet_CollarsJars.png"
+   },
+   "dimensions_m": [
+    1.831,
+    1.4283,
+    1.1613
+   ],
+   "bounds_min_m": [
+    -0.7899,
+    -0.9318,
+    -0.0134
+   ],
+   "bounds_max_m": [
+    1.0411,
+    0.4965,
+    1.1479
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the underside of the pallet",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_PineRaw",
+    "M_BM_CastIron",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_StrawPacked",
+    "M_BM_GlazedCeramic",
+    "M_BM_Terracotta",
+    "M_BM_GlazedCream",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 30876,
+   "vertices": 16346,
+   "geometry_sha256": "9cbf2cdd2cb8ce28173d2135848229d2962a32923663fbea6165b623c2a4a168",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1435107886,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cargo pallet of ORRA-0411 open for unpacking: two stacked collars with iron corner hinges, twenty-one glazed jars bedded in straw, three places empty. The lid leans against the short side, the third collar lies folded flat in front of it with two jars beside. Pallet 1.20 x 0.90 m, collars up to 0.54 m, lid up to 1.2 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.06x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1912",
+   "family_id": "F412",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1912_StationPlatform_BackStair",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1912_StationPlatform_BackStair.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1912_StationPlatform_BackStair.png"
+   },
+   "dimensions_m": [
+    4.0,
+    3.0748,
+    3.345
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -1.5425,
+    -0.045
+   ],
+   "bounds_max_m": [
+    2.0,
+    1.5323,
+    3.3
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "end a",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end b",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "track centre line",
+      "pos_m": [
+       0,
+       -2.5,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "stair foot",
+      "pos_m": [
+       -0.5,
+       1.5,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the ground in the middle of the module; the track side is -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_IronPaintGreen",
+    "M_BM_LampGlass",
+    "M_BM_CopperBrowned",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_KitchenTimber",
+    "M_BM_LeatherTan"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 40058,
+   "vertices": 21511,
+   "geometry_sha256": "de708b3681ef8effcd4c5e6845e72120210dfdd8c4524a5d93a1e2c54c42c675",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 15
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1122677365,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Platform module of 4 x 3 m, 0.80 m high, with the same ends and the same track edge as ORRA-0412, and a stair of five risers of 16 cm let into the back, 1.6 m wide. Railings on three sides, a lamp post with a bell, a luggage scale with a brass beam. Between the stair and the track edge 1.76 m stay free. The two open ends show rough fill as on the plain module.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.76x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1916",
+   "family_id": "F416",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1916_StationPavilion_KioskHalf",
+   "asset_name": "Station waiting pavilion",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1916_StationPavilion_KioskHalf.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1916_StationPavilion_KioskHalf.png"
+   },
+   "dimensions_m": [
+    5.5889,
+    2.7221,
+    3.6271
+   ],
+   "bounds_min_m": [
+    -2.7945,
+    -1.1476,
+    -0.0033
+   ],
+   "bounds_max_m": [
+    2.7943,
+    1.5745,
+    3.6238
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the platform module it stands on, on the floor; the front faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_PaintHullGreen",
+    "M_BM_GlazedCream",
+    "M_BM_TimberVarnished",
+    "M_BM_KitchenTimber",
+    "M_BM_PaneGlass",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_Terracotta",
+    "M_BM_GlazedCeramic",
+    "M_BM_CopperBrowned",
+    "M_BM_WillowRod",
+    "M_BM_BreadCrust",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 84228,
+   "vertices": 43452,
+   "geometry_sha256": "eacfcdd1633ef986be79178cbc1bf45d02b91b8cc6d6ae7449eec2a047d62241",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1883377109,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Waiting pavilion in two halves, 4.8 m long: a kiosk with a serving hatch, flap up, shelves with jars, an urn and bread, and an open niche with a bench under a lamp and a glazed end screen. Hipped roof of copper sheet with standing seams, stove pipe. It stands on the back half of the platform and needs two modules side by side under it: 1.17 m stay free between its front and the track edge, 0.87 m in front of the counter. Headroom 2.4 m under the ceiling edge, 2.1 m under the flap. The door is modelled closed.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1917",
+   "family_id": "F417",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1917_StationTimetable_RollerBlinds",
+   "asset_name": "Station timetable board",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1917_StationTimetable_RollerBlinds.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1917_StationTimetable_RollerBlinds.png"
+   },
+   "dimensions_m": [
+    1.5374,
+    0.6233,
+    2.8113
+   ],
+   "bounds_min_m": [
+    -0.8197,
+    -0.3152,
+    -0.0013
+   ],
+   "bounds_max_m": [
+    0.7177,
+    0.3082,
+    2.81
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the cabinet on the floor; the blinds face -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_PaintHullGreen",
+    "M_BM_CastIron",
+    "M_BM_LinenClay",
+    "M_BM_PaintSlateBlue",
+    "M_BM_PaneGlass",
+    "M_BM_BrassAged",
+    "M_BM_GlazedCream",
+    "M_BM_PaintRedClay",
+    "M_BM_TimberVarnished",
+    "M_BM_CopperBrowned",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18694,
+   "vertices": 10535,
+   "geometry_sha256": "c4f6808b530f1ff19a6e38b73533180ac25d42152828f16367b764af766dca98",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 696970448,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Timetable cabinet with four roller blinds behind glass, 1.2 m wide, 2.8 m high with its lamp. Each blind has a crank on the right-hand side and carries only pictures: a mark for the line and a row of filled and open dots over tick marks, no writing. The side door stands open so that the rollers can be seen. Narrow desk board in front.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1918",
+   "family_id": "F418",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1918_RailCarriage_LouvredVan",
+   "asset_name": "Small rail freight carriage exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1918_RailCarriage_LouvredVan.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1918_RailCarriage_LouvredVan.png"
+   },
+   "dimensions_m": [
+    4.332,
+    1.9377,
+    2.773
+   ],
+   "bounds_min_m": [
+    -2.166,
+    -0.9698,
+    0.257
+   ],
+   "bounds_max_m": [
+    2.166,
+    0.968,
+    3.03
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "coupling a",
+      "pos_m": [
+       -2.166,
+       0,
+       0.8
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "coupling b",
+      "pos_m": [
+       2.166,
+       0,
+       0.8
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "door",
+      "pos_m": [
+       0,
+       -0.87,
+       0.9
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the ground under the middle of the carriage; the length runs along X. Put it on the centre line of the track: the wheels stand on rails with their head at 0.28 m",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_PaintHullGreen",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintBoneWhite",
+    "M_BM_SailCanvas",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_FoliageAtlas",
+    "M_BM_LampGlass",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 87440,
+   "vertices": 46808,
+   "geometry_sha256": "ca6dedff42f9d440847dc1565f4a0760aa98a3fc345ffd14849cfbdac9531e15",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 15
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 270224050,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small rail van for fruit, waiting at the platform: louvred sides in cream and green, the double doors on the -Y side folded back against the body, those on the other side closed. Slatted crates with fruit stand at both ends, the middle is free, a lantern hangs under the roof. Buffers at 0.80 m and 2.166 m from the middle, floor at 0.90 m, the same as ORRA-0418. Couple at a distance of 4.33 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.257 m outside the bounds",
+     "uv_area: 790 of 87440 triangles (0.90%) have no UV area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1918",
+   "family_id": "F418",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1918_RailCarriage_LoadingPlate",
+   "asset_name": "Small rail freight carriage exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1918_RailCarriage_LoadingPlate.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1918_RailCarriage_LoadingPlate.png"
+   },
+   "dimensions_m": [
+    1.1361,
+    0.9346,
+    0.1368
+   ],
+   "bounds_min_m": [
+    -0.5681,
+    -0.9241,
+    -0.1116
+   ],
+   "bounds_max_m": [
+    0.5681,
+    0.0104,
+    0.0252
+   ],
+   "snap": {
+    "grid_m": 0.01,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "carriage",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "platform",
+      "pos_m": [
+       0,
+       -0.915,
+       -0.1
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the end that lies on the carriage floor; the plate points to -Y and goes down",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3996,
+   "vertices": 2032,
+   "geometry_sha256": "5b20c8db67317414ae5a209fb442e255c31d89c2074750eae302b515df53eb16",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 149906809,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Loading plate between a carriage and the platform, 1.0 m wide, 0.92 m long, three cleats and two grips. With its pivot on the carriage floor (0.90 m) at y = -0.60 it reaches the platform of ORRA-0412 at 0.80 m, 0.52 m behind the edge.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1919",
+   "family_id": "F419",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1919_LuggageTrolley_BrassHoops",
+   "asset_name": "Station luggage trolley",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1919_LuggageTrolley_BrassHoops.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1919_LuggageTrolley_BrassHoops.png"
+   },
+   "dimensions_m": [
+    1.705,
+    0.858,
+    1.89
+   ],
+   "bounds_min_m": [
+    -0.809,
+    -0.429,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.896,
+    0.429,
+    1.89
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the floor under the middle of the deck; the push bar points to +X",
+   "material_slots": [
+    "M_BM_TimberVarnished",
+    "M_BM_LinenClay_CarpetGreen",
+    "M_BM_LeatherTan",
+    "M_BM_BrassAged",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintHullGreen",
+    "M_BM_LinenClay",
+    "M_BM_StovePolish",
+    "M_BM_SailCanvas_Oiled",
+    "M_BM_GlazedCream"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 24192,
+   "vertices": 14332,
+   "geometry_sha256": "583cf9f73870fd0975512309503bea9365143fd2f41b2890a3eb46f12e2b1058",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2060277794,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Luggage trolley of the better sort: the deck of ORRA-0419 (1.56 x 0.80 m, 0.42 m high) with a carpet, two brass hoops joined by a rail, push bar at 1.12 m, brass wheels with leather tyres. Three garment bags hang on it, with cases, a hat box and an umbrella. 1.88 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1920",
+   "family_id": "F420",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1920_TrailShelter_SingleMast",
+   "asset_name": "Coastal trail waystation shelter",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1920_TrailShelter_SingleMast.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-1920_TrailShelter_SingleMast.png"
+   },
+   "dimensions_m": [
+    4.0138,
+    4.0161,
+    3.67
+   ],
+   "bounds_min_m": [
+    -2.0071,
+    -2.0082,
+    -0.065
+   ],
+   "bounds_max_m": [
+    2.0067,
+    2.008,
+    3.605
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the mast on the ground; the wind screen stands on the +Y side (Unreal: -Y)",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_CopperBrowned",
+    "M_BM_TimberVarnished",
+    "M_BM_WillowRod",
+    "M_BM_PaintSlateBlue",
+    "M_BM_PaintBoneWhite",
+    "M_BM_LampGlass",
+    "M_BM_LampGlow",
+    "M_BM_SailCanvas_Oiled",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 59784,
+   "vertices": 34177,
+   "geometry_sha256": "b731a9b5a2f12404b1d246fa88038611d93ab00cb1b87b1d6333ec30fd7762c6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1546267368,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Trail shelter on a single mast: a conical shake roof, 3.96 m across, carried by ten rafters and ten curved braces, a ring bench for eight people with a leaning back, a floor of flat stones in rings and a low woven screen against the wind. Headroom 2.1 m under the braces and rafters outside the bench; the braces come down only over the bench. Wave tile of the coast path, lantern, a walking stick and a pack.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2401",
+   "family_id": "F401",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2401_Handcart_LiddedBox",
+   "asset_name": "Two-wheeled wooden handcart",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2401_Handcart_LiddedBox.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2401_Handcart_LiddedBox.png"
+   },
+   "dimensions_m": [
+    2.5938,
+    1.34,
+    1.6726
+   ],
+   "bounds_min_m": [
+    -0.9694,
+    -0.67,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.6244,
+    0.67,
+    1.6726
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground under the axle; the handles point to +X",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_CopperBrowned",
+    "M_BM_BrassAged",
+    "M_BM_LeatherTan",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_SailCanvas_Oiled",
+    "M_BM_ClothStriped",
+    "M_BM_LampGlass",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 39510,
+   "vertices": 20911,
+   "geometry_sha256": "ca4916acfc50ef99f90e2f1449ad213c823ce3cc350313d26ad7bf71ed0994bf",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2025553662,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Handcart for wet weather on the wheels, axle and shafts of ORRA-0401: a tarred box with two sloping lids under a leather ridge strip, copper drip edges, mudguards, floor boards with gaps so that water runs out. The lid on the -Y side is raised on an iron stay, parcels and a case lie dry inside. Closed 1.17 m, with the lid up 1.67 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 198 of 39510 triangles (0.50%) have no UV area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2402",
+   "family_id": "F402",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2402_FreightWagon_SheetedLoad",
+   "asset_name": "Four-wheeled freight wagon",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2402_FreightWagon_SheetedLoad.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2402_FreightWagon_SheetedLoad.png"
+   },
+   "dimensions_m": [
+    4.9405,
+    1.85,
+    1.7612
+   ],
+   "bounds_min_m": [
+    -1.499,
+    -0.925,
+    -0.0002
+   ],
+   "bounds_max_m": [
+    3.4415,
+    0.925,
+    1.761
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground in the middle of the wagon bed; the drawbar points to +X",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_CastIron",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_WaxedCanvas_Tarred",
+    "M_BM_RopeFibre",
+    "M_BM_LeatherTan"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 65684,
+   "vertices": 34764,
+   "geometry_sha256": "ad397f64798e6468d637a17347882eb1bf42e8cdf1ee472ff036e0a9ce8203dc",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1052596978,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Freight wagon of ORRA-0402 fitted out for rain and soft ground: solid tarred wheels with rims 12 cm wide, a tarred sheet roped over three crates, floor boards with open joints, low side boards, splash board in front of the bench, mudguards at the back and an iron drag shoe on a chain. Bed 2.90 x 1.24 m, floor at 0.93 m, wheels 0.84 and 1.10 m, 1.76 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.44x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2403",
+   "family_id": "F403",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2403_Wheelbarrow_IronPan",
+   "asset_name": "Farm wheelbarrow",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2403_Wheelbarrow_IronPan.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2403_Wheelbarrow_IronPan.png"
+   },
+   "dimensions_m": [
+    1.9093,
+    0.6938,
+    0.8182
+   ],
+   "bounds_min_m": [
+    -0.9993,
+    -0.3469,
+    -0.0019
+   ],
+   "bounds_max_m": [
+    0.91,
+    0.3469,
+    0.8162
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground under the middle of the pan; the wheel points to +X",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron",
+    "M_BM_StovePolish",
+    "M_BM_KitchenTimber",
+    "M_BM_WaxedCanvas_Tarred",
+    "M_BM_RopeFibre",
+    "M_BM_SoilTilled"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 13516,
+   "vertices": 7268,
+   "geometry_sha256": "9026c939967209ccf57cf7c3b5248cc184f1fe2698e5bbe3b50aa2182a2a3301",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2011796300,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Barrow for wet work: a riveted iron pan 0.95 x 0.65 m with drain holes, on a bent pipe frame with runners for legs, a broad iron wheel of 0.46 m under a mudguard and turned wooden grips. A tarred cover is laced over the front half and rolled back from the rest. 1.9 m long, handles at 0.64 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.61x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2404",
+   "family_id": "F404",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2404_PushCart_GlassCase",
+   "asset_name": "Compact market pushcart",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2404_PushCart_GlassCase.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2404_PushCart_GlassCase.png"
+   },
+   "dimensions_m": [
+    1.8119,
+    1.444,
+    2.4
+   ],
+   "bounds_min_m": [
+    -0.993,
+    -0.938,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.8189,
+    0.506,
+    2.4
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground in the middle of the cart; people are served on the -Y side (Unreal: +Y), the handle points to -X",
+   "material_slots": [
+    "M_BM_PaintHullGreen",
+    "M_BM_TimberVarnished",
+    "M_BM_BrassAged",
+    "M_BM_PaneGlass",
+    "M_BM_GlazedCream",
+    "M_BM_BreadCrust",
+    "M_BM_Terracotta",
+    "M_BM_CastIron",
+    "M_BM_PaintOchre",
+    "M_BM_CopperBrowned",
+    "M_BM_ClothStriped",
+    "M_BM_SailCanvas_Oiled",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 35244,
+   "vertices": 18320,
+   "geometry_sha256": "9fbb41491fcea9e7550c21e22642ce6be8827449e2a9814bcd41a504d4751b2c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 34078233,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pushcart for rainy days, 1.24 x 0.60 m, counter at 0.82 m as on ORRA-0404: bread, buns and jars stand dry in a brass-framed glass case with two shelves under a hipped copper roof. The gutter all round drains through a pipe at the back corner; copper mudguards, a striped rain awning over the customers with 1.62 m under its hanging edge, an oilcloth curtain rolled up at the back. 2.4 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2405",
+   "family_id": "F405",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2405_PassengerFerry_StormCabin",
+   "asset_name": "Passenger ferry exterior model",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2405_PassengerFerry_StormCabin.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2405_PassengerFerry_StormCabin.png"
+   },
+   "dimensions_m": [
+    15.1937,
+    4.5628,
+    5.6979
+   ],
+   "bounds_min_m": [
+    -7.6015,
+    -2.2814,
+    -0.953
+   ],
+   "bounds_max_m": [
+    7.5923,
+    2.2814,
+    4.745
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "boarding port",
+      "pos_m": [
+       -0.07,
+       2.05,
+       1.22
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "boarding starboard",
+      "pos_m": [
+       -0.07,
+       -2.05,
+       1.22
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "cabin door",
+      "pos_m": [
+       -4.33,
+       0.485,
+       0.922
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "on the waterline amidships; the bow points to +X",
+   "material_slots": [
+    "M_BM_PaintRedClay",
+    "M_BM_PaintBoneWhite",
+    "M_BM_PaintHullGreen",
+    "M_BM_KitchenTimber",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_TimberVarnished",
+    "M_BM_RopeFibre",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_PaneGlass",
+    "M_BM_SailCanvas",
+    "M_BM_CopperBrowned",
+    "M_BM_SailCanvas_Oiled",
+    "M_BM_LeatherTan",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 83932,
+   "vertices": 44970,
+   "geometry_sha256": "c3ab46f8c37e05e3499ea788ef35703fcf716ae64c862261ba691111f2aa036f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 26
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1739607349,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Passenger ferry for rough water on the hull of ORRA-0405 (14 x 4.2 m, draught 0.80 m, boarding sill 1.22 m): a curved turtle-back foredeck sheds the spray, the long cabin has sloping sides, a three-sided front, roof gutters and a sill 0.14 m high. Flaps in the bulwark let water off the deck, treads and brass strips give a hold. The covered stern has roll-down curtains. The cabin door is a separate leaf. No drive is shown, because the brief does not say what moves boats in this world.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2405",
+   "family_id": "F405",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2405_PassengerFerry_StormDoor",
+   "asset_name": "Passenger ferry exterior model",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2405_PassengerFerry_StormDoor.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2405_PassengerFerry_StormDoor.png"
+   },
+   "dimensions_m": [
+    0.9768,
+    0.184,
+    2.1003
+   ],
+   "bounds_min_m": [
+    -0.0067,
+    -0.112,
+    -0.0002
+   ],
+   "bounds_max_m": [
+    0.9701,
+    0.072,
+    2.1002
+   ],
+   "snap": {
+    "grid_m": 0.01,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hinge",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "hinge edge, bottom; the leaf points to +X, its outside is -Y. Turn it about Z",
+   "material_slots": [
+    "M_BM_TimberVarnished",
+    "M_BM_PaintHullGreen",
+    "M_BM_BrassAged",
+    "M_BM_PaneGlass",
+    "M_BM_CastIron",
+    "M_BM_CopperBrowned"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3500,
+   "vertices": 2014,
+   "geometry_sha256": "2ddf7212b713ec141355278d54589ea0a6a519c5aca08b10ba2f2f65a9b66085",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 797499476,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Door leaf of the storm ferry ORRA-2405, 0.97 x 2.10 m, with a brass-framed round light and a copper drip edge. Put it on the point `cabin door`: Blender yaw -90 degrees is shut, -180 degrees stands open to the stern.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2406",
+   "family_id": "F406",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2406_FishingSkiff_SprayHood",
+   "asset_name": "Open fishing skiff exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2406_FishingSkiff_SprayHood.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2406_FishingSkiff_SprayHood.png"
+   },
+   "dimensions_m": [
+    5.9426,
+    2.1239,
+    1.7612
+   ],
+   "bounds_min_m": [
+    -2.8799,
+    -1.1179,
+    -0.3645
+   ],
+   "bounds_max_m": [
+    3.0627,
+    1.006,
+    1.3967
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the waterline amidships; the bow points to +X",
+   "material_slots": [
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_PaintOchre",
+    "M_BM_PaintHullBlack",
+    "M_BM_KitchenTimber",
+    "M_BM_SailCanvas_Oiled",
+    "M_BM_LeatherTan",
+    "M_BM_BrassAged",
+    "M_BM_RopeFibre",
+    "M_BM_CastIron",
+    "M_BM_WaxedCanvas_Tarred",
+    "M_BM_CopperBrowned"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 41510,
+   "vertices": 21677,
+   "geometry_sha256": "5f7b0e6e7fe1885cd9352e24871d4e6069acea7e5912d68adbc8f939c2600f99",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 22
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1799653212,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fishing skiff for open coast, hull lines of ORRA-0406 (5.6 x 1.95 m): tarred lapped planks with an ochre and a black strake, a hood of oiled cloth on five hoops over the bow half, laced down outside, raised wash boards aft, a hand pump, a keg and a bag in the dry. The hood stands 1.36 m above the water at its open end. Water inside the hull must be masked in Unreal.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2407",
+   "family_id": "F407",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2407_Riverboat_RainCurtains",
+   "asset_name": "Covered riverboat exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2407_Riverboat_RainCurtains.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2407_Riverboat_RainCurtains.png"
+   },
+   "dimensions_m": [
+    9.763,
+    2.7827,
+    2.8345
+   ],
+   "bounds_min_m": [
+    -4.8196,
+    -1.3914,
+    -0.353
+   ],
+   "bounds_max_m": [
+    4.9434,
+    1.3914,
+    2.4815
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "boarding",
+      "pos_m": [
+       3.75,
+       -0.644,
+       0.886
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the waterline amidships; the bow points to +X",
+   "material_slots": [
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_PaintHullBlack",
+    "M_BM_PaintOchre",
+    "M_BM_KitchenTimber",
+    "M_BM_CopperBrowned",
+    "M_BM_SailCanvas_Oiled",
+    "M_BM_LeatherTan",
+    "M_BM_BrassAged",
+    "M_BM_PaneGlass",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 52404,
+   "vertices": 27552,
+   "geometry_sha256": "7f9497055e9ec50442aeb47578862244dd1336163222c66dc573e4e114493dfb",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 37
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 834482764,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Covered riverboat for rain, 9.2 x 2.3 m, draught 0.34 m, with flat bottom and tarred sides: a barrel roof of narrow tarred boards with copper edges and gutters, boarded ends with round lights and an open doorway 0.94 m wide, and curtains of oiled cloth in four bays on each side, here down, half up and rolled up. Benches along both sides, 2.3 m headroom at the walls and 2.5 m in the middle. People come aboard over the end decks and go down a step to the doorways. A pole lies on the roof.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2408",
+   "family_id": "F408",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2408_HarborRowboat_KeelUp",
+   "asset_name": "Harbor rowboat exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2408_HarborRowboat_KeelUp.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2408_HarborRowboat_KeelUp.png"
+   },
+   "dimensions_m": [
+    4.0144,
+    1.8756,
+    1.0425
+   ],
+   "bounds_min_m": [
+    -1.9715,
+    -1.135,
+    -0.0045
+   ],
+   "bounds_max_m": [
+    2.0429,
+    0.7406,
+    1.038
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground under the middle of the boat; the bow points to +X",
+   "material_slots": [
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_PaintBoneWhite",
+    "M_BM_PaintHullGreen",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_LeatherTan",
+    "M_BM_RopeFibre",
+    "M_BM_StovePolish",
+    "M_BM_WaxedCanvas_Tarred",
+    "M_BM_SackJute"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 24736,
+   "vertices": 12780,
+   "geometry_sha256": "843910a783d68b7de08cd41f752fba9e17dcd5f6d38108bd98e41aed5c462c6f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 813690163,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Harbor rowboat of 3.8 x 1.4 m laid keel up for the wet season: tarred bottom, two bilge rails, iron strip on the keel, brass drain plug, painted top strakes. It rests on two baulks 0.30 m above the ground so that air passes under it, the oars lie dry inside, a tar pot stands beside it. 1.04 m high. The rowboat ORRA-0408 is the same size, right side up.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.3x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2409",
+   "family_id": "F409",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2409_OarRack_Roofed",
+   "asset_name": "Boat oar set",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2409_OarRack_Roofed.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2409_OarRack_Roofed.png"
+   },
+   "dimensions_m": [
+    3.1204,
+    1.2738,
+    2.3988
+   ],
+   "bounds_min_m": [
+    -1.5602,
+    -0.6617,
+    -0.0424
+   ],
+   "bounds_max_m": [
+    1.5602,
+    0.6122,
+    2.3564
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground between the two posts; the oars are taken out towards -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_LeatherTan",
+    "M_BM_PaintBoneWhite",
+    "M_BM_PaintOchre",
+    "M_BM_PaintHullGreen",
+    "M_BM_TimberWeathered",
+    "M_BM_CopperBrowned",
+    "M_BM_PaintRedClay",
+    "M_BM_RopeFibre",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 41251,
+   "vertices": 21668,
+   "geometry_sha256": "53c443e0007918f81717d69be22356c4500dd5e5cf1fa723a2e3bcfdc30c33ad",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1644973055,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Oar rack under its own roof for a wet quay: six oars of 2.6 m lie on leather-covered arms in four tiers, a boat hook on the fifth. Tarred frame on stone feet, boarded back, shake roof with copper edge and gutter that sheds the water behind the rack. 3.1 m wide, 2.36 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.46x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2410",
+   "family_id": "F410",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2410_Rudder_CopperDropBlade",
+   "asset_name": "Boat wooden rudder model",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2410_Rudder_CopperDropBlade.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2410_Rudder_CopperDropBlade.png"
+   },
+   "dimensions_m": [
+    2.0779,
+    0.9589,
+    2.3486
+   ],
+   "bounds_min_m": [
+    -0.9846,
+    -0.5675,
+    -0.0591
+   ],
+   "bounds_max_m": [
+    1.0933,
+    0.3914,
+    2.2895
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground under the leading edge of the rudder; the blade points to +X",
+   "material_slots": [
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_CopperBrowned",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BrassAged",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_HarborCopperPatina",
+    "M_BM_RopeFibre",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 13752,
+   "vertices": 8028,
+   "geometry_sha256": "8931c5bec0d3e8addf206d28352c44c3e9a9a1448bfb3e9aadd2407744815d97",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 122201982,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Drop-blade rudder for shallow, salty water, hung on a tarred post by its own brass pins (pin pitch 0.64 m as on ORRA-0410): two tarred cheeks hold a narrow blade 1.4 m long that is covered with overlapping copper sheets, two of them green with age. A rope over a small roller holds the blade half raised. Iron-free fittings. 2.3 m high with the tiller. It belongs to no boat of this batch.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.64x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2411",
+   "family_id": "F411",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2411_CargoPallet_SheetedRaised",
+   "asset_name": "Cargo pallet module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2411_CargoPallet_SheetedRaised.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2411_CargoPallet_SheetedRaised.png"
+   },
+   "dimensions_m": [
+    1.5104,
+    1.2745,
+    1.0867
+   ],
+   "bounds_min_m": [
+    -0.7192,
+    -0.6301,
+    -0.0106
+   ],
+   "bounds_max_m": [
+    0.7912,
+    0.6444,
+    1.0761
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre on the ground",
+   "material_slots": [
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_WaxedCanvas_Tarred",
+    "M_BM_RopeFibre",
+    "M_BM_BasaltSett",
+    "M_BM_LimestoneWeathered",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 32213,
+   "vertices": 16659,
+   "geometry_sha256": "f49ae510a30453991b0b2314f52a2851eeed3f87e3abadcdb3b3073bca01cc1a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 899406247,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cargo pallet for a wet quay, 1.20 x 0.90 m as ORRA-0411, but on six iron-shod feet with the deck at 0.30 m and wide gaps so that water runs through. Five crates under a tarred sheet that peaks in the middle and sheds the rain; two ropes with stone weights hold it. 1.08 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.44x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2412",
+   "family_id": "F412",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2412_StationPlatform_WeatherWall",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2412_StationPlatform_WeatherWall.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2412_StationPlatform_WeatherWall.png"
+   },
+   "dimensions_m": [
+    4.0002,
+    3.612,
+    3.21
+   ],
+   "bounds_min_m": [
+    -2.0002,
+    -1.542,
+    0.0
+   ],
+   "bounds_max_m": [
+    2.0,
+    2.07,
+    3.21
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "end a",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end b",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "track centre line",
+      "pos_m": [
+       0,
+       -2.5,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the ground in the middle of the module; the track side is -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_StovePolish",
+    "M_BM_WaterFilm",
+    "M_BM_CastIron",
+    "M_BM_CopperBrowned",
+    "M_BM_IronPaintGreen",
+    "M_BM_LampGlass",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 42776,
+   "vertices": 22623,
+   "geometry_sha256": "f20490f3d291da8e2a3bd3dd8c3ec1d959c7c3dee3b1ce6d16838b5852446f8f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 653762545,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Platform module for an exposed shore, 4 x 3 m, 0.80 m high, with the ends and the track edge of ORRA-0412: a ribbed dark strip that does not get slippery, a drain channel with iron gratings behind it, and a weather wall 1.06 m high along the back with copper spouts, a hand rail and a lamp. 2.56 m of the depth stay free. The two open ends show rough fill. One spout runs into a stone basin at the back.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2416",
+   "family_id": "F416",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2416_StationPavilion_RainGlass",
+   "asset_name": "Station waiting pavilion",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2416_StationPavilion_RainGlass.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2416_StationPavilion_RainGlass.png"
+   },
+   "dimensions_m": [
+    5.54,
+    2.3877,
+    3.0115
+   ],
+   "bounds_min_m": [
+    -2.767,
+    -1.045,
+    -0.0026
+   ],
+   "bounds_max_m": [
+    2.773,
+    1.3427,
+    3.009
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the platform module it stands on, on the floor; the front faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_PaneGlass",
+    "M_BM_PaintHullGreen",
+    "M_BM_KitchenTimber",
+    "M_BM_TimberVarnished",
+    "M_BM_CastIron",
+    "M_BM_LampGlass",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow",
+    "M_BM_CopperBrowned",
+    "M_BM_LimestoneWeathered",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 48488,
+   "vertices": 26298,
+   "geometry_sha256": "a7e59d26b416e88a0607a09ebc34d0e7095e3a107a53441f6679219637c280d4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 716082531,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Waiting pavilion of green iron and glass for windy, rainy places, 4.9 m long: curved glass roof, glazed back and ends, two glazed screens in front that leave an opening of 2.3 m, duckboards, a long and a short bench. A copper gutter runs along the front edge and drains over two rain chains into stone basins. It stands on the back half of the platform and needs two modules side by side under it: 1.16 m stay free between the front and the track edge, 0.45 m at the two basins. Headroom 2.3 m at the gutter.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2417",
+   "family_id": "F417",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2417_StationTimetable_HoodedPillar",
+   "asset_name": "Station timetable board",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2417_StationTimetable_HoodedPillar.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2417_StationTimetable_HoodedPillar.png"
+   },
+   "dimensions_m": [
+    1.52,
+    1.52,
+    2.935
+   ],
+   "bounds_min_m": [
+    -0.76,
+    -0.76,
+    -0.05
+   ],
+   "bounds_max_m": [
+    0.76,
+    0.76,
+    2.885
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the pillar on the floor; the hand wheel is on -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_PaintHullGreen",
+    "M_BM_LinenClay",
+    "M_BM_TimberVarnished",
+    "M_BM_PaneGlass",
+    "M_BM_BrassAged",
+    "M_BM_GlazedCream",
+    "M_BM_PaintSlateBlue",
+    "M_BM_PaintBoneWhite",
+    "M_BM_PaintRedClay",
+    "M_BM_CopperBrowned",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 39098,
+   "vertices": 21355,
+   "geometry_sha256": "dbb6f600076a120a8b0bc74a4f237f3e758c0afa994bcbdc7100e55cb4f8efeb",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1338717297,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Timetable for wet weather: a glazed pillar 0.92 m across under a wide copper hood with a gutter, 2.9 m high. Behind the glass a drum carries boards with pictures and rows of dots, no writing; a brass hand wheel below it is meant for turning the drum, which is fixed in the mesh. Six bays of glass, two boarded on the weather side.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2418",
+   "family_id": "F418",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2418_RailCarriage_SheetedWagon",
+   "asset_name": "Small rail freight carriage exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2418_RailCarriage_SheetedWagon.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2418_RailCarriage_SheetedWagon.png"
+   },
+   "dimensions_m": [
+    4.332,
+    1.85,
+    1.796
+   ],
+   "bounds_min_m": [
+    -2.166,
+    -0.9284,
+    0.257
+   ],
+   "bounds_max_m": [
+    2.166,
+    0.9216,
+    2.053
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "coupling a",
+      "pos_m": [
+       -2.166,
+       0,
+       0.8
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "coupling b",
+      "pos_m": [
+       2.166,
+       0,
+       0.8
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the ground under the middle of the carriage; the length runs along X. Put it on the centre line of the track: the wheels stand on rails with their head at 0.28 m",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_KitchenTimber",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_WaxedCanvas_Tarred",
+    "M_BM_RopeFibre",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 85128,
+   "vertices": 43386,
+   "geometry_sha256": "d66ba579adb3426fde21625d13b87f06626e65ea32fc167e5da784d3b25a3297",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 14
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 114460098,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low-sided rail wagon with a tarred sheet over a ridge beam, roped down to rings. On the -Y side the sheet is turned back over one half and that side board is let down, so casks and crates can be seen. Tarred boards with open joints, floor at 0.90 m, buffers at 0.80 m and 2.166 m from the middle as on ORRA-0418. Couple at a distance of 4.33 m. 2.05 m high above the ground.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.257 m outside the bounds",
+     "texel_density: M_BM_RopeFibre: 2.76x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2419",
+   "family_id": "F419",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2419_LuggageTrolley_FoldingHood",
+   "asset_name": "Station luggage trolley",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2419_LuggageTrolley_FoldingHood.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2419_LuggageTrolley_FoldingHood.png"
+   },
+   "dimensions_m": [
+    2.1426,
+    1.079,
+    1.6121
+   ],
+   "bounds_min_m": [
+    -1.1392,
+    -0.5395,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.0034,
+    0.5395,
+    1.6121
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the floor under the middle of the deck; the push bar points to +X",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_PaintHullGreen",
+    "M_BM_CastIron",
+    "M_BM_PaintOchre",
+    "M_BM_WaxedCanvas",
+    "M_BM_LeatherTan",
+    "M_BM_BrassAged",
+    "M_BM_StovePolish",
+    "M_BM_SailCanvas_Oiled"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 30952,
+   "vertices": 17528,
+   "geometry_sha256": "2695e34dc17041ca912a15678979f7d48d539fdd40d239372e4ea42048d032d1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 536963176,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Luggage trolley for rain: the deck of ORRA-0419 (1.56 x 0.80 m, 0.42 m high) with open joints, a folding hood of waxed cloth on five hoops that covers the back half, folding iron stays, mudguards over four spoked wheels, push bar at 1.04 m. Cases under the hood, one case and a hat box in front. 1.6 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 312 of 30946 triangles (1.01%) have no UV area",
+     "degenerate_triangles: 6 of 30952 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2420",
+   "family_id": "F420",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2420_TrailShelter_CrossWall",
+   "asset_name": "Coastal trail waystation shelter",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2420_TrailShelter_CrossWall.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2420_TrailShelter_CrossWall.png"
+   },
+   "dimensions_m": [
+    4.1169,
+    4.1168,
+    3.6128
+   ],
+   "bounds_min_m": [
+    -2.0585,
+    -2.0585,
+    -0.0228
+   ],
+   "bounds_max_m": [
+    2.0584,
+    2.0583,
+    3.59
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the central post on the ground",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_PaneGlass",
+    "M_BM_IronPaintGreen",
+    "M_BM_CopperBrowned",
+    "M_BM_PaintHullGreen",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow",
+    "M_BM_PaintBoneWhite",
+    "M_BM_PaintSlateBlue",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 47979,
+   "vertices": 25270,
+   "geometry_sha256": "c705f3bb99feeadf51e11450e2e29f9e5153dcaf36392f62776dca77476efb59",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1063023791,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Shelter for an open coast path where the wind turns: four boarded and glazed walls in a cross under a pyramid roof of copper sheet, 4.0 x 4.0 m, with a bench in each quarter, so one side is always in the lee. Every quarter is open to two sides; headroom 2.2 m above the floor at the eave. Floor of nine flat stones, wave tile of the coast path, two lanterns.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2901",
+   "family_id": "F401",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2901_Handcart_SpindleSides",
+   "asset_name": "Two-wheeled wooden handcart",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2901_Handcart_SpindleSides.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2901_Handcart_SpindleSides.png"
+   },
+   "dimensions_m": [
+    2.4644,
+    1.34,
+    0.9711
+   ],
+   "bounds_min_m": [
+    -0.84,
+    -0.67,
+    -0.0
+   ],
+   "bounds_max_m": [
+    1.6244,
+    0.67,
+    0.9711
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground under the axle; the handles point to +X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_RopeFibre",
+    "M_BM_PaintSlateBlue",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_PaintHullGreen",
+    "M_BM_CopperBrowned",
+    "M_BM_SackJute",
+    "M_BM_SailCanvas",
+    "M_BM_WillowRod",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 42179,
+   "vertices": 22031,
+   "geometry_sha256": "443e9d453e092b4bbacd4266c03b750a822725144387aaa41727d12838d73fc1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1661910001,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old handcart with turned spindle sides on the axle and shafts of ORRA-0401. The -Y wheel comes from another cart (eight thick spokes, worn blue paint), the broken shaft carries a new arm in three iron bands, one top rail is scarfed, two spindles are replaced by sticks and two by rope. Boards from three sources, a tin patch on the back.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 518 of 42179 triangles (1.23%) have no UV area",
+     "texel_density: M_BM_RopeFibre: 2.45x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2902",
+   "family_id": "F402",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2902_FreightWagon_LadderSides",
+   "asset_name": "Four-wheeled freight wagon",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2902_FreightWagon_LadderSides.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2902_FreightWagon_LadderSides.png"
+   },
+   "dimensions_m": [
+    5.4318,
+    1.85,
+    1.9121
+   ],
+   "bounds_min_m": [
+    -2.0005,
+    -0.925,
+    0.0
+   ],
+   "bounds_max_m": [
+    3.4313,
+    0.925,
+    1.9121
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground in the middle of the wagon bed; the drawbar points to +X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_CastIron",
+    "M_BM_PaintRedClay",
+    "M_BM_LimestoneWeathered",
+    "M_BM_KitchenTimber",
+    "M_BM_RopeFibre",
+    "M_BM_SackJute",
+    "M_BM_SailCanvas",
+    "M_BM_WillowRod",
+    "M_BM_FoliageAtlas",
+    "M_BM_SailTanned"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 77960,
+   "vertices": 40185,
+   "geometry_sha256": "9a37dc096d3958d8986a3ddbc54917feef9cbaa8a7314fd809227f98e1cecb67",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 516392328,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old freight wagon with slanting ladder sides on the frame of ORRA-0402 (bed 2.90 x 1.24 m, floor 0.93 m). Scarfed drawbar in three bands, a sill between bolted iron plates, new boards among old ones, one top rail replaced by a bare pole, a red front wheel from another wagon and a spare wheel tied to the tail. Loaded with sacks, casks, a crate, a rolled sail and squash.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 508 of 77960 triangles (0.65%) have no UV area",
+     "texel_density: M_BM_RopeFibre: 2.94x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2903",
+   "family_id": "F403",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2903_Wheelbarrow_MendedPlank",
+   "asset_name": "Farm wheelbarrow",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2903_Wheelbarrow_MendedPlank.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2903_Wheelbarrow_MendedPlank.png"
+   },
+   "dimensions_m": [
+    1.8424,
+    0.8274,
+    0.8086
+   ],
+   "bounds_min_m": [
+    -0.9324,
+    -0.3965,
+    -0.0082
+   ],
+   "bounds_max_m": [
+    0.91,
+    0.4309,
+    0.8005
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground under the middle of the barrow; the wheel points to +X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_RopeFibre",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintHullGreen",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_CopperBrowned",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_LeatherTan"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11372,
+   "vertices": 6220,
+   "geometry_sha256": "aff5551908f69355c5cd5962d61f8a773ac64ae91114f7fe37ef0ba1a9043aeb",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1563287528,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old barrow, still used to carry stones: solid plank wheel of 0.46 m with one new plank, boards from different sources and a green one from a boat, copper patch, one leg of wood and one forged from iron strap. The broken handle has a new one tied beside it. 1.7 m long, handles at 0.64 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.5x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2904",
+   "family_id": "F404",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2904_PushCart_CrutchLeg",
+   "asset_name": "Compact market pushcart",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2904_PushCart_CrutchLeg.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2904_PushCart_CrutchLeg.png"
+   },
+   "dimensions_m": [
+    1.9417,
+    1.179,
+    2.1873
+   ],
+   "bounds_min_m": [
+    -1.1015,
+    -0.672,
+    -0.0017
+   ],
+   "bounds_max_m": [
+    0.8402,
+    0.507,
+    2.1856
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground in the middle of the cart; people are served on the -Y side (Unreal: +Y), the handle points to -X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_PaintOchre",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_RopeFibre",
+    "M_BM_ClothStriped",
+    "M_BM_SailTanned",
+    "M_BM_SailCanvas_Oiled",
+    "M_BM_WillowRod",
+    "M_BM_FoliageAtlas",
+    "M_BM_Terracotta",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 61314,
+   "vertices": 32526,
+   "geometry_sha256": "5b4ae58f2b90e4b2f9ea4a8995b9b3256817c6909cbd128b64235219aaa36412",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 525626204,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old pushcart with a tray, counter at 0.82 m, held together by whatever was at hand: a spoked and a solid wheel, a small iron wheel under the front end, a forked branch instead of one leg, an old oar as an awning post. The striped awning has four patches; 1.70 m under its hanging edge. Fruit in baskets, jars, a brass scale on the rail.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2905",
+   "family_id": "F405",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2905_PassengerFerry_PatchedSail",
+   "asset_name": "Passenger ferry exterior model",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2905_PassengerFerry_PatchedSail.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2905_PassengerFerry_PatchedSail.png"
+   },
+   "dimensions_m": [
+    15.2635,
+    4.6833,
+    9.9529
+   ],
+   "bounds_min_m": [
+    -7.6215,
+    -2.3416,
+    -0.953
+   ],
+   "bounds_max_m": [
+    7.642,
+    2.3416,
+    9.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "boarding port",
+      "pos_m": [
+       -0.07,
+       2.05,
+       1.22
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "boarding starboard",
+      "pos_m": [
+       -0.07,
+       -2.05,
+       1.22
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the waterline amidships; the bow points to +X",
+   "material_slots": [
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_PaintBoneWhite",
+    "M_BM_PaintHullGreen",
+    "M_BM_TimberWeathered",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_CastIron",
+    "M_BM_CopperBrowned",
+    "M_BM_RopeFibre",
+    "M_BM_PaintOchre",
+    "M_BM_PaneGlass",
+    "M_BM_SailCanvas",
+    "M_BM_SailTanned_NewPatch",
+    "M_BM_SailTanned",
+    "M_BM_TimberVarnished",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 89706,
+   "vertices": 48867,
+   "geometry_sha256": "ff9245e8e16ada73a759862dc61e6e3443b02bbd3398f7d2b7523ad544401fac",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 29
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 835590218,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old passenger ferry under sail, same hull lines, deck height (0.78 m) and boarding places as ORRA-0405. One mast with a splint, yard, boom and a red-brown lugsail with six patches; new strakes and copper patches in the hull, a cabin aft with one window boarded up, rope fenders, benches on deck. The sail is one mesh with the boat and stands to the port side (+Y). 9.0 m high above the water.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2906",
+   "family_id": "F406",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2906_FishingSkiff_OnLegs",
+   "asset_name": "Open fishing skiff exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2906_FishingSkiff_OnLegs.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2906_FishingSkiff_OnLegs.png"
+   },
+   "dimensions_m": [
+    5.9426,
+    2.8717,
+    1.4962
+   ],
+   "bounds_min_m": [
+    -2.8799,
+    -1.604,
+    -0.0008
+   ],
+   "bounds_max_m": [
+    3.0627,
+    1.2678,
+    1.4955
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground under the middle of the boat; the bow points to +X",
+   "material_slots": [
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_TimberWeathered",
+    "M_BM_PaintBoneWhite",
+    "M_BM_PaintSlateBlue",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_CastIron",
+    "M_BM_CopperBrowned",
+    "M_BM_RopeFibre",
+    "M_BM_KitchenTimber",
+    "M_BM_LeatherTan",
+    "M_BM_SailTanned",
+    "M_BM_WillowRod"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 60454,
+   "vertices": 31839,
+   "geometry_sha256": "3f967ae8e1fbb6ec64dfb9fde6334c68d5d173d4c4d6d25595f766784cdcea62",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 21
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 743674288,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old fishing skiff (5.6 x 1.95 m, lines of ORRA-0406) drawn up on the shore: she stands on three rollers over two planks and on two poles lashed to her sides. New strakes of raw pine, copper patches, three frames doubled, a splint on the gunwale, a new thwart, one oar with a rope binding, an old sail rolled up on top. Tar pot, box and spare boards beside her.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.39x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2907",
+   "family_id": "F407",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2907_Riverboat_PatchworkTunnel",
+   "asset_name": "Covered riverboat exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2907_Riverboat_PatchworkTunnel.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2907_Riverboat_PatchworkTunnel.png"
+   },
+   "dimensions_m": [
+    10.0753,
+    2.5688,
+    2.7128
+   ],
+   "bounds_min_m": [
+    -4.9206,
+    -1.3426,
+    -0.4446
+   ],
+   "bounds_max_m": [
+    5.1548,
+    1.2262,
+    2.2682
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "boarding",
+      "pos_m": [
+       -0.32,
+       -1.15,
+       0.68
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the waterline amidships; the bow points to +X",
+   "material_slots": [
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_TimberWeathered",
+    "M_BM_PaintRedClay",
+    "M_BM_PaintHullGreen",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_CastIron",
+    "M_BM_CopperBrowned",
+    "M_BM_SailCanvas",
+    "M_BM_RopeFibre",
+    "M_BM_SailCanvas_Oiled",
+    "M_BM_ClothStriped",
+    "M_BM_SailTanned",
+    "M_BM_LampGlass",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 84090,
+   "vertices": 44597,
+   "geometry_sha256": "aded0b3e162a879107cdc3c28f501ab9ecfc582bc5178779db1b87d4732a963b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 34
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 208567443,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old covered riverboat, 9.2 x 2.3 m, hull lines of ORRA-0407: a tunnel of canvas on seven bent hoops, sewn from many pieces (canvas, sailcloth, oilcloth, awning cloth); on the -Y side the middle part is rolled up, that is the way in. New strakes and metal patches in the hull, a bench on one side, boards on crates on the other. Headroom 2.3 m in the middle.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2908",
+   "family_id": "F408",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2908_HarborRowboat_Splinted",
+   "asset_name": "Harbor rowboat exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2908_HarborRowboat_Splinted.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2908_HarborRowboat_Splinted.png"
+   },
+   "dimensions_m": [
+    4.0834,
+    1.4702,
+    0.9686
+   ],
+   "bounds_min_m": [
+    -1.96,
+    -0.7462,
+    -0.2544
+   ],
+   "bounds_max_m": [
+    2.1234,
+    0.724,
+    0.7142
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the waterline amidships; the bow points to +X",
+   "material_slots": [
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_TimberWeathered",
+    "M_BM_PaintSlateBlue",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_CastIron",
+    "M_BM_CopperBrowned",
+    "M_BM_HarborCopperPatina",
+    "M_BM_RopeFibre",
+    "M_BM_BrassAged",
+    "M_BM_KitchenTimber",
+    "M_BM_LeatherTan",
+    "M_BM_PaintRedClay"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 31494,
+   "vertices": 16703,
+   "geometry_sha256": "bb66ec967146cf629c10a5ebaf2301645ce66155c98135682c243191c1a87fa5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 15
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1955130896,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old harbor rowboat, 3.8 x 1.4 m, lines of ORRA-0408: worn blue strakes over tar, new pieces of planking in raw pine, copper patches, a splint tied on the gunwale, two doubled frames, one new thwart, a thick old rope round the bow, two oars that do not match, one with a splint, and a tin bailer. Water inside the hull must be masked in Unreal.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2909",
+   "family_id": "F409",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2909_OarSet_MendingBench",
+   "asset_name": "Boat oar set",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2909_OarSet_MendingBench.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2909_OarSet_MendingBench.png"
+   },
+   "dimensions_m": [
+    2.898,
+    1.4837,
+    2.3218
+   ],
+   "bounds_min_m": [
+    -1.36,
+    -0.523,
+    -0.0074
+   ],
+   "bounds_max_m": [
+    1.538,
+    0.9607,
+    2.3143
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground under the middle of the bench; the work side is -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_CopperBrowned",
+    "M_BM_WaxedCanvas_Tarred",
+    "M_BM_LeatherTan",
+    "M_BM_PaintOchre",
+    "M_BM_RopeFibre",
+    "M_BM_PaintBoneWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 21724,
+   "vertices": 11196,
+   "geometry_sha256": "0c6b18e27d10fe2eac9b359e98031df6a575879c8f273ac3a818d33fb86b8649",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1439835569,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bench where the oars of the harbour are mended: a new pine shaft, still square, is scarfed to an old blade and held by two wooden screw clamps. Behind it a rack with a bound oar, one with a copper sleeve and a raw shaft; a broken blade on the shelf, plane, mallet, glue pot, shavings. 2.9 m long, bench top at 0.80 m, 2.3 m high with the oars in the rack.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.44x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2910",
+   "family_id": "F410",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2910_Rudder_RepairFrame",
+   "asset_name": "Boat wooden rudder model",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2910_Rudder_RepairFrame.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2910_Rudder_RepairFrame.png"
+   },
+   "dimensions_m": [
+    1.3371,
+    1.5531,
+    2.189
+   ],
+   "bounds_min_m": [
+    -0.4114,
+    -0.8936,
+    -0.0037
+   ],
+   "bounds_max_m": [
+    0.9257,
+    0.6595,
+    2.1853
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground under the leading edge of the rudder; the blade points to +X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_StovePolish",
+    "M_BM_CopperBrowned",
+    "M_BM_HarborCopperPatina",
+    "M_BM_KitchenTimber",
+    "M_BM_StrawPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 10384,
+   "vertices": 5656,
+   "geometry_sha256": "b8fe2832a99fbfe573dc4ae36710d1c1a7ec067b9c1f75e00926320a7f4eb0f6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 234456446,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old rudder, 1.95 m, standing in a repair frame: two old planks and a new one of raw pine held by iron straps, the cracked stock between two bolted plates, copper patches. Pin pitch 0.64 m as on ORRA-0410. The tiller lies in front, with offcuts and a hammer. 2.2 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2911",
+   "family_id": "F411",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2911_CargoPallet_MendedStack",
+   "asset_name": "Cargo pallet module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2911_CargoPallet_MendedStack.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2911_CargoPallet_MendedStack.png"
+   },
+   "dimensions_m": [
+    2.1045,
+    1.3756,
+    0.9054
+   ],
+   "bounds_min_m": [
+    -1.1341,
+    -0.7266,
+    -0.0007
+   ],
+   "bounds_max_m": [
+    0.9703,
+    0.649,
+    0.9047
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground under the middle of the stack",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_KitchenTimber",
+    "M_BM_PaintHullGreen",
+    "M_BM_SteelWorn",
+    "M_BM_StrawPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 25064,
+   "vertices": 14034,
+   "geometry_sha256": "51063297dfbb04f16fd91b328594a269a846c30e5c2e070f92986520ee2dcae4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1599296432,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Five cargo pallets of the size of ORRA-0411 (1.20 x 0.90 m) that are being rebuilt: new boards among old ones, one from a painted boat, runners with splints and iron bands. The top one lacks three boards, a hammer and nails lie on it; a sixth, broken pallet leans on the end as a source of boards, sawn timber lies on the other side. Stack 0.72 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2912",
+   "family_id": "F412",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2912_StationPlatform_TimberInfill",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2912_StationPlatform_TimberInfill.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2912_StationPlatform_TimberInfill.png"
+   },
+   "dimensions_m": [
+    4.0295,
+    3.2809,
+    1.8694
+   ],
+   "bounds_min_m": [
+    -2.0295,
+    -1.6444,
+    -0.049
+   ],
+   "bounds_max_m": [
+    2.0,
+    1.6366,
+    1.8204
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "end a",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end b",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "track centre line",
+      "pos_m": [
+       0,
+       -2.5,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the ground in the middle of the module; the track side is -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_Terracotta",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_TimberWeathered",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 30799,
+   "vertices": 17373,
+   "geometry_sha256": "0e9e338887f61b80844954c6799ac8b11cdff86c833512164557b8dd27c69e91",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1733306151,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old platform module, 4 x 3 m, 0.80 m high, with the ends and the track edge of ORRA-0412: the middle of the stone platform has fallen out and is bridged by a timber deck on nine posts, 1.8 m long, held to the stone with iron cramps. Under it lies a bank of earth and rubble, held at the back by old boards, so that nobody can look through. One end is relaid in setts and bricks. A rough railing stands at the back of the timber part. The top is level at 0.80 m, the two ends show rough fill.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.55x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2916",
+   "family_id": "F416",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2916_StationPavilion_ProppedShakes",
+   "asset_name": "Station waiting pavilion",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2916_StationPavilion_ProppedShakes.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2916_StationPavilion_ProppedShakes.png"
+   },
+   "dimensions_m": [
+    6.0553,
+    2.6229,
+    3.329
+   ],
+   "bounds_min_m": [
+    -2.6615,
+    -0.936,
+    -0.0392
+   ],
+   "bounds_max_m": [
+    3.3938,
+    1.6869,
+    3.2898
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the platform module it stands on, on the floor; the front faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_CastIron",
+    "M_BM_CopperBrowned",
+    "M_BM_WaxedCanvas_Tarred",
+    "M_BM_Terracotta",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_PaintOchre",
+    "M_BM_PaintSlateBlue",
+    "M_BM_LampGlass",
+    "M_BM_LampGlow",
+    "M_BM_WaterFilm",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 88486,
+   "vertices": 45940,
+   "geometry_sha256": "0d03e88dbb09306bf88e7ca84bc635fd7fdfa4f1efcef771fa490595660f4327",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 760039163,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old waiting pavilion built against a stone wall that is older still: shake roof with a copper sheet and a tarred cloth over two holes, one post renewed on a stone block, one with a new foot, a raking prop at the corner (+X), one end boarded with planks from many sources, an old blue door as the other end wall, a plank bench on three stones. Roof 5.2 x 2.3 m, 3.3 m high, headroom 2.3 m under the beam. With wall and prop it is 6.1 m long: lay two platform modules side by side under it. The copper sheet leaks: a bucket stands under it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2917",
+   "family_id": "F417",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2917_StationTimetable_OldDoor",
+   "asset_name": "Station timetable board",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2917_StationTimetable_OldDoor.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2917_StationTimetable_OldDoor.png"
+   },
+   "dimensions_m": [
+    1.7709,
+    1.1499,
+    2.9695
+   ],
+   "bounds_min_m": [
+    -0.8708,
+    -0.5493,
+    -0.0574
+   ],
+   "bounds_max_m": [
+    0.9001,
+    0.6005,
+    2.9121
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground between the two posts; the board faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_LimestoneWeathered",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_PaintSlateBlue",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_PaintRedClay",
+    "M_BM_PaintOchre",
+    "M_BM_PaintBoneWhite",
+    "M_BM_CopperBrowned",
+    "M_BM_LampGlass",
+    "M_BM_LampGlow",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 24107,
+   "vertices": 13366,
+   "geometry_sha256": "d09897ae69bbdcf21672fbab21a28800ca4fde6f0ae980a7b81a92907411728d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 234364323,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Timetable of an old halt, made from a blue door on two posts that do not match (a timber and an iron pipe). Six rows: a hanging board with a picture and up to four coloured discs on nails, no writing. Hinges and door knob are still there; a small shake roof with a copper patch, a lamp and a bell. 2.9 m high, 1.8 m wide.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 144 of 24107 triangles (0.60%) have no UV area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2918",
+   "family_id": "F418",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2918_RailCarriage_SlattedVan",
+   "asset_name": "Small rail freight carriage exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2918_RailCarriage_SlattedVan.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2918_RailCarriage_SlattedVan.png"
+   },
+   "dimensions_m": [
+    4.332,
+    2.0275,
+    2.676
+   ],
+   "bounds_min_m": [
+    -2.166,
+    -1.0137,
+    0.257
+   ],
+   "bounds_max_m": [
+    2.166,
+    1.0137,
+    2.933
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "coupling a",
+      "pos_m": [
+       -2.166,
+       0,
+       0.8
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "coupling b",
+      "pos_m": [
+       2.166,
+       0,
+       0.8
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the ground under the middle of the carriage; the length runs along X. Put it on the centre line of the track: the wheels stand on rails with their head at 0.28 m",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_PaintHullGreen",
+    "M_BM_PaintOchre",
+    "M_BM_WaxedCanvas_Tarred",
+    "M_BM_SailCanvas",
+    "M_BM_CopperBrowned",
+    "M_BM_SackJute",
+    "M_BM_StrawPacked",
+    "M_BM_LampGlass",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 81928,
+   "vertices": 43080,
+   "geometry_sha256": "b44aa227b078add7abd8e3b40db1aca2a444fa1b661253775ade400f26c832e0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 16
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1155163856,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old rail van with closed boards below and open slats above, 3.6 x 1.7 m, floor at 0.90 m, buffers at 0.80 m and 2.166 m from the middle as on ORRA-0418 (couple at 4.33 m). Truss rods hold the tired frame, one sole bar is scarfed, one wheel is a spoked one from another wagon, boards of many ages, a tarred cloth roof with patches of canvas and copper. The gate of odd planks is open on the -Y side (doorway 1.12 m) and closed on +Y.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.257 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2919",
+   "family_id": "F419",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2919_LuggageTrolley_OddWheels",
+   "asset_name": "Station luggage trolley",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2919_LuggageTrolley_OddWheels.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2919_LuggageTrolley_OddWheels.png"
+   },
+   "dimensions_m": [
+    2.4094,
+    1.017,
+    1.2328
+   ],
+   "bounds_min_m": [
+    -1.5719,
+    -0.517,
+    -0.001
+   ],
+   "bounds_max_m": [
+    0.8375,
+    0.5,
+    1.2318
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the floor under the middle of the deck; the push frame points to +X, the pulling rope to -X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_PaintHullGreen",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_PaintRedClay",
+    "M_BM_RopeFibre",
+    "M_BM_LeatherTan",
+    "M_BM_BrassAged",
+    "M_BM_PaintOchre",
+    "M_BM_SailCanvas",
+    "M_BM_WillowRod",
+    "M_BM_ClothStriped"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 34522,
+   "vertices": 19193,
+   "geometry_sha256": "6ce7226373d0a86d2a74ff098199026088971cad98db96b4efacf16badf979b3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1915056145,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old luggage trolley, deck 1.56 x 0.80 m at 0.42 m as ORRA-0419, built up again from leftovers: four wheels of four kinds (solid, spoked, two of iron), boards of three sources, sticks as side stakes and a piece of a garden gate as push frame, 1.08 m high. A rope with a wooden grip serves for pulling. Cases, a roll and a sack tied down.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.65x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2920",
+   "family_id": "F420",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2920_TrailShelter_BoatRoof",
+   "asset_name": "Coastal trail waystation shelter",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2920_TrailShelter_BoatRoof.fbx",
+    "blend": "source/Batch_065.blend",
+    "preview": "previews/ORRA-2920_TrailShelter_BoatRoof.png"
+   },
+   "dimensions_m": [
+    6.139,
+    2.8506,
+    3.335
+   ],
+   "bounds_min_m": [
+    -2.9796,
+    -1.4026,
+    -0.0765
+   ],
+   "bounds_max_m": [
+    3.1595,
+    1.448,
+    3.2585
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the ground in the middle of the floor; the open side is -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_PaintSlateBlue",
+    "M_BM_TimberWeathered",
+    "M_BM_PaintBoneWhite",
+    "M_BM_PineRaw_Seasoned",
+    "M_BM_CastIron",
+    "M_BM_CopperBrowned",
+    "M_BM_WaxedCanvas_Tarred",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RopeFibre",
+    "M_BM_LampGlass",
+    "M_BM_LampGlow",
+    "M_BM_WillowRod",
+    "M_BM_Moss",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 76866,
+   "vertices": 40996,
+   "geometry_sha256": "82a21072383918a31f0e447933cb698323fe4f2dba1391dc3c8fbeaa56b9d389",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 20
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2137749544,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Coast-path shelter roofed with an old boat, 5.8 x 2.5 m, laid keel up on a stone wall and three posts that do not match (a timber, an oar bound to a pole, a new pine post). New strakes, copper and tarred patches, moss on the bottom; inside the ribs and two thwarts can be seen. Plank bench on three stones, wave tile of the coast path, lantern, basket. Floor 3.7 x 1.9 m, headroom at the open side 2.1 m or more between the posts, 3.3 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.48x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  }
+ ]
+}
