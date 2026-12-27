@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-27 05:54 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-27 06:09 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 2280 |
-| Validated (file checks passed) | 1993 |
-| Uploaded (content verified on GitHub) | 1993 |
-| Remaining (not started) | 720 |
+| Completed (files exist) | 2340 |
+| Validated (file checks passed) | 2098 |
+| Uploaded (content verified on GitHub) | 2040 |
+| Remaining (not started) | 660 |
 | Total | 3000 |
 
 Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.
@@ -65,6 +65,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_045 | ORRA-1521 to ORRA-2540 (60) | [commit ee9d399](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/ee9d399c1e39644a7af85851692a739b54edaf39/Batch_045) | 189 MB | 2026-12-27 04:06 |
 | Batch_046 | ORRA-1581 to ORRA-2600 (60) | [commit 051edc6](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/051edc62bbd80cd54269e91d2628268bd9870ae4/Batch_046) | 226 MB | 2026-12-27 02:21 |
 | Batch_047 | ORRA-1541 to ORRA-2560 (60) | [commit e3ca75f](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/e3ca75f68c8644901ded497b0748a9efde21124a/Batch_047) | 162 MB | 2026-12-27 03:50 |
+| Batch_048 | ORRA-1601 to ORRA-2620 (47) | [commit 188f2bb](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/188f2bbf0d6b53440ebd2b754c5345533124e807/Batch_048) | 260 MB | 2026-12-27 06:09 |
 | Batch_049 | ORRA-1561 to ORRA-2580 (60) | [commit 8720da7](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/8720da7af320c2c2361cb01d1cdff5506be483e4/Batch_049) | 250 MB | 2026-12-27 03:26 |
 | Batch_050 | ORRA-1621 to ORRA-2640 (60) | [commit 9b3ad09](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/9b3ad0948593d598d4d2e8740b2da063ba9b6915/Batch_050) | 612 MB | 2026-12-27 02:02 |
 | Batch_054 | ORRA-1741 to ORRA-2760 (60) | [commit 1999556](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/19995569863069977ce32cf556ea65d94a4b307f/Batch_054) | 200 MB | 2026-12-27 05:04 |
@@ -79,11 +80,11 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Doors, windows and glazing | 120 | 120 | 120 | 120 | 0 |
 | Commerce and facade detail | 120 | 120 | 120 | 120 | 0 |
 | Harbor and coastal structures | 120 | 120 | 120 | 120 | 0 |
-| Roads, pathways and circulation | 120 | 120 | 73 | 73 | 0 |
+| Roads, pathways and circulation | 120 | 120 | 120 | 120 | 0 |
 | Terrain and geological formations | 120 | 120 | 120 | 120 | 0 |
-| Water, shore and wet ground | 120 | 120 | 60 | 60 | 0 |
+| Water, shore and wet ground | 120 | 120 | 118 | 60 | 0 |
 | Trees and woody vegetation | 120 | 60 | 60 | 60 | 60 |
-| Understory and ground cover | 120 | 60 | 60 | 60 | 60 |
+| Understory and ground cover | 120 | 120 | 60 | 60 | 0 |
 | Farms, orchards and gardens | 120 | 60 | 60 | 60 | 60 |
 | Player settlement construction kit | 120 | 120 | 60 | 60 | 0 |
 | Water, energy and town utilities | 120 | 120 | 120 | 120 | 0 |
