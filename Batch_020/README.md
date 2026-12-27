@@ -190,27 +190,29 @@ All stairs and balconies are made for an upper floor 3.0 m above the ground floo
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BrickCoursed | 2.0 | 2048 px |
-| M_BM_BrickFace | 1.0 | 1024 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_ClayRoofTile | 1.0 | 1024 px |
-| M_BM_CopperPatina | 1.0 | 1024 px |
-| M_BM_CopperPatina_Downpipe | 1.0 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_LeadSheet | 1.0 | 1024 px |
-| M_BM_LimePlaster | 4.0 | 2048 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_PaintedTimber_HarborBlue | 1.0 | 1024 px |
-| M_BM_PaintedTimber_OxideRed | 1.0 | 1024 px |
-| M_BM_PaintedTimber_SageGreen | 1.0 | 1024 px |
-| M_BM_RoofSlate | 1.0 | 1024 px |
-| M_BM_RubbleMasonry | 4.0 | 2048 px |
-| M_BM_TernePlate | 2.0 | 2048 px |
-| M_BM_TimberEndGrain | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_WindowGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BrickCoursed | 2.0 | 2048 px |  |
+| M_BM_BrickFace | 1.0 | 1024 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_ClayRoofTile | 1.0 | 1024 px |  |
+| M_BM_CopperPatina | 1.0 | 1024 px |  |
+| M_BM_CopperPatina_Downpipe | 1.0 | 1024 px | 0.44 x 0.31 x 0.235, everywhere |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_LeadSheet | 1.0 | 1024 px |  |
+| M_BM_LimePlaster | 4.0 | 2048 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_PaintedTimber_HarborBlue | 1.0 | 1024 px | 0.115 x 0.2 x 0.27, painted area only (ORM blue) |
+| M_BM_PaintedTimber_OxideRed | 1.0 | 1024 px | 0.255 x 0.082 x 0.058, painted area only (ORM blue) |
+| M_BM_PaintedTimber_SageGreen | 1.0 | 1024 px | 0.2 x 0.27 x 0.17, painted area only (ORM blue) |
+| M_BM_RoofSlate | 1.0 | 1024 px |  |
+| M_BM_RubbleMasonry | 4.0 | 2048 px |  |
+| M_BM_TernePlate | 2.0 | 2048 px |  |
+| M_BM_TimberEndGrain | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_WindowGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
 
 ## What was checked
 

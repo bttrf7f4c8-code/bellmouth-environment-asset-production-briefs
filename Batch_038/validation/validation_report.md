@@ -15,7 +15,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0866_PedlarPottery_Cloth | PASS | 27828 | 4 | 1.21 x 0.81 x 0.27 |  |
 | ORRA-0867_ClothPedlar_PackFrame | PASS | 35936 | 4 | 0.48 x 0.42 x 1.06 |  |
 | ORRA-0868_GrainBench_Sacks | WARN | 14714 | 6 | 1.07 x 0.73 x 0.49 | WARN `texel_density`: M_BM_RopeFibre: 3.16x the density its 0.125 m tile implies |
-| ORRA-0869_OilCarrier_FourJars | WARN | 11566 | 3 | 0.47 x 0.30 x 0.39 | WARN `texel_density`: M_BM_RopeFibre: 5.48x the density its 0.125 m tile implies |
+| ORRA-0869_OilCarrier_FourJars | WARN | 11558 | 3 | 0.47 x 0.30 x 0.39 | WARN `texel_density`: M_BM_RopeFibre: 5.48x the density its 0.125 m tile implies |
 | ORRA-0870_HerbHoop_Hanging | WARN | 20882 | 1 | 0.68 x 0.68 x 0.91 | WARN `texel_density`: M_BM_RopeFibre: 4.36x the density its 0.125 m tile implies; M_BM_FoodSkins: 2.89x the density its 1.0 m tile implies |
 | ORRA-0871_FishPegboard_Wall | WARN | 10052 | 4 | 0.86 x 0.15 x 0.51 | WARN `texel_density`: M_BM_RopeFibre: 3.97x the density its 0.125 m tile implies; M_BM_FishSkins_Smoked: 3.44x the density its 1.0 m tile implies; M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies |
 | ORRA-0872_StringStar_Stand | PASS | 1404 | 2 | 0.27 x 0.27 x 0.69 |  |

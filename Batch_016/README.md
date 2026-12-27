@@ -83,7 +83,7 @@ DecalSize = (20, 50, 50) for the 1 m decals          // half sizes in centimetre
 | ORRA-0479_DecalDirtBoots | primary | 1 x 1 x 0 | one-off | 2 | 0 | centre, on the ground |
 | ORRA-0480_DecalPlasterCracks | primary | 1 x 0 x 1 | one-off | 2 | 0 | lower edge, middle, on the wall line y = 0 |
 | ORRA-0481_WelcomeSign | primary | 3.31 x 0.91 x 2.33 | one-off | 36,940 | 4 | centre between the piers at ground level; the sign faces -Y (Unreal: +Y) |
-| ORRA-0482_CooperativeSignboard | primary | 3.12 x 0.16 x 0.63 | one-off | 16,332 | 1 | centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y) |
+| ORRA-0482_CooperativeSignboard | primary | 3.12 x 0.16 x 0.63 | one-off | 16,904 | 1 | centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y) |
 | ORRA-0483_MarketDirectionSign | primary | 1.35 x 0.36 x 2.88 | one-off | 10,356 | 3 | centre of the post at ground level; the arrow points along +X |
 | ORRA-0484_RiverCrossingMarker | primary | 1.52 x 0.89 x 1.87 | one-off | 12,366 | 2 | centre of the stone at ground level; the sign faces -Y (Unreal: +Y) |
 | ORRA-0485_FarmRouteMarker | primary | 1.04 x 0.74 x 2.01 | one-off | 9,388 | 2 | centre of the foot at ground level; the sign faces -Y (Unreal: +Y) |
@@ -103,7 +103,7 @@ DecalSize = (20, 50, 50) for the 1 m decals          // half sizes in centimetre
 | ORRA-0499_MeridianTrailSign | primary | 0.94 x 0.94 x 2.4 | one-off | 8,176 | 5 | centre of the foot at ground level; the sign faces -Y (Unreal: +Y), the brass line runs along Y |
 | ORRA-0500_CivicFlag | primary | 2.84 x 1.48 x 7.45 | one-off | 11,208 | 5 | centre of the foot at ground level; the flag flies along +X |
 | ORRA-0481_WelcomeSign_Blank | companion | 3.3 x 0.91 x 2.33 | one-off | 31,444 | 4 | centre between the piers at ground level; the sign faces -Y (Unreal: +Y) |
-| ORRA-0482_CooperativeSignboard_Blank | companion | 3.12 x 0.16 x 0.63 | one-off | 10,892 | 1 | centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y) |
+| ORRA-0482_CooperativeSignboard_Blank | companion | 3.12 x 0.16 x 0.63 | one-off | 11,464 | 1 | centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y) |
 | ORRA-0483_MarketDirectionSign_Blank | companion | 1.35 x 0.37 x 2.88 | one-off | 6,636 | 3 | centre of the post at ground level; the arrow points along +X |
 | ORRA-0484_RiverCrossingMarker_Blank | companion | 1.58 x 0.83 x 1.87 | one-off | 8,330 | 2 | centre of the stone at ground level; the sign faces -Y (Unreal: +Y) |
 | ORRA-0485_FarmRouteMarker_Blank | companion | 0.99 x 0.85 x 2.01 | one-off | 7,684 | 2 | centre of the foot at ground level; the sign faces -Y (Unreal: +Y) |
@@ -206,54 +206,56 @@ DecalSize = (20, 50, 50) for the 1 m decals          // half sizes in centimetre
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BasaltSett | 1.0 | 1024 px |
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_CandleWax | 0.25 | 256 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_CivicFlag | 1.5 | 1024 px |
-| M_BM_ClayRoofWave | 2.0 | 2048 px |
-| M_BM_CliffThinBeds | 3.0 | 2048 px |
-| M_BM_CobbleWet | 2.0 | 2048 px |
-| M_BM_CopperSheetPatina | 2.0 | 2048 px |
-| M_BM_DecalDampStreaks | 1.0 | 1024 px |
-| M_BM_DecalDirtBoots | 1.0 | 1024 px |
-| M_BM_DecalMoss | 1.0 | 1024 px |
-| M_BM_DecalPlasterCracks | 1.0 | 1024 px |
-| M_BM_DryStonePath | 2.0 | 2048 px |
-| M_BM_FarmSoilPacked | 2.0 | 2048 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_GlazedCeramic | 0.5 | 1024 px |
-| M_BM_GlazedCream | 0.5 | 1024 px |
-| M_BM_GlazedWallTile | 1.0 | 2048 px |
-| M_BM_HarborCopperPatina | 1.0 | 1024 px |
-| M_BM_IronPanelRusted | 2.0 | 2048 px |
-| M_BM_KitchenTimber | 1.0 | 1024 px |
-| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LeatherTan | 0.5 | 1024 px |
-| M_BM_LimestoneMasonry | 2.0 | 2048 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_LinenClay | 1.0 | 1024 px |
-| M_BM_MapSheet | 1.0 | 1024 px |
-| M_BM_PaintRedClay | 1.0 | 1024 px |
-| M_BM_PlasterDamp | 2.0 | 2048 px |
-| M_BM_RiverSedimentDark | 2.0 | 2048 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_RopeMat | 0.25 | 1024 px |
-| M_BM_SailclothRough | 0.5 | 1024 px |
-| M_BM_ShingleBeach | 2.0 | 2048 px |
-| M_BM_SignField | 1.0 | 1024 px |
-| M_BM_SignPaintBlue | 1.0 | 1024 px |
-| M_BM_SignPaintGreen | 1.0 | 1024 px |
-| M_BM_SoilTilled | 1.0 | 1024 px |
-| M_BM_StovePolish | 1.0 | 1024 px |
-| M_BM_StrawPacked | 0.5 | 1024 px |
-| M_BM_TimberPaintChipped | 2.0 | 2048 px |
-| M_BM_TimberPlanksOld | 2.0 | 2048 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BasaltSett | 1.0 | 1024 px |  |
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_CandleWax | 0.25 | 256 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_CivicFlag | 1.5 | 1024 px |  |
+| M_BM_ClayRoofWave | 2.0 | 2048 px |  |
+| M_BM_CliffThinBeds | 3.0 | 2048 px |  |
+| M_BM_CobbleWet | 2.0 | 2048 px |  |
+| M_BM_CopperSheetPatina | 2.0 | 2048 px |  |
+| M_BM_DecalDampStreaks | 1.0 | 1024 px |  |
+| M_BM_DecalDirtBoots | 1.0 | 1024 px |  |
+| M_BM_DecalMoss | 1.0 | 1024 px |  |
+| M_BM_DecalPlasterCracks | 1.0 | 1024 px |  |
+| M_BM_DryStonePath | 2.0 | 2048 px |  |
+| M_BM_FarmSoilPacked | 2.0 | 2048 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_GlazedCeramic | 0.5 | 1024 px |  |
+| M_BM_GlazedCream | 0.5 | 1024 px |  |
+| M_BM_GlazedWallTile | 1.0 | 2048 px |  |
+| M_BM_HarborCopperPatina | 1.0 | 1024 px |  |
+| M_BM_IronPanelRusted | 2.0 | 2048 px |  |
+| M_BM_KitchenTimber | 1.0 | 1024 px |  |
+| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LeatherTan | 0.5 | 1024 px |  |
+| M_BM_LimestoneMasonry | 2.0 | 2048 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_LinenClay | 1.0 | 1024 px |  |
+| M_BM_MapSheet | 1.0 | 1024 px |  |
+| M_BM_PaintRedClay | 1.0 | 1024 px |  |
+| M_BM_PlasterDamp | 2.0 | 2048 px |  |
+| M_BM_RiverSedimentDark | 2.0 | 2048 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_RopeMat | 0.25 | 1024 px |  |
+| M_BM_SailclothRough | 0.5 | 1024 px |  |
+| M_BM_ShingleBeach | 2.0 | 2048 px |  |
+| M_BM_SignField | 1.0 | 1024 px |  |
+| M_BM_SignPaintBlue | 1.0 | 1024 px |  |
+| M_BM_SignPaintGreen | 1.0 | 1024 px |  |
+| M_BM_SoilTilled | 1.0 | 1024 px |  |
+| M_BM_StovePolish | 1.0 | 1024 px |  |
+| M_BM_StrawPacked | 0.5 | 1024 px |  |
+| M_BM_TimberPaintChipped | 2.0 | 2048 px |  |
+| M_BM_TimberPlanksOld | 2.0 | 2048 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
 
 ## What was checked
 
@@ -261,7 +263,7 @@ Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 52 pa
 
 Warnings:
 
-* ORRA-0482_CooperativeSignboard: degenerate_triangles: 6 of 16332 triangles have (near) zero area
+* ORRA-0482_CooperativeSignboard: degenerate_triangles: 6 of 16904 triangles have (near) zero area
 * ORRA-0485_FarmRouteMarker: texel_density: M_BM_RopeFibre: 3.14x the density its 0.125 m tile implies
 * ORRA-0486_MountainTrailMarker: texel_density: M_BM_RopeFibre: 2.86x the density its 0.125 m tile implies
 * ORRA-0490_FerryTimetableBoard: texel_density: M_BM_RopeFibre: 2.24x the density its 0.125 m tile implies; M_BM_SignField: 4.87x the density its 1.0 m tile implies
@@ -270,7 +272,7 @@ Warnings:
 * ORRA-0498_PlotMarker: texel_density: M_BM_RopeFibre: 4.01x the density its 0.125 m tile implies
 * ORRA-0499_MeridianTrailSign: texel_density: M_BM_SignField: 2.97x the density its 1.0 m tile implies
 * ORRA-0500_CivicFlag: texel_density: M_BM_RopeFibre: 3.44x the density its 0.125 m tile implies
-* ORRA-0482_CooperativeSignboard_Blank: degenerate_triangles: 6 of 10892 triangles have (near) zero area
+* ORRA-0482_CooperativeSignboard_Blank: degenerate_triangles: 6 of 11464 triangles have (near) zero area
 * ORRA-0485_FarmRouteMarker_Blank: texel_density: M_BM_RopeFibre: 3.14x the density its 0.125 m tile implies
 * ORRA-0486_MountainTrailMarker_Blank: texel_density: M_BM_RopeFibre: 2.86x the density its 0.125 m tile implies
 * ORRA-0493_LibrarySign_Blank: uv_area: 88 of 7248 triangles (1.21%) have no UV area

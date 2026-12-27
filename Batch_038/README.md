@@ -77,7 +77,7 @@ set on the dray, it is 2.15 m; its two stays come down to 2.07 m close to the wh
 | ORRA-0866_PedlarPottery_Cloth | primary | 1.21 x 0.81 x 0.27 | one-off | 27,828 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-0867_ClothPedlar_PackFrame | primary | 0.48 x 0.42 x 1.06 | one-off | 35,936 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-0868_GrainBench_Sacks | primary | 1.07 x 0.73 x 0.49 | one-off | 14,714 | 6 | centre at floor level; the front is on -Y (Unreal: +Y) |
-| ORRA-0869_OilCarrier_FourJars | primary | 0.47 x 0.3 x 0.39 | one-off | 11,566 | 3 | centre of the underside; the front is on -Y (Unreal: +Y) |
+| ORRA-0869_OilCarrier_FourJars | primary | 0.47 x 0.3 x 0.39 | one-off | 11,558 | 3 | centre of the underside; the front is on -Y (Unreal: +Y) |
 | ORRA-0870_HerbHoop_Hanging | primary | 0.68 x 0.68 x 0.91 | one-off | 20,882 | 1 | at the hook it hangs from; everything is below it |
 | ORRA-0871_FishPegboard_Wall | primary | 0.86 x 0.15 x 0.51 | one-off | 10,052 | 4 | middle of the board on the wall face (y = 0), room side to -Y (Unreal: +Y) |
 | ORRA-0872_StringStar_Stand | primary | 0.27 x 0.27 x 0.69 | one-off | 1,404 | 2 | centre of the underside; the front is on -Y (Unreal: +Y) |
@@ -168,56 +168,58 @@ set on the dray, it is 2.15 m; its two stays come down to 2.07 m close to the wh
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_BreadCrust | 0.25 | 512 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_CheeseAtlas | 1.0 | 1024 px |
-| M_BM_ClothStriped | 1.0 | 1024 px |
-| M_BM_ClothStripedYellow | 1.0 | 1024 px |
-| M_BM_CrushedIce | 0.5 | 1024 px |
-| M_BM_FishSkins | 1.0 | 1024 px |
-| M_BM_FishSkins_Smoked | 1.0 | 1024 px |
-| M_BM_FlourHeap | 0.4 | 512 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_FoodSkins | 1.0 | 1024 px |
-| M_BM_GlazedCeramic | 0.5 | 1024 px |
-| M_BM_GlazedCream | 0.5 | 1024 px |
-| M_BM_GrainHeap | 0.2 | 1024 px |
-| M_BM_GrainHeap_Green | 0.2 | 1024 px |
-| M_BM_GrainHeap_Red | 0.2 | 1024 px |
-| M_BM_HarborCopperPatina | 1.0 | 1024 px |
-| M_BM_IronPaintGreen | 1.0 | 1024 px |
-| M_BM_KitchenCopper | 0.5 | 1024 px |
-| M_BM_KitchenTimber | 1.0 | 1024 px |
-| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LeatherTan | 0.5 | 1024 px |
-| M_BM_LeatherTan_Dark | 0.5 | 1024 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_LinenClay | 1.0 | 1024 px |
-| M_BM_LinenOat | 1.0 | 1024 px |
-| M_BM_LinenOat_Ochre | 1.0 | 1024 px |
-| M_BM_LinenOat_Sage | 1.0 | 1024 px |
-| M_BM_LinenOat_Slate | 1.0 | 1024 px |
-| M_BM_Moss | 1.0 | 1024 px |
-| M_BM_NoticePaper | 0.6 | 1024 px |
-| M_BM_PaintBoneWhite | 1.0 | 1024 px |
-| M_BM_PaintHullGreen | 1.0 | 1024 px |
-| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_PineRaw | 1.0 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_SackJute | 0.4 | 1024 px |
-| M_BM_SailCanvas | 1.0 | 1024 px |
-| M_BM_StovePolish | 1.0 | 1024 px |
-| M_BM_StrawPacked | 0.5 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_WaxedCanvas | 1.0 | 1024 px |
-| M_BM_WillowRod | 0.25 | 512 px |
-| M_BM_WoolBlanket | 1.0 | 1024 px |
-| M_BM_WrapPaper | 0.5 | 512 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_BreadCrust | 0.25 | 512 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_CheeseAtlas | 1.0 | 1024 px |  |
+| M_BM_ClothStriped | 1.0 | 1024 px |  |
+| M_BM_ClothStripedYellow | 1.0 | 1024 px |  |
+| M_BM_CrushedIce | 0.5 | 1024 px |  |
+| M_BM_FishSkins | 1.0 | 1024 px |  |
+| M_BM_FishSkins_Smoked | 1.0 | 1024 px | 1.35 x 1 x 0.52, everywhere |
+| M_BM_FlourHeap | 0.4 | 512 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_FoodSkins | 1.0 | 1024 px |  |
+| M_BM_GlazedCeramic | 0.5 | 1024 px |  |
+| M_BM_GlazedCream | 0.5 | 1024 px |  |
+| M_BM_GrainHeap | 0.2 | 1024 px |  |
+| M_BM_GrainHeap_Green | 0.2 | 1024 px | 0.62 x 0.92 x 0.52, everywhere |
+| M_BM_GrainHeap_Red | 0.2 | 1024 px | 1.05 x 0.52 x 0.36, everywhere |
+| M_BM_HarborCopperPatina | 1.0 | 1024 px |  |
+| M_BM_IronPaintGreen | 1.0 | 1024 px |  |
+| M_BM_KitchenCopper | 0.5 | 1024 px |  |
+| M_BM_KitchenTimber | 1.0 | 1024 px |  |
+| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LeatherTan | 0.5 | 1024 px |  |
+| M_BM_LeatherTan_Dark | 0.5 | 1024 px | 0.62 x 0.52 x 0.46, everywhere |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_LinenClay | 1.0 | 1024 px |  |
+| M_BM_LinenOat | 1.0 | 1024 px |  |
+| M_BM_LinenOat_Ochre | 1.0 | 1024 px | 0.9 x 0.62 x 0.3, everywhere |
+| M_BM_LinenOat_Sage | 1.0 | 1024 px | 0.49 x 0.6 x 0.63, everywhere |
+| M_BM_LinenOat_Slate | 1.0 | 1024 px | 0.34 x 0.47 x 0.56, everywhere |
+| M_BM_Moss | 1.0 | 1024 px |  |
+| M_BM_NoticePaper | 0.6 | 1024 px |  |
+| M_BM_PaintBoneWhite | 1.0 | 1024 px |  |
+| M_BM_PaintHullGreen | 1.0 | 1024 px |  |
+| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_PineRaw | 1.0 | 1024 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_SackJute | 0.4 | 1024 px |  |
+| M_BM_SailCanvas | 1.0 | 1024 px |  |
+| M_BM_StovePolish | 1.0 | 1024 px |  |
+| M_BM_StrawPacked | 0.5 | 1024 px |  |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_WaxedCanvas | 1.0 | 1024 px |  |
+| M_BM_WillowRod | 0.25 | 512 px |  |
+| M_BM_WoolBlanket | 1.0 | 1024 px |  |
+| M_BM_WrapPaper | 0.5 | 512 px |  |
 
 ## What was checked
 

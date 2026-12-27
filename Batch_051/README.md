@@ -303,46 +303,48 @@ z = 0 is the ground beside the water (harbour tiles: the still water itself). Me
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BarkPale | 1.0 | 1024 px |
-| M_BM_BasaltSett | 1.0 | 1024 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_EarthPacked | 2.0 | 2048 px |
-| M_BM_EarthPacked_Peat | 2.0 | 2048 px |
-| M_BM_FoamLace | 4.0 | 2048 px |
-| M_BM_FoamWrack | 4.0 | 2048 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_GlazedCeramic | 0.5 | 1024 px |
-| M_BM_GrassSoil | 2.0 | 2048 px |
-| M_BM_GravelCompacted_ShellSand | 2.0 | 2048 px |
-| M_BM_HarborCopperPatina | 1.0 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_Moss | 1.0 | 1024 px |
-| M_BM_PuddleFilm | 1.0 | 1024 px |
-| M_BM_ReedBlade | 0.5 | 512 px |
-| M_BM_ReedBlade_Dead | 0.5 | 512 px |
-| M_BM_ReedBlade_Kelp | 0.5 | 512 px |
-| M_BM_ReedBlade_Redweed | 0.5 | 512 px |
-| M_BM_ReedBlade_SeaLettuce | 0.5 | 512 px |
-| M_BM_ReedBlade_Waterweed | 0.5 | 512 px |
-| M_BM_ReedBlade_Weed | 0.5 | 512 px |
-| M_BM_RiverPebbles | 2.0 | 2048 px |
-| M_BM_RiverStone | 1.0 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_ShoreRock | 2.0 | 2048 px |
-| M_BM_SiltDark | 1.0 | 1024 px |
-| M_BM_SiltDark_Wet | 1.0 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_TimberWeathered_Silver | 2.0 | 2048 px |
-| M_BM_TufaCrust | 2.0 | 2048 px |
-| M_BM_WaterSurface | 1.0 | 1024 px |
-| M_BM_WaterfallSheet | 2.0 | 1024 px |
-| M_BM_WeedLine | 4.0 | 2048 px |
-| M_BM_WetSand | 2.0 | 2048 px |
-| M_BM_WetSilt_Dry | 2.0 | 1024 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BarkPale | 1.0 | 1024 px |  |
+| M_BM_BasaltSett | 1.0 | 1024 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_EarthPacked | 2.0 | 2048 px |  |
+| M_BM_EarthPacked_Peat | 2.0 | 2048 px | 0.46 x 0.43 x 0.44, everywhere |
+| M_BM_FoamLace | 4.0 | 2048 px |  |
+| M_BM_FoamWrack | 4.0 | 2048 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_GlazedCeramic | 0.5 | 1024 px |  |
+| M_BM_GrassSoil | 2.0 | 2048 px |  |
+| M_BM_GravelCompacted_ShellSand | 2.0 | 2048 px | 1.42 x 1.4 x 1.34, everywhere |
+| M_BM_HarborCopperPatina | 1.0 | 1024 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_Moss | 1.0 | 1024 px |  |
+| M_BM_PuddleFilm | 1.0 | 1024 px |  |
+| M_BM_ReedBlade | 0.5 | 512 px |  |
+| M_BM_ReedBlade_Dead | 0.5 | 512 px | 1.75 x 1.3 x 1.05, everywhere |
+| M_BM_ReedBlade_Kelp | 0.5 | 512 px | 0.5 x 0.36 x 0.17, everywhere |
+| M_BM_ReedBlade_Redweed | 0.5 | 512 px | 0.72 x 0.3 x 0.26, everywhere |
+| M_BM_ReedBlade_SeaLettuce | 0.5 | 512 px | 0.62 x 1.05 x 0.42, everywhere |
+| M_BM_ReedBlade_Waterweed | 0.5 | 512 px | 0.55 x 0.82 x 0.4, everywhere |
+| M_BM_ReedBlade_Weed | 0.5 | 512 px | 0.52 x 0.4 x 0.27, everywhere |
+| M_BM_RiverPebbles | 2.0 | 2048 px |  |
+| M_BM_RiverStone | 1.0 | 1024 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_ShoreRock | 2.0 | 2048 px |  |
+| M_BM_SiltDark | 1.0 | 1024 px |  |
+| M_BM_SiltDark_Wet | 1.0 | 1024 px | 1.28 x 1.2 x 1.08, everywhere |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_TimberWeathered_Silver | 2.0 | 2048 px | 1.55 x 1.62 x 1.72, everywhere |
+| M_BM_TufaCrust | 2.0 | 2048 px |  |
+| M_BM_WaterSurface | 1.0 | 1024 px |  |
+| M_BM_WaterfallSheet | 2.0 | 1024 px |  |
+| M_BM_WeedLine | 4.0 | 2048 px |  |
+| M_BM_WetSand | 2.0 | 2048 px |  |
+| M_BM_WetSilt_Dry | 2.0 | 1024 px | 1.95 x 1.86 x 1.72, everywhere |
 
 ## What was checked
 

@@ -258,30 +258,32 @@ Kerbs of the left bend: `KerbCurve_RisingInner` at (0, 2, 0) of the bend, `KerbC
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BasaltSett | 1.0 | 1024 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_EarthPacked | 2.0 | 2048 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_GravelCompacted | 2.0 | 2048 px |
-| M_BM_HarborCopperPatina | 1.0 | 1024 px |
-| M_BM_IronPaintGreen | 1.0 | 1024 px |
-| M_BM_JointCalm | 1.0 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_LimestoneWeathered_GreyBed | 2.0 | 2048 px |
-| M_BM_LimestoneWeathered_OtherQuarry | 2.0 | 2048 px |
-| M_BM_Moss | 1.0 | 1024 px |
-| M_BM_OvenBrick_Weathered | 0.5 | 1024 px |
-| M_BM_PaintHullGreen | 1.0 | 1024 px |
-| M_BM_PineRaw_Seasoned | 1.0 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_SettCalm | 1.0 | 1024 px |
-| M_BM_SettCalm_Renewed | 1.0 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BasaltSett | 1.0 | 1024 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_EarthPacked | 2.0 | 2048 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_GravelCompacted | 2.0 | 2048 px |  |
+| M_BM_HarborCopperPatina | 1.0 | 1024 px |  |
+| M_BM_IronPaintGreen | 1.0 | 1024 px |  |
+| M_BM_JointCalm | 1.0 | 1024 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_LimestoneWeathered_GreyBed | 2.0 | 2048 px | 0.62 x 0.66 x 0.7, everywhere |
+| M_BM_LimestoneWeathered_OtherQuarry | 2.0 | 2048 px | 0.98 x 0.8 x 0.6, everywhere |
+| M_BM_Moss | 1.0 | 1024 px |  |
+| M_BM_OvenBrick_Weathered | 0.5 | 1024 px | 0.74 x 1.16 x 1.42, everywhere |
+| M_BM_PaintHullGreen | 1.0 | 1024 px |  |
+| M_BM_PineRaw_Seasoned | 1.0 | 1024 px | 0.76 x 0.84 x 1, everywhere |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_SettCalm | 1.0 | 1024 px |  |
+| M_BM_SettCalm_Renewed | 1.0 | 1024 px | 1.42 x 1.3 x 1.1, everywhere |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
 
 ## What was checked
 

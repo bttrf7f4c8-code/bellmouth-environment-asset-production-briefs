@@ -99,6 +99,7 @@ SAGEL = tint_instance(FLAX, "Sage", (.49, .60, .63), False); SLATEL = tint_insta
 def face(o, out):
     """Frame of a vertical front: u to the right seen from outside, v up, w outwards."""
     n = unit(out); return A(o, float), np.stack([np.cross(Z, n), Z, n], 1)
+from orra_core import cap_tris
 def slab(b, poly, fr, t, mat, seed, r=.006, uvang=0., grime=.35, rings=3):
     """Shaped board with rounded edges: poly in the frame's u v plane, front at w = 0, body to -t."""
     p = A(poly, float); p = p if poly_area(p) > 0 else p[::-1]; n = len(p); d = np.roll(p, -1, 0) - p; nn = np.stack([d[:, 1], -d[:, 0]], 1) / np.linalg.norm(d, axis=1)[:, None]; m = nn + np.roll(nn, 1, 0); m = m / np.maximum((m * nn).sum(1), .35)[:, None]; a = np.linspace(0, np.pi / 2, rings); R_ = []
@@ -108,6 +109,8 @@ def slab(b, poly, fr, t, mat, seed, r=.006, uvang=0., grime=.35, rings=3):
     hz = np.r_[0, np.cumsum(np.linalg.norm(np.diff(A([q[0] for q in R_]), axis=0), axis=1))]
     for e in range(k - 1): U.append(np.stack([np.c_[s[i], 0 * i + hz[e]], np.c_[s[i], 0 * i + hz[e + 1]], np.c_[s[i + 1], 0 * i + hz[e + 1]], np.c_[s[i + 1], 0 * i + hz[e]]], 1) / T + o)
     c = p.mean(0); V = np.vstack([V, [[*c, 0], [*c, -t]]]); u2 = np.vstack([p, c[None]]) @ W_ / T + o; f0 = np.stack([i, j, 0 * i + k * n, 0 * i - 1], 1); f1 = np.stack([(k - 1) * n + j, (k - 1) * n + i, 0 * i + k * n + 1, 0 * i - 1], 1); U += [np.stack([u2[i], u2[j], u2[0 * i + n], u2[i]], 1), np.stack([u2[j], u2[i], u2[0 * i + n], u2[j]], 1)]
+    q = R_[0][:, :2] - c; q1 = np.roll(q, -1, 0)
+    if (q[:, 0] * q1[:, 1] - q[:, 1] * q1[:, 0]).min() < 1e-9: h = np.asarray(cap_tris(R_[0][:, :2]))[:, :3].astype(int); z = 0 * h[:, 0] - 1; V = V[:-2]; f0 = np.c_[h, z]; f1 = np.c_[(k - 1) * n + h[:, ::-1], z]; U = U[:-2] + [u2[h[:, [0, 1, 2, 0]]], u2[h[:, [2, 1, 0, 2]]]]      # outline with inward corners: cut into triangles instead of a fan
     V = V @ A(fr[1], float).T + A(fr[0], float); return b.add(V, np.vstack(F + [f0, f1]), np.concatenate(U), vcol(V, seed, grime), mat)
 def halfround(R, n=18, a0=np.pi, a1=2 * np.pi): return [(R * math.cos(t), R * math.sin(t)) for t in np.linspace(a0, a1, n)]
 def superell(a, c, p=3., n=36): t = np.arange(n) * 2 * np.pi / n; return np.stack([a * np.sign(np.cos(t)) * np.abs(np.cos(t)) ** (2 / p), c * np.sign(np.sin(t)) * np.abs(np.sin(t)) ** (2 / p)], 1)

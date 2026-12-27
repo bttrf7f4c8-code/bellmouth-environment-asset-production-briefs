@@ -835,6 +835,12 @@ def frame_preview(objs, path, az=-125., eye=1.65, lens=32, ground=True, refs=Tru
     bpy.data.objects["PV_Figure"].location = (*(c[:2] + side * (edge + .35)), gz); q = bpy.data.objects["PV_Cube1m"]; q.location = (*(c[:2] - side * (edge + .75)), gz); q.rotation_euler = (0, 0, a)
     cam = bpy.data.objects["PV_Cam"]; cam.data.lens = lens; half_w = edge + (1.35 if refs else .1); half_h = max(ext[2], 1.8 if refs else .1) / 2; asp = s.render.resolution_y / s.render.resolution_x; tanh = 18 / lens
     dist = max(half_w / tanh, half_h / (tanh * asp)) * fill + (abs(ext[0] / 2 * d[0]) + abs(ext[1] / 2 * d[1])); dist = max(dist, .6); tz = (lo[2] + ext[2] * (.45 if ext[2] < 2.2 else .49) if ext[2] > .5 else hi[2]) if target_z is None else target_z
+    if not refs:                                                    # step back until the whole piece is inside the picture
+        q = np.array([[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])
+        for _ in range(60):
+            p = np.array([*(c[:2] + d * dist), gz + eye]); f = np.array([c[0], c[1], tz]) - p; f /= np.linalg.norm(f); r = np.cross(f, [0, 0, 1.]); r /= np.linalg.norm(r); w = (q - p) @ f; h = (q - p) @ r / w / tanh; v = (q - p) @ np.cross(r, f) / w / (tanh * asp)
+            if w.min() > 0 and max(np.abs(h).max(), np.abs(v).max()) < .97: break
+            tz += .3 * (v.max() + v.min()) / 2 * dist * tanh * asp; dist *= 1.02
     pos = Vector((*(c[:2] + d * dist), gz + eye)); cam.location = pos; cam.rotation_euler = (Vector((c[0], c[1], tz)) - pos).to_track_quat("-Z", "Y").to_euler(); s.render.filepath = path; bpy.ops.render.render(write_still=True)
 
 def closeup(obj, path, az=-125., dist=1.5, pitch=32., at=None, lens=40):

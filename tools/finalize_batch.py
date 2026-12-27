@@ -22,8 +22,23 @@ def lod_text(e, kind):
     if k: return "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs"
     return e["lod"]
 
+def add_tints(b, m):
+    """Write the colour of tinted slots (shared/MATERIAL_TINTS.csv) and the meaning of the blue channel into the manifest. Stops if a tint is not in the table."""
+    t = {}; no = os.path.basename(os.path.abspath(b))[-3:]
+    for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "shared", "MATERIAL_TINTS.csv"), encoding="utf-8")):
+        if r["slot"] not in t or no in r["batches"].split(): t[r["slot"]] = r
+    for x in m["materials"]:
+        bc = os.path.basename(x.get("textures", {}).get("BC", "")); r = t.get(x["name"])
+        if r and bc == "T_" + r["textures_of"][2:] + "_BC.png": x["tint"] = dict(textures_of=r["textures_of"], multiply_linear_rgb=[float(r[k]) for k in "rgb"], only_painted_area=r["only_painted_area"] == "yes")
+        elif bc and bc != "T_" + x["name"][2:] + "_BC.png": raise SystemExit("STOP: %s uses %s, but its colour is not in shared/MATERIAL_TINTS.csv" % (x["name"], bc))
+        if bc == "T_BM_PaintedTimber_BC.png" and "paint mask" not in x["notes"]: x["notes"] = x["notes"].replace("ORM = AO/Roughness/Metallic", "ORM = AO/Roughness/paint mask, NOT metallic: set Metallic 0")
+
+def tint_text(x):
+    t = x.get("tint"); return "" if not t else "%s, %s" % (" x ".join("%g" % v for v in t["multiply_linear_rgb"]), "painted area only (ORM blue)" if t["only_painted_area"] else "everywhere")
+
 def finalize(b):
     P = lambda *a: os.path.join(b, *a); m = json.load(open(P("manifest.json"), encoding="utf-8")); r = json.load(open(P("validation", "validation_report.json"), encoding="utf-8")); R = {x["name"]: x for x in r["assets"]}; counts = {}; kind = {x["name"]: x.get("kind") for x in m["materials"]}
+    add_tints(b, m)
     for e in m["assets"]:
         e["lod"] = lod_text(e, kind)
         x = R.get(e["name"]); f = P(e["files"]["fbx"]); warn = [f'{c["check"]}: {c["reason"]}' for c in (x or {}).get("checks", []) if c["level"] == "WARN"]; fail = [f'{c["check"]}: {c["reason"]}' for c in (x or {}).get("checks", []) if c["level"] == "FAIL"]
@@ -38,7 +53,7 @@ def finalize(b):
         n = lambda v: ("%.2f" % v).rstrip("0").rstrip("."); L = [open(P("README_head.md"), encoding="utf-8").read().rstrip(), "", "## Assets", "", "| Name | Role | Size x/y/z (m) | Snap module (m) | Triangles | Hulls | Pivot |", "|---|---|---|---|---|---|---|"]
         for e in m["assets"]: s = e["snap"]["module_m"]; L.append(f'| {e["name"]} | {e["role"]} | {" x ".join(n(v) for v in e["dimensions_m"])} | {" x ".join(n(v) for v in s) if s else "one-off"} | {e["triangles"]:,} | {e["collision"]["hulls"]} | {e["pivot"]} |')
         L += ["", "### Notes per asset", ""] + [f'* **{e["name"]}**: {e["notes"]}' for e in m["assets"] if e.get("notes")]
-        L += ["", "## Materials", "", "| Slot | Tile (m) | Map size |", "|---|---|---|"] + [f'| {x["name"]} | {x["tile_size_m"]} | {str(x["texture_px"]) + " px" if x["texture_px"] else "no textures, see UNREAL_IMPORT.md / notes"} |' for x in m["materials"]]
+        L += ["", "## Materials", "", "Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).", "", "| Slot | Tile (m) | Map size | Tint |", "|---|---|---|---|"] + [f'| {x["name"]} | {x["tile_size_m"]} | {str(x["texture_px"]) + " px" if x["texture_px"] else "no textures, see UNREAL_IMPORT.md / notes"} | {tint_text(x)} |' for x in m["materials"]]
         tot = {k: sum(1 for e in m["assets"] if e["validation"]["result"] == k) for k in ("PASS", "WARN", "FAIL", "NOT RUN")}; W = [f'* {e["name"]}: {w}' for e in m["assets"] for w in e["validation"]["warnings"]]
         L += ["", "## What was checked", "", f'Every FBX was re-imported into an empty Blender {m["generator"]["blender"]} scene by Tool M: {tot["PASS"]} passed clean, {tot["WARN"]} passed with warnings, {tot["FAIL"]} failed, {tot["NOT RUN"]} not run. Details: `validation/validation_report.md`.', ""] + (["Warnings:", ""] + W if W else [])
         L += ["", "## Not verified", "", "* Unreal results reported by the project team so far: the 1 m reference cube measures 100 x 100 x 100 cm, and a first walking test on the roads (Batch_001) passed. Everything else about this batch in Unreal is untested: Nanite build, collision details, materials, lighting and frame cost.", "* Previews are Blender Cycles renders, not in-engine captures. Grey figure = 1.75 m, grey cube = 1 m."]

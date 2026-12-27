@@ -179,71 +179,73 @@ Food, dishes and tools on the V4 pieces are **part of the mesh**. For things the
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_AmberGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BarkPale | 1.0 | 1024 px |
-| M_BM_BasaltSett | 1.0 | 1024 px |
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_BreadCrumb | 0.25 | 512 px |
-| M_BM_BreadCrust | 0.25 | 512 px |
-| M_BM_BreadDough | 0.25 | 512 px |
-| M_BM_CandleWax | 0.25 | 256 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_CheeseAtlas | 1.0 | 1024 px |
-| M_BM_ClayRoofTile | 1.0 | 1024 px |
-| M_BM_ClothStriped | 1.0 | 1024 px |
-| M_BM_CopperPipe | 0.5 | 512 px |
-| M_BM_CopperPipe_Smoked | 0.5 | 512 px |
-| M_BM_FishSkins | 1.0 | 1024 px |
-| M_BM_FlourHeap | 0.4 | 512 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_FoodSkins | 1.0 | 1024 px |
-| M_BM_GlazedCeramic | 0.5 | 1024 px |
-| M_BM_GlazedCeramic_LeafGreen | 0.5 | 1024 px |
-| M_BM_GlazedCream | 0.5 | 1024 px |
-| M_BM_GlazedCream_SlateBlue | 0.5 | 1024 px |
-| M_BM_GlazedCream_White | 0.5 | 1024 px |
-| M_BM_GrainHeap | 0.2 | 1024 px |
-| M_BM_IronPaintRusted | 1.0 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_KitchenCopper | 0.5 | 1024 px |
-| M_BM_KitchenTimber | 1.0 | 1024 px |
-| M_BM_KitchenTimber_Scrubbed | 1.0 | 1024 px |
-| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LeadSheet | 1.0 | 1024 px |
-| M_BM_LeatherTan | 0.5 | 1024 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_LimestoneWeathered_Limewash | 2.0 | 2048 px |
-| M_BM_LinenClay | 1.0 | 1024 px |
-| M_BM_Moss | 1.0 | 1024 px |
-| M_BM_NoticePaper | 0.6 | 1024 px |
-| M_BM_OvenBrick | 0.5 | 1024 px |
-| M_BM_OvenBrick_Sooted | 0.5 | 1024 px |
-| M_BM_PaintHullGreen | 1.0 | 1024 px |
-| M_BM_PaintOchre | 1.0 | 1024 px |
-| M_BM_PaintRedClay | 1.0 | 1024 px |
-| M_BM_PaintedTimber_Cream | 1.0 | 1024 px |
-| M_BM_PaintedTimber_DeepGreen | 1.0 | 1024 px |
-| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_PineRaw | 1.0 | 1024 px |
-| M_BM_RoofSlate | 1.0 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_SackJute | 0.4 | 1024 px |
-| M_BM_SailCanvas | 1.0 | 1024 px |
-| M_BM_SoilTilled | 1.0 | 1024 px |
-| M_BM_SteelWorn | 0.25 | 512 px |
-| M_BM_StovePolish | 1.0 | 1024 px |
-| M_BM_StrawPacked | 0.5 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_TimberWeathered_Charred | 2.0 | 2048 px |
-| M_BM_TimberWeathered_Replaced | 2.0 | 2048 px |
-| M_BM_TimberWeathered_Silver | 2.0 | 2048 px |
-| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_WillowRod | 0.25 | 512 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_AmberGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BarkPale | 1.0 | 1024 px |  |
+| M_BM_BasaltSett | 1.0 | 1024 px |  |
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_BreadCrumb | 0.25 | 512 px |  |
+| M_BM_BreadCrust | 0.25 | 512 px |  |
+| M_BM_BreadDough | 0.25 | 512 px |  |
+| M_BM_CandleWax | 0.25 | 256 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_CheeseAtlas | 1.0 | 1024 px |  |
+| M_BM_ClayRoofTile | 1.0 | 1024 px |  |
+| M_BM_ClothStriped | 1.0 | 1024 px |  |
+| M_BM_CopperPipe | 0.5 | 512 px |  |
+| M_BM_CopperPipe_Smoked | 0.5 | 512 px | 0.3 x 0.3 x 0.33, everywhere |
+| M_BM_FishSkins | 1.0 | 1024 px |  |
+| M_BM_FlourHeap | 0.4 | 512 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_FoodSkins | 1.0 | 1024 px |  |
+| M_BM_GlazedCeramic | 0.5 | 1024 px |  |
+| M_BM_GlazedCeramic_LeafGreen | 0.5 | 1024 px | 0.8 x 1.02 x 0.58, everywhere |
+| M_BM_GlazedCream | 0.5 | 1024 px |  |
+| M_BM_GlazedCream_SlateBlue | 0.5 | 1024 px | 0.3 x 0.43 x 0.56, everywhere |
+| M_BM_GlazedCream_White | 0.5 | 1024 px | 1.22 x 1.26 x 1.32, everywhere |
+| M_BM_GrainHeap | 0.2 | 1024 px |  |
+| M_BM_IronPaintRusted | 1.0 | 1024 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_KitchenCopper | 0.5 | 1024 px |  |
+| M_BM_KitchenTimber | 1.0 | 1024 px |  |
+| M_BM_KitchenTimber_Scrubbed | 1.0 | 1024 px | 1.42 x 1.46 x 1.44, everywhere |
+| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LeadSheet | 1.0 | 1024 px |  |
+| M_BM_LeatherTan | 0.5 | 1024 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_LimestoneWeathered_Limewash | 2.0 | 2048 px | 1.62 x 1.6 x 1.52, everywhere |
+| M_BM_LinenClay | 1.0 | 1024 px |  |
+| M_BM_Moss | 1.0 | 1024 px |  |
+| M_BM_NoticePaper | 0.6 | 1024 px |  |
+| M_BM_OvenBrick | 0.5 | 1024 px |  |
+| M_BM_OvenBrick_Sooted | 0.5 | 1024 px | 0.34 x 0.3 x 0.29, everywhere |
+| M_BM_PaintHullGreen | 1.0 | 1024 px |  |
+| M_BM_PaintOchre | 1.0 | 1024 px |  |
+| M_BM_PaintRedClay | 1.0 | 1024 px |  |
+| M_BM_PaintedTimber_Cream | 1.0 | 1024 px | 0.8 x 0.72 x 0.55, painted area only (ORM blue) |
+| M_BM_PaintedTimber_DeepGreen | 1.0 | 1024 px | 0.095 x 0.15 x 0.118, painted area only (ORM blue) |
+| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_PineRaw | 1.0 | 1024 px |  |
+| M_BM_RoofSlate | 1.0 | 1024 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_SackJute | 0.4 | 1024 px |  |
+| M_BM_SailCanvas | 1.0 | 1024 px |  |
+| M_BM_SoilTilled | 1.0 | 1024 px |  |
+| M_BM_SteelWorn | 0.25 | 512 px |  |
+| M_BM_StovePolish | 1.0 | 1024 px |  |
+| M_BM_StrawPacked | 0.5 | 1024 px |  |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_TimberWeathered_Charred | 2.0 | 2048 px | 0.17 x 0.15 x 0.145, everywhere |
+| M_BM_TimberWeathered_Replaced | 2.0 | 2048 px | 1.62 x 1.34 x 0.98, everywhere |
+| M_BM_TimberWeathered_Silver | 2.0 | 2048 px | 1.55 x 1.62 x 1.72, everywhere |
+| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_WillowRod | 0.25 | 512 px |  |
 
 ## What was checked
 

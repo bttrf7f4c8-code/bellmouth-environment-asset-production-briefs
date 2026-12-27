@@ -87,6 +87,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 
 1. `deliveries/` has overview pictures. Each batch has a `README.md` with sizes, snap rules, warnings and known weak points.
 2. `shared/UNREAL_IMPORT.md` describes import settings and the master material. It is written from documentation. Only scale is confirmed in Unreal.
+   **`shared/MATERIAL_TINTS.csv` holds the exact colours of all tinted slots** (section 4d). Painted timber is not metallic: its ORM blue channel is a paint mask.
 3. Import `Batch_001/meshes/ORRA_REF_Cube1m.fbx` first. It must measure 100 x 100 x 100 units.
 
 ## Layout
@@ -94,7 +95,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 * `Batch_NNN/meshes` FBX, `textures` PNG, `previews` Blender renders, `validation` reports, `manifest.json` data per asset
 * `Batch_NNN/generator.py` + `orra_core.py` source code of the batch, `SHA256SUMS.txt` checksum of every file, `HANDOFF.md` short note for the importer
 * `shared/` current core library and shared textures
-* `tools/` M: FBX validator, `orient_check.py`: finds surfaces turned inside out, L: manifest and duplicate checker, A: building generator (unfinished), finalize, pack and delivery scripts
+* `tools/` M: FBX validator, N: Unreal staging helper (plan and dry run; its Unreal half has never run in Unreal), `orient_check.py`: finds surfaces turned inside out, L: manifest and duplicate checker, A: building generator (unfinished), finalize, pack and delivery scripts
 
 ## Not in the repository
 

@@ -186,34 +186,36 @@ Everything else stands alone and needs no partner.
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BasaltRock | 2.0 | 2048 px |
-| M_BM_BasaltRock_Rust | 2.0 | 2048 px |
-| M_BM_ClayCrust | 2.0 | 1024 px |
-| M_BM_CliffStrata | 4.0 | 2048 px |
-| M_BM_CliffStrata_Scar | 4.0 | 2048 px |
-| M_BM_CoastalShingle | 2.0 | 2048 px |
-| M_BM_DistantRidge | 64.0 | 1024 px |
-| M_BM_DistantRidge_Sun | 64.0 | 1024 px |
-| M_BM_EarthPacked | 2.0 | 2048 px |
-| M_BM_EarthPacked_Dry | 2.0 | 2048 px |
-| M_BM_EarthPacked_Peat | 2.0 | 2048 px |
-| M_BM_FreshBreak | 2.0 | 2048 px |
-| M_BM_GrassSoil | 2.0 | 2048 px |
-| M_BM_GrassSoil_Dry | 2.0 | 2048 px |
-| M_BM_GravelCompacted | 2.0 | 2048 px |
-| M_BM_GravelCompacted_ShellSand | 2.0 | 2048 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_LimestoneWeathered_Sun | 2.0 | 2048 px |
-| M_BM_Moss | 1.0 | 1024 px |
-| M_BM_Moss_Wrack | 1.0 | 1024 px |
-| M_BM_SaltCrust | 2.0 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_TimberWeathered_Silver | 2.0 | 2048 px |
-| M_BM_TufaCrust | 2.0 | 2048 px |
-| M_BM_WetSilt | 2.0 | 1024 px |
-| M_BM_WetSilt_Dry | 2.0 | 1024 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BasaltRock | 2.0 | 2048 px |  |
+| M_BM_BasaltRock_Rust | 2.0 | 2048 px | 1.62 x 1.26 x 0.98, everywhere |
+| M_BM_ClayCrust | 2.0 | 1024 px |  |
+| M_BM_CliffStrata | 4.0 | 2048 px |  |
+| M_BM_CliffStrata_Scar | 4.0 | 2048 px | 1.26 x 1.1 x 0.88, everywhere |
+| M_BM_CoastalShingle | 2.0 | 2048 px |  |
+| M_BM_DistantRidge | 64.0 | 1024 px |  |
+| M_BM_DistantRidge_Sun | 64.0 | 1024 px | 1.2 x 1.13 x 1.02, everywhere |
+| M_BM_EarthPacked | 2.0 | 2048 px |  |
+| M_BM_EarthPacked_Dry | 2.0 | 2048 px | 1.62 x 1.62 x 1.6, everywhere |
+| M_BM_EarthPacked_Peat | 2.0 | 2048 px | 0.46 x 0.43 x 0.44, everywhere |
+| M_BM_FreshBreak | 2.0 | 2048 px |  |
+| M_BM_GrassSoil | 2.0 | 2048 px |  |
+| M_BM_GrassSoil_Dry | 2.0 | 2048 px | 1.62 x 1.42 x 1.18, everywhere |
+| M_BM_GravelCompacted | 2.0 | 2048 px |  |
+| M_BM_GravelCompacted_ShellSand | 2.0 | 2048 px | 1.42 x 1.4 x 1.34, everywhere |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_LimestoneWeathered_Sun | 2.0 | 2048 px | 1.12 x 1.09 x 1.03, everywhere |
+| M_BM_Moss | 1.0 | 1024 px |  |
+| M_BM_Moss_Wrack | 1.0 | 1024 px | 0.62 x 0.4 x 0.24, everywhere |
+| M_BM_SaltCrust | 2.0 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_TimberWeathered_Silver | 2.0 | 2048 px | 1.55 x 1.62 x 1.72, everywhere |
+| M_BM_TufaCrust | 2.0 | 2048 px |  |
+| M_BM_WetSilt | 2.0 | 1024 px |  |
+| M_BM_WetSilt_Dry | 2.0 | 1024 px | 1.95 x 1.86 x 1.72, everywhere |
 
 ## What was checked
 

@@ -17,5 +17,5 @@ for b in args[1:]:
                 for f in sorted(fs):
                     r = os.path.relpath(os.path.join(p, f), d).replace(os.sep, "/")
                     if pick(r) and not any(k in r for k in SKIP): h.write(os.path.join(p, f), f"{b}/{r}"); n += 1
-            if kind == "assets": h.write(f"{ROOT}/shared/UNREAL_IMPORT.md", f"{b}/UNREAL_IMPORT.md"); n += 1
+            if kind == "assets": h.write(f"{ROOT}/shared/UNREAL_IMPORT.md", f"{b}/UNREAL_IMPORT.md"); h.write(f"{ROOT}/shared/MATERIAL_TINTS.csv", f"{b}/MATERIAL_TINTS.csv"); n += 2
         assert zipfile.ZipFile(z).testzip() is None; print(z, n, "files", round(os.path.getsize(z) / 1e6, 1), "MB")

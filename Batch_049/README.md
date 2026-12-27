@@ -526,56 +526,58 @@ Mounting heights above the shop floor: 1574 spring line at 1.77 m, 1578 on the k
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_BreadCrust | 0.25 | 512 px |
-| M_BM_BrickCoursed | 2.0 | 2048 px |
-| M_BM_BrickFace | 1.0 | 1024 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_ClayRoofTile | 1.0 | 1024 px |
-| M_BM_ClothStriped | 1.0 | 1024 px |
-| M_BM_ClothStripedYellow | 1.0 | 1024 px |
-| M_BM_CopperPatina | 1.0 | 1024 px |
-| M_BM_CopperPatina_Downpipe | 1.0 | 1024 px |
-| M_BM_CopperSheetSea | 1.0 | 1024 px |
-| M_BM_CrushedIce | 0.5 | 1024 px |
-| M_BM_FishSkins | 1.0 | 1024 px |
-| M_BM_FoodSkins | 1.0 | 1024 px |
-| M_BM_GlassAmber | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_GlassSeaGreen | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_GlazedCeramic | 0.5 | 1024 px |
-| M_BM_GlazedCream | 0.5 | 1024 px |
-| M_BM_HarborTimberBleached | 2.0 | 2048 px |
-| M_BM_IronPaintGreen | 1.0 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LeadSheet | 1.0 | 1024 px |
-| M_BM_LimePlaster | 4.0 | 2048 px |
-| M_BM_LimePlaster_Ochre | 4.0 | 2048 px |
-| M_BM_LimePlaster_Rose | 4.0 | 2048 px |
-| M_BM_LimePlaster_SeaGrey | 4.0 | 2048 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_LinenClay | 1.0 | 1024 px |
-| M_BM_Moss | 1.0 | 1024 px |
-| M_BM_PaintedTimber_BlueGreen | 1.0 | 1024 px |
-| M_BM_PaintedTimber_Cream | 1.0 | 1024 px |
-| M_BM_PaintedTimber_DarkPlum | 1.0 | 1024 px |
-| M_BM_PaintedTimber_DeepGreen | 1.0 | 1024 px |
-| M_BM_PaintedTimber_HarborBlue | 1.0 | 1024 px |
-| M_BM_PaintedTimber_Mustard | 1.0 | 1024 px |
-| M_BM_PaintedTimber_OxideRed | 1.0 | 1024 px |
-| M_BM_PaintedTimber_SageGreen | 1.0 | 1024 px |
-| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_RoofSlate | 1.0 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_RubbleMasonry | 4.0 | 2048 px |
-| M_BM_SailCanvas | 1.0 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberEndGrain | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_TimberWeathered_Fresh | 2.0 | 2048 px |
-| M_BM_WindowGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_BreadCrust | 0.25 | 512 px |  |
+| M_BM_BrickCoursed | 2.0 | 2048 px |  |
+| M_BM_BrickFace | 1.0 | 1024 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_ClayRoofTile | 1.0 | 1024 px |  |
+| M_BM_ClothStriped | 1.0 | 1024 px |  |
+| M_BM_ClothStripedYellow | 1.0 | 1024 px |  |
+| M_BM_CopperPatina | 1.0 | 1024 px |  |
+| M_BM_CopperPatina_Downpipe | 1.0 | 1024 px | 0.44 x 0.31 x 0.235, everywhere |
+| M_BM_CopperSheetSea | 1.0 | 1024 px |  |
+| M_BM_CrushedIce | 0.5 | 1024 px |  |
+| M_BM_FishSkins | 1.0 | 1024 px |  |
+| M_BM_FoodSkins | 1.0 | 1024 px |  |
+| M_BM_GlassAmber | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_GlassSeaGreen | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_GlazedCeramic | 0.5 | 1024 px |  |
+| M_BM_GlazedCream | 0.5 | 1024 px |  |
+| M_BM_HarborTimberBleached | 2.0 | 2048 px |  |
+| M_BM_IronPaintGreen | 1.0 | 1024 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LeadSheet | 1.0 | 1024 px |  |
+| M_BM_LimePlaster | 4.0 | 2048 px |  |
+| M_BM_LimePlaster_Ochre | 4.0 | 2048 px | 0.9 x 0.72 x 0.5, everywhere |
+| M_BM_LimePlaster_Rose | 4.0 | 2048 px | 0.86 x 0.64 x 0.56, everywhere |
+| M_BM_LimePlaster_SeaGrey | 4.0 | 2048 px | 0.68 x 0.77 x 0.79, everywhere |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_LinenClay | 1.0 | 1024 px |  |
+| M_BM_Moss | 1.0 | 1024 px |  |
+| M_BM_PaintedTimber_BlueGreen | 1.0 | 1024 px | 0.07 x 0.145 x 0.15, painted area only (ORM blue) |
+| M_BM_PaintedTimber_Cream | 1.0 | 1024 px | 0.8 x 0.72 x 0.55, painted area only (ORM blue) |
+| M_BM_PaintedTimber_DarkPlum | 1.0 | 1024 px | 0.15 x 0.078 x 0.098, painted area only (ORM blue) |
+| M_BM_PaintedTimber_DeepGreen | 1.0 | 1024 px | 0.095 x 0.15 x 0.118, painted area only (ORM blue) |
+| M_BM_PaintedTimber_HarborBlue | 1.0 | 1024 px | 0.115 x 0.2 x 0.27, painted area only (ORM blue) |
+| M_BM_PaintedTimber_Mustard | 1.0 | 1024 px | 0.42 x 0.285 x 0.105, painted area only (ORM blue) |
+| M_BM_PaintedTimber_OxideRed | 1.0 | 1024 px | 0.255 x 0.082 x 0.058, painted area only (ORM blue) |
+| M_BM_PaintedTimber_SageGreen | 1.0 | 1024 px | 0.2 x 0.27 x 0.17, painted area only (ORM blue) |
+| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_RoofSlate | 1.0 | 1024 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_RubbleMasonry | 4.0 | 2048 px |  |
+| M_BM_SailCanvas | 1.0 | 1024 px |  |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberEndGrain | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_TimberWeathered_Fresh | 2.0 | 2048 px | 1.3 x 1.14 x 0.92, everywhere |
+| M_BM_WindowGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
 
 ## What was checked
 

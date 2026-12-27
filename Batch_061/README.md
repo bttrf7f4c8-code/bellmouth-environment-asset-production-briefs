@@ -182,81 +182,83 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BarkPale | 1.0 | 1024 px |
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_CandleWax | 0.25 | 256 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_ClothStriped | 1.0 | 1024 px |
-| M_BM_CopperPipe | 0.5 | 512 px |
-| M_BM_CopperPipe_SheetBrown | 0.5 | 512 px |
-| M_BM_DyedClothAtlas | 1.0 | 1024 px |
-| M_BM_FlourHeap | 0.4 | 512 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_FoodSkins | 1.0 | 1024 px |
-| M_BM_GlazedCeramic | 0.5 | 1024 px |
-| M_BM_GlazedCeramic_LeafGreen | 0.5 | 1024 px |
-| M_BM_GlazedCream | 0.5 | 1024 px |
-| M_BM_GlazedCream_White | 0.5 | 1024 px |
-| M_BM_HarborCopperPatina | 1.0 | 1024 px |
-| M_BM_IronPaintGreen | 1.0 | 1024 px |
-| M_BM_IronPaintGreen_Black | 1.0 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_KitchenTimber | 1.0 | 1024 px |
-| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LeadSheet | 1.0 | 1024 px |
-| M_BM_LeatherTan | 0.5 | 1024 px |
-| M_BM_LeatherTan_Dark | 0.5 | 1024 px |
-| M_BM_LeatherTan_Raw | 0.5 | 1024 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_LimestoneWeathered_Replaced | 2.0 | 2048 px |
-| M_BM_LinenClay | 1.0 | 1024 px |
-| M_BM_LinenOat | 1.0 | 1024 px |
-| M_BM_LinenOat_Clay | 1.0 | 1024 px |
-| M_BM_LinenOat_Ochre | 1.0 | 1024 px |
-| M_BM_LinenOat_Sage | 1.0 | 1024 px |
-| M_BM_LinenOat_Washed | 1.0 | 1024 px |
-| M_BM_LinenQuilted_Clay | 0.36 | 1024 px |
-| M_BM_LinenQuilted_Ochre | 0.36 | 1024 px |
-| M_BM_MirrorSilvered | 1.0 | 512 px |
-| M_BM_NoticePaper | 0.6 | 1024 px |
-| M_BM_NoticePaper_Buff | 0.6 | 1024 px |
-| M_BM_NoticePaper_Rose | 0.6 | 1024 px |
-| M_BM_NoticePaper_Sage | 0.6 | 1024 px |
-| M_BM_PaintOchre | 1.0 | 1024 px |
-| M_BM_PaintSageGreen | 1.0 | 1024 px |
-| M_BM_PaintedTimber_Cream | 1.0 | 1024 px |
-| M_BM_PaintedTimber_DeepGreen | 1.0 | 1024 px |
-| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_PineRaw | 1.0 | 1024 px |
-| M_BM_PrintedCharts | 1.2 | 2048 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_RopeFibre_DyedGreen | 0.125 | 512 px |
-| M_BM_RopeFibre_DyedRed | 0.125 | 512 px |
-| M_BM_RopeFibre_Tarred | 0.125 | 512 px |
-| M_BM_SackJute | 0.4 | 1024 px |
-| M_BM_SailCanvas | 1.0 | 1024 px |
-| M_BM_SailTanned | 1.0 | 1024 px |
-| M_BM_SlateLessons | 1.8 | 2048 px |
-| M_BM_SteelWorn | 0.25 | 512 px |
-| M_BM_StovePolish | 1.0 | 1024 px |
-| M_BM_StrawPacked | 0.5 | 1024 px |
-| M_BM_StudyGlobe | 1.1 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberVarnished | 1.0 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_TimberWeathered_Charred | 2.0 | 2048 px |
-| M_BM_TimberWeathered_Replaced | 2.0 | 2048 px |
-| M_BM_TimberWeathered_Silver | 2.0 | 2048 px |
-| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_WaxedCanvas | 1.0 | 1024 px |
-| M_BM_WillowRod | 0.25 | 512 px |
-| M_BM_WoolCheck | 1.0 | 1024 px |
-| M_BM_WoolKnit_Clay | 0.24 | 1024 px |
-| M_BM_WoolKnit_Sage | 0.24 | 1024 px |
-| M_BM_WoolKnit_Slate | 0.24 | 1024 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BarkPale | 1.0 | 1024 px |  |
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_CandleWax | 0.25 | 256 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_ClothStriped | 1.0 | 1024 px |  |
+| M_BM_CopperPipe | 0.5 | 512 px |  |
+| M_BM_CopperPipe_SheetBrown | 0.5 | 512 px | 0.8 x 0.68 x 0.62, everywhere |
+| M_BM_DyedClothAtlas | 1.0 | 1024 px |  |
+| M_BM_FlourHeap | 0.4 | 512 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_FoodSkins | 1.0 | 1024 px |  |
+| M_BM_GlazedCeramic | 0.5 | 1024 px |  |
+| M_BM_GlazedCeramic_LeafGreen | 0.5 | 1024 px | 0.8 x 1.02 x 0.58, everywhere |
+| M_BM_GlazedCream | 0.5 | 1024 px |  |
+| M_BM_GlazedCream_White | 0.5 | 1024 px | 1.22 x 1.26 x 1.32, everywhere |
+| M_BM_HarborCopperPatina | 1.0 | 1024 px |  |
+| M_BM_IronPaintGreen | 1.0 | 1024 px |  |
+| M_BM_IronPaintGreen_Black | 1.0 | 1024 px | 0.52 x 0.4 x 0.42, everywhere |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_KitchenTimber | 1.0 | 1024 px |  |
+| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LeadSheet | 1.0 | 1024 px |  |
+| M_BM_LeatherTan | 0.5 | 1024 px |  |
+| M_BM_LeatherTan_Dark | 0.5 | 1024 px | 0.62 x 0.52 x 0.46, everywhere |
+| M_BM_LeatherTan_Raw | 0.5 | 1024 px | 1.75 x 1.75 x 1.7, everywhere |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_LimestoneWeathered_Replaced | 2.0 | 2048 px | 1.2 x 1.14 x 1.04, everywhere |
+| M_BM_LinenClay | 1.0 | 1024 px |  |
+| M_BM_LinenOat | 1.0 | 1024 px |  |
+| M_BM_LinenOat_Clay | 1.0 | 1024 px | 0.66 x 0.34 x 0.25, everywhere |
+| M_BM_LinenOat_Ochre | 1.0 | 1024 px | 0.9 x 0.62 x 0.3, everywhere |
+| M_BM_LinenOat_Sage | 1.0 | 1024 px | 0.49 x 0.6 x 0.63, everywhere |
+| M_BM_LinenOat_Washed | 1.0 | 1024 px | 1.1 x 1.14 x 1.18, everywhere |
+| M_BM_LinenQuilted_Clay | 0.36 | 1024 px | 0.66 x 0.34 x 0.25, everywhere |
+| M_BM_LinenQuilted_Ochre | 0.36 | 1024 px | 0.9 x 0.62 x 0.3, everywhere |
+| M_BM_MirrorSilvered | 1.0 | 512 px |  |
+| M_BM_NoticePaper | 0.6 | 1024 px |  |
+| M_BM_NoticePaper_Buff | 0.6 | 1024 px | 1.16 x 0.98 x 0.7, everywhere |
+| M_BM_NoticePaper_Rose | 0.6 | 1024 px | 1.18 x 0.82 x 0.72, everywhere |
+| M_BM_NoticePaper_Sage | 0.6 | 1024 px | 0.8 x 0.98 x 0.82, everywhere |
+| M_BM_PaintOchre | 1.0 | 1024 px |  |
+| M_BM_PaintSageGreen | 1.0 | 1024 px |  |
+| M_BM_PaintedTimber_Cream | 1.0 | 1024 px | 0.8 x 0.72 x 0.55, painted area only (ORM blue) |
+| M_BM_PaintedTimber_DeepGreen | 1.0 | 1024 px | 0.095 x 0.15 x 0.118, painted area only (ORM blue) |
+| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_PineRaw | 1.0 | 1024 px |  |
+| M_BM_PrintedCharts | 1.2 | 2048 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_RopeFibre_DyedGreen | 0.125 | 512 px | 0.46 x 0.62 x 0.36, everywhere |
+| M_BM_RopeFibre_DyedRed | 0.125 | 512 px | 1.05 x 0.3 x 0.22, everywhere |
+| M_BM_RopeFibre_Tarred | 0.125 | 512 px | 0.26 x 0.24 x 0.23, everywhere |
+| M_BM_SackJute | 0.4 | 1024 px |  |
+| M_BM_SailCanvas | 1.0 | 1024 px |  |
+| M_BM_SailTanned | 1.0 | 1024 px |  |
+| M_BM_SlateLessons | 1.8 | 2048 px |  |
+| M_BM_SteelWorn | 0.25 | 512 px |  |
+| M_BM_StovePolish | 1.0 | 1024 px |  |
+| M_BM_StrawPacked | 0.5 | 1024 px |  |
+| M_BM_StudyGlobe | 1.1 | 1024 px |  |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberVarnished | 1.0 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_TimberWeathered_Charred | 2.0 | 2048 px | 0.17 x 0.15 x 0.145, everywhere |
+| M_BM_TimberWeathered_Replaced | 2.0 | 2048 px | 1.62 x 1.34 x 0.98, everywhere |
+| M_BM_TimberWeathered_Silver | 2.0 | 2048 px | 1.55 x 1.62 x 1.72, everywhere |
+| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_WaxedCanvas | 1.0 | 1024 px |  |
+| M_BM_WillowRod | 0.25 | 512 px |  |
+| M_BM_WoolCheck | 1.0 | 1024 px |  |
+| M_BM_WoolKnit_Clay | 0.24 | 1024 px | 0.66 x 0.34 x 0.25, everywhere |
+| M_BM_WoolKnit_Sage | 0.24 | 1024 px | 0.49 x 0.6 x 0.63, everywhere |
+| M_BM_WoolKnit_Slate | 0.24 | 1024 px | 0.34 x 0.47 x 0.56, everywhere |
 
 ## What was checked
 

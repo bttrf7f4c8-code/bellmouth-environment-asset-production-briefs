@@ -32,7 +32,7 @@ Characters should walk on simple collision. Use complex collision only for foot-
 |---|---|---|---|
 | `_BC` | base colour, no baked light | on | Default (BC7 if you see blocking) |
 | `_N` | normal, **DirectX** green | off | Normalmap |
-| `_ORM` | R = occlusion, G = roughness, B = metallic | off | Masks |
+| `_ORM` | R = occlusion, G = roughness, B = metallic. **Exception `T_BM_PaintedTimber_ORM`: B = paint mask, metallic is 0** (4d) | off | Masks |
 
 Texel density is about 1024 px/m for props and masonry (2K = 2 m, 1K = 1 m). All maps tile. Same-named textures in
 different batches are byte-identical: import them once.
@@ -50,7 +50,7 @@ Moss  = saturate((VC.G + Lum * 1.6 - 0.42) * 3.2) * step(0.02, VC.G) * MossAmoun
 C2    = lerp(C1, MossBC.rgb, Moss)
 C3    = lerp(C2, C2 * (0.36, 0.36, 0.38), saturate(VC.R * 0.62) * Wetness)   Wetness: 0..1, weather MPC
 BaseColor = C3      Roughness = lerp(lerp(ORM.g, 0.93, Moss), 0.12, saturate(VC.R * 0.75) * Wetness)
-Metallic  = ORM.b * (1 - Moss)      AmbientOcclusion = ORM.r      Normal = N (flatten slightly where wet)
+Metallic  = ORM.b * (1 - Moss)   // painted timber: 0, see 4d      AmbientOcclusion = ORM.r      Normal = N (flatten slightly where wet)
 ```
 Expose tint, GrimeAmount, MossAmount and Wetness on the instance: dry, mossy and rain-soaked versions need no new mesh.
 Keep it opaque so Nanite, Lumen and Virtual Shadow Maps all work.
@@ -92,6 +92,19 @@ mesh from its coarse fallback, and it looks low-poly. This matches user reports 
 
 The glowing slot lights the scene only weakly through Lumen. Add a point light on the `light` point of the manifest: attenuation radius 6 to 9 m for street lamps, 3 to 4 m for table
 and wall lamps, source radius 0.03 m, about 2200 K, no shadow beyond 12 m. The strengths are starting values and were not tested in Unreal.
+
+## 4d. Tinted slots and painted timber
+Many slots share the textures of another material and differ only in colour: `M_BM_PaintedTimber_DeepGreen`, `M_BM_CopperPatina_Downpipe`, `M_BM_RoofSlate_Replaced` and about 100 more.
+**`shared/MATERIAL_TINTS.csv` lists the exact values for all batches.** Without them these parts come in with the colour of the base material. The batches up to 064 were first published without this table.
+
+```
+Mask  = only_painted_area == yes ? ORM.b : 1
+BC    = BC.rgb * lerp((1, 1, 1), Tint.rgb, Mask)        // linear RGB, values above 1 are intended; use this BC in the formulas of section 4
+```
+* The factors apply to **linear** colour. In Unreal use a vector parameter without sRGB conversion: type the numbers, do not pick them with the sRGB colour picker.
+* **`M_BM_PaintedTimber` and all its tints: Metallic = 0.** The blue channel of `T_BM_PaintedTimber_ORM` is the paint mask (1 = paint, 0 = bare wood). Connected to Metallic, the paint would look like metal.
+  All other sets were measured (313 texture sets): their blue channel is really metallic.
+* `M_BM_PaintedTimber_DeepGreen` has two values. Batches 044 and 045 were rendered slightly darker than the other batches. Use the first value everywhere if you want one paint.
 
 ## 5. Budget notes for RTX 5070 at 3440 x 1440
 These are assumptions to profile, not measurements. Triangle counts are Nanite source counts. Prefer instances (ISM/HISM/PCG)

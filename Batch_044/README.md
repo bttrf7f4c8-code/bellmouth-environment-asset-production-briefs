@@ -211,38 +211,40 @@ Painted timber (`M_BM_PaintedTimber_*`): ORM blue is a paint mask, Metallic 0. T
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BasaltSett | 1.0 | 1024 px |
-| M_BM_BrickCoursed | 2.0 | 2048 px |
-| M_BM_BrickFace | 1.0 | 1024 px |
-| M_BM_BrickFace_Replaced | 1.0 | 1024 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_ClayRoofTile | 1.0 | 1024 px |
-| M_BM_ClayRoofTile_Replaced | 1.0 | 1024 px |
-| M_BM_CopperPatina | 1.0 | 1024 px |
-| M_BM_CopperPatina_Downpipe | 1.0 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_LimePlaster | 4.0 | 2048 px |
-| M_BM_LimePlaster_Fresh | 4.0 | 2048 px |
-| M_BM_LimePlaster_Ochre | 4.0 | 2048 px |
-| M_BM_LimePlaster_Rose | 4.0 | 2048 px |
-| M_BM_LimePlaster_SeaGrey | 4.0 | 2048 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_LimestoneWeathered_Replaced | 2.0 | 2048 px |
-| M_BM_PaintedTimber_Cream | 1.0 | 1024 px |
-| M_BM_PaintedTimber_DeepGreen | 1.0 | 1024 px |
-| M_BM_PaintedTimber_HarborBlue | 1.0 | 1024 px |
-| M_BM_PaintedTimber_OxideRed | 1.0 | 1024 px |
-| M_BM_PaintedTimber_SageGreen | 1.0 | 1024 px |
-| M_BM_RoofSlate | 1.0 | 1024 px |
-| M_BM_RoofSlate_Replaced | 1.0 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_RubbleMasonry | 4.0 | 2048 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_TimberWeathered_Replaced | 2.0 | 2048 px |
-| M_BM_TimberWeathered_Tarred | 2.0 | 2048 px |
-| M_BM_WindowGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BasaltSett | 1.0 | 1024 px |  |
+| M_BM_BrickCoursed | 2.0 | 2048 px |  |
+| M_BM_BrickFace | 1.0 | 1024 px |  |
+| M_BM_BrickFace_Replaced | 1.0 | 1024 px | 1.32 x 0.98 x 0.82, everywhere |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_ClayRoofTile | 1.0 | 1024 px |  |
+| M_BM_ClayRoofTile_Replaced | 1.0 | 1024 px | 1.28 x 0.98 x 0.82, everywhere |
+| M_BM_CopperPatina | 1.0 | 1024 px |  |
+| M_BM_CopperPatina_Downpipe | 1.0 | 1024 px | 0.44 x 0.31 x 0.235, everywhere |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_LimePlaster | 4.0 | 2048 px |  |
+| M_BM_LimePlaster_Fresh | 4.0 | 2048 px | 1.06 x 1.05 x 1.02, everywhere |
+| M_BM_LimePlaster_Ochre | 4.0 | 2048 px | 0.9 x 0.72 x 0.5, everywhere |
+| M_BM_LimePlaster_Rose | 4.0 | 2048 px | 0.86 x 0.64 x 0.56, everywhere |
+| M_BM_LimePlaster_SeaGrey | 4.0 | 2048 px | 0.68 x 0.77 x 0.79, everywhere |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_LimestoneWeathered_Replaced | 2.0 | 2048 px | 1.2 x 1.14 x 1.04, everywhere |
+| M_BM_PaintedTimber_Cream | 1.0 | 1024 px | 0.8 x 0.72 x 0.55, painted area only (ORM blue) |
+| M_BM_PaintedTimber_DeepGreen | 1.0 | 1024 px | 0.07 x 0.135 x 0.092, painted area only (ORM blue) |
+| M_BM_PaintedTimber_HarborBlue | 1.0 | 1024 px | 0.115 x 0.2 x 0.27, painted area only (ORM blue) |
+| M_BM_PaintedTimber_OxideRed | 1.0 | 1024 px | 0.255 x 0.082 x 0.058, painted area only (ORM blue) |
+| M_BM_PaintedTimber_SageGreen | 1.0 | 1024 px | 0.2 x 0.27 x 0.17, painted area only (ORM blue) |
+| M_BM_RoofSlate | 1.0 | 1024 px |  |
+| M_BM_RoofSlate_Replaced | 1.0 | 1024 px | 1.45 x 1.42 x 1.38, everywhere |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_RubbleMasonry | 4.0 | 2048 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_TimberWeathered_Replaced | 2.0 | 2048 px | 1.62 x 1.34 x 0.98, everywhere |
+| M_BM_TimberWeathered_Tarred | 2.0 | 2048 px | 0.26 x 0.24 x 0.23, everywhere |
+| M_BM_WindowGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
 
 ## What was checked
 

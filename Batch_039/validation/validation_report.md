@@ -10,7 +10,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0882_BracedCrate_TwoPoles | PASS | 13608 | 3 | 1.74 x 0.66 x 0.64 |  |
 | ORRA-0883_BottleCrate_TwelveCells | PASS | 5364 | 5 | 0.46 x 0.36 x 0.27 |  |
 | ORRA-0884_BurstBox_OnStone | PASS | 9770 | 1 | 0.92 x 0.71 x 0.43 |  |
-| ORRA-0885_ShoulderKeg_BrassTap | WARN | 7286 | 2 | 0.37 x 0.27 x 0.43 | WARN `texel_density`: M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
+| ORRA-0885_ShoulderKeg_BrassTap | WARN | 7278 | 2 | 0.37 x 0.27 x 0.43 | WARN `texel_density`: M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
 | ORRA-0886_SupplyKeg_ScrewLid | WARN | 10038 | 2 | 0.37 x 0.32 x 0.58 | WARN `texel_density`: M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
 | ORRA-0887_BackTub_ShoulderStraps | PASS | 16740 | 9 | 0.50 x 0.44 x 0.60 |  |
 | ORRA-0888_CrockStack_IronCarrier | PASS | 11580 | 2 | 0.20 x 0.18 x 0.44 |  |
