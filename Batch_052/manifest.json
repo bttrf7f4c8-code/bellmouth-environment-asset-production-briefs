@@ -1,0 +1,4365 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_052",
+ "title": "Trees and woody vegetation: wind-shaped, water-edge and damaged forms",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BarkFissured",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BarkFissured_BC.png",
+    "N": "textures/T_BM_BarkFissured_N.png",
+    "ORM": "textures/T_BM_BarkFissured_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BarkPale",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BarkPale_BC.png",
+    "N": "textures/T_BM_BarkPale_N.png",
+    "ORM": "textures/T_BM_BarkPale_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BarkPlated",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BarkPlated_BC.png",
+    "N": "textures/T_BM_BarkPlated_N.png",
+    "ORM": "textures/T_BM_BarkPlated_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_EarthPacked",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_EarthPacked_BC.png",
+    "N": "textures/T_BM_EarthPacked_N.png",
+    "ORM": "textures/T_BM_EarthPacked_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FoliageAtlas",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoliageAtlas_BC.png",
+    "N": "textures/T_BM_FoliageAtlas_N.png",
+    "ORM": "textures/T_BM_FoliageAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Moss",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Moss_BC.png",
+    "N": "textures/T_BM_Moss_N.png",
+    "ORM": "textures/T_BM_Moss_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-1661",
+   "family_id": "F161",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1661_WaveOak_PathArch",
+   "asset_name": "Wind-shaped coastal oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1661_WaveOak_PathArch.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1661_WaveOak_PathArch.png"
+   },
+   "dimensions_m": [
+    8.8649,
+    5.7067,
+    5.2709
+   ],
+   "bounds_min_m": [
+    -0.9159,
+    -2.8867,
+    -0.4388
+   ],
+   "bounds_max_m": [
+    7.949,
+    2.82,
+    4.8322
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 113207,
+   "vertices": 169527,
+   "geometry_sha256": "db52dce18c6cf4321ea605e2ffdd9b3cb668009263f7a1b6be7663db1391fa2f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 690566863,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Oak that has gone over like a wave: a path of 2.5 m along local Y passes under the arch between x = 2.2 and 5.2 m, 2.6 m clear; on the far side the leaves come down to knee height. A gate made by the wind.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1662",
+   "family_id": "F162",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1662_HalfCrownOak_StubSide",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1662_HalfCrownOak_StubSide.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1662_HalfCrownOak_StubSide.png"
+   },
+   "dimensions_m": [
+    8.7163,
+    7.7696,
+    9.3985
+   ],
+   "bounds_min_m": [
+    -1.6508,
+    -4.134,
+    -0.4199
+   ],
+   "bounds_max_m": [
+    7.0654,
+    3.6356,
+    8.9786
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 141575,
+   "vertices": 196440,
+   "geometry_sha256": "a005576610f1936bff039fc110ee888dceae0c1327b8c4c7cf019288f24c5bf8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1592709265,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Full-grown oak with half a crown: the whole weather side is a row of grey stubs, the leaves begin behind the trunk and climb at 32 degrees to 9 m. On ridges and at field corners; several in a row all lean one way.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1663",
+   "family_id": "F163",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1663_BentSapling_PegRope",
+   "asset_name": "Young oak sapling",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1663_BentSapling_PegRope.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1663_BentSapling_PegRope.png"
+   },
+   "dimensions_m": [
+    2.2188,
+    0.5785,
+    1.7253
+   ],
+   "bounds_min_m": [
+    -0.7653,
+    -0.2653,
+    -0.3553
+   ],
+   "bounds_max_m": [
+    1.4534,
+    0.3131,
+    1.37
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 10703,
+   "vertices": 7866,
+   "geometry_sha256": "fe954c9a9134ce18f26ae8a93265b745cdfe92aa8fae7466e2c9afd30cf20e37",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 942776954,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Oak seedling of about eight years, 1.25 m high, bent through a quarter circle. Somebody has weighted its feet with stones and tied it to a peg on the weather side. The rope lies up to 0.6 m high: no collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.25% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1664",
+   "family_id": "F164",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1664_CreepingPine_6m",
+   "asset_name": "Twisted salt-tolerant pine",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1664_CreepingPine_6m.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1664_CreepingPine_6m.png"
+   },
+   "dimensions_m": [
+    6.903,
+    3.1415,
+    2.6915
+   ],
+   "bounds_min_m": [
+    -0.6427,
+    -1.4952,
+    -0.3835
+   ],
+   "bounds_max_m": [
+    6.2603,
+    1.6463,
+    2.308
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 71048,
+   "vertices": 179048,
+   "geometry_sha256": "39fa71296337b3220e101f2b29d215e74232c4e714ca01ea4a0aaa2b0cf514d2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1457137639,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Old pine that never got up: the trunk creeps 3.5 m along the ground, the pads rise from 0.9 to 2.2 m behind each other. almost 7 m long. On open rock and dunes where nothing else is higher than the knee; the player climbs over the bare end.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1665",
+   "family_id": "F165",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1665_FlagSpruce_Skirt",
+   "asset_name": "Tall narrow spruce analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1665_FlagSpruce_Skirt.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1665_FlagSpruce_Skirt.png"
+   },
+   "dimensions_m": [
+    5.1736,
+    3.126,
+    9.666
+   ],
+   "bounds_min_m": [
+    -1.8119,
+    -1.551,
+    -0.3023
+   ],
+   "bounds_max_m": [
+    3.3617,
+    1.575,
+    9.3638
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 62701,
+   "vertices": 133345,
+   "geometry_sha256": "1da5d3c93f1f4d03ffae528c7c65f9736ef22e1fbc64e6045a0c2bf136cf1930",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 56522303,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Flag tree, 9.4 m high: boughs only on the sheltered side, bare stubs to the weather, but a full skirt below 0.6 m where the ground breaks the wind. 1394 needle twigs. Rows on a crest show the wind from far away.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1666",
+   "family_id": "F166",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1666_FruitTree_StoneRing",
+   "asset_name": "Broadleaf orchard tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1666_FruitTree_StoneRing.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1666_FruitTree_StoneRing.png"
+   },
+   "dimensions_m": [
+    5.1416,
+    4.0456,
+    3.1451
+   ],
+   "bounds_min_m": [
+    -1.7168,
+    -2.0682,
+    -0.3105
+   ],
+   "bounds_max_m": [
+    3.4248,
+    1.9773,
+    2.8346
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 104850,
+   "vertices": 126586,
+   "geometry_sha256": "adb681ef781cc232890358e402a8194e18f47cd9727dfdb48a4d5a734e387705",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 889314208,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Fruit tree behind its own half ring of dry stone, 1.25 m high, open to +X. The wind has cut the crown level with the wall top; behind it the leaves rise to 2.8 m. 70 fruits, all on the sheltered side. One ring per tree, in rows on an open slope.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1667",
+   "family_id": "F167",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1667_StayedPollard_IronBand",
+   "asset_name": "Pollarded street tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1667_StayedPollard_IronBand.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1667_StayedPollard_IronBand.png"
+   },
+   "dimensions_m": [
+    5.4155,
+    4.1868,
+    5.0507
+   ],
+   "bounds_min_m": [
+    -1.7323,
+    -2.1148,
+    -0.3785
+   ],
+   "bounds_max_m": [
+    3.6831,
+    2.0719,
+    4.6722
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 31516,
+   "vertices": 39800,
+   "geometry_sha256": "a84da83aa2df6fb769827a36309b0938cb5c742ac5f73c4829010d77c392fc92",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 165932817,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Pollard of a street that lies open to the sea: trunk pushed over by 15 degrees, held by an iron band and a stay with a turnbuckle to a stone block 1.55 m upwind; all shoots stream one way. 4.7 m high. The stay has no collision, the block has.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.28% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1668",
+   "family_id": "F168",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1668_ShornDropTree",
+   "asset_name": "Low spreading deciduous tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1668_ShornDropTree.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1668_ShornDropTree.png"
+   },
+   "dimensions_m": [
+    7.4981,
+    4.7454,
+    3.498
+   ],
+   "bounds_min_m": [
+    -2.1564,
+    -2.3784,
+    -0.3901
+   ],
+   "bounds_max_m": [
+    5.3417,
+    2.367,
+    3.1079
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 120055,
+   "vertices": 197631,
+   "geometry_sha256": "13caff7c905d4abb11ad0afa651287231f62a48a326a17780191048b65ab9ab4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1778981393,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Low tree shorn into a closed drop: 0.3 m high at the weather end, 3.1 m at the back, 7.5 m long. No trunk to be seen except from the lee side (+X), where one can crawl in. A dry sleeping place.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.13% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1669",
+   "family_id": "F169",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1669_CombedSnag_SpiralGrain",
+   "asset_name": "Long-dead standing snag",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1669_CombedSnag_SpiralGrain.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1669_CombedSnag_SpiralGrain.png"
+   },
+   "dimensions_m": [
+    4.6868,
+    2.6225,
+    6.3715
+   ],
+   "bounds_min_m": [
+    -1.3582,
+    -1.4927,
+    -0.3721
+   ],
+   "bounds_max_m": [
+    3.3286,
+    1.1298,
+    5.9995
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 25508,
+   "vertices": 14007,
+   "geometry_sha256": "46d16984a88474eea17100585420b0b670e616fb06c94146b4594f09dbbaa8a5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 799028212,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Dead and polished by sand and salt: no bark, grain that turns round the trunk, every limb combed to the lee side, a window worn right through at 2.5 m (it is open to the light only as deep hollows from both sides, the core stays closed). 6.5 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1670",
+   "family_id": "F170",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1670_StreamingWillow",
+   "asset_name": "Leaning river willow",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1670_StreamingWillow.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1670_StreamingWillow.png"
+   },
+   "dimensions_m": [
+    6.9675,
+    4.9862,
+    5.8999
+   ],
+   "bounds_min_m": [
+    -0.8875,
+    -2.3398,
+    -0.3921
+   ],
+   "bounds_max_m": [
+    6.08,
+    2.6464,
+    5.5078
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 81475,
+   "vertices": 105497,
+   "geometry_sha256": "cd6dd9eb5ad5ce4f485ca6ec6bd3d21ec99ec72177d935babef705d1bdb8d295",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 239281428,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Willow on an open shore: trunk and crown lean out, the long twigs stream away at about 45 degrees instead of hanging. 5.6 m high, 7 m long. The streaming is modelled; let the wind material only tremble the tips.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1671",
+   "family_id": "F171",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1671_LaidShrub_ThreeStools",
+   "asset_name": "Multi-stem wetland shrub",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1671_LaidShrub_ThreeStools.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1671_LaidShrub_ThreeStools.png"
+   },
+   "dimensions_m": [
+    4.9234,
+    2.0311,
+    2.1848
+   ],
+   "bounds_min_m": [
+    -0.4748,
+    -1.0485,
+    -0.1279
+   ],
+   "bounds_max_m": [
+    4.4486,
+    0.9826,
+    2.0569
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "first root stool at ground level; the run goes along +X",
+   "material_slots": [
+    "M_BM_Moss",
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 33172,
+   "vertices": 45476,
+   "geometry_sha256": "38e2fc0e7718cb68ae7034f21003e95d242b04a5923dfe7b7ec5316f1ab59f0a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 897284861,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Shore shrub that the wind lays down until it roots again: three stools in one line, 0.8, 1.3 and 1.8 m high, 4.2 m long. Chains of these make low walls at right angles to a beach. The hull is a low block.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 2.38% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1672",
+   "family_id": "F172",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1672_KrummholzMat_4m",
+   "asset_name": "Dwarf hillside conifer",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1672_KrummholzMat_4m.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1672_KrummholzMat_4m.png"
+   },
+   "dimensions_m": [
+    4.3592,
+    4.0392,
+    0.9041
+   ],
+   "bounds_min_m": [
+    -0.5396,
+    -1.9974,
+    -0.1991
+   ],
+   "bounds_max_m": [
+    3.8196,
+    2.0418,
+    0.705
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "weather edge of the mat at ground level, the mat creeps along +X",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_TimberWeathered",
+    "M_BM_FoliageAtlas",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 91889,
+   "vertices": 195134,
+   "geometry_sha256": "e53ce75affb6f72810e4e71c7d65ab2c02a4344e136aaebc51c53c2c83237fdd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 213660689,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Conifer mat, 4.3 m long and 4 m wide, never higher than 0.7 m: a bleached dead edge on the weather side, live shoots behind it. Several behind each other make stripes on a pass. The low hull carries the player, who walks on it with a small step up.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1673",
+   "family_id": "F173",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1673_ZigzagPaleTree",
+   "asset_name": "Shade-side pale-bark tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1673_ZigzagPaleTree.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1673_ZigzagPaleTree.png"
+   },
+   "dimensions_m": [
+    5.1038,
+    4.0717,
+    8.9456
+   ],
+   "bounds_min_m": [
+    -1.3191,
+    -1.9943,
+    -0.3598
+   ],
+   "bounds_max_m": [
+    3.7847,
+    2.0774,
+    8.5858
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 44872,
+   "vertices": 47525,
+   "geometry_sha256": "57db9ac2f9a05140629af11db0df9a6e7b797b883def2821426a48a3d9a97dbe",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1116532590,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Pale tree with a trunk of three bends: each storm bent it, each quiet time it grew up again. 8.5 m high; the flat layers all hang on the lee side and rise by 8 degrees. Reads as a white zigzag against a dark slope.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.42% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1674",
+   "family_id": "F174",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1674_OneWingTree",
+   "asset_name": "Sunward asymmetrical canopy tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1674_OneWingTree.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1674_OneWingTree.png"
+   },
+   "dimensions_m": [
+    10.1073,
+    5.6864,
+    6.2654
+   ],
+   "bounds_min_m": [
+    -1.0165,
+    -2.7935,
+    -0.4209
+   ],
+   "bounds_max_m": [
+    9.0908,
+    2.8929,
+    5.8445
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 96095,
+   "vertices": 152315,
+   "geometry_sha256": "31afc7c761016c8dfa7c38af232ca6eee84cadd4356add3f3fdb1b8198b88fce",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1317666265,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Sun and wind pull the same way on Bellmouth, and here it shows: one flat wing of leaves, 10 m long and barely 1.2 m thick, rises at 12 degrees from a short trunk. 2.9 m clear below it near the trunk, 4 m at the tip. Turn local +X to the sun.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.62% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1675",
+   "family_id": "F175",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1675_StreamingFruitBranch",
+   "asset_name": "Fruit-bearing branch cluster",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1675_StreamingFruitBranch.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1675_StreamingFruitBranch.png"
+   },
+   "dimensions_m": [
+    1.6982,
+    0.9058,
+    0.3387
+   ],
+   "bounds_min_m": [
+    -0.0079,
+    -0.4543,
+    -0.0308
+   ],
+   "bounds_max_m": [
+    1.6903,
+    0.4514,
+    0.3079
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "cut end of the branch, +X = growing direction and lee side",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 10864,
+   "vertices": 7812,
+   "geometry_sha256": "9acedd2773ebf48fa345df39230ff829f87fecedbc4a5f0aeb88a761ea91ed82",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1582840146,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Branch of the wind-cut fruit tree ORRA-1666, 1.5 m long: narrow leaves all streaming one way, 14 small fruits tucked in below. Set it into the lee side of a crown or over a wall top.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 140 of 10864 triangles (1.29%) have no UV area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1676",
+   "family_id": "F176",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1676_SnappedOak_OnStump",
+   "asset_name": "Fallen decaying tree trunk",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1676_SnappedOak_OnStump.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1676_SnappedOak_OnStump.png"
+   },
+   "dimensions_m": [
+    9.7282,
+    3.7592,
+    2.4305
+   ],
+   "bounds_min_m": [
+    -1.3106,
+    -1.8885,
+    -0.3626
+   ],
+   "bounds_max_m": [
+    8.4177,
+    1.8708,
+    2.068
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the stump at ground level; the trunk lies along +X",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 35186,
+   "vertices": 19123,
+   "geometry_sha256": "6f2cfc8d2697a6a59856fcfc8efd293851e257dc56325b024535ca3f0e24e423",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 322146911,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Snapped at 1.4 m in a storm and never cleared: the trunk still rests on its splintered stump and comes to the ground 5 m further on. 9.7 m long. The player ducks or crawls under it beside the stump (1.1 m clear) or walks up its back.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1677",
+   "family_id": "F177",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1677_CableRoots_Windward",
+   "asset_name": "Exposed root network",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1677_CableRoots_Windward.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1677_CableRoots_Windward.png"
+   },
+   "dimensions_m": [
+    7.1266,
+    8.4397,
+    1.1849
+   ],
+   "bounds_min_m": [
+    -4.6701,
+    -4.2313,
+    -0.2639
+   ],
+   "bounds_max_m": [
+    2.4565,
+    4.2084,
+    0.9211
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the root crown at ground level; the trunk seat is 0.85 m above it",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22526,
+   "vertices": 11567,
+   "geometry_sha256": "5f06700c0038b06893ad5390ff94f538a169fab339701b128fee86e787bd5a78",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 30
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 90462695,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Root crown whose soil has blown away: nine roots stretched like cables up to 5 m into the wind, a few short props behind. Stand a tree with a trunk radius of 0.30 to 0.37 m on it at (0.12, 0, 0.83), for example ORRA-1674 or 0161. Low roots at 0.1 to 0.5 m: the player steps over or on them.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1678",
+   "family_id": "F178",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1678_RibbedStump_LeeFerns",
+   "asset_name": "Old stump with shelf fungi",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1678_RibbedStump_LeeFerns.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1678_RibbedStump_LeeFerns.png"
+   },
+   "dimensions_m": [
+    3.1722,
+    2.5412,
+    1.3745
+   ],
+   "bounds_min_m": [
+    -1.2381,
+    -1.2093,
+    -0.3305
+   ],
+   "bounds_max_m": [
+    1.9341,
+    1.3319,
+    1.044
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_FoliageAtlas",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 25713,
+   "vertices": 17720,
+   "geometry_sha256": "feed4df642393e7faa577109bf7abc00c44f0c03d94d7d207186f41b4d009a92",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2067878939,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Stump 0.85 m high: sand has carved the weather side into bare ribs, while shelf fungi, moss and three ferns live in a wedge 1.8 m long behind it. A wind arrow for players who look.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1679",
+   "family_id": "F179",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1679_BowedBirch_Arch",
+   "asset_name": "Sparse thin birch analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1679_BowedBirch_Arch.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1679_BowedBirch_Arch.png"
+   },
+   "dimensions_m": [
+    5.7732,
+    2.3674,
+    6.3705
+   ],
+   "bounds_min_m": [
+    -0.483,
+    -1.1788,
+    -0.3026
+   ],
+   "bounds_max_m": [
+    5.2902,
+    1.1886,
+    6.0679
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 30907,
+   "vertices": 50530,
+   "geometry_sha256": "bb4b83fffbe9c852248982115b42ecd47614ef3f2f734b99998387d6f30dc2c7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 142861994,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The wind blows along +X. Birch bowed into a half circle 5.3 m high; its thin top hangs down 4.7 m away with leaves to about 1.6 m above the ground. Over a path along local Y it makes a green gate, in a group it makes waves.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1680",
+   "family_id": "F180",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1680_WedgeHedge_2m",
+   "asset_name": "Dense windbreak hedge module",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1680_WedgeHedge_2m.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-1680_WedgeHedge_2m.png"
+   },
+   "dimensions_m": [
+    2.3119,
+    1.504,
+    3.1203
+   ],
+   "bounds_min_m": [
+    -0.1484,
+    -0.7585,
+    -0.1352
+   ],
+   "bounds_max_m": [
+    2.1636,
+    0.7455,
+    2.9851
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line of the hedge at ground level, start of the 2 m module",
+   "material_slots": [
+    "M_BM_FoliageAtlas",
+    "M_BM_BarkFissured",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 63763,
+   "vertices": 115140,
+   "geometry_sha256": "a0e3235c91410781acd861ebcebf69e35eaaa0f703caef981780a8d47d57d73d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1964318200,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Here the wind blows ACROSS the module, along +Y. Wind-break hedge cut by the gale itself: 1.1 m high on the weather side (-Y), 2.4 m at the back, a row of stones at the foot. 2 m module along X. The slope throws the wind over a garden behind it. Leaves pass both ends by up to 0.15 m on purpose.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.08% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2161",
+   "family_id": "F161",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2161_BankOak_WaterArm",
+   "asset_name": "Wind-shaped coastal oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2161_BankOak_WaterArm.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2161_BankOak_WaterArm.png"
+   },
+   "dimensions_m": [
+    4.7778,
+    9.1999,
+    7.0733
+   ],
+   "bounds_min_m": [
+    -1.9487,
+    -6.1345,
+    -1.2083
+   ],
+   "bounds_max_m": [
+    2.8291,
+    3.0654,
+    5.865
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_Moss",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 103991,
+   "vertices": 152372,
+   "geometry_sha256": "8ad832ca0f3af76660e0968bd36e7196620d50fa9dc213c0e3a5d4a8af3cd333",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 15
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 357943660,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bank edge at y = 0, water on the -Y side. Oak on a river bank: one arm as thick as a body lies 1.4 m above the bank top, reaches 4.6 m out over the water and turns up into a crown of its own. A swimmer's rope with a knot hangs from it. The arm carries the player (hulls).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.51% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2162",
+   "family_id": "F162",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2162_ButtressOak_FloodLine",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2162_ButtressOak_FloodLine.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2162_ButtressOak_FloodLine.png"
+   },
+   "dimensions_m": [
+    9.7319,
+    9.1034,
+    10.1355
+   ],
+   "bounds_min_m": [
+    -4.6705,
+    -4.4233,
+    -0.4147
+   ],
+   "bounds_max_m": [
+    5.0614,
+    4.6801,
+    9.7208
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "trunk axis at ground level; the tree stands on flat meadow and has no bank side",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 148995,
+   "vertices": 200494,
+   "geometry_sha256": "f647c4a4357c2cef08a09013b580e94aa41dc66cb3064b77b5a90fb8cb0dd8c3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2067882428,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Oak of the flood meadow, 9 m high: the foot stands on plank roots 1.2 m high, dry grass and twigs of the last flood still cling 1.0 to 1.35 m up, and the bark is darker below. Shows the player how high the river comes. Turn it freely.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2163",
+   "family_id": "F163",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2163_DriftlogNursery",
+   "asset_name": "Young oak sapling",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2163_DriftlogNursery.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2163_DriftlogNursery.png"
+   },
+   "dimensions_m": [
+    3.3696,
+    0.7968,
+    1.8063
+   ],
+   "bounds_min_m": [
+    -1.7119,
+    -0.4012,
+    -0.091
+   ],
+   "bounds_max_m": [
+    1.6577,
+    0.3957,
+    1.7153
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the log at ground level, the log lies along X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_FoliageAtlas",
+    "M_BM_Moss",
+    "M_BM_BarkFissured"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 17103,
+   "vertices": 13186,
+   "geometry_sha256": "203274fb8d6b784c30f83c1ba82472834aca61fa54cf14f480f9f61002e653ee",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 282410032,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Drift log 3.4 m long that a flood left behind; eight seedlings of oak and willow grow out of the rotten wood, 0.4 to 1.3 m high, their roots straddle the log. Wet meadows, gravel bars, upper beaches. The player steps over it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2164",
+   "family_id": "F164",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2164_StiltPine_TideEdge",
+   "asset_name": "Twisted salt-tolerant pine",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2164_StiltPine_TideEdge.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2164_StiltPine_TideEdge.png"
+   },
+   "dimensions_m": [
+    4.0163,
+    4.6947,
+    7.1264
+   ],
+   "bounds_min_m": [
+    -1.893,
+    -2.7125,
+    -0.4176
+   ],
+   "bounds_max_m": [
+    2.1233,
+    1.9822,
+    6.7088
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "trunk axis at the level of the washed-out beach (z = 0); ordinary high water at z = 0.55 m",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 60826,
+   "vertices": 145731,
+   "geometry_sha256": "77dd5458d30fffdb827fb2fdb25b3c82c4351cb1255e8a4b23ea11d677a10d98",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 32
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 506403544,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pine at the top of a tidal inlet, 6.6 m high: the sea has taken the ground from under it and it stands 1.0 m clear on twelve stilt roots, weed below the tide line at 0.55 m. A child or a dog fits underneath, the player does not. Turn it freely.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2165",
+   "family_id": "F165",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2165_BogSprucePair",
+   "asset_name": "Tall narrow spruce analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2165_BogSprucePair.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2165_BogSprucePair.png"
+   },
+   "dimensions_m": [
+    3.1376,
+    2.4591,
+    7.8207
+   ],
+   "bounds_min_m": [
+    -1.5853,
+    -1.2798,
+    -0.2544
+   ],
+   "bounds_max_m": [
+    1.5523,
+    1.1793,
+    7.5663
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle between the two stems at the moss surface",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 49920,
+   "vertices": 96342,
+   "geometry_sha256": "aa337f845ae1e45f50a1497caf1093d4102cb297ea3e9d77c30870f20fe28022",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1491579876,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two thin spruces, 7.5 and 5.7 m high, on one moss raft in a bog: the ground carries neither, so they tip apart into a V. Gappy, mossy boughs. Set several with different turns; the V reads well against the bright sky.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2166",
+   "family_id": "F166",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2166_BasinFruitTree_Post",
+   "asset_name": "Broadleaf orchard tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2166_BasinFruitTree_Post.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2166_BasinFruitTree_Post.png"
+   },
+   "dimensions_m": [
+    3.9135,
+    5.0574,
+    4.5729
+   ],
+   "bounds_min_m": [
+    -1.8404,
+    -3.2265,
+    -1.0039
+   ],
+   "bounds_max_m": [
+    2.0731,
+    1.8309,
+    3.5691
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 70358,
+   "vertices": 105351,
+   "geometry_sha256": "e29cc040f5411b82a006a9be18888b0b3d44eb4daa20f5d33a138ce2b24a1e70",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1454358061,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bank edge at y = 0, water on the -Y side. Fruit tree at a garden basin or canal, 3.5 m high: it leans to the open light over the water, and its longest bough rests in the fork of an oak post that stands in the basin (foot at z = -1.0 m, water about z = -0.4 m). Fruit drops into the water: put nets or a basket boat below.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2167",
+   "family_id": "F167",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2167_CanalPollard_WallRoots",
+   "asset_name": "Pollarded street tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2167_CanalPollard_WallRoots.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2167_CanalPollard_WallRoots.png"
+   },
+   "dimensions_m": [
+    5.4052,
+    5.3584,
+    6.471
+   ],
+   "bounds_min_m": [
+    -2.49,
+    -2.4205,
+    -1.5548
+   ],
+   "bounds_max_m": [
+    2.9152,
+    2.938,
+    4.9162
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 54691,
+   "vertices": 68560,
+   "geometry_sha256": "ee85cbfa7404a671712e81825e9c0418c999583ca2f32a0fb47861ad70b53dea",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1923349078,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bank edge at y = 0, water on the -Y side. Canal pollard, 4.8 m high. Its roots have lifted and split the coping: four loose cap stones (2.7 m, they replace that length of the wall's own coping) and seven roots down to z = -1.2 m. Place y = 0 on the wall face; water about z = -0.6 m. Shoots nod over the canal, a boat 1.6 m high passes under.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 2.31% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2168",
+   "family_id": "F168",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2168_SkimmingTree",
+   "asset_name": "Low spreading deciduous tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2168_SkimmingTree.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2168_SkimmingTree.png"
+   },
+   "dimensions_m": [
+    6.2933,
+    6.7465,
+    3.7694
+   ],
+   "bounds_min_m": [
+    -3.1007,
+    -4.9774,
+    -1.1923
+   ],
+   "bounds_max_m": [
+    3.1926,
+    1.7691,
+    2.5771
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 115821,
+   "vertices": 179319,
+   "geometry_sha256": "aa563f32d556f9ee7258ca544394ab2912e46a54520c4a8d6be0489847e2b851",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1749233891,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bank edge at y = 0, water on the -Y side. Low tree that has laid itself over the water: 2.4 m high, its boughs skim the surface (z = -0.4 m) for 4 m and make a green cave with a water floor. A rowing boat (beam up to 1.6 m) hides under it when it comes in from the end. No leaf reaches deeper than about 0.5 m below the bank top.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.23% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2169",
+   "family_id": "F169",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2169_DrownedSnag",
+   "asset_name": "Long-dead standing snag",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2169_DrownedSnag.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2169_DrownedSnag.png"
+   },
+   "dimensions_m": [
+    3.1582,
+    3.0195,
+    7.4957
+   ],
+   "bounds_min_m": [
+    -1.3763,
+    -1.6157,
+    -0.6179
+   ],
+   "bounds_max_m": [
+    1.7819,
+    1.4038,
+    6.8778
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "trunk axis on the bed of the pond; water surface at z = 1.0 m, trunk goes 0.6 m deeper into the mud",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_FoliageAtlas",
+    "M_BM_BarkFissured",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22823,
+   "vertices": 12803,
+   "geometry_sha256": "71c4b1cac207d49c96a0fb297fcd311690caec2295305be4aba2763753440fb2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 11
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1052883915,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Tree killed when the water rose, 7 m high, bleached above and black with a mossy collar at the water line (z = 1.0 m above the bed). A big empty nest in the top fork. Groups of three to five of different height (scale 0.7 to 1.1, sink them) fill a mill pond.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2170",
+   "family_id": "F170",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2170_LyingWillow_ShootRow",
+   "asset_name": "Leaning river willow",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2170_LyingWillow_ShootRow.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2170_LyingWillow_ShootRow.png"
+   },
+   "dimensions_m": [
+    2.5218,
+    7.5598,
+    5.3848
+   ],
+   "bounds_min_m": [
+    -1.1018,
+    -5.6245,
+    -0.6152
+   ],
+   "bounds_max_m": [
+    1.4201,
+    1.9354,
+    4.7697
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 36530,
+   "vertices": 33745,
+   "geometry_sha256": "9c4c1da0f0c37bd9945699f7593bd6739b4ec59e7b2d3c5bbbed675a89989911",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1162013912,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bank edge at y = 0, water on the -Y side. Willow that fell into the water and simply went on: from the lying trunk eight straight new stems stand up like a row of poplars, up to 4.7 m high. The trunk leads the player 4 m out over the water (0.7 m above the bank top at first, it dips under at about y = -4.5 m with water at z = -0.3 m). Root plate behind the edge.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2171",
+   "family_id": "F171",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2171_RedRootThicket",
+   "asset_name": "Multi-stem wetland shrub",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2171_RedRootThicket.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2171_RedRootThicket.png"
+   },
+   "dimensions_m": [
+    3.855,
+    1.9578,
+    2.6711
+   ],
+   "bounds_min_m": [
+    -1.9497,
+    -1.3986,
+    -0.7994
+   ],
+   "bounds_max_m": [
+    1.9053,
+    0.5592,
+    1.8717
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 62278,
+   "vertices": 59059,
+   "geometry_sha256": "7230f600ac7c81e08a3a35ac27d10b8df13f5bca28fb8307e9ab04aa30c12374",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 232455839,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bank edge at y = 0, water on the -Y side. Shore shrub, 3.6 m of bank covered and 1.8 m high, bends over the water. Under it hangs a curtain of fine brick-red water roots, 0.2 to 0.6 m long, that sway just under the surface (water about z = -0.3 m). Covers the joint between bank and water; fish and young birds belong here.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2172",
+   "family_id": "F172",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2172_HangingConifer_WetRock",
+   "asset_name": "Dwarf hillside conifer",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2172_HangingConifer_WetRock.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2172_HangingConifer_WetRock.png"
+   },
+   "dimensions_m": [
+    3.1981,
+    1.3689,
+    3.114
+   ],
+   "bounds_min_m": [
+    -1.7355,
+    -0.7866,
+    -2.6193
+   ],
+   "bounds_max_m": [
+    1.4626,
+    0.5823,
+    0.4947
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "edge of the rock: top z = 0, rock face y = 0 looks to -Y",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 97099,
+   "vertices": 209423,
+   "geometry_sha256": "18f3862eeac1b44378ebfadef106d7a3f209149a43461d1a0a14289ac8fad148",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 534614846,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Dwarf conifer that pours over a wet ledge like slow water: 2.4 m wide, hangs up to 2.7 m down the face and stands 0.4 m high on top. Put it beside a fall or spring (for example over ORRA-1653 or 2153). The green passes 0.05 to 0.6 m in front of the face; let the rock come up to y = -0.05 m at most.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2173",
+   "family_id": "F173",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2173_KneeRootTree",
+   "asset_name": "Shade-side pale-bark tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2173_KneeRootTree.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2173_KneeRootTree.png"
+   },
+   "dimensions_m": [
+    4.8152,
+    5.0046,
+    7.9602
+   ],
+   "bounds_min_m": [
+    -2.4618,
+    -2.639,
+    -0.3081
+   ],
+   "bounds_max_m": [
+    2.3534,
+    2.3656,
+    7.6521
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "trunk axis at ground level; the ground is wet, water may stand up to z = 0.15 m",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 51163,
+   "vertices": 49821,
+   "geometry_sha256": "e55eb3f951276e0bf5ab0c48fd4a98323c93c3cf6978cf6bad4717ceebb2a232",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 19
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 386330412,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pale tree of the wet woods, 7.6 m high: bottle foot 0.8 m wide and 23 root knees, 0.1 to 0.45 m high, up to 2.4 m away from the trunk. Knees over 0.22 m block the player, so the way through a group winds. Turn it freely.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2174",
+   "family_id": "F174",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2174_LevelTrunk_OverWater",
+   "asset_name": "Sunward asymmetrical canopy tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2174_LevelTrunk_OverWater.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2174_LevelTrunk_OverWater.png"
+   },
+   "dimensions_m": [
+    6.3855,
+    9.9811,
+    6.0258
+   ],
+   "bounds_min_m": [
+    -1.9589,
+    -7.2581,
+    -1.2781
+   ],
+   "bounds_max_m": [
+    4.4266,
+    2.723,
+    4.7477
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 100958,
+   "vertices": 142794,
+   "geometry_sha256": "7fcbb4aa038cdd5326fcba01308949ec4a30d8a61047cd2bfce347fb8d2a7943",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 17
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1441976554,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bank edge at y = 0, water on the -Y side. Light seeker of a shaded bank: the trunk leaves the bank at once and lies almost level, 1.2 m above the bank top, for 3.5 m; ferns grow along its back. The crown hangs 5 m out where the sun reaches the water. The trunk carries the player; the end of it is a good fishing seat.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2175",
+   "family_id": "F175",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2175_DroopingFruitBough",
+   "asset_name": "Fruit-bearing branch cluster",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2175_DroopingFruitBough.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2175_DroopingFruitBough.png"
+   },
+   "dimensions_m": [
+    1.9601,
+    1.6638,
+    1.3794
+   ],
+   "bounds_min_m": [
+    -0.0102,
+    -0.7892,
+    -1.2202
+   ],
+   "bounds_max_m": [
+    1.9499,
+    0.8747,
+    0.1592
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "cut end of the bough, +X = growing direction; it hangs 1.3 m below that",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 26924,
+   "vertices": 19187,
+   "geometry_sha256": "ef8b4b5ab684d9715f161451fe89af7bb83589f14ea7f96a6e9db89fc3c7a5a4",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1723288575,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Heavy bough bent down by its load: 38 fruits, 1.9 m long, the tips hang 1.2 to 1.3 m lower than the root. Fix it to the water side of ORRA-2166 or over a garden wall so that the last leaves just touch the water; fruit up to 8 cm.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 380 of 26924 triangles (1.41%) have no UV area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2176",
+   "family_id": "F176",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2176_TrunkBridge",
+   "asset_name": "Fallen decaying tree trunk",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2176_TrunkBridge.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2176_TrunkBridge.png"
+   },
+   "dimensions_m": [
+    7.2566,
+    2.4529,
+    1.4452
+   ],
+   "bounds_min_m": [
+    -3.8456,
+    -1.226,
+    -0.1895
+   ],
+   "bounds_max_m": [
+    3.411,
+    1.2269,
+    1.2557
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the span at bank level (z = 0); the trunk lies along X",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 25618,
+   "vertices": 17552,
+   "geometry_sha256": "bd9feb4374d214f328fb4d71a112fe74a4f4bbf2a85aeb214d2355349086ad7f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2100726302,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fallen trunk used as a bridge: 6.5 m long, rests 1.3 to 1.6 m on each bank, for a gap up to 3.4 m. Nine foot boards let into the top, four posts and a slack hand rope on the +Y side. The walking line is 0.3 m wide at z = 0.45 to 0.55 m; both ends need a step or a stone (ORRA-1121). Posts and rope have no collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2177",
+   "family_id": "F177",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2177_RootWeir",
+   "asset_name": "Exposed root network",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2177_RootWeir.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2177_RootWeir.png"
+   },
+   "dimensions_m": [
+    4.5751,
+    0.8502,
+    1.6217
+   ],
+   "bounds_min_m": [
+    -2.283,
+    -0.3653,
+    -1.0636
+   ],
+   "bounds_max_m": [
+    2.2921,
+    0.4849,
+    0.5581
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the stream at bank level (z = 0), flow to -Y, stream bed about z = -0.8 m",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_LimestoneWeathered",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18997,
+   "vertices": 10263,
+   "geometry_sha256": "70a98fc92b6d3f52178d6c2dacf01ba5aab49a264fe4648db21e5dfe001667a9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 35
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 186264083,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Living weir: the roots of two bank trees have grown through each other across a stream 2.4 m wide, stones and leaves have lodged behind them. Holds the upper water about 0.35 m higher (upper level z = -0.15, lower z = -0.5 m). A root seat on each side takes a trunk of 0.25 to 0.31 m radius (dark top is meant to be covered). The player can cross on it, bent low.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2178",
+   "family_id": "F178",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2178_DrownedStump_SedgeIsland",
+   "asset_name": "Old stump with shelf fungi",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2178_DrownedStump_SedgeIsland.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2178_DrownedStump_SedgeIsland.png"
+   },
+   "dimensions_m": [
+    3.375,
+    2.8694,
+    2.1216
+   ],
+   "bounds_min_m": [
+    -1.7825,
+    -1.4677,
+    -0.6029
+   ],
+   "bounds_max_m": [
+    1.5925,
+    1.4017,
+    1.5187
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "stump axis at the water surface (z = 0); the foot goes 0.6 m deeper",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_Moss",
+    "M_BM_BarkPale"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 26272,
+   "vertices": 21438,
+   "geometry_sha256": "bb4a591131f1c4210d3297d602366d1c362c7cf8818e4d91ccd8ca1a7bf5d023",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1590752320,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stump of a drowned tree standing 0.5 m out of the water, now an island: sedge, ferns, shelf fungi and a young birch 1.0 m high. The nesting place of a pond. As stepping island: the player can stand on it (top about z = 0.5 m).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2179",
+   "family_id": "F179",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2179_HummockBirch",
+   "asset_name": "Sparse thin birch analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2179_HummockBirch.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2179_HummockBirch.png"
+   },
+   "dimensions_m": [
+    2.5121,
+    2.7242,
+    4.7232
+   ],
+   "bounds_min_m": [
+    -1.2166,
+    -1.347,
+    -0.208
+   ],
+   "bounds_max_m": [
+    1.2955,
+    1.3772,
+    4.5152
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the hummock at the level of the wet ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 38166,
+   "vertices": 54978,
+   "geometry_sha256": "e098188e79a5cf362221b6c779916c2924df4e6fc13b724bfd3bff5d9126b765",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1363517067,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Crooked bog birch, two stems 4.4 and 3.2 m high, on its own moss hummock (2 m wide, 0.3 m high) with cotton-grass tufts. Hummocks 1 to 1.5 m apart make a stepping path through a bog; the player stands dry on each of them.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.03% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2180",
+   "family_id": "F180",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2180_LivingWillowSpiling_2m",
+   "asset_name": "Dense windbreak hedge module",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2180_LivingWillowSpiling_2m.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2180_LivingWillowSpiling_2m.png"
+   },
+   "dimensions_m": [
+    2.3809,
+    0.8167,
+    2.9853
+   ],
+   "bounds_min_m": [
+    -0.1501,
+    -0.3887,
+    -0.9503
+   ],
+   "bounds_max_m": [
+    2.2308,
+    0.428,
+    2.035
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "bank edge at the start of the 2 m module; bank top z = 0, bank face y = 0.04 m behind the weave",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 57389,
+   "vertices": 46410,
+   "geometry_sha256": "8287e2370e0c78d3178e918c1799f066a362b36fd266639941f1a5d34f6590f8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1622048032,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bank edge at y = 0, water on the -Y side. Bank protection made of living willow: ten rods 0.2 m apart, woven from 0.65 m below the bank top to 0.2 m above it, sprouting to about 2.2 m. 2 m module along X. Place the bank earth against its back up to z = 0. It also works as a low green screen between path and water. Leaves pass both ends by up to 0.2 m on purpose.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2661",
+   "family_id": "F161",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2661_SplitCoastOak_OneArm",
+   "asset_name": "Wind-shaped coastal oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2661_SplitCoastOak_OneArm.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2661_SplitCoastOak_OneArm.png"
+   },
+   "dimensions_m": [
+    9.449,
+    4.076,
+    5.4924
+   ],
+   "bounds_min_m": [
+    -4.1498,
+    -2.0534,
+    -0.3715
+   ],
+   "bounds_max_m": [
+    5.2992,
+    2.0226,
+    5.1209
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 60752,
+   "vertices": 70236,
+   "geometry_sha256": "583ae25453cd29026663b59a4423f4d5b9e3d02857320cf28667176942644453",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1527511791,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Coast oak split to the root collar: the dead half lies on the ground on the -X side, the other half carries one arm with a full crown, 5.1 m high, 3 m out towards the sun (+X). The torn heartwood between them is open to the rain. Climbable up the lying half (hulls).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2662",
+   "family_id": "F162",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2662_StagheadOak_CableBrace",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2662_StagheadOak_CableBrace.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2662_StagheadOak_CableBrace.png"
+   },
+   "dimensions_m": [
+    8.3198,
+    6.1738,
+    10.0248
+   ],
+   "bounds_min_m": [
+    -3.5038,
+    -2.7192,
+    -0.4374
+   ],
+   "bounds_max_m": [
+    4.816,
+    3.4546,
+    9.5874
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 102181,
+   "vertices": 125873,
+   "geometry_sha256": "1084ccd0bafdfce34e7e3acedca4482786d39178288188d6a2b15e13313ff3e7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 22
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1045674173,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Very old oak that has pulled its crown in: two dead, grey antler limbs up to 9.5 m high, below them three small living crowns at 3.5 to 5.5 m. The fork is held by an iron rod with a turnbuckle between two bands; a rotten hollow on the -Y side 1.0 to 2.1 m up. Someone cares about this tree: put a bench under it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.39% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2663",
+   "family_id": "F163",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2663_GnawedSapling_Splint",
+   "asset_name": "Young oak sapling",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2663_GnawedSapling_Splint.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2663_GnawedSapling_Splint.png"
+   },
+   "dimensions_m": [
+    0.7916,
+    0.7396,
+    2.1461
+   ],
+   "bounds_min_m": [
+    -0.3962,
+    -0.3668,
+    -0.3008
+   ],
+   "bounds_max_m": [
+    0.3955,
+    0.3728,
+    1.8453
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7976,
+   "vertices": 5894,
+   "geometry_sha256": "3406d7847bfb79bbe9766aade9c149e7dfdf57d6f91a234432ccd2598ef3dc70",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1749656486,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Young oak that goats keep eating: blunt bitten twigs, a break at 0.5 m healed in a splint of four sticks, a tie to a short stake. Three new shoots at the top carry its hope, to 1.7 m. No collision. Fits beside a pasture gate.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2664",
+   "family_id": "F164",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2664_LivingStripPine",
+   "asset_name": "Twisted salt-tolerant pine",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2664_LivingStripPine.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2664_LivingStripPine.png"
+   },
+   "dimensions_m": [
+    4.3988,
+    2.9691,
+    5.9139
+   ],
+   "bounds_min_m": [
+    -1.3973,
+    -1.3286,
+    -0.4192
+   ],
+   "bounds_max_m": [
+    3.0015,
+    1.6405,
+    5.4947
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 48170,
+   "vertices": 82801,
+   "geometry_sha256": "e4da0595d6143a2a6f6e55065c7e5a6cff8b477fb5245020abc5f286775473ff",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 11
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1542268958,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pine that is nine tenths dead: bleached, spiral-grained wood with bare antlers; one strip of bark as wide as two hands winds up the trunk and feeds a single green pad 2.6 m wide on the sun side (+X). 5.3 m high. Stands for a place that endures; use it once per region.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2665",
+   "family_id": "F165",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2665_BrokenTopSpruce",
+   "asset_name": "Tall narrow spruce analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2665_BrokenTopSpruce.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2665_BrokenTopSpruce.png"
+   },
+   "dimensions_m": [
+    4.2778,
+    3.2189,
+    8.3619
+   ],
+   "bounds_min_m": [
+    -1.6844,
+    -1.7482,
+    -0.3038
+   ],
+   "bounds_max_m": [
+    2.5934,
+    1.4707,
+    8.058
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 69449,
+   "vertices": 133934,
+   "geometry_sha256": "27dca9cbe2d468d3d52e32734b8056ce8550f67e4d860530d7a07282385234ec",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1162368048,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Spruce whose top broke off at 6 m; three side boughs have bent upwards and grow on like a candlestick, to 7.9 m. A bare window on one side where the falling top tore the boughs away; the brown top still lies at the foot (hull, 0.15 m high).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2666",
+   "family_id": "F166",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2666_BoltedFruitTree",
+   "asset_name": "Broadleaf orchard tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2666_BoltedFruitTree.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2666_BoltedFruitTree.png"
+   },
+   "dimensions_m": [
+    5.0974,
+    2.9596,
+    3.9381
+   ],
+   "bounds_min_m": [
+    -2.4212,
+    -1.5014,
+    -0.3056
+   ],
+   "bounds_max_m": [
+    2.6762,
+    1.4582,
+    3.6326
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 50615,
+   "vertices": 71846,
+   "geometry_sha256": "72c05bac6a9253f1431e914e618f6520124bdda9e68d8081de7243165ab278c1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 576941897,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old fruit tree that split at the fork under a heavy crop: an iron bolt with square plates holds the halves, a timber prop carries the right one. Gappy crown with dead tips, 3.6 m high, 34 fruits. Cared for, therefore near a house.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.56% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2667",
+   "family_id": "F167",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2667_StoneFilledPollard",
+   "asset_name": "Pollarded street tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2667_StoneFilledPollard.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2667_StoneFilledPollard.png"
+   },
+   "dimensions_m": [
+    3.5367,
+    3.3705,
+    5.0149
+   ],
+   "bounds_min_m": [
+    -1.4859,
+    -1.992,
+    -0.3623
+   ],
+   "bounds_max_m": [
+    2.0508,
+    1.3785,
+    4.6526
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 35497,
+   "vertices": 29163,
+   "geometry_sha256": "9519f837e979fa3f31b02b8b2110d16158bd4f5559857d6d78739cc1234b9d27",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 466819310,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Street tree cut every few years, 4.6 m high: three of its six heads still shoot, three are dead with shelf fungi. The rotten slit in the trunk (-Y side, 0.4 to 1.4 m up) has been walled up with small limestones, and the bark has closed round them. Mix one into every row of ORRA-0667 or 0167.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2668",
+   "family_id": "F168",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2668_LostLimbTree",
+   "asset_name": "Low spreading deciduous tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2668_LostLimbTree.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2668_LostLimbTree.png"
+   },
+   "dimensions_m": [
+    8.2115,
+    6.9838,
+    4.7426
+   ],
+   "bounds_min_m": [
+    -4.7796,
+    -3.4247,
+    -0.3705
+   ],
+   "bounds_max_m": [
+    3.4319,
+    3.5591,
+    4.3721
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 96478,
+   "vertices": 125238,
+   "geometry_sha256": "417a80588e3c32e4d95f50e0ad527655f1b946785c471c9f911b597de58558c5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 279491460,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Round village tree, 4.4 m high, that lost one main limb in the last storm: a pale tear 1 m long down the trunk, a gap of a quarter in the crown on the -X side, and the limb with brown leaves still lying there, 3.6 m long. A fresh event: move it away later by swapping to ORRA-0668 or 0168.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2669",
+   "family_id": "F169",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2669_SnagWithLastShoot",
+   "asset_name": "Long-dead standing snag",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2669_SnagWithLastShoot.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2669_SnagWithLastShoot.png"
+   },
+   "dimensions_m": [
+    3.3208,
+    2.4409,
+    5.9131
+   ],
+   "bounds_min_m": [
+    -1.1174,
+    -1.3794,
+    -0.3739
+   ],
+   "bounds_max_m": [
+    2.2034,
+    1.0615,
+    5.5393
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_FoliageAtlas",
+    "M_BM_BarkFissured"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 34853,
+   "vertices": 37495,
+   "geometry_sha256": "14e979ef18fc720d50d1a442060a1336f698bbf097a9cb6fc1e096e4fb1777db",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 983561155,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hollow, dead trunk, 5.4 m high, two woodpecker holes at 2.9 and 3.9 m, ivy round two thirds of it up to 3.9 m. One branch as thick as an arm is alive and carries a small oak crown on the sun side (+X). For edges of old woods; birds and bats belong in it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2670",
+   "family_id": "F170",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2670_WillowShell",
+   "asset_name": "Leaning river willow",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2670_WillowShell.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2670_WillowShell.png"
+   },
+   "dimensions_m": [
+    5.9223,
+    4.4146,
+    5.3006
+   ],
+   "bounds_min_m": [
+    -3.0157,
+    -1.4844,
+    -0.3
+   ],
+   "bounds_max_m": [
+    2.9066,
+    2.9302,
+    5.0006
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_TimberWeathered",
+    "M_BM_FoliageAtlas",
+    "M_BM_EarthPacked",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 87753,
+   "vertices": 104214,
+   "geometry_sha256": "9103b3ffcc18e1ecaadfaa94731b03a590ce15290e1385bd75d34cb9d8fd2e35",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1027042580,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old willow of which only half a pipe of trunk is left, open to -Y: 1.1 m wide, 2.3 m high, wood 0.1 m thick. Three limbs grow on from its rim, 5 m high with a thin curtain. One person can stand inside (0.7 m clear, half open): shelter, letter box, hiding place.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2671",
+   "family_id": "F171",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2671_BrokenShrub_NewShoots",
+   "asset_name": "Multi-stem wetland shrub",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2671_BrokenShrub_NewShoots.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2671_BrokenShrub_NewShoots.png"
+   },
+   "dimensions_m": [
+    3.115,
+    3.2468,
+    1.4082
+   ],
+   "bounds_min_m": [
+    -1.5074,
+    -1.7255,
+    -0.1347
+   ],
+   "bounds_max_m": [
+    1.6076,
+    1.5213,
+    1.2736
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the root stool at ground level",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 34753,
+   "vertices": 27214,
+   "geometry_sha256": "d24a7535f56c3e09a6868cb1c531b9f1406b23521e5d9b7b1602e9c5ffd1d260",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 246472621,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wetland shrub broken by ice, flood or a landing boat: eleven snapped stems lie outwards in a ring of 3 m, fourteen fresh shoots stand up to 1.2 m in the middle. Tells that something heavy came this way and that it was a year ago. No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2672",
+   "family_id": "F172",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2672_HalfBrownConifer",
+   "asset_name": "Dwarf hillside conifer",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2672_HalfBrownConifer.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2672_HalfBrownConifer.png"
+   },
+   "dimensions_m": [
+    3.0789,
+    3.3557,
+    0.9795
+   ],
+   "bounds_min_m": [
+    -1.6236,
+    -1.627,
+    -0.0878
+   ],
+   "bounds_max_m": [
+    1.4553,
+    1.7287,
+    0.8917
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the plant at ground level",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_TimberWeathered",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 40155,
+   "vertices": 77494,
+   "geometry_sha256": "180cd0353157e2949c2ad89e6d101bf1d50f21ab2646e2cc9fc4120a369efe57",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1812833773,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low hill conifer, 3 m wide and 0.9 m high. The half towards -X is dead: bare grey twigs, some brown needles, a brown litter on the ground. Drought or salt. Turn it freely; two or three of them beside a dry spring (ORRA-2153) explain each other.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2673",
+   "family_id": "F173",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2673_WoundedPaleTree",
+   "asset_name": "Shade-side pale-bark tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2673_WoundedPaleTree.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2673_WoundedPaleTree.png"
+   },
+   "dimensions_m": [
+    3.9186,
+    3.9016,
+    9.2331
+   ],
+   "bounds_min_m": [
+    -1.7517,
+    -2.1882,
+    -0.3064
+   ],
+   "bounds_max_m": [
+    2.167,
+    1.7133,
+    8.9267
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 36206,
+   "vertices": 33541,
+   "geometry_sha256": "102f206cf5fee8fff00a3ff93cea64fab95d248b6bf3933effee8838de994383",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1006850531,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pale tree, 8.9 m high, with its bark stripped in three places up to 2.4 m, as animals or people in need do; thick healed edges round bare wood. Thin crown with one empty side. It lives. Several in one place tell of a hungry season.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2674",
+   "family_id": "F174",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2674_SecondCrownTree",
+   "asset_name": "Sunward asymmetrical canopy tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2674_SecondCrownTree.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2674_SecondCrownTree.png"
+   },
+   "dimensions_m": [
+    5.5688,
+    3.8096,
+    7.0505
+   ],
+   "bounds_min_m": [
+    -1.027,
+    -1.8064,
+    -0.4374
+   ],
+   "bounds_max_m": [
+    4.5418,
+    2.0033,
+    6.6131
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 59754,
+   "vertices": 76857,
+   "geometry_sha256": "cd06455b703025fd7eca6260a0be4856d43a876122a4b073995706e09a4094e8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1439540951,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Light seeker whose heavy crown broke off: it hangs grey and bare from the torn end of the trunk down to the ground at x = 4.1 m, while a young crown, 6.4 m high, stands on the knee. Turn local +X to the sun. The hanging part makes a low gate; between trunk and wreck 1.8 m clear at x = 2.4 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2675",
+   "family_id": "F175",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2675_TornFruitTwig",
+   "asset_name": "Fruit-bearing branch cluster",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2675_TornFruitTwig.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2675_TornFruitTwig.png"
+   },
+   "dimensions_m": [
+    0.612,
+    0.4707,
+    1.1573
+   ],
+   "bounds_min_m": [
+    -0.0034,
+    -0.2268,
+    -0.9692
+   ],
+   "bounds_max_m": [
+    0.6086,
+    0.2439,
+    0.1881
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "cut end of the twig, +X = growing direction; the torn part hangs 0.8 m below",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3584,
+   "vertices": 2641,
+   "geometry_sha256": "86940ab30c0a8ffca38b6df80d480517d2e5422dae14d8d9e9321f7533d1787f",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1534578250,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fruit twig torn half off: the stub is green, the end hangs by a strip of bark with withered leaves and 3 shrivelled fruits. For crowns after a storm (ORRA-2666, 2668) and wherever somebody climbed.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 30 of 3584 triangles (0.84%) have no UV area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2676",
+   "family_id": "F176",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2676_FallenTree_StillGreen",
+   "asset_name": "Fallen decaying tree trunk",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2676_FallenTree_StillGreen.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2676_FallenTree_StillGreen.png"
+   },
+   "dimensions_m": [
+    8.4892,
+    4.3908,
+    4.1274
+   ],
+   "bounds_min_m": [
+    -1.1365,
+    -2.2992,
+    -0.264
+   ],
+   "bounds_max_m": [
+    7.3527,
+    2.0916,
+    3.8633
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the root collar at ground level; the trunk lies along +X",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_EarthPacked",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 97922,
+   "vertices": 131128,
+   "geometry_sha256": "4554f0d15896f0a4393f51e4cd8fa1f57aa405437acbbfa3285d0ecd4829a262",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1411560539,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Tree blown over in some earlier winter, root plate 2 m high standing on edge; half the roots still hold, so its branches have turned upwards and are in full leaf, 3.9 m high, 8.5 m long. Not dead wood: nobody has cut it. The player passes behind the plate, or climbs on the trunk (0.9 m).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.99% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2677",
+   "family_id": "F177",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2677_WornPathRoots",
+   "asset_name": "Exposed root network",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2677_WornPathRoots.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2677_WornPathRoots.png"
+   },
+   "dimensions_m": [
+    6.1324,
+    5.0068,
+    0.5969
+   ],
+   "bounds_min_m": [
+    -3.0175,
+    -2.3519,
+    -0.1139
+   ],
+   "bounds_max_m": [
+    3.1149,
+    2.6549,
+    0.4831
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the path at ground level; the path runs along X between y = -0.95 and 0.45, the trunk seat stands at y = 1.0 m",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22735,
+   "vertices": 11723,
+   "geometry_sha256": "3243956501724fb689f6f85a4aae95dfeb6655d9909aa7bca17840551a8f0f1b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 282470810,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Root net across a much used path: on the path the bark is worn off and the wood polished flat, never more than 0.07 m high (easy walking), two roots have been sawn through. Stand a tree with a trunk radius of 0.28 to 0.34 m on the seat at (0, 0.98, 0.42), for example ORRA-2668 or 0161.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2678",
+   "family_id": "F178",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2678_LivingRimStump",
+   "asset_name": "Old stump with shelf fungi",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2678_LivingRimStump.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2678_LivingRimStump.png"
+   },
+   "dimensions_m": [
+    1.7974,
+    2.1948,
+    1.9996
+   ],
+   "bounds_min_m": [
+    -0.9727,
+    -1.1582,
+    -0.2559
+   ],
+   "bounds_max_m": [
+    0.8247,
+    1.0366,
+    1.7437
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 13799,
+   "vertices": 9396,
+   "geometry_sha256": "e17788c61c475e1527a203e2dd3b9ca9029782dfa675af3c685a6cb510a42edf",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1616735669,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stump 0.55 m high, sawn a few years ago and cracked by drying. On the sun side a rim of new bark rolls over the cut and sixteen shoots stand up to 1.8 m; on the shaded side shelf fungi have moved in. Seat height: a place to rest.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2679",
+   "family_id": "F179",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2679_HangingTopBirch",
+   "asset_name": "Sparse thin birch analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2679_HangingTopBirch.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2679_HangingTopBirch.png"
+   },
+   "dimensions_m": [
+    3.4651,
+    3.3764,
+    6.6913
+   ],
+   "bounds_min_m": [
+    -1.6606,
+    -1.7666,
+    -0.3034
+   ],
+   "bounds_max_m": [
+    1.8044,
+    1.6098,
+    6.3878
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 51134,
+   "vertices": 69703,
+   "geometry_sha256": "760e7e23fa5ffb932411205801c1d91d919723bec1f83e9278925a7b3fc05880",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1760203041,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Birch whose top snapped at 4.7 m: it hangs head down beside the trunk to 0.9 m above the ground with dry leaves, five side boughs go on growing to 6.4 m. Thick hoof fungi on the trunk (-Y side) show why it broke. For wet wood edges; one among ORRA-0179 and 1179.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2680",
+   "family_id": "F180",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2680_GappyHedge_Wattle_2m",
+   "asset_name": "Dense windbreak hedge module",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2680_GappyHedge_Wattle_2m.fbx",
+    "blend": "source/Batch_052.blend",
+    "preview": "previews/ORRA-2680_GappyHedge_Wattle_2m.png"
+   },
+   "dimensions_m": [
+    2.3369,
+    1.5916,
+    2.9368
+   ],
+   "bounds_min_m": [
+    -0.1467,
+    -0.7921,
+    -0.3004
+   ],
+   "bounds_max_m": [
+    2.1902,
+    0.7995,
+    2.6364
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line of the hedge at ground level, start of the 2 m module",
+   "material_slots": [
+    "M_BM_FoliageAtlas",
+    "M_BM_BarkFissured",
+    "M_BM_TimberWeathered",
+    "M_BM_BarkPale"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 97619,
+   "vertices": 149213,
+   "geometry_sha256": "c10b730557d1ec61f95f2dd59d83b1e641bfb314c09bcdd4067b3492bca8e495",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on with Preserve Area for the foliage slot; no manual LODs. Far field (over about 150 m): impostor or HLOD",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 602210343,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hedge module with a dead gap 0.95 m wide, closed on the -Y side with a woven hurdle 1.1 m high; between the dead stumps five new shoots come up. 2 m along X, joins ORRA-0680, 0180 and itself. Leaves pass both ends by up to 0.15 m on purpose. Take one in ten modules.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ]
+}

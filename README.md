@@ -69,6 +69,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_049` | Shopfronts and shop fittings: deep arcade, harbour-facing and repaired versions, 177 meshes | ORRA-1561 to 1580, ORRA-2061 to 2080, ORRA-2561 to 2580 |
 | `Batch_050` | Terrain: wet, sun-dried and broken-off forms | ORRA-1621 to 1640, 2121 to 2140, 2621 to 2640 |
 | `Batch_051` | Water and shore: high water, low water and overgrown versions, 119 meshes | ORRA-1641 to 1660, ORRA-2141 to 2160, ORRA-2641 to 2660 |
+| `Batch_052` | Trees: bent by the wind, at the water, damaged and mended, 60 meshes | ORRA-1661 to 1680, ORRA-2161 to 2180, ORRA-2661 to 2680 |
 | `Batch_053` | Understory: wet-shade, wind-swept and dormant forms, 60 meshes | ORRA-1681 to 1700, ORRA-2181 to 2200, ORRA-2681 to 2700 |
 | `Batch_054` | Water and town utilities: roofed, coastal and repaired versions, 74 meshes | ORRA-1741 to 1760, ORRA-2241 to 2260, ORRA-2741 to 2760 |
 | `Batch_055` | Settlement construction kit: sloping-site, coastal and repaired pieces, 74 meshes | ORRA-1721 to 1740, ORRA-2221 to 2240, ORRA-2721 to 2740 |
