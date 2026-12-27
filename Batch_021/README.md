@@ -103,7 +103,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1096_NavigationMarker_BeaconTower | primary | 3.67 x 3.67 x 8.85 | one-off | 30,794 | 13 | axis of the tower, z = 0 on the mole or rock; stones run 0.4 m deeper |
 | ORRA-1097_PierRailing_PipeRail3m | primary | 3 x 0.37 x 1.24 | 3 x 0 x 0 | 3,504 | 2 | start of the run on the quay edge (y = 0), kerb on +Y, z = 0 at the walking surface |
 | ORRA-1097_PierRailing_CargoGate | companion | 3.01 x 0.41 x 1.54 | 3 x 0 x 0 | 6,336 | 5 | as the railing: start of the run on the quay edge, z = 0 at the walking surface |
-| ORRA-1098_BreakwaterSegment_Mole8m | primary | 9.65 x 13.02 x 7.37 | 8 x 0 x 0 | 131,426 | 7 | start of the run on the walkway, z = 0 at quay level; open sea on -Y, harbour on +Y |
+| ORRA-1098_BreakwaterSegment_Mole8m | primary | 9.65 x 13.02 x 7.37 | 8 x 0 x 0 | 132,074 | 7 | start of the run on the walkway, z = 0 at quay level; open sea on -Y, harbour on +Y |
 | ORRA-1099_ObservationPlatform_StoneDrum | primary | 6.43 x 6.49 x 3.86 | one-off | 28,818 | 39 | axis of the drum, z = 0 at grade; stair starts at +X and rises anticlockwise, seaward bench on -Y; deck at 2.45 m |
 
 ### Notes per asset

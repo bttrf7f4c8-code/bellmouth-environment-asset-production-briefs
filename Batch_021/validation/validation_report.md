@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0581_WharfDeck_FingerJetty | PASS | 5138 | 3 | 3.00 x 1.44 x 0.23 |  |
@@ -59,7 +53,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-1096_NavigationMarker_BeaconTower | PASS | 30794 | 13 | 3.67 x 3.67 x 8.85 |  |
 | ORRA-1097_PierRailing_PipeRail3m | WARN | 3504 | 2 | 3.00 x 0.37 x 1.24 | WARN `pivot`: origin is 0.015 m outside the bounds |
 | ORRA-1097_PierRailing_CargoGate | PASS | 6336 | 5 | 3.01 x 0.41 x 1.54 |  |
-| ORRA-1098_BreakwaterSegment_Mole8m | PASS | 131426 | 7 | 9.65 x 13.02 x 7.37 |  |
+| ORRA-1098_BreakwaterSegment_Mole8m | PASS | 132074 | 7 | 9.65 x 13.02 x 7.37 |  |
 | ORRA-1099_ObservationPlatform_StoneDrum | PASS | 28818 | 39 | 6.43 x 6.49 x 3.86 |  |
 
 ## Batch-level
@@ -85,3 +79,8 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 - PASS `textures:M_BM_TimberEndGrain`: BC, N, ORM at 1024 px
 - PASS `textures:M_BM_TimberWeathered`: BC, N, ORM at 2048 px
 - PASS `reference_cube`: re-imports as [1.0, 1.0, 1.0] m; raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion
+
+**Corrected on 2026-12-27, before this check:**
+
+- `ORRA-1098_BreakwaterSegment_Mole8m`: a plinth course closes the slit that could be seen under the crown wall. Size, joints and pivot are unchanged.
+- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step. The previews of pieces with rope still show the old picture.

@@ -120,6 +120,7 @@ def mole(seed):
             armour(G, (x, c[0], c[1]), (w, d, h), B_ @ rot("z", r.uniform(-.22, .22)) @ rot("x", r.uniform(-.12, .12)) @ rot("y", r.uniform(-.12, .12)), LIME if r.random() < .72 else BASALT, sd, moss=.15, step=.17)
     [prism(G, np.array(q, float), frame((L_ - .001, 0, 0), (1, 0, 0)), L_ - .002, BASALT, 3, grime=1., wet=.6) for q in ([(-9.0, BED - .3), (-2.9, BED - .3), (-2.9, .05)], [(-2.9, BED - .3), (-1.9, BED - .3), (-1.9, .25), (-2.9, .05)])]
     G.paint(lambda V_, C: np.c_[np.maximum(tide()(V_, C)[:, 0], sstep(1.2, -.4, V_[:, 2] + .3 * noise3(V_ * 1.7, 31)) * .75), tide()(V_, C)[:, 1:]]); b.merge(G)
+    [hew(b, (c - a - .010, .90, .285), ((a + c) / 2, -1.535, -.0375), I3, LIME, sid, r=.022, amp=.006, chips=.02, moss=.16, grime=.6, wet=.1) for a, c, _, _, sid in once(courses(L_, [.285], 1.0, 1.5, 3005, 0, 0., True, 0.))]      # plinth: closes the slit under the crown wall
     zz = .10; Z0 = .10
     for j, (h, dp) in enumerate(((.52, .96), (.48, .92), (.46, .88))):     # crown wall with a recurved head
         for a, c, _, _, sid in once(courses(L_, [h], .9, 1.6, 3000 + j, 0, zz, True, 0.)): hew(b, (c - a - .012, dp, h - .010), ((a + c) / 2, -1.12 - dp / 2, zz + h / 2), I3, LIME, sid, r=.040, amp=.010, chips=.035, moss=.12 if j == 0 else .06, grime=.55)
