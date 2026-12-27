@@ -116,7 +116,7 @@ def release(b):
     if not k: return False
     n, zips, sums, S = k; files = zips + [sums] + [p for p in (f"{OUT}/{b}_contact_sheet.jpg",) if os.path.exists(p)]
     m = load(os.path.join(ROOT, b, "manifest.json")); ids = sorted(e["asset_id"] for e in m["assets"] if e["role"] == "primary"); tag = b.lower().replace("_", "-"); st = load(STATE, {}); rev = st.get(b, {}).get("revision", 0) + 1; tag += f"-r{rev}" if rev > 1 else ""
-    body = (f"**{m.get('title') or b}**: {len(ids)} catalog rows, {ids[0]} to {ids[-1]}, {len(m['assets'])} meshes.\n\n* `Orra_Bellmouth_{b}_assets.zip`: FBX meshes, PBR textures, previews, manifest, validation report, Unreal import guide, provenance, generator, SHA-256 list ({n} files)\n"
+    body = (f"**{m.get('title') or b}**: {'catalog rows ' * bool(ids)}{span(ids)}, {len(m['assets'])} meshes.\n\n* `Orra_Bellmouth_{b}_assets.zip`: FBX meshes, PBR textures, previews, manifest, validation report, Unreal import guide, provenance, generator, SHA-256 list ({n} files)\n"
             f"* `Orra_Bellmouth_{b}_blend_source.zip`: editable Blender file\n\nUnzip both into the same folder. Check: `sha256sum -c SHA256SUMS.txt` inside `{b}`.\n\nChecked in Blender only. **Not tested in Unreal.** Known weak points are listed in the README.\n\n```\n" + "".join(f"{h}  {k}\n" for k, h in S.items()) + "```\n")
     rel = next((x for x in api(f"repos/{REPO}/releases?per_page=100") if x["tag_name"] == tag), None)
     if rel and not rel["draft"]: print(b, "tag", tag, "is already published: not touched"); return False
@@ -132,6 +132,8 @@ def release(b):
     pub = api(f"repos/{REPO}/releases/{rel['id']}", "PATCH", dict(draft=False, body=body)); st[b] = dict(tag=tag, revision=rev, method="release", url=pub["html_url"], published=pub["published_at"], rows=ids, files={os.path.basename(f): dict(bytes=os.path.getsize(f), sha256=sha(f)) for f in files})
     os.makedirs(os.path.dirname(STATE), exist_ok=True); json.dump(st, open(STATE, "w", encoding="utf-8"), indent=1); print(b, "DELIVERED", pub["html_url"]); return True
 
+def span(rows): return f"{rows[0]} to {rows[-1]} ({len(rows)})" if rows else "companion pieces, no catalog rows of their own"
+
 def tracker():
     st = load(STATE, {}); rows = list(csv.DictReader(open(CAT, encoding="utf-8-sig"))); made, valid = {}, {}
     for p in sorted(glob.glob(f"{ROOT}/Batch_*/manifest.json")):
@@ -145,7 +147,7 @@ def tracker():
         for r in rows: i = r["asset_id"]; w.writerow([i, r["family_id"], r["variant_id"], r["category"], r["asset_name"], r["variant"], r["priority"], *("yes" if i in d else "no" for d in (made, valid, up)), made.get(i, up.get(i, "")), st[up[i]]["tag"] if i in up else "", "not tested" if i in made else ""])
     n = len(rows); L = ["# Production tracker", "", f"Updated {datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d %H:%M} UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.", "", "| | Catalog rows |", "|---|---:|", f"| Completed (files exist) | {len(made)} |", f"| Validated (file checks passed) | {len(valid)} |", f"| Uploaded (content verified on GitHub) | {len(up)} |", f"| Remaining (not started) | {n - len(set(made) | set(up))} |", f"| Total | {n} |", "",
         "Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.", "", "## Uploads", "", "`git push` rows: meshes, textures, previews, reports and checksums are in this repository. Their editable .blend files and ZIPs are sent to the owner directly, because the production session may not create GitHub Releases.", "", "| Batch | Rows | Where | Size | Date |", "|---|---|---|---:|---|"]
-    L += [f"| {b} | {s['rows'][0]} to {s['rows'][-1]} ({len(s['rows'])}) | [{s['tag']}]({s['url']}) | {sum(x['bytes'] for x in s['files'].values()) / 1e6:.0f} MB | {s['published'][:16].replace('T', ' ')} |" for b, s in sorted(st.items())]
+    L += [f"| {b} | {span(s['rows'])} | [{s['tag']}]({s['url']}) | {sum(x['bytes'] for x in s['files'].values()) / 1e6:.0f} MB | {s['published'][:16].replace('T', ' ')} |" for b, s in sorted(st.items())]
     cat = {}
     for r in rows: c = cat.setdefault(r["category"], dict.fromkeys(("rows", "completed", "validated", "uploaded"), 0)); i = r["asset_id"]; c["rows"] += 1; c["completed"] += i in made; c["validated"] += i in valid; c["uploaded"] += i in up
     L += ["", "## By category", "", "| Category | Rows | Completed | Validated | Uploaded | Remaining |", "|---|---:|---:|---:|---:|---:|"] + [f"| {k} | {c['rows']} | {c['completed']} | {c['validated']} | {c['uploaded']} | {c['rows'] - c['completed']} |" for k, c in cat.items()]

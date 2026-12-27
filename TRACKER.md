@@ -1,6 +1,6 @@
 # Production tracker
 
-Updated 2026-12-27 18:19 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-27 19:04 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
@@ -86,6 +86,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_066 | ORRA-1981 to ORRA-3000 (60) | [commit 7ab96bc](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/7ab96bca6e1e14fdfde282723e5c1adb8c211c73/Batch_066) | 233 MB | 2026-12-27 11:47 |
 | Batch_067 | ORRA-1941 to ORRA-2960 (60) | [commit ae37635](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/ae37635abd09a530bf13c758ab0689a7804dd579/Batch_067) | 636 MB | 2026-12-27 13:23 |
 | Batch_068 | ORRA-1921 to ORRA-2940 (60) | [commit 656044f](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/656044f421a4c687dd11484b4231e235533dc004/Batch_068) | 354 MB | 2026-12-27 14:41 |
+| Batch_069 | companion pieces, no catalog rows of their own | [commit cb60ab8](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/cb60ab8351332820c96422ebfbbd1b80ef9dd550/Batch_069) | 109 MB | 2026-12-27 19:03 |
 
 ## By category
 
@@ -124,6 +125,6 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 * Measured: uphill street road span 4.166 m, gutter 0.152 m, kerb face at 2.235 m, kerb 0.206 m, total 4.882 m, kerb top 0.065 m above the crown; pitch down to -19.7151 degrees, break of 5.2101 degrees at the foot; quay roadbed 4.00 m including drainage, module 6 m. Batch_011 answers this.
 * State on 2026-12-27: all 3,000 catalog rows are made, pass the file checks and are uploaded (Batch_001 to Batch_068; Batch_011 is the extra street fit set). Corrections of 58 meshes in 18 batches are published as Corrections_008-062. Textures corrected on 2026-12-27: RopeFibre in 54 batches; ClamShell, Anemone and DragonflyWing in Batches 017, 040 and 068 (Corrections_Textures_001-068).
 * Tools of the second brief that are finished: A, B, C, D, E, F, G, H, I, K, L, M, N, O, P, Q and the design papers R, S, T. In work: J (construction kit).
-* Next: Batch_069 (joining pieces for harbour and quay streets: corners, mole heads, floats, bollards, bends; no new catalog rows), J (construction kit), then Batch_070 (landmarks of the concept art that have no catalog row: tall horned clock tower, iron arch bridge, shipyard hall, steamer, airfield).
+* Batch_069 (joining pieces for harbour and quay streets, 23 companion meshes, no new catalog rows) is uploaded. Next: J (construction kit), Batch_070 (landmarks of the concept art that have no catalog row: tall horned clock tower, iron arch bridge, shipyard hall, airfield; 25 meshes, being checked), then Batch_071 (cargo steamer, timber hull on the stocks with scaffolding, high-wing aeroplane; started).
 * To resume: read this file, tracker/tracker.csv and tools/placement. New pieces: copy shared/orra_core.py into a new batch, write its generator.py, validate (tools/orient_check.py, tools/M_fbx_validator, tools/L_manifest_checker, tools/view_check.py, tools/A_building_generator/facecheck.py, tools/hollow_check), look at every preview, finalize, then deliver_batch.py check, pack, push, record.
 * Open: apart from scale and the road pieces nothing has been tried in Unreal: spline deformation, bridge swap, Nanite, materials, collision in play and frame cost. GitHub Releases cannot be created by the production session (HTTP 403).
