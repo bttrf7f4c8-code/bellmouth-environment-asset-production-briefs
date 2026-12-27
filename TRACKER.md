@@ -1,12 +1,12 @@
 # Production tracker
 
-Updated 2026-12-27 14:19 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-27 14:41 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
 | Completed (files exist) | 3000 |
-| Validated (file checks passed) | 2940 |
-| Uploaded (content verified on GitHub) | 2940 |
+| Validated (file checks passed) | 3000 |
+| Uploaded (content verified on GitHub) | 3000 |
 | Remaining (not started) | 0 |
 | Total | 3000 |
 
@@ -85,6 +85,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_065 | ORRA-1901 to ORRA-2920 (60) | [commit 5e4d4ac](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/5e4d4ace8327e8964baeda9633ded5b284f11b4c/Batch_065) | 317 MB | 2026-12-27 14:18 |
 | Batch_066 | ORRA-1981 to ORRA-3000 (60) | [commit 7ab96bc](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/7ab96bca6e1e14fdfde282723e5c1adb8c211c73/Batch_066) | 233 MB | 2026-12-27 11:47 |
 | Batch_067 | ORRA-1941 to ORRA-2960 (60) | [commit ae37635](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/ae37635abd09a530bf13c758ab0689a7804dd579/Batch_067) | 636 MB | 2026-12-27 13:23 |
+| Batch_068 | ORRA-1921 to ORRA-2940 (60) | [commit 656044f](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/656044f421a4c687dd11484b4231e235533dc004/Batch_068) | 354 MB | 2026-12-27 14:41 |
 
 ## By category
 
@@ -111,7 +112,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Markets and food supplies | 120 | 120 | 120 | 120 | 0 |
 | Containers, resources and inventory props | 120 | 120 | 120 | 120 | 0 |
 | Vehicles and travel scenery | 120 | 120 | 120 | 120 | 0 |
-| Local wildlife and environmental life | 120 | 120 | 60 | 60 | 0 |
+| Local wildlife and environmental life | 120 | 120 | 120 | 120 | 0 |
 | Lore, ruins and old infrastructure | 120 | 120 | 120 | 120 | 0 |
 | Tileable visual surfaces and decals | 120 | 120 | 120 | 120 | 0 |
 | Wayfinding and civic identity | 120 | 120 | 120 | 120 | 0 |
