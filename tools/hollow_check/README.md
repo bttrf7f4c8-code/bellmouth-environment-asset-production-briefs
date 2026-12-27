@@ -11,3 +11,9 @@ Reads the finished FBX files and looks at each piece from 48 directions above th
 * single leaves, reeds and grass blades.
 
 Look at the picture of `--view` (back faces in red) before changing anything. Under 0.1 % is rounding at edges.
+
+## Open ends
+
+`python tools/hollow_check/open_ends.py Batch_0NN [name part ...] [--area 30]`
+
+Finds cut ends without a closing face at the outer edge of a piece, for example a stone that runs to the module line and is open there. `hollow_check.py` misses these when they are small compared with the piece. Between two joined pieces they are hidden, at the free end of a row one looks into the stone. Pipes are listed too, because their ends are open on purpose; the same goes for pieces that continue into the ground or a wall. Look before changing anything. It takes well under a second for most pieces.

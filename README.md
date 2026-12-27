@@ -120,7 +120,7 @@ Each folder has a `README.md` with commands, example and known limits. All of th
 | G | `tools/G_shore_kit` | shores, streams and springs from finished pieces |
 | H | `tools/H_harbor_maker` | quays, piers, moorings and boats along a shore line |
 | I | `tools/I_interior_placer` | furnishes rooms and keeps the ways free |
-| J | `tools/J_construction_kit` | in work |
+| J | `tools/J_construction_kit` | grid, joints and measured fit of all 179 kit pieces, with an assembler that refuses what does not fit |
 | K | `tools/K_wayfinding` | icons, letters, sign faces, numbering |
 | L | `tools/L_manifest_checker` | manifests, licences, duplicates |
 | M | `tools/M_fbx_validator` | FBX meshes: scale, UV, hulls, normals |
