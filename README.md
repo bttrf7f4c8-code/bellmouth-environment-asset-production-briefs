@@ -86,6 +86,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_066` | Signs and civic marks: sheltered, exposed to the weather, mended, 114 meshes | ORRA-1981 to 2000, ORRA-2481 to 2500, ORRA-2981 to 3000 |
 | `Batch_067` | Lore ruins, versions 4 to 6: worn by wind and salt at the coast, overgrown in the wood, and looked after or made safe, 63 meshes | ORRA-1941 to 1960, ORRA-2441 to 2460, ORRA-2941 to 2960 |
 | `Batch_068` | Wildlife, versions 4 to 6: in shelter, by the water and in other rest poses, 78 meshes | ORRA-1921 to 1940, ORRA-2421 to 2440, ORRA-2921 to 2940 |
+| `Batch_069` | Joining pieces for harbour and quay streets: quay corners and free ends, breakwater heads, cross float, railing corners, street bends, 23 meshes | companion pieces of ORRA-0082, 0085, 0088, 0097, 0098, 0102, 1098, 1602 (no new catalogue rows) |
 
 ## Where to start
 

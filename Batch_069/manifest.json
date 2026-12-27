@@ -1,0 +1,2265 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_069",
+ "title": "Joining pieces for harbour and quay streets",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BasaltSett",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BasaltSett_BC.png",
+    "N": "textures/T_BM_BasaltSett_N.png",
+    "ORM": "textures/T_BM_BasaltSett_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HarborTimberBleached",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_HarborTimberBleached_BC.png",
+    "N": "textures/T_BM_HarborTimberBleached_N.png",
+    "ORM": "textures/T_BM_HarborTimberBleached_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HarborWeed",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_HarborWeed_BC.png",
+    "N": "textures/T_BM_HarborWeed_N.png",
+    "ORM": "textures/T_BM_HarborWeed_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_JointCalm",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointCalm_BC.png",
+    "N": "textures/T_BM_JointCalm_N.png",
+    "ORM": "textures/T_BM_JointCalm_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberEndGrain",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_TimberEndGrain_BC.png",
+    "N": "textures/T_BM_TimberEndGrain_N.png",
+    "ORM": "textures/T_BM_TimberEndGrain_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-0082",
+   "family_id": "F082",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0082_QuayWall_OuterCorner90",
+   "asset_name": "Cut-stone quay wall",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0082_QuayWall_OuterCorner90.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0082_QuayWall_OuterCorner90.png"
+   },
+   "dimensions_m": [
+    2.0177,
+    2.0379,
+    4.0085
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0379,
+    -4.0038
+   ],
+   "bounds_max_m": [
+    2.0177,
+    2.0,
+    0.0047
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0.0,
+       0.0,
+       0
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2.0,
+       2.0,
+       0
+      ],
+      "dir": [
+       0.0,
+       1.0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the quay edge: y = 0 is the coping face, water on -Y, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_HarborWeed",
+    "M_BM_CastIron",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 44244,
+   "vertices": 32948,
+   "geometry_sha256": "e5b77c7a89436e383b58de5d5d223836e46c495c3a0a649616f25d3dd4d0d6c1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 859605230,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Outer corner, 90 degrees, 2 m along each side. Joins ORRA-0082, 1582 and 2082 at both ends without a visible joint: put the start on the `end` point of a wall, and the next wall on this piece's `end` point, turned by +90 degrees in Blender axes (-90 in Unreal). Long and short corner stones take turns, one large square stone closes the coping. Four metres high as the walls; back and base are plain core meant to be buried.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0082",
+   "family_id": "F082",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0082_QuayWall_OuterCorner45",
+   "asset_name": "Cut-stone quay wall",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0082_QuayWall_OuterCorner45.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0082_QuayWall_OuterCorner45.png"
+   },
+   "dimensions_m": [
+    3.4143,
+    2.1369,
+    4.0025
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0171,
+    -4.0009
+   ],
+   "bounds_max_m": [
+    3.4143,
+    2.1197,
+    0.0015
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0.0,
+       0.0,
+       0
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       3.4142,
+       1.4142,
+       0
+      ],
+      "dir": [
+       0.7071,
+       0.7071,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the quay edge: y = 0 is the coping face, water on -Y, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_HarborWeed",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 43790,
+   "vertices": 32791,
+   "geometry_sha256": "3e311729da153be2d54d3f30b722c09460b454830fe37ba3a312942890fad643",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1995964972,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Outer bend, 45 degrees, 2 m along each side. Two of them with one short wall between make a cut-off corner. The next wall is turned by +45 degrees in Blender axes (-45 in Unreal).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0082",
+   "family_id": "F082",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0082_QuayWall_OuterCornerRound",
+   "asset_name": "Cut-stone quay wall",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0082_QuayWall_OuterCornerRound.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0082_QuayWall_OuterCornerRound.png"
+   },
+   "dimensions_m": [
+    2.0167,
+    2.0149,
+    4.0002
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0149,
+    -4.0
+   ],
+   "bounds_max_m": [
+    2.0167,
+    2.0,
+    0.0002
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0.0,
+       0.0,
+       0
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2.0,
+       2.0,
+       0
+      ],
+      "dir": [
+       0.0,
+       1.0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the quay edge: y = 0 is the coping face, water on -Y, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_HarborWeed",
+    "M_BM_JointGrit",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 53218,
+   "vertices": 37057,
+   "geometry_sha256": "d0208bf38f6e7fdf8bc790fc096212874aa35910156c1652477355160fa1636a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 505371316,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Rounded outer corner, radius 1.5 m, with the same start and end points as the sharp corner QuayWall_OuterCorner90, so the two can be exchanged. For harbour mouths and dock entrances where ropes and hulls slide round. Iron rubbing bars in the coping.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0082",
+   "family_id": "F082",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0082_QuayWall_InnerCorner90",
+   "asset_name": "Cut-stone quay wall",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0082_QuayWall_InnerCorner90.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0082_QuayWall_InnerCorner90.png"
+   },
+   "dimensions_m": [
+    3.0,
+    3.0,
+    4.0026
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -2.0,
+    -4.0
+   ],
+   "bounds_max_m": [
+    3.0,
+    1.0,
+    0.0026
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0.0,
+       0.0,
+       0
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2.0,
+       -2.0,
+       0
+      ],
+      "dir": [
+       0.0,
+       -1.0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the quay edge: y = 0 is the coping face, water on -Y, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_HarborWeed",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 55960,
+   "vertices": 39138,
+   "geometry_sha256": "f00d72f9dfe52bdc765e27f765fd886d6f376ad2845767943717916dde8e081d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 571114126,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Inner corner, 90 degrees, 2 m along each side, for docks, slips and stairs cut into a quay. The wall faces run through each other in turns, so the corner is closed in every course. The next wall is turned by -90 degrees in Blender axes (+90 in Unreal).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0082",
+   "family_id": "F082",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0082_QuayWall_InnerCorner45",
+   "asset_name": "Cut-stone quay wall",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0082_QuayWall_InnerCorner45.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0082_QuayWall_InnerCorner45.png"
+   },
+   "dimensions_m": [
+    4.1197,
+    2.4143,
+    4.0024
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.4143,
+    -4.0
+   ],
+   "bounds_max_m": [
+    4.1197,
+    1.0,
+    0.0024
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0.0,
+       0.0,
+       0
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       3.4142,
+       -1.4142,
+       0
+      ],
+      "dir": [
+       0.7071,
+       -0.7071,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the quay edge: y = 0 is the coping face, water on -Y, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_HarborWeed",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 54120,
+   "vertices": 38080,
+   "geometry_sha256": "24646e3e61526def921f9d82ca8622b8e803b5128a821512233ad362986e4f3e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1741555788,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Inner bend, 45 degrees, 2 m along each side. The next wall is turned by -45 degrees in Blender axes (+45 in Unreal).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0082",
+   "family_id": "F082",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0082_QuayWall_Length2m",
+   "asset_name": "Cut-stone quay wall",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0082_QuayWall_Length2m.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0082_QuayWall_Length2m.png"
+   },
+   "dimensions_m": [
+    2.0,
+    1.0168,
+    4.0014
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0168,
+    -4.0
+   ],
+   "bounds_max_m": [
+    2.0,
+    1.0,
+    0.0014
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0.0,
+       0.0,
+       0
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2.0,
+       0.0,
+       0
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the quay edge: y = 0 is the coping face, water on -Y, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_HarborWeed",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 28432,
+   "vertices": 20909,
+   "geometry_sha256": "32e57c07afa3a988aceb57b817cdc0e3084ec4278631874dc13bb1975a965e3b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2128878283,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two metres of the wall ORRA-0082, for runs that do not divide by four. Both ends interlock with the other walls.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0082",
+   "family_id": "F082",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0082_QuayWall_RunOutRight",
+   "asset_name": "Cut-stone quay wall",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0082_QuayWall_RunOutRight.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0082_QuayWall_RunOutRight.png"
+   },
+   "dimensions_m": [
+    6.6799,
+    1.9886,
+    4.153
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.7506,
+    -4.1505
+   ],
+   "bounds_max_m": [
+    6.6799,
+    1.238,
+    0.0024
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the quay edge: y = 0 is the coping face, water on -Y, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 44382,
+   "vertices": 29669,
+   "geometry_sha256": "91393bdfa0b8c3acb21a02de7c3cb22f9f7f2bb1724b3a0406854e34ab283445",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2007747536,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Free end of a quay where it meets a natural bank or beach, for the right end of a run as seen from the water: put it on the `end` point of the last wall. The coping stops after 1.25 m, below it one course after the other ends, with loose blocks between the steps and the bank. The ground should fall by about 1 m per metre along the wall and cover the back.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0082",
+   "family_id": "F082",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0082_QuayWall_RunOutLeft",
+   "asset_name": "Cut-stone quay wall",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0082_QuayWall_RunOutLeft.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0082_QuayWall_RunOutLeft.png"
+   },
+   "dimensions_m": [
+    6.7257,
+    1.9046,
+    4.1485
+   ],
+   "bounds_min_m": [
+    -6.7257,
+    -0.7317,
+    -4.1466
+   ],
+   "bounds_max_m": [
+    0.0,
+    1.1729,
+    0.0019
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "end",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "END of the run on the quay edge: y = 0 is the coping face, water on -Y; the piece lies on the side of -X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 45550,
+   "vertices": 30591,
+   "geometry_sha256": "7e0c46b70da5799b9bb8b39a3cbc5827815183979941f278583d9275615e7c23",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1915767040,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Free end of a quay where it meets a natural bank or beach, for the left end of a run as seen from the water: its origin goes on the start point of the first wall. The coping stops after 1.25 m, below it one course after the other ends, with loose blocks between the steps and the bank. The ground should fall by about 1 m per metre along the wall and cover the back.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0082",
+   "family_id": "F082",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0082_QuayWall_JointPier",
+   "asset_name": "Cut-stone quay wall",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0082_QuayWall_JointPier.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0082_QuayWall_JointPier.png"
+   },
+   "dimensions_m": [
+    1.5935,
+    1.6577,
+    7.9832
+   ],
+   "bounds_min_m": [
+    -0.7982,
+    -0.9134,
+    -7.2032
+   ],
+   "bounds_max_m": [
+    0.7953,
+    0.7443,
+    0.78
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "joint",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the quay edge, in the middle of the joint it covers; z = 0 quay level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 17064,
+   "vertices": 14156,
+   "geometry_sha256": "f8b5c95b871c7ab26c404a3122ba1c8def16a6ae18c83c3fb465606c7e8bab2e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2099024300,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Buttress for joints between walls that do not fit each other, for example ORRA-0082 against the deep battered wall 1082 or the dry-stone bank 2582: set it on the quay edge over the joint. 1.3 m wide at the quay and 1.6 m at its foot, stands 0.5 m in front of the edge at the top and 0.9 m at the foot, reaches down to -7.2, and carries a round stone post for ropes. It covers different copings up to 0.7 m behind the edge and parapets up to 0.4 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0098",
+   "family_id": "F098",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0098_BreakwaterSegment_RoundHead",
+   "asset_name": "Wave-battered breakwater segment",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0098_BreakwaterSegment_RoundHead.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0098_BreakwaterSegment_RoundHead.png"
+   },
+   "dimensions_m": [
+    6.2544,
+    10.6816,
+    5.9497
+   ],
+   "bounds_min_m": [
+    -1.0317,
+    -5.4741,
+    -4.9271
+   ],
+   "bounds_max_m": [
+    5.2227,
+    5.2075,
+    1.0225
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the joint, on the centre line of ORRA-0098; z = 0 quay level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 134352,
+   "vertices": 78248,
+   "geometry_sha256": "21f64d5ed8711da6c8d7b0931800b6af1e041e40ab74e7e390844f5e096e80a8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 99100595,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Round end for the breakwater ORRA-0098 (and 0598's row where rock is wanted): set it on the `end` point of the last piece, or turned by 180 degrees on the `start` point of the first. Same crest height, blocks of the same size laid in rings; the blocks at the joint reach a little into the pockets of the neighbour. Climbing over it is possible but rough: use it as scenery, not as a route.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1098",
+   "family_id": "F098",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1098_BreakwaterSegment_MoleHead",
+   "asset_name": "Wave-battered breakwater segment",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1098_BreakwaterSegment_MoleHead.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-1098_BreakwaterSegment_MoleHead.png"
+   },
+   "dimensions_m": [
+    15.067,
+    16.8461,
+    8.2881
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -10.7375,
+    -5.3481
+   ],
+   "bounds_max_m": [
+    15.067,
+    6.1085,
+    2.94
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       1,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "tower",
+      "pos_m": [
+       5.35,
+       -0.77,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "berth",
+      "pos_m": [
+       2.6,
+       2.78,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the joint, on the walkway line of ORRA-1098 (its y = 0); z = 0 quay level, open sea on -Y, harbour on +Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_JointGrit",
+    "M_BM_HarborWeed",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 250438,
+   "vertices": 142347,
+   "geometry_sha256": "6effbc515f36e8f4af5d3ba89e1d95b7e7921863692a3f359114fadac35d4e7b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 34
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 880756410,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Head for the mole ORRA-1098: set it on the `end` point of the last piece. The crown wall ends in a round pier, the walkway opens into a round platform of 7.1 m, the armour turns round the head and thins out towards the berth. The beacon tower ORRA-1096 (3.7 m across) stands on the point `tower`; 1.1 m of path remain round it inside the kerb. Two iron bollards on the lee side. On the sea side a kerb of 0.34 m guards the edge; it is low, set a railing on it where players should not climb down. For the other end of a mole turn the harbour side with it: this piece fits only the +X end.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0085",
+   "family_id": "F085",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0085_TimberBollard_IronMushroom",
+   "asset_name": "Timber bollard",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0085_TimberBollard_IronMushroom.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0085_TimberBollard_IronMushroom.png"
+   },
+   "dimensions_m": [
+    0.7875,
+    1.052,
+    0.8241
+   ],
+   "bounds_min_m": [
+    -0.3937,
+    -0.3941,
+    -0.3051
+   ],
+   "bounds_max_m": [
+    0.3938,
+    0.6579,
+    0.519
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "line",
+      "pos_m": [
+       0,
+       0,
+       0.25
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the bollard, z = 0 at the quay surface",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2502,
+   "vertices": 1316,
+   "geometry_sha256": "eeea4760fb8cde19d7916140d9004681a13f4e13c5ea6e6b5e6d7c2eee6fd4c4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, or plain mesh with 2 auto LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 376206493,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cast iron mushroom bollard on a square bed stone, 0.52 m high. The stone lies flush with the paving and is 0.30 m deep, so it goes 0.45 m behind the edge of a quay wall, into the coping. Two turns of an old line lie round the waist. Belongs to the iron ones on the mole ORRA-1098; use it instead of the timber bollard 0085 on stone quays.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0085",
+   "family_id": "F085",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0085_TimberBollard_IronPair",
+   "asset_name": "Timber bollard",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0085_TimberBollard_IronPair.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0085_TimberBollard_IronPair.png"
+   },
+   "dimensions_m": [
+    1.5696,
+    0.7498,
+    0.8522
+   ],
+   "bounds_min_m": [
+    -0.7841,
+    -0.3742,
+    -0.3058
+   ],
+   "bounds_max_m": [
+    0.7855,
+    0.3755,
+    0.5465
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "line",
+      "pos_m": [
+       0,
+       0,
+       0.25
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle between the posts, z = 0 at the quay surface; the posts stand along X, parallel to the edge",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4528,
+   "vertices": 2362,
+   "geometry_sha256": "0289b0d405cdf1ef40dcba8516f23b318b9e891e5653e21681742eec1241622f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, or plain mesh with 2 auto LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 978496711,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two leaning cast iron posts on one bolted plate, for ferries and barges that lie at the quay for days. A line is belayed round both in figures of eight. Bed stone 1.56 x 0.74 m, flush with the paving; set it with X along the quay, 0.45 m behind the edge.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0088",
+   "family_id": "F088",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0088_FloatingPontoon_CrossFloat",
+   "asset_name": "Small floating pontoon",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0088_FloatingPontoon_CrossFloat.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0088_FloatingPontoon_CrossFloat.png"
+   },
+   "dimensions_m": [
+    2.992,
+    2.9937,
+    0.9731
+   ],
+   "bounds_min_m": [
+    -1.496,
+    -1.4962,
+    -0.4764
+   ],
+   "bounds_max_m": [
+    1.496,
+    1.4976,
+    0.4967
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     3,
+     3,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "x-",
+      "pos_m": [
+       -1.5,
+       0,
+       0.4
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       1.5,
+       0,
+       0.4
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "y-",
+      "pos_m": [
+       0,
+       -1.5,
+       0.4
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "y+",
+      "pos_m": [
+       0,
+       1.5,
+       0.4
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the float, z = 0 at the WATERLINE (place at -1.6 for mean water); deck at +0.40",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_HarborTimberBleached",
+    "M_BM_CastIron",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 45880,
+   "vertices": 29350,
+   "geometry_sha256": "e54c28580d4572b7cec17f431730e75e8eb6bb881c387b1a454bd031c1a7e7c2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 861014263,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Square float, 3 x 3 m, deck 0.40 m above the water like ORRA-0088, 1588 and 2088. All four sides are joints 3 m wide without fenders, so pontoons meet it in a line, at an angle, as a T or as a cross. Rough buoyancy check: six casks displace about 0.75 t at this draught against roughly 0.6 t of timber and iron. It has no guide posts of its own: every arm needs at least one pontoon with its collars on two posts. Cover the joints with FloatingPontoon_LinkPlate.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0088",
+   "family_id": "F088",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0088_FloatingPontoon_LinkPlate",
+   "asset_name": "Small floating pontoon",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0088_FloatingPontoon_LinkPlate.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0088_FloatingPontoon_LinkPlate.png"
+   },
+   "dimensions_m": [
+    0.5407,
+    2.15,
+    0.0682
+   ],
+   "bounds_min_m": [
+    -0.2703,
+    -1.075,
+    -0.0002
+   ],
+   "bounds_max_m": [
+    0.2703,
+    1.075,
+    0.068
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "float a",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "float b",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the joint, z = 0 at the deck: place it on the `x+` point of a float (0.40 above the waterline)",
+   "material_slots": [
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 5600,
+   "vertices": 4274,
+   "geometry_sha256": "b34a295e97666c72c1827c0fe51ee6b23227402bedef9a0434969e2710feceb0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, or plain mesh with 2 auto LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 109612431,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Ribbed iron plate, 1.10 x 0.54 m, slightly arched so that two floats can move under it, with the two short chains and their eye plates that couple them at the sides (1.04 m from the middle). The highest point is 40 mm above the deck, so nobody has to step over anything. Leave it out where a gangway lands.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0097",
+   "family_id": "F097",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0097_PierRailing_OuterCorner90",
+   "asset_name": "Pier safety railing",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0097_PierRailing_OuterCorner90.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0097_PierRailing_OuterCorner90.png"
+   },
+   "dimensions_m": [
+    0.51,
+    0.51,
+    1.0529
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.01,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.51,
+    0.5,
+    1.0529
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       0.5,
+       0.5,
+       0
+      ],
+      "dir": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the deck edge: y = 0 is the edge, the rail stands inside it on +Y, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_HarborTimberBleached",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2578,
+   "vertices": 1562,
+   "geometry_sha256": "7ac89c8486bd288ab4944c4567ecc8c88d0e7b0fd92f70271d2b81345281aaa5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, or plain mesh with 2 auto LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 830340704,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Outer corner for the railing ORRA-0097: half a metre along each edge with one post at the corner, so the posts on both sides stay about 1 m apart. Hand rail and toe board are mitred, the ropes run on from the neighbour and pass round the post. The next rail is turned by +90 degrees in Blender axes (-90 in Unreal).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0097",
+   "family_id": "F097",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0097_PierRailing_InnerCorner90",
+   "asset_name": "Pier safety railing",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0097_PierRailing_InnerCorner90.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0097_PierRailing_InnerCorner90.png"
+   },
+   "dimensions_m": [
+    0.66,
+    0.66,
+    1.0531
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.66,
+    0.16,
+    1.0531
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       0.5,
+       -0.5,
+       0
+      ],
+      "dir": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the deck edge: y = 0 is the edge, the rail stands inside it on +Y, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_HarborTimberBleached",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2548,
+   "vertices": 1541,
+   "geometry_sha256": "692c3872b4d304e0342d3e002f483ea59dccf85565af5262c9885ff63719f643",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, or plain mesh with 2 auto LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 541848576,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Inner corner for the railing ORRA-0097: half a metre along each edge with one post at the corner, so the posts on both sides stay about 1 m apart. Hand rail and toe board are mitred, the ropes run on from the neighbour and pass round the post. The next rail is turned by -90 degrees in Blender axes (+90 in Unreal).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0097",
+   "family_id": "F097",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0097_PierRailing_EndPost",
+   "asset_name": "Pier safety railing",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0097_PierRailing_EndPost.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0097_PierRailing_EndPost.png"
+   },
+   "dimensions_m": [
+    0.53,
+    0.1719,
+    1.0533
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.0119,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.53,
+    0.16,
+    1.0533
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the `end` point of the last rail: y = 0 deck edge, z = 0 walking surface",
+   "material_slots": [
+    "M_BM_HarborTimberBleached",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4759,
+   "vertices": 2605,
+   "geometry_sha256": "3fbc2390e08d32b6d7845d38b3ad7de56541b596c4ad6539dadbbd5a64d871c3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, or plain mesh with 2 auto LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2127914441,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "End post for a run of ORRA-0097: the ropes are wound round the post and tied off, the hand rail stops 6 cm behind it. For the other end of the run turn it by 180 degrees and move it 0.15 m inwards, because the rail stands 0.075 m inside the edge.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1602",
+   "family_id": "F102",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1602_QuayStreet_BendLeft90",
+   "asset_name": "Flat stone pedestrian path tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1602_QuayStreet_BendLeft90.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-1602_QuayStreet_BendLeft90.png"
+   },
+   "dimensions_m": [
+    4.0008,
+    4.0,
+    0.1768
+   ],
+   "bounds_min_m": [
+    -0.0008,
+    -2.0,
+    -0.167
+   ],
+   "bounds_max_m": [
+    4.0,
+    2.0,
+    0.0098
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2.0,
+       2.0,
+       0.0
+      ],
+      "dir": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start joint on the centre line, z = 0 at the walking surface; the open channel lies on the left (+Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointCalm"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 24540,
+   "vertices": 13351,
+   "geometry_sha256": "aaf6272d541e4721c1f01f45d5c0091fdb4b9e7522cc5f6393ec14bdb9ccd62a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2060850893,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bend of 90 degrees to the left for the quay street ORRA-1602 of Batch_011 (4 m wide, channel on the left side). The channel lies on the inside of the bend: use it where the houses stand in the corner, at an outer corner of the quay. Start and end lie on the centre line; the next piece is turned by +90 degrees in Blender axes (-90 in Unreal). The flags of both arms meet on the mitre line, cut stones only there.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1602",
+   "family_id": "F102",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1602_QuayStreet_BendRight90",
+   "asset_name": "Flat stone pedestrian path tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1602_QuayStreet_BendRight90.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-1602_QuayStreet_BendRight90.png"
+   },
+   "dimensions_m": [
+    3.9994,
+    3.9993,
+    0.174
+   ],
+   "bounds_min_m": [
+    0.0,
+    -2.0,
+    -0.168
+   ],
+   "bounds_max_m": [
+    3.9994,
+    1.9993,
+    0.006
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2.0,
+       -2.0,
+       0.0
+      ],
+      "dir": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start joint on the centre line, z = 0 at the walking surface; the open channel lies on the left (+Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointCalm"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 28428,
+   "vertices": 15224,
+   "geometry_sha256": "7550281e4fdfe9bcfcaeec7c8cd4032449c4ce757a1134df8dd4d6d65e183bfb",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1601762463,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bend of 90 degrees to the right for the quay street ORRA-1602 of Batch_011 (4 m wide, channel on the left side). The channel runs round the outside: use it at an inner corner of the quay. Start and end lie on the centre line; the next piece is turned by -90 degrees in Blender axes (+90 in Unreal). The flags of both arms meet on the mitre line, cut stones only there.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1602",
+   "family_id": "F102",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1602_QuayStreet_BendLeft45",
+   "asset_name": "Flat stone pedestrian path tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1602_QuayStreet_BendLeft45.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-1602_QuayStreet_BendLeft45.png"
+   },
+   "dimensions_m": [
+    2.8292,
+    4.0,
+    0.1753
+   ],
+   "bounds_min_m": [
+    -0.0008,
+    -2.0,
+    -0.167
+   ],
+   "bounds_max_m": [
+    2.8284,
+    2.0,
+    0.0083
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       1.41421,
+       0.58579,
+       0.0
+      ],
+      "dir": [
+       0.70711,
+       0.70711,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start joint on the centre line, z = 0 at the walking surface; the open channel lies on the left (+Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointCalm"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 10700,
+   "vertices": 5840,
+   "geometry_sha256": "99d4725e3851c5ff33ca2a7d961ef3f86961fad71c65610e59776838bc07a6a9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1058184207,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bend of 45 degrees to the left for the quay street ORRA-1602 of Batch_011 (4 m wide, channel on the left side). The channel lies on the inside of the bend: use it where the houses stand in the corner, at an outer corner of the quay. Start and end lie on the centre line; the next piece is turned by +45 degrees in Blender axes (-45 in Unreal). The flags of both arms meet on the mitre line, cut stones only there.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1602",
+   "family_id": "F102",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1602_QuayStreet_BendRight45",
+   "asset_name": "Flat stone pedestrian path tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1602_QuayStreet_BendRight45.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-1602_QuayStreet_BendRight45.png"
+   },
+   "dimensions_m": [
+    2.8263,
+    3.9991,
+    0.1736
+   ],
+   "bounds_min_m": [
+    0.0,
+    -2.0,
+    -0.168
+   ],
+   "bounds_max_m": [
+    2.8263,
+    1.9991,
+    0.0056
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       1.41421,
+       -0.58579,
+       0.0
+      ],
+      "dir": [
+       0.70711,
+       -0.70711,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start joint on the centre line, z = 0 at the walking surface; the open channel lies on the left (+Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointCalm"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 11992,
+   "vertices": 6466,
+   "geometry_sha256": "fe92a5518198c9241bf0fe3d1dc069a2a0052afd631d9f69c991d079375cd145",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 448560733,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bend of 45 degrees to the right for the quay street ORRA-1602 of Batch_011 (4 m wide, channel on the left side). The channel runs round the outside: use it at an inner corner of the quay. Start and end lie on the centre line; the next piece is turned by -45 degrees in Blender axes (+45 in Unreal). The flags of both arms meet on the mitre line, cut stones only there.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0102",
+   "family_id": "F102",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0102_FlagPath_Wedge45",
+   "asset_name": "Flat stone pedestrian path tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0102_FlagPath_Wedge45.fbx",
+    "blend": "source/Batch_069.blend",
+    "preview": "previews/ORRA-0102_FlagPath_Wedge45.png"
+   },
+   "dimensions_m": [
+    1.4142,
+    2.0,
+    0.1051
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.0,
+    -0.098
+   ],
+   "bounds_max_m": [
+    1.4142,
+    1.0,
+    0.0071
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       0.70711,
+       0.29289,
+       0.0
+      ],
+      "dir": [
+       0.70711,
+       0.70711,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start joint on the centre line, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7167,
+   "vertices": 4141,
+   "geometry_sha256": "83effc4292eb9ab6d072c3e30cf48581687c581bb9ec4c386ea8c2530d704087",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1980703634,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wedge of 45 degrees for the flag path ORRA-0102: closes the open triangle where two runs of 2 m tiles meet at an angle. Turns left as built; for a turn to the right enter it from its `end` side. Both open sides carry the same border stones as the tiles. Two wedges make a right angle, eight a ring round a well or tree.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ],
+ "two_sided": [
+  "M_BM_HarborWeed"
+ ]
+}
