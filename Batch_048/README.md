@@ -88,17 +88,17 @@ Kerbs of the left bend: `KerbCurve_RisingInner` at (0, 2, 0) of the bend, `KerbC
 |---|---|---|---|---|---|---|
 | ORRA-1601_SeaRoad_DiagonalGutter | primary | 4 x 4 x 0.19 | 4 x 0 x 0 | 47,530 | 5 | start of the run on the centre line, z = 0 at both ends |
 | ORRA-1602_FlagWalk_PiercedSpine | alternate | 2 x 2 x 0.15 | 2 x 0 x 0 | 13,258 | 3 | start of the run on the centre line, z = 0 at both side edges (place at z = 0.12 behind a kerb) |
-| ORRA-1603_WetCrossing_DryTable | primary | 4 x 4 x 0.29 | 4 x 0 x 0 | 38,284 | 5 | start of the run on the centre line of the road, z = 0 at both ends |
-| ORRA-1604_GravelLane_RubbleDrain | primary | 4 x 4.13 x 0.46 | 4 x 0 x 0 | 44,316 | 2 | start of the run on the centre line, z = 0 at the high side edge (y = -2) |
-| ORRA-1604_GravelLane_RubbleDrain_End | companion | 4 x 4.17 x 0.54 | 4 x 0 x 0 | 39,084 | 4 | start of the run on the centre line, z = 0 at the high side edge (y = -2) |
+| ORRA-1603_WetCrossing_DryTable | primary | 4 x 4 x 0.29 | 4 x 0 x 0 | 38,310 | 5 | start of the run on the centre line of the road, z = 0 at both ends |
+| ORRA-1604_GravelLane_RubbleDrain | primary | 4 x 4.13 x 0.46 | 4 x 0 x 0 | 44,488 | 2 | start of the run on the centre line, z = 0 at the high side edge (y = -2) |
+| ORRA-1604_GravelLane_RubbleDrain_End | companion | 4 x 4.17 x 0.54 | 4 x 0 x 0 | 39,199 | 4 | start of the run on the centre line, z = 0 at the high side edge (y = -2) |
 | ORRA-1605_EarthPath_FascineBank | primary | 2.29 x 3.11 x 0.9 | 2 x 0 x 0 | 17,058 | 3 | start of the run on the centre line, z = 0 like the side edges of ORRA-0105; marsh ground at z = -0.42 |
 | ORRA-1606_WetSteps_SideRunnel | primary | 3.33 x 2.56 x 2.73 | 2.88 x 0 x 1.28 | 51,909 | 4 | foot of the flight on the walking line: x = 0 is the first riser, z = 0 lower grade |
 | ORRA-1607_KerbCurve_ScupperR3 | alternate | 2.47 x 1.37 x 0.34 | one-off | 3,860 | 16 | start joint on the road edge (y = 0), z = 0 road level; pavement joins at y = 0.5, z = 0.12; tangent along +X |
 | ORRA-1607_ScupperKerb_Straight2m | companion | 2 x 0.5 x 0.34 | 2 x 0 x 0 | 2,988 | 4 | start joint on the road edge (y = 0), z = 0 road level; pavement joins at y = 0.5, z = 0.12 |
 | ORRA-1608_CornerKerb_GullyMouth | primary | 1.56 x 1.56 x 0.77 | one-off | 3,004 | 8 | start of the first leg, back edge (pavement side) on y = 0, z = 0 road level; road on -Y |
-| ORRA-1609_CurbCut_BridgedGutter | alternate | 2.4 x 1.7 x 0.35 | 2.4 x 0 x 0 | 15,510 | 12 | start joint on the road edge (y = 0), z = 0 road level; pavement joins at y = 0.5, z = 0.12, the ramp ends at y = 1.7 |
-| ORRA-1610_VeeChannel_SiltPot | alternate | 2 x 1.28 x 0.34 | 2 x 0 x 0 | 8,626 | 10 | start of the run on the line of the water, z = 0 at both edges |
-| ORRA-1610_VeeChannel_Plain2m | companion | 2 x 1.31 x 0.35 | 2 x 0 x 0 | 6,069 | 4 | start of the run on the line of the water, z = 0 at both edges |
+| ORRA-1609_CurbCut_BridgedGutter | alternate | 2.4 x 1.7 x 0.35 | 2.4 x 0 x 0 | 15,669 | 12 | start joint on the road edge (y = 0), z = 0 road level; pavement joins at y = 0.5, z = 0.12, the ramp ends at y = 1.7 |
+| ORRA-1610_VeeChannel_SiltPot | alternate | 2 x 1.28 x 0.34 | 2 x 0 x 0 | 8,632 | 10 | start of the run on the line of the water, z = 0 at both edges |
+| ORRA-1610_VeeChannel_Plain2m | companion | 2 x 1.31 x 0.35 | 2 x 0 x 0 | 6,075 | 4 | start of the run on the line of the water, z = 0 at both edges |
 | ORRA-1611_DrainGrate_DomeGully | alternate | 0.75 x 0.75 x 0.27 | 0.72 x 0.72 x 0 | 5,000 | 2 | centre of the grate, z = 0 at the outer edge of the stones |
 | ORRA-1612_Outfall_TideFlap | primary | 3.85 x 2.79 x 3.14 | one-off | 52,362 | 8 | centre of the opening at the face of the headwall, z = 0 water bed; water leaves along -Y |
 | ORRA-1612_Outfall_TideFlap_Flap | companion | 0.97 x 0.18 x 1.07 | one-off | 4,056 | 1 | middle of the hinge pin; closed position hangs straight down, opens by turning about X (front swings to -Y) |
@@ -110,7 +110,7 @@ Kerbs of the left bend: `KerbCurve_RisingInner` at (0, 2, 0) of the bend, `KerbC
 | ORRA-1615_SplashWalk_LongSlats | primary | 2 x 2.34 x 3.15 | 2 x 0 x 0 | 19,916 | 3 | start of the run on the centre line, z = 0 at the deck surface; sea side on -Y; piles reach 2.0 m below |
 | ORRA-1616_TideCauseway_ThreeMouths | primary | 6.04 x 3.49 x 3.4 | 6 x 0 x 0 | 85,306 | 19 | start of the span on the centre line, z = 0 walking level; foot at z = -1.75 |
 | ORRA-1617_ChainBridge_GratingDeck | primary | 12.9 x 2.69 x 3.83 | 9 x 0 x 0 | 56,368 | 33 | start of the span on the centre line, z = 0 path level at both ends |
-| ORRA-1618_StormPorch_BarrelRoof | primary | 2.42 x 3.49 x 3.81 | 2.4 x 0 x 0 | 47,892 | 6 | front of the sill on the centre line, z = 0 deck; the bridge goes on along +X |
+| ORRA-1618_StormPorch_BarrelRoof | primary | 2.42 x 3.49 x 3.81 | 2.4 x 0 x 0 | 48,118 | 6 | front of the sill on the centre line, z = 0 deck; the bridge goes on along +X |
 | ORRA-1618_StormPorch_BarrelBay2m | companion | 2 x 3.39 x 3.52 | 2 x 0 x 0 | 20,392 | 4 | start of the bay on the centre line, z = 0 deck |
 | ORRA-1619_Hairpin_RockGutter | primary | 5.62 x 4.85 x 2.93 | one-off | 85,751 | 20 | start of the lower leg on the axis between the legs, z = 0 at the lower joint; both legs leave along -X |
 | ORRA-1620_HarbourStair_LandingDrain | primary | 4.33 x 4.34 x 3.26 | one-off | 76,214 | 8 | foot of the lower flight on the centre line: x = 0 is the first riser, z = 0 lower grade |
@@ -118,17 +118,17 @@ Kerbs of the left bend: `KerbCurve_RisingInner` at (0, 2, 0) of the bend, `KerbC
 | ORRA-2101_BendRoad_R6_Right | companion | 4 x 4.54 x 0.47 | one-off | 15,438 | 6 | start joint on the centre line, z = 0 at the walking surface; tangent along +X |
 | ORRA-2101_SlopeRoad_Foot2m | companion | 2 x 4 x 0.3 | one-off | 9,934 | 3 | start joint on the centre line, z = 0 at the walking surface |
 | ORRA-2101_SlopeRoad_Crest2m | companion | 2 x 4 x 0.3 | one-off | 9,934 | 3 | start joint on the centre line, z = 0 at the walking surface |
-| ORRA-2102_LapFlags_Grade10 | alternate | 2 x 1.49 x 0.46 | 2 x 0 x 0.2 | 5,610 | 2 | start joint on the kerb side (y = 0), z = 0 at the walking surface; +Y towards the houses |
+| ORRA-2102_LapFlags_Grade10 | alternate | 2 x 1.49 x 0.46 | 2 x 0 x 0.2 | 5,678 | 2 | start joint on the kerb side (y = 0), z = 0 at the walking surface; +Y towards the houses |
 | ORRA-2103_SlopeCrossing_LevelTable | alternate | 4 x 4 x 0.41 | 4 x 0 x 0.32 | 33,918 | 5 | start joint on the centre line of the road, z = 0 at the walking surface |
-| ORRA-2104_SidehillLane_CutAndFill | primary | 4 x 5.85 x 3.12 | 4 x 0 x 0.4 | 41,724 | 6 | start joint on the centre line of the lane, z = 0 at the running surface |
-| ORRA-2105_FootPath_RootLadder | primary | 2.47 x 3.29 x 1.33 | 2.4 x 0 x 0.6 | 14,084 | 2 | start joint on the centre line, z = 0 at both side edges like ORRA-0105 |
+| ORRA-2104_SidehillLane_CutAndFill | primary | 4 x 5.85 x 3.12 | 4 x 0 x 0.4 | 41,935 | 6 | start joint on the centre line of the lane, z = 0 at the running surface |
+| ORRA-2105_FootPath_RootLadder | primary | 2.47 x 3.29 x 1.33 | 2.4 x 0 x 0.6 | 14,124 | 2 | start joint on the centre line, z = 0 at both side edges like ORRA-0105 |
 | ORRA-2106_QuarterTurn_WindingSteps | primary | 3.8 x 3.88 x 2.62 | one-off | 33,504 | 14 | middle of the first riser, z = 0 lower grade; tangent along +X, the stair winds to the left |
 | ORRA-2107_KerbCurve_RisingInner | alternate | 2.07 x 0.69 x 0.57 | one-off | 1,472 | 4 | start of the arc, back edge (pavement side) on y = 0, z = 0 road level, tangent along +X; road on -Y |
 | ORRA-2107_KerbCurve_RisingOuter | companion | 3.99 x 1.2 x 0.57 | one-off | 2,756 | 6 | start of the arc, back edge (pavement side) on y = 0, z = 0 road level, tangent along +X; road on -Y |
 | ORRA-2108_CornerKerb_FanSteps | primary | 2.26 x 2.26 x 0.73 | one-off | 6,828 | 5 | start of the first leg, back edge (pavement side) on y = 0, z = 0 road level; road on -Y |
 | ORRA-2108_HighKerb_Straight2m | companion | 2 x 0.23 x 0.66 | 2 x 0 x 0 | 3,600 | 1 | start of the run, back edge (pavement side) on y = 0, z = 0 road level; road on -Y, pavement at z = 0.48 |
 | ORRA-2108_HighKerb_RunOut | companion | 4.5 x 0.23 x 0.66 | 4.5 x 0 x 0 | 7,456 | 1 | start of the run, back edge (pavement side) on y = 0, z = 0 road level; road on -Y, pavement at z = 0.48 |
-| ORRA-2109_CurbCut_AlongTheKerb | alternate | 4 x 1.36 x 0.43 | 4 x 0 x 0 | 19,874 | 4 | start of the kerb run, back edge on y = 0, z = 0 road level; pavement on +Y at z = 0.12 |
+| ORRA-2109_CurbCut_AlongTheKerb | alternate | 4 x 1.36 x 0.43 | 4 x 0 x 0 | 19,922 | 4 | start of the kerb run, back edge on y = 0, z = 0 road level; pavement on +Y at z = 0.12 |
 | ORRA-2110_StepChannel_Cascade | alternate | 2 x 0.61 x 0.54 | 2 x 0 x 0.24 | 11,573 | 3 | start joint, inner edge of the channel on y = 0, z = 0 at the side stones |
 | ORRA-2111_CrossGrate_FullWidth | alternate | 0.6 x 4 x 0.46 | 0.6 x 0 x 0 | 17,292 | 1 | start joint on the centre line of the road, z = 0 at the walking surface |
 | ORRA-2112_Culvert_DropInlet | primary | 3.18 x 3.78 x 2.29 | one-off | 47,956 | 10 | centre of the headwall at its water side, z = 0 ground beside the ditch; water arrives along +Y |
@@ -147,7 +147,7 @@ Kerbs of the left bend: `KerbCurve_RisingInner` at (0, 2, 0) of the bend, `KerbC
 | ORRA-2601_CobbleRoad_LooseSetts | companion | 1.67 x 1.34 x 0.48 | one-off | 9,288 | 1 | centre of the heap on the ground |
 | ORRA-2602_FlagPath_CrampedFlags | primary | 2 x 2 x 0.09 | 2 x 2 x 0 | 14,612 | 1 | centre of the 2 x 2 m tile, z = 0 at the walking surface (place at z = +0.12 behind a kerb) |
 | ORRA-2602_FlagPath_SpareFlags | companion | 1.53 x 1.09 x 0.52 | one-off | 5,568 | 2 | centre of the stack on the ground |
-| ORRA-2603_SettCrossing_FilledRails | primary | 4 x 4 x 0.14 | 4 x 0 x 0 | 35,859 | 1 | start joint on the centre line of the road, z = 0 at the walking surface |
+| ORRA-2603_SettCrossing_FilledRails | primary | 4 x 4 x 0.14 | 4 x 0 x 0 | 35,863 | 1 | start joint on the centre line of the road, z = 0 at the walking surface |
 | ORRA-2604_GravelLane_FilledHoles | primary | 4.14 x 4 x 0.24 | 4 x 4 x 0 | 42,151 | 1 | centre of the 4 x 4 m tile, z = 0 at both side edges, crown +0.035 |
 | ORRA-2605_EarthPath_BoardedMud | primary | 2 x 2 x 0.28 | 2 x 2 x 0 | 17,324 | 2 | centre of the 2 x 2 m tile, z = 0 at both side edges |
 | ORRA-2606_MendedSteps_OddTreads | primary | 2.15 x 2.46 x 1.23 | 2 x 0 x 0.8 | 35,577 | 4 | foot of the flight on the centre line: x = 0 is the first riser, z = 0 lower grade |
@@ -165,10 +165,10 @@ Kerbs of the left bend: `KerbCurve_RisingInner` at (0, 2, 0) of the bend, `KerbC
 | ORRA-2615_Boardwalk_BoardStack | companion | 2.15 x 0.94 x 0.35 | one-off | 6,576 | 2 | centre of the stack on the ground |
 | ORRA-2616_Footbridge_IronMiddle | primary | 6.05 x 3.06 x 3.03 | 6 x 0 x 0 | 93,965 | 13 | start of the span on the centre line, z = 0 path level at both ends; foot of the walls at z = -2.0 |
 | ORRA-2617_RopeDeck_ProppedSpan | primary | 11.63 x 3.01 x 4.25 | one-off | 77,100 | 27 | start of the deck on the centre line, z = 0 path level at both ends |
-| ORRA-2618_CoveredBridge_HalfReroofed | primary | 2.88 x 5.73 x 5.38 | 2 x 0 x 0 | 63,268 | 11 | front of the deck on the centre line, z = 0 road level; the bridge continues along +X |
+| ORRA-2618_CoveredBridge_HalfReroofed | primary | 2.88 x 5.73 x 5.38 | 2 x 0 x 0 | 63,294 | 11 | front of the deck on the centre line, z = 0 road level; the bridge continues along +X |
 | ORRA-2618_CoveredBridge_ReroofedBay2m | companion | 2 x 4.75 x 5.37 | 2 x 0 x 0 | 52,064 | 9 | front of the deck on the centre line, z = 0 road level; the bridge continues along +X |
 | ORRA-2619_Hairpin_SlumpCrib | primary | 4.33 x 4.24 x 3.36 | one-off | 86,950 | 18 | outer edge of the turn on the axis between the legs, z = 0 at the lower leg |
-| ORRA-2620_StairLanding_TimberFlight | primary | 4.43 x 3.18 x 2.59 | 4 x 0 x 1.2 | 64,999 | 12 | foot of the flight on the centre line: x = 0 first riser, z = 0 lower grade |
+| ORRA-2620_StairLanding_TimberFlight | primary | 4.43 x 3.18 x 2.59 | 4 x 0 x 1.2 | 65,041 | 12 | foot of the flight on the centre line: x = 0 first riser, z = 0 lower grade |
 
 ### Notes per asset
 
@@ -287,11 +287,12 @@ Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
 
 ## What was checked
 
-Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 59 passed clean, 24 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
+Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 57 passed clean, 26 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
 
 Warnings:
 
 * ORRA-1606_WetSteps_SideRunnel: texel_density: M_BM_BarkFissured: 3.01x the density its 1.0 m tile implies
+* ORRA-1609_CurbCut_BridgedGutter: loose_geometry: 1 loose vertices, 0 loose edges
 * ORRA-1612_Outfall_TideFlap: texel_density: M_BM_BarkFissured: 2.96x the density its 1.0 m tile implies
 * ORRA-1614_HarbourWall_WaterStair: texel_density: M_BM_BarkFissured: 2.97x the density its 1.0 m tile implies
 * ORRA-1614_HarbourWall_WaterStair: seam_x: 4 of 673 capped seam vertices are more than 1 mm from the opposite edge (worst 141.7 mm): ends are closed, so a visible step, not a hole
@@ -300,6 +301,7 @@ Warnings:
 * ORRA-1615_SplashWalk_LongSlats: seam_x: all 30 open seam vertices lie within 1 mm of the opposite edge; 13 of 31 capped seam vertices are more than 1 mm from the opposite edge (worst 145.6 mm): ends are closed, so a visible step, not a hole
 * ORRA-1618_StormPorch_BarrelBay2m: seam_x: all 24 open seam vertices lie within 1 mm of the opposite edge; 73 of 335 capped seam vertices are more than 1 mm from the opposite edge (worst 442.6 mm): ends are closed, so a visible step, not a hole
 * ORRA-1619_Hairpin_RockGutter: texel_density: M_BM_BarkFissured: 2.96x the density its 1.0 m tile implies
+* ORRA-2102_LapFlags_Grade10: loose_geometry: 8 loose vertices, 0 loose edges
 * ORRA-2104_SidehillLane_CutAndFill: texel_density: M_BM_BarkFissured: 2.71x the density its 1.0 m tile implies
 * ORRA-2106_QuarterTurn_WindingSteps: texel_density: M_BM_BarkFissured: 2.72x the density its 1.0 m tile implies
 * ORRA-2112_Culvert_DropInlet: texel_density: M_BM_BarkFissured: 3.04x the density its 1.0 m tile implies

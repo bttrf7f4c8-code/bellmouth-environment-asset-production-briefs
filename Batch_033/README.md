@@ -44,11 +44,11 @@ the notes give its size.
 
 | Name | Role | Size x/y/z (m) | Snap module (m) | Triangles | Hulls | Pivot |
 |---|---|---|---|---|---|---|
-| ORRA-0641_Rill_TurfBanks | primary | 4 x 1.87 x 0.51 | 4 x 0 x 0 | 39,965 | 5 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X |
+| ORRA-0641_Rill_TurfBanks | primary | 4 x 1.87 x 0.51 | 4 x 0 x 0 | 40,266 | 5 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X |
 | ORRA-0641_Rill_WaterSurface | companion | 4 x 1.12 x 0.01 | 4 x 0 x 0 | 3,578 | 0 | same origin as ORRA-0641_Rill_TurfBanks |
-| ORRA-0642_RillBend_S | primary | 4 x 3.1 x 0.6 | 4 x 1.5 x 0 | 53,672 | 30 | upstream end on the channel centre line, z = 0 at bank grade; flow enters and leaves along +X |
+| ORRA-0642_RillBend_S | primary | 4 x 3.1 x 0.6 | 4 x 1.5 x 0 | 53,973 | 30 | upstream end on the channel centre line, z = 0 at bank grade; flow enters and leaves along +X |
 | ORRA-0642_RillBend_WaterSurface | companion | 4 x 2.38 x 0.01 | 4 x 1.5 x 0 | 3,986 | 0 | same origin as ORRA-0642_RillBend_S |
-| ORRA-0643_SideDrain_CoverSlabs | primary | 4 x 1.75 x 0.77 | 4 x 0 x 0 | 56,254 | 6 | start of the run on the centre line, z = 0 at field grade; flow is +X |
+| ORRA-0643_SideDrain_CoverSlabs | primary | 4 x 1.75 x 0.77 | 4 x 0 x 0 | 56,698 | 6 | start of the run on the centre line, z = 0 at field grade; flow is +X |
 | ORRA-0643_SideDrain_WaterSurface | companion | 4 x 0.4 x 0 | 4 x 0 x 0 | 1,600 | 0 | same origin as ORRA-0643_SideDrain_CoverSlabs |
 | ORRA-0644_CourtPond_SunkOctagon | primary | 2.17 x 2.17 x 1.28 | one-off | 25,300 | 10 | centre of the pond, z = 0 at paving grade |
 | ORRA-0644_CourtPond_WaterSurface | companion | 1.66 x 1.66 x 0.16 | one-off | 3,584 | 0 | same origin as ORRA-0644_CourtPond_SunkOctagon |
@@ -65,31 +65,31 @@ the notes give its size.
 | ORRA-0650_FloodedFootpath_WaterSurface | companion | 3.3 x 1.12 x 0 | one-off | 4,496 | 0 | same origin as ORRA-0650_FloodedFootpath_Planks |
 | ORRA-0651_KerbPuddle_Long | primary | 2.6 x 0.4 x 0 | one-off | 3,600 | 0 | middle of the straight side, which goes against the kerb or wall (y = 0); z = 0 on the ground |
 | ORRA-0651_StepPuddles_Three | companion | 1.33 x 0.28 x 0 | one-off | 8,424 | 0 | middle of the group, z = 0 on the tread |
-| ORRA-0652_StepGutter_CutStone | primary | 2.03 x 0.8 x 0.51 | 2 x 0 x -0.3 | 21,104 | 9 | top end on the centre line, z = 0 at paving grade; falls 0.30 m to +X |
+| ORRA-0652_StepGutter_CutStone | primary | 2.03 x 0.8 x 0.51 | 2 x 0 x -0.3 | 21,116 | 9 | top end on the centre line, z = 0 at paving grade; falls 0.30 m to +X |
 | ORRA-0652_StepGutter_WaterSurface | companion | 2 x 0.24 x 0.21 | 2 x 0 x -0.3 | 352 | 0 | same origin as ORRA-0652_StepGutter_CutStone |
-| ORRA-0653_SpringHead_SlabLintel | primary | 2.91 x 2.55 x 1.64 | one-off | 52,891 | 8 | start of the rill on its centre line, z = 0 at bank grade; the spring lies behind it on -X and flows to +X |
+| ORRA-0653_SpringHead_SlabLintel | primary | 2.91 x 2.55 x 1.64 | one-off | 53,043 | 8 | start of the rill on its centre line, z = 0 at bank grade; the spring lies behind it on -X and flows to +X |
 | ORRA-0653_SpringHead_WaterSurface | companion | 1.19 x 0.91 x 0.64 | one-off | 3,244 | 0 | same origin as ORRA-0653_SpringHead_SlabLintel |
-| ORRA-0654_RillFord_WornBanks | primary | 4 x 1.85 x 0.55 | 4 x 0 x 0 | 47,926 | 17 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X, walk along Y at x = 2 |
+| ORRA-0654_RillFord_WornBanks | primary | 4 x 1.85 x 0.55 | 4 x 0 x 0 | 48,227 | 17 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X, walk along Y at x = 2 |
 | ORRA-0654_RillFord_WaterSurface | companion | 4 x 1.12 x 0.01 | 4 x 0 x 0 | 3,808 | 0 | same origin as ORRA-0654_RillFord_WornBanks |
 | ORRA-0655_ReedFringe_LaneSide | primary | 4.05 x 1.77 x 2.1 | 4 x 0 x 0 | 31,025 | 3 | start of the run at the lane side (y = 0), z = 0 at lane grade; open water on -Y |
 | ORRA-0655_ReedFringe_WaterSurface | companion | 4 x 1.04 x 0 | 4 x 0 x 0 | 3,684 | 0 | same origin as ORRA-0655_ReedFringe_LaneSide |
-| ORRA-0656_RillRiffle_GravelBar | primary | 4 x 1.79 x 0.48 | 4 x 0 x 0 | 77,418 | 6 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X |
+| ORRA-0656_RillRiffle_GravelBar | primary | 4 x 1.79 x 0.48 | 4 x 0 x 0 | 77,719 | 6 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X |
 | ORRA-0656_RillRiffle_WaterSurface | companion | 4 x 0.9 x 0.01 | 4 x 0 x 0 | 5,572 | 0 | same origin as ORRA-0656_RillRiffle_GravelBar |
-| ORRA-0657_TimberEdge_Wattle | primary | 4.04 x 1.87 x 2.11 | 4 x 0 x 0 | 46,435 | 2 | start of the run (x = 0) on the water face, z = 0 at the bank; canal on -Y |
+| ORRA-0657_TimberEdge_Wattle | primary | 4.04 x 1.87 x 2.11 | 4 x 0 x 0 | 46,889 | 2 | start of the run (x = 0) on the water face, z = 0 at the bank; canal on -Y |
 | ORRA-0657_TimberEdge_WaterSurface | companion | 4 x 0.99 x 0 | 4 x 0 x 0 | 3,952 | 0 | same origin as ORRA-0657_TimberEdge_Wattle |
 | ORRA-0658_RillCascade_TwoDrops | primary | 4 x 1.56 x 2 | 4 x 0 x -2 | 7,426 | 0 | rill inlet on the centre line, z = 0 at bank grade (same origin as ORRA-0658_RillCascade_Rock) |
-| ORRA-0658_RillCascade_Rock | companion | 4 x 2.71 x 3.1 | 4 x 0 x -2 | 70,394 | 12 | rill inlet on the centre line, z = 0 at bank grade (same origin as the spill) |
+| ORRA-0658_RillCascade_Rock | companion | 4 x 2.71 x 3.1 | 4 x 0 x -2 | 70,695 | 12 | rill inlet on the centre line, z = 0 at bank grade (same origin as the spill) |
 | ORRA-0659_MillLaunder_Trestle | primary | 4 x 1.88 x 2.47 | 4 x 0 x 0 | 49,044 | 11 | start of the run on the centre line, z = 0 at the ground under the trestles; flow is +X |
 | ORRA-0659_MillLaunder_WaterSurface | companion | 4 x 0.51 x 0.01 | 4 x 0 x 0 | 1,920 | 0 | same origin as ORRA-0659_MillLaunder_Trestle |
 | ORRA-0659_MillLaunder_GateSpout | companion | 1.78 x 1.88 x 3.39 | one-off | 28,644 | 10 | joint to the launder on the centre line, z = 0 at the ground; flow is +X |
 | ORRA-0659_MillLaunder_SpoutWater | companion | 2.12 x 0.6 x 0.89 | one-off | 600 | 0 | same origin as ORRA-0659_MillLaunder_GateSpout |
-| ORRA-0660_BoardWeir_Notch | primary | 4 x 1.84 x 1.05 | 4 x 0 x -0.35 | 47,877 | 13 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X |
+| ORRA-0660_BoardWeir_Notch | primary | 4 x 1.84 x 1.05 | 4 x 0 x -0.35 | 48,178 | 13 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X |
 | ORRA-0660_BoardWeir_WaterSurface | companion | 4 x 0.87 x 0.35 | 4 x 0 x -0.35 | 4,934 | 0 | same origin as ORRA-0660_BoardWeir_Notch |
 | ORRA-1141_River_Shallows | primary | 8 x 10.26 x 1.39 | 8 x 0 x 0 | 54,125 | 8 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X |
 | ORRA-1141_River_WaterSurface | companion | 8 x 8.57 x 0.02 | 8 x 0 x 0 | 17,380 | 0 | same origin as ORRA-1141_River_Shallows |
 | ORRA-1142_RiverBend45_FallenTree | primary | 13.44 x 12.64 x 2.22 | 9.9 x 4.1 x 0 | 81,196 | 35 | upstream end on the channel centre line, z = 0 at bank grade; flow turns 45 degrees to the left on a 14 m radius |
 | ORRA-1142_RiverBend45_WaterSurface | companion | 12.83 x 11.41 x 0.02 | 9.9 x 4.1 x 0 | 17,414 | 0 | same origin as ORRA-1142_RiverBend45_FallenTree |
-| ORRA-1143_FloodDrain_SeatSteps | primary | 4 x 7.2 x 1.73 | 4 x 0 x 0 | 86,640 | 12 | start of the run on the centre line, z = 0 at street grade; flow is +X |
+| ORRA-1143_FloodDrain_SeatSteps | primary | 4 x 7.2 x 1.73 | 4 x 0 x 0 | 87,424 | 12 | start of the run on the centre line, z = 0 at street grade; flow is +X |
 | ORRA-1143_FloodDrain_WaterSurface | companion | 4 x 1.27 x 0 | 4 x 0 x 0 | 3,200 | 0 | same origin as ORRA-1143_FloodDrain_SeatSteps |
 | ORRA-1144_CivicBasin_IronFountain | primary | 9.23 x 5.24 x 2.63 | one-off | 64,808 | 45 | centre of the basin, z = 0 at paving grade |
 | ORRA-1144_CivicBasin_WaterSurface | companion | 8.02 x 4.02 x 1.76 | one-off | 9,144 | 0 | same origin as ORRA-1144_CivicBasin_IronFountain |
@@ -109,7 +109,7 @@ the notes give its size.
 | ORRA-1151_RutPuddles_Pair | companion | 5.8 x 2.03 x 0 | one-off | 5,892 | 0 | middle between the two ruts, z = 0 on the ground, ruts along X |
 | ORRA-1152_Spillway_BaffleBlocks | primary | 6.02 x 3.8 x 2.7 | 6 x 0 x 0 | 65,653 | 24 | upstream end on the centre line, z = 0 at the ground beside the approach; flow is +X |
 | ORRA-1152_Spillway_WaterSheet | companion | 6 x 2.99 x 1.5 | one-off | 8,924 | 0 | same origin as ORRA-1152_Spillway_BaffleBlocks |
-| ORRA-1153_SpringHouse_ThreeArches | primary | 10.06 x 8.43 x 5.98 | one-off | 186,917 | 25 | middle of the outlet line is at (0, -5.4); origin under the front of the arcade, z = 0 at the gallery floor and at bank grade |
+| ORRA-1153_SpringHouse_ThreeArches | primary | 10.06 x 8.43 x 5.98 | one-off | 187,069 | 25 | middle of the outlet line is at (0, -5.4); origin under the front of the arcade, z = 0 at the gallery floor and at bank grade |
 | ORRA-1153_SpringHouse_WaterSurface | companion | 8.91 x 6.9 x 1.97 | one-off | 15,056 | 0 | same origin as ORRA-1153_SpringHouse_ThreeArches |
 | ORRA-1154_WagonFord_Slabs | primary | 8 x 10.16 x 2.59 | 8 x 0 x 0 | 82,911 | 25 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X, the ford crosses along Y |
 | ORRA-1154_WagonFord_WaterSurface | companion | 8 x 8.33 x 0.04 | 8 x 0 x 0 | 21,686 | 0 | same origin as ORRA-1154_WagonFord_Slabs |
@@ -121,7 +121,7 @@ the notes give its size.
 | ORRA-1157_CanalWall_WaterSurface | companion | 8 x 4.1 x 0 | 8 x 0 x 0 | 10,478 | 0 | same origin as ORRA-1157_CanalWall_StairLadder |
 | ORRA-1158_RiverFall_TwoCurtains | primary | 8 x 8.29 x 4.52 | 8 x 0 x -4.5 | 23,598 | 0 | river inlet on the centre line, z = 0 at bank grade (same origin as ORRA-1158_RiverFall_RockFace) |
 | ORRA-1158_RiverFall_RockFace | companion | 8 x 11.7 x 7 | 8 x 0 x -4.5 | 83,182 | 25 | river inlet on the centre line, z = 0 at bank grade; flow is +X |
-| ORRA-1159_MillraceTwin_RackGates | primary | 6 x 3.9 x 3.48 | 6 x 0 x 0 | 142,954 | 17 | upstream end between the two channels, z = 0 at the ground; copings at z = +0.10; flow is +X |
+| ORRA-1159_MillraceTwin_RackGates | primary | 6 x 3.9 x 3.48 | 6 x 0 x 0 | 143,624 | 17 | upstream end between the two channels, z = 0 at the ground; copings at z = +0.10; flow is +X |
 | ORRA-1159_MillraceTwin_WaterSurface | companion | 6 x 2.89 x 0.61 | one-off | 10,184 | 0 | same origin as ORRA-1159_MillraceTwin_RackGates |
 | ORRA-1160_RiverWeir_StepsChute | primary | 8 x 10.35 x 2.92 | 8 x 0 x -1.2 | 108,606 | 45 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X |
 | ORRA-1160_RiverWeir_WaterSurface | companion | 8 x 8.6 x 1.21 | 8 x 0 x -1.2 | 22,456 | 0 | same origin as ORRA-1160_RiverWeir_StepsChute |
@@ -251,7 +251,7 @@ Warnings:
 * ORRA-0641_Rill_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
 * ORRA-0642_RillBend_WaterSurface: pivot: origin is 0.137 m outside the bounds
 * ORRA-0642_RillBend_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0643_SideDrain_CoverSlabs: degenerate_triangles: 3 of 56254 triangles have (near) zero area
+* ORRA-0643_SideDrain_CoverSlabs: degenerate_triangles: 3 of 56698 triangles have (near) zero area
 * ORRA-0643_SideDrain_WaterSurface: pivot: origin is 0.429 m outside the bounds
 * ORRA-0643_SideDrain_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
 * ORRA-0644_CourtPond_SunkOctagon: degenerate_triangles: 98 of 25300 triangles have (near) zero area
@@ -283,7 +283,7 @@ Warnings:
 * ORRA-0656_RillRiffle_GravelBar: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
 * ORRA-0656_RillRiffle_WaterSurface: pivot: origin is 0.134 m outside the bounds
 * ORRA-0656_RillRiffle_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0657_TimberEdge_Wattle: seam_x: 2 of 566 open seam vertices are more than 1 mm from the opposite edge (worst 1.2 mm)
+* ORRA-0657_TimberEdge_Wattle: seam_x: 4 of 1008 open seam vertices are more than 1 mm from the opposite edge (worst 1.2 mm)
 * ORRA-0657_TimberEdge_WaterSurface: pivot: origin is 0.499 m outside the bounds
 * ORRA-0657_TimberEdge_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
 * ORRA-0658_RillCascade_TwoDrops: pivot: origin is 0.138 m outside the bounds
@@ -300,7 +300,7 @@ Warnings:
 * ORRA-1141_River_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
 * ORRA-1142_RiverBend45_WaterSurface: pivot: origin is 0.291 m outside the bounds
 * ORRA-1142_RiverBend45_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1143_FloodDrain_SeatSteps: seam_x: 4 of 884 open seam vertices are more than 1 mm from the opposite edge (worst 29.2 mm)
+* ORRA-1143_FloodDrain_SeatSteps: seam_x: 4 of 1372 open seam vertices are more than 1 mm from the opposite edge (worst 29.2 mm)
 * ORRA-1143_FloodDrain_WaterSurface: pivot: origin is 1.418 m outside the bounds
 * ORRA-1143_FloodDrain_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
 * ORRA-1144_CivicBasin_WaterSurface: pivot: origin is 0.231 m outside the bounds

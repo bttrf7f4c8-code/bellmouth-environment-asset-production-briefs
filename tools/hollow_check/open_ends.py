@@ -36,8 +36,12 @@ def covered(loop, tri, n=40):
     if not len(g): return True
     hit = np.zeros(len(g), bool)
     for t in tri[(tri.max(1) > lo).all(1) & (tri.min(1) < hi).all(1)]: hit |= inside(g, t)
-    return hit.mean() > .85
+    y, z = loop.T; A = abs(np.dot(y, np.roll(z, -1)) - np.dot(z, np.roll(y, -1))) / 2 * 1e4
+    return (1 - hit.mean()) * A < 5.0          # cm2 that stay open
 
+
+RECESS = 9e-3        # a closing face up to 9 mm behind the end counts: cut_caps.py sets beds and overlapping bodies 2.5 to 7.5 mm back so that no two faces share a plane
+GROUND = ("Silt", "Grass", "Meadow", "Turf", "Earth", "Gravel", "Pebble", "Sand", "Mud", "Soil", "Grit", "Moss", "ShoreRock", "Forest", "Path")          # ground sheets end in an open line by design
 
 def open_ends(V, T, mat, names, min_cm2=30., edge=.05, tol=4e-5):
     """[(area in cm2, middle, axis, material)] of the flat closed outlines at the outer edge of the piece."""
@@ -69,7 +73,20 @@ def open_ends(V, T, mat, names, min_cm2=30., edge=.05, tol=4e-5):
                 seen.update(loop)
                 if not ok or len(loop) < 3 or np.ptp(P[loop][:, ax]) > 2e-3 or np.mean([flat[e] or not into[e] for e in zip(loop, loop[1:] + loop[:1])]) > .5: continue
                 y, z = P[loop][:, o], P[loop][:, 2]; A = abs(np.dot(y, np.roll(z, -1)) - np.dot(z, np.roll(y, -1))) / 2 * 1e4
-                if A >= min_cm2 and not covered(P[loop][:, [o, 2]], P[W][:, :, [o, 2]][(np.abs(P[W][:, :, ax] - P[loop][:, ax].mean()) < 6e-3).all(1)]): out.append((round(A), [round(float(c), 2) for c in P[loop].mean(0)], "XY"[ax], names[q[s][0][1]]))
+                if A >= min_cm2 and not covered(P[loop][:, [o, 2]], P[W][:, :, [o, 2]][(np.abs(P[W][:, :, ax] - P[loop][:, ax].mean()) < RECESS).all(1)]): out.append((round(A), [round(float(c), 2) for c in P[loop].mean(0)], "XY"[ax], names[q[s][0][1]]))
+            for s in q:          # bodies without a back face (facing stones, setts): the cut edge is an open line; the straight way between its two ends closes it
+                if s in seen or len(q[s]) != 1 or any(g in names[q[s][0][1]] for g in GROUND): continue
+                line, prev, cur = [s], None, s
+                while len(line) < 5000:
+                    nx = [b for b, _ in q[cur] if b != prev]
+                    if not nx or len(q[cur]) > 2: break
+                    prev, cur = cur, nx[0]
+                    if cur in line: break
+                    line.append(cur)
+                seen.update(line); chord = np.linalg.norm(P[line[0]] - P[line[-1]])
+                if len(line) < 3 or np.ptp(P[line][:, ax]) > 2e-3 or np.mean([flat[e] or not into[e] for e in zip(line, line[1:])]) > .5: continue
+                y, z = P[line][:, o], P[line][:, 2]; A = abs(np.dot(y, np.roll(z, -1)) - np.dot(z, np.roll(y, -1))) / 2 * 1e4
+                if A >= min_cm2 and chord < 1. and A / 1e4 > .012 * np.hypot(np.ptp(y), np.ptp(z)) and not covered(P[line][:, [o, 2]], P[W][:, :, [o, 2]][(np.abs(P[W][:, :, ax] - P[line][:, ax].mean()) < RECESS).all(1)]): out.append((round(A), [round(float(c), 2) for c in P[line].mean(0)], "XY"[ax], names[q[s][0][1]] + " (no back face)"))
     return sorted(out, key=lambda e: -e[0])
 
 

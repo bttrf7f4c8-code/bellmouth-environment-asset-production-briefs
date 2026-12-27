@@ -1,7 +1,7 @@
 # Batch_003 - Water, shore and wet ground
 
-Catalog rows **ORRA-0141 to ORRA-0160** (variant V1, `P1_Map_Core`). 20 of 20 primary assets passed the file checks. With companions and one alternate there
-are 37 FBX files (37 passed, 1,512,606 triangles in total). Companions and alternates carry the same ID and are **not** extra rows.
+Catalog rows **ORRA-0141 to ORRA-0160** (variant V1, `P1_Map_Core`). 16 of 20 primary assets passed the file checks. With companions and one alternate there
+are 37 FBX files (33 passed, 1,514,935 triangles in total). Companions and alternates carry the same ID and are **not** extra rows.
 
 Staging only. Nothing here touches the live Orra project, and nothing has been opened in Unreal.
 
@@ -42,7 +42,7 @@ Sizes in metres, x / y / z. "Water" is the water level in local z.
 | ORRA-0150_FloodedPath | primary | 4 x 4 x 0.33 | 4 x 0 x 0 | -0.04 | 46,666 | yes | 1 | PASS | centre of the 4 x 4 m patch, z = 0 at both verges (y = +-2); path runs along X |
 | ORRA-0150_FloodedPath_WaterSurface | companion | 4 x 2.39 x 0 | 4 x 0 x 0 | -0.04 | 4,920 | no | 0 | WARN | same origin as ORRA-0150_FloodedPath |
 | ORRA-0151_PuddleRipplePlane | primary | 2.5 x 1.47 x 0.01 | one-off | +0.00 | 9,520 | no | 0 | PASS | centre of the puddle; z = 0 on the ground, the sheet floats 1 mm above it |
-| ORRA-0152_RunoffChute | primary | 4 x 1.6 x 1.19 | 4 x 0 x -0.8 | -0.09 | 43,320 | yes | 3 | PASS | top of the run on the centre line, z = 0 at grade; water runs down +X |
+| ORRA-0152_RunoffChute | primary | 4 x 1.6 x 1.19 | 4 x 0 x -0.8 | -0.09 | 43,535 | yes | 3 | PASS | top of the run on the centre line, z = 0 at grade; water runs down +X |
 | ORRA-0152_RunoffChute_WaterSurface | companion | 4 x 0.64 x 0.8 | 4 x 0 x -0.8 | -0.09 | 1,320 | no | 0 | WARN | same origin as ORRA-0152_RunoffChute |
 | ORRA-0153_SpringSurround | primary | 4.82 x 3.61 x 1.99 | one-off | -0.06 | 82,481 | yes | 13 | PASS | centre of the half-round basin front, z = 0 at paving grade; opens towards -Y, mound on +Y |
 | ORRA-0153_SpringSurround_WaterSurface | companion | 2.4 x 2.8 x 0.56 | one-off | -0.06 | 2,268 | no | 0 | PASS | same origin as ORRA-0153_SpringSurround |
@@ -51,13 +51,13 @@ Sizes in metres, x / y / z. "Water" is the water level in local z.
 | ORRA-0155_ReedMarshEdge | primary | 4 x 4.1 x 2.07 | 4 x 0 x 0 | -0.16 | 57,510 | yes | 3 | PASS | centre of the 4 x 4 m strip, z = 0 at the dry edge (y = +2); open water on -Y |
 | ORRA-0155_ReedMarsh_WaterSurface | companion | 4 x 2.65 x 0 | 4 x 0 x 0 | -0.16 | 8,198 | no | 0 | WARN | same origin as ORRA-0155_ReedMarshEdge |
 | ORRA-0156_StreamGravelBed | primary | 4 x 4 x 0.28 | 4 x 4 x 0 | - | 150,806 | yes | 1 | WARN | centre of the 4 x 4 m tile, z = 0 = mean bed height; place it at the river floor |
-| ORRA-0157_CanalEdge | primary | 4 x 2.4 x 1.93 | 4 x 0 x 0 | -0.50 | 75,787 | yes | 4 | PASS | start of the run at the coping face line (y = 0), z = 0 at the towpath; canal on -Y, land on +Y |
+| ORRA-0157_CanalEdge | primary | 4 x 2.4 x 1.93 | 4 x 0 x 0 | -0.50 | 76,525 | yes | 4 | PASS | start of the run at the coping face line (y = 0), z = 0 at the towpath; canal on -Y, land on +Y |
 | ORRA-0157_CanalEdge_WaterSurface | companion | 4 x 2.02 x 0.01 | 4 x 0 x 0 | -0.50 | 4,096 | no | 0 | WARN | same origin as ORRA-0157_CanalEdge |
 | ORRA-0158_WaterfallSpill | primary | 4.2 x 4.2 x 3.57 | one-off | -0.18 | 13,076 | no | 0 | WARN | stream inlet on the centre line, z = 0 at bank grade (same origin as ORRA-0158_CliffRock) |
 | ORRA-0158_CliffRock | companion | 4.2 x 5.2 x 4.51 | one-off | -0.18 | 104,093 | yes | 4 | PASS | stream inlet on the centre line, z = 0 at bank grade; flow is +X, fall at x about 1.1 |
-| ORRA-0159_MillraceSection | primary | 4 x 1.68 x 2.67 | 4 x 0 x 0 | -0.20 | 88,660 | yes | 11 | PASS | upstream end on the channel centre line, z = 0 at the coping; flow is +X |
+| ORRA-0159_MillraceSection | primary | 4 x 1.68 x 2.67 | 4 x 0 x 0 | -0.20 | 89,160 | yes | 11 | PASS | upstream end on the channel centre line, z = 0 at the coping; flow is +X |
 | ORRA-0159_Millrace_WaterSurface | companion | 4 x 0.91 x 0.46 | 4 x 0 x 0 | -0.20 | 2,560 | no | 0 | WARN | same origin as ORRA-0159_MillraceSection |
-| ORRA-0160_WeirCrest | primary | 4 x 4.8 x 1.33 | 4 x 0 x 0 | -0.18 | 105,132 | yes | 6 | WARN | start of the crest line (x = 0, y = 0), z = 0 at bank grade; water flows towards -Y |
+| ORRA-0160_WeirCrest | primary | 4 x 4.8 x 1.33 | 4 x 0 x 0 | -0.18 | 106,008 | yes | 6 | WARN | start of the crest line (x = 0, y = 0), z = 0 at bank grade; water flows towards -Y |
 | ORRA-0160_WeirCrest_WaterSurface | companion | 4 x 4.8 x 0.95 | 4 x 0 x 0 | -0.18 | 9,504 | no | 0 | WARN | same origin as ORRA-0160_WeirCrest |
 
 * **ORRA-0141_StreamBedStraight** - Stream family section: 3.0 m wide, 0.44 m deep. Water level z = -0.18. Ends are identical on 0141, 0142, 0154 and the 0158 inlet, stones included.
@@ -143,6 +143,7 @@ Splash, mist and spray are not included. Add them with Niagara at `pool_level` (
 
 | Check | Result | Files | Which | First message |
 |---|---|---|---|---|
+| `loose_geometry` | WARN | 1 | ORRA-0160_WeirCrest | 8 loose vertices, 0 loose edges |
 | `pivot` | WARN | 16 | ORRA-0141_StreamBed_WaterSurface, ORRA-0142_RiverBend45_WaterSurface, ORRA-0143_Ditch_WaterSurface, ORRA-0144_Pond_WaterSurface, ORRA-0147_TidalPool_WaterSurface, ORRA-0148_FoamEdgeDecalCard, ORRA-0149_WetShoreSand_WaterSurface, ORRA-0150_FloodedPath_WaterSurface, ORRA-0152_RunoffChute_WaterSurface, ORRA-0154_RiverFord_WaterSurface, ORRA-0155_ReedMarsh_WaterSurface, ORRA-0157_CanalEdge_WaterSurface, ORRA-0158_WaterfallSpill, ORRA-0159_Millrace_WaterSurface, ORRA-0160_WeirCrest, ORRA-0160_WeirCrest_WaterSurface | origin is 0.176 m outside the bounds |
 | `seam_y` | WARN | 1 | ORRA-0156_StreamGravelBed | all 188 open seam vertices lie within 1 mm of the opposite edge; 10 of 1107 capped seam vertices are more than 1 mm from the opposite edge (worst 4.9 mm): ends are closed |
 

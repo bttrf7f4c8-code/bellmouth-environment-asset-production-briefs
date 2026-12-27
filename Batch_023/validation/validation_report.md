@@ -4,19 +4,13 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0741_WallSpout_ShellBasin | PASS | 5554 | 2 | 0.60 x 0.33 x 1.54 |  |
 | ORRA-0742_SinkPump_StoneSink | PASS | 4158 | 2 | 0.93 x 0.53 x 1.21 |  |
 | ORRA-0742_SinkPump_Lever | PASS | 680 | 0 | 0.44 x 0.04 x 0.28 |  |
 | ORRA-1241_WashFountain_TwinBasin6m | PASS | 39626 | 7 | 6.04 x 2.14 x 2.34 |  |
-| ORRA-1241_WashFountain_ArcadeBay | PASS | 1680 | 10 | 3.43 x 0.65 x 4.18 |  |
+| ORRA-1241_WashFountain_ArcadeBay | PASS | 2192 | 10 | 3.35 x 0.65 x 4.18 |  |
 | ORRA-1241_WashFountain_ArcadeEnd | PASS | 1296 | 2 | 0.71 x 0.65 x 4.18 |  |
 | ORRA-1242_FlywheelPump_CastHouse | PASS | 4694 | 5 | 1.69 x 1.46 x 2.30 |  |
 | ORRA-1242_FlywheelPump_Wheel | PASS | 2224 | 1 | 0.29 x 1.14 x 1.14 |  |

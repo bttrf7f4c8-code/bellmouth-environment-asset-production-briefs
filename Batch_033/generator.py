@@ -18,5 +18,6 @@ def main():
             k = dict(priority="P1_Map_Core" if num <= 1000 else "P2_Map_Variation", lod="Nanite on; without Nanite LOD1 50 % at 15 m, LOD2 20 % at 35 m"); B.add(num, desc, NM[num - first], CAT, fn, **k)
             for i in range(0, len(mate), 2): B.add(num, mate[i], NM[num - first], CAT, mate[i + 1], role="companion", **k); B.pairs.update({desc: mate[i]} if i == 0 and mate[i] not in M.OWN else {})
         if M: B.pairs.update(getattr(M, "PAIRS", {}))
+    import cut_caps; cut_caps.wrap(B, ("Rill_TurfBanks", "RillBend_S", "SideDrain_CoverSlabs", "StepGutter_CutStone", "SpringHead_SlabLintel", "RillFord_WornBanks", "RillRiffle_GravelBar", "TimberEdge_Wattle", "RillCascade_Rock", "BoardWeir_Notch", "FloodDrain_SeatSteps", "SpringHouse_ThreeArches", "MillraceTwin_RackGates"))
     return B.run()
 if __name__ == "__main__": main()

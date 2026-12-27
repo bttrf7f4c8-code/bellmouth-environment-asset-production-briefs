@@ -49,7 +49,11 @@ def wash_arcade(seed, end=False):
         for z0, h in ((zs, .42), (zs + .42, .40), (zs + .82, .38), (zs + 1.20, ztop - zs - 1.20)): hew(b, (pw, D_, h - .006), (0, D_ / 2, z0 + h / 2), I3, LIME, key_seed(seed, "e", z0), r=.018, amp=.006, chips=.02, moss=.15)
         hew(b, (pw + .12, D_ + .16, .13), (0, D_ / 2, ztop + .065), I3, LIME, 8, r=.03, amp=.005, chips=.02, moss=.4); ctx.hbox(-pw / 2, pw / 2, 0, D_, zs, ztop + .13)
         return udone(ctx, pivot="centre line of the pier (x = 0), front face at y = 0, z = 0 at grade", connections=[("bay", (0, 0, 0), (-1, 0, 0))], view=dict(az=-56, eye=1.7, ground_z=0), notes="Last pier for WashFountain_ArcadeBay; closes a row on its right-hand side.")
-    c = V(L_ / 2, 0, zs); f = (c, FL_W[1]); r1 = ro + .34; arch_ring(b, f, ro, r1, D_, 15, key_seed(seed, "ar"), key=.05)
+    c = V(L_ / 2, 0, zs); f = (c, FL_W[1]); r1 = ro + .34; lim = L_ / 2 - .003; e = np.linspace(0, math.pi, 16); g = .004
+    for k in range(15):                                                                      # arch stones; those at the springing end at the joint to the next bay
+        R = r1 + (.05 if k == 7 else (.012 if k % 2 else 0)); t = np.linspace(e[k] + g / ro, e[k + 1] - g / ro, 7); q = np.array([(R * math.cos(v), R * math.sin(v)) for v in t] + [(ro * math.cos(v), ro * math.sin(v)) for v in t[::-1]]); q[:, 0] = np.clip(q[:, 0], -lim, lim); q = q[[i for i in range(len(q)) if np.linalg.norm(q[i] - q[i - 1]) > .002]]; d = .012 * (k % 2 == 0) + (.02 if k == 7 else 0); bracket(b, (f[0] + f[1][:, 2] * d, f[1]), q, D_ + d, key_seed(seed, "ar", k), LIME)
+    for s in (-1, 1):                                                                        # core of the wall, 25 mm behind both faces: closes the joints
+        t = np.linspace(math.pi / 2, .012, 17); q = [(s * L_ / 2, .002), (s * L_ / 2, ztop - zs - .002), (0, ztop - zs - .002)] + [(s * (ro + .025) * math.cos(v), (ro + .025) * math.sin(v)) for v in t]; bracket(b, (f[0] - f[1][:, 2] * .025, f[1]), q, D_ - .05, key_seed(seed, "core", s), LIME)
     inside = lambda p: (p[0] - L_ / 2) ** 2 + (p[1] - zs) ** 2 < (r1 + .01) ** 2
     zc = [zs + q for q in (0, .42, .82, 1.20, ztop - zs)]                                                    # spandrel stones cut along the arch
     for j, (a, d) in enumerate(zip(zc[:-1], zc[1:])):

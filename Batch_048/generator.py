@@ -122,5 +122,7 @@ def _with_parts():
         for o in c: o.data = o.data.copy()
         bpy.ops.object.select_all(action="DESELECT"); [o.select_set(True) for o in [q] + c]; bpy.context.view_layer.objects.active = q; bpy.ops.object.join(); q.data.update(); cu(q, path, **k); bpy.data.objects.remove(q)
     core.frame_preview, core.closeup = preview, close
-def main(): _with_parts(); return B.run()
+def main():
+    _with_parts(); import cut_caps; cut_caps.wrap(B, ("WetCrossing_DryTable", "GravelLane_RubbleDrain", "GravelLane_RubbleDrain_End", "CurbCut_BridgedGutter", "VeeChannel_Plain2m", "VeeChannel_SiltPot", "StormPorch_BarrelRoof", "LapFlags_Grade10", "SidehillLane_CutAndFill", "FootPath_RootLadder", "CurbCut_AlongTheKerb", "SettCrossing_FilledRails", "CoveredBridge_HalfReroofed", "StairLanding_TimberFlight"))
+    return B.run()
 if __name__ == "__main__": main()

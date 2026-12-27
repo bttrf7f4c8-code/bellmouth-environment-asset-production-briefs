@@ -802,6 +802,7 @@ def main():
     def pair(num, desc, name, fn, desc2=None, fn2=None, desc2_name=None, **k):
         B.add(num, desc, name, CAT, fn, **k)
         if fn2: B.add(num, desc2, name, CAT, fn2, role="companion"); B.pairs[desc] = desc2
-    ASSETS(B, pair); B.run()
+    ASSETS(B, pair); import cut_caps; cut_caps.wrap(B, ("RunoffChute", "CanalEdge", "MillraceSection", "WeirCrest"))
+    B.run()
 
 if __name__ == "__main__": main()

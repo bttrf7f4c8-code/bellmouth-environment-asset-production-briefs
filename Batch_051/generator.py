@@ -20,5 +20,6 @@ def main():
             k = dict(priority="P2_Map_Variation", lod=LOD_); B.add(num, desc, NM[num - first], CAT, fn, **k)
             for i in range(0, len(mate), 2): B.add(num, mate[i], NM[num - first], CAT, mate[i + 1], role="companion", **k); B.pairs.update({desc: mate[i]} if i == 0 and mate[i] not in M.OWN else {})
         B.pairs.update(getattr(M, "PAIRS", {}))
+    import cut_caps; cut_caps.wrap(B, ("ChuteHigh_Torrent", "CanalHigh_OverflowWeir", "MillraceHigh_SpillGate", "WeirHigh_Drowned", "ChuteLow_SiltSteps", "CanalLow_ExposedFooting", "FallLow_ThreadOnRock", "MillraceLow_DryRepair", "WeirLow_DryCrest", "ChuteGreen_RootLifted", "CanalGreen_TurfBank", "FallGreen_FernCliff", "MillraceGreen_Abandoned"))
     return B.run()
 if __name__ == "__main__": main()

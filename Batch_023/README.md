@@ -63,7 +63,7 @@ Water in the basins at z = -0.45, basin floor at -1.37; both belong to the level
 | ORRA-0742_SinkPump_StoneSink | primary | 0.93 x 0.53 x 1.21 | one-off | 4,158 | 2 | left rear corner at the wall (y = 0), z = 0 on the floor; front towards -Y |
 | ORRA-0742_SinkPump_Lever | companion | 0.44 x 0.04 x 0.28 | one-off | 680 | 0 | hinge pin; grip towards +X, pump rod at x = -0.085 |
 | ORRA-1241_WashFountain_TwinBasin6m | primary | 6.04 x 2.14 x 2.34 | 6 x 0 x 0 | 39,626 | 7 | start of the run at the front face of the wall (y = 0), z = 0 at grade; washing side on -Y |
-| ORRA-1241_WashFountain_ArcadeBay | companion | 3.43 x 0.65 x 4.18 | 3 x 0 x 0 | 1,680 | 10 | centre line of the first pier (x = 0), front face at y = 0, z = 0 at grade; the arch springs to the next pier at x = 3 |
+| ORRA-1241_WashFountain_ArcadeBay | companion | 3.35 x 0.65 x 4.18 | 3 x 0 x 0 | 2,192 | 10 | centre line of the first pier (x = 0), front face at y = 0, z = 0 at grade; the arch springs to the next pier at x = 3 |
 | ORRA-1241_WashFountain_ArcadeEnd | companion | 0.71 x 0.65 x 4.18 | one-off | 1,296 | 2 | centre line of the pier (x = 0), front face at y = 0, z = 0 at grade |
 | ORRA-1242_FlywheelPump_CastHouse | primary | 1.69 x 1.46 x 2.3 | one-off | 4,694 | 5 | centre of the base, z = 0 at grade; wheel on +X, spouts on -Y and +Y |
 | ORRA-1242_FlywheelPump_Wheel | companion | 0.29 x 1.14 x 1.14 | one-off | 2,224 | 1 | centre of the hub, shaft along X, handle towards +X |

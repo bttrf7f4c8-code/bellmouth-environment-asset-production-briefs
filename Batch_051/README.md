@@ -80,7 +80,7 @@ z = 0 is the ground beside the water (harbour tiles: the still water itself). Me
 | ORRA-1650_PathHigh_FullFlood | primary | 4.01 x 4.12 x 0.46 | 4 x 0 x 0 | 52,436 | 8 | centre of the 4 x 4 m patch, z = 0 at both verges (y = +-2); path runs along X |
 | ORRA-1650_PathHigh_WaterSurface | companion | 4 x 2.88 x 0 | 4 x 0 x 0 | 13,080 | 0 | same origin as ORRA-1650_PathHigh_FullFlood |
 | ORRA-1651_PuddleHigh_JoinedPools | primary | 4.18 x 2.16 x 0.01 | one-off | 8,466 | 0 | middle of the puddles, z = 0 on the ground |
-| ORRA-1652_ChuteHigh_Torrent | primary | 4 x 1.6 x 1.37 | 4 x 0 x -0.8 | 53,372 | 4 | top of the run on the centre line, z = 0 at grade; water runs down +X |
+| ORRA-1652_ChuteHigh_Torrent | primary | 4 x 1.6 x 1.37 | 4 x 0 x -0.8 | 53,606 | 4 | top of the run on the centre line, z = 0 at grade; water runs down +X |
 | ORRA-1652_ChuteHigh_WaterSurface | companion | 4 x 0.64 x 0.8 | 4 x 0 x -0.8 | 5,120 | 0 | same origin as ORRA-1652_ChuteHigh_Torrent |
 | ORRA-1653_SpringHigh_ThreeSpouts | primary | 4.82 x 3.61 x 2 | one-off | 80,282 | 13 | centre of the half-round basin front, z = 0 at paving grade; opens towards -Y, mound on +Y |
 | ORRA-1653_SpringHigh_WaterSurface | companion | 2.4 x 2.4 x 1 | one-off | 4,500 | 0 | same origin as ORRA-1653_SpringHigh_ThreeSpouts |
@@ -90,13 +90,13 @@ z = 0 is the ground beside the water (harbour tiles: the still water itself). Me
 | ORRA-1655_MarshHigh_WaterSurface | companion | 4 x 3.95 x 0 | 4 x 0 x 0 | 12,780 | 0 | same origin as ORRA-1655_MarshHigh_DrownedReeds |
 | ORRA-1656_GravelHigh_ScouredLag | primary | 4 x 4 x 0.53 | 4 x 4 x 0 | 168,762 | 7 | centre of the 4 x 4 m tile, z = 0 = mean bed height; flow is +X |
 | ORRA-1656_GravelHigh_WaterSurface | companion | 4 x 4 x 0.08 | 4 x 4 x 0 | 20,000 | 0 | same origin as ORRA-1656_GravelHigh_ScouredLag |
-| ORRA-1657_CanalHigh_OverflowWeir | primary | 4 x 2.4 x 2.35 | 4 x 0 x 0 | 93,191 | 10 | start of the run at the coping face line (y = 0), z = 0 at the towpath; canal on -Y, land on +Y |
+| ORRA-1657_CanalHigh_OverflowWeir | primary | 4 x 2.4 x 2.35 | 4 x 0 x 0 | 93,929 | 10 | start of the run at the coping face line (y = 0), z = 0 at the towpath; canal on -Y, land on +Y |
 | ORRA-1657_CanalHigh_WaterSurface | companion | 4 x 3.2 x 0.05 | 4 x 0 x 0 | 4,420 | 0 | same origin as ORRA-1657_CanalHigh_OverflowWeir |
 | ORRA-1658_FallHigh_FullSpate | primary | 4.4 x 5.45 x 4.59 | one-off | 88,865 | 5 | stream inlet on the centre line, z = 0 at bank grade; flow is +X, fall at x about 1.12 |
 | ORRA-1658_FallHigh_WaterSheets | companion | 4.2 x 5.2 x 3.66 | one-off | 19,936 | 0 | same origin as ORRA-1658_FallHigh_FullSpate |
-| ORRA-1659_MillraceHigh_SpillGate | primary | 4 x 2.19 x 2.67 | 4 x 0 x 0 | 92,766 | 15 | upstream end on the channel centre line, z = 0 at the coping; flow is +X |
+| ORRA-1659_MillraceHigh_SpillGate | primary | 4 x 2.19 x 2.67 | 4 x 0 x 0 | 93,289 | 15 | upstream end on the channel centre line, z = 0 at the coping; flow is +X |
 | ORRA-1659_MillraceHigh_WaterSurface | companion | 4 x 1.8 x 0.37 | one-off | 5,156 | 0 | same origin as ORRA-1659_MillraceHigh_SpillGate |
-| ORRA-1660_WeirHigh_Drowned | primary | 4 x 4.8 x 1.63 | 4 x 0 x 0 | 85,864 | 6 | start of the crest line (x = 0, y = 0), z = 0 at bank grade; water flows towards -Y |
+| ORRA-1660_WeirHigh_Drowned | primary | 4 x 4.8 x 1.63 | 4 x 0 x 0 | 86,582 | 6 | start of the crest line (x = 0, y = 0), z = 0 at bank grade; water flows towards -Y |
 | ORRA-1660_WeirHigh_WaterSheet | companion | 4 x 4.8 x 0.79 | 4 x 0 x 0 | 12,384 | 0 | same origin as ORRA-1660_WeirHigh_Drowned |
 | ORRA-2141_StreamLow_GravelBars | primary | 4.03 x 3.24 x 0.8 | 4 x 0 x 0 | 52,926 | 30 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X |
 | ORRA-2141_StreamLow_WaterSurface | companion | 4 x 1.6 x 0.01 | 4 x 0 x 0 | 3,820 | 0 | same origin as ORRA-2141_StreamLow_GravelBars |
@@ -120,7 +120,7 @@ z = 0 is the ground beside the water (harbour tiles: the still water itself). Me
 | ORRA-2150_PathLow_WaterSurface | companion | 2.88 x 1.57 x 0 | one-off | 2,686 | 0 | same origin as ORRA-2150_PathLow_MudCracks |
 | ORRA-2151_PuddleLow_DryingRim | primary | 1.63 x 1.07 x 0 | one-off | 7,676 | 0 | middle of the puddle, z = 0 on the ground |
 | ORRA-2151_PuddleLow_MudPatch | companion | 3.02 x 2 x 0.16 | one-off | 28,023 | 0 | middle of the hollow, z = 0 on the ground; at most 5 cm high at the plates, the outer rim runs 1.5 cm into the ground |
-| ORRA-2152_ChuteLow_SiltSteps | primary | 4.03 x 1.6 x 1.18 | 4 x 0 x -0.8 | 54,514 | 3 | top of the run on the centre line, z = 0 at grade; water runs down +X |
+| ORRA-2152_ChuteLow_SiltSteps | primary | 4.03 x 1.6 x 1.18 | 4 x 0 x -0.8 | 54,724 | 3 | top of the run on the centre line, z = 0 at grade; water runs down +X |
 | ORRA-2152_ChuteLow_WaterSurface | companion | 4 x 0.13 x 0.8 | 4 x 0 x -0.8 | 384 | 0 | same origin as ORRA-2152_ChuteLow_SiltSteps |
 | ORRA-2153_SpringLow_DripBasin | primary | 4.82 x 3.61 x 2.01 | one-off | 89,523 | 13 | centre of the half-round basin front, z = 0 at paving grade; opens towards -Y, mound on +Y |
 | ORRA-2153_SpringLow_WaterSurface | companion | 2.42 x 1.26 x 0.22 | one-off | 13,020 | 0 | same origin as ORRA-2153_SpringLow_DripBasin |
@@ -130,14 +130,14 @@ z = 0 is the ground beside the water (harbour tiles: the still water itself). Me
 | ORRA-2155_MarshLow_WaterSurface | companion | 4 x 1.92 x 0 | 4 x 0 x 0 | 7,782 | 0 | same origin as ORRA-2155_MarshLow_MudFlat |
 | ORRA-2156_GravelLow_BraidedBars | primary | 4 x 4 x 0.47 | 4 x 4 x 0 | 108,857 | 24 | centre of the 4 x 4 m tile, z = 0 = mean bed height; flow is +X |
 | ORRA-2156_GravelLow_WaterSurface | companion | 4 x 4 x 0 | 4 x 4 x 0 | 33,104 | 0 | same origin as ORRA-2156_GravelLow_BraidedBars |
-| ORRA-2157_CanalLow_ExposedFooting | primary | 4 x 2.4 x 1.94 | 4 x 0 x 0 | 117,221 | 6 | start of the run at the coping face line (y = 0), z = 0 at the towpath; canal on -Y, land on +Y |
+| ORRA-2157_CanalLow_ExposedFooting | primary | 4 x 2.4 x 1.94 | 4 x 0 x 0 | 117,959 | 6 | start of the run at the coping face line (y = 0), z = 0 at the towpath; canal on -Y, land on +Y |
 | ORRA-2157_CanalLow_WaterSurface | companion | 4 x 2.02 x 0 | 4 x 0 x 0 | 3,694 | 0 | same origin as ORRA-2157_CanalLow_ExposedFooting |
-| ORRA-2158_FallLow_ThreadOnRock | primary | 4.3 x 5.2 x 4.62 | one-off | 104,188 | 5 | stream inlet on the centre line, z = 0 at bank grade; flow is +X, fall at x about 1.02 |
+| ORRA-2158_FallLow_ThreadOnRock | primary | 4.3 x 5.2 x 4.62 | one-off | 104,554 | 5 | stream inlet on the centre line, z = 0 at bank grade; flow is +X, fall at x about 1.02 |
 | ORRA-2158_FallLow_WaterThreads | companion | 3.68 x 5 x 3.58 | one-off | 13,950 | 0 | same origin as ORRA-2158_FallLow_ThreadOnRock |
-| ORRA-2159_MillraceLow_DryRepair | primary | 4 x 1.78 x 2.67 | 4 x 0 x 0 | 93,267 | 13 | upstream end on the channel centre line, z = 0 at the coping; flow is +X |
+| ORRA-2159_MillraceLow_DryRepair | primary | 4 x 1.78 x 2.67 | 4 x 0 x 0 | 93,767 | 13 | upstream end on the channel centre line, z = 0 at the coping; flow is +X |
 | ORRA-2159_MillraceLow_WaterSurface | companion | 3.99 x 0.9 x 0.53 | one-off | 6,920 | 0 | same origin as ORRA-2159_MillraceLow_DryRepair |
 | ORRA-2159_MillraceLow_GateLeaf | companion | 0.59 x 0.88 x 0.07 | one-off | 4,496 | 1 | middle of the underside; lies flat, z = 0 on the ground |
-| ORRA-2160_WeirLow_DryCrest | primary | 4 x 4.8 x 1.61 | 4 x 0 x 0 | 87,972 | 6 | start of the crest line (x = 0, y = 0), z = 0 at bank grade; water flows towards -Y |
+| ORRA-2160_WeirLow_DryCrest | primary | 4 x 4.8 x 1.61 | 4 x 0 x 0 | 88,690 | 6 | start of the crest line (x = 0, y = 0), z = 0 at bank grade; water flows towards -Y |
 | ORRA-2160_WeirLow_WaterSheet | companion | 4 x 4.8 x 0.92 | 4 x 0 x 0 | 24,794 | 0 | same origin as ORRA-2160_WeirLow_DryCrest |
 | ORRA-2641_StreamGreen_SedgeBanks | primary | 4.24 x 3.37 x 1.31 | 4 x 0 x 0 | 73,043 | 22 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X |
 | ORRA-2641_StreamGreen_WaterSurface | companion | 4 x 2.2 x 0.01 | 4 x 0 x 0 | 6,282 | 0 | same origin as ORRA-2641_StreamGreen_SedgeBanks |
@@ -160,7 +160,7 @@ z = 0 is the ground beside the water (harbour tiles: the still water itself). Me
 | ORRA-2650_PathGreen_WaterSurface | companion | 4 x 2.27 x 0 | 4 x 0 x 0 | 8,318 | 0 | same origin as ORRA-2650_PathGreen_RushMargins |
 | ORRA-2651_PuddleGreen_GrassEdge | primary | 1.81 x 1.18 x 0 | one-off | 7,196 | 0 | middle of the puddle, z = 0 on the ground |
 | ORRA-2651_PuddleGreen_TurfRing | companion | 3.66 x 2.38 x 0.39 | one-off | 27,390 | 0 | middle of the hollow, z = 0 on the ground; the turf rises 4 cm round the puddle and runs 1.5 cm into the ground at its outer edge |
-| ORRA-2652_ChuteGreen_RootLifted | primary | 4.06 x 1.95 x 1.33 | 4 x 0 x -0.8 | 76,888 | 3 | top of the run on the centre line, z = 0 at grade; water runs down +X |
+| ORRA-2652_ChuteGreen_RootLifted | primary | 4.06 x 1.95 x 1.33 | 4 x 0 x -0.8 | 77,105 | 3 | top of the run on the centre line, z = 0 at grade; water runs down +X |
 | ORRA-2652_ChuteGreen_WaterSurface | companion | 4 x 0.63 x 0.83 | 4 x 0 x -0.8 | 1,540 | 0 | same origin as ORRA-2652_ChuteGreen_RootLifted |
 | ORRA-2653_SpringGreen_MossGrotto | primary | 4.82 x 3.61 x 3.11 | one-off | 137,517 | 13 | centre of the half-round basin front, z = 0 at paving grade; opens towards -Y, mound on +Y |
 | ORRA-2653_SpringGreen_WaterSurface | companion | 2.4 x 2.3 x 0.47 | one-off | 4,876 | 0 | same origin as ORRA-2653_SpringGreen_MossGrotto |
@@ -170,11 +170,11 @@ z = 0 is the ground beside the water (harbour tiles: the still water itself). Me
 | ORRA-2655_MarshGreen_WaterSurface | companion | 4 x 2.58 x 0 | 4 x 0 x 0 | 11,074 | 0 | same origin as ORRA-2655_MarshGreen_SedgeCarr |
 | ORRA-2656_GravelGreen_WillowherbBar | primary | 4 x 4 x 1.19 | 4 x 4 x 0 | 135,896 | 8 | centre of the 4 x 4 m tile, z = 0 = mean bed height; flow is +X |
 | ORRA-2656_GravelGreen_WaterSurface | companion | 4 x 4 x 0.01 | 4 x 4 x 0 | 21,118 | 0 | same origin as ORRA-2656_GravelGreen_WillowherbBar |
-| ORRA-2657_CanalGreen_TurfBank | primary | 4 x 2.47 x 3.34 | 4 x 0 x 0 | 91,808 | 8 | start of the run at the coping face line (y = 0), z = 0 at the towpath; canal on -Y, land on +Y |
+| ORRA-2657_CanalGreen_TurfBank | primary | 4 x 2.47 x 3.34 | 4 x 0 x 0 | 92,546 | 8 | start of the run at the coping face line (y = 0), z = 0 at the towpath; canal on -Y, land on +Y |
 | ORRA-2657_CanalGreen_WaterSurface | companion | 4 x 2.27 x 0 | 4 x 0 x 0 | 4,716 | 0 | same origin as ORRA-2657_CanalGreen_TurfBank |
-| ORRA-2658_FallGreen_FernCliff | primary | 4.88 x 5.2 x 6.55 | one-off | 147,195 | 5 | stream inlet on the centre line, z = 0 at bank grade; flow is +X, fall at x about 1.05 |
+| ORRA-2658_FallGreen_FernCliff | primary | 4.88 x 5.2 x 6.55 | one-off | 147,578 | 5 | stream inlet on the centre line, z = 0 at bank grade; flow is +X, fall at x about 1.05 |
 | ORRA-2658_FallGreen_WaterSheets | companion | 4.2 x 5.2 x 3.52 | one-off | 19,854 | 0 | same origin as ORRA-2658_FallGreen_FernCliff |
-| ORRA-2659_MillraceGreen_Abandoned | primary | 4.03 x 2.44 x 2.71 | 4 x 0 x 0 | 109,792 | 13 | upstream end on the channel centre line, z = 0 at the coping; flow is +X |
+| ORRA-2659_MillraceGreen_Abandoned | primary | 4.03 x 2.44 x 2.71 | 4 x 0 x 0 | 110,292 | 13 | upstream end on the channel centre line, z = 0 at the coping; flow is +X |
 | ORRA-2659_MillraceGreen_WaterSurface | companion | 4 x 0.9 x 0.15 | one-off | 5,830 | 0 | same origin as ORRA-2659_MillraceGreen_Abandoned |
 | ORRA-2660_WeirGreen_BreachedMossy | primary | 4.45 x 4.8 x 2.05 | 4 x 0 x 0 | 137,058 | 8 | start of the crest line (x = 0, y = 0), z = 0 at bank grade; water flows towards -Y |
 | ORRA-2660_WeirGreen_WaterSheet | companion | 4 x 4.8 x 0.86 | 4 x 0 x 0 | 19,788 | 0 | same origin as ORRA-2660_WeirGreen_BreachedMossy |

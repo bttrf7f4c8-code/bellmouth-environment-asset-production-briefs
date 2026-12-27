@@ -26,7 +26,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0150_FloodedPath | PASS | 46666 | 1 | 4.00 x 4.00 x 0.33 |  |
 | ORRA-0150_FloodedPath_WaterSurface | WARN | 4920 | 0 | 4.00 x 2.39 x 0.00 | WARN `pivot`: origin is 0.044 m outside the bounds |
 | ORRA-0151_PuddleRipplePlane | PASS | 9520 | 0 | 2.50 x 1.47 x 0.01 |  |
-| ORRA-0152_RunoffChute | PASS | 43320 | 3 | 4.00 x 1.60 x 1.19 |  |
+| ORRA-0152_RunoffChute | PASS | 43535 | 3 | 4.00 x 1.60 x 1.19 |  |
 | ORRA-0152_RunoffChute_WaterSurface | WARN | 1320 | 0 | 4.00 x 0.64 x 0.80 | WARN `pivot`: origin is 0.070 m outside the bounds |
 | ORRA-0153_SpringSurround | PASS | 82481 | 13 | 4.82 x 3.61 x 1.99 |  |
 | ORRA-0153_SpringSurround_WaterSurface | PASS | 2268 | 0 | 2.40 x 2.80 x 0.56 |  |
@@ -35,13 +35,13 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0155_ReedMarshEdge | PASS | 57510 | 3 | 4.00 x 4.10 x 2.07 |  |
 | ORRA-0155_ReedMarsh_WaterSurface | WARN | 8198 | 0 | 4.00 x 2.65 x 0.00 | WARN `pivot`: origin is 0.159 m outside the bounds |
 | ORRA-0156_StreamGravelBed | WARN | 150806 | 1 | 4.00 x 4.00 x 0.28 | WARN `seam_y`: all 188 open seam vertices lie within 1 mm of the opposite edge; 10 of 1107 capped seam vertices are more than 1 mm from the opposite edge (worst 4.9 mm): ends are closed, so a visible step, not a hole |
-| ORRA-0157_CanalEdge | PASS | 75787 | 4 | 4.00 x 2.40 x 1.93 |  |
+| ORRA-0157_CanalEdge | PASS | 76525 | 4 | 4.00 x 2.40 x 1.93 |  |
 | ORRA-0157_CanalEdge_WaterSurface | WARN | 4096 | 0 | 4.00 x 2.02 x 0.01 | WARN `pivot`: origin is 0.497 m outside the bounds |
 | ORRA-0158_WaterfallSpill | WARN | 13076 | 0 | 4.20 x 4.20 x 3.57 | WARN `pivot`: origin is 0.177 m outside the bounds |
 | ORRA-0158_CliffRock | PASS | 104093 | 4 | 4.20 x 5.20 x 4.51 |  |
-| ORRA-0159_MillraceSection | PASS | 88660 | 11 | 4.00 x 1.68 x 2.67 |  |
+| ORRA-0159_MillraceSection | PASS | 89160 | 11 | 4.00 x 1.68 x 2.67 |  |
 | ORRA-0159_Millrace_WaterSurface | WARN | 2560 | 0 | 4.00 x 0.91 x 0.46 | WARN `pivot`: origin is 0.198 m outside the bounds |
-| ORRA-0160_WeirCrest | WARN | 105132 | 6 | 4.00 x 4.80 x 1.33 | WARN `pivot`: origin is 0.272 m outside the bounds |
+| ORRA-0160_WeirCrest | WARN | 106008 | 6 | 4.00 x 4.80 x 1.33 | WARN `pivot`: origin is 0.272 m outside the bounds<br>WARN `loose_geometry`: 8 loose vertices, 0 loose edges |
 | ORRA-0160_WeirCrest_WaterSurface | WARN | 9504 | 0 | 4.00 x 4.80 x 0.95 | WARN `pivot`: origin is 0.178 m outside the bounds |
 
 ## Batch-level
