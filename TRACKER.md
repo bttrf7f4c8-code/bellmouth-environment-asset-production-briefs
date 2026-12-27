@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-27 10:29 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-27 11:06 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 2760 |
-| Validated (file checks passed) | 2640 |
-| Uploaded (content verified on GitHub) | 2640 |
-| Remaining (not started) | 240 |
+| Completed (files exist) | 2820 |
+| Validated (file checks passed) | 2700 |
+| Uploaded (content verified on GitHub) | 2700 |
+| Remaining (not started) | 180 |
 | Total | 3000 |
 
 Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.
@@ -80,6 +80,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_060 | ORRA-1701 to ORRA-2720 (60) | [commit bfd202d](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/bfd202d7e29f01c91e904d2587c1dee2d50f353c/Batch_060) | 277 MB | 2026-12-27 10:02 |
 | Batch_061 | ORRA-1841 to ORRA-2860 (60) | [commit 0632238](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0632238d86f1d915b451227e124ac3590d74fbad/Batch_061) | 236 MB | 2026-12-27 10:09 |
 | Batch_062 | ORRA-1861 to ORRA-2880 (60) | [commit fca1255](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/fca125583361560dfbf87500fe1a83852d524af5/Batch_062) | 303 MB | 2026-12-27 10:28 |
+| Batch_063 | ORRA-1881 to ORRA-2900 (60) | [commit f26a207](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/f26a207ffb6b32bbf9c1a37dc9eea32896eb9220/Batch_063) | 247 MB | 2026-12-27 11:05 |
 
 ## By category
 
@@ -104,11 +105,11 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Workshop and trades | 120 | 120 | 120 | 120 | 0 |
 | Education, medicine and community | 120 | 120 | 120 | 120 | 0 |
 | Markets and food supplies | 120 | 120 | 120 | 120 | 0 |
-| Containers, resources and inventory props | 120 | 120 | 60 | 60 | 0 |
+| Containers, resources and inventory props | 120 | 120 | 120 | 120 | 0 |
 | Vehicles and travel scenery | 120 | 60 | 60 | 60 | 60 |
 | Local wildlife and environmental life | 120 | 60 | 60 | 60 | 60 |
 | Lore, ruins and old infrastructure | 120 | 60 | 60 | 60 | 60 |
-| Tileable visual surfaces and decals | 120 | 60 | 60 | 60 | 60 |
+| Tileable visual surfaces and decals | 120 | 120 | 60 | 60 | 0 |
 | Wayfinding and civic identity | 120 | 120 | 60 | 60 | 0 |
 
 ## Checkpoint
