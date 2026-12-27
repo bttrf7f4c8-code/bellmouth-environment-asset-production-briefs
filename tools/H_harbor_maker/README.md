@@ -45,6 +45,7 @@ It uses `tools/placement` (places, joints, plan, hull and walk test, pictures).
 | triangles (LOD0) | 4.7 million | 6.7 million | 6.9 million |
 | joints at connection points, widest gap | 48, 8 mm | 40, 8 mm | 72, 8 mm |
 | collision hulls / pairs that stand in each other | 851 / 0 | 1121 / 0 | 1341 / 0 |
+| pairs that overlap on purpose (foundations in paving, wall corners, rings in walls, posts in kerbs) | 26 | 53 | 46 |
 | places reached on foot | 20 of 20 | 14 of 14 | 22 of 22 |
 | narrowest clear way along a quay | 1.93 m | 6.33 m | 2.58 m |
 | boats at low water | 1 of 5 float, at least 0.65 m under the keel; these take the ground: skiff at the pier, rowing boat 1, rowing boat 2, skiff at the steps | 4 of 4 float, at least 0.51 m under the keel | 7 of 7 float, at least 0.45 m under the keel |

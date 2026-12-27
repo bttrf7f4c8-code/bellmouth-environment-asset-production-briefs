@@ -39,8 +39,10 @@ def flood(V, F, r, h, ground, step=.45, pad=1.2, limit=400000, start=None):
         return cache[k]
     i0, i1, j0, j1 = int(np.floor((lo[0] - pad) / G)), int(np.ceil((hi[0] + pad) / G)), int(np.floor((lo[1] - pad) / G)), int(np.ceil((hi[1] + pad) / G)); seen, blocked = {}, collections.Counter(); Q = [(i, j, ground) for i in range(i0, i1 + 1) for j in (j0, j1)] + [(i, j, ground) for j in range(j0, j1 + 1) for i in (i0, i1)]
     if start: Q = [(int(round(p[0] / G)), int(round(p[1] / G)), p[2]) for p in start]      # sunk pieces: no ground plane, the body starts on the piece itself
+    Q = collections.deque(Q)
     while Q and len(seen) < limit:
-        i, j, z = Q.pop(); k = (i, j, round(z / .3))
+        i, j, z = Q.popleft();        # nearest places first, so that a stop at the limit cuts off only the far ones
+        k = (i, j, round(z / .3))
         if k in seen: continue
         seen[k] = z
         for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):

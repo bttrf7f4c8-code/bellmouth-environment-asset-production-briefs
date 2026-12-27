@@ -70,11 +70,12 @@ def main():
         if GV: V.append(np.array(GV)); F += [tuple(i + n for i in f) for f in GF]
         WALK.G = W.get("cell", WALK.G); way, _, _ = WALK.flood(np.vstack(V), F, .36, 1.92, -1e9, limit=1500000, start=W["start"]); res = []
         for q in W["reach"]: d = way - np.array(q["at"]); near = (np.hypot(d[:, 0], d[:, 1]) < .45) & (abs(d[:, 2]) < .5); res.append(dict(name=q["name"], at=q["at"], reached=bool(near.any())))
-        out["walk"] = dict(cells=len(way), reach=res)
+        out["walk"] = dict(cells=len(way), stopped_at_limit=len(way) >= 1500000, reach=res)
     out["passed"] = not hits and all(q["reached"] for q in (out["walk"] or {}).get("reach", [])); json.dump(out, open(os.path.join(a.folder, "layout_check.json"), "w"), indent=1)
     print("%s: %d pieces, %d hulls, %d pairs stand in each other (%d more overlap on purpose)%s" % (D["name"], len(R), out["hulls"], len(hits), len(meant), "" if not out["walk"] else ", %d of %d places reached on foot" % (sum(q["reached"] for q in res), len(res)))); [print("  ", h["a"], h["a_name"], "/", h["b"], h["b_name"], h["depth_m"], "m at", h["at_m"]) for h in sorted(hits, key=lambda h: -h["depth_m"])[:40]]
     if a.strict: [print("   on purpose:", h["a"], h["a_name"], "/", h["b"], h["b_name"], h["depth_m"], "m at", h["at_m"]) for h in sorted(meant, key=lambda h: -h["depth_m"])]
     if out["walk"]: [print("   not reached:", q["name"], q["at"]) for q in res if not q["reached"]]
+    if out["walk"] and out["walk"]["stopped_at_limit"] and any(not q["reached"] for q in res): print("   the search stopped at its limit of 1,500,000 cells: \"not reached\" proves nothing here. Set a larger \"cell\" in \"walk\" or a start closer by.")
     sys.exit(0 if out["passed"] else 1)
 
 
