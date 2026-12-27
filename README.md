@@ -90,6 +90,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_070` | Landmarks of the concept pictures: clock tower with two horns and bell, iron arch bridge with stone towers, glass shipyard hall, airfield with hangar, 25 meshes | companion pieces of ORRA-1094, 1116, 1246, 1280, 1412 (no new catalogue rows) |
 | `Batch_071` | Ship, shipyard and aeroplane of the concept pictures: cargo steamer with lifeboat, timber hull on the stocks, steam box, scaffolding, high-wing aeroplane with folding wings and cockpit front, 16 meshes | companion pieces of ORRA-1090, 1405, 1412 (no new catalogue rows) |
 | `Batch_072` | Street and shore pieces of the concept pictures: tram overhead line, bicycles, salt works, iron conservatory, bracket clock, long timber footbridge, headland bell, 37 meshes | companion pieces of ORRA-1096, 1115, 1150, 1152, 1216, 1239, 1280, 1401, 1404, 1413, 1414 (no new catalogue rows) |
+| `Batch_073` | Water works of the concept pictures: stone sea base, outfall pipes and boiler stack for the pump hall, 48 m suspension bridge with the water main, platform at the spring, 23 meshes | companion pieces of ORRA-1117, 1153, 1260 (no new catalogue rows) |
 
 ## Where to start
 
