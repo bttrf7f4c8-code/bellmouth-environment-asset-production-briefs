@@ -1,12 +1,12 @@
 # Production tracker
 
-Updated 2026-12-27 08:36 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-27 08:52 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
 | Completed (files exist) | 2640 |
-| Validated (file checks passed) | 2400 |
-| Uploaded (content verified on GitHub) | 2400 |
+| Validated (file checks passed) | 2460 |
+| Uploaded (content verified on GitHub) | 2460 |
 | Remaining (not started) | 360 |
 | Total | 3000 |
 
@@ -76,6 +76,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_056 | ORRA-1761 to ORRA-2780 (60) | [commit a3a6e54](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/a3a6e54289cc07135b5b02e2b4a64fc242941075/Batch_056) | 193 MB | 2026-12-27 05:54 |
 | Batch_057 | ORRA-1781 to ORRA-2800 (60) | [commit 1a9ce10](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1a9ce1084188af51731a0af4af14386f8a995091/Batch_057) | 212 MB | 2026-12-27 07:05 |
 | Batch_058 | ORRA-1801 to ORRA-2820 (60) | [commit 55ccf50](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/55ccf50929ce6eb87c7e4138a39aab8d5a4c3aed/Batch_058) | 292 MB | 2026-12-27 07:48 |
+| Batch_059 | ORRA-1821 to ORRA-2840 (60) | [commit ade2e77](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/ade2e7763c7be71394abceb22b4bee4b8c46d103/Batch_059) | 260 MB | 2026-12-27 08:51 |
 
 ## By category
 
@@ -97,7 +98,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Lighting and street furniture | 120 | 120 | 120 | 120 | 0 |
 | Kitchen, bakery and dining | 120 | 120 | 120 | 120 | 0 |
 | Homes, textiles and interiors | 120 | 120 | 120 | 120 | 0 |
-| Workshop and trades | 120 | 120 | 60 | 60 | 0 |
+| Workshop and trades | 120 | 120 | 120 | 120 | 0 |
 | Education, medicine and community | 120 | 120 | 60 | 60 | 0 |
 | Markets and food supplies | 120 | 120 | 60 | 60 | 0 |
 | Containers, resources and inventory props | 120 | 60 | 60 | 60 | 60 |
