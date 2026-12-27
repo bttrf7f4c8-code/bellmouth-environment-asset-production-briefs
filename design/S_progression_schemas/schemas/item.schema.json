@@ -1,0 +1,89 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "orra-design/item/0.1",
+ "title": "Something made, worn, used or placed",
+ "description": "Design draft. No game code reads this.",
+ "type": "object",
+ "required": [
+  "id",
+  "name",
+  "slot",
+  "stack",
+  "durability"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^item\\.[a-z][a-z0-9_]*$"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "slot": {
+   "type": "string",
+   "enum": [
+    "tool",
+    "supply",
+    "part",
+    "clothing",
+    "furnishing",
+    "building_piece",
+    "keepsake"
+   ]
+  },
+  "stack": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 200
+  },
+  "durability": {
+   "type": "string",
+   "enum": [
+    "does_not_wear",
+    "wears_and_can_be_mended",
+    "used_up"
+   ]
+  },
+  "mends_with": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "amount"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^(mat|item)\\.[a-z][a-z0-9_]*$"
+     },
+     "amount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+     }
+    }
+   },
+   "minItems": 0
+  },
+  "bound": {
+   "type": "boolean",
+   "description": "true: cannot be given away or lost"
+  },
+  "assets": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^ORRA-[0-9]{4}$"
+   },
+   "description": "catalogue rows that can show it"
+  },
+  "note": {
+   "type": "string",
+   "description": "free remark for designers, never shown to players"
+  }
+ }
+}

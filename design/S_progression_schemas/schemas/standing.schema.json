@@ -1,0 +1,89 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "orra-design/standing/0.1",
+ "title": "How a local institution sees a player",
+ "description": "Design draft. No game code reads this.",
+ "type": "object",
+ "required": [
+  "id",
+  "name",
+  "cares_about",
+  "steps"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^inst\\.[a-z][a-z0-9_]*$"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "cares_about": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "minItems": 2
+  },
+  "disagrees_with": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "about"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^inst\\.[a-z][a-z0-9_]*$"
+     },
+     "about": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "minItems": 0
+  },
+  "steps": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "at",
+     "name",
+     "opens"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "at": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "opens": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "minItems": 3
+  },
+  "can_fall": {
+   "type": "boolean"
+  },
+  "note": {
+   "type": "string",
+   "description": "free remark for designers, never shown to players"
+  }
+ }
+}

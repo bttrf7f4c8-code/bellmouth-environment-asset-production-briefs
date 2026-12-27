@@ -1,0 +1,110 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "orra-design/blueprint/0.1",
+ "title": "How something is made",
+ "description": "Design draft. No game code reads this.",
+ "type": "object",
+ "required": [
+  "id",
+  "makes",
+  "needs",
+  "station",
+  "skill",
+  "level",
+  "learned_from"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^plan\\.[a-z][a-z0-9_]*$"
+  },
+  "makes": {
+   "type": "object",
+   "required": [
+    "id",
+    "amount"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^(mat|item)\\.[a-z][a-z0-9_]*$"
+    },
+    "amount": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9999
+    }
+   }
+  },
+  "needs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "amount"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^(mat|item)\\.[a-z][a-z0-9_]*$"
+     },
+     "amount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "station": {
+   "type": "string",
+   "enum": [
+    "hand",
+    "workbench",
+    "forge",
+    "kiln",
+    "loom",
+    "kitchen",
+    "sail_loft",
+    "boatyard"
+   ]
+  },
+  "skill": {
+   "type": "string",
+   "enum": [
+    "none",
+    "timber",
+    "stone",
+    "metal",
+    "cloth",
+    "food",
+    "water",
+    "survey"
+   ]
+  },
+  "level": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 10
+  },
+  "learned_from": {
+   "type": "string",
+   "enum": [
+    "known_from_start",
+    "teacher",
+    "found_page",
+    "contract",
+    "settlement"
+   ]
+  },
+  "note": {
+   "type": "string",
+   "description": "free remark for designers, never shown to players"
+  }
+ }
+}

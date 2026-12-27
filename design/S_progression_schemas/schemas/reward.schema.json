@@ -1,0 +1,95 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "orra-design/reward/0.1",
+ "title": "A bundle that can be given",
+ "description": "Design draft. No game code reads this.",
+ "type": "object",
+ "required": [
+  "id",
+  "category"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^rew\\.[a-z][a-z0-9_]*$"
+  },
+  "category": {
+   "type": "string",
+   "enum": [
+    "materials",
+    "tool",
+    "standing",
+    "blueprint",
+    "settlement",
+    "appearance",
+    "knowledge"
+   ]
+  },
+  "gives": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "amount"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^(mat|item)\\.[a-z][a-z0-9_]*$"
+     },
+     "amount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+     }
+    }
+   },
+   "minItems": 0
+  },
+  "standing": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "amount"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^inst\\.[a-z][a-z0-9_]*$"
+     },
+     "amount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+     }
+    }
+   },
+   "minItems": 0
+  },
+  "blueprint": {
+   "type": "string",
+   "pattern": "^plan\\.[a-z][a-z0-9_]*$"
+  },
+  "text": {
+   "type": "string",
+   "minLength": 1
+  },
+  "random": {
+   "type": "boolean",
+   "enum": [
+    false
+   ],
+   "description": "on purpose: the player always sees beforehand what the work pays"
+  },
+  "note": {
+   "type": "string",
+   "description": "free remark for designers, never shown to players"
+  }
+ }
+}

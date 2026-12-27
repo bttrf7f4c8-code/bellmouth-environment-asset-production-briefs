@@ -1,0 +1,117 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "orra-design/settlement_upgrade/0.1",
+ "title": "A shared step of a player settlement",
+ "description": "Design draft. No game code reads this.",
+ "type": "object",
+ "required": [
+  "id",
+  "name",
+  "step",
+  "needs",
+  "after",
+  "gives",
+  "plots"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^up\\.[a-z][a-z0-9_]*$"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "step": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 5
+  },
+  "needs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "amount"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^(mat|item)\\.[a-z][a-z0-9_]*$"
+     },
+     "amount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "after": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^up\\.[a-z][a-z0-9_]*$"
+   },
+   "minItems": 0
+  },
+  "gives": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "kind",
+     "value"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "station",
+       "storage",
+       "water",
+       "shelter",
+       "plot",
+       "notice_board",
+       "light"
+      ]
+     },
+     "value": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "plots": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 20
+  },
+  "upkeep": {
+   "type": "string",
+   "enum": [
+    "none"
+   ],
+   "description": "on purpose: nothing decays while the players are away"
+  },
+  "assets": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^ORRA-[0-9]{4}$"
+   },
+   "description": "catalogue rows that can show it"
+  },
+  "note": {
+   "type": "string",
+   "description": "free remark for designers, never shown to players"
+  }
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "orra-design/contract/0.1",
+ "title": "Repeatable work",
+ "description": "Design draft. No game code reads this.",
+ "type": "object",
+ "required": [
+  "id",
+  "title",
+  "giver",
+  "kind",
+  "players",
+  "minutes",
+  "repeat",
+  "goals",
+  "rewards"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^job\\.[a-z][a-z0-9_]*$"
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1
+  },
+  "giver": {
+   "type": "string",
+   "pattern": "^inst\\.[a-z][a-z0-9_]*$"
+  },
+  "kind": {
+   "type": "string",
+   "enum": [
+    "deliver",
+    "gather",
+    "repair",
+    "survey",
+    "rescue",
+    "escort",
+    "build",
+    "tend"
+   ]
+  },
+  "players": {
+   "type": "object",
+   "required": [
+    "min",
+    "max"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "min": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1
+    },
+    "max": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 8
+    }
+   }
+  },
+  "minutes": {
+   "type": "object",
+   "required": [
+    "low",
+    "high"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "low": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 240
+    },
+    "high": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 240
+    }
+   }
+  },
+  "repeat": {
+   "type": "string",
+   "enum": [
+    "each_shift",
+    "each_week",
+    "when_needed"
+   ]
+  },
+  "goals": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "text",
+     "count"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+     },
+     "target": {
+      "type": "string",
+      "pattern": "^(mat|item|place)\\.[a-z][a-z0-9_]*$"
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "choices": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "text",
+     "pleases"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "pleases": {
+      "type": "string",
+      "pattern": "^inst\\.[a-z][a-z0-9_]*$"
+     },
+     "displeases": {
+      "type": "string",
+      "pattern": "^inst\\.[a-z][a-z0-9_]*$"
+     }
+    }
+   },
+   "minItems": 0
+  },
+  "rewards": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^rew\\.[a-z][a-z0-9_]*$"
+   },
+   "minItems": 1
+  },
+  "lore": {
+   "type": "string",
+   "enum": [
+    "none",
+    "local_colour",
+    "needs_lore_review"
+   ]
+  },
+  "note": {
+   "type": "string",
+   "description": "free remark for designers, never shown to players"
+  }
+ }
+}

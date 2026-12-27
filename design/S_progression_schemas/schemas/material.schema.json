@@ -1,0 +1,95 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "orra-design/material/0.1",
+ "title": "Something gathered in the world",
+ "description": "Design draft. No game code reads this.",
+ "type": "object",
+ "required": [
+  "id",
+  "name",
+  "kind",
+  "found_in",
+  "gather",
+  "tool",
+  "renews"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^mat\\.[a-z][a-z0-9_]*$"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "kind": {
+   "type": "string",
+   "enum": [
+    "wood",
+    "stone",
+    "metal",
+    "fibre",
+    "clay",
+    "food",
+    "salt",
+    "water",
+    "glass",
+    "salvage"
+   ]
+  },
+  "found_in": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z_]+$"
+   },
+   "minItems": 1
+  },
+  "gather": {
+   "type": "string",
+   "enum": [
+    "pick",
+    "cut",
+    "dig",
+    "draw",
+    "rake",
+    "salvage",
+    "catch",
+    "trade"
+   ]
+  },
+  "tool": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "item id of the tool that is needed, or null"
+  },
+  "renews": {
+   "type": "string",
+   "enum": [
+    "regrows",
+    "tide",
+    "weather",
+    "never"
+   ]
+  },
+  "shared": {
+   "type": "boolean",
+   "description": "true: every player finds their own; false: the source is the same for all"
+  },
+  "assets": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^ORRA-[0-9]{4}$"
+   },
+   "description": "catalogue rows that can show it"
+  },
+  "note": {
+   "type": "string",
+   "description": "free remark for designers, never shown to players"
+  }
+ }
+}
