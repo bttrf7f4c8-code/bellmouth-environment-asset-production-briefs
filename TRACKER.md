@@ -1,12 +1,12 @@
 # Production tracker
 
-Updated 2026-12-27 10:10 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-27 10:29 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
 | Completed (files exist) | 2760 |
-| Validated (file checks passed) | 2580 |
-| Uploaded (content verified on GitHub) | 2580 |
+| Validated (file checks passed) | 2640 |
+| Uploaded (content verified on GitHub) | 2640 |
 | Remaining (not started) | 240 |
 | Total | 3000 |
 
@@ -79,6 +79,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_059 | ORRA-1821 to ORRA-2840 (60) | [commit ade2e77](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/ade2e7763c7be71394abceb22b4bee4b8c46d103/Batch_059) | 260 MB | 2026-12-27 08:51 |
 | Batch_060 | ORRA-1701 to ORRA-2720 (60) | [commit bfd202d](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/bfd202d7e29f01c91e904d2587c1dee2d50f353c/Batch_060) | 277 MB | 2026-12-27 10:02 |
 | Batch_061 | ORRA-1841 to ORRA-2860 (60) | [commit 0632238](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0632238d86f1d915b451227e124ac3590d74fbad/Batch_061) | 236 MB | 2026-12-27 10:09 |
+| Batch_062 | ORRA-1861 to ORRA-2880 (60) | [commit fca1255](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/fca125583361560dfbf87500fe1a83852d524af5/Batch_062) | 303 MB | 2026-12-27 10:28 |
 
 ## By category
 
@@ -102,7 +103,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Homes, textiles and interiors | 120 | 120 | 120 | 120 | 0 |
 | Workshop and trades | 120 | 120 | 120 | 120 | 0 |
 | Education, medicine and community | 120 | 120 | 120 | 120 | 0 |
-| Markets and food supplies | 120 | 120 | 60 | 60 | 0 |
+| Markets and food supplies | 120 | 120 | 120 | 120 | 0 |
 | Containers, resources and inventory props | 120 | 120 | 60 | 60 | 0 |
 | Vehicles and travel scenery | 120 | 60 | 60 | 60 | 60 |
 | Local wildlife and environmental life | 120 | 60 | 60 | 60 | 60 |
