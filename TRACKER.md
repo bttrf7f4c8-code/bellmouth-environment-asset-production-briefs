@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-27 02:21 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-27 03:24 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 1980 |
-| Validated (file checks passed) | 1748 |
+| Completed (files exist) | 2040 |
+| Validated (file checks passed) | 1798 |
 | Uploaded (content verified on GitHub) | 1753 |
-| Remaining (not started) | 1020 |
+| Remaining (not started) | 960 |
 | Total | 3000 |
 
 Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.
@@ -70,10 +70,10 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 
 | Category | Rows | Completed | Validated | Uploaded | Remaining |
 |---|---:|---:|---:|---:|---:|
-| Modular town architecture | 120 | 120 | 118 | 120 | 0 |
+| Modular town architecture | 120 | 120 | 120 | 120 | 0 |
 | Roofs, galleries and structure | 120 | 120 | 60 | 60 | 0 |
 | Doors, windows and glazing | 120 | 120 | 120 | 120 | 0 |
-| Commerce and facade detail | 120 | 120 | 60 | 60 | 0 |
+| Commerce and facade detail | 120 | 120 | 120 | 60 | 0 |
 | Harbor and coastal structures | 120 | 120 | 120 | 120 | 0 |
 | Roads, pathways and circulation | 120 | 120 | 73 | 73 | 0 |
 | Terrain and geological formations | 120 | 120 | 120 | 120 | 0 |
@@ -82,13 +82,13 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Understory and ground cover | 120 | 60 | 60 | 60 | 60 |
 | Farms, orchards and gardens | 120 | 60 | 60 | 60 | 60 |
 | Player settlement construction kit | 120 | 60 | 60 | 60 | 60 |
-| Water, energy and town utilities | 120 | 60 | 60 | 60 | 60 |
+| Water, energy and town utilities | 120 | 120 | 60 | 60 | 0 |
 | Lighting and street furniture | 120 | 60 | 60 | 60 | 60 |
 | Kitchen, bakery and dining | 120 | 60 | 57 | 60 | 60 |
 | Homes, textiles and interiors | 120 | 60 | 60 | 60 | 60 |
 | Workshop and trades | 120 | 60 | 60 | 60 | 60 |
 | Education, medicine and community | 120 | 60 | 60 | 60 | 60 |
-| Markets and food supplies | 120 | 60 | 60 | 60 | 60 |
+| Markets and food supplies | 120 | 60 | 48 | 60 | 60 |
 | Containers, resources and inventory props | 120 | 60 | 60 | 60 | 60 |
 | Vehicles and travel scenery | 120 | 60 | 60 | 60 | 60 |
 | Local wildlife and environmental life | 120 | 60 | 60 | 60 | 60 |
