@@ -63,6 +63,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_043` | Wayfinding and civic identity: footpath and large versions | ORRA-0981 to 1000, 1481 to 1500 |
 | `Batch_044` | Town architecture: quayside, hillside and repaired versions, 62 meshes | ORRA-1501 to 1520, ORRA-2001 to 2020, ORRA-2501 to 2520 |
 | `Batch_047` | Doors, windows and gates: courtyard, coast-facing and repaired versions, 119 meshes | ORRA-1541 to 1560, ORRA-2041 to 2060, ORRA-2541 to 2560 |
+| `Batch_050` | Terrain: wet, sun-dried and broken-off forms | ORRA-1621 to 1640, 2121 to 2140, 2621 to 2640 |
 
 ## Where to start
 
