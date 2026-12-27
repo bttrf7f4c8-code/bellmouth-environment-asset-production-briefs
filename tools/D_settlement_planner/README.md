@@ -7,6 +7,8 @@ Reads geography and wishes, and lays out a quarter: building plots, courtyards, 
     python tools/placement/layout_view.py my_plan         # pictures (needs bpy)
     python tools/D_settlement_planner/test_settlement_planner.py
 
+`examples/` holds the two finished quarters `river_quarter` and `hill_hamlet` with all files, the result of the hull and walking check, and pictures.
+
 The planner itself is plain Python 3 and takes a few seconds. The same spec and seed always give the same plan. It writes files only; it never opens an Unreal project or a map.
 
 ## What it writes

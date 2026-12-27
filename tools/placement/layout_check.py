@@ -3,7 +3,7 @@
 
 1. Do hulls of two pieces stand in each other by more than --tol metres? Pairs that were joined or allowed on purpose are left out (layout.json, "may_touch").
 2. Can a player-sized body (radius 0.36 m, height 1.92 m, step 0.45 m, as in tool Q) walk from "walk": {"start": [[x, y, z], ...]} to every {"reach": [{"name": ..., "at": [x, y, z]}]}? "cell": 0.25 in "walk" makes the search coarser and faster for large open ground.
-   Stand-in ground comes from "view": {"ground": [{"points": [[x, y], ...], "z": 0}]} or, if it is uneven, from "ground_file".
+   Stand-in ground comes from "view": {"ground": [{"points": [[x, y], ...], "z": 0}]} or, if it is uneven, from "ground_file"; "walk": false keeps a wide polygon out of the walk. Generated pieces without hulls (land) are walked on as they are.
 Writes layout_check.json. Needs Blender's Python module (bpy). This is not a test in Unreal."""
 import argparse, json, os, sys
 import bpy, numpy as np
@@ -20,6 +20,14 @@ def hulls(path):
     return H
 
 
+def surface(path):
+    """Triangles of a generated piece without hulls (land), water left out: it is walked on as it is."""
+    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=path); V, F, n = [], [], 0
+    for o in bpy.data.objects:
+        if o.type == "MESH" and not o.name.startswith("UCX"): M = np.array(o.matrix_world); wet = [bool(m) and "Water" in m.name for m in o.data.materials]; V.append(np.array([v.co[:] for v in o.data.vertices]) @ M[:3, :3].T + M[:3, 3]); F += [tuple(i + n for i in p.vertices) for p in o.data.polygons if not (wet and wet[p.material_index])]; n += len(V[-1])
+    return (np.vstack(V), F) if F else None
+
+
 def normals(V, F):
     N = np.array([np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]]) for f in F]); l = np.linalg.norm(N, axis=1); N = N[l > 1e-12] / l[l > 1e-12, None]; return np.unique(np.round(N * np.sign(N[np.arange(len(N)), abs(N).argmax(1)])[:, None], 4), axis=0)
 
@@ -31,7 +39,10 @@ def depth(A, B):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("folder"); p.add_argument("--tol", type=float, default=.04); p.add_argument("--no-walk", action="store_true"); a = p.parse_args(); D = json.load(open(os.path.join(a.folder, "layout.json"), encoding="utf-8")); R = D["placements"]; free = {tuple(x) for x in D.get("may_touch", [])}; lib = {}
-    for n, b in sorted({(r["asset"], r["batch"]) for r in R}): lib[n] = hulls(os.path.join(a.folder, "generated", n + ".fbx") if b == "generated" else os.path.join(ROOT, b, "meshes", n + ".fbx"))
+    own = {}
+    for n, b in sorted({(r["asset"], r["batch"]) for r in R}):
+        f = os.path.join(a.folder, "generated", n + ".fbx") if b == "generated" else os.path.join(ROOT, b, "meshes", n + ".fbx"); lib[n] = hulls(f)
+        if b == "generated" and not lib[n]: own[n] = surface(f)
     S = []
     for r in R:
         M = np.array(O.matrix(r["yaw_deg"], r["pitch_deg"], r["roll_deg"])); T = np.array([r["x_m"], r["y_m"], r["z_m"]]); h = [(V * r["scale"] @ M.T + T, F) for V, F in lib[r["asset"]]]; S.append((r, [(V, normals(V, F), F) for V, F in h], np.min([V.min(0) for V, _ in h], 0) if h else None, np.max([V.max(0) for V, _ in h], 0) if h else None))
@@ -50,7 +61,11 @@ def main():
         V, F, n = [], [], 0
         for _, H, _, _ in S:
             for P, _, f in H: V.append(P); F += [[i + n for i in t] for t in f]; n += len(P)
-        for g in D.get("view", {}).get("ground", []): P = np.array([(x, y, g.get("z", 0.)) for x, y in g["points"]]); V.append(P); F.append([i + n for i in range(len(P))]); n += len(P)
+        for r in R:
+            if own.get(r["asset"]): P, f = own[r["asset"]]; V.append(P * r["scale"] @ np.array(O.matrix(r["yaw_deg"], r["pitch_deg"], r["roll_deg"])).T + np.array([r["x_m"], r["y_m"], r["z_m"]])); F += [tuple(i + n for i in t) for t in f]; n += len(P)
+        for g in D.get("view", {}).get("ground", []):
+            if g.get("walk") is False: continue
+            P = np.array([(x, y, g.get("z", 0.)) for x, y in g["points"]]); V.append(P); F.append([i + n for i in range(len(P))]); n += len(P)
         GV, GF, _ = O.ground_file(a.folder, D.get("view", {}))
         if GV: V.append(np.array(GV)); F += [tuple(i + n for i in f) for f in GF]
         WALK.G = W.get("cell", WALK.G); way, _, _ = WALK.flood(np.vstack(V), F, .36, 1.92, -1e9, limit=1500000, start=W["start"]); res = []

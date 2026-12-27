@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 import orra_core as core, orra_place as O
 KIND = dict(paving=((.20, .18, .15), (.30, .27, .22), 1.4), earth=((.055, .045, .030), (.115, .090, .060), 1.1), grass=((.040, .052, .020), (.095, .100, .045), 1.5), floor=((.17, .11, .065), (.23, .155, .095), .8), bed=((.030, .035, .028), (.06, .065, .05), .7), mud=((.028, .024, .017), (.060, .050, .036), .8), forest=((.026, .022, .013), (.072, .058, .034), 1.3))
 
+REAL = dict(paving=("M_BM_FlagstonePathLarge", 4.), grass=("M_BM_GrassSoil", 2.), earth=("M_BM_EarthPacked", 2.), mud=("M_BM_SiltDark", 1.), M_BM_SiltDark=("M_BM_SiltDark", 1.))          # surfaces of the batches for the stand-in ground: name, metres per tile
 
 def mat(name, c0, c1, scale, rough=.92, bump=.25):
     m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = next(n for n in N if n.type == "BSDF_PRINCIPLED"); g, t, r, u = N.new("ShaderNodeNewGeometry"), N.new("ShaderNodeTexNoise"), N.new("ShaderNodeValToRGB"), N.new("ShaderNodeBump"); t.inputs["Scale"].default_value = scale; t.inputs["Detail"].default_value = 8
@@ -24,8 +25,19 @@ def water():
     m = mat("ViewWater", (.010, .022, .024), (.016, .032, .034), .9, .09, .35); return m
 
 
-def flat(points, z, m):
-    me = bpy.data.meshes.new("ViewGround"); n = len(points); a = sum(points[i][0] * points[(i + 1) % n][1] - points[(i + 1) % n][0] * points[i][1] for i in range(n)); P = points if a > 0 else points[::-1]; me.from_pydata([(x, y, z) for x, y in P], [], [tuple(range(n))]); me.materials.append(m); o = bpy.data.objects.new("ViewGround", me); bpy.context.scene.collection.objects.link(o)
+def ground(kind):
+    """Material of a kind of ground and the metres of one tile."""
+    n, tile = REAL.get(kind, (kind, 2.)); return (textured(n) if n.startswith("M_BM_") else None) or mat("View_" + kind, *KIND.get(kind, KIND["earth"])), tile
+
+
+def flat(points, z, m, tile=2.):
+    me = bpy.data.meshes.new("ViewGround"); n = len(points); a = sum(points[i][0] * points[(i + 1) % n][1] - points[(i + 1) % n][0] * points[i][1] for i in range(n)); P = points if a > 0 else points[::-1]; me.from_pydata([(x, y, z) for x, y in P], [], [tuple(range(n))]); me.materials.append(m); me.uv_layers.new(name="UVMap").data.foreach_set("uv", [c / tile for x, y in P for c in (x, y)]); me.color_attributes.new("Col", "FLOAT_COLOR", "CORNER").data.foreach_set("color", [0., .12, .3, .5] * n); o = bpy.data.objects.new("ViewGround", me); bpy.context.scene.collection.objects.link(o)
+
+
+def around(box, far):
+    """The stand-in sea: everything, or everything round a box that has its own water."""
+    if not box: return [[(-far, -far), (far, -far), (far, far), (-far, far)]]
+    a, b, c, d = box; return [[(-far, -far), (far, -far), (far, b), (-far, b)], [(-far, d), (far, d), (far, far), (-far, far)], [(-far, b), (a, b), (a, d), (-far, d)], [(c, b), (far, b), (far, d), (c, d)]]
 
 
 def textured(name):
@@ -81,12 +93,12 @@ def main():
     for r in D["placements"]:
         o = bpy.data.objects.new("P%04d" % r["id"], ME[r["asset"]]); s.collection.objects.link(o); G.append((r["group"], o)); o.matrix_world = Matrix.Translation((r["x_m"], r["y_m"], r["z_m"])) @ Matrix.Rotation(math.radians(r["yaw_deg"]), 4, "Z") @ Matrix.Rotation(-math.radians(r["pitch_deg"]), 4, "Y") @ Matrix.Rotation(math.radians(r["roll_deg"]), 4, "X") @ Matrix.Scale(r["scale"], 4)
     lo, hi = D["bounds_min_m"], D["bounds_max_m"]; K = {}; far = 900.
-    for g in V.get("ground", []): k = g.get("kind", "earth"); K[k] = K.get(k) or mat("View_" + k, *KIND[k]); flat(g["points"], g.get("z", 0.), K[k])
+    for g in V.get("ground", []): k = g.get("kind", "earth"); K[k] = K.get(k) or ground(k); flat(g["points"], g.get("z", 0.), *K[k])
     GV, GF, GK = O.ground_file(a.folder, V)
     if GV:
-        me = bpy.data.meshes.new("ViewLand"); me.from_pydata(GV, [], GF); names = sorted(set(GK)); [me.materials.append(K.get(k) or (textured(k) if k.startswith("M_BM_") else mat("View_" + k, *KIND[k]))) for k in names]; me.polygons.foreach_set("material_index", [names.index(k) for k in GK]); uv = me.uv_layers.new(name="UVMap"); co = [GV[i][:2] for f in GF for i in f]; uv.data.foreach_set("uv", [c / 2 for p in co for c in p]); vc = me.color_attributes.new("Col", "FLOAT_COLOR", "CORNER"); vc.data.foreach_set("color", [0., .12, .3, .5] * len(co)); me.polygons.foreach_set("use_smooth", [True] * len(GF)); s.collection.objects.link(bpy.data.objects.new("ViewLand", me))
+        me = bpy.data.meshes.new("ViewLand"); me.from_pydata(GV, [], GF); names = sorted(set(GK)); [K.setdefault(k, ground(k)) for k in names if k not in K]; [me.materials.append(K[k][0]) for k in names]; me.polygons.foreach_set("material_index", [names.index(k) for k in GK]); uv = me.uv_layers.new(name="UVMap"); co = [GV[i][:2] for f in GF for i in f]; uv.data.foreach_set("uv", [c / K[k][1] for f, k in zip(GF, GK) for i in f for c in GV[i][:2]]); vc = me.color_attributes.new("Col", "FLOAT_COLOR", "CORNER"); vc.data.foreach_set("color", [0., .12, .3, .5] * len(co)); me.polygons.foreach_set("use_smooth", [True] * len(GF)); s.collection.objects.link(bpy.data.objects.new("ViewLand", me))
     if len(ME) > 60: s.render.use_simplify = True; s.cycles.texture_limit_render = "512"          # many different pieces: smaller textures, or the memory runs out
-    if V.get("water") is not None: flat([(-far, -far), (far, -far), (far, far), (-far, far)], V["water"], water()); flat([(-far, -far), (far, -far), (far, far), (-far, far)], V["water"] - 2.4 if V.get("bed") is None else V["bed"], mat("View_bed", *KIND["bed"]))
+    if V.get("water") is not None: sea = water(); [flat(q, V["water"], sea) for q in around(V.get("water_box"), far)]; flat([(-far, -far), (far, -far), (far, far), (-far, far)], V["water"] - 2.4 if V.get("bed") is None else V["bed"], mat("View_bed", *KIND["bed"]))
     elif V.get("land", True): flat([(-far, -far), (far, -far), (far, far), (-far, far)], V["land_z"] if V.get("land_z") is not None else min([g.get("z", 0.) for g in V.get("ground", [])] or [0.]) - .02, mat("View_land", *KIND["grass"]))
     daylight_glass()
     for i, q in enumerate(V.get("lamps", [])): l = bpy.data.lights.new("Lamp%d" % i, "POINT"); l.energy = q.get("watt", 35); l.color = (1., .68, .38); l.shadow_soft_size = .09; o = bpy.data.objects.new(l.name, l); o.location = q["at"]; s.collection.objects.link(o); G.append((q.get("group", "light"), o))

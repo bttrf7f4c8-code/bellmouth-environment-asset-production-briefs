@@ -484,7 +484,7 @@ def layout(F, spec, pieces):
         if W % 2 == 0 and D % 2 == 0:
             for i in range(int(W) // 2):
                 for j in range(int(D) // 2):
-                    q = (i + j) % 2; sh.append(put(find("221_FloorPanel_2m"), 2 * i + 2 * q, 2 * j, 0, 90 * q, "floor")); sh.append(put(find("221_FloorPanel_2m"), 2 * i + 2 * q, 2 * j, 3., 90 * q, "ceiling"))
+                    q = (i + j) % 2 if spec.get("floor_boards") == "turned" else int(D > W); sh.append(put(find("221_FloorPanel_2m"), 2 * i + 2 * q, 2 * j, 0, 90 * q, "floor")); sh.append(put(find("221_FloorPanel_2m"), 2 * i + 2 * q, 2 * j, 3., 90 * q, "ceiling"))
     L.allow(*sh); made = {}
     for it in F.items: made[it] = put(it.piece, it.x, it.y, it.z, it.yaw, "wall S hung" if it.wall is not None and it.wall.side == "S" and it.z0 > .3 else it.group, it.role.replace("_", " "))
     for it in F.items:

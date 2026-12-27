@@ -35,7 +35,7 @@ About the sun: it never moves in Bellmouth, so a room has the same bright patch 
            "N": ["wall2", "window2", "window2", "wall2"], "W": ["wall2", "wall2", "door2"]}}
 ```
 
-* `shell`: modules of the construction kit for each wall, listed from the left end **as seen from outside**. The tool then also places walls, corner posts, floor and ceiling. Modules: `wall1 wall2 wall4 stone1 stone2 window2 slit1 iron4 door1 door2 cart4`.
+* `shell`: modules of the construction kit for each wall, listed from the left end **as seen from outside**. The tool then also places walls, corner posts, floor and ceiling. Modules: `wall1 wall2 wall4 stone1 stone2 window2 slit1 iron4 door1 door2 cart4`. Floor boards and ceiling joists of all panels run along the longer side of the room; `"floor_boards": "turned"` turns every second panel by 90 degrees, as the note of the floor panel 0221 suggests (it looks like a chessboard).
 * Or `inner`: `[width, depth]` in metres and `openings`: `{"wall": "S", "kind": "door", "at": 1.2, "width": 1.0, "sill": 0, "top": 2.2}` for a room that exists already, for example a building of Batch_005. Then only the furniture is placed.
 * `yaw`: turn of the house in the world, counter-clockwise from above. It decides which windows get sun. `origin`: where the front left corner stands.
 * `style`: which versions of a piece are preferred: `plain`, `compact`, `large`, `soft`, `daily`, `mended` (the six versions of the catalog). Others fill in if none fits.

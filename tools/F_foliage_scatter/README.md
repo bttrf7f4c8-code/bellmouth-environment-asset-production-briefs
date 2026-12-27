@@ -7,6 +7,8 @@ The library is the plants of the catalog (rows 161 to 200 in all six versions, b
     python tools/F_foliage_scatter/test_foliage_scatter.py
     python tools/F_foliage_scatter/make_species.py            # writes species.json again after a change of the rules
 
+`examples/` holds two planted sites, `wet_woodland` and `windy_headland`, with all files and pictures.
+
 Plain Python 3, a few seconds for 60 x 60 m. The same spec and seed always give the same plants. It writes files only and never opens an Unreal project.
 
 ## What it writes
