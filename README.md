@@ -80,6 +80,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_060` | Farms, orchards and gardens: in use, in wet weather, after the harvest, 80 meshes | ORRA-1701 to 1720, ORRA-2201 to 2220, ORRA-2701 to 2720 |
 | `Batch_061` | School, clinic, hall and library: in use, well kept and repaired, 60 meshes | ORRA-1841 to 1860, ORRA-2341 to 2360, ORRA-2841 to 2860 |
 | `Batch_062` | Markets and food: full in the morning, half sold, covered in bad weather, 60 meshes | ORRA-1861 to 1880, ORRA-2361 to 2380, ORRA-2861 to 2880 |
+| `Batch_063` | Containers: opened for display, partly used, repaired for the road, 60 meshes | ORRA-1881 to 1900, ORRA-2381 to 2400, ORRA-2881 to 2900 |
 
 ## Where to start
 
