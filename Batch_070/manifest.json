@@ -1,0 +1,2925 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_070",
+ "title": "Landmarks of the concept pictures: horned clock tower, iron arch bridge, shipyard hall, airfield",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BasaltSett",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BasaltSett_BC.png",
+    "N": "textures/T_BM_BasaltSett_N.png",
+    "ORM": "textures/T_BM_BasaltSett_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrassAged",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BrassAged_BC.png",
+    "N": "textures/T_BM_BrassAged_N.png",
+    "ORM": "textures/T_BM_BrassAged_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPatina",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperPatina_BC.png",
+    "N": "textures/T_BM_CopperPatina_N.png",
+    "ORM": "textures/T_BM_CopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPatina_Downpipe",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperPatina_BC.png",
+    "N": "textures/T_BM_CopperPatina_N.png",
+    "ORM": "textures/T_BM_CopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_CopperPatina",
+    "multiply_linear_rgb": [
+     0.44,
+     0.31,
+     0.235
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_CopperPipe",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_CopperPipe_BC.png",
+    "N": "textures/T_BM_CopperPipe_N.png",
+    "ORM": "textures/T_BM_CopperPipe_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HallGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_HarborGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_HarborWeed",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_HarborWeed_BC.png",
+    "N": "textures/T_BM_HarborWeed_N.png",
+    "ORM": "textures/T_BM_HarborWeed_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen_Black",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_IronPaintGreen",
+    "multiply_linear_rgb": [
+     0.52,
+     0.4,
+     0.42
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LampGlow",
+   "kind": "emissive",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LeadSheet",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LeadSheet_BC.png",
+    "N": "textures/T_BM_LeadSheet_N.png",
+    "ORM": "textures/T_BM_LeadSheet_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimePlaster",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimePlaster_BC.png",
+    "N": "textures/T_BM_LimePlaster_N.png",
+    "ORM": "textures/T_BM_LimePlaster_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Moss",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Moss_BC.png",
+    "N": "textures/T_BM_Moss_N.png",
+    "ORM": "textures/T_BM_Moss_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_Cream",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/paint mask, NOT metallic: set Metallic 0 (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PaintedTimber",
+    "multiply_linear_rgb": [
+     0.8,
+     0.72,
+     0.55
+    ],
+    "only_painted_area": true
+   }
+  },
+  {
+   "name": "M_BM_PaintedTimber_DeepGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/paint mask, NOT metallic: set Metallic 0 (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PaintedTimber",
+    "multiply_linear_rgb": [
+     0.095,
+     0.15,
+     0.118
+    ],
+    "only_painted_area": true
+   }
+  },
+  {
+   "name": "M_BM_PaintedTimber_SignalRed",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/paint mask, NOT metallic: set Metallic 0 (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PaintedTimber",
+    "multiply_linear_rgb": [
+     0.36,
+     0.055,
+     0.04
+    ],
+    "only_painted_area": true
+   }
+  },
+  {
+   "name": "M_BM_RunwayConcrete",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RunwayConcrete_BC.png",
+    "N": "textures/T_BM_RunwayConcrete_N.png",
+    "ORM": "textures/T_BM_RunwayConcrete_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RunwayPaint",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RunwayPaint_BC.png",
+    "N": "textures/T_BM_RunwayPaint_N.png",
+    "ORM": "textures/T_BM_RunwayPaint_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailCanvas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailCanvas_SignalOrange",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_SailCanvas",
+    "multiply_linear_rgb": [
+     0.9,
+     0.3,
+     0.075
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_TimberEndGrain",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_TimberEndGrain_BC.png",
+    "N": "textures/T_BM_TimberEndGrain_N.png",
+    "ORM": "textures/T_BM_TimberEndGrain_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-1280",
+   "family_id": "F280",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1280_ClockTower_Base",
+   "asset_name": "Street clock or shift bell housing",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1280_ClockTower_Base.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1280_ClockTower_Base.png"
+   },
+   "dimensions_m": [
+    8.1016,
+    9.2057,
+    6.3663
+   ],
+   "bounds_min_m": [
+    -4.0536,
+    -5.1559,
+    -0.4026
+   ],
+   "bounds_max_m": [
+    4.048,
+    4.0499,
+    5.9637
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "top",
+      "pos_m": [
+       0,
+       0,
+       5.96
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "gate",
+      "pos_m": [
+       0,
+       -4.7,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the tower, z = 0 at the sill of the gate",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_CastIron",
+    "M_BM_HarborGlass",
+    "M_BM_IronPaintGreen",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 64356,
+   "vertices": 36520,
+   "geometry_sha256": "fae90eaba3ca857c6887bbb55f7c03c9eb0ff18897ea1bc69ba25231a87473c7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1225285618,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Foot of the horned clock tower, 7.2 m square on a plinth of 8.04 m, with a closed two-leaf gate under a round arch, two hanging lamps and slit lights on the other three sides. The tower cannot be entered.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1280",
+   "family_id": "F280",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1280_ClockTower_Shaft46",
+   "asset_name": "Street clock or shift bell housing",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1280_ClockTower_Shaft46.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1280_ClockTower_Shaft46.png"
+   },
+   "dimensions_m": [
+    7.3501,
+    7.3507,
+    4.6033
+   ],
+   "bounds_min_m": [
+    -3.6752,
+    -3.6757,
+    -0.0023
+   ],
+   "bounds_max_m": [
+    3.6749,
+    3.675,
+    4.601
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0,
+     0,
+     4.6
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bottom",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "top",
+      "pos_m": [
+       0,
+       0,
+       4.6
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the tower, z = 0 at the foot of the storey",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_HarborGlass",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 40912,
+   "vertices": 22192,
+   "geometry_sha256": "5f6d4e1d9aff9dcc3f5746f217a1e22db78e825d8e03dba1afe8f62b62a268e2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 866302992,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Storey of the tower shaft, 4.6 m high. Stack one, two or three between base and clock storey; turn every second one by 90 degrees so that the stones do not repeat.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1280",
+   "family_id": "F280",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1280_ClockTower_ClockStorey",
+   "asset_name": "Street clock or shift bell housing",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1280_ClockTower_ClockStorey.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1280_ClockTower_ClockStorey.png"
+   },
+   "dimensions_m": [
+    8.0547,
+    8.0556,
+    5.6486
+   ],
+   "bounds_min_m": [
+    -4.0276,
+    -4.0275,
+    -0.0042
+   ],
+   "bounds_max_m": [
+    4.0271,
+    4.0281,
+    5.6445
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bottom",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "top",
+      "pos_m": [
+       0,
+       0,
+       5.64
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "hands 1",
+      "pos_m": [
+       0.0,
+       -3.56,
+       2.6
+      ],
+      "dir": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     {
+      "name": "hands 2",
+      "pos_m": [
+       3.56,
+       -0.0,
+       2.6
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "hands 3",
+      "pos_m": [
+       0.0,
+       3.56,
+       2.6
+      ],
+      "dir": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "name": "hands 4",
+      "pos_m": [
+       -3.56,
+       0.0,
+       2.6
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the tower, z = 0 at the foot of the storey",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 60772,
+   "vertices": 36152,
+   "geometry_sha256": "f02f36157ca0f5b2c1314a8567573cd26a41bb6e864221909afbbbed32cc0d07",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2001262352,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Clock storey with a dial of 2.84 m on each side: dark plate, raised brass marks, twelve parts. The hands are separate meshes (ClockTower_HandHour and ClockTower_HandMinute) that sit on the points hands 1 to 4.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1280",
+   "family_id": "F280",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1280_ClockTower_HornCrown",
+   "asset_name": "Street clock or shift bell housing",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1280_ClockTower_HornCrown.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1280_ClockTower_HornCrown.png"
+   },
+   "dimensions_m": [
+    6.8767,
+    6.8861,
+    10.1989
+   ],
+   "bounds_min_m": [
+    -3.4411,
+    -3.44,
+    0.0006
+   ],
+   "bounds_max_m": [
+    3.4356,
+    3.446,
+    10.1995
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bottom",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "bell axle",
+      "pos_m": [
+       0,
+       0,
+       4.54
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the tower, z = 0 on the cornice of the clock storey",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_JointGrit",
+    "M_BM_CopperPatina",
+    "M_BM_IronPaintGreen",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 47136,
+   "vertices": 25394,
+   "geometry_sha256": "609179dc3a6d4bf4c2cf56263cf5b81cfcf4a4c22f092013ade9b4ea4a9d037c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 14
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1402882054,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Top of the horned clock tower: stepped footing, two curved horns of copper sheet, 8.7 m high and sharp towards the tip, and the iron beam that carries the bell. The large sister of ORRA-1280 HornClock.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1280",
+   "family_id": "F280",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1280_ClockTower_Bell",
+   "asset_name": "Street clock or shift bell housing",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1280_ClockTower_Bell.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1280_ClockTower_Bell.png"
+   },
+   "dimensions_m": [
+    1.68,
+    1.6,
+    1.9004
+   ],
+   "bounds_min_m": [
+    -0.84,
+    -0.8,
+    -1.7604
+   ],
+   "bounds_max_m": [
+    0.84,
+    0.8,
+    0.14
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "axle",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "axle of the bell; it swings round local X",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7204,
+   "vertices": 4214,
+   "geometry_sha256": "7adeea0cd25e0d874f7cbbbd1f6b5624914ee47bca25a64ae5b3aab481b9318f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2055684372,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bronze-coloured bell of the clock tower, 1.60 m wide, with timber yoke and clapper. Swings round local X, up to 35 degrees to each side without touching horns or beam.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1280",
+   "family_id": "F280",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1280_ClockTower_HandHour",
+   "asset_name": "Street clock or shift bell housing",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1280_ClockTower_HandHour.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1280_ClockTower_HandHour.png"
+   },
+   "dimensions_m": [
+    0.25,
+    0.073,
+    1.18
+   ],
+   "bounds_min_m": [
+    -0.125,
+    -0.073,
+    -0.26
+   ],
+   "bounds_max_m": [
+    0.125,
+    0.0,
+    0.92
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "axle",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "axle of the hands on the dial; points to the top mark, turns round local Y",
+   "material_slots": [
+    "M_BM_BrassAged",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 240,
+   "vertices": 176,
+   "geometry_sha256": "43f5e49e16698941a3cdaf457ca08592200c143d6a4cbfde36d5ef57ae77e830",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1334992592,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hand of the tower clock. To the right as seen from outside is a positive turn; at the real pace of the game's day or stopped, as the story needs.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1280",
+   "family_id": "F280",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1280_ClockTower_HandMinute",
+   "asset_name": "Street clock or shift bell housing",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1280_ClockTower_HandMinute.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1280_ClockTower_HandMinute.png"
+   },
+   "dimensions_m": [
+    0.17,
+    0.1,
+    1.64
+   ],
+   "bounds_min_m": [
+    -0.085,
+    -0.1,
+    -0.34
+   ],
+   "bounds_max_m": [
+    0.085,
+    0.0,
+    1.3
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "axle",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "axle of the hands on the dial; points to the top mark, turns round local Y",
+   "material_slots": [
+    "M_BM_BrassAged",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 240,
+   "vertices": 176,
+   "geometry_sha256": "61590d3de23164c4309d9565fd9552ffc2faee154d4f73c23862e536b57bc422",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1734569900,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hand of the tower clock. To the right as seen from outside is a positive turn; at the real pace of the game's day or stopped, as the story needs.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1116",
+   "family_id": "F116",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1116_ArchBridge_Span24",
+   "asset_name": "Stone footbridge span",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1116_ArchBridge_Span24.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1116_ArchBridge_Span24.png"
+   },
+   "dimensions_m": [
+    24.0725,
+    6.3701,
+    10.2729
+   ],
+   "bounds_min_m": [
+    -12.0363,
+    -3.1852,
+    -6.9597
+   ],
+   "bounds_max_m": [
+    12.0362,
+    3.185,
+    3.3132
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tower left",
+      "pos_m": [
+       -12.0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "tower right",
+      "pos_m": [
+       12.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the bridge, z = 0 at road level",
+   "material_slots": [
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_IronPaintGreen",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_HarborGlass",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 127034,
+   "vertices": 87231,
+   "geometry_sha256": "f691a6244d6ff96d6cd895b6595aaf4655d4df1e47583ef31d424a65adc83793",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 39
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 174414454,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Iron arch of 24 m between the faces of two ArchBridge_TowerFoot pieces: three riveted ribs, crossed ties, timber road 4 m wide with iron wheel strips, raised footways, ring railing and four lanterns. Road 8 m above the quay; under the crown there is a clear height of 7.3 m above high water.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1116",
+   "family_id": "F116",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1116_ArchBridge_TowerHead",
+   "asset_name": "Stone footbridge span",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1116_ArchBridge_TowerHead.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1116_ArchBridge_TowerHead.png"
+   },
+   "dimensions_m": [
+    5.5303,
+    9.5455,
+    11.6094
+   ],
+   "bounds_min_m": [
+    -2.7651,
+    -4.98,
+    -0.2064
+   ],
+   "bounds_max_m": [
+    2.7652,
+    4.5655,
+    11.403
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bridge",
+      "pos_m": [
+       2.5,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "land",
+      "pos_m": [
+       -2.5,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "foot",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the tower, z = 0 at road level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_HarborGlass",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_IronPaintGreen",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow",
+    "M_BM_BasaltSett",
+    "M_BM_LeadSheet",
+    "M_BM_CopperPatina_Downpipe"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 103834,
+   "vertices": 60436,
+   "geometry_sha256": "93dba6954ab084fccb4d570d8e7e098745a52dd37ddee2fb6532043a59f2f687",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 18
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2092780299,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Upper part of the bridge tower: a passage 6.2 m wide for the road and both footways, vaulted over, with lanterns, a window on each side and a flat lead-drained top. The top cannot be reached.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1116",
+   "family_id": "F116",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1116_ArchBridge_TowerFoot",
+   "asset_name": "Stone footbridge span",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1116_ArchBridge_TowerFoot.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1116_ArchBridge_TowerFoot.png"
+   },
+   "dimensions_m": [
+    6.1973,
+    9.3502,
+    12.4035
+   ],
+   "bounds_min_m": [
+    -2.8751,
+    -4.6744,
+    -12.4006
+   ],
+   "bounds_max_m": [
+    3.3223,
+    4.6758,
+    0.0029
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "head",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "bridge",
+      "pos_m": [
+       2.5,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "land",
+      "pos_m": [
+       -2.5,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the tower, z = 0 at road level, 8 m above the quay",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_CastIron",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 134048,
+   "vertices": 87662,
+   "geometry_sha256": "e6eae985b03d1419077a8e362d04a73abf0aa7e6cda471340514d0fd9f18464e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 314672132,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Lower part of the bridge tower, from the sea bed (12.4 m below the road) to the road, with weed and tide marks for a quay 8 m below the road, three springing stones for the iron ribs on +X, mooring rings and iron rungs. For the other bank turn it by 180 degrees.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1116",
+   "family_id": "F116",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1116_ArchBridge_LandArch8m",
+   "asset_name": "Stone footbridge span",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1116_ArchBridge_LandArch8m.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1116_ArchBridge_LandArch8m.png"
+   },
+   "dimensions_m": [
+    8.0,
+    7.4528,
+    13.3886
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -3.7265,
+    -12.4
+   ],
+   "bounds_max_m": [
+    8.0,
+    3.7264,
+    0.9886
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     8.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       8.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the bay on the centre line of the road, z = 0 at road level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_HarborWeed",
+    "M_BM_BasaltSett"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 116604,
+   "vertices": 78042,
+   "geometry_sha256": "edb2d84701c9406810224d5227f89c1505a8e51c36f8add037e43c38a3bd8a50",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 17
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 442240702,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stone bay that carries the road from the bridge tower to the bank: arch of 6.1 m, road of setts, flagged footways and parapets. Bays butt at x = 0 and 8, each brings half a pier. The foot reaches 12.4 m below the road; on rising ground it simply disappears in the slope.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1094",
+   "family_id": "F094",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1094_YardHall_Bay6",
+   "asset_name": "Harbor storage shed module",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1094_YardHall_Bay6.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1094_YardHall_Bay6.png"
+   },
+   "dimensions_m": [
+    25.8098,
+    6.0,
+    18.6844
+   ],
+   "bounds_min_m": [
+    -12.9052,
+    -0.0,
+    -0.2494
+   ],
+   "bounds_max_m": [
+    12.9047,
+    6.0,
+    18.435
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0,
+     6.0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "front",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "back",
+      "pos_m": [
+       0,
+       6.0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "lamp",
+      "pos_m": [
+       0,
+       3.0,
+       14.48
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line of the hall at the front of the bay, z = 0 on the quay",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_LimestoneWeathered",
+    "M_BM_HallGlass",
+    "M_BM_CopperPatina",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_HarborGlass",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 66586,
+   "vertices": 39095,
+   "geometry_sha256": "c1e5167db07e0e65a45efebf9fdb92b739389796d4f1c54fbc7887bf20142553",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 28
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 597210521,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "One bay of the open shipyard hall: riveted lattice arch of 24 m span in the middle of the bay, 16.4 m to the crown, glass vault on a low wall, corrugated iron along the lower wall, ridge ventilator. Bays butt every 6 m along Y, as many as the ship needs. Clear width 22.5 m between the feet, clear height 15.9 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1094",
+   "family_id": "F094",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1094_YardHall_Portal",
+   "asset_name": "Harbor storage shed module",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1094_YardHall_Portal.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1094_YardHall_Portal.png"
+   },
+   "dimensions_m": [
+    25.9146,
+    1.4179,
+    17.7311
+   ],
+   "bounds_min_m": [
+    -12.9583,
+    -1.0086,
+    -0.2511
+   ],
+   "bounds_max_m": [
+    12.9563,
+    0.4093,
+    17.48
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line of the hall in the plane of the first bay, z = 0 on the quay",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 42470,
+   "vertices": 25149,
+   "geometry_sha256": "38387469ae7efcffe2e7be58eb685f55c9ebfaa555b4c6a13768659fe1cd74fc",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 20
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 931296252,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Open front of the shipyard hall: heavy lattice arch, inner arch with rods and rings, round brass boss at the crown. Goes in front of the first YardHall_Bay6 at the same position. Clear opening 21 m wide and 14 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1094",
+   "family_id": "F094",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1094_YardHall_GlassGable",
+   "asset_name": "Harbor storage shed module",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1094_YardHall_GlassGable.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1094_YardHall_GlassGable.png"
+   },
+   "dimensions_m": [
+    25.582,
+    0.4727,
+    17.1891
+   ],
+   "bounds_min_m": [
+    -12.791,
+    -0.0564,
+    0.0009
+   ],
+   "bounds_max_m": [
+    12.791,
+    0.4163,
+    17.19
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line of the hall in the plane where the last bay ends, z = 0 on the quay",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_HallGlass",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 56506,
+   "vertices": 29698,
+   "geometry_sha256": "4f7ca6a2a64b4666973ad5afb74648e8c272ce57aed12b604fc629af90cb84e7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 91345423,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed glass end wall of the shipyard hall. Goes behind the last YardHall_Bay6; its outer side looks towards +Y.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_Hangar_Bay5",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_Hangar_Bay5.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1412_Hangar_Bay5.png"
+   },
+   "dimensions_m": [
+    14.9517,
+    5.0066,
+    7.6916
+   ],
+   "bounds_min_m": [
+    -7.4757,
+    -0.0037,
+    -0.1671
+   ],
+   "bounds_max_m": [
+    7.4761,
+    5.0029,
+    7.5245
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "front",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "back",
+      "pos_m": [
+       0,
+       5.0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "lamp",
+      "pos_m": [
+       0,
+       2.5,
+       6.13
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line of the hangar at the front of the bay, z = 0 on the floor",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_LimestoneWeathered",
+    "M_BM_HallGlass",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_HarborGlass",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 67980,
+   "vertices": 36506,
+   "geometry_sha256": "01c550d8d3449c54fc871bfd8b8ea987f333bca0cc1180995a6ee736b477770b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 22
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1361329550,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bay of the airfield hangar: riveted arch of 14 m span in the middle, 7.2 m to the crown, green corrugated iron with two strips of ribbed glass. Bays butt every 5 m along Y. No floor: use Runway_Slab pieces or packed ground.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_Hangar_Front",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_Hangar_Front.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1412_Hangar_Front.png"
+   },
+   "dimensions_m": [
+    15.8002,
+    1.3374,
+    7.6944
+   ],
+   "bounds_min_m": [
+    -7.9,
+    -1.21,
+    -0.1674
+   ],
+   "bounds_max_m": [
+    7.9002,
+    0.1274,
+    7.527
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "door leaf 1",
+      "pos_m": [
+       3.27,
+       -0.32,
+       4.57
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "door leaf 2",
+      "pos_m": [
+       1.125,
+       -0.22,
+       4.57
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "door leaf 3",
+      "pos_m": [
+       -1.125,
+       -0.22,
+       4.57
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "door leaf 4",
+      "pos_m": [
+       -3.27,
+       -0.32,
+       4.57
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line of the hangar in the plane where the first bay starts, z = 0 on the floor",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 19398,
+   "vertices": 10857,
+   "geometry_sha256": "512ef7cadf9729ecf4dea96605552857bc323bf5e78ebad9c59f3b9b8699247a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 14
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2037634398,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Front of the airfield hangar with an opening of 8.8 x 4.45 m, two running rails under a rain hood and two lamps. Four Hangar_DoorLeaf pieces hang on the rails: the inner two on the back rail, the outer two on the front rail, so that they slide past each other.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_Hangar_DoorLeaf",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_Hangar_DoorLeaf.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1412_Hangar_DoorLeaf.png"
+   },
+   "dimensions_m": [
+    2.2414,
+    0.1622,
+    4.6643
+   ],
+   "bounds_min_m": [
+    -1.1207,
+    -0.1172,
+    -4.53
+   ],
+   "bounds_max_m": [
+    1.1207,
+    0.045,
+    0.1343
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "rail",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the running rail; slides along local X",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3448,
+   "vertices": 2018,
+   "geometry_sha256": "c68f86b73dc051d487f40d32cb815bfd06aef2a1c3a3d31d3ac298e8faa438aa",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1856507123,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Sliding leaf of the hangar door, 2.24 x 4.47 m, hung on two grooved rollers. Slide it along local X.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_Hangar_Back",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_Hangar_Back.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1412_Hangar_Back.png"
+   },
+   "dimensions_m": [
+    14.8855,
+    0.632,
+    7.6931
+   ],
+   "bounds_min_m": [
+    -7.4424,
+    -0.1262,
+    -0.1661
+   ],
+   "bounds_max_m": [
+    7.4431,
+    0.5058,
+    7.527
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line of the hangar in the plane where the last bay ends, z = 0 on the floor",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_HarborGlass",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 26296,
+   "vertices": 14526,
+   "geometry_sha256": "852a9d5e7f6b60e267c534828a8590a1d6ad7a5411636e9d85b0bbc0cfe92437",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1843051430,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Back of the airfield hangar with a closed boarded door and three many-paned windows. Its outer side looks towards +Y.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_Windsock_Mast",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_Windsock_Mast.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1412_Windsock_Mast.png"
+   },
+   "dimensions_m": [
+    5.6789,
+    4.93,
+    7.5812
+   ],
+   "bounds_min_m": [
+    -2.8419,
+    -3.1957,
+    -0.2412
+   ],
+   "bounds_max_m": [
+    2.837,
+    1.7342,
+    7.34
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "sock",
+      "pos_m": [
+       0,
+       0,
+       6.9
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "foot of the mast on the ground",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_PaintedTimber_Cream",
+    "M_BM_CastIron",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2934,
+   "vertices": 1808,
+   "geometry_sha256": "46c7dcfac0cd9703f18e408cf5ec3cb864a8134bf3c1ca8edca313597d413e22",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 830611877,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Mast of the airfield windsock, 7.2 m, with climbing irons and three stays. The sock is a separate mesh that turns on the head of the mast.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_Windsock_Sock",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_Windsock_Sock.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1412_Windsock_Sock.png"
+   },
+   "dimensions_m": [
+    3.3965,
+    0.624,
+    0.9689
+   ],
+   "bounds_min_m": [
+    -0.7131,
+    -0.312,
+    -0.6569
+   ],
+   "bounds_max_m": [
+    2.6834,
+    0.312,
+    0.312
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "mast",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "axle on the mast; turns round local Z, the cloth points to +X",
+   "material_slots": [
+    "M_BM_SailCanvas_SignalOrange",
+    "M_BM_SailCanvas",
+    "M_BM_CastIron",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7576,
+   "vertices": 3828,
+   "geometry_sha256": "346ad8cd6525b688d56e85bd06c2f07209765d6d6d917b94106f301a00dbc2da",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1276130215,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Orange and white windsock in a fresh wind, 2.7 m long. Turn it round Z with the wind; for gusts let it swing a few degrees. No cloth simulation in it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_Runway_SlabPlain",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_Runway_SlabPlain.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1412_Runway_SlabPlain.png"
+   },
+   "dimensions_m": [
+    5.0,
+    5.0,
+    0.3095
+   ],
+   "bounds_min_m": [
+    0.0,
+    -2.5,
+    -0.22
+   ],
+   "bounds_max_m": [
+    5.0,
+    2.5,
+    0.0895
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     5.0,
+     5.0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       5.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side left",
+      "pos_m": [
+       2.5,
+       2.5,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "side right",
+      "pos_m": [
+       2.5,
+       -2.5,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the edge x = 0, z = 0 on the surface",
+   "material_slots": [
+    "M_BM_RunwayConcrete",
+    "M_BM_Moss",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 470,
+   "vertices": 718,
+   "geometry_sha256": "cfdceaa4149918bcb594d820b555e686e7c3b8dc9322eb85d26a1293a4ca1537",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1572441891,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Four concrete slabs of 2.5 m, together 5 x 5 m. Runway: three of them side by side make 15 m. Also the apron and the hangar floor.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_Runway_SlabEdgeLine",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_Runway_SlabEdgeLine.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1412_Runway_SlabEdgeLine.png"
+   },
+   "dimensions_m": [
+    5.0,
+    5.0,
+    0.3091
+   ],
+   "bounds_min_m": [
+    0.0,
+    -2.5,
+    -0.22
+   ],
+   "bounds_max_m": [
+    5.0,
+    2.5,
+    0.0891
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     5.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       5.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side left",
+      "pos_m": [
+       2.5,
+       2.5,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "side right",
+      "pos_m": [
+       2.5,
+       -2.5,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the edge x = 0, z = 0 on the surface",
+   "material_slots": [
+    "M_BM_RunwayConcrete",
+    "M_BM_Moss",
+    "M_BM_JointGrit",
+    "M_BM_RunwayPaint"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 1184,
+   "vertices": 1163,
+   "geometry_sha256": "f2c1d63cbfe642195fc8f00ecdbef3286e46667c171f64565f2ea06b9b7b55ab",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1416271242,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Edge piece of the runway: worn white line 0.30 m from the edge on -Y. For the other edge turn it by 180 degrees.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_Runway_SlabThreshold",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_Runway_SlabThreshold.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1412_Runway_SlabThreshold.png"
+   },
+   "dimensions_m": [
+    5.0,
+    5.0,
+    0.3086
+   ],
+   "bounds_min_m": [
+    0.0,
+    -2.5,
+    -0.22
+   ],
+   "bounds_max_m": [
+    5.0,
+    2.5,
+    0.0886
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0,
+     5.0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       5.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side left",
+      "pos_m": [
+       2.5,
+       2.5,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "side right",
+      "pos_m": [
+       2.5,
+       -2.5,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the edge x = 0, z = 0 on the surface",
+   "material_slots": [
+    "M_BM_RunwayConcrete",
+    "M_BM_Moss",
+    "M_BM_JointGrit",
+    "M_BM_RunwayPaint"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7334,
+   "vertices": 4400,
+   "geometry_sha256": "7af575c5cc7d7a5f56efb8f9a688df0ae22de345e39d9e220d0a77737fbc0a93",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 131801919,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Threshold of the runway: three worn white bars of 0.9 x 4 m. Three pieces side by side give the row of nine bars at the end of the runway.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_Runway_SlabCracked",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_Runway_SlabCracked.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1412_Runway_SlabCracked.png"
+   },
+   "dimensions_m": [
+    5.0589,
+    5.0587,
+    0.3574
+   ],
+   "bounds_min_m": [
+    -0.0589,
+    -2.5587,
+    -0.232
+   ],
+   "bounds_max_m": [
+    5.0,
+    2.5,
+    0.1254
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     5.0,
+     5.0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       5.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side left",
+      "pos_m": [
+       2.5,
+       2.5,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "side right",
+      "pos_m": [
+       2.5,
+       -2.5,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the edge x = 0, z = 0 on the surface",
+   "material_slots": [
+    "M_BM_RunwayConcrete",
+    "M_BM_Moss",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2574,
+   "vertices": 4143,
+   "geometry_sha256": "2e6b5c473137c3528700e0f0437ce115247321743a6ae0a4d852b5c0c2e5a927",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1455315714,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Slabs with settled broken corners and grass in the joints. The highest step is 12 mm, wheels and feet pass without trouble.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1246",
+   "family_id": "F246",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1246_Hangar_CopperTank",
+   "asset_name": "Elevated timber water tank",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1246_Hangar_CopperTank.fbx",
+    "blend": "source/Batch_070.blend",
+    "preview": "previews/ORRA-1246_Hangar_CopperTank.png"
+   },
+   "dimensions_m": [
+    1.9066,
+    1.848,
+    4.9684
+   ],
+   "bounds_min_m": [
+    -0.7558,
+    -1.0914,
+    -0.1484
+   ],
+   "bounds_max_m": [
+    1.1508,
+    0.7565,
+    4.82
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall",
+      "pos_m": [
+       1.15,
+       0,
+       4.67
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the tank on the ground",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_CopperPipe",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_LimePlaster",
+    "M_BM_HarborGlass",
+    "M_BM_PaintedTimber_SignalRed",
+    "M_BM_IronPaintGreen_Black"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 15734,
+   "vertices": 8954,
+   "geometry_sha256": "445d8716381d7b070d178ec40ec4a2ef46c01ba8de8ed1250c21f68d1a4d2ed1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 37620845,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Copper vessel on an iron stand beside the hangar, with sight glass, gauge, valve, hose and a swan neck that ends in a flange for the hangar wall. What it holds is not said: that is a matter for the story.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ],
+ "two_sided": [
+  "M_BM_HarborWeed"
+ ]
+}
