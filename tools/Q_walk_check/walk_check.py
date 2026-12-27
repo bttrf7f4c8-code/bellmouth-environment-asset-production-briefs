@@ -6,6 +6,7 @@
 The body starts on the ground all round the piece (or, for pieces sunk into the ground, at the points "start" of walk_floors.json) and spreads in steps of 0.1 m. It climbs at most 0.45 m per step (Unreal's default) and needs room for its whole width and height.
 It is done twice: against the UCX collision hulls (what a character meets in Unreal) and against the visible surface. Report: <batch>/validation/walk_report.json.
 walk_floors.json may also name points "reach": [[x, y, z], ...] (metres, Blender axes) that the body has to get to, for example the middle of a room; on open ground the floor height alone proves nothing.
+"soft": ["FoliageAtlas", ...] names materials (grass, reeds) that are left out of the visible surface, because they have no collision and a body brushes through them.
 Limits: grid of 0.1 m, no jumping, no crouching, no slope limit, moving doors are taken as they stand in the file. It does not replace a walk in the engine.
 """
 import argparse, collections, glob, json, os, sys
@@ -14,12 +15,12 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 G = .1
 
-def load(path):
-    """Render triangles and hull triangles in metres, Blender axes."""
+def load(path, soft=()):
+    """Render triangles and hull triangles in metres, Blender axes. soft = parts of material names (plants) that a body brushes through."""
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=path); out = {"hulls": ([], [], 0), "visible": ([], [], 0)}
     for o in bpy.data.objects:
         if o.type != "MESH": continue
-        k = "hulls" if o.name.startswith("UCX") else "visible"; V, F, n = out[k]; M = np.array(o.matrix_world); P = np.array([v.co[:] for v in o.data.vertices]).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]; V.append(P); F += [[i + n for i in p.vertices] for p in o.data.polygons]; out[k] = (V, F, n + len(P))
+        k = "hulls" if o.name.startswith("UCX") else "visible"; V, F, n = out[k]; M = np.array(o.matrix_world); P = np.array([v.co[:] for v in o.data.vertices]).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]; V.append(P); give = {i for i, m in enumerate(o.data.materials) if k == "visible" and m and any(q in m.name for q in soft)}; F += [[i + n for i in p.vertices] for p in o.data.polygons if p.material_index not in give]; out[k] = (V, F, n + len(P))
     return {k: (np.vstack(V), F) if V else None for k, (V, F, n) in out.items()}
 
 def flood(V, F, r, h, ground, step=.45, pad=1.2, limit=400000, start=None):
@@ -63,7 +64,7 @@ def main():
     for path in sorted(glob.glob(os.path.join(a.batch, "meshes", "*.fbx"))):
         n = os.path.basename(path)[:-4]
         if (want and not any(w in n for w in want)) or (not want and exp and n not in exp) or n.startswith("REF"): continue
-        e = exp.get(n, {}); need = [float(q) for q in a.floors.split(",")] if a.floors else e.get("floors", []); ground = e.get("ground", a.ground); D = load(path); rec = dict(needed_floors=need)
+        e = exp.get(n, {}); need = [float(q) for q in a.floors.split(",")] if a.floors else e.get("floors", []); ground = e.get("ground", a.ground); D = load(path, e.get("soft", ())); rec = dict(needed_floors=need)
         for k in ("hulls", "visible"):
             if D[k] is None: rec[k] = None; continue
             S, lo, hi = flood(*D[k], a.radius, a.height, ground, start=e.get("start")); L = levels(S, lo, hi, e.get("least", a.least)); rec[k] = dict(levels_m2=L, missing=[q for q in need if not any(abs(z - q) <= .11 for z in L)]); far = [p for p in e.get("reach", []) if not (len(S) and (np.abs(S - np.array(p, float)) <= (.16, .16, .30)).all(1).any())]; rec[k]["missing"] += [f"point {p}" for p in far]; rec[k]["points_reached"] = len(e.get("reach", [])) - len(far)

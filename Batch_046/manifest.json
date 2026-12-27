@@ -1,0 +1,6405 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_046",
+ "title": "Harbor and coastal structures: tide-worn, repaired and inlet versions",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BasaltSett",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BasaltSett_BC.png",
+    "N": "textures/T_BM_BasaltSett_N.png",
+    "ORM": "textures/T_BM_BasaltSett_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrassAged",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BrassAged_BC.png",
+    "N": "textures/T_BM_BrassAged_N.png",
+    "ORM": "textures/T_BM_BrassAged_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrickCoursed",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_BrickCoursed_BC.png",
+    "N": "textures/T_BM_BrickCoursed_N.png",
+    "ORM": "textures/T_BM_BrickCoursed_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrickFace",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BrickFace_BC.png",
+    "N": "textures/T_BM_BrickFace_N.png",
+    "ORM": "textures/T_BM_BrickFace_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClayRoofTile",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ClayRoofTile_BC.png",
+    "N": "textures/T_BM_ClayRoofTile_N.png",
+    "ORM": "textures/T_BM_ClayRoofTile_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPatina",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperPatina_BC.png",
+    "N": "textures/T_BM_CopperPatina_N.png",
+    "ORM": "textures/T_BM_CopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_EarthPacked",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_EarthPacked_BC.png",
+    "N": "textures/T_BM_EarthPacked_N.png",
+    "ORM": "textures/T_BM_EarthPacked_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GravelCompacted",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_GravelCompacted_BC.png",
+    "N": "textures/T_BM_GravelCompacted_N.png",
+    "ORM": "textures/T_BM_GravelCompacted_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HallGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_HarborPaintRed",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_HarborPaintRed_BC.png",
+    "N": "textures/T_BM_HarborPaintRed_N.png",
+    "ORM": "textures/T_BM_HarborPaintRed_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HarborTimberBleached",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_HarborTimberBleached_BC.png",
+    "N": "textures/T_BM_HarborTimberBleached_N.png",
+    "ORM": "textures/T_BM_HarborTimberBleached_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HarborTimberBleached_Reed",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_HarborTimberBleached_BC.png",
+    "N": "textures/T_BM_HarborTimberBleached_N.png",
+    "ORM": "textures/T_BM_HarborTimberBleached_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HarborWeed",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_HarborWeed_BC.png",
+    "N": "textures/T_BM_HarborWeed_N.png",
+    "ORM": "textures/T_BM_HarborWeed_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen_Black",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LeadSheet",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LeadSheet_BC.png",
+    "N": "textures/T_BM_LeadSheet_N.png",
+    "ORM": "textures/T_BM_LeadSheet_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_Cream",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_DeepGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RoofSlate",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RoofSlate_BC.png",
+    "N": "textures/T_BM_RoofSlate_N.png",
+    "ORM": "textures/T_BM_RoofSlate_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre_Tanned",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberEndGrain",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_TimberEndGrain_BC.png",
+    "N": "textures/T_BM_TimberEndGrain_N.png",
+    "ORM": "textures/T_BM_TimberEndGrain_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered_Fresh",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-1581",
+   "family_id": "F081",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1581_WharfDeck_HalfTideLanding",
+   "asset_name": "Modular timber wharf deck",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1581_WharfDeck_HalfTideLanding.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1581_WharfDeck_HalfTideLanding.png"
+   },
+   "dimensions_m": [
+    3.0,
+    2.4548,
+    3.4507
+   ],
+   "bounds_min_m": [
+    0.0,
+    -2.4586,
+    -4.6
+   ],
+   "bounds_max_m": [
+    3.0,
+    -0.0038,
+    -1.1493
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     3.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "shore",
+      "pos_m": [
+       1.5,
+       0,
+       -1.25
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "sea",
+      "pos_m": [
+       1.5,
+       -2.4,
+       -1.25
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "x-",
+      "pos_m": [
+       0,
+       -1.2,
+       -1.25
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       3.0,
+       -1.2,
+       -1.25
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the quay edge at the start of the run: y = 0 quay face, z = 0 quay level; the slats lie at -1.25",
+   "material_slots": [
+    "M_BM_HarborTimberBleached",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_HarborWeed",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 15225,
+   "vertices": 13240,
+   "geometry_sha256": "2c965d120bed40b3ae890da45e9d34cbbf05a816d67e2b3594ef6b9e701646e5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1335148813,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Half-tide landing, 3 x 2.4 m, 1.25 m below the quay: dry at mean water, 0.35 m under at high water. Open slats let the swell through, two flat bars hold them down, one slat is gone. Piles are eaten thin at the low tide line. Hang it on ORRA-0082; reach it by ORRA-1587 or ORRA-0587.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 1.149 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1582",
+   "family_id": "F082",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1582_QuayWall_Scoured4m",
+   "asset_name": "Cut-stone quay wall",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1582_QuayWall_Scoured4m.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1582_QuayWall_Scoured4m.png"
+   },
+   "dimensions_m": [
+    4.0,
+    2.273,
+    4.0988
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.27,
+    -4.0888
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.003,
+    0.01
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water side",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "land side",
+      "pos_m": [
+       2,
+       1,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the quay edge: y = 0 is the coping face, water on -Y, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_CastIron",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 72122,
+   "vertices": 54153,
+   "geometry_sha256": "eb1c7436993f2f43e3cbf7e003b4368255d407a5ea45b00620aefdbcefe9572d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 506373439,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Quay wall after many winters: joints washed deep, stones missing at the foot and one higher up, rubble filling in the gaps, fallen blocks on the bed, one coping stone crept 45 mm forward and cut by ropes. Same length, height and end pattern as ORRA-0082, so the two alternate freely.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1583",
+   "family_id": "F083",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1583_MooringPost_TideNecked",
+   "asset_name": "Weathered mooring post",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1583_MooringPost_TideNecked.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1583_MooringPost_TideNecked.png"
+   },
+   "dimensions_m": [
+    0.6046,
+    0.4943,
+    6.8878
+   ],
+   "bounds_min_m": [
+    -0.3997,
+    -0.2289,
+    -6.003
+   ],
+   "bounds_max_m": [
+    0.2048,
+    0.2654,
+    0.8848
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "line",
+      "pos_m": [
+       0.006,
+       -0.002,
+       0.18
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the post at quay level; foot at -6",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_HarborWeed",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 12360,
+   "vertices": 8778,
+   "geometry_sha256": "59524d4ba02be0ebd9df933c2a7b04b230964f85d882eea95801fa2d4c837670",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 629274294,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old driven post, 0.34 m thick at the head and half of that at mean water, where the sea has eaten it. One band holds, the other has slipped. Weak by its look: use it for small boats or as an abandoned post.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1584",
+   "family_id": "F084",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1584_MooringRing_RopeWornEdge",
+   "asset_name": "Iron mooring ring assembly",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1584_MooringRing_RopeWornEdge.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1584_MooringRing_RopeWornEdge.png"
+   },
+   "dimensions_m": [
+    0.9866,
+    0.5724,
+    0.9806
+   ],
+   "bounds_min_m": [
+    -0.4935,
+    -0.1242,
+    -0.9768
+   ],
+   "bounds_max_m": [
+    0.4932,
+    0.4482,
+    0.0038
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0.2,
+       -0.4
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "line",
+      "pos_m": [
+       0,
+       -0.09,
+       -0.78
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the quay edge, middle of the stone, z = 0 at the walking surface; water on -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 8414,
+   "vertices": 4717,
+   "geometry_sha256": "03fee48de69096371f869b4c6a4b5bf85c3ae5535622fb79e521408e7d229a3f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 54312224,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Edge stone with five rope grooves up to 50 mm deep, and below it a ring worn thin where it hangs in its wasted staple. Two empty sockets show an older fitting. The upper stone replaces a coping stone or beds into ORRA-0082 (then shift it 15 mm forward).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1585",
+   "family_id": "F085",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1585_TimberBollard_SaltSplit",
+   "asset_name": "Timber bollard",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1585_TimberBollard_SaltSplit.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1585_TimberBollard_SaltSplit.png"
+   },
+   "dimensions_m": [
+    0.9361,
+    0.9019,
+    1.0878
+   ],
+   "bounds_min_m": [
+    -0.4745,
+    -0.4558,
+    -0.1709
+   ],
+   "bounds_max_m": [
+    0.4616,
+    0.4461,
+    0.917
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "line",
+      "pos_m": [
+       0,
+       0,
+       0.44
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the post at quay level; foot at -0.16",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6424,
+   "vertices": 3551,
+   "geometry_sha256": "d490ec2ec2a22d7b647452c467e1d3580099ff9b96bd0a657a978e10899a3070",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1445942290,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Salt-dried bollard, 0.88 m high, split at the head and held by a hoop, a wedge and a rope binding. Leans 3 degrees in a ring of loose setts. Keep the axis at least 0.5 m from the quay edge.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1586",
+   "family_id": "F086",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1586_Gangway_TidalGrating",
+   "asset_name": "Harbor access gangway",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1586_Gangway_TidalGrating.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1586_Gangway_TidalGrating.png"
+   },
+   "dimensions_m": [
+    8.1088,
+    1.4723,
+    2.3435
+   ],
+   "bounds_min_m": [
+    -0.1745,
+    -0.7243,
+    -1.4288
+   ],
+   "bounds_max_m": [
+    7.9343,
+    0.748,
+    0.9147
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "quay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "foot",
+      "pos_m": [
+       7.79,
+       0,
+       -1.25
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the quay edge, z = 0 at the walking surface; the gangway falls along +X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_HarborTimberBleached",
+    "M_BM_RopeFibre",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 18402,
+   "vertices": 16587,
+   "geometry_sha256": "e112b0d9ebf8f5ef534ad942cb86bbf3c0418e9248ff36e2269e4818fde93c85",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2015536996,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Gangway of 8 m whose lower 3 m lie in the splash of high water: iron grating there instead of planks, iron cheek plates, one stanchion rusted through, the last one bent. The iron roller stands on the half-tide landing ORRA-1581 (-1.25). Falls 7 degrees, 1.1 m clear, rope on one side.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1587",
+   "family_id": "F087",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1587_ServiceStair_WornWallSteps",
+   "asset_name": "Harbor service staircase",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1587_ServiceStair_WornWallSteps.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1587_ServiceStair_WornWallSteps.png"
+   },
+   "dimensions_m": [
+    3.0215,
+    1.338,
+    2.4307
+   ],
+   "bounds_min_m": [
+    -0.1869,
+    -1.095,
+    -1.6428
+   ],
+   "bounds_max_m": [
+    2.8346,
+    0.243,
+    0.7879
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "top",
+      "pos_m": [
+       -0.03,
+       -0.5,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "quay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "landing",
+      "pos_m": [
+       2.68,
+       -0.5,
+       -1.25
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the quay edge at the head of the flight: y = 0 quay face, z = 0 walking surface; the steps fall along +X and stand out 1.02 m over the water (-Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_LeadSheet",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 29004,
+   "vertices": 18322,
+   "geometry_sha256": "223c9b107dce0a1f4530636c79383fb7267bc5c12cc2108bc3ff229695e1a109",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1088686196,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stone steps that stand out of the quay wall, trodden hollow by up to 36 mm, each on a corbel, with a slack chain on iron posts. Seven steps of 0.179 x 0.33 m from the quay to -1.25, the level of the half-tide landing ORRA-1581. The stones bed 0.24 m into ORRA-0082 or ORRA-1582. The lower three are under water at high tide.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1588",
+   "family_id": "F088",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1588_FloatingPontoon_IronTanks",
+   "asset_name": "Small floating pontoon",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1588_FloatingPontoon_IronTanks.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1588_FloatingPontoon_IronTanks.png"
+   },
+   "dimensions_m": [
+    4.0,
+    3.597,
+    1.1818
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -1.542,
+    -0.6851
+   ],
+   "bounds_max_m": [
+    2.0,
+    2.055,
+    0.4967
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     3,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "gangway",
+      "pos_m": [
+       -0.7,
+       0,
+       0.4
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x-",
+      "pos_m": [
+       -2.0,
+       0,
+       0.4
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       2.0,
+       0,
+       0.4
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "berth",
+      "pos_m": [
+       0,
+       -1.5,
+       0.4
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "guide post 1",
+      "pos_m": [
+       -1.35,
+       1.81,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "guide post 2",
+      "pos_m": [
+       1.35,
+       1.81,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the float, z = 0 at the WATERLINE (place at -1.6 for mean water); deck at +0.40",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_HarborWeed",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_HarborTimberBleached",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 30528,
+   "vertices": 24000,
+   "geometry_sha256": "990fd30039df6faf26754934582bb07b88184abd3224f141e20c33bf41feba2c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 642098600,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pontoon on two riveted iron tanks, rusted and overgrown along the waterline, with an open slatted deck. Same size, deck height and guide collars as ORRA-0088, so either can take the other's place. Rough check: the tanks displace about 1.2 t at this draught.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1589",
+   "family_id": "F089",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1589_SlipwayRamp_WashedOut",
+   "asset_name": "Stone slipway ramp",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1589_SlipwayRamp_WashedOut.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1589_SlipwayRamp_WashedOut.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.1403,
+    1.879
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -2.0728,
+    -1.7498
+   ],
+   "bounds_max_m": [
+    4.0,
+    2.0675,
+    0.1292
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.0,
+     0,
+     -0.5
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upper",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "lower",
+      "pos_m": [
+       4.0,
+       0,
+       -0.5
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "upper end on the centre line, z = 0 at the ramp surface; the ramp falls 1:8 along +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_GravelCompacted",
+    "M_BM_BasaltSett",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 62044,
+   "vertices": 35164,
+   "geometry_sha256": "7ef0eecfe08063ac0e0e9cdcfa7fc13f756599da066920b8ca4f2c7d36cc4e34",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1771671192,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Slipway piece with a washed-out hole of about 2 x 1.5 m: gravel, cobbles and loosened slabs lie up to 0.16 m below the paving. The rest is worn almost smooth. Same size, fall and ends as ORRA-0089. The collision surface stays flat, so nobody trips; a cart wheel would.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1590",
+   "family_id": "F090",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1590_BoatCradle_ScrubbingGrid",
+   "asset_name": "Wooden boat cradle",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1590_BoatCradle_ScrubbingGrid.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1590_BoatCradle_ScrubbingGrid.png"
+   },
+   "dimensions_m": [
+    6.2,
+    4.6414,
+    4.705
+   ],
+   "bounds_min_m": [
+    -3.1,
+    -1.6214,
+    -0.9
+   ],
+   "bounds_max_m": [
+    3.1,
+    3.02,
+    3.805
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "keel",
+      "pos_m": [
+       0,
+       0,
+       0.5
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "berth side",
+      "pos_m": [
+       0,
+       -1.6,
+       0.4
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the grid, z = 0 on the beach: set it at low water (-2.4)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_HarborWeed",
+    "M_BM_HarborTimberBleached"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 19036,
+   "vertices": 15471,
+   "geometry_sha256": "f6d1d122bb55f839e462cdcaeaa76b11353d03e71eee2dbe2c8a52285fef6bdd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 11
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1971795514,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Scrubbing grid: at high tide a boat floats over it and is tied to the two posts, at low tide it sits on the timbers and its bottom can be cleaned. For boats of 6 to 9 m, keel 0.5 m above the beach. Posts lean on struts, one crossbeam has broken off shorter.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1591",
+   "family_id": "F091",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1591_NetDryingRack_WindScreen",
+   "asset_name": "Covered net-drying rack",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1591_NetDryingRack_WindScreen.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1591_NetDryingRack_WindScreen.png"
+   },
+   "dimensions_m": [
+    4.3,
+    1.8514,
+    2.8403
+   ],
+   "bounds_min_m": [
+    -2.15,
+    -0.9638,
+    -0.153
+   ],
+   "bounds_max_m": [
+    2.15,
+    0.8876,
+    2.6873
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the rack, z = 0 at grade; the closed side looks along +Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_HarborTimberBleached",
+    "M_BM_RopeFibre",
+    "M_BM_RopeFibre_Tanned"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 76348,
+   "vertices": 49242,
+   "geometry_sha256": "d5f4362820e3a0abf1b1f62aac5e083b21ba81963e9bf76a7fc4bef08d47783f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1802198812,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Net rack for an exposed shore: three stone stubs, posts strapped to them with iron, a shingled screen on the weather side with some shingles gone. Two poles, two nets of real mesh, one bark-tanned. Turn the closed side to the wind.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 4.1x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1592",
+   "family_id": "F092",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1592_CargoWinch_HoodedCrab",
+   "asset_name": "Hand-powered cargo winch",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1592_CargoWinch_HoodedCrab.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1592_CargoWinch_HoodedCrab.png"
+   },
+   "dimensions_m": [
+    1.81,
+    1.6832,
+    2.0532
+   ],
+   "bounds_min_m": [
+    -0.905,
+    -1.0542,
+    -0.4079
+   ],
+   "bounds_max_m": [
+    0.905,
+    0.6291,
+    1.6453
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "rope",
+      "pos_m": [
+       0.12,
+       -1.05,
+       0.015
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the base stone; z = 0 is the winch base, the stone reaches down to -0.40 (set it at quay level -0.10)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_RopeFibre",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 19870,
+   "vertices": 11225,
+   "geometry_sha256": "ef96e540a26762fffa384b0709e447bc64d1bfb379238fd557428d8ebb9367b9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1137019840,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cast hand winch under a copper hood that keeps the spray off, rust running from the feet onto its stone. 52:13 gears with meshing teeth, ratchet, two cranks a half turn apart. The edge of the hood is 1.3 m above the base: people of normal height stoop to it or stand beside it. One static mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1593",
+   "family_id": "F093",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1593_CraneLatticeFrame_SheerLegs",
+   "asset_name": "Harbor crane lattice frame",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1593_CraneLatticeFrame_SheerLegs.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1593_CraneLatticeFrame_SheerLegs.png"
+   },
+   "dimensions_m": [
+    8.8591,
+    5.4025,
+    9.7792
+   ],
+   "bounds_min_m": [
+    -5.2591,
+    -2.7007,
+    -4.0592
+   ],
+   "bounds_max_m": [
+    3.6,
+    2.7018,
+    5.72
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hook",
+      "pos_m": [
+       3.49,
+       0,
+       1.44
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "winch",
+      "pos_m": [
+       -3.0,
+       0,
+       0.3
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the quay edge (x = 0), z = 0 on the quay; water and hook on +X, anchor stone at -4.5",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 33432,
+   "vertices": 32086,
+   "geometry_sha256": "28d713a9eaa86601e7a777b861f4b127596c27a4aee1f6306cfd830b323ad0db",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 571975918,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fixed sheer legs over the berth: two riveted lattice legs that stand on stone footings in the water, a stiff lattice stay back to an anchor stone on the quay. Head 5.6 m above the quay, hook 3.5 m in front of the quay face. The footings are dry only at low tide. Lead block for a winch at x = -3 (ORRA-0092 or ORRA-1592).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1594",
+   "family_id": "F094",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1594_StorageShed_PiledStore",
+   "asset_name": "Harbor storage shed module",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1594_StorageShed_PiledStore.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1594_StorageShed_PiledStore.png"
+   },
+   "dimensions_m": [
+    4.02,
+    4.8369,
+    9.968
+   ],
+   "bounds_min_m": [
+    -2.0107,
+    -4.32,
+    -6.0
+   ],
+   "bounds_max_m": [
+    2.0093,
+    0.5169,
+    3.968
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "door",
+      "pos_m": [
+       0,
+       0.35,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "ladder foot",
+      "pos_m": [
+       0,
+       -3.9,
+       -3.1
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "hoist",
+      "pos_m": [
+       -0.075,
+       -4.22,
+       0.9
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "on the quay edge, middle of the door: y = 0 is the edge, z = 0 the quay, the hut stands over the water on -Y",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_HarborWeed",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_HarborTimberBleached",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_HallGlass",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 66412,
+   "vertices": 51272,
+   "geometry_sha256": "6ad38dd059bc7000fb5118792d499cd6b7aa90e713ab51281de168fea51af741",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 24
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 826869444,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Net store on six piles in the tideway, 3.2 x 3.2 m, 0.35 m off the quay. The piles are eaten thin between the tide marks, the lower ends of the wall boards are gone ragged. Door from the quay, hatch to the water with a hoist and a ladder down to low water. Floor 0.12 m above the quay. Climbing the ladder needs game logic.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.02x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1595",
+   "family_id": "F095",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1595_FerryShelter_SprayWall",
+   "asset_name": "Ferry waiting shelter",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1595_FerryShelter_SprayWall.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1595_FerryShelter_SprayWall.png"
+   },
+   "dimensions_m": [
+    4.4435,
+    2.5308,
+    2.8215
+   ],
+   "bounds_min_m": [
+    -2.2224,
+    -1.6257,
+    -0.1254
+   ],
+   "bounds_max_m": [
+    2.2211,
+    0.9051,
+    2.6962
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "front",
+      "pos_m": [
+       0,
+       0.8,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the floor, z = 0 at grade; open lee side on +Y, the hollow spray wall towards the sea on -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_BrassAged",
+    "M_BM_HallGlass",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_HarborTimberBleached"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 12152,
+   "vertices": 6558,
+   "geometry_sha256": "604a74cba6a5a7338ecb035a93f9b728cf4c48e6544e5b3a0d694809e9629eb2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1869958679,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stone shelter for exposed quays. The wall towards the sea is hollowed like a wave wall and throws spray back, two brass-framed slots at eye height of a seated person look out over the water. Stone slab roof, bench for five. Head room 2.1 m under the beam.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1596",
+   "family_id": "F096",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1596_NavigationMarker_TideStaff",
+   "asset_name": "Harbor navigation marker",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1596_NavigationMarker_TideStaff.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1596_NavigationMarker_TideStaff.png"
+   },
+   "dimensions_m": [
+    2.1652,
+    1.9385,
+    6.81
+   ],
+   "bounds_min_m": [
+    -1.0807,
+    -0.7634,
+    -4.5
+   ],
+   "bounds_max_m": [
+    1.0844,
+    1.1752,
+    2.31
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "quay side",
+      "pos_m": [
+       0,
+       0.6,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front of the board at x = 0, z = 0 at quay level; stands in the harbour, read from -Y; bed at -4",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_HarborWeed",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_PaintedTimber_Cream",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_BrassAged",
+    "M_BM_CopperPatina",
+    "M_BM_HarborPaintRed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 19236,
+   "vertices": 12480,
+   "geometry_sha256": "27226e171480fd27ee3d3530294474c8a299b8f4f3bc702b47d820928251c0a6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 370219572,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Tide gauge for the harbour entrance. The board shows quarter metres, brass bars count the half metres above low water, three long bars mark low, mean and high water (-2.4, -1.6, -0.9). A copper float lifts a red pointer on the upper board; it is set at mean water and part of the mesh. No letters or figures.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1597",
+   "family_id": "F097",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1597_PierRailing_StoneChain",
+   "asset_name": "Pier safety railing",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1597_PierRailing_StoneChain.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1597_PierRailing_StoneChain.png"
+   },
+   "dimensions_m": [
+    2.0475,
+    0.225,
+    1.3695
+   ],
+   "bounds_min_m": [
+    -0.024,
+    0.0495,
+    -0.3363
+   ],
+   "bounds_max_m": [
+    2.0235,
+    0.2745,
+    1.0333
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0.16,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0.16,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the quay edge: y = 0 is the edge, the posts stand inside it on +Y, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 10680,
+   "vertices": 5368,
+   "geometry_sha256": "fd798fee3789fd3e8726a7c9c900a188e0bc065331cd165e35a0b78670440548",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1463047146,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stone posts worn thin by spray, with two hanging chains leaded into them. Post spacing 1 m stays the same along a run of 2 m pieces and the chains run through the seam. Posts reach 0.32 m into the paving. The chain sags to 0.79 m, so it marks an edge more than it stops a fall: use ORRA-0097 where people crowd.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.049 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1598",
+   "family_id": "F098",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1598_BreakwaterSegment_Slumped",
+   "asset_name": "Wave-battered breakwater segment",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1598_BreakwaterSegment_Slumped.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1598_BreakwaterSegment_Slumped.png"
+   },
+   "dimensions_m": [
+    9.3734,
+    12.4108,
+    6.0078
+   ],
+   "bounds_min_m": [
+    -0.7559,
+    -6.3472,
+    -5.0939
+   ],
+   "bounds_max_m": [
+    8.6175,
+    6.0636,
+    0.914
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       8.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece on the crest line, z = 0 at quay level; open sea on -Y, harbour on +Y; 8 m along +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 167144,
+   "vertices": 100146,
+   "geometry_sha256": "3ee2ae29e976848a698c3f8cd505dfe47e3e77efc4c50fc6c623e5352a8828d7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 215502541,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Breach in the rock breakwater: over about 4 m the crest has slumped to -1.7, so the gap is dry only below mean water, and the blocks lie fanned out on the harbour side. Same cross section as ORRA-0098 at both ends; push neighbours 0.3 to 0.6 m into it, the blocks do not interlock like a repeated 0098. Rough walking, no path.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1599",
+   "family_id": "F099",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1599_ObservationPlatform_RockLedge",
+   "asset_name": "Coastal observation platform",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1599_ObservationPlatform_RockLedge.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1599_ObservationPlatform_RockLedge.png"
+   },
+   "dimensions_m": [
+    8.6339,
+    5.848,
+    3.6656
+   ],
+   "bounds_min_m": [
+    -3.6335,
+    -3.041,
+    -0.5556
+   ],
+   "bounds_max_m": [
+    5.0004,
+    2.807,
+    3.11
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "stair foot",
+      "pos_m": [
+       -3.51,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "dial",
+      "pos_m": [
+       2.95,
+       0,
+       2.9000000000000004
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "stair-side edge of the top on the centre line, z = 0 at grade; the steps fall along -X, view side is +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_CopperPatina",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 111872,
+   "vertices": 56837,
+   "geometry_sha256": "eaf1afd21211d1c63bac167e6439bc5302d75e18d4c6ad1116d936143b243e14",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 33
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1640150262,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Natural lookout on a ledge of layered limestone: twelve steps cut into the rock and hollow from use, iron stanchions with two ropes, a copper sighting dial without letters. Top 2.1 m above grade, about 3.6 m across. The foot is wet and mossy as if spray reaches it. Sink it a little into the terrain and hide the foot with loose stones.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1600",
+   "family_id": "F100",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1600_FishCleaningStation_TideBasins",
+   "asset_name": "Fish-cleaning station",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1600_FishCleaningStation_TideBasins.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-1600_FishCleaningStation_TideBasins.png"
+   },
+   "dimensions_m": [
+    3.8498,
+    1.0817,
+    1.12
+   ],
+   "bounds_min_m": [
+    -1.9243,
+    -0.5051,
+    -0.0593
+   ],
+   "bounds_max_m": [
+    1.9255,
+    0.5766,
+    1.0607
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "worker",
+      "pos_m": [
+       0,
+       -0.9,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "tide",
+      "pos_m": [
+       0,
+       0.6,
+       0.42
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre, z = 0 at its own foot: stand it on a slip or low ledge at -1.32, then high water (-0.9) fills the basins to 0.42; worker on -Y, water on +Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_RopeFibre",
+    "M_BM_HarborWeed",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_BasaltSett",
+    "M_BM_HarborTimberBleached",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 12840,
+   "vertices": 8754,
+   "geometry_sha256": "71d03e672b973b669f939e11ac8211b8db732c36e3a64acba8f132c56c6e06ab",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 874286551,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two stone keep basins filled by the tide with a gutting slab between them. Sluice boards slide in iron guides: the right one is drawn up, the left one is down. The outside is weed up to the water mark. No water mesh: add a plane at z = 0.42 in each basin (0.95 x 0.71 m).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2081",
+   "family_id": "F081",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2081_WharfDeck_Patched4m",
+   "asset_name": "Modular timber wharf deck",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2081_WharfDeck_Patched4m.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2081_WharfDeck_Patched4m.png"
+   },
+   "dimensions_m": [
+    3.9942,
+    3.998,
+    0.5774
+   ],
+   "bounds_min_m": [
+    0.0028,
+    -4.0,
+    -0.5205
+   ],
+   "bounds_max_m": [
+    3.997,
+    -0.002,
+    0.0569
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.0,
+     4.0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "shore",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "sea",
+      "pos_m": [
+       2,
+       -4,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "x-",
+      "pos_m": [
+       0,
+       -2,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       4,
+       -2,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bent 1",
+      "pos_m": [
+       2,
+       -1,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "bent 2",
+      "pos_m": [
+       2,
+       -3,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "shore corner: x = 0 start of the run, y = 0 on the quay face, deck extends to y = -4, z = 0 at the plank tops",
+   "material_slots": [
+    "M_BM_HarborTimberBleached",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_IronPaintGreen"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 11820,
+   "vertices": 8083,
+   "geometry_sha256": "fdb7f31ce973e5d4723fcea923a881f41a2cf5915bd47749c69383b6ff2b34a9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 359554290,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wharf deck, 4 x 4 m on the grid of ORRA-0081, after decades of repairs: fresh planks between grey ones, a patch let in over a hole, an iron plate, new joists bolted to old ones, two riveted beams beside the old cap beam. Put WharfDeck_SplicedBent at both bent points.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2081",
+   "family_id": "F081",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2081_WharfDeck_SplicedBent",
+   "asset_name": "Modular timber wharf deck",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2081_WharfDeck_SplicedBent.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2081_WharfDeck_SplicedBent.png"
+   },
+   "dimensions_m": [
+    2.6344,
+    0.4952,
+    5.487
+   ],
+   "bounds_min_m": [
+    -1.1942,
+    -0.2476,
+    -6.0
+   ],
+   "bounds_max_m": [
+    1.4403,
+    0.2476,
+    -0.513
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "deck",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "middle between the two piles, z = 0 at deck level; heads at -0.51 under the cap beam, feet at -6.0. x runs along the wharf edge like ORRA-0081_TimberWharfDeck_PileBent",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_HarborWeed",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_IronPaintGreen",
+    "M_BM_TimberEndGrain"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 11898,
+   "vertices": 8640,
+   "geometry_sha256": "10ffe9b145a79f3a95373701e6dcf54caa63916a329038195b8c7b374b6ec6bd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1015963657,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two piles whose heads were replaced and joined by long bolted laps, one of them with fresh timber, an iron pile set beside the weaker one, and one new brace. For ORRA-2081; fits ORRA-0081 as well.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.513 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2082",
+   "family_id": "F082",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2082_QuayWall_BrickPatched4m",
+   "asset_name": "Cut-stone quay wall",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2082_QuayWall_BrickPatched4m.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2082_QuayWall_BrickPatched4m.png"
+   },
+   "dimensions_m": [
+    4.0,
+    1.0785,
+    4.0184
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0776,
+    -4.0
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.0009,
+    0.0184
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water side",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "land side",
+      "pos_m": [
+       2,
+       1,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the quay edge: y = 0 is the coping face, water on -Y, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_BrickCoursed",
+    "M_BM_BrickFace",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_JointGrit",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 38928,
+   "vertices": 26526,
+   "geometry_sha256": "6385658041b432b7a32092e4773e83c17569ec246524e3f482fa353ffdabeecc",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 612669639,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Quay wall with a brick patch 1.44 m wide, sharp new stones between worn ones, three wall anchors, two baulks in place of a lost coping stone and a drain. Same length, height and end pattern as ORRA-0082 and ORRA-1582.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2083",
+   "family_id": "F083",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2083_MooringPost_ScarfedHead",
+   "asset_name": "Weathered mooring post",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2083_MooringPost_ScarfedHead.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2083_MooringPost_ScarfedHead.png"
+   },
+   "dimensions_m": [
+    0.6525,
+    0.5506,
+    7.1
+   ],
+   "bounds_min_m": [
+    -0.3,
+    -0.3117,
+    -6.0
+   ],
+   "bounds_max_m": [
+    0.3525,
+    0.2389,
+    1.1
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "line",
+      "pos_m": [
+       0,
+       0,
+       0.45
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the post at quay level; foot at -6",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_CastIron",
+    "M_BM_HarborWeed",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CopperPatina",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 9924,
+   "vertices": 7288,
+   "geometry_sha256": "a7a82c6dea9a9499c5e6a318b1183e650ecc3167aae89102b9cac5c9daccfe5b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 882576873,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Mooring post with a new head: the pale upper length is joined to the old pile by a lap of 1.1 m with four iron bands. New cross pin, copper cap. Same thickness as ORRA-0083, so it fits the same guide collars above the splice only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2084",
+   "family_id": "F084",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2084_MooringRing_CrampedStone",
+   "asset_name": "Iron mooring ring assembly",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2084_MooringRing_CrampedStone.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2084_MooringRing_CrampedStone.png"
+   },
+   "dimensions_m": [
+    1.0476,
+    0.5671,
+    1.3272
+   ],
+   "bounds_min_m": [
+    -0.5231,
+    -0.2129,
+    -1.5718
+   ],
+   "bounds_max_m": [
+    0.5245,
+    0.3542,
+    -0.2446
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0.15,
+       -0.62
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "line",
+      "pos_m": [
+       0.16,
+       -0.13,
+       -0.89
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the quay face at the walking level; stone from -0.25 to -0.99",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_LeadSheet",
+    "M_BM_IronPaintGreen",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 1916,
+   "vertices": 1118,
+   "geometry_sha256": "d32846afc8e4fa5cf7888eb9455c470af96f4bfb077cf458e1609d9b9b5173d8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1858133352,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cracked ring stone, held together by two leaded cramps. The stub of the old staple was sawn off; a new ring hangs beside it on a bolted cross plate. Stands 20 mm proud and beds 0.34 m into any quay wall.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.245 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2085",
+   "family_id": "F085",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2085_TimberBollard_IronSleeve",
+   "asset_name": "Timber bollard",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2085_TimberBollard_IronSleeve.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2085_TimberBollard_IronSleeve.png"
+   },
+   "dimensions_m": [
+    0.72,
+    0.72,
+    1.128
+   ],
+   "bounds_min_m": [
+    -0.36,
+    -0.36,
+    -0.2
+   ],
+   "bounds_max_m": [
+    0.36,
+    0.36,
+    0.928
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "line",
+      "pos_m": [
+       0,
+       0,
+       0.56
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the post at quay level; foot at -0.2",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6124,
+   "vertices": 3574,
+   "geometry_sha256": "cee0d866c29b281d8aef83491cbee3fc93b3d84be4dc59a1aef8e018808de7d4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 889930586,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old bollard whose foot had rotted: it now stands in a riveted iron sleeve with a bolted flange, tightened with oak wedges. 0.93 m high, sleeve 0.43 m. Keep the axis at least 0.45 m from the quay edge.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2086",
+   "family_id": "F086",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2086_Gangway_TrussRodRepair",
+   "asset_name": "Harbor access gangway",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2086_Gangway_TrussRodRepair.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2086_Gangway_TrussRodRepair.png"
+   },
+   "dimensions_m": [
+    9.1224,
+    1.452,
+    2.3821
+   ],
+   "bounds_min_m": [
+    -0.1725,
+    -0.6976,
+    -1.3913
+   ],
+   "bounds_max_m": [
+    8.9499,
+    0.7544,
+    0.9907
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "quay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "foot",
+      "pos_m": [
+       8.803,
+       0,
+       -1.2
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the quay edge, z = 0 at the walking surface; the gangway falls along +X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_CastIron",
+    "M_BM_IronPaintGreen",
+    "M_BM_HarborTimberBleached"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 22768,
+   "vertices": 14748,
+   "geometry_sha256": "d6e2d21df42f985d4f797edeb3009ee413b9069fed9289f5c52d5434558099b0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1795222419,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Gangway of 9 m kept in use: one string has a new middle piece with iron fish plates, truss rods with turnbuckles underneath, fresh planks between grey ones, an iron sheet over a hole, a timber rail on one side and a pipe rail on the other. The roller stands on the pontoon ORRA-0088, 1588 or 2088 at mean water (deck -1.2); pitch the actor for other levels.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2087",
+   "family_id": "F087",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2087_ServiceStair_TimberOverStone",
+   "asset_name": "Harbor service staircase",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2087_ServiceStair_TimberOverStone.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2087_ServiceStair_TimberOverStone.png"
+   },
+   "dimensions_m": [
+    4.0888,
+    1.5776,
+    4.8934
+   ],
+   "bounds_min_m": [
+    -0.0888,
+    -1.5728,
+    -4.0016
+   ],
+   "bounds_max_m": [
+    4.0,
+    0.0048,
+    0.8918
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "quay",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "top side",
+      "pos_m": [
+       0,
+       -0.73,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "boat landing",
+      "pos_m": [
+       3.2,
+       -1.36,
+       -1.4
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "x = 0 start of the flight, y = 0 against the quay face, z = 0 quay level; treads fall along +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_CastIron",
+    "M_BM_HarborTimberBleached",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 15124,
+   "vertices": 11279,
+   "geometry_sha256": "aba254f68c46ab3c94e3195c47fadf4fea16cf9f3afb650633e90bb2e6c4f3b1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 24
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 624929970,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "A new timber flight stands on posts over the broken stone stair it replaces. Eight steps of 0.175 x 0.28 m, 1.2 m clear, landing 1.7 m long at -1.40: the levels of ORRA-0087. The quay side is open. Old blocks reach down to -4.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2088",
+   "family_id": "F088",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2088_FloatingPontoon_OddFloats",
+   "asset_name": "Small floating pontoon",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2088_FloatingPontoon_OddFloats.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2088_FloatingPontoon_OddFloats.png"
+   },
+   "dimensions_m": [
+    4.0,
+    3.77,
+    1.0741
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -1.715,
+    -0.5337
+   ],
+   "bounds_max_m": [
+    2.0,
+    2.055,
+    0.5404
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     3,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "gangway",
+      "pos_m": [
+       -0.7,
+       0,
+       0.4
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x-",
+      "pos_m": [
+       -2.0,
+       0,
+       0.4
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "x+",
+      "pos_m": [
+       2.0,
+       0,
+       0.4
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "berth",
+      "pos_m": [
+       0,
+       -1.56,
+       0.4
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "guide post 1",
+      "pos_m": [
+       -1.35,
+       1.81,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "guide post 2",
+      "pos_m": [
+       1.35,
+       1.81,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the float, z = 0 at the WATERLINE (place at -1.6 for mean water); deck at +0.40",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_IronPaintGreen",
+    "M_BM_RopeFibre",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_HarborTimberBleached",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 31572,
+   "vertices": 20896,
+   "geometry_sha256": "e09f6211fe363378da33057e2448ef30d95cd64c0bdb285cd78dd6680502db78",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1093886997,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pontoon kept afloat with whatever was at hand: two casks, an iron drum, a bundle of logs. Fresh planks and joist, half of the edge timber renewed, one cleat replaced by a timber bar. Same size, deck height and guide collars as ORRA-0088.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2089",
+   "family_id": "F089",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2089_SlipwayRamp_Relaid",
+   "asset_name": "Stone slipway ramp",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2089_SlipwayRamp_Relaid.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2089_SlipwayRamp_Relaid.png"
+   },
+   "dimensions_m": [
+    4.0,
+    4.0221,
+    1.8732
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -2.0099,
+    -1.7498
+   ],
+   "bounds_max_m": [
+    4.0,
+    2.0123,
+    0.1235
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.0,
+     0,
+     -0.5
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upper",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "lower",
+      "pos_m": [
+       4.0,
+       0,
+       -0.5
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "upper end on the centre line, z = 0 at the ramp surface; the ramp falls 1:8 along +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_BasaltSett"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 53583,
+   "vertices": 27437,
+   "geometry_sha256": "cc2f7a2aab63277fbaea9e84dd8ac6000242aff8ecc59b3f9871abb5a16f74ea",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1264377350,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Slipway piece relaid on one side: new grooved slabs there, old uneven setts on the other, two iron strips on timber for boat keels between them, baulks in place of one lost curb. Same size, fall and ends as ORRA-0089. The strips stand 8 mm proud and lie 0.62 m apart, 0.22 m off the centre line.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2090",
+   "family_id": "F090",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2090_BoatCradle_KeelBlocksShores",
+   "asset_name": "Wooden boat cradle",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2090_BoatCradle_KeelBlocksShores.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2090_BoatCradle_KeelBlocksShores.png"
+   },
+   "dimensions_m": [
+    6.0632,
+    3.7894,
+    1.4695
+   ],
+   "bounds_min_m": [
+    -2.65,
+    -1.8945,
+    -0.0049
+   ],
+   "bounds_max_m": [
+    3.4132,
+    1.895,
+    1.4646
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "keel",
+      "pos_m": [
+       0,
+       0,
+       0.575
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the keel line, z = 0 at grade; the keel runs along X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_LimestoneWeathered",
+    "M_BM_HarborTimberBleached",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 11566,
+   "vertices": 6759,
+   "geometry_sha256": "e5b75167a1a8bce6b823b9ca0fe7f9d1d3a857df297a174598686686ac617622",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1255062104,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Five stacks of keel blocks, 1.2 m apart, patched with fresh timber and one stone, and four loose props with rope-wrapped pads. Carries a boat of 5 to 8 m, keel at 0.58 m, bilge at about 1.4 m height and 1 m off the centre. The props belong to the mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2091",
+   "family_id": "F091",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2091_NetDryingRack_OldSpars",
+   "asset_name": "Covered net-drying rack",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2091_NetDryingRack_OldSpars.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2091_NetDryingRack_OldSpars.png"
+   },
+   "dimensions_m": [
+    5.25,
+    2.6144,
+    3.136
+   ],
+   "bounds_min_m": [
+    -2.6,
+    -1.3065,
+    -0.165
+   ],
+   "bounds_max_m": [
+    2.65,
+    1.3079,
+    2.971
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the rack, z = 0 at grade; ridge along X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RopeFibre",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_CastIron",
+    "M_BM_HarborTimberBleached",
+    "M_BM_RopeFibre_Tanned",
+    "M_BM_IronPaintGreen"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 63210,
+   "vertices": 36475,
+   "geometry_sha256": "3d834e105517bc0ca49ebce43dfe097221a8303f59fa749873127728723685d2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 524116646,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Net rack built from an old ship's spars: the mast is the ridge and still carries its bands, rings and a cleat, two yards hang under it on ropes. Roof patched from shingles, boards and corrugated sheet; one leg is new. Head room under the yards 1.9 m, so people stoop at the nets.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 4.05x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2092",
+   "family_id": "F092",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2092_CargoWinch_RebuiltFrame",
+   "asset_name": "Hand-powered cargo winch",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2092_CargoWinch_RebuiltFrame.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2092_CargoWinch_RebuiltFrame.png"
+   },
+   "dimensions_m": [
+    1.81,
+    1.8548,
+    1.339
+   ],
+   "bounds_min_m": [
+    -0.905,
+    -1.0542,
+    -0.2408
+   ],
+   "bounds_max_m": [
+    0.905,
+    0.8007,
+    1.0982
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "rope",
+      "pos_m": [
+       0.12,
+       -1.05,
+       0.015
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the base, z = 0 at the winch base; its skids reach down to -0.24",
+   "material_slots": [
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_CastIron",
+    "M_BM_IronPaintGreen",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_RopeFibre",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 17574,
+   "vertices": 9955,
+   "geometry_sha256": "d12e4bc0f861a2e120dffed5a303917c8a223a196fe57809ce59ddc0ee7aec38",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 861970186,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hand winch in its second life: the casting on one side broke and was replaced by an oak frame with bolted bearings, the drum is new too. Same gears and cranks as ORRA-1592, on two skids, held down with stones. One static mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2093",
+   "family_id": "F093",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2093_CraneLatticeFrame_TimberDerrick",
+   "asset_name": "Harbor crane lattice frame",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2093_CraneLatticeFrame_TimberDerrick.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2093_CraneLatticeFrame_TimberDerrick.png"
+   },
+   "dimensions_m": [
+    5.7124,
+    1.9053,
+    6.7784
+   ],
+   "bounds_min_m": [
+    -0.9508,
+    -0.9526,
+    -0.2234
+   ],
+   "bounds_max_m": [
+    4.7615,
+    0.9526,
+    6.555
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hook",
+      "pos_m": [
+       4.66,
+       0,
+       1.9
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the mast, z = 0 on the quay; jib over the water on +X",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 22202,
+   "vertices": 16919,
+   "geometry_sha256": "92c125dff890661ec1805c9976df492b3a0a6323efcbad89ab2b81408ed88093",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1581605706,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old derrick with a green lattice mast 6.4 m high; the jib broke and was lengthened with two fresh planks bolted to the old butt. Hook 4.7 m from the mast. The winch sits on the mast, cranks at 1.0 m on both sides. Fixed jib, one static mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2094",
+   "family_id": "F094",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2094_StorageShed_MixedRepairs",
+   "asset_name": "Harbor storage shed module",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2094_StorageShed_MixedRepairs.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2094_StorageShed_MixedRepairs.png"
+   },
+   "dimensions_m": [
+    5.7112,
+    5.102,
+    4.3321
+   ],
+   "bounds_min_m": [
+    -0.4266,
+    -0.879,
+    -0.1542
+   ],
+   "bounds_max_m": [
+    5.2846,
+    4.223,
+    4.1779
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "door",
+      "pos_m": [
+       2,
+       -0.2,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front left corner of the 4 x 4 m plot, z = 0 at grade; gable and doors face the water on -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_HarborTimberBleached",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_HallGlass",
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron",
+    "M_BM_LeadSheet",
+    "M_BM_ClayRoofTile"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 53498,
+   "vertices": 37126,
+   "geometry_sha256": "6bd94f1cccb26079729744602d8e009b4604f36577aec06c2a34791d1d4032c5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 17
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 172645234,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The net shed of ORRA-0094 after many winters: boards of four ages, corrugated patches on two walls, a roof of clay tiles, shingles, sheet iron and planks, one new door leaf and two raking props. Same 4 x 4 m plot, but the props need another 1.3 m on +X. Real interior with a shelf, casks and spars.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2095",
+   "family_id": "F095",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2095_FerryShelter_OldWheelhouse",
+   "asset_name": "Ferry waiting shelter",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2095_FerryShelter_OldWheelhouse.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2095_FerryShelter_OldWheelhouse.png"
+   },
+   "dimensions_m": [
+    3.2408,
+    3.0734,
+    3.3257
+   ],
+   "bounds_min_m": [
+    -1.6206,
+    -1.5595,
+    -0.1749
+   ],
+   "bounds_max_m": [
+    1.6202,
+    1.5138,
+    3.1509
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "door",
+      "pos_m": [
+       -0.31,
+       1.5,
+       0.09
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the plinth, z = 0 at grade; door on +Y, bowed front with the windows towards the water on -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_HarborTimberBleached",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_PaintedTimber_Cream",
+    "M_BM_HallGlass",
+    "M_BM_BrassAged",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_LeadSheet",
+    "M_BM_CopperPatina",
+    "M_BM_IronPaintGreen_Black"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 13642,
+   "vertices": 11351,
+   "geometry_sha256": "14f6770fbba43e466661c3f5e310aefda2edad5c0cf748c40bb9f90cc9b7a9b9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 16
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 908625559,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "An old wheelhouse, taken off its boat and set on a stone plinth as a ferry shelter. Two benches inside, seats for six, door opening without a door. One window boarded up, one pane missing, one front panel in new wood. Portholes, cowl vent and lamp are the original fittings. Floor at 0.30 m with one stone step; head room 2.1 m inside, 2.06 m in the door.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2096",
+   "family_id": "F096",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2096_NavigationMarker_ShipsMast",
+   "asset_name": "Harbor navigation marker",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2096_NavigationMarker_ShipsMast.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2096_NavigationMarker_ShipsMast.png"
+   },
+   "dimensions_m": [
+    5.0773,
+    4.7185,
+    7.4195
+   ],
+   "bounds_min_m": [
+    -2.686,
+    -1.8817,
+    -0.2295
+   ],
+   "bounds_max_m": [
+    2.3913,
+    2.8368,
+    7.19
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "axis of the mast, z = 0 at grade (headland, breakwater or quay)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_EarthPacked",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_TimberEndGrain",
+    "M_BM_HarborTimberBleached",
+    "M_BM_HarborPaintRed",
+    "M_BM_IronPaintGreen_Black"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 26848,
+   "vertices": 16238,
+   "geometry_sha256": "8ed286bef5f1bca0cb02fd2ad645ff8ff31e56b3d110559556e99dcd13aacf8b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1513348259,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Daymark made from an old ship's mast in a dry stone cairn. Cone below, ball above: a shape made for this world, not a real navigation code. The cracked foot is held by three new timbers and iron bands, one slat of the cone is missing and one is unpainted. Three rope stays reach 2.8 m out. 7.2 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2097",
+   "family_id": "F097",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2097_PierRailing_MixedLengths",
+   "asset_name": "Pier safety railing",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2097_PierRailing_MixedLengths.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2097_PierRailing_MixedLengths.png"
+   },
+   "dimensions_m": [
+    1.9993,
+    0.1607,
+    1.1442
+   ],
+   "bounds_min_m": [
+    -0.0013,
+    0.0195,
+    -0.0006
+   ],
+   "bounds_max_m": [
+    1.998,
+    0.1802,
+    1.1436
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0.1,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0.1,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the deck edge: y = 0 is the edge, the rail stands inside it on +Y, z = 0 at the walking surface",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LeadSheet",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4056,
+   "vertices": 2312,
+   "geometry_sha256": "c4117bf3070862afff79fc873594a465895dfb6268a9a615cabce29be7c419ce",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1665559360,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "A railing that has been mended with what was there: green pipe on the first metre, squared timber on the second, iron sockets between them. 2 m module, rail at 1.02 m, posts at 0.5 and 1.5 m like ORRA-0097. The change repeats every 2 m; mix it with ORRA-0097.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.020 m outside the bounds",
+     "texel_density: M_BM_RopeFibre: 2.21x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2098",
+   "family_id": "F098",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2098_BreakwaterSegment_CribRepair",
+   "asset_name": "Wave-battered breakwater segment",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2098_BreakwaterSegment_CribRepair.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2098_BreakwaterSegment_CribRepair.png"
+   },
+   "dimensions_m": [
+    4.8973,
+    6.9617,
+    4.8547
+   ],
+   "bounds_min_m": [
+    -0.2614,
+    -4.3608,
+    -4.4939
+   ],
+   "bounds_max_m": [
+    4.6359,
+    2.6009,
+    0.3607
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0.355
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0.355
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the centre line, z = 0 at quay level; open sea on -Y; deck at +0.355",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_CastIron",
+    "M_BM_HarborTimberBleached",
+    "M_BM_TimberEndGrain",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_JointGrit",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 110342,
+   "vertices": 60177,
+   "geometry_sha256": "3baa940728df1fda34681c737ea04e656ba5258aa0a932ed437bbb8125c9fa66",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 323814255,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Timber crib filled with stone, used to close a gap in the old breakwater. The upper logs are new, the lower ones are dark and overgrown. Plank path 3 m wide on top at +0.355: a step up from the quay. 4 m module; put it into the breach of ORRA-1598 or between two pieces of ORRA-0098. No railing.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2099",
+   "family_id": "F099",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2099_ObservationPlatform_OldPier",
+   "asset_name": "Coastal observation platform",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2099_ObservationPlatform_OldPier.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2099_ObservationPlatform_OldPier.png"
+   },
+   "dimensions_m": [
+    6.7452,
+    3.4405,
+    3.4965
+   ],
+   "bounds_min_m": [
+    -5.0255,
+    -1.721,
+    -0.1465
+   ],
+   "bounds_max_m": [
+    1.7197,
+    1.7195,
+    3.35
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "stair foot",
+      "pos_m": [
+       -4.93,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the old pier, z = 0 at grade; the stair falls along -X, view side is +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_HarborTimberBleached"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 22666,
+   "vertices": 17401,
+   "geometry_sha256": "3a77330d553abc70ad10e6fa908713dfd7b193ac4e583a4d64168ae08324bce1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 24
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1725466588,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Lookout on the stump of an old round pier: eight-sided deck on brackets, new timber next to old, 2.28 m above grade, 3.4 m across the flats. Stair with 12 risers of 0.19 m along -X. Rail 1.05 m. Head room under the brackets 1.4 m, so nobody walks under it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2100",
+   "family_id": "F100",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2100_FishCleaningStation_HatchTable",
+   "asset_name": "Fish-cleaning station",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2100_FishCleaningStation_HatchTable.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2100_FishCleaningStation_HatchTable.png"
+   },
+   "dimensions_m": [
+    2.4327,
+    0.9939,
+    1.7741
+   ],
+   "bounds_min_m": [
+    -1.02,
+    -0.462,
+    -0.0541
+   ],
+   "bounds_max_m": [
+    1.4127,
+    0.5319,
+    1.72
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "worker",
+      "pos_m": [
+       0,
+       -0.9,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the table, z = 0 at grade; the worker stands on -Y",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_LimestoneWeathered",
+    "M_BM_HarborTimberBleached",
+    "M_BM_CopperPatina",
+    "M_BM_RopeFibre",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 14446,
+   "vertices": 8073,
+   "geometry_sha256": "314f33a9b3d04dc4350da051f1ff215e39be039b070f9885add9ab3eae07f595",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 640710051,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Gutting table made from an old ship's hatch on two barrels, half of it covered with copper sheet that drains into a pail. Shelf and hooks behind on one old and one new post. Knife, brush box and pail are part of the mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.27x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2581",
+   "family_id": "F081",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2581_WharfDeck_InletLanding",
+   "asset_name": "Modular timber wharf deck",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2581_WharfDeck_InletLanding.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2581_WharfDeck_InletLanding.png"
+   },
+   "dimensions_m": [
+    3.6,
+    2.4418,
+    4.05
+   ],
+   "bounds_min_m": [
+    0.0,
+    -2.4458,
+    -3.5
+   ],
+   "bounds_max_m": [
+    3.6,
+    -0.004,
+    0.55
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "shore",
+      "pos_m": [
+       1.8,
+       0,
+       -0.45
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "sea",
+      "pos_m": [
+       1.8,
+       -2.2,
+       -0.45
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the bank edge at the start: y = 0 bank face, z = 0 bank level; deck at -0.45",
+   "material_slots": [
+    "M_BM_HarborTimberBleached",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_HarborWeed",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_IronPaintGreen",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 11658,
+   "vertices": 9112,
+   "geometry_sha256": "d6ed64ab1ae437119c4116fd5598f595e912ab05bf077aa34b7a562e049adaf9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1012897871,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small landing for a calm inlet, 3.6 x 2.2 m, one step (0.45 m) below the bank and 0.45 m above high water. Cut corners with a mitred border plank, two turned posts for the lines, a low step on iron brackets for getting into a boat. Poles reach -3.5; bed of the inlet at -2.6.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2582",
+   "family_id": "F082",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2582_QuayWall_DryStoneBank4m",
+   "asset_name": "Cut-stone quay wall",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2582_QuayWall_DryStoneBank4m.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2582_QuayWall_DryStoneBank4m.png"
+   },
+   "dimensions_m": [
+    4.0,
+    2.0219,
+    2.8606
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.9187,
+    -2.827
+   ],
+   "bounds_max_m": [
+    4.0,
+    1.1033,
+    0.0336
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "water side",
+      "pos_m": [
+       1.6,
+       -0.7,
+       -1.3
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "land side",
+      "pos_m": [
+       2,
+       1.1,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the bank edge: y = 0 at the wall head, water on -Y, z = 0 at the top of the bank",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_EarthPacked",
+    "M_BM_JointGrit",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 33104,
+   "vertices": 19004,
+   "geometry_sha256": "b5f9187acf26a3c23d7b270aaf9a385c2b2ab6b53975628eae22582730ef284a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1440752123,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Dry-stone bank for a calm inlet, 4 m long and 2.7 m high, leaning back 1 in 6, with a mossy earth edge. Four through stones, 0.4 m apart in height, let a person climb down to a boat (a climb, not a stair for walking). Bed of the inlet at -2.6.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2583",
+   "family_id": "F083",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2583_MooringPost_PaintedInlet",
+   "asset_name": "Weathered mooring post",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2583_MooringPost_PaintedInlet.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2583_MooringPost_PaintedInlet.png"
+   },
+   "dimensions_m": [
+    0.5292,
+    0.3458,
+    4.866
+   ],
+   "bounds_min_m": [
+    -0.1542,
+    -0.1611,
+    -3.6
+   ],
+   "bounds_max_m": [
+    0.375,
+    0.1847,
+    1.266
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "line",
+      "pos_m": [
+       0,
+       -0.13,
+       -0.04
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "lantern",
+      "pos_m": [
+       0.332,
+       0,
+       0.83
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the post at bank level; foot at -3.6",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_HarborWeed",
+    "M_BM_LimestoneWeathered",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_PaintedTimber_Cream",
+    "M_BM_BrassAged",
+    "M_BM_IronPaintGreen"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7112,
+   "vertices": 4676,
+   "geometry_sha256": "45de18fd44a7eee215a94f568850f09b1f0df4f9bc09151b385c9670382bb8ab",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1745302085,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Slender painted post for a garden landing: deep green with a cream band and a turned head, two brass rings, a bracket for a small lantern (0.33 m from the axis). The colours carry no signal meaning. 0.16 m thick.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2584",
+   "family_id": "F084",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2584_MooringRing_StandingStone",
+   "asset_name": "Iron mooring ring assembly",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2584_MooringRing_StandingStone.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2584_MooringRing_StandingStone.png"
+   },
+   "dimensions_m": [
+    0.8055,
+    0.6389,
+    1.0939
+   ],
+   "bounds_min_m": [
+    -0.4125,
+    -0.3194,
+    -0.2789
+   ],
+   "bounds_max_m": [
+    0.3929,
+    0.3195,
+    0.815
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "line",
+      "pos_m": [
+       0,
+       -0.17,
+       0.36
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the stone at ground level; foot at -0.27",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_BrassAged",
+    "M_BM_BasaltSett"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3484,
+   "vertices": 1766,
+   "geometry_sha256": "75ba3a96b4d97d7f3d6f8095f1becd92013d87a943fd2292c198e2549203e05d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 594467984,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small standing stone on the bank with a brass mooring ring, for rowing boats in a calm inlet. 0.8 m high, foot 0.27 m deep in the ground.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2585",
+   "family_id": "F085",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2585_TimberBollard_SeatStump",
+   "asset_name": "Timber bollard",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2585_TimberBollard_SeatStump.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2585_TimberBollard_SeatStump.png"
+   },
+   "dimensions_m": [
+    0.8399,
+    0.84,
+    0.5659
+   ],
+   "bounds_min_m": [
+    -0.42,
+    -0.42,
+    -0.1
+   ],
+   "bounds_max_m": [
+    0.4199,
+    0.42,
+    0.4659
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "line",
+      "pos_m": [
+       0,
+       0,
+       0.25
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "seat",
+      "pos_m": [
+       0,
+       0,
+       0.455
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the stump at ground level; foot at -0.10",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6156,
+   "vertices": 3298,
+   "geometry_sha256": "b18d1bff24814706ca8ea4c445b86edeedc703d642890a5ada6c115dcd1c9dfa",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1324888762,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wide, low stump that serves as bollard and seat (0.455 m high), with rope handles, on a round of flat stones. For small boats.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2586",
+   "family_id": "F086",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2586_Gangway_CamberedBridge",
+   "asset_name": "Harbor access gangway",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2586_Gangway_CamberedBridge.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2586_Gangway_CamberedBridge.png"
+   },
+   "dimensions_m": [
+    5.0182,
+    1.56,
+    1.7464
+   ],
+   "bounds_min_m": [
+    -0.0091,
+    -0.78,
+    -0.3604
+   ],
+   "bounds_max_m": [
+    5.0091,
+    0.78,
+    1.386
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     5.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bank",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "far end",
+      "pos_m": [
+       5.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the bank edge, z = 0 at the walking surface; the bridge runs along +X, both ends level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_HarborTimberBleached",
+    "M_BM_TimberEndGrain"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 16970,
+   "vertices": 10606,
+   "geometry_sha256": "46b1e041da428294838d49dea87a669d6a4c79a00318acc0948d6b3855b32c87",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 18
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 390746897,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Arched footbridge, 5 m span, 1.24 m clear, rising 0.42 m in the middle, with crossed laths under the hand rail. Leads over a narrow inlet or to a landing at the same height; ends rest on bearer timbers 0.36 m deep. Steepest 19 degrees at the ends.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2587",
+   "family_id": "F087",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2587_ServiceStair_WaterSteps",
+   "asset_name": "Harbor service staircase",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2587_ServiceStair_WaterSteps.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2587_ServiceStair_WaterSteps.png"
+   },
+   "dimensions_m": [
+    2.8784,
+    3.4589,
+    4.18
+   ],
+   "bounds_min_m": [
+    -0.2278,
+    -3.3883,
+    -3.4
+   ],
+   "bounds_max_m": [
+    2.6506,
+    0.0706,
+    0.78
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bank",
+      "pos_m": [
+       1.2,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "water",
+      "pos_m": [
+       1.2,
+       -3.3,
+       -1.7
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the bank edge at the left end: x from 0 to 2.4, y = 0 bank face, z = 0 bank level; the steps fall towards the water (-Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_HarborTimberBleached",
+    "M_BM_CastIron",
+    "M_BM_HarborWeed",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 24624,
+   "vertices": 19072,
+   "geometry_sha256": "80ef1c2b454c1a415da7362ceb772f5b474a26ceca4690192073b2bdfec547a4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 16
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 186727064,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Broad timber steps down into a calm inlet, 2.4 m wide, ten steps of 0.17 x 0.33 m to -1.70, just under mean water. Six turned posts with rope on both sides. The lower five are under water at high tide. Set posts reach -3.4.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2588",
+   "family_id": "F088",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2588_FloatingPontoon_RowboatDock",
+   "asset_name": "Small floating pontoon",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2588_FloatingPontoon_RowboatDock.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2588_FloatingPontoon_RowboatDock.png"
+   },
+   "dimensions_m": [
+    4.2667,
+    3.5,
+    1.1439
+   ],
+   "bounds_min_m": [
+    -2.2667,
+    -1.75,
+    -0.3059
+   ],
+   "bounds_max_m": [
+    2.0,
+    1.75,
+    0.838
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "boat",
+      "pos_m": [
+       0.5,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "bank",
+      "pos_m": [
+       -2.0,
+       0,
+       0.28
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "post 1",
+      "pos_m": [
+       -2.13,
+       -0.95,
+       0.18
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "post 2",
+      "pos_m": [
+       -2.13,
+       0.95,
+       0.18
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the dock, z = 0 at the WATERLINE (place at -1.6 for mean water); deck at +0.28; the boat comes in from +X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_HarborTimberBleached",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 25926,
+   "vertices": 18333,
+   "geometry_sha256": "b0255ae2b6f4d6fb8a09ad916dba6241a19df48ad9620e6fcd27c25e276e3d70",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 779975217,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Floating berth for one rowing boat, open towards +X, 1.76 m wide and 3 m deep inside, with a soft rope edge. Arms 0.85 m wide. Two rings at the bank side slide on ORRA-0583 or ORRA-2583 posts (0.19 m clear). For calm water: the deck is only 0.28 m above it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2589",
+   "family_id": "F089",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2589_SlipwayRamp_LogRollers",
+   "asset_name": "Stone slipway ramp",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2589_SlipwayRamp_LogRollers.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2589_SlipwayRamp_LogRollers.png"
+   },
+   "dimensions_m": [
+    3.0,
+    1.9276,
+    0.9918
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.965,
+    -0.9197
+   ],
+   "bounds_max_m": [
+    3.0,
+    0.9626,
+    0.0721
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     3.0,
+     0,
+     -0.5
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upper",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "lower",
+      "pos_m": [
+       3.0,
+       0,
+       -0.5
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "upper end on the centre line, z = 0 at the bank level; the slip falls 1:6 along +X",
+   "material_slots": [
+    "M_BM_GravelCompacted",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_HarborTimberBleached"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6716,
+   "vertices": 3865,
+   "geometry_sha256": "4b1f7631e053e1177c3991967e8e8701ee438760a32341e6242c5e07d227faf6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1557752049,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Garden slip for a rowing boat: five turned rollers on iron pins between two timbers, a gravel bed with field stones along both sides. Same length, fall and width as ORRA-0589, so the two can follow each other. The rollers are part of the mesh and do not turn.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2590",
+   "family_id": "F090",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2590_BoatCradle_TwoTierRack",
+   "asset_name": "Wooden boat cradle",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2590_BoatCradle_TwoTierRack.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2590_BoatCradle_TwoTierRack.png"
+   },
+   "dimensions_m": [
+    3.18,
+    2.6777,
+    2.8218
+   ],
+   "bounds_min_m": [
+    -1.59,
+    -1.3379,
+    -0.25
+   ],
+   "bounds_max_m": [
+    1.59,
+    1.3398,
+    2.5718
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "boat 1",
+      "pos_m": [
+       0,
+       0,
+       0.47
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "boat 2",
+      "pos_m": [
+       0,
+       0,
+       1.25
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the rack, z = 0 at grade; the boats lie along X",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_HarborTimberBleached",
+    "M_BM_PaintedTimber_DeepGreen"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 24148,
+   "vertices": 13730,
+   "geometry_sha256": "2b86fba00f4fcc49792b761158b09de073344f5aae87170e4d605f1b259f5a3b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1621940734,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Rack for two rowing boats of up to 1.6 m beam, one above the other, under a small shingled roof. Rope-padded arms at 0.46 and 1.24 m, a pair of oars on pegs at the back. The boats are not included.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2591",
+   "family_id": "F091",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2591_NetDryingRack_LeanTo",
+   "asset_name": "Covered net-drying rack",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2591_NetDryingRack_LeanTo.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2591_NetDryingRack_LeanTo.png"
+   },
+   "dimensions_m": [
+    2.9893,
+    1.6074,
+    2.9195
+   ],
+   "bounds_min_m": [
+    -0.1462,
+    -1.609,
+    -0.2
+   ],
+   "bounds_max_m": [
+    2.8432,
+    -0.0016,
+    2.7195
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall",
+      "pos_m": [
+       1.35,
+       0,
+       2.5
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the wall line at the left end: y = 0 is the wall face, z = 0 at grade, the roof falls towards -Y",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_LeadSheet",
+    "M_BM_RopeFibre",
+    "M_BM_RopeFibre_Tanned",
+    "M_BM_HarborTimberBleached"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 29238,
+   "vertices": 17762,
+   "geometry_sha256": "e85ab3052a828525fe07b7ade5386678e93ac644f5ad8a19c1f080138ae97ac1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1385981156,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Lean-to against a house or boathouse wall, 2.7 m wide, slate roof, one net on a hoisted pole, peg board with floats and line, a bench at 0.45 m. Needs a wall behind it: the back is open. Head room at the front beam 1.98 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.03x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2592",
+   "family_id": "F092",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2592_CargoWinch_PostWinch",
+   "asset_name": "Hand-powered cargo winch",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2592_CargoWinch_PostWinch.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2592_CargoWinch_PostWinch.png"
+   },
+   "dimensions_m": [
+    0.8659,
+    2.3811,
+    1.646
+   ],
+   "bounds_min_m": [
+    -0.3359,
+    -1.386,
+    -0.55
+   ],
+   "bounds_max_m": [
+    0.53,
+    0.9951,
+    1.096
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "rope",
+      "pos_m": [
+       -0.02,
+       -1.35,
+       0.3
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the post at ground level; foot at -0.55, the rope leaves towards -Y",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CopperPatina",
+    "M_BM_LimestoneWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 5658,
+   "vertices": 3257,
+   "geometry_sha256": "f861c45af54e1ebad6121c221a81fd7762bc286e636c6780c333dcb612b39108",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 290325771,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small cast winch on an oak post with a back strut, for pulling a rowing boat up ORRA-2589. Drum 0.11 m, ratchet, one crank at 0.74 m height. The rope ends in a small hook in the air: bring the end to the boat or cut it off in the .blend.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.02x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2593",
+   "family_id": "F093",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2593_CraneLatticeFrame_SlipGantry",
+   "asset_name": "Harbor crane lattice frame",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2593_CraneLatticeFrame_SlipGantry.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2593_CraneLatticeFrame_SlipGantry.png"
+   },
+   "dimensions_m": [
+    2.7606,
+    3.5728,
+    3.3462
+   ],
+   "bounds_min_m": [
+    -1.3802,
+    -1.7862,
+    -0.0862
+   ],
+   "bounds_max_m": [
+    1.3803,
+    1.7866,
+    3.26
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hook",
+      "pos_m": [
+       0.27,
+       0,
+       1.2
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre between the four columns, z = 0 at grade; the boat passes along X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 26396,
+   "vertices": 14440,
+   "geometry_sha256": "1fb50b1d894534aa687cb972e531c83678fde9aac6de4c965a6ae41143ed0f04",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1701146175,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small lifting frame for a boathouse slip: four cast columns with arched brackets, a runway beam 2.7 m long and a chain hoist, all in green iron. 2.8 m clear between the columns, 2.2 m under the brackets at the side, hook at 1.2 m. The trolley is part of the mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2594",
+   "family_id": "F094",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2594_StorageShed_Boathouse",
+   "asset_name": "Harbor storage shed module",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2594_StorageShed_Boathouse.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2594_StorageShed_Boathouse.png"
+   },
+   "dimensions_m": [
+    4.6355,
+    8.4064,
+    7.2909
+   ],
+   "bounds_min_m": [
+    -2.3172,
+    -7.5647,
+    -2.6001
+   ],
+   "bounds_max_m": [
+    2.3183,
+    0.8418,
+    4.6908
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "land door",
+      "pos_m": [
+       -0.98,
+       0.3,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "water door",
+      "pos_m": [
+       -0.45,
+       -6.3,
+       -1.7
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the land side: y = 0 is the back wall, z = 0 at grade; the boat goes out on -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_HarborTimberBleached",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_EarthPacked",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_HallGlass",
+    "M_BM_RoofSlate",
+    "M_BM_LeadSheet",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 121670,
+   "vertices": 79449,
+   "geometry_sha256": "454eac9c03f6eb604f5c3f03b93ba0cc72292b38867c45a5b45922557e1640a6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 17
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1237169851,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Boathouse for one boat of up to 5.3 x 2.2 m on a quiet shore: stone side walls down to the shallow bed at -2.6, green boarded walls, slate roof, land door, double water doors with slatted feet. Inside a plank slip from -0.05 to -1.7 m and a side walkway at z = 0. High water (-0.9) reaches 3 m into the slip. Boat not included; ORRA-2589 fits as the slip outside.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.02x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2595",
+   "family_id": "F095",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2595_FerryShelter_CallPavilion",
+   "asset_name": "Ferry waiting shelter",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2595_FerryShelter_CallPavilion.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2595_FerryShelter_CallPavilion.png"
+   },
+   "dimensions_m": [
+    4.4221,
+    3.8456,
+    4.7164
+   ],
+   "bounds_min_m": [
+    -2.211,
+    -1.9228,
+    -0.126
+   ],
+   "bounds_max_m": [
+    2.211,
+    1.9228,
+    4.5904
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "water side",
+      "pos_m": [
+       0,
+       -2.0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "land side",
+      "pos_m": [
+       0,
+       2.0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the hexagon, z = 0 at grade; way in on -Y and +Y, the bell hangs in the -Y opening",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_HarborTimberBleached",
+    "M_BM_RoofSlate",
+    "M_BM_LeadSheet",
+    "M_BM_BrassAged",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 28164,
+   "vertices": 20791,
+   "geometry_sha256": "2c00b8243e101993f3d23042413cd4d9e508c0c12e608be08827e351d74dcb10",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 21
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 864326029,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Six-sided waiting pavilion where the ferry is called with a bell: green cast columns with arched brackets, slate roof, benches on four sides for eight people. The brass bell hangs in the opening to the water, 2.0 m above the floor; walk past it or stoop. Floor 0.14 m above grade: one low step. The bell is part of the mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.53x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2596",
+   "family_id": "F096",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2596_NavigationMarker_InletLantern",
+   "asset_name": "Harbor navigation marker",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2596_NavigationMarker_InletLantern.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2596_NavigationMarker_InletLantern.png"
+   },
+   "dimensions_m": [
+    1.0,
+    0.929,
+    5.6
+   ],
+   "bounds_min_m": [
+    -0.5,
+    -0.758,
+    -3.2
+   ],
+   "bounds_max_m": [
+    0.5,
+    0.171,
+    2.4
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "lamp",
+      "pos_m": [
+       0,
+       -0.6,
+       1.78
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the post; z = 0 at quay or bank level, bed of the inlet at -2.6, foot at -3.2; front on -Y",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_HarborWeed",
+    "M_BM_CopperPatina",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_PaintedTimber_Cream",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_HallGlass",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7635,
+   "vertices": 5372,
+   "geometry_sha256": "71db55ad483ad551e4c87525fff476abe443e2a6d812028cc782cec591660550",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 404950673,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small light for a quiet inlet: post with foot pegs, a green leading board with a pale stripe and a hanging lantern with a ribbed glass. The light itself has to be added in Unreal at the 'lamp' connection. Two of them in line show the channel; the stripe is a shape made for this world.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.53x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2597",
+   "family_id": "F097",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2597_PierRailing_BenchRail",
+   "asset_name": "Pier safety railing",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2597_PierRailing_BenchRail.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2597_PierRailing_BenchRail.png"
+   },
+   "dimensions_m": [
+    1.996,
+    0.612,
+    1.0747
+   ],
+   "bounds_min_m": [
+    0.002,
+    0.008,
+    -0.0007
+   ],
+   "bounds_max_m": [
+    1.998,
+    0.62,
+    1.074
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0.09,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2.0,
+       0.09,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the deck edge: y = 0 is the edge, z = 0 at the walking surface; the seat faces the land on +Y",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_HarborTimberBleached"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3180,
+   "vertices": 2234,
+   "geometry_sha256": "8de00ec7921b56ae97351580f782c43716bb3677da92d5a653c08e2d5b559820",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1923635199,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Railing and bench in one for quiet landings: people sit with their backs to the water. Seat 0.46 m high and 0.45 m deep, rail 1.07 m with a broad cap. 2 m module, takes 0.62 m of the deck. Joins ORRA-0097 at the ends: the rail line is the same, the seat just stops.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2598",
+   "family_id": "F098",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2598_BreakwaterSegment_LogBoom",
+   "asset_name": "Wave-battered breakwater segment",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2598_BreakwaterSegment_LogBoom.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2598_BreakwaterSegment_LogBoom.png"
+   },
+   "dimensions_m": [
+    6.1887,
+    1.2768,
+    1.4481
+   ],
+   "bounds_min_m": [
+    -0.055,
+    -0.6168,
+    -1.0081
+   ],
+   "bounds_max_m": [
+    6.1337,
+    0.66,
+    0.44
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     6.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0.05,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       6.0,
+       0.05,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run, z = 0 at the WATERLINE (place at -1.6 for mean water); waves come from -Y",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Fresh",
+    "M_BM_HarborTimberBleached",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 22298,
+   "vertices": 18079,
+   "geometry_sha256": "33fe1c9d78dce4b50c7f210d4d223e68ee9c8f95a7acea52f1cdd6e0532801bf",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 692271797,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Floating log boom that calms the water of a small inlet: three logs, a plank path 0.37 m wide, boards hanging 0.8 m into the water. Chained end to end every 6 m; the chain on the +X end reaches the eyes of the next piece. Anchor chain in the middle hangs to about -1.0 below the water; let it run into the bed. All one static mesh: rocking needs an animation in Unreal.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2599",
+   "family_id": "F099",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2599_ObservationPlatform_ReedLookout",
+   "asset_name": "Coastal observation platform",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2599_ObservationPlatform_ReedLookout.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2599_ObservationPlatform_ReedLookout.png"
+   },
+   "dimensions_m": [
+    4.9824,
+    3.7809,
+    3.51
+   ],
+   "bounds_min_m": [
+    -3.092,
+    -1.8905,
+    -1.5
+   ],
+   "bounds_max_m": [
+    1.8905,
+    1.8905,
+    2.01
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "steps",
+      "pos_m": [
+       -2.64,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the deck, z = 0 at the bank; steps on -X, open view towards +X and -Y; piles reach -1.5 into the reed bed",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_HarborTimberBleached",
+    "M_BM_CastIron",
+    "M_BM_HarborTimberBleached_Reed",
+    "M_BM_RopeFibre",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 50980,
+   "vertices": 33470,
+   "geometry_sha256": "0e39da1f3cfbfa9e48e37bb3d9bf4b0332e888dadc84267ea199e3fa62156518",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 20
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 48321037,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low lookout at the edge of a reed bed: eight-sided deck 3.8 m across at 0.54 m, boards laid in wedges, screens of tied reed against the wind, two benches, open railing on the three sides with the view. Steps of 0.18 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.22x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2600",
+   "family_id": "F100",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2600_FishCleaningStation_GabledSink",
+   "asset_name": "Fish-cleaning station",
+   "category": "Harbor and coastal structures",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2600_FishCleaningStation_GabledSink.fbx",
+    "blend": "source/Batch_046.blend",
+    "preview": "previews/ORRA-2600_FishCleaningStation_GabledSink.png"
+   },
+   "dimensions_m": [
+    2.4864,
+    2.1752,
+    3.0125
+   ],
+   "bounds_min_m": [
+    -1.2429,
+    -1.0864,
+    -0.1598
+   ],
+   "bounds_max_m": [
+    1.2434,
+    1.0888,
+    2.8527
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "worker",
+      "pos_m": [
+       0,
+       -1.0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "water supply",
+      "pos_m": [
+       -0.45,
+       0.68,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre, z = 0 on the paving; the worker stands on -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_HarborTimberBleached",
+    "M_BM_LeadSheet",
+    "M_BM_BasaltSett",
+    "M_BM_CopperPatina",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 13606,
+   "vertices": 8847,
+   "geometry_sha256": "bb2da0049bf29a410d81cdc5f07b68d98f59aa724a2bd3f3835932832afb6821",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2054089471,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stone sink and slate worktop for a family landing, under a small gabled shake roof. Brass tap with a cross wheel on a copper pipe, waste pipe out at the back. Eaves at 1.95 m on the working side: the worker stands in front, not under the ridge.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ],
+ "two_sided": [
+  "M_BM_HarborWeed"
+ ]
+}
