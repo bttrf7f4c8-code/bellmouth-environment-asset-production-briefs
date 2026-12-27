@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Pictures of a finished layout:   python tools/placement/layout_view.py <layout folder> [--only camera] [--size 1280x720] [--samples 16]
+
+Cameras, water and stand-in ground come from "view" in layout.json:
+  {"water": -1.6, "ground": [{"points": [[x, y], ...], "z": 0, "kind": "paving"}], "cameras": [{"name": "quay", "eye": [..], "look": [..], "lens": 28, "figure": [..], "hide": ["ceiling"], "hide_ids": [12, 13], "exposure": 0}],
+"lamps": [{"at": [x, y, z], "watt": 35}]}
+kind: paving, earth, grass, floor or sea bed. hide: groups that are left out of this picture (cutaways). Meshes come from the .blend of their batch if it is there, else from the FBX (then without textures). Water, ground and sky are stand-ins for the picture only.
+Rendered in Blender, not in Unreal. Needs bpy."""
+import argparse, glob, json, math, os, sys
+import bpy
+from mathutils import Matrix, Vector
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path[:0] = [HERE, os.path.join(ROOT, "shared")]; sys.dont_write_bytecode = True
+import orra_core as core, orra_place as O
+KIND = dict(paving=((.20, .18, .15), (.30, .27, .22), 1.4), earth=((.055, .045, .030), (.115, .090, .060), 1.1), grass=((.040, .052, .020), (.095, .100, .045), 1.5), floor=((.17, .11, .065), (.23, .155, .095), .8), bed=((.030, .035, .028), (.06, .065, .05), .7), mud=((.028, .024, .017), (.060, .050, .036), .8), forest=((.026, .022, .013), (.072, .058, .034), 1.3))
+
+
+def mat(name, c0, c1, scale, rough=.92, bump=.25):
+    m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = next(n for n in N if n.type == "BSDF_PRINCIPLED"); g, t, r, u = N.new("ShaderNodeNewGeometry"), N.new("ShaderNodeTexNoise"), N.new("ShaderNodeValToRGB"), N.new("ShaderNodeBump"); t.inputs["Scale"].default_value = scale; t.inputs["Detail"].default_value = 8
+    r.color_ramp.elements[0].position, r.color_ramp.elements[1].position = .36, .66; r.color_ramp.elements[0].color, r.color_ramp.elements[1].color = (*c0, 1), (*c1, 1); u.inputs["Strength"].default_value = bump; u.inputs["Distance"].default_value = .03; b.inputs["Roughness"].default_value = rough
+    L.new(g.outputs["Position"], t.inputs["Vector"]); L.new(t.outputs["Fac"], r.inputs["Fac"]); L.new(r.outputs["Color"], b.inputs["Base Color"]); L.new(t.outputs["Fac"], u.inputs["Height"]); L.new(u.outputs["Normal"], b.inputs["Normal"]); return m
+
+
+def water():
+    m = mat("ViewWater", (.010, .022, .024), (.016, .032, .034), .9, .09, .35); return m
+
+
+def flat(points, z, m):
+    me = bpy.data.meshes.new("ViewGround"); n = len(points); a = sum(points[i][0] * points[(i + 1) % n][1] - points[(i + 1) % n][0] * points[i][1] for i in range(n)); P = points if a > 0 else points[::-1]; me.from_pydata([(x, y, z) for x, y in P], [], [tuple(range(n))]); me.materials.append(m); o = bpy.data.objects.new("ViewGround", me); bpy.context.scene.collection.objects.link(o)
+
+
+def meshes(R):
+    ME = {}; by = {}; [by.setdefault(r["batch"], set()).add(r["asset"]) for r in R]
+    for b, names in sorted(by.items()):
+        f = os.path.join(ROOT, b, "source", b + ".blend")
+        if os.path.exists(f):
+            old = set(bpy.data.images)
+            with bpy.data.libraries.load(f, link=False) as (s, d): d.objects = [n for n in s.objects if n in names]
+            for i in set(bpy.data.images) - old:
+                if i.packed_file: continue
+                t = os.path.basename(i.filepath.replace("\\", "/")); w = [q for q in [os.path.join(ROOT, b, "textures", t)] + sorted(glob.glob(os.path.join(ROOT, "Batch_*", "textures", t))) if os.path.exists(q)]        # the same name has the same content in every batch
+                if w: i.filepath = w[0]
+                elif i.users: print("texture not found:", t)
+            for o in d.objects: ME[o.name.split(".")[0]] = o.data
+        for n in names - set(ME):
+            old = set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=os.path.join(ROOT, b, "meshes", n + ".fbx"))
+            for o in set(bpy.data.objects) - old:
+                if o.type == "MESH" and not o.name.startswith("UCX"): o.data.transform(o.matrix_world); ME[n] = o.data
+                bpy.data.objects.remove(o)
+    return ME
+
+
+def daylight_glass():
+    """Window glass that lets the sun through: the renderer has no caustics, so clear glass would throw the shadow of a wall."""
+    for m in bpy.data.materials:
+        if not m.node_tree: continue
+        N, L = m.node_tree.nodes, m.node_tree.links; b = next((n for n in N if n.type == "BSDF_PRINCIPLED"), None); out = next((n for n in N if n.type == "OUTPUT_MATERIAL"), None)
+        if b is None or out is None or not ("Glass" in m.name or b.inputs["Transmission Weight"].default_value > .3) or not out.inputs["Surface"].links: continue
+        t, p, x = N.new("ShaderNodeBsdfTransparent"), N.new("ShaderNodeLightPath"), N.new("ShaderNodeMixShader"); t.inputs[0].default_value = (.82, .84, .80, 1); L.new(p.outputs["Is Shadow Ray"], x.inputs[0]); L.new(out.inputs["Surface"].links[0].from_socket, x.inputs[1]); L.new(t.outputs[0], x.inputs[2]); L.new(x.outputs[0], out.inputs["Surface"])
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("folder"); p.add_argument("--only"); p.add_argument("--size", default="1280x720"); p.add_argument("--samples", type=int, default=16); p.add_argument("--threads", type=int, default=2); p.add_argument("--exposure", type=float, default=.35); a = p.parse_args()
+    D = json.load(open(os.path.join(a.folder, "layout.json"), encoding="utf-8")); V = D.get("view", {}); bpy.ops.wm.read_factory_settings(use_empty=True); ME = meshes(D["placements"]); w, h = (int(v) for v in a.size.split("x")); core.setup_render(w, h, a.samples, a.threads); s = bpy.context.scene; s.view_settings.exposure = a.exposure
+    for n in ("PV_Ground", "PV_Cube1m"): bpy.data.objects[n].hide_render = True
+    G = []
+    for r in D["placements"]:
+        o = bpy.data.objects.new("P%04d" % r["id"], ME[r["asset"]]); s.collection.objects.link(o); G.append((r["group"], o)); o.matrix_world = Matrix.Translation((r["x_m"], r["y_m"], r["z_m"])) @ Matrix.Rotation(math.radians(r["yaw_deg"]), 4, "Z") @ Matrix.Rotation(-math.radians(r["pitch_deg"]), 4, "Y") @ Matrix.Rotation(math.radians(r["roll_deg"]), 4, "X") @ Matrix.Scale(r["scale"], 4)
+    lo, hi = D["bounds_min_m"], D["bounds_max_m"]; K = {}; far = 900.
+    for g in V.get("ground", []): k = g.get("kind", "earth"); K[k] = K.get(k) or mat("View_" + k, *KIND[k]); flat(g["points"], g.get("z", 0.), K[k])
+    GV, GF, GK = O.ground_file(a.folder, V)
+    if GV:
+        me = bpy.data.meshes.new("ViewLand"); me.from_pydata(GV, [], GF); names = sorted(set(GK)); [me.materials.append(K.get(k) or mat("View_" + k, *KIND[k])) for k in names]; me.polygons.foreach_set("material_index", [names.index(k) for k in GK]); s.collection.objects.link(bpy.data.objects.new("ViewLand", me))
+    if len(ME) > 60: s.render.use_simplify = True; s.cycles.texture_limit_render = "512"          # many different pieces: smaller textures, or the memory runs out
+    if V.get("water") is not None: flat([(-far, -far), (far, -far), (far, far), (-far, far)], V["water"], water()); flat([(-far, -far), (far, -far), (far, far), (-far, far)], V.get("bed", V["water"] - 2.4), mat("View_bed", *KIND["bed"]))
+    elif V.get("land", True): flat([(-far, -far), (far, -far), (far, far), (-far, far)], V.get("land_z", min([g.get("z", 0.) for g in V.get("ground", [])] or [0.]) - .02), mat("View_land", *KIND["grass"]))
+    daylight_glass()
+    for i, q in enumerate(V.get("lamps", [])): l = bpy.data.lights.new("Lamp%d" % i, "POINT"); l.energy = q.get("watt", 35); l.color = (1., .68, .38); l.shadow_soft_size = .09; o = bpy.data.objects.new(l.name, l); o.location = q["at"]; s.collection.objects.link(o); G.append((q.get("group", "light"), o))
+    c, L = [(l + q) / 2 for l, q in zip(lo, hi)], max(hi[0] - lo[0], hi[1] - lo[1]); cams = V.get("cameras") or [dict(name="overview", eye=[c[0] - .75 * L, c[1] - 1.05 * L, .62 * L + 2], look=[c[0], c[1], 0], lens=32)]; cam, f = bpy.data.objects["PV_Cam"], bpy.data.objects["PV_Figure"]; cam.data.shift_x = cam.data.shift_y = 0; cam.data.clip_start, cam.data.clip_end = .03, 4000
+    for q in cams:
+        if a.only and q["name"] != a.only: continue
+        cam.location = q["eye"]; cam.data.lens = q.get("lens", 28); cam.rotation_euler = (Vector(q["look"]) - Vector(q["eye"])).to_track_quat("-Z", "Y").to_euler(); f.hide_render = "figure" not in q; s.view_settings.exposure = a.exposure + q.get("exposure", 0.)
+        if "figure" in q: f.location = q["figure"]
+        gone = set(q.get("hide_ids", []))
+        for g, o in G: o.hide_render = int(o.name[1:]) in gone or any(g == h or g.startswith(h + " ") for h in q.get("hide", []))
+        s.render.filepath = os.path.join(os.path.abspath(a.folder), "view_%s.png" % q["name"]); bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); print("picture", q["name"], flush=True)
+
+
+if __name__ == "__main__": main()

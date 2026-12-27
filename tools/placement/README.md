@@ -1,0 +1,40 @@
+# Shared placement library
+
+What the layout tools have in common (D settlement, F scatter, H harbour, I interiors). It finds finished pieces in the batches, joins them by their connection points, checks the result and writes it down. It never opens an Unreal project.
+
+| File | What it does | Needs |
+|---|---|---|
+| `orra_place.py` | `Pieces` reads the manifests; `Layout` places, joins, checks and writes | plain Python 3 |
+| `layout_check.py <folder>` | tests the real `UCX_` collision hulls against each other and walks the layout with a player body (radius 0.36 m, step 0.35 m) | `pip install bpy` |
+| `layout_view.py <folder>` | pictures of a layout with the finished meshes and textures, under the fixed sun | `pip install bpy` |
+| `test_orra_place.py` | tests | plain Python 3 |
+
+`orra_ground.py` holds uneven ground for all these tools: slope, profile, height grid, hills, noise and stream beds in one format, with normals and the shade of the fixed sun. A layout that has uneven ground names its `ground.json` in `view.ground_file`; the pictures and the walking test read it from there.
+
+## What a layout folder holds
+
+* `placements.csv`: one row per piece. `ue_x_cm … ue_roll_deg` are Unreal values (centimetres, Y and yaw with the opposite sign). `x_m … roll_deg` are the metres of the manifests.
+* `layout.json`: the same rows, plus joints with their gap in millimetres, checks, seed, triangles, and what a tool adds.
+* `plan.svg`: plan from above.
+* `layout_check.json`, `view_*.png`: made by the two bpy scripts.
+
+## Using it
+
+```python
+import orra_place as O
+P = O.Pieces(); L = O.Layout(P, "example")
+a = L.put("0225_FullWall_2m", (0, 0, 0))            # number and short name, or the full name
+b = L.join("0225_FullWall_2m", "side_start", a, "side_end")   # placed so that both connections meet
+L.check("joints closed", all(g["gap_mm"] < 1 for g in L.gaps()))
+L.write("out", {}, {})
+```
+
+`allow(a, b)` says that two pieces may touch or stand in each other, such as a post in its deck. `overlaps()` compares bounding boxes only; `layout_check.py` is the exact test.
+
+## Placing a layout in Unreal
+
+Import the batches first and keep the asset names. Then read `placements.csv` with a script of your own or a Data Table: spawn `asset` at (`ue_x_cm`, `ue_y_cm`, `ue_z_cm`) with rotation (pitch `ue_pitch_deg`, yaw `ue_yaw_deg`, roll `ue_roll_deg`) and scale `scale`. All positions are relative to the origin of the layout. Try it in an empty test level, not in Bellmouth.
+
+**Not tested in Unreal.** The convention comes from the FBX export of the batches; the cube test of Batch_001 confirmed scale, not rotation. Check one piece with a yaw other than 0 before placing a whole layout.
+
+The pictures are Blender renders. Their windows let the sun through and their lamps are plain point lights, so they show the arrangement, not the lighting of the game.
