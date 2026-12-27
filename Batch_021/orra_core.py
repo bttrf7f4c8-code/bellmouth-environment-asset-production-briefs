@@ -8,6 +8,7 @@ Original procedural work: no external meshes, scans, photos or third-party textu
 """
 import bpy, bmesh, sys, os, json, math, zlib, struct, argparse, hashlib
 import numpy as np
+from orra_settle import settle
 from mathutils import Matrix, Vector
 
 CORE_VERSION = "1.0.5"
@@ -886,7 +887,7 @@ class Batch:
         if not only and not names:
             q = Buf(); TILE_M.setdefault("PV", 1.); block(q, (1, 1, 1), (0, 0, .5), mat=next((m for m in (LIME, TIMBER) if os.path.exists(f"{td}/{tex_files(m)['BC']}")), LIME), r=.001, step=1., amp=0., grime=0.); me = to_mesh("ORRA_REF_Cube1m", q, td); o = bpy.data.objects.new(me.name, me); sc.collection.objects.link(o); export_fbx(f"{s.out}/meshes/ORRA_REF_Cube1m.fbx", [o]); bpy.data.objects.remove(o)
         for it, d in built:
-            nm = it["name"]; aid, fam, var = catalog_ids(it["num"]); me = to_mesh(nm, d["buf"], td, d.get("clips", ()), d.get("sharp", 52.)); o = bpy.data.objects.new(nm, me); col_ = bpy.data.collections.new(nm); sc.collection.children.link(col_); col_.objects.link(o); hs = []
+            nm = it["name"]; aid, fam, var = catalog_ids(it["num"]); me = to_mesh(nm, settle(d["buf"], log=nm), td, d.get("clips", ()), d.get("sharp", 52.)); o = bpy.data.objects.new(nm, me); col_ = bpy.data.collections.new(nm); sc.collection.children.link(col_); col_.objects.link(o); hs = []
             for k, pts in enumerate(d.get("hulls", ())): hm = hull_mesh(f"UCX_{nm}_{k:02d}", pts); h = bpy.data.objects.new(hm.name, hm); h.display_type = "WIRE"; h.hide_render = True; col_.objects.link(h); hs.append(h)
             v, t, gh = mesh_stats(me); lo, hi = v.min(0), v.max(0)
             if not s.a.no_fbx: export_fbx(f"{s.out}/meshes/{nm}.fbx", [o] + hs)

@@ -130,11 +130,11 @@ dark, glossy).
 | ORRA-1012_CouncilHallPavilions | primary | 21.18 x 10.49 x 14.67 | one-off | 168,736 | 63 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1013_WarehouseTwinGable | primary | 16.89 x 14.46 x 10.86 | one-off | 232,360 | 53 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1014_GranaryLong | primary | 10.03 x 7.73 x 7.57 | one-off | 56,964 | 37 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
-| ORRA-1015_PierHouseDouble | primary | 12.06 x 11.5 x 8.23 | one-off | 44,540 | 50 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
+| ORRA-1015_PierHouseDouble | primary | 12.06 x 11.5 x 8.23 | one-off | 44,584 | 50 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1016_ApartmentsCorner | primary | 18.88 x 12.91 x 12.2 | one-off | 263,104 | 97 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1017_ArcadeBayWide | primary | 6 x 3.1 x 4.51 | 6 x 0 x 0 | 22,850 | 14 | start of the run in the middle of the first pier (x = 0), arcade face y = 0 facing -Y, z = 0 = passage floor, street grade z = -0.15 |
 | ORRA-1018_GatehouseArch | primary | 6.55 x 3.42 x 6.33 | 6 x 2.4 x 0 | 56,204 | 17 | left end of the street face (x = 0, y = 0 facing -Y), z = 0 = street paving, foundations to z = -0.5 |
-| ORRA-1019_StairTowerLookout | primary | 5.72 x 6.39 x 12.86 | 5 x 5 x 3.2 | 62,982 | 48 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
+| ORRA-1019_StairTowerLookout | primary | 5.72 x 6.39 x 12.86 | 5 x 5 x 3.2 | 63,026 | 48 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
 | ORRA-1020_MarketHallWide | primary | 19.79 x 12.83 x 9.84 | one-off | 143,050 | 37 | front-left corner of the floor (x = 0, y = 0), z = 0 = paving, street grade z = -0.15 |
 
 ### Notes per asset

@@ -67,7 +67,7 @@ Staging only. All of it is scenery: nothing rolls, floats, steers or carries pas
 | ORRA-1407_CargoBarge_HoopedCover | primary | 16.71 x 4.02 x 3.2 | one-off | 117,736 | 26 | on the waterline amidships; the bow points to +X |
 | ORRA-1408_PullingGig_SixOars | primary | 8.77 x 1.66 x 1.19 | one-off | 48,736 | 18 | on the waterline amidships; the bow points to +X |
 | ORRA-1409_SweepTrestle_TenOars | primary | 4.55 x 1.17 x 1.44 | one-off | 20,736 | 5 | on the ground in the middle, oars along X |
-| ORRA-1410_ShipRudder_OnBaulks | primary | 4.16 x 2 x 0.49 | one-off | 12,012 | 5 | on the ground under the middle; the rudder lies along X, head at +X |
+| ORRA-1410_ShipRudder_OnBaulks | primary | 4.16 x 2 x 0.5 | one-off | 12,012 | 5 | on the ground under the middle; the rudder lies along X, head at +X |
 | ORRA-0913_StreetTrack_InSetts | primary | 4 x 2 x 0.17 | one-off | 21,560 | 1 | start of the piece on the centre line, on the street surface; the track runs along +X |
 | ORRA-0914_StreetTrack_Curve12m | primary | 4.97 x 2.84 x 0.17 | one-off | 25,464 | 5 | start of the piece on the centre line, on the street surface; it leaves along +X and turns to +Y (Unreal: -Y) |
 | ORRA-0915_StreetPoint_OneTongue | primary | 6.01 x 3.32 x 0.17 | one-off | 57,108 | 4 | start of the piece on the centre line, on the street surface; the main track runs along +X, the branch leaves to +Y (Unreal: -Y) |

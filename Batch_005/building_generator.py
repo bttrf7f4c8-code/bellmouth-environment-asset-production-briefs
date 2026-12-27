@@ -147,8 +147,8 @@ def build(spec):
                 if k == 0 and on_piles and ent: ctx.hull(fr, 0, L, -.20, 0, -t, 0)          # walkable threshold; other houses have their plinth there
                 if k == 0 and w.get("plinth", True) and not on_piles and s in w["party"]: surf(ctx, fr, 0, L, min(gu(0), gu(L)) - .4, 0, [], RUBBLE, 0., .6); ctx.hull(fr, 0, L, min(gu(0), gu(L)) - .4, 0, -t, 0)
                 elif k == 0 and w.get("plinth", True) and not on_piles:
-                    gaps = [(o["x0"] - .01, o["x1"] + .01) for o in ops if o["sill"] < .1]; tp = w["plinth"] if isinstance(w.get("plinth"), (int, float)) and not isinstance(w.get("plinth"), bool) else .30; lo = min(gu(0), gu(L)) - .40; nop = w["attach"] + w["party"]; e = (0. if _P[s] in nop else .045, 0. if _N[s] in nop else .045)
-                    plinth(ctx, fr, L, tp, lo, gaps, ground=gu, ends=e); [bx(ctx.b, fr, a, c, lo, -.095, -.12, .035, LIME, ctx.sd("ut"), hewn=True, step=.5, moss=.2) for a, c in gaps]; ctx.hull(fr, 0, L, lo, 0, -t, .02)
+                    gaps = [(o["x0"] - .01, o["x1"] + .01) for o in ops if o["sill"] < .1]; bare_ = {o["x0"] - .01 for o in ops if o["sill"] < .1 and o["type"] in ("arch_open", "opening")}; tp = w["plinth"] if isinstance(w.get("plinth"), (int, float)) and not isinstance(w.get("plinth"), bool) else .30; lo = min(gu(0), gu(L)) - .40; nop = w["attach"] + w["party"]; e = (0. if _P[s] in nop else .045, 0. if _N[s] in nop else .045)
+                    plinth(ctx, fr, L, tp, lo, gaps, ground=gu, ends=e); [bx(ctx.b, fr, a, c, lo, -.007 if a in bare_ else -.095, -.12, .035, LIME, ctx.sd("ut"), hewn=True, step=.5, moss=.2) for a, c in gaps]; ctx.hull(fr, 0, L, lo, 0, -t, .02)
             sides_on = [s for s in SIDES if s not in w["attach"] and s not in w["omit"] and f"{s}{k}" not in w["omit"]]
             if w["quoins"] and st in ("rubble", "plaster", "brick"):
                 for s in SIDES:

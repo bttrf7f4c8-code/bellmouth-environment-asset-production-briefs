@@ -91,7 +91,7 @@ Water in the basins at z = -0.45, basin floor at -1.37; both belong to the level
 | ORRA-0753_MastGenerator_Head | companion | 0.24 x 1.58 x 0.46 | one-off | 1,088 | 2 | turning axis on top of the mast |
 | ORRA-0753_MastGenerator_Rotor | companion | 1.5 x 0.15 x 1.3 | one-off | 1,312 | 1 | centre of the hub, shaft along Y, front towards -Y |
 | ORRA-1253_TowerMill_Stone | primary | 5.4 x 5.87 x 7.35 | one-off | 30,364 | 3 | centre of the tower, z = 0 at grade, door towards -Y |
-| ORRA-1253_TowerMill_Cap | companion | 4.24 x 6.43 x 7.41 | one-off | 30,664 | 4 | centre on the rail; sails towards -Y |
+| ORRA-1253_TowerMill_Cap | companion | 4.24 x 6.42 x 7.41 | one-off | 30,664 | 4 | centre on the rail; sails towards -Y |
 | ORRA-1253_TowerMill_Sails | companion | 7.92 x 0.52 x 7.92 | one-off | 16,276 | 1 | centre of the hub at the end of the shaft, front towards -Y |
 | ORRA-0754_SolarBox_BalconyTank | primary | 0.65 x 0.92 x 1.69 | one-off | 3,668 | 2 | between the rear posts, z = 0 on the balcony or terrace; the glass looks along +X |
 | ORRA-1254_SolarTrough_MirrorRow | primary | 1.27 x 4.2 x 2.45 | 0 x 4.2 x 0 | 8,424 | 3 | start of the row under its axis, z = 0 at grade; the row runs along +Y, mirrors look along +X |

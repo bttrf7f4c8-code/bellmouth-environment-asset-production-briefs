@@ -1,6 +1,6 @@
 # Validation: Batch_041
 
-44 assets re-imported in Blender 5.2.6 LTS: **38 pass, 6 pass with warnings, 0 fail**. Batch-level checks: PASS.
+44 assets re-imported in Blender 5.2.6 LTS: **39 pass, 5 pass with warnings, 0 fail**. Batch-level checks: PASS.
 
 This covers the files only. Nothing here was tested in Unreal.
 
@@ -48,7 +48,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1460_BuriedFoundation_Excavation | WARN | 156840 | 22 | 11.00 x 8.00 x 1.68 | WARN `texel_density`: M_BM_RopeFibre: 3.4x the density its 0.125 m tile implies<br>WARN `duplicate_faces`: 336 triangles duplicate another one in the same place |
 | ORRA-0946_RubbleKit_CornicePiece | PASS | 42628 | 1 | 1.61 x 1.09 x 0.65 |  |
 | ORRA-0946_RubbleKit_DressedCorner | PASS | 25348 | 1 | 1.09 x 1.05 x 0.56 |  |
-| ORRA-0954_SignalPost_Lattice | WARN | 33238 | 3 | 2.00 x 1.34 x 5.81 | WARN `duplicate_faces`: 10 triangles duplicate another one in the same place |
+| ORRA-0954_SignalPost_Lattice | PASS | 33236 | 3 | 2.00 x 1.34 x 5.81 |  |
 | ORRA-1446_RubbleKit_WallCore_2m | PASS | 111820 | 3 | 2.88 x 1.82 x 2.04 |  |
 
 ## Batch-level

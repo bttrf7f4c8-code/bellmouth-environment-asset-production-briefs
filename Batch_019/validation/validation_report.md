@@ -44,11 +44,11 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1012_CouncilHallPavilions | PASS | 168736 | 63 | 21.18 x 10.49 x 14.67 |  |
 | ORRA-1013_WarehouseTwinGable | PASS | 232360 | 53 | 16.89 x 14.46 x 10.86 |  |
 | ORRA-1014_GranaryLong | PASS | 56964 | 37 | 10.03 x 7.73 x 7.57 |  |
-| ORRA-1015_PierHouseDouble | PASS | 44540 | 50 | 12.06 x 11.50 x 8.23 |  |
+| ORRA-1015_PierHouseDouble | PASS | 44584 | 50 | 12.06 x 11.50 x 8.23 |  |
 | ORRA-1016_ApartmentsCorner | PASS | 263104 | 97 | 18.88 x 12.91 x 12.20 |  |
 | ORRA-1017_ArcadeBayWide | PASS | 22850 | 14 | 6.00 x 3.10 x 4.51 |  |
 | ORRA-1018_GatehouseArch | PASS | 56204 | 17 | 6.55 x 3.42 x 6.33 |  |
-| ORRA-1019_StairTowerLookout | PASS | 62982 | 48 | 5.72 x 6.39 x 12.86 |  |
+| ORRA-1019_StairTowerLookout | PASS | 63026 | 48 | 5.72 x 6.39 x 12.86 |  |
 | ORRA-1020_MarketHallWide | PASS | 143050 | 37 | 19.79 x 12.83 x 9.84 |  |
 
 ## Batch-level

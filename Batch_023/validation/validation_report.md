@@ -38,7 +38,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0753_MastGenerator_Head | PASS | 1088 | 2 | 0.24 x 1.58 x 0.46 |  |
 | ORRA-0753_MastGenerator_Rotor | WARN | 1312 | 1 | 1.50 x 0.15 x 1.30 | WARN `uv_area`: 15 of 1312 triangles (1.14%) have no UV area<br>WARN `ucx_size`: UCX_ORRA-0753_MastGenerator_Rotor_00 sticks out 0.419 m past the render mesh |
 | ORRA-1253_TowerMill_Stone | PASS | 30364 | 3 | 5.40 x 5.87 x 7.35 |  |
-| ORRA-1253_TowerMill_Cap | PASS | 30664 | 4 | 4.24 x 6.43 x 7.41 |  |
+| ORRA-1253_TowerMill_Cap | PASS | 30664 | 4 | 4.24 x 6.42 x 7.41 |  |
 | ORRA-1253_TowerMill_Sails | PASS | 16276 | 1 | 7.92 x 0.52 x 7.92 |  |
 | ORRA-0754_SolarBox_BalconyTank | PASS | 3668 | 2 | 0.65 x 0.92 x 1.69 |  |
 | ORRA-1254_SolarTrough_MirrorRow | PASS | 8424 | 3 | 1.27 x 4.20 x 2.45 |  |

@@ -88,8 +88,11 @@ def sweep(b, pts, w, h, side, mat=TIMBER, seed=0, grime=.45, shade=None, moss=0.
 # ---------------------------------------------------------------- metal
 def unit(v): v = np.asarray(v, float); return v / np.linalg.norm(v)
 def basis(axis, ref=(0, 0, 1)): w = unit(axis); r = np.asarray(ref, float); r = np.array([1., 0, 0]) if abs(w @ r) > .95 else r; a = unit(np.cross(r, w)); return np.stack([a, np.cross(w, a), w], 1)
-def lathe(b, prof, O=(0, 0, 0), axis=(0, 0, 1), n=12, mat=IRON, seed=0, wet=0., moss=0., grime=.5, along=False, shade=None, ref=(0, 0, 1), arc=None, rfn=None):
+def turned_wood(m): return any(w in m for w in ("Timber", "Wood", "Plank", "Pine", "Oak", "Bleach", "Silver")) and "Shingle" not in m
+
+def lathe(b, prof, O=(0, 0, 0), axis=(0, 0, 1), n=12, mat=IRON, seed=0, wet=0., moss=0., grime=.5, along=None, shade=None, ref=(0, 0, 1), arc=None, rfn=None):
     """Revolve an open (r, z) profile about `axis`; list it so that the outer wall runs upwards. arc = (a0, a1) for a part turn (left open)."""
+    if along is None: q_ = np.asarray(prof, float); along = turned_wood(mat) and np.ptp(q_[:, 1]) > 4 * q_[:, 0].max()          # rods, poles and handles: grain runs lengthwise
     P = np.asarray(prof, float); m = len(P); n = max(5, int(round(n * max(core.DETAIL, .6)))); full = arc is None; th = np.linspace(*(arc or (0, 2 * np.pi)), n + 1); R = basis(axis, ref); rg = np.random.default_rng(seed); T = TILE_M[mat]; rr = np.repeat(P[None, :, 0], n + 1, 0); rr = rfn(th[:, None], rr) if rfn else rr; V = np.stack([rr * np.cos(th)[:, None], rr * np.sin(th)[:, None], np.repeat(P[None, :, 1], n + 1, 0)], -1)
     V = V[:n] if full else V; nn = len(V); V = V.reshape(-1, 3); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; rm = max(P[:, 0].mean(), .5 * P[:, 0].max()); o = rg.random(2); C = np.stack([np.full(len(V), wet), np.full(len(V), moss), np.clip(grime * (.55 + .6 * noise3(V * 9 + rg.uniform(-9, 9, 3), 3)), 0, 1), np.full(len(V), rg.random() if shade is None else shade)], 1); i = np.arange(n); W = V @ R.T + np.asarray(O, float)
     Fs, Us = [], []

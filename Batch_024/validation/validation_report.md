@@ -29,7 +29,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1407_CargoBarge_HoopedCover | PASS | 117736 | 26 | 16.71 x 4.02 x 3.20 |  |
 | ORRA-1408_PullingGig_SixOars | WARN | 48736 | 18 | 8.77 x 1.66 x 1.19 | WARN `texel_density`: M_BM_RopeFibre: 2.1x the density its 0.125 m tile implies |
 | ORRA-1409_SweepTrestle_TenOars | PASS | 20736 | 5 | 4.55 x 1.17 x 1.44 |  |
-| ORRA-1410_ShipRudder_OnBaulks | PASS | 12012 | 5 | 4.16 x 2.00 x 0.49 |  |
+| ORRA-1410_ShipRudder_OnBaulks | PASS | 12012 | 5 | 4.16 x 2.00 x 0.50 |  |
 | ORRA-0913_StreetTrack_InSetts | PASS | 21560 | 1 | 4.00 x 2.00 x 0.17 |  |
 | ORRA-0914_StreetTrack_Curve12m | PASS | 25464 | 5 | 4.97 x 2.84 x 0.17 |  |
 | ORRA-0915_StreetPoint_OneTongue | PASS | 57108 | 4 | 6.01 x 3.32 x 0.17 |  |

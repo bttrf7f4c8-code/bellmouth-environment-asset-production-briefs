@@ -106,7 +106,7 @@ The master material in `shared/UNREAL_IMPORT.md` covers everything except these 
 | ORRA-0014_RaisedGranary | primary | 6.45 x 9.15 x 7.01 | one-off | 40,236 | 25 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0015_PierDwelling | primary | 8.22 x 11.3 x 8 | one-off | 35,116 | 39 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0016_CourtyardApartments | primary | 14.88 x 8.33 x 12.05 | one-off | 178,584 | 83 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
-| ORRA-0017_ArcadeBay | primary | 4 x 3.1 x 4.51 | 4 x 0 x 0 | 16,690 | 14 | start of the run in the middle of the first pier (x = 0), arcade face y = 0 facing -Y, z = 0 = passage floor, street grade z = -0.15 |
+| ORRA-0017_ArcadeBay | primary | 4 x 3.1 x 4.51 | 4 x 0 x 0 | 16,678 | 14 | start of the run in the middle of the first pier (x = 0), arcade face y = 0 facing -Y, z = 0 = passage floor, street grade z = -0.15 |
 | ORRA-0018_MasonryArchway | primary | 4.18 x 1.39 x 5.02 | 4 x 1 x 0 | 32,468 | 15 | left end of the street face (x = 0, y = 0 facing -Y), z = 0 = street paving, foundations to z = -0.5 |
 | ORRA-0019_StairTower | primary | 4.14 x 4.7 x 11.82 | 3.5 x 3.5 x 3 | 39,494 | 42 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
 | ORRA-0020_MarketHall | primary | 13.79 x 16.83 x 9 | one-off | 142,214 | 45 | front-left corner of the floor (x = 0, y = 0), z = 0 = paving, street grade z = -0.15 |

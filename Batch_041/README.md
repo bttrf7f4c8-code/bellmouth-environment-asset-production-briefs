@@ -90,7 +90,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1460_BuriedFoundation_Excavation | primary | 11 x 8 x 1.68 | one-off | 156,840 | 22 | centre at the level of the old floor; the slope rises towards +Y (Unreal: -Y). Its rim lies 5 cm below z = 0 |
 | ORRA-0946_RubbleKit_CornicePiece | companion | 1.61 x 1.09 x 0.65 | one-off | 42,628 | 1 | centre on the ground |
 | ORRA-0946_RubbleKit_DressedCorner | companion | 1.09 x 1.05 x 0.56 | one-off | 25,348 | 1 | centre on the ground |
-| ORRA-0954_SignalPost_Lattice | companion | 2 x 1.34 x 5.81 | one-off | 33,238 | 3 | centre of the foot at ground level; the arms point to +X |
+| ORRA-0954_SignalPost_Lattice | companion | 2 x 1.34 x 5.81 | one-off | 33,236 | 3 | centre of the foot at ground level; the arms point to +X |
 | ORRA-1446_RubbleKit_WallCore_2m | companion | 2.88 x 1.82 x 2.04 | one-off | 111,820 | 3 | middle of the wall at ground level |
 
 ### Notes per asset
@@ -171,7 +171,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 
 ## What was checked
 
-Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 38 passed clean, 6 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
+Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 39 passed clean, 5 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
 
 Warnings:
 
@@ -181,7 +181,6 @@ Warnings:
 * ORRA-1457_RelicFragments_StoreRow: texel_density: M_BM_PaintedRelicWare: 0.456x the density its 0.9 m tile implies; M_BM_Terracotta: 0.488x the density its 0.5 m tile implies
 * ORRA-1460_BuriedFoundation_Excavation: texel_density: M_BM_RopeFibre: 3.4x the density its 0.125 m tile implies
 * ORRA-1460_BuriedFoundation_Excavation: duplicate_faces: 336 triangles duplicate another one in the same place
-* ORRA-0954_SignalPost_Lattice: duplicate_faces: 10 triangles duplicate another one in the same place
 
 ## Not verified
 

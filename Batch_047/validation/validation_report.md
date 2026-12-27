@@ -60,7 +60,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2044_BattenedHatch_Cover | PASS | 764 | 1 | 0.60 x 0.89 x 0.08 |  |
 | ORRA-2044_BattenedHatch_Tarpaulin | PASS | 6532 | 1 | 1.47 x 1.17 x 0.21 |  |
 | ORRA-2045_ClinkerSlider_Track | PASS | 4216 | 1 | 3.19 x 0.51 x 2.99 |  |
-| ORRA-2045_ClinkerSlider_Leaf | WARN | 4702 | 1 | 1.48 x 0.14 x 2.67 | WARN `pivot`: origin is 0.020 m outside the bounds |
+| ORRA-2045_ClinkerSlider_Leaf | WARN | 4702 | 1 | 1.49 x 0.14 x 2.67 | WARN `pivot`: origin is 0.020 m outside the bounds |
 | ORRA-2046_SaltWornPortal | PASS | 4468 | 4 | 2.31 x 0.47 x 2.82 |  |
 | ORRA-2047_RopeCarvedFrame | PASS | 13858 | 3 | 1.64 x 0.14 x 2.51 |  |
 | ORRA-2048_HauledShutter_Window | WARN | 3620 | 4 | 1.11 x 0.39 x 2.38 | WARN `texel_density`: M_BM_RopeFibre: 3.08x the density its 0.125 m tile implies<br>WARN `duplicate_faces`: 18 triangles duplicate another one in the same place |

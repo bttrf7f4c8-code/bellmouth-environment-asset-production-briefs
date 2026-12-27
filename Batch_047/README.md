@@ -176,7 +176,7 @@ material name always means the same texture.
 | ORRA-2044_BattenedHatch_Cover | companion | 0.6 x 0.89 x 0.08 | one-off | 764 | 1 | middle of the board, underside; lies on the ledges of the coaming |
 | ORRA-2044_BattenedHatch_Tarpaulin | companion | 1.47 x 1.17 x 0.21 | one-off | 6,532 | 1 | middle of the hatch, top of the coaming |
 | ORRA-2045_ClinkerSlider_Track | primary | 3.19 x 0.51 x 2.99 | one-off | 4,216 | 1 | middle of the opening on the outer wall face, floor level |
-| ORRA-2045_ClinkerSlider_Leaf | companion | 1.48 x 0.14 x 2.67 | one-off | 4,702 | 1 | middle of the leaf at floor level, in the plane of the rail |
+| ORRA-2045_ClinkerSlider_Leaf | companion | 1.49 x 0.14 x 2.67 | one-off | 4,702 | 1 | middle of the leaf at floor level, in the plane of the rail |
 | ORRA-2046_SaltWornPortal | primary | 2.31 x 0.47 x 2.83 | one-off | 4,468 | 4 | middle of the opening on the outer wall face, floor level |
 | ORRA-2047_RopeCarvedFrame | primary | 1.64 x 0.14 x 2.51 | one-off | 13,858 | 3 | middle of the opening on the outer wall face, floor level |
 | ORRA-2048_HauledShutter_Window | primary | 1.11 x 0.39 x 2.38 | one-off | 3,620 | 4 | middle of the opening width on the outer wall face, z = 0 on the sill |

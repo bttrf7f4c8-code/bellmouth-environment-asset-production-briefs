@@ -67,12 +67,15 @@ def _bodies(V, F, M, near=400):
     E = np.stack([H, np.roll(H, -1, 1)], 2).reshape(-1, 2); E.sort(1); f = np.repeat(np.arange(n), 4); ok = E[:, 0] != E[:, 1]; E, f = E[ok], f[ok]; o = np.lexsort((f, M[f], E[:, 1], E[:, 0])); E, f = E[o], f[o]
     same = (E[1:] == E[:-1]).all(1) & (M[f[1:]] == M[f[:-1]]) & (f[1:] - f[:-1] < near); lab = _spread(lab, G[f[:-1][same], 0], G[f[1:][same], 0]); return np.unique(lab[G[:, 0]], return_inverse=True)[1].reshape(-1)
 
-def settle(buf, step=.001, rounds=4, log=None):
+def settle(buf, step=.001, rounds=4, log=None, edges=()):
+    """edges = [(axis 0 to 2, value in m), ...]: module ends. Bodies that reach them keep their place, so that the next module still fits; the other body gives way."""
     V, F, U, C, M = buf.arrays(); V = V.copy(); G = np.where(F >= 0, F, F[:, :1]); P = V[G]; n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]) + np.cross(P[:, 2] - P[:, 0], P[:, 3] - P[:, 0]); L = np.linalg.norm(n, axis=1); n = n / np.maximum(L, 1e-15)[:, None]
     q = np.round(P * 2e5).astype(np.int64); q = np.take_along_axis(q, np.lexsort((q[..., 2], q[..., 1], q[..., 0]), axis=1)[..., None], 1).reshape(len(F), -1); key = np.c_[q, np.round(n * 20).astype(np.int64), M]; _, one = np.unique(key, axis=0, return_index=True); keep = np.zeros(len(F), bool); keep[one] = True; keep |= L < 1e-12; twice = int((~keep).sum()); moved = 0
     if twice: F, U, M = F[keep], U[keep], M[keep]
     body = _bodies(V, F, M); t0 = F[:, :3]; two = F[:, 3] >= 0; T = np.r_[t0, F[two][:, [0, 2, 3]]]; tb = np.r_[body, body[two]]; tm = np.r_[M, M[two]]; e = V[T]; ar = np.linalg.norm(np.cross(e[:, 1] - e[:, 0], e[:, 2] - e[:, 0]), axis=1) / 2; size = np.bincount(tb, ar, minlength=body.max() + 1); vb = np.full(len(V), -1); vb[F[:, 0]] = body
     for i in range(1, 4): k = F[:, i] >= 0; vb[F[k, i]] = body[k]
+    fast = np.zeros(body.max() + 1, bool)
+    for ax, v in edges: fast[np.unique(vb[(np.abs(V[:, ax] - v) < .002) & (vb >= 0)])] = True
     for r in range(rounds):
         R = [x for x in overlaps(V, T, depth=6e-4) if tb[x[3]] != tb[x[4]]]
         if not R: break
@@ -80,7 +83,10 @@ def settle(buf, step=.001, rounds=4, log=None):
         bv = BVHTree.FromPolygons([tuple(p) for p in V], [tuple(map(int, t)) for t in T]); W = {}
         for a, p, N, i, j in R:
             if bv.ray_cast(Vector(p + N * 4e-4), Vector(N), .006)[0] is not None: continue
-            x, y = tb[i], tb[j]; s, l = (x, y) if (size[x], x) < (size[y], y) else (y, x); W.setdefault((s, l), []).append((a, N, tm[i] == tm[j]))
+            x, y = tb[i], tb[j]; s, l = (x, y) if (size[x], x) < (size[y], y) else (y, x)
+            if fast[s] and fast[l]: continue
+            if fast[s]: s, l, N = l, s, -N
+            W.setdefault((s, l), []).append((a, N, tm[i] == tm[j]))
         if not W: break
         best = {}
         for (s, l), H in W.items():
