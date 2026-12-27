@@ -62,11 +62,12 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_042` | Tileable surfaces and decals: fine and coarse versions | ORRA-0961 to 0980, ORRA-1461 to 1480 |
 | `Batch_043` | Wayfinding and civic identity: footpath and large versions | ORRA-0981 to 1000, 1481 to 1500 |
 | `Batch_044` | Town architecture: quayside, hillside and repaired versions, 62 meshes | ORRA-1501 to 1520, ORRA-2001 to 2020, ORRA-2501 to 2520 |
-| `Batch_045` | Roofs, galleries and structure: courtyard, salt-exposed and repaired versions | ORRA-1521 to 1540, 2021 to 2040, 2521 to 2540 |
+| `Batch_045` | Roofs, galleries and structure: courtyard, salt-exposed and repaired versions, 81 meshes | ORRA-1521 to 1540, ORRA-2021 to 2040, ORRA-2521 to 2540 |
 | `Batch_046` | Harbour: tide-worn, repaired and quiet-inlet versions | ORRA-1581 to 1600, 2081 to 2100, 2581 to 2600 |
 | `Batch_047` | Doors, windows and gates: courtyard, coast-facing and repaired versions, 119 meshes | ORRA-1541 to 1560, ORRA-2041 to 2060, ORRA-2541 to 2560 |
 | `Batch_049` | Shopfronts and shop fittings: deep arcade, harbour-facing and repaired versions, 177 meshes | ORRA-1561 to 1580, ORRA-2061 to 2080, ORRA-2561 to 2580 |
 | `Batch_050` | Terrain: wet, sun-dried and broken-off forms | ORRA-1621 to 1640, 2121 to 2140, 2621 to 2640 |
+| `Batch_054` | Water and town utilities: roofed, coastal and repaired versions, 74 meshes | ORRA-1741 to 1760, ORRA-2241 to 2260, ORRA-2741 to 2760 |
 
 ## Where to start
 

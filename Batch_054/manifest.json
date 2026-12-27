@@ -1,0 +1,7473 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_054",
+ "title": "Water, energy and town utilities: roofed, coastal and repaired versions",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BrassAged",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BrassAged_BC.png",
+    "N": "textures/T_BM_BrassAged_N.png",
+    "ORM": "textures/T_BM_BrassAged_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrickCoursed",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_BrickCoursed_BC.png",
+    "N": "textures/T_BM_BrickCoursed_N.png",
+    "ORM": "textures/T_BM_BrickCoursed_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrickFace",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BrickFace_BC.png",
+    "N": "textures/T_BM_BrickFace_N.png",
+    "ORM": "textures/T_BM_BrickFace_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrickFace_Replaced",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BrickFace_BC.png",
+    "N": "textures/T_BM_BrickFace_N.png",
+    "ORM": "textures/T_BM_BrickFace_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClayRoofTile",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ClayRoofTile_BC.png",
+    "N": "textures/T_BM_ClayRoofTile_N.png",
+    "ORM": "textures/T_BM_ClayRoofTile_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPatina",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperPatina_BC.png",
+    "N": "textures/T_BM_CopperPatina_N.png",
+    "ORM": "textures/T_BM_CopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPipe",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_CopperPipe_BC.png",
+    "N": "textures/T_BM_CopperPipe_N.png",
+    "ORM": "textures/T_BM_CopperPipe_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPipe_Replaced",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_CopperPipe_BC.png",
+    "N": "textures/T_BM_CopperPipe_N.png",
+    "ORM": "textures/T_BM_CopperPipe_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FallingWater",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_FallingWater_BC.png",
+    "N": "textures/T_BM_FallingWater_N.png",
+    "ORM": "textures/T_BM_FallingWater_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCeramic",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCeramic_BC.png",
+    "N": "textures/T_BM_GlazedCeramic_N.png",
+    "ORM": "textures/T_BM_GlazedCeramic_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GravelCompacted",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_GravelCompacted_BC.png",
+    "N": "textures/T_BM_GravelCompacted_N.png",
+    "ORM": "textures/T_BM_GravelCompacted_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HallGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_HarborGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_HarborTimberBleached",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_HarborTimberBleached_BC.png",
+    "N": "textures/T_BM_HarborTimberBleached_N.png",
+    "ORM": "textures/T_BM_HarborTimberBleached_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HarborWeed",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_HarborWeed_BC.png",
+    "N": "textures/T_BM_HarborWeed_N.png",
+    "ORM": "textures/T_BM_HarborWeed_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen_Black",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LampGlow",
+   "kind": "emissive",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LeadSheet",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LeadSheet_BC.png",
+    "N": "textures/T_BM_LeadSheet_N.png",
+    "ORM": "textures/T_BM_LeadSheet_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimePlaster",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimePlaster_BC.png",
+    "N": "textures/T_BM_LimePlaster_N.png",
+    "ORM": "textures/T_BM_LimePlaster_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered_Replaced",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Moss",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Moss_BC.png",
+    "N": "textures/T_BM_Moss_N.png",
+    "ORM": "textures/T_BM_Moss_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_Cream",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_DeepGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_Ochre",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_SageGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_SignalRed",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RoofSlate",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RoofSlate_BC.png",
+    "N": "textures/T_BM_RoofSlate_N.png",
+    "ORM": "textures/T_BM_RoofSlate_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailCanvas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Terracotta",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Terracotta_BC.png",
+    "N": "textures/T_BM_Terracotta_N.png",
+    "ORM": "textures/T_BM_Terracotta_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberEndGrain",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_TimberEndGrain_BC.png",
+    "N": "textures/T_BM_TimberEndGrain_N.png",
+    "ORM": "textures/T_BM_TimberEndGrain_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered_Replaced",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered_Tarred",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WaterFilm",
+   "kind": "water",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_WillowRod",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_WillowRod_BC.png",
+    "N": "textures/T_BM_WillowRod_N.png",
+    "ORM": "textures/T_BM_WillowRod_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WindowGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-1741",
+   "family_id": "F241",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1741_AlcoveFountain_SlateHood",
+   "asset_name": "Stone public drinking fountain",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1741_AlcoveFountain_SlateHood.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1741_AlcoveFountain_SlateHood.png"
+   },
+   "dimensions_m": [
+    3.0024,
+    2.0801,
+    3.5642
+   ],
+   "bounds_min_m": [
+    -1.501,
+    -1.3007,
+    -0.0892
+   ],
+   "bounds_max_m": [
+    1.5014,
+    0.7794,
+    3.475
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tap 1",
+      "pos_m": [
+       -0.22,
+       -0.012,
+       1.045
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "tap 2",
+      "pos_m": [
+       0.22,
+       -0.012,
+       1.045
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the alcove, z = 0 at grade, basin towards -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_LeadSheet",
+    "M_BM_WaterFilm",
+    "M_BM_CopperPipe",
+    "M_BM_BrassAged",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 46028,
+   "vertices": 25641,
+   "geometry_sha256": "2cba04390e8368175ff6b85c6d9a8d22bbf1aeeae6f5dac65d488c6cced743c6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 52686074,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Roofed fountain: a stone alcove with a round arch, a slate hipped roof and an eaves course, so people stay dry while a pail fills. Two brass taps over a basin with its rim at 0.80 m, a low ledge for pails in front, a cup on a chain. The bronze plate on the back wall is blank.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1742",
+   "family_id": "F242",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1742_PumpShelter_LeanTo",
+   "asset_name": "Hand water pump housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1742_PumpShelter_LeanTo.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1742_PumpShelter_LeanTo.png"
+   },
+   "dimensions_m": [
+    2.2409,
+    2.219,
+    2.6694
+   ],
+   "bounds_min_m": [
+    -1.1204,
+    -1.0095,
+    -0.104
+   ],
+   "bounds_max_m": [
+    1.1204,
+    1.2095,
+    2.5654
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "lever",
+      "pos_m": [
+       0.12,
+       0.181,
+       1.3
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "spout",
+      "pos_m": [
+       0.12,
+       -0.27,
+       0.86
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre between the posts, z = 0 at grade; open towards -Y, boarded on +Y and half of -X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_JointGrit",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 13340,
+   "vertices": 8965,
+   "geometry_sha256": "eac9072280e55291c3980d0dfe10ce40f5249458c04c07eed03d3497780a1098",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 816872499,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hand pump under a shingled lean-to that falls away from the user, boarded against rain on two sides. Cast-iron pump with a brass-lipped spout over a stone trough, a pail on three slats. Clear height at the front edge 2.0 m. The handle PumpShelter_Lever is separate and goes on `lever`.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1742",
+   "family_id": "F242",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1742_PumpShelter_Lever",
+   "asset_name": "Hand water pump housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1742_PumpShelter_Lever.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1742_PumpShelter_Lever.png"
+   },
+   "dimensions_m": [
+    0.0441,
+    0.8858,
+    0.6337
+   ],
+   "bounds_min_m": [
+    -0.0218,
+    -0.133,
+    -0.5662
+   ],
+   "bounds_max_m": [
+    0.0223,
+    0.7528,
+    0.0675
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pin",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "the pivot pin; turns about X, 25 degrees each way",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 880,
+   "vertices": 468,
+   "geometry_sha256": "e2ee0eec26fec18ee58d489ee27d1350239f0e578d61e8063f60e431f2966f42",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 578372453,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Handle of the pump in the shelter, wrought iron with a turned wooden grip. Mount it on `lever` of PumpShelter_LeanTo.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1743",
+   "family_id": "F243",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1743_WellHouse_HatchGable",
+   "asset_name": "Covered public well",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1743_WellHouse_HatchGable.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1743_WellHouse_HatchGable.png"
+   },
+   "dimensions_m": [
+    2.5009,
+    2.6501,
+    2.9099
+   ],
+   "bounds_min_m": [
+    -1.251,
+    -1.5502,
+    -0.0878
+   ],
+   "bounds_max_m": [
+    1.2499,
+    1.0999,
+    2.8221
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "crank",
+      "pos_m": [
+       1.05,
+       0.02,
+       1.2
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the well, z = 0 at grade, hatch towards -Y, crank on +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_WaterFilm",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_RoofSlate",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 42622,
+   "vertices": 24614,
+   "geometry_sha256": "ec6b50433153fe42cb97a10755c278a9973df1c36b3fae97dc48688f4e3608e2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 399335695,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Well inside a small stone house with a steep slate roof: rain and leaves stay out of the water. Two green hatch leaves over a sill at 0.84 m, windlass with rope and pail behind them, crank on the outside. The water stands at 0.46 m and is its own slot; the shaft is modelled down to there. The leaves are fixed, one wide open and one ajar.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1744",
+   "family_id": "F244",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1744_JarRack_TiledHood",
+   "asset_name": "Cast ceramic water jar",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1744_JarRack_TiledHood.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1744_JarRack_TiledHood.png"
+   },
+   "dimensions_m": [
+    1.7891,
+    0.8413,
+    2.238
+   ],
+   "bounds_min_m": [
+    -0.8915,
+    -0.8347,
+    -0.103
+   ],
+   "bounds_max_m": [
+    0.8976,
+    0.0067,
+    2.135
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       1.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "tap 1",
+      "pos_m": [
+       -0.36,
+       -0.685,
+       0.62
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "tap 2",
+      "pos_m": [
+       0.34,
+       -0.695,
+       0.62
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "on the wall face (y = 0) at grade, centre of the rack",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_GlazedCeramic",
+    "M_BM_Terracotta",
+    "M_BM_BrassAged",
+    "M_BM_ClayRoofTile",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 16880,
+   "vertices": 9704,
+   "geometry_sha256": "75dc41dbdf19124b4cb638321a7859fb51266e55d77c9279556c45f1116b34f4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 709947405,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two drinking-water jars, one glazed and one plain clay, on a rack against a house wall, kept cool and dry by a hood of clay tiles with a lead flashing. Taps at about 0.7 m, three cups on hooks, a drip bowl below.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1745",
+   "family_id": "F245",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1745_CisternHouse_TapPorch",
+   "asset_name": "Large stone cistern housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1745_CisternHouse_TapPorch.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1745_CisternHouse_TapPorch.png"
+   },
+   "dimensions_m": [
+    4.14,
+    4.0878,
+    3.6054
+   ],
+   "bounds_min_m": [
+    -2.07,
+    -1.7639,
+    -0.104
+   ],
+   "bounds_max_m": [
+    2.07,
+    2.3239,
+    3.5014
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tap 1",
+      "pos_m": [
+       -0.8,
+       -0.55,
+       0.867
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "tap 2",
+      "pos_m": [
+       0.0,
+       -0.55,
+       0.867
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "tap 3",
+      "pos_m": [
+       0.8,
+       -0.55,
+       0.867
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the front wall line (wall face at y = -0.20), z = 0 at grade, porch towards -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CopperPatina",
+    "M_BM_CopperPipe",
+    "M_BM_BrassAged",
+    "M_BM_CastIron",
+    "M_BM_LimePlaster",
+    "M_BM_WaterFilm",
+    "M_BM_PaintedTimber_DeepGreen"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 62264,
+   "vertices": 36220,
+   "geometry_sha256": "c3d6df1e63d48ac24fea2d2c26d2b6cc77bdb4a96217730c8bebeeb2bb4072a2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1174279824,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Ashlar cistern for about 14 cubic metres. Its copper roof runs on over a porch on three posts, so three people can draw water in the rain. Trough with slatted pail stands, level gauge, green inspection door in the side (fixed). Clear height 2.1 m under the front beam; the braces beside the posts reach lower.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1746",
+   "family_id": "F246",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1746_WaterTower_BoardedIn",
+   "asset_name": "Elevated timber water tank",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1746_WaterTower_BoardedIn.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1746_WaterTower_BoardedIn.png"
+   },
+   "dimensions_m": [
+    3.3748,
+    3.412,
+    6.1439
+   ],
+   "bounds_min_m": [
+    -1.6876,
+    -1.724,
+    -0.0439
+   ],
+   "bounds_max_m": [
+    1.6872,
+    1.688,
+    6.1
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tap",
+      "pos_m": [
+       0.62,
+       -1.493,
+       0.907
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the tower, z = 0 at grade, door and tap towards -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_CastIron",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_LeadSheet",
+    "M_BM_CopperPipe",
+    "M_BM_BrassAged",
+    "M_BM_PaintedTimber_Cream",
+    "M_BM_PaintedTimber_SignalRed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 27088,
+   "vertices": 23339,
+   "geometry_sha256": "2f8574f94ed4f0eb38da1cc3f443d23d5c032dbcedd7f614d470a32d2486e540",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1527174581,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water tower with its trestle boarded in and the tank behind lapped, sage-green weatherboards under a shingled hipped roof, so the water neither freezes in the wind nor collects leaves. About 6 m high, tank room 2.8 m wide on a 2.2 m base. Drop pipe with a wheel tap, float gauge on the front. The door is fixed; there is no interior.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1747",
+   "family_id": "F247",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1747_CasedPipe_Straight2m",
+   "asset_name": "Water pipe straight section",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1747_CasedPipe_Straight2m.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1747_CasedPipe_Straight2m.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.4675,
+    0.6339
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.234,
+    -0.2436
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.2335,
+    0.3903
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the start flange; the pipe runs along +X, grade is at z = -0.21",
+   "material_slots": [
+    "M_BM_CopperPipe",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LeadSheet",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 14798,
+   "vertices": 8053,
+   "geometry_sha256": "5e9d977f94c0533046124889d2cbffd82b1eca5a931ad2e372f8817ffc7b905f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1104034244,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two metres of the 11 cm copper main, wound with straw rope and cased in a boarded box with a lead-capped lid on stone sleepers. One half of the front lid is folded open to show the lagging. Joins ORRA-0247, 0248 and 0249; the flanges stay free for spanners.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1748",
+   "family_id": "F248",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1748_CasedPipe_Elbow90",
+   "asset_name": "Water pipe elbow section",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1748_CasedPipe_Elbow90.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1748_CasedPipe_Elbow90.png"
+   },
+   "dimensions_m": [
+    0.5943,
+    0.5923,
+    0.6942
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.2923,
+    -0.2492
+   ],
+   "bounds_max_m": [
+    0.5943,
+    0.3,
+    0.445
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0.3,
+     0.3,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       0.3,
+       0.3,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the start flange; leaves at (0.30, 0.30) towards +Y, grade is at z = -0.21",
+   "material_slots": [
+    "M_BM_CopperPipe",
+    "M_BM_CastIron",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4460,
+   "vertices": 3027,
+   "geometry_sha256": "5d17a8f20292ff6092a9ad33787b69ee1b16255a7201ebc76fb08fa914da6819",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1675148140,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Quarter bend of the 11 cm main inside a small green chest with a copper hipped lid, on two stone sleepers. Same flange points as ORRA-0248, so it can replace it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1749",
+   "family_id": "F249",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1749_CasedPipe_ValveKiosk",
+   "asset_name": "Decorative shutoff valve housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1749_CasedPipe_ValveKiosk.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1749_CasedPipe_ValveKiosk.png"
+   },
+   "dimensions_m": [
+    1.0,
+    1.34,
+    1.384
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.9478,
+    -0.2539
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.3923,
+    1.1301
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     1,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       1,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wheel",
+      "pos_m": [
+       0.5,
+       0,
+       0.6
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the start flange; the pipe runs along +X, grade is at z = -0.21, door towards -Y",
+   "material_slots": [
+    "M_BM_CopperPipe",
+    "M_BM_CastIron",
+    "M_BM_IronPaintGreen",
+    "M_BM_PaintedTimber_SignalRed",
+    "M_BM_BrassAged",
+    "M_BM_LimePlaster",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 9032,
+   "vertices": 5685,
+   "geometry_sha256": "2e12dfae0c1634b601ef9a57b924471ff889a6ade1528bb4896c2146bd310d9f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 444070556,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Shut-off valve of the 11 cm main in a boarded kiosk with a copper barrel roof, 1 m long between flanges. The door stands open: red hand wheel, rising spindle and a small gauge inside. Joins ORRA-0247 to 0249.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1750",
+   "family_id": "F250",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1750_RainButt_SlattedBooth",
+   "asset_name": "Wooden rain collection barrel",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1750_RainButt_SlattedBooth.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1750_RainButt_SlattedBooth.png"
+   },
+   "dimensions_m": [
+    1.22,
+    1.2622,
+    2.6662
+   ],
+   "bounds_min_m": [
+    -0.61,
+    -1.263,
+    -0.0659
+   ],
+   "bounds_max_m": [
+    0.61,
+    -0.0008,
+    2.6003
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "downpipe",
+      "pos_m": [
+       0.24,
+       -0.075,
+       2.6
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "tap",
+      "pos_m": [
+       0.0,
+       -1.085,
+       0.302
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       1.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the wall face (y = 0) at grade, centre of the booth",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_CastIron",
+    "M_BM_WaterFilm",
+    "M_BM_BrassAged",
+    "M_BM_CopperPatina",
+    "M_BM_LeadSheet",
+    "M_BM_CopperPipe"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 11094,
+   "vertices": 7766,
+   "geometry_sha256": "5fe91876f08b7b27fa7cb723f443291be2f44105a5064f64b1537151735d22c3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1341206140,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Rain butt for about 300 litres in a slatted booth against a house wall. The copper lid keeps leaves out, the downpipe goes through it with a lead collar. Tap at 0.45 m over a copper pan. The downpipe starts at 2.60 m, 7.5 cm in front of the wall.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1751",
+   "family_id": "F251",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1751_CoveredGutter_LeafGuard2m",
+   "asset_name": "Simple roof catchment trough",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1751_CoveredGutter_LeafGuard2m.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1751_CoveredGutter_LeafGuard2m.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.2406,
+    0.2812
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.11,
+    -0.1512
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.1306,
+    0.13
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the rim at the start; the eaves board is behind it at y = 0.13",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2796,
+   "vertices": 2012,
+   "geometry_sha256": "907f22b806e921e0a11eb8a3399f258914061c20f0d43f17e3a555f0625d730a",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 418726935,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Timber gutter with a lead lining, 2 m module, under a grid of slats that keeps leaves and birds out. Three iron straps; same pivot and eaves board distance as ORRA-0251. The slats keep their spacing across the joint. No collision, it hangs at eaves height.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1751",
+   "family_id": "F251",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1751_CoveredGutter_SettlingBox",
+   "asset_name": "Simple roof catchment trough",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1751_CoveredGutter_SettlingBox.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1751_CoveredGutter_SettlingBox.png"
+   },
+   "dimensions_m": [
+    0.631,
+    0.3411,
+    1.4294
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.2112,
+    -1.2501
+   ],
+   "bounds_max_m": [
+    0.631,
+    0.1299,
+    0.1793
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downpipe",
+      "pos_m": [
+       0.33,
+       0.06,
+       -1.25
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "drain",
+      "pos_m": [
+       0.62,
+       -0.02,
+       -0.432
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the rim at the start, same as the gutter",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LeadSheet",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_WaterFilm",
+    "M_BM_CopperPatina",
+    "M_BM_CopperPipe",
+    "M_BM_BrassAged",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4536,
+   "vertices": 3050,
+   "geometry_sha256": "6c2554b4df1124773c9172da83291c87eacc58413eef3628b279c12674f1e6ef",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2130913064,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed end of the covered gutter: a green settling box with a copper lid, where dirt sinks before the water goes down the pipe. Small tap at the bottom for rinsing. The downpipe ends 1.25 m below the rim.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1752",
+   "family_id": "F252",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1752_ShroudRotor_GableHood",
+   "asset_name": "Small wind-driven utility rotor facade",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1752_ShroudRotor_GableHood.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1752_ShroudRotor_GableHood.png"
+   },
+   "dimensions_m": [
+    1.9046,
+    0.7,
+    2.2128
+   ],
+   "bounds_min_m": [
+    -0.954,
+    -0.6949,
+    -0.95
+   ],
+   "bounds_max_m": [
+    0.9506,
+    0.0051,
+    1.2628
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "fan",
+      "pos_m": [
+       0,
+       -0.3,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "cable",
+      "pos_m": [
+       0,
+       -0.03,
+       -0.95
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "on the wall face (y = 0) at the height of the shaft",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_CopperPipe",
+    "M_BM_BrassAged",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 8694,
+   "vertices": 5421,
+   "geometry_sha256": "d2c5b6a38eca2b7b448a2b3ffea4eb13c1f0bcf4f3f5300f9cf4c36863b1ad72",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1791319578,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small wind generator for a house wall: a green iron ring shields the fan, a shingled gable keeps rain off the shaft. Copper cable pipe below. ShroudRotor_Fan goes on `fan` and turns about Y. ",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1752",
+   "family_id": "F252",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1752_ShroudRotor_Fan",
+   "asset_name": "Small wind-driven utility rotor facade",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1752_ShroudRotor_Fan.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1752_ShroudRotor_Fan.png"
+   },
+   "dimensions_m": [
+    1.164,
+    0.1901,
+    1.164
+   ],
+   "bounds_min_m": [
+    -0.582,
+    -0.105,
+    -0.582
+   ],
+   "bounds_max_m": [
+    0.582,
+    0.0851,
+    0.582
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "shaft",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the hub; turns about Y",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_CopperPatina",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2746,
+   "vertices": 1534,
+   "geometry_sha256": "776beed5019d7dfb0cbf1d5b06fc3a230330f840c389d053bc971456db3ca780",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 676228365,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fan with nine twisted copper blades and a rim, 1.16 m across. Fits the ring of ShroudRotor_GableHood with 4 cm to spare.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1753",
+   "family_id": "F253",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1753_WindTurret_LouvredHouse",
+   "asset_name": "Wind-powered generator housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1753_WindTurret_LouvredHouse.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1753_WindTurret_LouvredHouse.png"
+   },
+   "dimensions_m": [
+    2.7636,
+    3.0151,
+    6.2192
+   ],
+   "bounds_min_m": [
+    -1.3822,
+    -1.6333,
+    -0.0592
+   ],
+   "bounds_max_m": [
+    1.3814,
+    1.3819,
+    6.16
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "drum",
+      "pos_m": [
+       0,
+       0,
+       2.552
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the tower, z = 0 at grade, door towards -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_CastIron",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_LeadSheet",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_CopperPatina",
+    "M_BM_CopperPipe",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 41558,
+   "vertices": 23162,
+   "geometry_sha256": "f6e14a88f0d316f5556dc728a791e83284f74bbc3b61be1609701d06284a6b97",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 108860839,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Generator house: an eight-sided stone room with a louvred turret on top. The fixed louvres steer wind from any side onto an upright drum, a copper roof keeps rain out. 6.2 m to the tip, 2.8 m across. WindTurret_Drum stands on `drum` and turns about Z. The door is fixed; there is no interior.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1753",
+   "family_id": "F253",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1753_WindTurret_Drum",
+   "asset_name": "Wind-powered generator housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1753_WindTurret_Drum.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1753_WindTurret_Drum.png"
+   },
+   "dimensions_m": [
+    1.706,
+    1.706,
+    1.72
+   ],
+   "bounds_min_m": [
+    -0.853,
+    -0.853,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.853,
+    0.853,
+    1.72
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bearing",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "lower bearing; turns about Z",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_IronPaintGreen",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3904,
+   "vertices": 2006,
+   "geometry_sha256": "f74828f6c40a874ba1734e715f7f35481cd53432fbf8bd5c88a7e258dbc9cefc",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 263262278,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Upright drum with eight curved copper blades between iron spoke rings, 1.7 m across and 1.7 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1754",
+   "family_id": "F254",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1754_SunBench_GlazedLeanTo",
+   "asset_name": "Solar-side collector panel frame",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1754_SunBench_GlazedLeanTo.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1754_SunBench_GlazedLeanTo.png"
+   },
+   "dimensions_m": [
+    2.333,
+    1.3336,
+    2.14
+   ],
+   "bounds_min_m": [
+    -1.15,
+    -1.3206,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.183,
+    0.013,
+    2.14
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tap",
+      "pos_m": [
+       1.135,
+       -0.324,
+       0.414
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       1.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the wall face (y = 0) at grade, centre of the bench; the glass looks towards -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_WindowGlass",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_CopperPipe",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_RoofSlate",
+    "M_BM_LeadSheet",
+    "M_BM_BrassAged",
+    "M_BM_CastIron",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 14352,
+   "vertices": 8632,
+   "geometry_sha256": "8f6f39529796679c8fd6a347839523edd83afdfc8067ef338773e0c8e7969d74",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2003668896,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Sun collector built like a cold frame against a house: glazed sashes at 45 degrees on a low stone wall, copper risers on a black sheet behind the glass, the hot-water vessel above in a boarded box under slates. Turn it so that -Y faces the fixed sun. Glass is its own slot.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1755",
+   "family_id": "F255",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1755_CanopyLamp_TwinEave",
+   "asset_name": "Street lamp post",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1755_CanopyLamp_TwinEave.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1755_CanopyLamp_TwinEave.png"
+   },
+   "dimensions_m": [
+    1.7,
+    1.0141,
+    3.671
+   ],
+   "bounds_min_m": [
+    -0.85,
+    -0.5077,
+    -0.087
+   ],
+   "bounds_max_m": [
+    0.85,
+    0.5064,
+    3.584
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "light left",
+      "pos_m": [
+       -0.46,
+       0,
+       2.68
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "light right",
+      "pos_m": [
+       0.46,
+       0,
+       2.68
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the post, z = 0 at grade; the lanterns hang along X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_RoofSlate",
+    "M_BM_LeadSheet",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_HarborGlass",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow",
+    "M_BM_PaintedTimber_Cream"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 5222,
+   "vertices": 4272,
+   "geometry_sha256": "7f7f014a532ba2e2f25e486e8a9f130b9e5e2d35dca812457ace39a1099e4f9c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1668381989,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Oak lamp post with a small slated roof of its own, two lanterns below the cross beam, their feet at 2.5 m. The blank cream plate takes a street name. `light left` and `light right` are the places for point lights; flames are a glowing slot.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1756",
+   "family_id": "F256",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1756_PenticeLantern_ShingleHood",
+   "asset_name": "Wall-mounted hooded lantern",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1756_PenticeLantern_ShingleHood.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1756_PenticeLantern_ShingleHood.png"
+   },
+   "dimensions_m": [
+    1.083,
+    0.7047,
+    1.16
+   ],
+   "bounds_min_m": [
+    -0.5412,
+    -0.7029,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.5419,
+    0.0019,
+    1.16
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "light",
+      "pos_m": [
+       0,
+       -0.29,
+       0.17
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0.5
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the wall face (y = 0); z = 0 is the foot of the lantern",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_LeadSheet",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_HarborGlass",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3934,
+   "vertices": 2963,
+   "geometry_sha256": "535a7d69ad81fccde3372c57a62e62041c36fd8d4c8b5bd44ca6a066a703360e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1519206697,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Square lantern under a shingled pentice on two curved brackets, 1.1 m wide. The hood keeps rain off the glass and the light off upper windows. Hang it with z = 0 at 2.2 m or more. `light` is the place for a point light.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1757",
+   "family_id": "F257",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1757_MeterAlcove_TiledPent",
+   "asset_name": "Utility service cabinet",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1757_MeterAlcove_TiledPent.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1757_MeterAlcove_TiledPent.png"
+   },
+   "dimensions_m": [
+    2.2438,
+    0.8979,
+    2.6168
+   ],
+   "bounds_min_m": [
+    -1.1216,
+    -0.8971,
+    -0.0868
+   ],
+   "bounds_max_m": [
+    1.1223,
+    0.0007,
+    2.53
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "mains",
+      "pos_m": [
+       -0.36,
+       -0.165,
+       2.12
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "on the wall line behind the alcove (y = 0) at grade, centre",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_BrickCoursed",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_ClayRoofTile",
+    "M_BM_LeadSheet",
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_Ochre",
+    "M_BM_CopperPipe"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 21926,
+   "vertices": 13410,
+   "geometry_sha256": "597a00c6124bc47daec86a7502edac4029af6885961b43537eb2e6659df1d68f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1136694114,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Switch cabinet and meter box in a roofed alcove: two stone piers, brick back, pent roof of flat clay tiles with a lead flashing. Green iron cabinet with louvres, dial and brass key plate, ochre box with three copper pipes below. Doors are fixed. No writing anywhere.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1758",
+   "family_id": "F258",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1758_SwingBin_CopperHood",
+   "asset_name": "Public waste bin",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1758_SwingBin_CopperHood.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1758_SwingBin_CopperHood.png"
+   },
+   "dimensions_m": [
+    0.6796,
+    0.572,
+    1.258
+   ],
+   "bounds_min_m": [
+    -0.3399,
+    -0.289,
+    -0.01
+   ],
+   "bounds_max_m": [
+    0.3398,
+    0.283,
+    1.248
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "flap",
+      "pos_m": [
+       0,
+       -0.281,
+       0.998
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the bin, z = 0 at grade, opening towards -Y",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_IronPaintGreen",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3804,
+   "vertices": 2842,
+   "geometry_sha256": "81ceb0ca6455a4679f728a74ee77715fe89e2a9fbf8e92e082a8baad378a8623",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 851886615,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Litter bin of slats round a green iron bucket, with a barrel-shaped copper hood so that nothing gets soaked. SwingBin_Flap hangs on `flap` and turns about X, inwards. 1.25 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1758",
+   "family_id": "F258",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1758_SwingBin_Flap",
+   "asset_name": "Public waste bin",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1758_SwingBin_Flap.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1758_SwingBin_Flap.png"
+   },
+   "dimensions_m": [
+    0.43,
+    0.035,
+    0.1204
+   ],
+   "bounds_min_m": [
+    -0.215,
+    -0.0285,
+    -0.1142
+   ],
+   "bounds_max_m": [
+    0.215,
+    0.0065,
+    0.0062
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pin",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "hinge pin; turns about X, up to 70 degrees inwards",
+   "material_slots": [
+    "M_BM_CopperPatina",
+    "M_BM_BrassAged",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 302,
+   "vertices": 166,
+   "geometry_sha256": "99182bd7ba31c7366867b2a1c17c433a733378af6b5596eecf0725f124aa3020",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 218992657,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Flap of the hooded bin, sheet copper with a brass knob.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1759",
+   "family_id": "F259",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1759_CulvertMouth_CoveredChannel",
+   "asset_name": "Stone storm-drain outlet",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1759_CulvertMouth_CoveredChannel.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1759_CulvertMouth_CoveredChannel.png"
+   },
+   "dimensions_m": [
+    3.0227,
+    3.5928,
+    2.2696
+   ],
+   "bounds_min_m": [
+    -1.512,
+    -3.1066,
+    -0.1412
+   ],
+   "bounds_max_m": [
+    1.5106,
+    0.4862,
+    2.1284
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "outflow",
+      "pos_m": [
+       0,
+       -2.75,
+       0.06
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the headwall face (y = 0), z = 0 at the foot of the channel",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_CastIron",
+    "M_BM_WaterFilm",
+    "M_BM_Terracotta"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 25360,
+   "vertices": 13222,
+   "geometry_sha256": "1367cca942690cdea8ea295532671d54c186205fb11aa645fb7f517ee896136d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 18
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1073394164,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Storm drain that comes out of a bank through a short stone barrel vault, 1.24 m wide and 1.17 m high inside. Iron rake 0.4 m in, two clay weep pipes in the headwall, a paved bed with its own water slot. The headwall is 2.1 m high and meant to hold ground behind it. The vault can be walked on; the rake closes the way in.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1760",
+   "family_id": "F260",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1760_FilterShed_Verandah",
+   "asset_name": "Water treatment shed exterior",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1760_FilterShed_Verandah.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-1760_FilterShed_Verandah.png"
+   },
+   "dimensions_m": [
+    4.9465,
+    4.6849,
+    4.0966
+   ],
+   "bounds_min_m": [
+    -2.473,
+    -1.7028,
+    -0.1045
+   ],
+   "bounds_max_m": [
+    2.4736,
+    2.9821,
+    3.9921
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tap",
+      "pos_m": [
+       1.28,
+       -1.203,
+       0.536
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the front wall (y = 0), z = 0 at grade, verandah towards -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_RoofSlate",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron",
+    "M_BM_HallGlass",
+    "M_BM_GravelCompacted",
+    "M_BM_CopperPipe",
+    "M_BM_BrassAged",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 39516,
+   "vertices": 33291,
+   "geometry_sha256": "7ea02447bd288299dcbbadb992740fe3a0f37b0bab6dc55b82776461a3f571e0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1734057854,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water works shed in sage-green boards under one slate roof that runs on over a verandah 1.4 m deep. Outside stand a settling vat, a filter vat with tap and dial, and an open sand vat being washed. 4.5 x 2.7 m room (closed, no interior), 2.1 m clear height under the front beam; the braces beside the posts reach lower.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2241",
+   "family_id": "F241",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2241_QuayFountain_WaveWornBlock",
+   "asset_name": "Stone public drinking fountain",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2241_QuayFountain_WaveWornBlock.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2241_QuayFountain_WaveWornBlock.png"
+   },
+   "dimensions_m": [
+    2.5006,
+    1.982,
+    1.8959
+   ],
+   "bounds_min_m": [
+    -1.2495,
+    -1.1212,
+    -0.0864
+   ],
+   "bounds_max_m": [
+    1.251,
+    0.8608,
+    1.8094
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "mouth",
+      "pos_m": [
+       0.0,
+       0.02,
+       1.02
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre, z = 0 on the quay; people stand at -Y, the sea is at +Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_WaterFilm",
+    "M_BM_HarborWeed",
+    "M_BM_BrassAged",
+    "M_BM_FallingWater",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 24260,
+   "vertices": 13198,
+   "geometry_sha256": "3801894fd89241e8945763c05ee164021bf826cbd230f1795ff44d0f990426c9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2145912302,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Quay fountain: a rounded upright boulder stands between the basin and the sea, hollowed by spray at the back, with barnacles and weed at its foot. The front edge of the basin is cut by ropes that have been pulled over it for generations; a tread stone and a coil of line in front. Brass spout with a running jet in its own slot.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2242",
+   "family_id": "F242",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2242_QuayPump_StoneJacket",
+   "asset_name": "Hand water pump housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2242_QuayPump_StoneJacket.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2242_QuayPump_StoneJacket.png"
+   },
+   "dimensions_m": [
+    2.2012,
+    1.8189,
+    1.8381
+   ],
+   "bounds_min_m": [
+    -1.082,
+    -0.9512,
+    -0.129
+   ],
+   "bounds_max_m": [
+    1.1192,
+    0.8676,
+    1.7091
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "lever",
+      "pos_m": [
+       0.0,
+       0.155,
+       1.46
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "mouth",
+      "pos_m": [
+       0.0,
+       -0.49,
+       0.73
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre, z = 0 at grade; people stand at -Y, the sea is at +Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 23530,
+   "vertices": 11935,
+   "geometry_sha256": "7dc0f7cd36268d15c2e5072a1b02de1c35dad6a4528de98e3690d78587a4072c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1586209348,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hand pump whose iron barrel stands inside a jacket of rounded stone blocks, so that salt air reaches only its head and spout. A half ring of upright slabs keeps the wind and spray off whoever is pumping. Small trough below. QuayPump_Lever goes on `lever`.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2242",
+   "family_id": "F242",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2242_QuayPump_Lever",
+   "asset_name": "Hand water pump housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2242_QuayPump_Lever.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2242_QuayPump_Lever.png"
+   },
+   "dimensions_m": [
+    0.0607,
+    0.9896,
+    0.3024
+   ],
+   "bounds_min_m": [
+    -0.0304,
+    -0.153,
+    -0.2148
+   ],
+   "bounds_max_m": [
+    0.0303,
+    0.8366,
+    0.0875
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pin",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "the pivot pin; turns about X, 25 degrees each way",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_HarborTimberBleached",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2224,
+   "vertices": 1156,
+   "geometry_sha256": "a8db1785955867f492f285c37d48bd82cce85089d7ffcc8b0e793240a51baba7",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1489914743,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Handle of the jacketed quay pump: iron arm with a long grey wooden grip, bound with cord.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.56x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2243",
+   "family_id": "F243",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2243_DuneWell_WindWall",
+   "asset_name": "Covered public well",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2243_DuneWell_WindWall.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2243_DuneWell_WindWall.png"
+   },
+   "dimensions_m": [
+    2.9336,
+    2.7821,
+    2.0464
+   ],
+   "bounds_min_m": [
+    -1.4665,
+    -1.3155,
+    -0.3542
+   ],
+   "bounds_max_m": [
+    1.4671,
+    1.4666,
+    1.6921
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "rope",
+      "pos_m": [
+       0,
+       -0.36,
+       0.8
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the well, z = 0 at grade; open side towards -Y, the sea is at +Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_WaterFilm",
+    "M_BM_HarborTimberBleached",
+    "M_BM_CastIron",
+    "M_BM_WillowRod",
+    "M_BM_TimberWeathered",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 40798,
+   "vertices": 22845,
+   "geometry_sha256": "915bb30602a930ad3d6b3c3176567685bc1de86b23b3a1a72cc3aedbdd6ed61f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 120195357,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low round well behind a curved screen of woven rods on driftwood stakes, up to 1.7 m high, that stops sand and spray. Plank lid with an iron flap propped open; the water is 0.65 m below the rim. A small keg stands ready. The screen is open towards -Y.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.84x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2244",
+   "family_id": "F244",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2244_NettedJar_StoneCradle",
+   "asset_name": "Cast ceramic water jar",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2244_NettedJar_StoneCradle.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2244_NettedJar_StoneCradle.png"
+   },
+   "dimensions_m": [
+    1.3486,
+    1.4226,
+    1.5971
+   ],
+   "bounds_min_m": [
+    -0.6752,
+    -0.6442,
+    -0.0863
+   ],
+   "bounds_max_m": [
+    0.6733,
+    0.7784,
+    1.5108
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tap",
+      "pos_m": [
+       0.0,
+       -0.305,
+       0.221
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the cradle, z = 0 at grade; tap towards -Y",
+   "material_slots": [
+    "M_BM_Terracotta",
+    "M_BM_RopeFibre",
+    "M_BM_HarborTimberBleached",
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 19554,
+   "vertices": 10302,
+   "geometry_sha256": "9e7a06c702280e8d78b8d9d9ca5550ea5328da89035b9475b88879d84852babf",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 773095945,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Clay water jar in a net of tarred rope, leaning in a cradle of beach stones so that the last water still reaches the tap. The net is how it was carried up from the boat, and it holds the jar if it cracks. Wooden lid tied down against the wind.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.89x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2245",
+   "family_id": "F245",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2245_HeadlandCistern_SlabDome",
+   "asset_name": "Large stone cistern housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2245_HeadlandCistern_SlabDome.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2245_HeadlandCistern_SlabDome.png"
+   },
+   "dimensions_m": [
+    3.9507,
+    4.1401,
+    2.4602
+   ],
+   "bounds_min_m": [
+    -1.9741,
+    -2.1639,
+    -0.0965
+   ],
+   "bounds_max_m": [
+    1.9766,
+    1.9762,
+    2.3637
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tap",
+      "pos_m": [
+       1.304,
+       -1.67,
+       0.597
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre, z = 0 at grade; low door towards -Y, the sea is at +Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_CastIron",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 25534,
+   "vertices": 16301,
+   "geometry_sha256": "9864ccd4f97dd1b0e73dc599918a9ee7b5727f71b1f47822dfc5d3125fb610f7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1959637390,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Headland cistern built without mortar: battered round wall and a corbelled dome of overlapping slabs, 4.0 m across and about 2.3 m high, so that no gale finds an edge. Low locked door for cleaning, tap over a hollowed stone, iron vent. Solid inside (no interior).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2246",
+   "family_id": "F246",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2246_QuayTank_HoseArm",
+   "asset_name": "Elevated timber water tank",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2246_QuayTank_HoseArm.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2246_QuayTank_HoseArm.png"
+   },
+   "dimensions_m": [
+    3.0982,
+    2.1015,
+    2.6863
+   ],
+   "bounds_min_m": [
+    -1.5488,
+    -1.2071,
+    -0.0863
+   ],
+   "bounds_max_m": [
+    1.5494,
+    0.8944,
+    2.6
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "arm",
+      "pos_m": [
+       0,
+       -0.98,
+       2.62
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre under the vat, z = 0 on the quay; the boats lie at -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_CopperPipe",
+    "M_BM_PaintedTimber_SignalRed",
+    "M_BM_TimberEndGrain",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 11290,
+   "vertices": 6169,
+   "geometry_sha256": "e642bb2cc20f52f3fca4bc024aef5eacf84c7e949920356e24944d03445a6447",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 110744794,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Quay tank for filling the water casks of boats: a big coopered vat (about 1,250 l) lying on two stone saddles where the wind gets no hold, strapped down with iron. Stand-pipe with a red wheel valve; QuayTank_Arm turns on `arm` about Z.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2246",
+   "family_id": "F246",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2246_QuayTank_Arm",
+   "asset_name": "Elevated timber water tank",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2246_QuayTank_Arm.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2246_QuayTank_Arm.png"
+   },
+   "dimensions_m": [
+    0.195,
+    1.9814,
+    1.6428
+   ],
+   "bounds_min_m": [
+    -0.0554,
+    -1.9254,
+    -1.1828
+   ],
+   "bounds_max_m": [
+    0.1396,
+    0.056,
+    0.46
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pipe",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "top of the stand-pipe; turns about Z",
+   "material_slots": [
+    "M_BM_BrassAged",
+    "M_BM_CopperPipe",
+    "M_BM_CastIron",
+    "M_BM_SailCanvas"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3722,
+   "vertices": 1977,
+   "geometry_sha256": "e400abf6b1b078211ceb3ba93585f43761234780c337cc880fb24322ee9eeef2",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1178564999,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Swinging filling arm of the quay tank: copper pipe 1.9 m long, held by two iron rods, with a canvas hose looped back to a hook. Hose and nozzle are modelled hung up. No collision; it hangs at about 1.45 m at its lowest.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2247",
+   "family_id": "F247",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2247_StavePipe_Straight2m",
+   "asset_name": "Water pipe straight section",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2247_StavePipe_Straight2m.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2247_StavePipe_Straight2m.png"
+   },
+   "dimensions_m": [
+    2.0026,
+    0.5305,
+    0.4517
+   ],
+   "bounds_min_m": [
+    -0.0013,
+    -0.2649,
+    -0.2951
+   ],
+   "bounds_max_m": [
+    2.0013,
+    0.2656,
+    0.1566
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the start flange; the pipe runs along +X, grade is at z = -0.21",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 12532,
+   "vertices": 7084,
+   "geometry_sha256": "d0ebcd0509a57c99607c2279f9219bad27b8b252007a3dfc09152777a1450cf2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 282725769,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Shore section of the town main: 26 cm pipe of long wooden staves with eight tightened iron bands, because salt eats copper where spray falls. Iron sockets at both ends come back to the flanges of ORRA-0247, so sections can be mixed. Lies on two beach stones, wedged with smaller ones.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2248",
+   "family_id": "F248",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2248_StavePipe_ThrustBend90",
+   "asset_name": "Water pipe elbow section",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2248_StavePipe_ThrustBend90.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2248_StavePipe_ThrustBend90.png"
+   },
+   "dimensions_m": [
+    0.8159,
+    0.8234,
+    0.6073
+   ],
+   "bounds_min_m": [
+    -0.0405,
+    -0.4761,
+    -0.3186
+   ],
+   "bounds_max_m": [
+    0.7754,
+    0.3474,
+    0.2887
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0.3,
+     0.3,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       0.3,
+       0.3,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the start flange; leaves at (0.30, 0.30) towards +Y, grade is at z = -0.21",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered",
+    "M_BM_HarborTimberBleached",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 5960,
+   "vertices": 3198,
+   "geometry_sha256": "2146bab9697ff489c6eb8f45827b7fe6db177794a896c02cb199aa5d9a6fb4b7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1909063676,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Heavy cast-iron quarter bend for the shore. A block of stone and two driven wedges behind the bend take the push of the water, which would otherwise pull the stave pipe apart. Same flange points as ORRA-0248.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2249",
+   "family_id": "F249",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2249_TideValve_Chest",
+   "asset_name": "Decorative shutoff valve housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2249_TideValve_Chest.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2249_TideValve_Chest.png"
+   },
+   "dimensions_m": [
+    1.0275,
+    0.5952,
+    0.6898
+   ],
+   "bounds_min_m": [
+    -0.0013,
+    -0.3414,
+    -0.2957
+   ],
+   "bounds_max_m": [
+    1.0262,
+    0.2538,
+    0.3942
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     1,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       1,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the start flange; the pipe runs along +X, grade is at z = -0.21, lever towards -Y",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_IronPaintGreen",
+    "M_BM_BrassAged",
+    "M_BM_LimestoneWeathered",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7295,
+   "vertices": 4579,
+   "geometry_sha256": "9602e4624adf94f4844d503a82e8b2edb8b5d9b63693d82ed45e0c49e4694c7d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1825428407,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Valve chest that closes by itself: an iron flap inside is held by the arm with the ball weight and falls shut when the sea pushes back up the pipe. Brass quadrant shows how far it is open. Bolted lid, barnacles on the sea side. Joins ORRA-0247 and the stave pipe.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2250",
+   "family_id": "F250",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2250_LashedCask_CanvasFunnel",
+   "asset_name": "Wooden rain collection barrel",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2250_LashedCask_CanvasFunnel.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2250_LashedCask_CanvasFunnel.png"
+   },
+   "dimensions_m": [
+    2.6912,
+    1.907,
+    2.5579
+   ],
+   "bounds_min_m": [
+    -1.3437,
+    -1.907,
+    -0.2519
+   ],
+   "bounds_max_m": [
+    1.3474,
+    0.0,
+    2.306
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tap",
+      "pos_m": [
+       0.0,
+       -0.97,
+       0.358
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       1.2
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the wall face (y = 0) at grade, centre of the cask",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_TimberEndGrain",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RopeFibre",
+    "M_BM_SailCanvas",
+    "M_BM_BrassAged",
+    "M_BM_HarborTimberBleached"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 16014,
+   "vertices": 8500,
+   "geometry_sha256": "f1d2dcee1e398071f6f4992b8275910bd50896f2d64135f5d373dc716e1879a5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 334827069,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Rain cask on the lee side of a house, lashed to four wall rings so that the wind cannot roll it away when it is empty. A square of sailcloth, slung from two hooks and two guyed poles, sags to a brass funnel over the bung. The sheet has no collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.03x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2251",
+   "family_id": "F251",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2251_DugoutGutter_2m",
+   "asset_name": "Simple roof catchment trough",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2251_DugoutGutter_2m.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2251_DugoutGutter_2m.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.2651,
+    0.2091
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.132,
+    -0.124
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.1331,
+    0.0851
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the rim at the start; the eaves board is behind it at y = 0.13",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3202,
+   "vertices": 1812,
+   "geometry_sha256": "9710a7cfe4c541af67b0d6432f88f9200c17efa72ef65b9244388f2d76fe77e9",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 328703388,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Gutter hollowed from one log, 2 m module, on three forged crooks. No sheet metal that salt could eat. Same pivot and eaves board distance as ORRA-0251 and 1751, but a round section of its own: join it to its own end piece. No collision, it hangs at eaves height.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2251",
+   "family_id": "F251",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2251_DugoutGutter_EndSpout",
+   "asset_name": "Simple roof catchment trough",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2251_DugoutGutter_EndSpout.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2251_DugoutGutter_EndSpout.png"
+   },
+   "dimensions_m": [
+    1.0281,
+    0.2651,
+    1.3308
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.132,
+    -1.2457
+   ],
+   "bounds_max_m": [
+    1.0281,
+    0.1331,
+    0.0851
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "drip",
+      "pos_m": [
+       0.925,
+       0,
+       -1.24
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the rim at the start, same as the gutter",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6650,
+   "vertices": 3668,
+   "geometry_sha256": "8c089d058afe6a343d2a22715e65d7e91f14077b6e3e805930c30e7afe440191",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2064459226,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "End of the dugout gutter: a stopped log with a narrower spout let in, and a chain weighted with a beach stone that leads the water down without splashing the wall. The stone hangs 1.24 m below the rim; set it over a grating or a barrel.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2252",
+   "family_id": "F252",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2252_ReefedRotor_WallSpar",
+   "asset_name": "Small wind-driven utility rotor facade",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2252_ReefedRotor_WallSpar.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2252_ReefedRotor_WallSpar.png"
+   },
+   "dimensions_m": [
+    1.24,
+    0.6008,
+    2.1
+   ],
+   "bounds_min_m": [
+    -0.62,
+    -0.6,
+    -1.05
+   ],
+   "bounds_max_m": [
+    0.62,
+    0.0008,
+    1.05
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "rotor",
+      "pos_m": [
+       0,
+       -0.62,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "cable",
+      "pos_m": [
+       0.27,
+       -0.03,
+       -1.05
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "on the wall face (y = 0) at the height of the shaft",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_IronPaintGreen",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_RopeFibre",
+    "M_BM_CopperPipe",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 5170,
+   "vertices": 3070,
+   "geometry_sha256": "1b6f2abae2716f03d5a46057b49ce8d6e6984e645b29d1a294a61d5457c1e341",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2038861927,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wall mounting for a sail rotor: two bolted timber posts, a braced bearing trestle, an iron drum with a tarred brake strap that is made fast to two pins. Green generator box and copper cable pipe. ReefedRotor_Sails goes on `rotor` and turns about Y; it needs 1.05 m of clear wall all round.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.25x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2252",
+   "family_id": "F252",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2252_ReefedRotor_Sails",
+   "asset_name": "Small wind-driven utility rotor facade",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2252_ReefedRotor_Sails.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2252_ReefedRotor_Sails.png"
+   },
+   "dimensions_m": [
+    1.9569,
+    0.445,
+    2.0127
+   ],
+   "bounds_min_m": [
+    -0.9785,
+    -0.36,
+    -1.0064
+   ],
+   "bounds_max_m": [
+    0.9784,
+    0.085,
+    1.0062
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "shaft",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the hub; turns about Y",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_HarborTimberBleached",
+    "M_BM_SailCanvas",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 12212,
+   "vertices": 6634,
+   "geometry_sha256": "6cd5322f595d9c49dc4f935fe8e0a5ee1614b3330f8566e97f59a97a69043ba6",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 368720371,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Six sailcloth wedges on wooden spars, reefed: the outer edge is rolled up and tied, so that less cloth catches the gale. 2.0 m across, rope rim, iron stays to a bowsprit pin.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.39x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2253",
+   "family_id": "F253",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2253_DrumTurbine_StoneBase",
+   "asset_name": "Wind-powered generator housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2253_DrumTurbine_StoneBase.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2253_DrumTurbine_StoneBase.png"
+   },
+   "dimensions_m": [
+    1.6458,
+    1.7588,
+    2.1076
+   ],
+   "bounds_min_m": [
+    -0.8033,
+    -1.0116,
+    -0.0626
+   ],
+   "bounds_max_m": [
+    0.8425,
+    0.7472,
+    2.045
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "rotor",
+      "pos_m": [
+       0,
+       0,
+       2.06
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "cable",
+      "pos_m": [
+       0.05,
+       -0.98,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the cairn, z = 0 at grade",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_IronPaintGreen",
+    "M_BM_CopperPipe"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 9080,
+   "vertices": 4842,
+   "geometry_sha256": "e3c207f2edab17a4e672048b2c1dd3ca99035c28982bb3a6038a9725b340f66d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 736162568,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Base of an upright rotor for open headlands: a cairn of rough stones with an iron generator pot on top, bridged by three tarred legs that hold the bearing at 2.06 m. DrumTurbine_Rotor stands on `rotor` and turns about Z.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2253",
+   "family_id": "F253",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2253_DrumTurbine_Rotor",
+   "asset_name": "Wind-powered generator housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2253_DrumTurbine_Rotor.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2253_DrumTurbine_Rotor.png"
+   },
+   "dimensions_m": [
+    1.24,
+    1.24,
+    1.445
+   ],
+   "bounds_min_m": [
+    -0.62,
+    -0.62,
+    -0.02
+   ],
+   "bounds_max_m": [
+    0.62,
+    0.62,
+    1.425
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bearing",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "lower bearing; turns about Z",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4352,
+   "vertices": 2728,
+   "geometry_sha256": "22aeb6a4536ccce0a6fde20628bdfdd99d8b172568301f8e002bb761f3681548",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2063494852,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Upright rotor made of an old cask sawn in half, the halves set off sideways between two wooden discs. Slow and heavy, runs in any wind. 1.24 m across, 1.4 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2254",
+   "family_id": "F254",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2254_SaltGlassFrame_StoneWeights",
+   "asset_name": "Solar-side collector panel frame",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2254_SaltGlassFrame_StoneWeights.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2254_SaltGlassFrame_StoneWeights.png"
+   },
+   "dimensions_m": [
+    2.4554,
+    1.6883,
+    1.059
+   ],
+   "bounds_min_m": [
+    -1.1443,
+    -0.8945,
+    -0.0635
+   ],
+   "bounds_max_m": [
+    1.3111,
+    0.7939,
+    0.9955
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tap",
+      "pos_m": [
+       1.27,
+       0.354,
+       0.232
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre on the ground; the glass looks up and towards -Y",
+   "material_slots": [
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_WindowGlass",
+    "M_BM_HarborTimberBleached",
+    "M_BM_CastIron",
+    "M_BM_CopperPipe",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RopeFibre",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 12454,
+   "vertices": 6948,
+   "geometry_sha256": "f198c1593b1e9f348f09b6fa7105c465616269ec02785879d6639bcab37ee8ea",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2074431826,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Sun collector that crouches where the wind is strong: a tarred frame at only 24 degrees on low stone stacks, roped down with four beach stones. One pane was lost and is closed with a board. Turn it so that -Y faces the fixed sun. Glass is its own slot.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2255",
+   "family_id": "F255",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2255_QuayLamp_FenderPost",
+   "asset_name": "Street lamp post",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2255_QuayLamp_FenderPost.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2255_QuayLamp_FenderPost.png"
+   },
+   "dimensions_m": [
+    1.4139,
+    1.7837,
+    3.4576
+   ],
+   "bounds_min_m": [
+    -0.7058,
+    -1.0193,
+    -0.0976
+   ],
+   "bounds_max_m": [
+    0.7081,
+    0.7644,
+    3.36
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "light",
+      "pos_m": [
+       0,
+       -0.655,
+       2.742
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the post, z = 0 on the quay; the lamp hangs towards -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_IronPaintGreen",
+    "M_BM_HarborGlass",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 8336,
+   "vertices": 4909,
+   "geometry_sha256": "322348090849c473d0c355cc8cbb0614730ebc2f865573faa133eefa9f160b56",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1894134636,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Quay lamp: a tarred mast with three iron stays, a rope fender at the height of a gunwale and four climbing rungs. The lantern hangs in the lee of a forged arm under a wide copper hat; one of its eight panes has been replaced by sheet copper. Foot of the lantern at 2.55 m. `light` is the place for a point light.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2256",
+   "family_id": "F256",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2256_LeeLantern_WindShield",
+   "asset_name": "Wall-mounted hooded lantern",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2256_LeeLantern_WindShield.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2256_LeeLantern_WindShield.png"
+   },
+   "dimensions_m": [
+    0.5875,
+    0.5937,
+    1.0214
+   ],
+   "bounds_min_m": [
+    -0.2937,
+    -0.595,
+    -0.1614
+   ],
+   "bounds_max_m": [
+    0.2937,
+    -0.0013,
+    0.86
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "light",
+      "pos_m": [
+       0,
+       -0.3,
+       0.2
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0.4
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the wall face (y = 0); z = 0 is the foot of the lantern",
+   "material_slots": [
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_CastIron",
+    "M_BM_CopperPatina",
+    "M_BM_IronPaintGreen",
+    "M_BM_HarborGlass",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4644,
+   "vertices": 2974,
+   "geometry_sha256": "da6322b277aa9a22fe1cc936adb92a1dc6ad74a890e64fba5f5cf0b3f2e375d5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1473425959,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wall lantern that stands in a half round copper shield, open on the lee side towards -X and to the front. Mirror the actor (scale X = -1) for a wall where the wind comes from the other side. Hang it with z = 0 at 2.2 m or more. `light` is the place for a point light.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2257",
+   "family_id": "F257",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2257_QuaySwitchChest_OnPiers",
+   "asset_name": "Utility service cabinet",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2257_QuaySwitchChest_OnPiers.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2257_QuaySwitchChest_OnPiers.png"
+   },
+   "dimensions_m": [
+    1.77,
+    0.7906,
+    1.3713
+   ],
+   "bounds_min_m": [
+    -0.885,
+    -0.778,
+    -0.1084
+   ],
+   "bounds_max_m": [
+    0.885,
+    0.0126,
+    1.2629
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "cables",
+      "pos_m": [
+       0,
+       -0.3,
+       -0.05
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the back edge on the ground, fronts face -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_LimePlaster",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_PaintedTimber_SignalRed",
+    "M_BM_CopperPipe"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 10126,
+   "vertices": 5967,
+   "geometry_sha256": "7a3f203cfb396152751eaf41f0f540f3a8f1d2080fc445baa529fbbf65cc7197",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1130992437,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Switch chest for a quay: low, riveted, on two beach stones so that a wave can run through under it. Sloping double lid with handles, a dial and three throw levers with coloured balls. Four copper cable pipes go into the ground. No writing.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2258",
+   "family_id": "F258",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2258_NetBin_StoneFoot",
+   "asset_name": "Public waste bin",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2258_NetBin_StoneFoot.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2258_NetBin_StoneFoot.png"
+   },
+   "dimensions_m": [
+    0.6355,
+    0.7532,
+    1.4782
+   ],
+   "bounds_min_m": [
+    -0.3166,
+    -0.4514,
+    -0.1032
+   ],
+   "bounds_max_m": [
+    0.3189,
+    0.3018,
+    1.375
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the stone foot, z = 0 at grade; the bag hangs towards -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_HarborTimberBleached",
+    "M_BM_TimberWeathered_Replaced"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 15712,
+   "vertices": 9194,
+   "geometry_sha256": "7dee91154c28f24560d16a5b4dd1e7be20808c2c8d89ed55b46eb0588adf09bd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2086121470,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Litter bin that the wind can blow through: a bag of real rope netting on two iron hoops, a wooden lid on a bracket, a tarred post set in beach stones. The net is geometry, not a card, and can be cut to a card for far distances. 1.4 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.64x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2259",
+   "family_id": "F259",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2259_SeaOutfall_FlapGate",
+   "asset_name": "Stone storm-drain outlet",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2259_SeaOutfall_FlapGate.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2259_SeaOutfall_FlapGate.png"
+   },
+   "dimensions_m": [
+    2.8167,
+    2.2519,
+    2.4282
+   ],
+   "bounds_min_m": [
+    -1.413,
+    -1.6138,
+    -0.9021
+   ],
+   "bounds_max_m": [
+    1.4037,
+    0.6382,
+    1.5261
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "flap",
+      "pos_m": [
+       0,
+       -0.36,
+       0.86
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "outflow",
+      "pos_m": [
+       0,
+       -0.33,
+       0.22
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the wall face (y = 0), z = 0 at the foot of the pipe bed",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 42388,
+   "vertices": 23877,
+   "geometry_sha256": "df37848d4dd60a8c43c228c8e6b21f6602da1786e1f63384073907d556ab7fd0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1604818019,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Outfall through a quay or sea wall: cast pipe 0.64 m across, big rough stones, two tarred piles with a cross timber that keep drifting logs off the mouth. Barnacles and weed up to 0.6 m show the tide. SeaOutfall_Flap hangs on `flap`. The front with the flap looks towards -Y, so turn that side to the water.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2259",
+   "family_id": "F259",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2259_SeaOutfall_Flap",
+   "asset_name": "Stone storm-drain outlet",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2259_SeaOutfall_Flap.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2259_SeaOutfall_Flap.png"
+   },
+   "dimensions_m": [
+    0.7353,
+    0.161,
+    0.9239
+   ],
+   "bounds_min_m": [
+    -0.361,
+    -0.131,
+    -0.8944
+   ],
+   "bounds_max_m": [
+    0.3743,
+    0.03,
+    0.0295
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pin",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "hinge pin; turns about X, up to 60 degrees outwards",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered",
+    "M_BM_HarborWeed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4310,
+   "vertices": 2884,
+   "geometry_sha256": "fc1302edb40733c2068c5305f535d2de69e0549223795f50f129d873d1d407ba",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1646819110,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cast flap of the sea outfall: the water from inland pushes it open, the tide pushes it shut. Ribbed, with a lifting ring and a short chain.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2260",
+   "family_id": "F260",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2260_TarredFilterShed_RopedRoof",
+   "asset_name": "Water treatment shed exterior",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2260_TarredFilterShed_RopedRoof.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2260_TarredFilterShed_RopedRoof.png"
+   },
+   "dimensions_m": [
+    3.3472,
+    3.3364,
+    3.4239
+   ],
+   "bounds_min_m": [
+    -1.6742,
+    -0.843,
+    -0.1108
+   ],
+   "bounds_max_m": [
+    1.673,
+    2.4934,
+    3.3131
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "in",
+      "pos_m": [
+       -1.12,
+       -0.24,
+       -0.05
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "out",
+      "pos_m": [
+       1.12,
+       -0.24,
+       -0.05
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the front wall (y = 0), z = 0 at grade, door towards -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Tarred",
+    "M_BM_JointGrit",
+    "M_BM_HarborTimberBleached",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre",
+    "M_BM_CopperPipe",
+    "M_BM_PaintedTimber_SignalRed",
+    "M_BM_BrassAged",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 41026,
+   "vertices": 26022,
+   "geometry_sha256": "50090305c0a05fca3db40e5410a3ca454664f32763cf2426aea9443553c1b501",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 17
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 810119111,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water filter house for the shore: tarred boards on nine stone piers so that a storm tide passes under it, a roof of split shakes tied down with four ropes and eight stones. Raw water in on the left (red wheel), clean water out on the right. The door is fixed; there is no interior.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2741",
+   "family_id": "F241",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2741_HexFountain_TwoNewSlabs",
+   "asset_name": "Stone public drinking fountain",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2741_HexFountain_TwoNewSlabs.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2741_HexFountain_TwoNewSlabs.png"
+   },
+   "dimensions_m": [
+    3.5694,
+    3.1299,
+    2.2035
+   ],
+   "bounds_min_m": [
+    -1.7839,
+    -1.5631,
+    -0.0885
+   ],
+   "bounds_max_m": [
+    1.7855,
+    1.5667,
+    2.115
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "spout 1",
+      "pos_m": [
+       -0.0,
+       -0.458,
+       1.2
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "spout 2",
+      "pos_m": [
+       0.397,
+       0.229,
+       1.2
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "spout 3",
+      "pos_m": [
+       -0.397,
+       0.229,
+       1.2
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre, z = 0 at grade",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered_Replaced",
+    "M_BM_WaterFilm",
+    "M_BM_BrassAged",
+    "M_BM_FallingWater",
+    "M_BM_CopperPipe_Replaced"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7056,
+   "vertices": 4401,
+   "geometry_sha256": "ef73e8ddee8f644668ad9c2bc69b86c95616b2c59a7300521246f01ad1a636fa",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1498246643,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Six-sided slab basin, 2.4 m across, rim at 0.74 m. Two of its slabs were replaced by plain new ones, the corners are cramped with iron and a rod with a turnbuckle holds the whole ring together. The pillar has a new cap and one new spout. Water in the basin and the three jets are own slots.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2742",
+   "family_id": "F242",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2742_BoardedPump_NewCheeks",
+   "asset_name": "Hand water pump housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2742_BoardedPump_NewCheeks.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2742_BoardedPump_NewCheeks.png"
+   },
+   "dimensions_m": [
+    1.2413,
+    1.6205,
+    1.6484
+   ],
+   "bounds_min_m": [
+    -0.6207,
+    -1.1203,
+    -0.0884
+   ],
+   "bounds_max_m": [
+    0.6205,
+    0.5002,
+    1.56
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "lever",
+      "pos_m": [
+       0,
+       0.2,
+       1.46
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "spout",
+      "pos_m": [
+       0.0,
+       -0.42,
+       0.76
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the pump, z = 0 at grade, spout towards -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_BrassAged",
+    "M_BM_CopperPipe",
+    "M_BM_WaterFilm",
+    "M_BM_TimberEndGrain"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4826,
+   "vertices": 3002,
+   "geometry_sha256": "5b905ef66601269c897c510b03836268051d6bec1d60377bd725301d6896bb47",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 780516621,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pump made of a bored log. Its foot had rotted, so the sound part now stands on a stone block, held between two new oak cheeks that are bolted through it and also carry the lever. Lead cap, copper patch, a half-log trough with one new end. BoardedPump_Lever goes on `lever`.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2742",
+   "family_id": "F242",
+   "variant_id": "V6",
+   "role": "companion",
+   "name": "ORRA-2742_BoardedPump_Lever",
+   "asset_name": "Hand water pump housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2742_BoardedPump_Lever.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2742_BoardedPump_Lever.png"
+   },
+   "dimensions_m": [
+    0.22,
+    1.1351,
+    0.3774
+   ],
+   "bounds_min_m": [
+    -0.11,
+    -0.2723,
+    -0.3
+   ],
+   "bounds_max_m": [
+    0.11,
+    0.8627,
+    0.0774
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pin",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "the pivot pin; turns about X, 20 degrees each way",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 1496,
+   "vertices": 1016,
+   "geometry_sha256": "1089132b08d754377ffaeb5c6309df75c13048c5e8be375d307ca82cf73eb837",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1787184980,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Lever of the log pump: the long arm broke and was replaced by a new one, spliced on under two iron straps. Links and piston rod hang from the short arm.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2743",
+   "family_id": "F243",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2743_OldWell_SplicedPosts",
+   "asset_name": "Covered public well",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2743_OldWell_SplicedPosts.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2743_OldWell_SplicedPosts.png"
+   },
+   "dimensions_m": [
+    2.7522,
+    2.5009,
+    3.0736
+   ],
+   "bounds_min_m": [
+    -1.3522,
+    -1.2504,
+    -0.1046
+   ],
+   "bounds_max_m": [
+    1.4,
+    1.2505,
+    2.969
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "crank",
+      "pos_m": [
+       1.24,
+       0.0,
+       1.42
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the well, z = 0 at grade, crank on +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimestoneWeathered_Replaced",
+    "M_BM_WaterFilm",
+    "M_BM_JointGrit",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_LeadSheet",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 20898,
+   "vertices": 16077,
+   "geometry_sha256": "c68c186242bebd30f83da04599d3584f3bc2a075b1256109fcfca927bb4667b7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1547286562,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Well that has been in use for generations: both posts stand on new feet, spliced at different heights, one stone of the curb is new and cramped to its neighbours, and part of the front roof has fresh shingles. Curb at 0.95 m. Water stands at 0.34 m inside the curb and is its own slot, so no hole in the ground is needed.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2744",
+   "family_id": "F244",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2744_StapledJar_IronCradle",
+   "asset_name": "Cast ceramic water jar",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2744_StapledJar_IronCradle.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2744_StapledJar_IronCradle.png"
+   },
+   "dimensions_m": [
+    1.1106,
+    1.11,
+    1.7169
+   ],
+   "bounds_min_m": [
+    -0.5562,
+    -0.5545,
+    -0.1598
+   ],
+   "bounds_max_m": [
+    0.5544,
+    0.5555,
+    1.5571
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tap",
+      "pos_m": [
+       0.118,
+       -0.461,
+       0.481
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre, z = 0 at grade",
+   "material_slots": [
+    "M_BM_Terracotta",
+    "M_BM_JointGrit",
+    "M_BM_CopperPipe",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_LeadSheet",
+    "M_BM_BrassAged",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 11120,
+   "vertices": 6217,
+   "geometry_sha256": "eedaf35eee95b1a7a548b041b3aaa5a8def07fce7ef3087af5467138a33c11d2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 327433995,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water jar that cracked and was mended with seventeen copper staples and two riveted copper bands. It hangs in a wrought cradle so that the foot carries no load; the lid is new. About 230 litres, 1.55 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2745",
+   "family_id": "F245",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2745_OldCistern_RebuiltCorner",
+   "asset_name": "Large stone cistern housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2745_OldCistern_RebuiltCorner.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2745_OldCistern_RebuiltCorner.png"
+   },
+   "dimensions_m": [
+    3.3321,
+    2.8951,
+    1.9691
+   ],
+   "bounds_min_m": [
+    -1.6901,
+    -1.7174,
+    -0.05
+   ],
+   "bounds_max_m": [
+    1.642,
+    1.1777,
+    1.9191
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "drain",
+      "pos_m": [
+       0.3,
+       -1.44,
+       -0.05
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre, z = 0 at grade, valve towards -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_BrickFace_Replaced",
+    "M_BM_LimestoneWeathered_Replaced",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_CastIron",
+    "M_BM_CopperPipe",
+    "M_BM_BrassAged",
+    "M_BM_PaintedTimber_SignalRed",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 32856,
+   "vertices": 18101,
+   "geometry_sha256": "83115d897b6b93da09cdc5dbec9a603d19d8b28637dcea219d99ffd80b140af2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 577723738,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed rainwater cistern, 3.1 x 2.2 m and 1.9 m high. One corner fell out and was rebuilt in brick, toothed into the old stone; a buttress and iron tie plates keep the rest from following. The lid is boarded, with some new boards and a new hatch. Not enterable, the lid can be walked on.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2746",
+   "family_id": "F246",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2746_OldTank_NewStaves",
+   "asset_name": "Elevated timber water tank",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2746_OldTank_NewStaves.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2746_OldTank_NewStaves.png"
+   },
+   "dimensions_m": [
+    3.8864,
+    3.2264,
+    4.5899
+   ],
+   "bounds_min_m": [
+    -1.9432,
+    -1.9464,
+    -0.1479
+   ],
+   "bounds_max_m": [
+    1.9432,
+    1.28,
+    4.442
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "drain",
+      "pos_m": [
+       0,
+       -1.32,
+       -0.05
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre between the posts, z = 0 at grade; valve towards -Y, ladder on +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_CastIron",
+    "M_BM_CopperPipe",
+    "M_BM_CopperPipe_Replaced",
+    "M_BM_BrassAged",
+    "M_BM_PaintedTimber_SignalRed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 17314,
+   "vertices": 11409,
+   "geometry_sha256": "8a214c48b07720ea33ac023136e781c8554edc0fc7f3838cda489de4be5b1e0a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 338134828,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old tank tower, 4.4 m high, vat of about 5 cubic metres. New: several staves, a few lid boards, one joist, one brace, the feet of two posts, two raking props on the front, the lower half of the outlet pipe behind an iron coupling, two ladder rungs. Two extra iron hoops with tension blocks hold the vat. The raking props stand in for the cross braces on the front, so one can get in there beside the outlet pipe (0.73 m between pipe and post); clear height under the beams 2.4 m, under the new front rail 2.1 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2747",
+   "family_id": "F247",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2747_MendedPipe_SleeveStraight2m",
+   "asset_name": "Water pipe straight section",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2747_MendedPipe_SleeveStraight2m.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2747_MendedPipe_SleeveStraight2m.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.24,
+    0.3116
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.12,
+    -0.2116
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.12,
+    0.1
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the start flange; the pipe runs along +X, grade is at z = -0.21",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_CopperPipe",
+    "M_BM_CopperPipe_Replaced",
+    "M_BM_LeadSheet",
+    "M_BM_BrickFace",
+    "M_BM_BrickFace_Replaced"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4510,
+   "vertices": 2730,
+   "geometry_sha256": "cbf6d47f15f4316619d5486e24daf67a0db0962555798a1081013e02946a912b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 184495599,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Length of the copper main that has burst and been mended three ways: a lead bandage under iron clips, a cast sleeve in two halves over the old joint, and a new section let in with a wiped lead joint. Stands on two clip feet and a few bricks. Same flanges as ORRA-0247.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2748",
+   "family_id": "F248",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2748_MendedPipe_RivetedElbow90",
+   "asset_name": "Water pipe elbow section",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2748_MendedPipe_RivetedElbow90.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2748_MendedPipe_RivetedElbow90.png"
+   },
+   "dimensions_m": [
+    0.4,
+    0.4,
+    0.31
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.1,
+    -0.21
+   ],
+   "bounds_max_m": [
+    0.4,
+    0.3,
+    0.1
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0.3,
+     0.3,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       0.3,
+       0.3,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the start flange; leaves at (0.30, 0.30) towards +Y, grade is at z = -0.21",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_CopperPipe",
+    "M_BM_LeadSheet",
+    "M_BM_CopperPipe_Replaced",
+    "M_BM_CopperPatina",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Replaced"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3406,
+   "vertices": 2095,
+   "geometry_sha256": "2bf0d60a472c12ad603c87acec73f2f0e1dc88920322eeb256e45bf2abbabdd1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 309929045,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Quarter bend made in the workshop from four straight pieces of pipe with lead seams, because no cast one was to be had. One piece is new, another has a riveted patch. Chocked up with two blocks and wedges. Same flange points as ORRA-0248.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2749",
+   "family_id": "F249",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2749_MendedPipe_ValveBypass",
+   "asset_name": "Decorative shutoff valve housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2749_MendedPipe_ValveBypass.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2749_MendedPipe_ValveBypass.png"
+   },
+   "dimensions_m": [
+    1.0,
+    0.459,
+    0.5654
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.346,
+    -0.2294
+   ],
+   "bounds_max_m": [
+    1.0,
+    0.113,
+    0.336
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     1,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       1,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the start flange; the pipe runs along +X, grade is at z = -0.21, bypass towards -Y",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_CopperPipe",
+    "M_BM_BrassAged",
+    "M_BM_CopperPipe_Replaced",
+    "M_BM_PaintedTimber_SignalRed",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered_Replaced"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6486,
+   "vertices": 3699,
+   "geometry_sha256": "c5eaf2bdfa6641e880f0c09e16f8ad0663a08f27710ebdba361de7d43b0a0e15",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 598370828,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The old cast valve seized; its spindle was taken out and the hole closed with a plate. Water now goes round it through a new copper bypass with a small brass valve and a red wheel. 1 m module, same flanges as ORRA-0247.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2750",
+   "family_id": "F250",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2750_OldBarrel_NewHoops",
+   "asset_name": "Wooden rain collection barrel",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2750_OldBarrel_NewHoops.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2750_OldBarrel_NewHoops.png"
+   },
+   "dimensions_m": [
+    0.9146,
+    1.276,
+    2.3441
+   ],
+   "bounds_min_m": [
+    -0.5724,
+    -1.2735,
+    -0.0441
+   ],
+   "bounds_max_m": [
+    0.3422,
+    0.0025,
+    2.3
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "inlet",
+      "pos_m": [
+       0,
+       -0.055,
+       2.3
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "tap",
+      "pos_m": [
+       0.0,
+       -0.986,
+       0.446
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "on the wall face (y = 0) at grade, centre of the barrel",
+   "material_slots": [
+    "M_BM_BrickFace",
+    "M_BM_BrickFace_Replaced",
+    "M_BM_JointGrit",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_CastIron",
+    "M_BM_CopperPipe_Replaced",
+    "M_BM_CopperPipe",
+    "M_BM_BrassAged",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 10466,
+   "vertices": 6288,
+   "geometry_sha256": "f963c9408ced64ed45800f3e567e1911f9229f380f14714918c2b5d871e23e68",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1090697737,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Rain barrel on a small brick stand. New: three staves, two copper hoops, part of the lid, three bricks and the bend of the downpipe, which is joined to the old pipe with a clamped sleeve. Overflow pipe on the left. The downpipe comes in at 2.30 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2751",
+   "family_id": "F251",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2751_MendedGutter_ThreeLengths2m",
+   "asset_name": "Simple roof catchment trough",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2751_MendedGutter_ThreeLengths2m.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2751_MendedGutter_ThreeLengths2m.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.2144,
+    0.245
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.0792,
+    -0.115
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.1353,
+    0.13
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the rim at the start; the eaves board is behind it at y = 0.13",
+   "material_slots": [
+    "M_BM_CopperPipe",
+    "M_BM_CopperPipe_Replaced",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 5042,
+   "vertices": 2822,
+   "geometry_sha256": "6ad05b0664546bbb8ffaa20c6cdd5c6c1bd1d08bc1c7275497d3ca111d2e8d35",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1795363471,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Copper gutter, 2 m module, made of two old lengths with a new one let in between them under riveted lead straps, plus a riveted patch and one plain new bracket. Section, pivot and eaves board distance of ORRA-0251, so it can be mixed into a run of those. No collision, it hangs at eaves height.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2752",
+   "family_id": "F252",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2752_OddBladeRotor_Yoke",
+   "asset_name": "Small wind-driven utility rotor facade",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2752_OddBladeRotor_Yoke.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2752_OddBladeRotor_Yoke.png"
+   },
+   "dimensions_m": [
+    0.68,
+    0.4002,
+    1.6201
+   ],
+   "bounds_min_m": [
+    -0.34,
+    -0.4,
+    -0.9001
+   ],
+   "bounds_max_m": [
+    0.34,
+    0.0002,
+    0.72
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "rotor",
+      "pos_m": [
+       0,
+       -0.42,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "push rod",
+      "pos_m": [
+       0.03,
+       -0.235,
+       -0.9
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the wall face (y = 0) at the height of the shaft",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2868,
+   "vertices": 1628,
+   "geometry_sha256": "62497fecfcb8ffc902fd806a5e4925effc0bb66f40ec23b07cb60be9bad34ca8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1377243261,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Forged yoke on a single plank that carries a small wind wheel in front of a wall, with a gear and a push rod for a pump below. The wooden pinion and the lower cross timber are replacements. OddBladeRotor_Wheel goes on `rotor` and turns about Y.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2752",
+   "family_id": "F252",
+   "variant_id": "V6",
+   "role": "companion",
+   "name": "ORRA-2752_OddBladeRotor_Wheel",
+   "asset_name": "Small wind-driven utility rotor facade",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2752_OddBladeRotor_Wheel.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2752_OddBladeRotor_Wheel.png"
+   },
+   "dimensions_m": [
+    1.56,
+    0.1662,
+    1.56
+   ],
+   "bounds_min_m": [
+    -0.78,
+    -0.09,
+    -0.78
+   ],
+   "bounds_max_m": [
+    0.78,
+    0.0762,
+    0.78
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "shaft",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the hub; turns about Y",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_HarborTimberBleached",
+    "M_BM_TimberWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_CopperPipe_Replaced"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4227,
+   "vertices": 2421,
+   "geometry_sha256": "85d14818a80538a6b0f008764938834b09d2a6cea5533a43700187cc1f563454",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 278492093,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wind wheel, 1.56 m across, with twelve blades from different years: seven old boards, two of painted sheet iron, two new copper ones and the stump of one that has broken off. Runs with a slight wobble if you like.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2753",
+   "family_id": "F253",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2753_PostMill_NewWeatherboards",
+   "asset_name": "Wind-powered generator housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2753_PostMill_NewWeatherboards.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2753_PostMill_NewWeatherboards.png"
+   },
+   "dimensions_m": [
+    3.225,
+    5.0207,
+    5.9767
+   ],
+   "bounds_min_m": [
+    -1.6117,
+    -1.6164,
+    -0.052
+   ],
+   "bounds_max_m": [
+    1.6133,
+    3.4044,
+    5.9248
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "sails",
+      "pos_m": [
+       0,
+       -1.62,
+       4.62
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "cable",
+      "pos_m": [
+       0.235,
+       -0.12,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the post, z = 0 at grade, sails towards -Y, steps on +Y",
+   "material_slots": [
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_LimestoneWeathered",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_LeadSheet",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_CopperPipe",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 36296,
+   "vertices": 25413,
+   "geometry_sha256": "3eb7c4cda990acb4a8a887f767e3ede9745eae8084cfc0bb54f8ee1fb9c067ea",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 15
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 541984734,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small wind house on a post: the whole house can be turned into the wind with the long tail beam. 5.9 m to the ridge, house 1.9 x 2.4 m. New: one sill, one strut, weatherboards on two sides, a field of shingles, the shaft bearing block, two treads. PostMill_Sails goes on `sails`. The door is fixed, there is no interior, and the crossed sills block the way under it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2753",
+   "family_id": "F253",
+   "variant_id": "V6",
+   "role": "companion",
+   "name": "ORRA-2753_PostMill_Sails",
+   "asset_name": "Wind-powered generator housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2753_PostMill_Sails.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2753_PostMill_Sails.png"
+   },
+   "dimensions_m": [
+    4.434,
+    0.4598,
+    4.4343
+   ],
+   "bounds_min_m": [
+    -2.2172,
+    -0.3607,
+    -2.2173
+   ],
+   "bounds_max_m": [
+    2.2168,
+    0.099,
+    2.217
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "shaft",
+      "pos_m": [
+       0,
+       0.1,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the hub at the front of the shaft; turns about Y",
+   "material_slots": [
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_SailCanvas",
+    "M_BM_RopeFibre",
+    "M_BM_TimberWeathered_Replaced"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6296,
+   "vertices": 4246,
+   "geometry_sha256": "02aeea07614477eed06ce2fb5ea40b3d94caeeedd866338c6ac1931b3c3e9f37",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 84400675,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Four lattice sails with canvas, 4.6 m across: one arm is new, one cloth is half rolled up, one has a sewn-on patch. Tips stay 2.3 m above the ground on PostMill_NewWeatherboards. 10 to 15 turns a minute.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.93x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2754",
+   "family_id": "F254",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2754_OldSunFrame_OddPanes",
+   "asset_name": "Solar-side collector panel frame",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2754_OldSunFrame_OddPanes.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2754_OldSunFrame_OddPanes.png"
+   },
+   "dimensions_m": [
+    2.083,
+    1.5941,
+    2.0114
+   ],
+   "bounds_min_m": [
+    -1.0586,
+    -0.7191,
+    -0.0948
+   ],
+   "bounds_max_m": [
+    1.0243,
+    0.875,
+    1.9166
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tap",
+      "pos_m": [
+       -1.02,
+       0.038,
+       0.521
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre on the ground; the glass looks towards -Y",
+   "material_slots": [
+    "M_BM_PaintedTimber_Ochre",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_WindowGlass",
+    "M_BM_CopperPipe_Replaced",
+    "M_BM_CastIron",
+    "M_BM_IronPaintGreen",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_CopperPipe",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4508,
+   "vertices": 3189,
+   "geometry_sha256": "933d38985afb35ec8752431aadf1a9afdb885b8a474dcc84ef74e360b495c226",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1730406102,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old sun collector on a trestle, once painted ochre. Of its twelve panes one is now copper, one painted sheet iron and one is made of two lapped pieces of glass; one side rail, one foot and a splint on a leg are new, so is the last turn of the pipe. Turn it so that -Y faces the fixed sun. Glass is its own slot.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2755",
+   "family_id": "F255",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2755_SleevedLamp_NewShaft",
+   "asset_name": "Street lamp post",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2755_SleevedLamp_NewShaft.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2755_SleevedLamp_NewShaft.png"
+   },
+   "dimensions_m": [
+    0.73,
+    0.5712,
+    4.0733
+   ],
+   "bounds_min_m": [
+    -0.365,
+    -0.2852,
+    -0.1363
+   ],
+   "bounds_max_m": [
+    0.365,
+    0.286,
+    3.937
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "light",
+      "pos_m": [
+       0,
+       0,
+       3.17
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the post, z = 0 at grade",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_CastIron",
+    "M_BM_HarborGlass",
+    "M_BM_HallGlass",
+    "M_BM_CopperPipe_Replaced",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6008,
+   "vertices": 3794,
+   "geometry_sha256": "8d1b45b20ff63bae2d99fcb36b3ea8da6c5f9cb9f0e06a650d61f6bb193f835c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1046705380,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cast-iron street lamp whose shaft broke: foot and head are the old ones, the shaft between them is a new turned timber post held by iron splints and bands. New copper hood and one new, clear pane. 3.95 m high, flame at 3.1 m. `light` is the place for a point light, the flame is a glowing slot.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2756",
+   "family_id": "F256",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2756_OldLantern_NewPanels",
+   "asset_name": "Wall-mounted hooded lantern",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2756_OldLantern_NewPanels.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2756_OldLantern_NewPanels.png"
+   },
+   "dimensions_m": [
+    0.3359,
+    0.5071,
+    0.732
+   ],
+   "bounds_min_m": [
+    -0.168,
+    -0.508,
+    0.088
+   ],
+   "bounds_max_m": [
+    0.168,
+    -0.0009,
+    0.82
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "light",
+      "pos_m": [
+       0,
+       -0.34,
+       0.22
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0.45
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the wall face (y = 0); the foot of the lantern is at z = 0.09",
+   "material_slots": [
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_CastIron",
+    "M_BM_HarborGlass",
+    "M_BM_CopperPipe_Replaced",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_BrassAged",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3526,
+   "vertices": 2358,
+   "geometry_sha256": "afe88de08999166ff0da174d820b42065c69c2cf64469294fb55483d1e20ef31",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 933929484,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Square lantern on a forged scroll bracket. Three sides still have their old glass, one of them behind wire; the fourth pane was replaced by a copper sheet with punched holes. New wall board. Hang it with z = 0 at 2.2 m or more. `light` is the place for a point light.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.088 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2757",
+   "family_id": "F257",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2757_BrickCabinet_OddDoors",
+   "asset_name": "Utility service cabinet",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2757_BrickCabinet_OddDoors.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2757_BrickCabinet_OddDoors.png"
+   },
+   "dimensions_m": [
+    1.9556,
+    0.7176,
+    2.0654
+   ],
+   "bounds_min_m": [
+    -0.9775,
+    -0.6834,
+    -0.0854
+   ],
+   "bounds_max_m": [
+    0.9781,
+    0.0342,
+    1.98
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "mains",
+      "pos_m": [
+       -0.36,
+       -0.18,
+       1.98
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the back edge at grade, doors towards -Y",
+   "material_slots": [
+    "M_BM_BrickFace",
+    "M_BM_BrickFace_Replaced",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimestoneWeathered_Replaced",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_CopperPipe",
+    "M_BM_LeadSheet",
+    "M_BM_CopperPipe_Replaced"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 9058,
+   "vertices": 5490,
+   "geometry_sha256": "bf38fa849e9d9c84fa9825b78465b3cb31885958797aed75e6d632afdd3178b0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 49094374,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Street cabinet built of brick under stone slabs. One of its two iron doors is still there, the other was replaced by a plain new board door on strap hinges; new bricks in the left pier, one new cover slab, one new pipe. Doors are fixed. No writing.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2758",
+   "family_id": "F258",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2758_OldBin_NewSlats",
+   "asset_name": "Public waste bin",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2758_OldBin_NewSlats.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2758_OldBin_NewSlats.png"
+   },
+   "dimensions_m": [
+    0.6846,
+    0.686,
+    1.4495
+   ],
+   "bounds_min_m": [
+    -0.3423,
+    -0.343,
+    -0.0865
+   ],
+   "bounds_max_m": [
+    0.3423,
+    0.343,
+    1.363
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the bin, z = 0 at grade",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_CopperPipe_Replaced",
+    "M_BM_CopperPatina",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6302,
+   "vertices": 3969,
+   "geometry_sha256": "89a89edf79ba7b182c073c121c0030f9ce265df84ca770aea8fa6c8a0779df18",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 292764346,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Flared slat bin on a cast foot: three new slats stand a little higher than the old ones, one slat is still missing, the middle hoop is new copper. Half of the copper hood was replaced, too. 1.35 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2759",
+   "family_id": "F259",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2759_OldOutfall_NewLintel",
+   "asset_name": "Stone storm-drain outlet",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2759_OldOutfall_NewLintel.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2759_OldOutfall_NewLintel.png"
+   },
+   "dimensions_m": [
+    2.6028,
+    2.5941,
+    1.7729
+   ],
+   "bounds_min_m": [
+    -1.3031,
+    -2.0771,
+    -0.1
+   ],
+   "bounds_max_m": [
+    1.2997,
+    0.517,
+    1.6729
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "outflow",
+      "pos_m": [
+       0,
+       -1.7,
+       0.046
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the headwall face (y = 0), z = 0 at the floor of the channel",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered_Replaced",
+    "M_BM_CastIron",
+    "M_BM_IronPaintGreen",
+    "M_BM_BrickFace",
+    "M_BM_BrickFace_Replaced",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 22200,
+   "vertices": 11815,
+   "geometry_sha256": "3f705ab7bd1655c6958dfdafd01f61a364152b2c208bde6b4ad2cb4767a5497a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1455133222,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Square drain mouth, 0.92 x 0.92 m, with a brick floor. Its lintel cracked and was replaced by one long new stone, held to the old wall with two iron plates; two new grate bars, a few new floor bricks, one new coping stone on the right side wall. The headwall is 1.66 m high and meant to hold ground behind it. Water is its own slot; the grate closes the way in.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2760",
+   "family_id": "F260",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2760_OldFilterShed_NewPanels",
+   "asset_name": "Water treatment shed exterior",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2760_OldFilterShed_NewPanels.fbx",
+    "blend": "source/Batch_054.blend",
+    "preview": "previews/ORRA-2760_OldFilterShed_NewPanels.png"
+   },
+   "dimensions_m": [
+    4.3414,
+    3.2223,
+    3.2814
+   ],
+   "bounds_min_m": [
+    -2.1706,
+    -0.5533,
+    -0.1
+   ],
+   "bounds_max_m": [
+    2.1708,
+    2.669,
+    3.1814
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "in",
+      "pos_m": [
+       -1.46,
+       -0.25,
+       -0.05
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "out",
+      "pos_m": [
+       1.46,
+       -0.25,
+       -0.05
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the front wall (y = 0), z = 0 at grade, door towards -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_TimberWeathered_Replaced",
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_PaintedTimber_DeepGreen",
+    "M_BM_HallGlass",
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron",
+    "M_BM_CopperPipe",
+    "M_BM_BrassAged",
+    "M_BM_CopperPipe_Replaced",
+    "M_BM_PaintedTimber_SignalRed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 41090,
+   "vertices": 25946,
+   "geometry_sha256": "0a8993426181b6935dd8c7b3e962240ad8f3cfa228ec282f36d2b1a7a8e2cfe0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1577468223,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water filter house as a timber frame filled with panels: every field that failed was closed with whatever was at hand, old boards, sage-painted boards, louvres, sheet iron and new boards. One new post, corrugated iron roof with a boarded patch weighted by stones, old raw-water pipe on the left, new clean-water pipe on the right. The door is fixed; there is no interior.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ]
+}
