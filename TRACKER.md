@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-27 04:06 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-27 05:04 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 2040 |
-| Validated (file checks passed) | 1873 |
-| Uploaded (content verified on GitHub) | 1873 |
-| Remaining (not started) | 960 |
+| Completed (files exist) | 2220 |
+| Validated (file checks passed) | 1933 |
+| Uploaded (content verified on GitHub) | 1933 |
+| Remaining (not started) | 780 |
 | Total | 3000 |
 
 Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.
@@ -67,6 +67,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_047 | ORRA-1541 to ORRA-2560 (60) | [commit e3ca75f](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/e3ca75f68c8644901ded497b0748a9efde21124a/Batch_047) | 162 MB | 2026-12-27 03:50 |
 | Batch_049 | ORRA-1561 to ORRA-2580 (60) | [commit 8720da7](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/8720da7af320c2c2361cb01d1cdff5506be483e4/Batch_049) | 250 MB | 2026-12-27 03:26 |
 | Batch_050 | ORRA-1621 to ORRA-2640 (60) | [commit 9b3ad09](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/9b3ad0948593d598d4d2e8740b2da063ba9b6915/Batch_050) | 612 MB | 2026-12-27 02:02 |
+| Batch_054 | ORRA-1741 to ORRA-2760 (60) | [commit 1999556](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/19995569863069977ce32cf556ea65d94a4b307f/Batch_054) | 200 MB | 2026-12-27 05:04 |
 
 ## By category
 
@@ -83,10 +84,10 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Trees and woody vegetation | 120 | 60 | 60 | 60 | 60 |
 | Understory and ground cover | 120 | 60 | 60 | 60 | 60 |
 | Farms, orchards and gardens | 120 | 60 | 60 | 60 | 60 |
-| Player settlement construction kit | 120 | 60 | 60 | 60 | 60 |
-| Water, energy and town utilities | 120 | 120 | 60 | 60 | 0 |
-| Lighting and street furniture | 120 | 60 | 60 | 60 | 60 |
-| Kitchen, bakery and dining | 120 | 60 | 60 | 60 | 60 |
+| Player settlement construction kit | 120 | 120 | 60 | 60 | 0 |
+| Water, energy and town utilities | 120 | 120 | 120 | 120 | 0 |
+| Lighting and street furniture | 120 | 120 | 60 | 60 | 0 |
+| Kitchen, bakery and dining | 120 | 120 | 60 | 60 | 0 |
 | Homes, textiles and interiors | 120 | 60 | 60 | 60 | 60 |
 | Workshop and trades | 120 | 60 | 60 | 60 | 60 |
 | Education, medicine and community | 120 | 60 | 60 | 60 | 60 |
