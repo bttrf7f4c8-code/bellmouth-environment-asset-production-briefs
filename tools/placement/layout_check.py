@@ -31,7 +31,7 @@ def depth(A, B):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("folder"); p.add_argument("--tol", type=float, default=.04); p.add_argument("--no-walk", action="store_true"); a = p.parse_args(); D = json.load(open(os.path.join(a.folder, "layout.json"), encoding="utf-8")); R = D["placements"]; free = {tuple(x) for x in D.get("may_touch", [])}; lib = {}
-    for n, b in sorted({(r["asset"], r["batch"]) for r in R}): lib[n] = hulls(os.path.join(ROOT, b, "meshes", n + ".fbx"))
+    for n, b in sorted({(r["asset"], r["batch"]) for r in R}): lib[n] = hulls(os.path.join(a.folder, "generated", n + ".fbx") if b == "generated" else os.path.join(ROOT, b, "meshes", n + ".fbx"))
     S = []
     for r in R:
         M = np.array(O.matrix(r["yaw_deg"], r["pitch_deg"], r["roll_deg"])); T = np.array([r["x_m"], r["y_m"], r["z_m"]]); h = [(V * r["scale"] @ M.T + T, F) for V, F in lib[r["asset"]]]; S.append((r, [(V, normals(V, F), F) for V, F in h], np.min([V.min(0) for V, _ in h], 0) if h else None, np.max([V.max(0) for V, _ in h], 0) if h else None))
