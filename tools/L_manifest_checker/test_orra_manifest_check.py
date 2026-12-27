@@ -82,6 +82,8 @@ class Flaws(Base):
     def test_two_primaries(s): s.has(s.one(asset("ORRA-0101", "A"), asset("ORRA-0101", "B")), "FAIL", "primary_repeated")
     def test_two_primaries_across_batches(s): s.has(s.check(batch(s.t, "Batch_001", [asset("ORRA-0101", "A")]), batch(s.t, "Batch_002", [asset("ORRA-0101", "B")])), "FAIL", "primary_repeated")
     def test_no_primary(s): s.has(s.one(asset("ORRA-0101", "A", "alternate")), "WARN", "primary_missing")
+    def test_primary_in_another_batch(s):
+        r = L.Checker([str(batch(s.t, "Batch_009", [asset("ORRA-0101", "A", "alternate")]))], CAT, 5, {"ORRA-0101": "Batch_001"}).run(); s.assertIn(("INFO", "primary_elsewhere"), {(f["level"], f["code"]) for f in r["findings"]}); s.assertNotIn("primary_missing", {f["code"] for f in r["findings"]})
     def test_name_collision_across_batches(s): s.has(s.check(batch(s.t, "Batch_001", [asset("ORRA-0101", "A")]), batch(s.t, "Batch_002", [asset("ORRA-0102", "B")], tex=b"other pixels")), "FAIL", "name_collision", "T_BM_A_BC.png")
     def test_exact_duplicate_mesh(s): s.has(s.one(asset("ORRA-0101", "A"), asset("ORRA-0102", "B"), edit=lambda f: f.update({"meshes/ORRA-0102_B.fbx": f["meshes/ORRA-0101_A.fbx"]})), "FAIL", "duplicate_file")
     def test_missing_provenance(s): s.has(s.one(asset("ORRA-0101", "A", provenance=" ")), "FAIL", "provenance_missing")

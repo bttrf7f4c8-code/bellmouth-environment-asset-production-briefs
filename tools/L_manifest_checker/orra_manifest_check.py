@@ -23,6 +23,7 @@ from collections import Counter, defaultdict
 VERSION = "1.0.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_CATALOG = os.path.normpath(os.path.join(HERE, "..", "..", "catalog", "Orra_Bellmouth_3000_Asset_Catalog.csv"))
+DEFAULT_TRACKER = os.path.normpath(os.path.join(HERE, "..", "..", "tracker", "tracker.csv"))
 NAME_RE = re.compile(r"^ORRA-\d{4}_[A-Za-z0-9]+(_[A-Za-z0-9]+)*$")
 CONTENT_DIRS = ("meshes", "textures", "source")                 # delivered content
 OWN_OUTPUT = re.compile(r"^manifest_check(_\w+)?\.(json|csv|md)$")
@@ -75,8 +76,8 @@ def same_mesh(a, b):
 
 
 class Checker:
-    def __init__(s, batches, catalog, next_n=20):
-        s.batches, s.cat, s.next_n = batches, catalog, next_n
+    def __init__(s, batches, catalog, next_n=20, done=None):
+        s.batches, s.cat, s.next_n, s.done = batches, catalog, next_n, done or {}     # done: row -> batch that already covers it (tracker)
         s.find, s.hashes, s.assets = [], [], []                  # assets: (batch, asset dict, report entry or None)
 
     def add(s, level, code, batch, subject, msg): s.find.append(dict(level=level, code=code, batch=batch, subject=str(subject), message=msg))
@@ -173,7 +174,8 @@ class Checker:
         for i, v in prim.items():
             if len(v) > 1: s.add("FAIL", "primary_repeated", "*", i, f"{len(v)} primary assets for one catalog row: {v}")
         for i, r in roles.items():
-            if "primary" not in r: s.add("WARN", "primary_missing", "*", i, f"only {sorted(map(str, r))} delivered: the row itself is not covered")
+            if "primary" not in r and s.done.get(i) and s.done[i] not in {os.path.basename(b) for b in s.batches}: s.add("INFO", "primary_elsewhere", "*", i, f"only {sorted(map(str, r))} here: the row is covered by {s.done[i]} (tracker), so it is not counted again")
+            elif "primary" not in r: s.add("WARN", "primary_missing", "*", i, f"only {sorted(map(str, r))} delivered: the row itself is not covered")
         for v in names.values():
             if len({x["batch"] for x in v}) > 1: s.add("FAIL", "name_collision", "*", v[0]["asset"]["name"], f"asset name used in {sorted({x['batch'] for x in v})}")
         by_name, by_hash = defaultdict(list), defaultdict(list)
@@ -248,9 +250,15 @@ def write_reports(out, rep, label=None):
     with w("manifest_check.md") as f: f.write("\n".join(L) + "\n")
 
 
+def read_done(path):
+    """Rows the production tracker lists as uploaded -> batch."""
+    if not path or not os.path.isfile(path): return {}
+    with open(path, encoding="utf-8-sig", newline="") as f: return {r["asset_id"]: r["batch"] for r in csv.DictReader(f) if r.get("uploaded") == "yes"}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Read-only manifest, licence and duplicate checker")
-    ap.add_argument("batches", nargs="+"); ap.add_argument("--catalog", default=DEFAULT_CATALOG); ap.add_argument("--out"); ap.add_argument("--next", type=int, default=20); ap.add_argument("--label")
+    ap.add_argument("batches", nargs="+"); ap.add_argument("--catalog", default=DEFAULT_CATALOG); ap.add_argument("--out"); ap.add_argument("--next", type=int, default=20); ap.add_argument("--label"); ap.add_argument("--tracker", default=DEFAULT_TRACKER, help="production tracker: rows uploaded in other batches")
     a = ap.parse_args(argv)
     try:
         if not os.path.isfile(a.catalog): raise SystemExit2(f"catalog not found: {a.catalog}")
@@ -258,7 +266,7 @@ def main(argv=None):
         bn = [os.path.basename(b) for b in bs]
         if len(set(bn)) != len(bn): raise SystemExit2(f"two batch folders share a name: {bn}")
     except SystemExit2 as e: print(e, file=sys.stderr); return 2
-    rep = Checker(bs, read_catalog(a.catalog), a.next).run()
+    rep = Checker(bs, read_catalog(a.catalog), a.next, read_done(a.tracker)).run()
     out = a.out or (os.path.join(bs[0], "validation") if len(bs) == 1 else os.path.join(os.path.dirname(bs[0]), "reports")); write_reports(out, rep, a.label)
     for f in rep["findings"]:
         if f["level"] != "INFO": print(f"{f['level']} {f['code']} [{f['batch']}] {f['subject']}: {f['message']}")
