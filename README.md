@@ -89,6 +89,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_069` | Joining pieces for harbour and quay streets: quay corners and free ends, breakwater heads, cross float, railing corners, street bends, 23 meshes | companion pieces of ORRA-0082, 0085, 0088, 0097, 0098, 0102, 1098, 1602 (no new catalogue rows) |
 | `Batch_070` | Landmarks of the concept pictures: clock tower with two horns and bell, iron arch bridge with stone towers, glass shipyard hall, airfield with hangar, 25 meshes | companion pieces of ORRA-1094, 1116, 1246, 1280, 1412 (no new catalogue rows) |
 | `Batch_071` | Ship, shipyard and aeroplane of the concept pictures: cargo steamer with lifeboat, timber hull on the stocks, steam box, scaffolding, high-wing aeroplane with folding wings and cockpit front, 16 meshes | companion pieces of ORRA-1090, 1405, 1412 (no new catalogue rows) |
+| `Batch_072` | Street and shore pieces of the concept pictures: tram overhead line, bicycles, salt works, iron conservatory, bracket clock, long timber footbridge, headland bell, 37 meshes | companion pieces of ORRA-1096, 1115, 1150, 1152, 1216, 1239, 1280, 1401, 1404, 1413, 1414 (no new catalogue rows) |
 
 ## Where to start
 

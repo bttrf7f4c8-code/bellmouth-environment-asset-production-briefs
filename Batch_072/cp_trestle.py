@@ -1,0 +1,65 @@
+"""Long timber footbridge over the shallows, after the fish-market picture. Runs along X; z = 0 is the deck, level with the quay, so the tide heights of the harbour set hold: high water -0.90, low water -2.40, sea bed -4.0."""
+from hc_base import *
+from cp_base import *
+LS, WD, YR = 5.0, 1.50, 1.62                          # span, half width of the deck between the rails, axis of the rail posts
+ZB = -.045                                            # underside of the planks
+ZC = -.325                                            # top of the cap beams
+def rail(b, ctx, x0, x1, y, posts, seed, axis=0, e0=0., e1=0.):
+    """Fence of square posts with a flat hand rail and two boards; s = outer side. Runs along X (axis 0) or Y (axis 1)."""
+    s = np.sign(y); T = (lambda u, z, w=0.: V(u, y + w * s, z)) if axis == 0 else (lambda u, z, w=0.: V(y + w * s, u, z)); r = np.random.default_rng(seed)
+    for i, u in enumerate(posts): t_ = V(*(r.uniform(-.008, .008, 2)), 0); ts(b, T(u, -.36, .0), T(u, 1.22 + r.uniform(-.02, .03), .0) + t_, .115, .115, TIMBER, key_seed(seed, "p", i), checks=2, r=.008, moss=.12)
+    ts(b, T(x0, 1.075, -.0), T(x1, 1.075, -.0), .045, .135, TIMBER, key_seed(seed, "h"), up=(0, 1, 0) if axis == 0 else (1, 0, 0), checks=2, r=.006) if False else ts(b, T(x0 - e0, 1.045, -.082), T(x1 + e1, 1.045, -.082), .045, .125, TIMBER, key_seed(seed, "h"), checks=2, r=.006)
+    [ts(b, T(x0 - e0, z, -.080), T(x1 + e1, z, -.080), .040, .110, TIMBER, key_seed(seed, "m", z), checks=1, r=.006) for z in (.68, .32)]
+    B_ = [T(u, z, -.104) for u in posts for z in (1.045, .68, .32)]; bolts = V(0, -s, 0) if axis == 0 else V(-s, 0, 0); [bolt(b, p + bolts * .0, bolts, .011, key_seed(seed, i)) for i, p in enumerate(B_)]
+    a, c = T(x0, 0, -.11), T(x1, 0, .06); ctx.hbox(*sorted((a[0], c[0])), *sorted((a[1], c[1])), -.05, 1.12)
+def deck(b, ctx, x0, x1, seed, y0=-1.72, y1=1.72):
+    planks(b, x0, x1, y0, y1, seed, along="v", z=0., t=.045, lo=.16, hi=.23, gap=.009, joists=[y for y in (-1.38, -.46, .46, 1.38)], mat=BLEACH, rag=.018, moss=.18); ctx.hbox(x0, x1, y0 + .02, y1 - .02, ZB, 0)
+def stringers(b, ctx, x0, x1, seed): [tb(b, FL, x0 - .04, x1 + .04, y - .09, y + .09, ZC, ZB - .001, TIMBER, key_seed(seed, "st", y), checks=3, moss=.15) for y in (-1.38, -.46, .46, 1.38)]; [ctx.hbox(x0, x1, y - .09, y + .09, ZC, ZB) for y in (-1.38, 1.38)]
+CN = [("start", (0, 0, 0), (-1, 0, 0)), ("end", (LS, 0, 0), (1, 0, 0))]
+def tw_span(seed):
+    ctx = Ctx(seed); b = ctx.b; deck(b, ctx, 0, LS, key_seed(seed, "d")); stringers(b, ctx, 0, LS, key_seed(seed, "s")); [rail(b, ctx, 0, LS, s * YR, (.833, 2.5, 4.167), key_seed(seed, "r", s), e0=.04, e1=.04) for s in (-1, 1)]
+    return hdone(ctx, off=-.0, module=(LS, 0, 0), clips=tile_clips(x0=0, x1=LS, cap=True), pivot="start of the span on the centre line, z = 0 on the deck; runs along +X", connections=CN, view=dict(az=-55, eye=1.7, ground=False, ground_z=-.42, fill=.95), close=dict(at=(2.5, -1.6, .6), az=-60, pitch=14, dist=2.4), notes="One span of the long timber footbridge, 5 m long, 3.0 m clear between the rails: wide enough for two bicycles to pass. Deck level with the quay. Stand one bent under every joint, a braced one at every third or fourth joint. On long runs turn every second span by 180 degrees, so that the boards do not repeat.")
+def cap(b, ctx, seed): tb(b, FL, -.14, .14, -1.98, 1.98, ZC - .30, ZC - .001, TIMBER, key_seed(seed, "cap"), "v", checks=3, r=.012, moss=.2); ctx.hbox(-.14, .14, -1.98, 1.98, ZC - .30, ZC); [strap(b, frame((e * .14, y, ZC - .15), (e, 0, 0)), -.035, .035, -.22, .13, 0., key_seed(seed, y, e)) for y in (-1.45, 1.45) for e in (-1, 1)]
+def brace(b, ctx, p0, p1, seed, w=.075, h=.19): ts(b, p0, p1, w, h, TIMBER, seed, checks=2, r=.008, moss=.3); d = unit(A(p1) - A(p0)); ctx.hulls.append(bar_hull(p0, p1, w, h))
+def leg(b, ctx, y, x, seed, bat=0., r=.155, zb=-5.2): p1 = V(x, y, ZC - .30); p0 = V(x, y + bat * (p1[2] - zb), zb); pile(b, p0, p1, r, seed); growth(b, p0, p1, r, key_seed(seed, "g"), n=24, nb=70); ctx.hulls.append(bar_hull(p0, p1, r * 1.8, r * 1.8)); return lambda z: p0 + (p1 - p0) * (z - zb) / (p1[2] - zb)
+def tw_bent(seed):
+    ctx = Ctx(seed); b = ctx.b; cap(b, ctx, key_seed(seed, "c")); L = [leg(b, ctx, y, 0, key_seed(seed, "l", y), bt) for y, bt in ((-1.45, -.10), (0, 0), (1.45, .10))]
+    for s, x in ((1, -.19), (-1, .19)): p, q = L[0 if s > 0 else 2](-3.15), L[2 if s > 0 else 0](-.95); brace(b, ctx, V(x, p[1] - s * .22, p[2] - .10), V(x, q[1] + s * .22, q[2] + .10), key_seed(seed, "x", s)); [bolt(b, V(x + math.copysign(.038, x), w[1], w[2]), (math.copysign(1, x), 0, 0), .020, 4) for w in (p, q, V(0, 0, -2.05))]
+    return hdone(ctx, module=None, pivot="under the joint of two spans, on the centre line at deck level", connections=[("spans", (0, 0, ZC), (0, 0, 1)), ("sea bed", (0, 0, -4.), (0, 0, -1))], view=dict(az=-50, eye=1.7, ground=False, ground_z=-5.2, fill=.95), close=dict(at=(0, -1.4, -1.6), az=-40, pitch=4, dist=3.0), notes="Plain bent of the footbridge: cap beam on three piles, the outer two leaning, crossed braces, weed and barnacles between low and high water. Piles reach to -5.2 m, for a sea bed between -4.8 and -2.6 m. On the beach sink the piece no deeper than the deck allows; the piles may disappear in the sand.")
+def tw_braced(seed):
+    ctx = Ctx(seed); b = ctx.b; cap(b, ctx, key_seed(seed, "c")); L = [leg(b, ctx, y, 0, key_seed(seed, "l", y), bt, .165) for y, bt in ((-1.62, -.08), (-1.18, -.05), (1.18, .05), (1.62, .08))]; xs = 1.72
+    for e in (-1, 1):
+        tb(b, FL, e * xs - .10, e * xs + .10, -1.72, 1.72, ZC - .22, ZC - .001, TIMBER, key_seed(seed, "cb", e), "v", checks=2, r=.01, moss=.2); ctx.hbox(e * xs - .10, e * xs + .10, -1.72, 1.72, ZC - .22, ZC)
+        for y in (-1.40, 1.40): p, q = V(e * .10, y * 1.05, -2.35), V(e * (xs - .02), y, ZC - .245); brace(b, ctx, p, q, key_seed(seed, "rk", e, y), .16, .18); bolt(b, q + V(0, np.sign(y) * .080, -.12), (0, np.sign(y), 0), .022, 5)
+    for x in (-.215, .215): tb(b, FL, x - .045, x + .045, -2.02, 2.02, -2.50, -2.28, TIMBER, key_seed(seed, "wl", x), "v", checks=2, r=.01, moss=.5); ctx.hbox(x - .045, x + .045, -2.02, 2.02, -2.50, -2.28); [bolt(b, (x + math.copysign(.046, x), y, -2.39), (math.copysign(1, x), 0, 0), .022, 6) for y in (-1.74, -1.26, 1.26, 1.74)]
+    for s, x in ((1, -.21), (-1, .21)): brace(b, ctx, V(x, -s * 1.70, -2.22), V(x, s * 1.62, -.80), key_seed(seed, "x", s))
+    return hdone(ctx, module=None, pivot="under the joint of two spans, on the centre line at deck level", connections=[("spans", (0, 0, ZC), (0, 0, 1)), ("sea bed", (0, 0, -4.), (0, 0, -1))], view=dict(az=-50, eye=1.7, ground=False, ground_z=-5.2, fill=.95), close=dict(at=(.9, -1.5, -1.3), az=-60, pitch=2, dist=3.2), notes="Strong bent with two pairs of piles, a double waling above low water and raking struts that carry both neighbouring spans 1.7 m from the joint. Put it at every third or fourth joint, at bends and next to the lookout bay.")
+def tw_lookout(seed):
+    """Span with a widening for a bench; one rail stays straight, the other runs round the platform."""
+    ctx = Ctx(seed); b = ctx.b; xa, xc, yo = 1.0, 4.0, 3.62; deck(b, ctx, 0, LS, key_seed(seed, "d")); stringers(b, ctx, 0, LS, key_seed(seed, "s")); rail(b, ctx, 0, LS, -YR, (.833, 2.5, 4.167), key_seed(seed, "r"), e0=.04, e1=.04)
+    planks(b, xa - .06, xc + .06, 1.735, yo + .06, key_seed(seed, "p"), along="v", z=0., t=.045, lo=.16, hi=.23, gap=.009, joists=[2.0, 2.75, 3.5], mat=BLEACH, rag=.012, moss=.2); ctx.hbox(xa - .06, xc + .06, 1.70, yo + .06, ZB, 0)
+    for x in (xa + .15, 2.5, xc - .15): tb(b, FL, x - .08, x + .08, .30, yo, ZC - .20, ZC - .001, TIMBER, key_seed(seed, "o", x), "v", checks=2, moss=.2); ctx.hbox(x - .08, x + .08, 1.5, yo, ZC - .20, ZC)
+    for y in (2.0, 2.75, 3.5): tb(b, FL, xa - .02, xc + .02, y - .07, y + .07, ZC, ZB - .001, TIMBER, key_seed(seed, "j", y), checks=2, moss=.15)
+    for x in (xa + .15, xc - .15): p1, p0 = V(x, 3.30, ZC - .20), V(x + .12 * np.sign(x - 2.5), 3.42, -5.2); pile(b, p0, p1, .145, key_seed(seed, "pl", x)); growth(b, p0, p1, .145, key_seed(seed, "g", x), n=22, nb=60); ctx.hulls.append(bar_hull(p0, p1, .26, .26))
+    rail(b, ctx, 0, xa + .06, YR, (.30,), key_seed(seed, "a"), e0=.04); rail(b, ctx, xc - .06, LS, YR, (4.70,), key_seed(seed, "b"), e1=.04); rail(b, ctx, xa - .06, xc + .06, yo, (xa + .02, 2.5, xc - .02), key_seed(seed, "c"))
+    for x in (xa, xc):
+        s = 1 if x > 2.5 else -1; T = lambda u, z, w=0.: V(x + w * s, u, z); q = key_seed(seed, "sd", x); [ts(b, T(1.56, z, w), T(yo + .02, z, w), t, h, TIMBER, key_seed(q, z), checks=1, r=.006) for z, w, t, h in ((1.045, -.082, .045, .125), (.68, -.08, .04, .11), (.32, -.08, .04, .11))]; ts(b, T(1.64, -.36), T(1.64, 1.22), .115, .115, TIMBER, key_seed(q, "p"), checks=2, r=.008); ctx.hbox(*sorted((x - s * .11, x + s * .06)), 1.55, yo, -.05, 1.12)
+    for x in (1.75, 3.25): ts(b, (x, 3.02, 0), (x, 3.02, .40), .09, .09, TIMBER, key_seed(seed, "bl", x), checks=1); ts(b, (x, 3.40, 0), (x, 3.44, .86), .08, .07, TIMBER, key_seed(seed, "bb", x), checks=1); ts(b, (x, 2.96, .385), (x, 3.42, .385), .07, .07, TIMBER, key_seed(seed, "bc", x), checks=0)
+    [ts(b, (1.45, y, .44), (3.55, y, .44), .135, .038, BLEACH, key_seed(seed, "se", y), checks=2, r=.008) for y in (3.03, 3.175, 3.32)]; ts(b, (1.45, 3.372, .72), (3.55, 3.372, .72), .030, .16, BLEACH, key_seed(seed, "sb"), checks=2, r=.008); ctx.hbox(1.45, 3.55, 2.96, 3.40, 0, .46); ctx.hbox(1.45, 3.55, 3.35, 3.46, .46, .88)
+    return hdone(ctx, module=(LS, 0, 0), clips=tile_clips(x0=0, x1=LS, cap=True), pivot="start of the span on the centre line, z = 0 on the deck; runs along +X, the platform lies on the +Y side (Unreal: -Y)", connections=CN + [("sit", (2.5, 3.18, .46), (0, 0, 1))], view=dict(az=-55, eye=2.2, ground=False, ground_z=-5.2, fill=.95), close=dict(at=(2.5, 3.1, .5), az=-75, pitch=22, dist=3.0), notes="Span with a platform 3.0 x 1.9 m for a bench and for letting others pass, on two piles of its own. For a platform on the other side turn the piece by 180 degrees and set it on the point 'end'. Needs a bent at both joints like every other span.")
+def tw_land(seed):
+    """Stone landing: abutment with a seat for the first span, low walls and two end stones."""
+    ctx = Ctx(seed); b = ctx.b; L_, W = 2.6, 2.05; zs = [-4.6 + .42 * i for i in range(11)]; zs = [z for z in zs if z < -.5] + [ZC]; Fq = {}
+    ashlar(b, -L_, .20, -W, W, zs, key_seed(seed, "a"), .55, 1.05, depth=.24, core=False, spacing=.16, moss=.2, amp=.008, chips=.03, mat=LIME, sides="frl"); masonry_box(b, -L_ + .06, .20 - .06, -W + .06, W - .06, -4.6, ZC - .02, 5)
+    fr = frame((.20, -W, 0), (1, 0, 0)); wall_growth(b, 0.05, 2 * W - .05, 0., key_seed(seed, "wg"), nw=0, nb=0) if False else None
+    for y in np.linspace(-W + .30, W - .30, 9): pass
+    q = np.linspace(-W, W, 5); [hew(b, (.26 + .0, c - a - .006, .09), (.075, (a + c) / 2, ZC - .046), I3, LIME, key_seed(seed, "seat", a), r=.018, moss=.3) for a, c in zip(q[:-1], q[1:])]
+    masonry_box(b, -L_ + .02, -.10, -W + .06, W - .06, ZC - .02, -.06, 6); fq = frame((-.02, -W, 0), (1, 0, 0)); coursed(b, fq, 0, 2 * W, [-ZC - .005], .5, .9, key_seed(seed, "bk"), ZC, depth=.12, spacing=.12, moss=.2)
+    for s in (-1, 1): f = frame((-L_ if s < 0 else -.02, s * W, 0), (0, s, 0)); coursed(b, f, 0, L_ - .02, [-ZC - .125], .6, 1.0, key_seed(seed, "sd", s), ZC, depth=.16, spacing=.12, moss=.25)
+    pave(b, I3, 0., key_seed(seed, "fl"), [(-L_, -W + .36), (-.02, -W + .36), (-.02, W - .36), (-L_, W - .36)], h=.50, lo=.5, hi=.9, moss=.12)
+    for s in (-1, 1):
+        y = s * (W - .17); x = -L_
+        for i, l in enumerate(split_len(L_ - .02 - .46, .6, 1.0, np.random.default_rng(key_seed(seed, "w", s)))): hew(b, (l - .006, .34, .60), (x + l / 2, y, .18), I3, LIME, key_seed(seed, "lw", s, i), r=.022, amp=.007, chips=.03, moss=.3); hew(b, (l - .004, .42, .12), (x + l / 2, y, .54), I3, LIME, key_seed(seed, "lc", s, i), r=.026, amp=.006, chips=.03, moss=.4); x += l
+        hew(b, (.44, .42, 1.36), (-.25, y, .56), I3, LIME, key_seed(seed, "ep", s), r=.028, amp=.008, chips=.035, moss=.25); hew(b, (.54, .52, .14), (-.25, y, 1.31), I3, LIME, key_seed(seed, "ec", s), r=.034, amp=.007, chips=.03, moss=.35); ctx.hbox(-L_, -.47, y - .20, y + .20, -.1, .60); ctx.hbox(-.50, -.0, y - .24, y + .24, -.1, 1.38)
+    ctx.hbox(-L_, -.02, -W, W, ZC, 0); ctx.hbox(-L_, .20, -W, W, -4.6, ZC)
+    return hdone(ctx, module=None, pivot="on the centre line at the joint to the first span, z = 0 on the deck; the land lies towards -X", connections=[("first span", (0, 0, 0), (1, 0, 0)), ("path", (-L_, 0, 0), (-1, 0, 0))], view=dict(az=-40, eye=2.2, ground=False, ground_z=-4.6, fill=.95), close=dict(at=(-.1, -1.6, .2), az=-50, pitch=18, dist=3.0), notes="Stone landing of the footbridge, 2.6 m long and 4.1 m wide: the first span lies on the seat 0.20 m in front of the joint, so no bent is needed here. Walls go down to -4.6 m; bury the back and the sides in the shore. Path width between the low walls 3.4 m.")
