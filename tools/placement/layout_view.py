@@ -85,6 +85,13 @@ def daylight_glass():
         t, p, x = N.new("ShaderNodeBsdfTransparent"), N.new("ShaderNodeLightPath"), N.new("ShaderNodeMixShader"); t.inputs[0].default_value = (.82, .84, .80, 1); L.new(p.outputs["Is Shadow Ray"], x.inputs[0]); L.new(out.inputs["Surface"].links[0].from_socket, x.inputs[1]); L.new(t.outputs[0], x.inputs[2]); L.new(x.outputs[0], out.inputs["Surface"])
 
 
+def paint(q, folder, i):
+    """A flat picture with clear parts (sign, notice): image, at = its middle, yaw, size in metres; it faces -Y before turning."""
+    w, h = q["size"][0] / 2, q["size"][1] / 2; me = bpy.data.meshes.new("Paint%d" % i); me.from_pydata([(-w, 0, -h), (w, 0, -h), (w, 0, h), (-w, 0, h)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name="UV0"); [setattr(uv.data[k], "uv", c) for k, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)])]
+    m = bpy.data.materials.new(me.name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(os.path.normpath(os.path.join(folder, q["image"]))); t.extension = "EXTEND"; b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = .55; L.new(t.outputs["Color"], b.inputs["Base Color"]); L.new(t.outputs["Alpha"], b.inputs["Alpha"]); me.materials.append(m)
+    o = bpy.data.objects.new(me.name, me); o.location = q["at"]; o.rotation_euler = (0, 0, math.radians(q.get("yaw", 0.))); bpy.context.scene.collection.objects.link(o)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("folder"); p.add_argument("--only"); p.add_argument("--size", default="1280x720"); p.add_argument("--samples", type=int, default=16); p.add_argument("--threads", type=int, default=2); p.add_argument("--exposure", type=float, default=.35); a = p.parse_args()
     D = json.load(open(os.path.join(a.folder, "layout.json"), encoding="utf-8")); V = D.get("view", {}); bpy.ops.wm.read_factory_settings(use_empty=True); ME = meshes(D["placements"], a.folder); w, h = (int(v) for v in a.size.split("x")); core.setup_render(w, h, a.samples, a.threads); s = bpy.context.scene; s.view_settings.exposure = a.exposure
@@ -100,6 +107,7 @@ def main():
     if len(ME) > 60: s.render.use_simplify = True; s.cycles.texture_limit_render = "512"          # many different pieces: smaller textures, or the memory runs out
     if V.get("water") is not None: sea = water(); [flat(q, V["water"], sea) for q in around(V.get("water_box"), far)]; flat([(-far, -far), (far, -far), (far, far), (-far, far)], V["water"] - 2.4 if V.get("bed") is None else V["bed"], mat("View_bed", *KIND["bed"]))
     elif V.get("land", True): flat([(-far, -far), (far, -far), (far, far), (-far, far)], V["land_z"] if V.get("land_z") is not None else min([g.get("z", 0.) for g in V.get("ground", [])] or [0.]) - .02, mat("View_land", *KIND["grass"]))
+    for i, q in enumerate(V.get("paint", [])): paint(q, a.folder, i)
     daylight_glass()
     for i, q in enumerate(V.get("lamps", [])): l = bpy.data.lights.new("Lamp%d" % i, "POINT"); l.energy = q.get("watt", 35); l.color = (1., .68, .38); l.shadow_soft_size = .09; o = bpy.data.objects.new(l.name, l); o.location = q["at"]; s.collection.objects.link(o); G.append((q.get("group", "light"), o))
     c, L = [(l + q) / 2 for l, q in zip(lo, hi)], max(hi[0] - lo[0], hi[1] - lo[1]); cams = V.get("cameras") or [dict(name="overview", eye=[c[0] - .75 * L, c[1] - 1.05 * L, .62 * L + 2], look=[c[0], c[1], 0], lens=32)]; cam, f = bpy.data.objects["PV_Cam"], bpy.data.objects["PV_Figure"]; cam.data.shift_x = cam.data.shift_y = 0; cam.data.clip_start, cam.data.clip_end = .03, 4000

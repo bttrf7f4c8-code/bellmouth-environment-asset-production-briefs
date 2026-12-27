@@ -37,4 +37,6 @@ Import the batches first and keep the asset names. Then read `placements.csv` wi
 
 **Not tested in Unreal.** The convention comes from the FBX export of the batches; the cube test of Batch_001 confirmed scale, not rotation. Check one piece with a yaw other than 0 before placing a whole layout.
 
+`view.paint` in a layout adds flat pictures with clear parts (sign faces of tool K): `image`, `at`, `yaw`, `size`.
+
 The pictures are Blender renders. Their windows let the sun through and their lamps are plain point lights, so they show the arrangement, not the lighting of the game.
