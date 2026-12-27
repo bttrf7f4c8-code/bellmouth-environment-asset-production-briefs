@@ -1,0 +1,257 @@
+{
+ "schema": "orra-trim-sheet/1",
+ "material": "M_BM_TrimLimestone",
+ "textures": {
+  "BC": "T_BM_TrimLimestone_BC.png",
+  "N": "T_BM_TrimLimestone_N.png",
+  "ORM": "T_BM_TrimLimestone_ORM.png"
+ },
+ "size_px": 2048,
+ "size_m": 2.0,
+ "px_per_m": 1024.0,
+ "repeats": "U only",
+ "gutter_px": 8,
+ "channels": {
+  "BC": "base colour, sRGB on",
+  "N": "normal, DirectX green, sRGB off",
+  "ORM": "R occlusion, G roughness, B metallic, sRGB off"
+ },
+ "notes": [
+  "pixels and v_unreal count from the upper image edge, v_blender from the lower one. The FBX files hold v_blender; Unreal turns it round on import.",
+  "relief_in_normal_map_mm: depth of the moulding that is already in the normal map. Put such a band on a flat or tilted strip. If you model the moulding, use a band with 0 instead, or the light sees it twice."
+ ],
+ "bands": [
+  {
+   "name": "plinth",
+   "use": "Base course of a wall: blocks with a smooth margin and a tooled field, damp and moss at the bottom",
+   "pixels": [
+    8,
+    408
+   ],
+   "v_unreal": [
+    0.003906,
+    0.199219
+   ],
+   "v_blender": [
+    0.996094,
+    0.800781
+   ],
+   "height_m": 0.3906,
+   "relief_in_normal_map_mm": 0,
+   "zones_mm": {
+    "bevel": [
+     0,
+     25
+    ],
+    "face": [
+     25,
+     390.6
+    ]
+   },
+   "cuts_u_m": [
+    0.07,
+    0.56,
+    1.01,
+    1.52
+   ],
+   "up": "image top"
+  },
+  {
+   "name": "quoin",
+   "use": "One face of a corner built of dressed blocks. U runs UP the corner, the upper image edge lies on the corner line",
+   "pixels": [
+    424,
+    760
+   ],
+   "v_unreal": [
+    0.207031,
+    0.371094
+   ],
+   "v_blender": [
+    0.792969,
+    0.628906
+   ],
+   "height_m": 0.3281,
+   "relief_in_normal_map_mm": 0,
+   "cuts_u_m": [
+    0,
+    0.29,
+    0.56,
+    0.85,
+    1.14,
+    1.41,
+    1.71
+   ],
+   "up": "image right"
+  },
+  {
+   "name": "coping",
+   "use": "Top of a parapet, bench or trough. Lower image edge = front, rubbed smooth by people who sit and lean; lichen and moss at the back",
+   "pixels": [
+    776,
+    1112
+   ],
+   "v_unreal": [
+    0.378906,
+    0.542969
+   ],
+   "v_blender": [
+    0.621094,
+    0.457031
+   ],
+   "height_m": 0.3281,
+   "relief_in_normal_map_mm": 0,
+   "cuts_u_m": [
+    0.18,
+    0.83,
+    1.53
+   ],
+   "up": "faces up"
+  },
+  {
+   "name": "cornice",
+   "use": "Moulded cornice for ONE tilted strip that comes 92 mm forward on 234 mm of height",
+   "pixels": [
+    1128,
+    1368
+   ],
+   "v_unreal": [
+    0.550781,
+    0.667969
+   ],
+   "v_blender": [
+    0.449219,
+    0.332031
+   ],
+   "height_m": 0.2344,
+   "relief_in_normal_map_mm": 20,
+   "strip": "tilted: 92 mm out on 234 mm of height",
+   "cuts_u_m": [
+    0.42,
+    1.42
+   ],
+   "up": "image top"
+  },
+  {
+   "name": "string",
+   "use": "String course: sloping top, flat face, underside with a drip groove",
+   "pixels": [
+    1384,
+    1544
+   ],
+   "v_unreal": [
+    0.675781,
+    0.753906
+   ],
+   "v_blender": [
+    0.324219,
+    0.246094
+   ],
+   "height_m": 0.1562,
+   "relief_in_normal_map_mm": 8,
+   "zones_mm": {
+    "slope": [
+     0,
+     35
+    ],
+    "face": [
+     35,
+     113
+    ],
+    "underside": [
+     113,
+     156.3
+    ]
+   },
+   "cuts_u_m": [
+    0.3,
+    1.18
+   ],
+   "up": "image top"
+  },
+  {
+   "name": "nosing",
+   "use": "Front of a stone step, hollowed in the middle (U = 0.5) by feet. Zones from the top: tread 0 to 130 mm, rounded nose 130 to 165 mm, riser below",
+   "pixels": [
+    1560,
+    1760
+   ],
+   "v_unreal": [
+    0.761719,
+    0.859375
+   ],
+   "v_blender": [
+    0.238281,
+    0.140625
+   ],
+   "height_m": 0.1953,
+   "relief_in_normal_map_mm": 8.5,
+   "cuts_u_m": [
+    0
+   ],
+   "zones_mm": {
+    "tread": [
+     0,
+     130
+    ],
+    "nose": [
+     130,
+     165
+    ],
+    "riser": [
+     165,
+     195.3
+    ]
+   },
+   "up": "faces up, then outwards"
+  },
+  {
+   "name": "reveal",
+   "use": "Narrow dressed face: sides of doors and windows, ends of copings, bevels",
+   "pixels": [
+    1776,
+    1896
+   ],
+   "v_unreal": [
+    0.867188,
+    0.925781
+   ],
+   "v_blender": [
+    0.132812,
+    0.074219
+   ],
+   "height_m": 0.1172,
+   "relief_in_normal_map_mm": 0,
+   "cuts_u_m": [
+    0.24,
+    0.76,
+    1.33,
+    1.79
+   ],
+   "up": "any"
+  },
+  {
+   "name": "soffit",
+   "use": "Underside of a cornice, sill or balcony with a drip groove near the lower image edge (= front)",
+   "pixels": [
+    1912,
+    2040
+   ],
+   "v_unreal": [
+    0.933594,
+    0.996094
+   ],
+   "v_blender": [
+    0.066406,
+    0.003906
+   ],
+   "height_m": 0.125,
+   "relief_in_normal_map_mm": 11,
+   "cuts_u_m": [
+    0.65,
+    1.65
+   ],
+   "up": "faces down"
+  }
+ ]
+}

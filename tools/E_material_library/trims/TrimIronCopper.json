@@ -1,0 +1,268 @@
+{
+ "schema": "orra-trim-sheet/1",
+ "material": "M_BM_TrimIronCopper",
+ "textures": {
+  "BC": "T_BM_TrimIronCopper_BC.png",
+  "N": "T_BM_TrimIronCopper_N.png",
+  "ORM": "T_BM_TrimIronCopper_ORM.png"
+ },
+ "size_px": 2048,
+ "size_m": 2.0,
+ "px_per_m": 1024.0,
+ "repeats": "U only",
+ "gutter_px": 8,
+ "channels": {
+  "BC": "base colour, sRGB on",
+  "N": "normal, DirectX green, sRGB off",
+  "ORM": "R occlusion, G roughness, B metallic, sRGB off"
+ },
+ "notes": [
+  "pixels and v_unreal count from the upper image edge, v_blender from the lower one. The FBX files hold v_blender; Unreal turns it round on import.",
+  "relief_in_normal_map_mm: depth of the moulding that is already in the normal map. Put such a band on a flat or tilted strip. If you model the moulding, use a band with 0 instead, or the light sees it twice."
+ ],
+ "bands": [
+  {
+   "name": "flange",
+   "use": "Dark green iron with a raised strip and two rows of rivets, 100 mm apart: girders, pipe flanges, hall ribs",
+   "pixels": [
+    8,
+    264
+   ],
+   "v_unreal": [
+    0.003906,
+    0.128906
+   ],
+   "v_blender": [
+    0.996094,
+    0.871094
+   ],
+   "height_m": 0.25,
+   "relief_in_normal_map_mm": 16.5,
+   "period_u_m": 0.1,
+   "up": "image top"
+  },
+  {
+   "name": "plate",
+   "use": "Plain dark green iron plate with rust from the lower edge",
+   "pixels": [
+    280,
+    584
+   ],
+   "v_unreal": [
+    0.136719,
+    0.285156
+   ],
+   "v_blender": [
+    0.863281,
+    0.714844
+   ],
+   "height_m": 0.2969,
+   "relief_in_normal_map_mm": 0,
+   "up": "image top"
+  },
+  {
+   "name": "angle",
+   "use": "Angle iron or lap joint with one row of rivets, 80 mm apart",
+   "pixels": [
+    600,
+    728
+   ],
+   "v_unreal": [
+    0.292969,
+    0.355469
+   ],
+   "v_blender": [
+    0.707031,
+    0.644531
+   ],
+   "height_m": 0.125,
+   "relief_in_normal_map_mm": 16,
+   "period_u_m": 0.08,
+   "up": "image top"
+  },
+  {
+   "name": "plate_edge",
+   "use": "Edge of a plate, paint mostly gone. Use a part of the height for thin plates",
+   "pixels": [
+    744,
+    792
+   ],
+   "v_unreal": [
+    0.363281,
+    0.386719
+   ],
+   "v_blender": [
+    0.636719,
+    0.613281
+   ],
+   "height_m": 0.0469,
+   "relief_in_normal_map_mm": 0,
+   "up": "any"
+  },
+  {
+   "name": "bolts",
+   "use": "Hexagon bolts with washers, 125 mm apart",
+   "pixels": [
+    808,
+    936
+   ],
+   "v_unreal": [
+    0.394531,
+    0.457031
+   ],
+   "v_blender": [
+    0.605469,
+    0.542969
+   ],
+   "height_m": 0.125,
+   "relief_in_normal_map_mm": 22,
+   "period_u_m": 0.125,
+   "up": "image top"
+  },
+  {
+   "name": "flutes",
+   "use": "Fluted shaft of a cast column. U runs UP the column; seven flutes on 0.2 m, repeat the band round the shaft",
+   "pixels": [
+    952,
+    1160
+   ],
+   "v_unreal": [
+    0.464844,
+    0.566406
+   ],
+   "v_blender": [
+    0.535156,
+    0.433594
+   ],
+   "height_m": 0.2031,
+   "relief_in_normal_map_mm": 9.5,
+   "up": "image right"
+  },
+  {
+   "name": "rail_iron",
+   "use": "Iron handrail, bright where hands slide. Upper image edge = crown, lower edge = underside; lay it twice round a tube of 40 mm, mirrored",
+   "pixels": [
+    1176,
+    1240
+   ],
+   "v_unreal": [
+    0.574219,
+    0.605469
+   ],
+   "v_blender": [
+    0.425781,
+    0.394531
+   ],
+   "height_m": 0.0625,
+   "relief_in_normal_map_mm": 0,
+   "up": "image top"
+  },
+  {
+   "name": "gutter",
+   "use": "Front of a copper gutter with rolled lip and a seam every metre",
+   "pixels": [
+    1256,
+    1400
+   ],
+   "v_unreal": [
+    0.613281,
+    0.683594
+   ],
+   "v_blender": [
+    0.386719,
+    0.316406
+   ],
+   "height_m": 0.1406,
+   "relief_in_normal_map_mm": 17,
+   "cuts_u_m": [
+    0.5,
+    1.5
+   ],
+   "up": "image top"
+  },
+  {
+   "name": "seam_copper",
+   "use": "Roof copper with a standing seam in the middle",
+   "pixels": [
+    1416,
+    1608
+   ],
+   "v_unreal": [
+    0.691406,
+    0.785156
+   ],
+   "v_blender": [
+    0.308594,
+    0.214844
+   ],
+   "height_m": 0.1875,
+   "relief_in_normal_map_mm": 17,
+   "cuts_u_m": [
+    1.0
+   ],
+   "up": "faces up"
+  },
+  {
+   "name": "pipe",
+   "use": "Copper pipe with soldered joints every metre; the band goes once round a pipe of 80 mm",
+   "pixels": [
+    1624,
+    1880
+   ],
+   "v_unreal": [
+    0.792969,
+    0.917969
+   ],
+   "v_blender": [
+    0.207031,
+    0.082031
+   ],
+   "height_m": 0.25,
+   "relief_in_normal_map_mm": 0,
+   "cuts_u_m": [
+    0.35,
+    1.35
+   ],
+   "up": "any"
+  },
+  {
+   "name": "brass",
+   "use": "Brass strip with a screw every 250 mm: door plates, stair edges, boat trim",
+   "pixels": [
+    1896,
+    1960
+   ],
+   "v_unreal": [
+    0.925781,
+    0.957031
+   ],
+   "v_blender": [
+    0.074219,
+    0.042969
+   ],
+   "height_m": 0.0625,
+   "relief_in_normal_map_mm": 0,
+   "period_u_m": 0.25,
+   "up": "any"
+  },
+  {
+   "name": "collar",
+   "use": "Turned brass collar",
+   "pixels": [
+    1976,
+    2040
+   ],
+   "v_unreal": [
+    0.964844,
+    0.996094
+   ],
+   "v_blender": [
+    0.035156,
+    0.003906
+   ],
+   "height_m": 0.0625,
+   "relief_in_normal_map_mm": 13,
+   "up": "any"
+  }
+ ]
+}

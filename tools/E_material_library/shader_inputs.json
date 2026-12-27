@@ -1,0 +1,407 @@
+{
+ "schema": "orra-shader-inputs/1",
+ "vertex_colour": [
+  {
+   "channel": "R",
+   "holds": "wetness",
+   "scale": "0 dry to 1 always wet: splash zone, below a spout, ground line at the water"
+  },
+  {
+   "channel": "G",
+   "holds": "moss and other growth",
+   "scale": "0 none to 1 thick"
+  },
+  {
+   "channel": "B",
+   "holds": "grime and hollows",
+   "scale": "0 open face to 1 deep joint; also means: hands and sun do not get there"
+  },
+  {
+   "channel": "A",
+   "holds": "random number per stone, board or piece",
+   "scale": "0 to 1, brightness x 0.78 to 1.20"
+  }
+ ],
+ "inputs": [
+  {
+   "name": "Wetness",
+   "kind": "collection",
+   "default": 1.0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "strength of the painted wetness (vertex colour R)"
+  },
+  {
+   "name": "RainWetness",
+   "kind": "collection",
+   "default": 0.0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "rain now: 0 dry, 0.5 damp, 1 soaked with a film of water"
+  },
+  {
+   "name": "TideLevelZ",
+   "kind": "collection",
+   "default": 0.0,
+   "min": -100000,
+   "max": 100000,
+   "unit": "cm",
+   "meaning": "world height of the water when it last stood high"
+  },
+  {
+   "name": "SunDirection",
+   "kind": "collection",
+   "default": [
+    0.667,
+    0.592,
+    0.452
+   ],
+   "min": -1,
+   "max": 1,
+   "unit": "",
+   "meaning": "unit vector TO the sun of the level. The default is the sun of the preview pictures; set it from the level"
+  },
+  {
+   "name": "Tint",
+   "kind": "vector",
+   "default": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 4,
+   "unit": "linear",
+   "meaning": "colour of tinted slots (shared/MATERIAL_TINTS.csv)"
+  },
+  {
+   "name": "TintOnlyPaint",
+   "kind": "scalar",
+   "default": 0.0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "1: tint only where ORM.b (paint mask) is 1"
+  },
+  {
+   "name": "MetallicFromORM",
+   "kind": "scalar",
+   "default": 1.0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "0 for painted timber, whose ORM.b is the paint mask"
+  },
+  {
+   "name": "TileSize",
+   "kind": "scalar",
+   "default": 100.0,
+   "min": 1,
+   "max": 3200,
+   "unit": "cm",
+   "meaning": "for world-aligned use only; the meshes already carry the scale in their UVs"
+  },
+  {
+   "name": "GrimeAmount",
+   "kind": "scalar",
+   "default": 0.55,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "darkening of the hollows (vertex colour B)"
+  },
+  {
+   "name": "MossAmount",
+   "kind": "scalar",
+   "default": 1.0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "strength of the growth (vertex colour G)"
+  },
+  {
+   "name": "Porosity",
+   "kind": "scalar",
+   "default": 1.0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "how much the material darkens when it soaks: 1 stone, earth, cloth; 0.1 metal and glaze"
+  },
+  {
+   "name": "FilmStart",
+   "kind": "scalar",
+   "default": 0.0,
+   "min": 0,
+   "max": 0.9,
+   "unit": "",
+   "meaning": "wetness at which the surface starts to shine. Porous materials first darken, then shine"
+  },
+  {
+   "name": "RainExposure",
+   "kind": "scalar",
+   "default": 1.0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "0 indoors and under a deep roof"
+  },
+  {
+   "name": "TideExposed",
+   "kind": "scalar",
+   "default": 0.0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "1 for quay walls, piles, steps and rocks that the tide reaches"
+  },
+  {
+   "name": "TideBand",
+   "kind": "scalar",
+   "default": 120.0,
+   "min": 1,
+   "max": 1000,
+   "unit": "cm",
+   "meaning": "height above TideLevelZ over which the wet fades out"
+  },
+  {
+   "name": "UseAmount",
+   "kind": "scalar",
+   "default": 0.0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "polish by hands or feet"
+  },
+  {
+   "name": "UseByFeet",
+   "kind": "scalar",
+   "default": 0.0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "0: hands on upright faces, 1: feet on upward faces"
+  },
+  {
+   "name": "UseHeight",
+   "kind": "scalar",
+   "default": 105.0,
+   "min": 0,
+   "max": 300,
+   "unit": "cm",
+   "meaning": "hands: height above the pivot where people touch"
+  },
+  {
+   "name": "UseRange",
+   "kind": "scalar",
+   "default": 35.0,
+   "min": 5,
+   "max": 300,
+   "unit": "cm",
+   "meaning": "hands: half height of the band; feet: half width of the path, which runs through the pivot towards the front (local Y)"
+  },
+  {
+   "name": "EdgeWear",
+   "kind": "scalar",
+   "default": 0.0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "knocked and rubbed edges"
+  },
+  {
+   "name": "EdgeSize",
+   "kind": "scalar",
+   "default": 1.2,
+   "min": 0.1,
+   "max": 10,
+   "unit": "cm",
+   "meaning": "bevel radius that counts as an edge"
+  },
+  {
+   "name": "SunBleach",
+   "kind": "scalar",
+   "default": 0.0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "fading of faces that look to the sun"
+  },
+  {
+   "name": "DripAmount",
+   "kind": "scalar",
+   "default": 0.0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "dark lines where rain runs off below a ledge"
+  },
+  {
+   "name": "DripTop",
+   "kind": "scalar",
+   "default": 100.0,
+   "min": 0,
+   "max": 5000,
+   "unit": "cm",
+   "meaning": "height above the pivot of the ledge the water runs from"
+  },
+  {
+   "name": "DripLength",
+   "kind": "scalar",
+   "default": 60.0,
+   "min": 5,
+   "max": 1000,
+   "unit": "cm",
+   "meaning": "how far the lines reach down"
+  },
+  {
+   "name": "WornColor",
+   "kind": "vector",
+   "default": [
+    0.36,
+    0.33,
+    0.27
+   ],
+   "min": 0,
+   "max": 1,
+   "unit": "linear",
+   "meaning": "what comes to light at a worn edge: wood under paint, metal, fresh stone"
+  },
+  {
+   "name": "WornRoughness",
+   "kind": "scalar",
+   "default": 0.8,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "roughness of that layer"
+  },
+  {
+   "name": "WornMetallic",
+   "kind": "scalar",
+   "default": 0.0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "meaning": "1 only where bare metal comes to light"
+  }
+ ],
+ "class_values": {
+  "stone": {
+   "Porosity": 0.9,
+   "FilmStart": 0.35,
+   "WornColor": [
+    0.44,
+    0.4,
+    0.325
+   ],
+   "WornRoughness": 0.72
+  },
+  "plaster": {
+   "Porosity": 1.0,
+   "FilmStart": 0.45,
+   "WornColor": [
+    0.5,
+    0.46,
+    0.38
+   ],
+   "WornRoughness": 0.92
+  },
+  "brick": {
+   "Porosity": 1.0,
+   "FilmStart": 0.4,
+   "WornColor": [
+    0.36,
+    0.165,
+    0.095
+   ],
+   "WornRoughness": 0.88
+  },
+  "tile": {
+   "Porosity": 0.7,
+   "FilmStart": 0.3,
+   "WornColor": [
+    0.42,
+    0.2,
+    0.115
+   ],
+   "WornRoughness": 0.85
+  },
+  "tile, glazed": {
+   "Porosity": 0.1,
+   "FilmStart": 0.0,
+   "WornColor": [
+    0.46,
+    0.34,
+    0.24
+   ],
+   "WornRoughness": 0.8
+  },
+  "wood, bare": {
+   "Porosity": 0.9,
+   "FilmStart": 0.4,
+   "WornColor": [
+    0.3,
+    0.215,
+    0.13
+   ],
+   "WornRoughness": 0.62
+  },
+  "wood, painted": {
+   "Porosity": 0.35,
+   "FilmStart": 0.15,
+   "WornColor": [
+    0.245,
+    0.185,
+    0.12
+   ],
+   "WornRoughness": 0.78
+  },
+  "metal, painted": {
+   "Porosity": 0.1,
+   "FilmStart": 0.0,
+   "WornColor": [
+    0.3,
+    0.29,
+    0.275
+   ],
+   "WornRoughness": 0.38,
+   "WornMetallic": 1.0
+  },
+  "metal, bare": {
+   "Porosity": 0.1,
+   "FilmStart": 0.0,
+   "WornColor": [
+    0.74,
+    0.4,
+    0.25
+   ],
+   "WornRoughness": 0.26,
+   "WornMetallic": 1.0
+  },
+  "cloth": {
+   "Porosity": 1.0,
+   "FilmStart": 0.6,
+   "WornColor": [
+    0.4,
+    0.36,
+    0.28
+   ],
+   "WornRoughness": 0.95
+  },
+  "soil": {
+   "Porosity": 1.0,
+   "FilmStart": 0.45
+  },
+  "wet ground": {
+   "Porosity": 0.8,
+   "FilmStart": 0.2
+  },
+  "plant": {
+   "Porosity": 0.4,
+   "FilmStart": 0.2
+  }
+ }
+}
