@@ -64,6 +64,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_044` | Town architecture: quayside, hillside and repaired versions, 62 meshes | ORRA-1501 to 1520, ORRA-2001 to 2020, ORRA-2501 to 2520 |
 | `Batch_046` | Harbour: tide-worn, repaired and quiet-inlet versions | ORRA-1581 to 1600, 2081 to 2100, 2581 to 2600 |
 | `Batch_047` | Doors, windows and gates: courtyard, coast-facing and repaired versions, 119 meshes | ORRA-1541 to 1560, ORRA-2041 to 2060, ORRA-2541 to 2560 |
+| `Batch_049` | Shopfronts and shop fittings: deep arcade, harbour-facing and repaired versions, 177 meshes | ORRA-1561 to 1580, ORRA-2061 to 2080, ORRA-2561 to 2580 |
 | `Batch_050` | Terrain: wet, sun-dried and broken-off forms | ORRA-1621 to 1640, 2121 to 2140, 2621 to 2640 |
 
 ## Where to start
