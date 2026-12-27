@@ -205,7 +205,7 @@ Mounting heights above the shop floor: 1574 spring line at 1.77 m, 1578 on the k
 | ORRA-1570_JoinerArcade_Front | primary | 4 x 1.68 x 3.3 | 4 x 0 x 3 | 6,278 | 8 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
 | ORRA-1570_JoinerArcade_TurnPanel | companion | 1.43 x 0.09 x 2.31 | one-off | 5,027 | 1 | turning axis: middle of the width and of the thickness, lower edge |
 | ORRA-1570_JoinerArcade_PlankRack | companion | 3.47 x 0.68 x 0.44 | one-off | 3,806 | 1 | middle, underside of the ceiling beams (2.72 m) |
-| ORRA-1571_CoopArcade_Counter | primary | 3.09 x 0.95 x 1.06 | one-off | 17,342 | 5 | middle of the keeper's side, floor level |
+| ORRA-1571_CoopArcade_Counter | primary | 3.09 x 0.95 x 1.06 | one-off | 17,078 | 5 | middle of the keeper's side, floor level |
 | ORRA-1571_CoopArcade_BinLid | companion | 0.55 x 0.29 x 0.06 | one-off | 536 | 1 | middle of the hinge line, underside |
 | ORRA-1571_CoopArcade_BeamScale | companion | 0.65 x 0.21 x 0.57 | one-off | 1,996 | 1 | middle, on the counter |
 | ORRA-1572_ArcadeBooth_Screen | primary | 2.9 x 0.38 x 1.86 | one-off | 7,472 | 3 | middle of the back, floor level |
@@ -694,7 +694,7 @@ Warnings:
 * **Way in:** a body of 0.36 m radius and 1.92 m height reaches the inside of 21 of the 24 fronts with the doors open, tested against the hulls and against the visible surface. Exceptions: 1562 (passage 0.80 m wide; the 10 cm grid of the test does not find the way, the measured free radius is 0.376 m), 1570 (0.64 m is too narrow for this body) and 2066 (only with the storm doors lifted off). That test puts a floor behind each front. In `validation/walk_report.json` the four arcade slices and three fronts are tested alone; for the three fronts the only floor is the sill in the doorway, so there an area of 0.03 m² was accepted instead of the usual 0.6 m².
 * **Light:** straight rays through every closed front, 10 x 12 mm apart. What is left are gaps of 8 to 12 mm under the doors and single points at the corners of mouldings. Open on purpose: 1562, 1566, 1568 (window), 1570 (one panel
   is shown open), 2062 (windows), 2066, 2070, 2562 (box under the left window), 2566 and 2570.
-* **Faces turned the wrong way:** 176 of 177 files have none. `ORRA-1571_CoopArcade_Counter` has two small end-grain faces under the counter that look the wrong way (0.05 % of its surface). They cannot be seen from outside.
+* **Faces turned the wrong way:** none in 177 files (`validation/orientation_report.json`).
 * **Validator:** 177 files, no failure; 85 files carry a notice (pivot outside the body, on purpose (50), texture finer or coarser than the nominal tile on a small part (40), seam x (2), uv area (2))
 
 ## Known weak points

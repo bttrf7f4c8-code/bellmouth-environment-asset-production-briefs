@@ -45,7 +45,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1570_JoinerArcade_Front | PASS | 6278 | 8 | 4.00 x 1.68 x 3.30 |  |
 | ORRA-1570_JoinerArcade_TurnPanel | PASS | 5027 | 1 | 1.43 x 0.09 x 2.31 |  |
 | ORRA-1570_JoinerArcade_PlankRack | PASS | 3806 | 1 | 3.47 x 0.68 x 0.44 |  |
-| ORRA-1571_CoopArcade_Counter | WARN | 17342 | 5 | 3.09 x 0.95 x 1.06 | WARN `texel_density`: M_BM_FoodSkins: 2.17x the density its 1.0 m tile implies |
+| ORRA-1571_CoopArcade_Counter | WARN | 17078 | 5 | 3.09 x 0.95 x 1.06 | WARN `texel_density`: M_BM_FoodSkins: 2.17x the density its 1.0 m tile implies |
 | ORRA-1571_CoopArcade_BinLid | PASS | 536 | 1 | 0.55 x 0.29 x 0.06 |  |
 | ORRA-1571_CoopArcade_BeamScale | PASS | 1996 | 1 | 0.65 x 0.21 x 0.57 |  |
 | ORRA-1572_ArcadeBooth_Screen | PASS | 7472 | 3 | 2.90 x 0.38 x 1.86 |  |
