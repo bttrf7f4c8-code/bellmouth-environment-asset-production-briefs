@@ -197,7 +197,7 @@ def folded_canopy(seed):
     for i, x in enumerate(px): bar(b, (x, -hyo - .045, H + .030), (x, hyo + .045, H + .030), .0075, s("cb", i), OILED, 9, .0004); [loop(b, (x, sy * hyo, H + .0195), .0205, .0028, X, BRASS, s("rg", i, sy), 20, 6) for sy in (-1, 1)]
     nu = 12; G = []
     for i in range(n):
-        for j in range(nu + (i == n - 1)): k = j / nu; dp = .20 + .035 * math.sin(2.1 * i + 1); G.append([(px[i] + (px[i + 1] - px[i]) * (k + .10 * math.sin(2 * math.pi * k)), v * (hyo + .038), H + .042 - dp * (math.sin(math.pi * k) ** .75) * (1 - .10 * math.cos(5 * v + i)) - .014 * math.sin(math.pi * k) * math.sin(3 * v + i)) for v in vs])
+        for j in range(nu + (i == n - 1)): k = j / nu; w2 = math.sin(math.pi * k) ** 2; dp = .20 + .035 * math.sin(2.1 * i + 1) * w2; G.append([(px[i] + (px[i + 1] - px[i]) * (k + .10 * math.sin(2 * math.pi * k)), v * (hyo + .038), H + .042 - dp * (math.sin(math.pi * k) ** .75) * (1 - .10 * w2 * math.cos(5 * v + i)) - .014 * w2 * math.sin(3 * v + i)) for v in vs])
     slab_grid(b, A(G), .0032, YELLOW, s("cl"), grime=.25)
     for sy in (-1, 1): tube(b, path(s("pl", sy), [(x1 + .012, sy * (hyo + .036), H + .028), (x1 + .04, sy * (hyo + .040), H - .10), (x1 + .02, sy * (hyo + .036), H - .30), (x1 + .036, sy * (hyo + .040), H - .46)], .004, 20), .0038, ROPE, 6, s("pl", sy)); tassel(b, (x1 + .036, sy * (hyo + .040), H - .455), .07, s("pt", sy))
     for i in range(9): x = -.16 + .10 * i; y = -hyo; z = H + .0035; tube(b, path(0, [(x, y, z + .018), (x, y - .013, z + .010), (x, y - .013, z - .004), (x, y, z - .020), (x, y, z - .034), (x, y - .013, z - .048), (x, y - .022, z - .036)], 0, 18), .0024, IRON, 6, s("hk", i))        # nine hooks, two still carry goods

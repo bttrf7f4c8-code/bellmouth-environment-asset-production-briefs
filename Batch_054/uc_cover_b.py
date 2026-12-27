@@ -42,7 +42,7 @@ def shroud_fan(seed):
         a = k * 2 * math.pi / n; d, s = V(math.cos(a), 0, math.sin(a)), V(-math.sin(a), 0, math.cos(a)); f = V(0, -1, 0); G = []
         for r in np.linspace(.075, R, 7): tw = 1.02 - .62 * (r / R); c = .050 + .075 * math.sin(math.pi * min(1, (r / R) ** .8 * .86 + .08)); G.append([d * r + (s * math.cos(tw) + f * math.sin(tw)) * c * u + (f * math.cos(tw) - s * math.sin(tw)) * (.012 * (1 - 4 * (u) ** 2)) for u in np.linspace(-.5, .5, 5) * 1.6])
         slab_grid(b, np.array(G), .004, PATINA, key_seed(seed, k), grime=.4); [bolt(b, d * r + f * .010, f, .006, k) for r in (.10, .135)]
-    lathe(b, [(R + .001, -.016), (R + .007, -.016), (R + .007, .016), (R + .001, .016)], (0, 0, 0), (0, -1, 0), 60, IRON, 4, grime=.6)
+    lathe(b, [(R + .001, -.016), (R + .007, -.016), (R + .007, .016), (R + .001, .016), (R + .001, -.016)], (0, 0, 0), (0, -1, 0), 60, IRON, 4, grime=.6)
     return udone(ctx, pivot="centre of the hub; turns about Y", connections=[("shaft", (0, 0, 0), (0, 1, 0))], view=dict(az=-62, ground=False, refs=False, lens=50, eye=.2, target_z=0), close=dict(at=(0, 0, 0), az=-66, pitch=8, dist=1.1), notes="Fan with nine twisted copper blades and a rim, 1.16 m across. Fits the ring of ShroudRotor_GableHood with 4 cm to spare.")
 # ---------------------------------------------------------------- 1753 wind turret
 OCT = lambda R: [(R * math.cos(math.radians(22.5 + 45 * k)), R * math.sin(math.radians(22.5 + 45 * k))) for k in range(8)]

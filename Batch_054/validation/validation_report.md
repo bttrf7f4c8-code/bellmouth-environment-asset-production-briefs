@@ -20,7 +20,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1751_CoveredGutter_LeafGuard2m | PASS | 2796 | 0 | 2.00 x 0.24 x 0.28 |  |
 | ORRA-1751_CoveredGutter_SettlingBox | PASS | 4536 | 0 | 0.63 x 0.34 x 1.43 |  |
 | ORRA-1752_ShroudRotor_GableHood | PASS | 8694 | 2 | 1.90 x 0.70 x 2.21 |  |
-| ORRA-1752_ShroudRotor_Fan | PASS | 2746 | 0 | 1.16 x 0.19 x 1.16 |  |
+| ORRA-1752_ShroudRotor_Fan | PASS | 2866 | 0 | 1.16 x 0.19 x 1.16 |  |
 | ORRA-1753_WindTurret_LouvredHouse | PASS | 41558 | 12 | 2.76 x 3.02 x 6.22 |  |
 | ORRA-1753_WindTurret_Drum | PASS | 3904 | 0 | 1.71 x 1.71 x 1.72 |  |
 | ORRA-1754_SunBench_GlazedLeanTo | PASS | 14352 | 1 | 2.33 x 1.33 x 2.14 |  |
@@ -34,7 +34,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2241_QuayFountain_WaveWornBlock | PASS | 24260 | 4 | 2.50 x 1.98 x 1.90 |  |
 | ORRA-2242_QuayPump_StoneJacket | PASS | 23530 | 9 | 2.20 x 1.82 x 1.84 |  |
 | ORRA-2242_QuayPump_Lever | WARN | 2224 | 0 | 0.06 x 0.99 x 0.30 | WARN `texel_density`: M_BM_RopeFibre: 3.56x the density its 0.125 m tile implies |
-| ORRA-2243_DuneWell_WindWall | WARN | 40798 | 7 | 2.93 x 2.78 x 2.05 | WARN `texel_density`: M_BM_RopeFibre: 2.84x the density its 0.125 m tile implies |
+| ORRA-2243_DuneWell_WindWall | WARN | 40888 | 7 | 2.93 x 2.78 x 2.05 | WARN `texel_density`: M_BM_RopeFibre: 2.84x the density its 0.125 m tile implies |
 | ORRA-2244_NettedJar_StoneCradle | WARN | 19554 | 2 | 1.35 x 1.42 x 1.60 | WARN `texel_density`: M_BM_RopeFibre: 2.89x the density its 0.125 m tile implies |
 | ORRA-2245_HeadlandCistern_SlabDome | PASS | 25534 | 3 | 3.95 x 4.14 x 2.46 |  |
 | ORRA-2246_QuayTank_HoseArm | PASS | 11290 | 5 | 3.10 x 2.10 x 2.69 |  |
@@ -77,7 +77,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2755_SleevedLamp_NewShaft | PASS | 6008 | 4 | 0.73 x 0.57 x 4.07 |  |
 | ORRA-2756_OldLantern_NewPanels | WARN | 3526 | 2 | 0.34 x 0.51 x 0.73 | WARN `pivot`: origin is 0.088 m outside the bounds |
 | ORRA-2757_BrickCabinet_OddDoors | PASS | 9058 | 2 | 1.96 x 0.72 x 2.07 |  |
-| ORRA-2758_OldBin_NewSlats | PASS | 6302 | 4 | 0.68 x 0.69 x 1.45 |  |
+| ORRA-2758_OldBin_NewSlats | PASS | 6830 | 4 | 0.68 x 0.69 x 1.45 |  |
 | ORRA-2759_OldOutfall_NewLintel | PASS | 22200 | 10 | 2.60 x 2.59 x 1.77 |  |
 | ORRA-2760_OldFilterShed_NewPanels | PASS | 41090 | 7 | 4.34 x 3.22 x 3.28 |  |
 

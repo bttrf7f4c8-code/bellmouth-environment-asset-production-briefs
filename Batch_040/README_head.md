@@ -12,7 +12,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 * **They are still models.** One pose, closed mesh, no bones, no weights, no animation. `rig_joints.json` holds suggested joint positions (metres, left side) as a help for a rigger. It is not a rig, and these poses are not neutral: for a rig, start from the neutral animals of Batch_017.
 * **They look along +X** (Unreal: +X). The pivot is between the feet at ground level unless the table says otherwise: fish turn round their own centre, songbirds sit on z = 0, the fresh butterfly hangs from z = 0.
 * **They are our own animals.** They stay close to real anatomy, but none is a copy of a certain species, scan or bought model.
-* **Fur, down and feathers are cards and texture.** Closer than about 2 m the coats look smooth between the cards.
+* **Fur, down and feathers are thin spikes of real geometry over a painted coat.** Closer than about 2 m the coats look smooth between the spikes.
 
 ## Pairs at a glance
 | Row | Young or small (V2) | Full-grown or large (V3) |
@@ -41,7 +41,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 ## LOD advice
 | Use | Setting |
 |---|---|
-| Standing still as scenery | Nanite on, cards keep area (`Preserve Area`) |
+| Standing still as scenery | Nanite on, thin parts keep area (`Preserve Area`) |
 | Rigged later (skeletal mesh) | LOD1 50 %, LOD2 22 %, LOD3 8 % at screen sizes 0.35, 0.15, 0.05 |
 | Birds, hares and cubs beyond 60 m | hide them |
 | Schools `0930` and `1430` | instance `ORRA-0930_Fry_Single` or `ORRA-1430_ShoalFish_Single` and move them in the material (UV2: x = swing of the tail, y = phase) |

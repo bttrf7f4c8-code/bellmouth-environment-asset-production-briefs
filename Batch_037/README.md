@@ -89,7 +89,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1346_YardBell_TwoHorns | primary | 1.32 x 0.96 x 2.78 | one-off | 17,682 | 7 | centre at ground level; the rope hangs on -Y |
 | ORRA-1347_HallCoatStand_TwoSides | primary | 2.53 x 0.84 x 1.83 | one-off | 84,100 | 3 | centre at floor level; both long sides are in use |
 | ORRA-1348_InkTray_TwentyFourWells | primary | 0.94 x 0.34 x 0.27 | one-off | 23,800 | 4 | centre of the underside of the tray |
-| ORRA-1349_FloorGlobe_SunLamp | primary | 1.83 x 1.21 x 1.54 | one-off | 29,556 | 5 | centre at floor level; the sun lamp stands on -X |
+| ORRA-1349_FloorGlobe_SunLamp | primary | 1.83 x 1.21 x 1.54 | one-off | 29,268 | 5 | centre at floor level; the sun lamp stands on -X |
 | ORRA-1350_SlateTrolley_ClassSet | primary | 1.03 x 0.4 x 0.73 | one-off | 23,360 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-1351_ReceptionCounter_TwoPlaces | primary | 2.96 x 1.63 x 1.66 | one-off | 64,752 | 5 | floor, middle of the long counter; visitors stand on -Y (Unreal: +Y) |
 | ORRA-1352_ExaminationTable_HandWheel | primary | 1.8 x 1.36 x 1.18 | one-off | 44,706 | 5 | centre at floor level; the front is on -Y (Unreal: +Y); the head is on -X |

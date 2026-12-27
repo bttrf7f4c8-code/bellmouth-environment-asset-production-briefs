@@ -132,7 +132,7 @@ Kerbs of the left bend: `KerbCurve_RisingInner` at (0, 2, 0) of the bend, `KerbC
 | ORRA-2110_StepChannel_Cascade | alternate | 2 x 0.61 x 0.54 | 2 x 0 x 0.24 | 11,573 | 3 | start joint, inner edge of the channel on y = 0, z = 0 at the side stones |
 | ORRA-2111_CrossGrate_FullWidth | alternate | 0.6 x 4 x 0.46 | 0.6 x 0 x 0 | 17,292 | 1 | start joint on the centre line of the road, z = 0 at the walking surface |
 | ORRA-2112_Culvert_DropInlet | primary | 3.18 x 3.78 x 2.29 | one-off | 47,956 | 10 | centre of the headwall at its water side, z = 0 ground beside the ditch; water arrives along +Y |
-| ORRA-2113_RakeWall_SteppedCoping | primary | 2.05 x 0.58 x 1.41 | 2 x 0 x 0.32 | 10,685 | 3 | start of the run (x = 0), front face on y = 0, z = 0 ground at the lower end |
+| ORRA-2113_RakeWall_SteppedCoping | primary | 2.05 x 0.58 x 1.41 | 2 x 0 x 0.32 | 10,876 | 3 | start of the run (x = 0), front face on y = 0, z = 0 ground at the lower end |
 | ORRA-2113_RakeWall_EndPillar | companion | 0.75 x 0.75 x 2.14 | 0.62 x 0 x 0 | 8,856 | 2 | start of the run (x = 0), same front line as ORRA-2113_RakeWall_SteppedCoping, z = 0 ground |
 | ORRA-2114_TerraceWall_ThreeBeds | primary | 4 x 2.67 x 3.49 | 4 x 0 x 0.5 | 60,276 | 15 | start of the run, lowest face on y = 0, z = 0 ground at the lower end; upper ground beyond y = 2.16 |
 | ORRA-2115_TrestleRamp_Cleated | alternate | 3 x 2.6 x 1.74 | 3 x 0 x 0.36 | 17,916 | 3 | start of the ramp on the centre line, z = 0 at the deck surface |

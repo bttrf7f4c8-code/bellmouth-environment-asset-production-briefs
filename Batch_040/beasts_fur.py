@@ -63,7 +63,7 @@ OLDFOX = dict(k=1.12, trunk=[(-.215, -.014, .098), (-.100, 0, .122), (.035, .004
 @animal("FoxOld", .0066, px=2048, split=True)
 def fox_old():
     s, m = fox_body(OLDFOX, OLD_H); _, paint, flow, _ = fox.raw(); O0 = A(F0["O"])
-    def extra(P, N, Q, c, h, r, st, cl): n1 = fbm3(P * 12, 6, 3); K = Q - O0; grey = near(K, (.035, 0, -.03), (.055, .05, .030), .6) * .45 + .35 * sstep(.05, .35, n1) * (Q[:, 0] < .16) * (Q[:, 2] > .22); g = c.mean(1)[:, None] * A([1.06, 1.0, .93]) + .06; fold = sum(near(P, (-.05, e * .10, .085), (.13, .085, .075), .4) for e in (-1, 1)) * sstep(.20, .32, c.mean(1)); c = lerp(c, c * A([.80, .43, .25]), np.clip(fold, 0, 1)); return lerp(c, g, np.clip(grey, 0, .8)), h, r
+    def extra(P, N, Q, c, h, r, st, cl): n1 = fbm3(P * 12, 6, 3); K = Q - O0; grey = near(K, (.035, 0, -.03), (.055, .05, .030), .6) * .45 + .35 * sstep(.05, .35, n1) * (Q[:, 0] < .16) * (Q[:, 2] > .22); g = c.mean(1)[:, None] * A([1.06, 1.0, .93]) + .06; fold = sum(near(P, (-.05, e * .10, .085), (.13, .085, .075), .4) for e in (-1, 1)) * np.clip((c.mean(1) - .27) / .33, 0, 1); c = lerp(c, c * A([.58, .43, .35]), np.clip(fold, 0, 1)); return lerp(c, g, np.clip(grey, 0, .8)), h, r
     return s, m.paint(paint, extra), m.flow(flow), dict(m=m)
 def fox_old_mesh(seed):
     """Large old fox lying on its elbows in a thick winter coat, head up."""

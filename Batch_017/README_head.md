@@ -7,14 +7,14 @@ Forty families: twenty animals and traces of animals (rows 0421 to 0440) and twe
 * **They are still models.** One neutral pose, closed mesh, no bones, no weights, no animation. `rig_joints.json` holds suggested joint positions for the fourteen that would move (left side, metres); it is a help for a rigger, not a rig.
 * **They look along +X** (Unreal: +X). The pivot is between the feet, or as noted in the manifest: the fish swim round their own centre, the songbird sits on z = 0.
 * **They are our own animals.** Built up from simple bodies in `orra_creatures.py`, `orra_animals.py`, `orra_birds.py` and `orra_small.py`. They stay close to real anatomy, but none is a copy of a certain species, scan or bought model.
-* **Fur and feathers are cards and texture.** Mane, tail tufts and grass are masked cards; the coat itself is painted on.
+* **Fur and feathers are thin spikes of real geometry over a painted coat.** Only grass and leaves are masked cards.
 * The pack animal comes without gear; its saddle (`ORRA-0436_PackAnimal_Saddle`) is cut to its back and shares its pivot.
 
 ### LOD advice for the animals
 
 | Use | Setting |
 |---|---|
-| Standing still as scenery | Nanite on, cards keep area (`Preserve Area`) |
+| Standing still as scenery | Nanite on, thin parts keep area (`Preserve Area`) |
 | Rigged later (skeletal mesh) | no Nanite needed: LOD1 50 %, LOD2 22 %, LOD3 8 % at screen sizes 0.35, 0.15, 0.05 |
 | Birds and hare beyond 60 m | hide them; nobody reads them at that distance |
 | School of fish | use `ORRA-0430_SmallFish_Single` as an instance and move it in the material; the ready-made school is for still water |

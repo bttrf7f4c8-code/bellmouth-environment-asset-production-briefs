@@ -32,7 +32,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2324_HackedSawbuck_ThreeCrosses | PASS | 16972 | 3 | 2.27 x 1.07 x 0.98 |  |
 | ORRA-2325_UsedBoards_NailsStanding | WARN | 21654 | 2 | 2.59 x 1.16 x 0.44 | WARN `texel_density`: M_BM_RopeFibre: 2.53x the density its 0.125 m tile implies |
 | ORRA-2326_KickedOffcuts_BrokenCrate | PASS | 20712 | 2 | 1.41 x 0.90 x 0.33 |  |
-| ORRA-2327_BottleKiln_GlazeRuns | WARN | 66054 | 4 | 3.17 x 2.59 x 3.17 | WARN `texel_density`: M_BM_LimestoneWeathered: 4.77x the density its 2.0 m tile implies |
+| ORRA-2327_BottleKiln_GlazeRuns | WARN | 67590 | 4 | 3.17 x 2.59 x 3.17 | WARN `texel_density`: M_BM_LimestoneWeathered: 4.77x the density its 2.0 m tile implies |
 | ORRA-2328_KickWheel_MudSplashed | PASS | 24980 | 9 | 1.43 x 1.19 x 0.94 |  |
 | ORRA-2329_ClayCakedRack_BoardSlipped | PASS | 44744 | 2 | 1.84 x 1.14 x 1.88 |  |
 | ORRA-2330_NeedleTable_WaxAndCuts | WARN | 34962 | 4 | 2.50 x 1.59 x 0.89 | WARN `texel_density`: M_BM_OvenBrick_Sooted: 0.5x the density its 0.5 m tile implies; M_BM_DyedClothAtlas: 3.22x the density its 1.0 m tile implies<br>WARN `degenerate_triangles`: 52 of 34962 triangles have (near) zero area |

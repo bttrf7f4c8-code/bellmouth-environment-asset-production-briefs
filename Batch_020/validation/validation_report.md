@@ -16,7 +16,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0525_FlatParapetRoof_TerraceHood | PASS | 30114 | 15 | 3.10 x 9.76 x 2.58 |  |
 | ORRA-0525_FlatParapetRoof_HoodDoor | PASS | 1278 | 1 | 0.73 x 0.08 x 1.83 |  |
 | ORRA-0526_CurvedSlateRoof_PointedBay2m | PASS | 8566 | 12 | 2.04 x 4.56 x 3.57 |  |
-| ORRA-0526_CurvedSlateRoof_PointedGable | PASS | 4996 | 2 | 0.49 x 4.55 x 3.58 |  |
+| ORRA-0526_CurvedSlateRoof_PointedGable | PASS | 5044 | 2 | 0.49 x 4.55 x 3.58 |  |
 | ORRA-0527_RidgeCap_NarrowComb2m | PASS | 2816 | 1 | 2.03 x 0.34 x 0.34 |  |
 | ORRA-0527_RidgeCap_NarrowSpike | PASS | 2316 | 2 | 0.33 x 0.33 x 0.90 |  |
 | ORRA-0528_RainGutter_TimberTrough2m | PASS | 1060 | 1 | 2.00 x 0.14 x 0.17 |  |
@@ -50,7 +50,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1024_SawtoothRoof_WideEndEave | WARN | 2010 | 1 | 0.15 x 12.20 x 0.22 | WARN `pivot`: origin is 5.883 m outside the bounds |
 | ORRA-1025_FlatParapetRoof_TerracePergola | PASS | 26860 | 26 | 7.12 x 8.33 x 2.87 |  |
 | ORRA-1026_CurvedSlateRoof_SegmentBay5m | PASS | 22616 | 14 | 5.02 x 10.88 x 2.70 |  |
-| ORRA-1026_CurvedSlateRoof_SegmentGable | PASS | 8956 | 2 | 0.53 x 10.86 x 2.72 |  |
+| ORRA-1026_CurvedSlateRoof_SegmentGable | PASS | 9004 | 2 | 0.53 x 10.86 x 2.72 |  |
 | ORRA-1027_RidgeCap_VentRidge3m | PASS | 2354 | 1 | 3.00 x 0.75 x 0.48 |  |
 | ORRA-1027_RidgeCap_VentEndCap | PASS | 1038 | 2 | 0.48 x 0.88 x 0.79 |  |
 | ORRA-1028_RainGutter_LeadBox3m | PASS | 562 | 3 | 3.00 x 0.30 x 0.55 |  |

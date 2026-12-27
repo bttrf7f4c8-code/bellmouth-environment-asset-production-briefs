@@ -40,7 +40,7 @@ One companion mesh comes with them: the hall bench folded flat.
 | ORRA-0346_SchoolBell | primary | 0.85 x 0.54 x 1.6 | one-off | 6,672 | 3 | wall plane at the middle of the back board, which faces -Y (Unreal: +Y); mount it at 2.6 m so the rope end hangs at 1.6 m |
 | ORRA-0347_SchoolCoatRack | primary | 1.7 x 0.38 x 1.49 | one-off | 37,210 | 3 | centre at floor level; the bench side is -Y (Unreal: +Y) |
 | ORRA-0348_InkpotQuill | primary | 0.36 x 0.18 x 0.28 | one-off | 4,292 | 1 | centre of the underside |
-| ORRA-0349_StudyGlobe | primary | 0.51 x 0.51 x 0.55 | one-off | 6,660 | 2 | centre of the foot |
+| ORRA-0349_StudyGlobe | primary | 0.51 x 0.51 x 0.55 | one-off | 6,420 | 2 | centre of the foot |
 | ORRA-0350_PupilSlate | primary | 0.33 x 0.29 x 0.21 | one-off | 2,160 | 1 | centre of the lower edge of the slate, on the table |
 | ORRA-0351_ClinicCounter | primary | 2.12 x 0.68 x 1.63 | one-off | 29,686 | 4 | centre at floor level; visitors stand on -Y (Unreal: +Y), staff on +Y |
 | ORRA-0352_ExaminationCot | primary | 1.99 x 1.04 x 1.01 | one-off | 44,256 | 4 | centre at floor level; the head end is on -X, the step on -Y (Unreal: +Y) |
@@ -120,45 +120,47 @@ One companion mesh comes with them: the hall bench folded flat.
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_BreadCrust | 0.25 | 512 px |
-| M_BM_CandleWax | 0.25 | 256 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_CheeseAtlas | 1.0 | 1024 px |
-| M_BM_ClothStriped | 1.0 | 1024 px |
-| M_BM_DyedClothAtlas | 1.0 | 1024 px |
-| M_BM_FishSkins | 1.0 | 1024 px |
-| M_BM_FlourHeap | 0.4 | 512 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_FoodSkins | 1.0 | 1024 px |
-| M_BM_GlazedCeramic | 0.5 | 1024 px |
-| M_BM_GlazedCream | 0.5 | 1024 px |
-| M_BM_GrainHeap | 0.2 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_KitchenCopper | 0.5 | 1024 px |
-| M_BM_KitchenTimber | 1.0 | 1024 px |
-| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LeatherTan | 0.5 | 1024 px |
-| M_BM_LinenClay | 1.0 | 1024 px |
-| M_BM_NoticePaper | 0.6 | 1024 px |
-| M_BM_PaintBoneWhite | 1.0 | 1024 px |
-| M_BM_PaintSageGreen | 1.0 | 1024 px |
-| M_BM_PaintSlateBlue | 1.0 | 1024 px |
-| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_RushCord | 0.25 | 512 px |
-| M_BM_SackJute | 0.4 | 1024 px |
-| M_BM_SailCanvas | 1.0 | 1024 px |
-| M_BM_SchoolSlate | 1.6 | 2048 px |
-| M_BM_StovePolish | 1.0 | 1024 px |
-| M_BM_StrawPacked | 0.5 | 1024 px |
-| M_BM_StudyGlobe | 1.1 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_WillowRod | 0.25 | 512 px |
-| M_BM_WoolBlanket | 1.0 | 1024 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_BreadCrust | 0.25 | 512 px |  |
+| M_BM_CandleWax | 0.25 | 256 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_CheeseAtlas | 1.0 | 1024 px |  |
+| M_BM_ClothStriped | 1.0 | 1024 px |  |
+| M_BM_DyedClothAtlas | 1.0 | 1024 px |  |
+| M_BM_FishSkins | 1.0 | 1024 px |  |
+| M_BM_FlourHeap | 0.4 | 512 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_FoodSkins | 1.0 | 1024 px |  |
+| M_BM_GlazedCeramic | 0.5 | 1024 px |  |
+| M_BM_GlazedCream | 0.5 | 1024 px |  |
+| M_BM_GrainHeap | 0.2 | 1024 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_KitchenCopper | 0.5 | 1024 px |  |
+| M_BM_KitchenTimber | 1.0 | 1024 px |  |
+| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LeatherTan | 0.5 | 1024 px |  |
+| M_BM_LinenClay | 1.0 | 1024 px |  |
+| M_BM_NoticePaper | 0.6 | 1024 px |  |
+| M_BM_PaintBoneWhite | 1.0 | 1024 px |  |
+| M_BM_PaintSageGreen | 1.0 | 1024 px |  |
+| M_BM_PaintSlateBlue | 1.0 | 1024 px |  |
+| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_RushCord | 0.25 | 512 px |  |
+| M_BM_SackJute | 0.4 | 1024 px |  |
+| M_BM_SailCanvas | 1.0 | 1024 px |  |
+| M_BM_SchoolSlate | 1.6 | 2048 px |  |
+| M_BM_StovePolish | 1.0 | 1024 px |  |
+| M_BM_StrawPacked | 0.5 | 1024 px |  |
+| M_BM_StudyGlobe | 1.1 | 1024 px |  |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_WillowRod | 0.25 | 512 px |  |
+| M_BM_WoolBlanket | 1.0 | 1024 px |  |
 
 ## What was checked
 

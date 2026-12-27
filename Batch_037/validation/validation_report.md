@@ -35,7 +35,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1346_YardBell_TwoHorns | WARN | 17682 | 7 | 1.32 x 0.96 x 2.78 | WARN `texel_density`: M_BM_RopeFibre: 2.66x the density its 0.125 m tile implies |
 | ORRA-1347_HallCoatStand_TwoSides | PASS | 84100 | 3 | 2.53 x 0.84 x 1.83 |  |
 | ORRA-1348_InkTray_TwentyFourWells | PASS | 23800 | 4 | 0.94 x 0.34 x 0.27 |  |
-| ORRA-1349_FloorGlobe_SunLamp | PASS | 29556 | 5 | 1.83 x 1.21 x 1.54 |  |
+| ORRA-1349_FloorGlobe_SunLamp | PASS | 29268 | 5 | 1.83 x 1.21 x 1.54 |  |
 | ORRA-1350_SlateTrolley_ClassSet | WARN | 23360 | 2 | 1.03 x 0.40 x 0.73 | WARN `texel_density`: M_BM_SchoolSlate: 2.27x the density its 1.6 m tile implies |
 | ORRA-1351_ReceptionCounter_TwoPlaces | PASS | 64752 | 5 | 2.96 x 1.63 x 1.66 |  |
 | ORRA-1352_ExaminationTable_HandWheel | PASS | 44706 | 5 | 1.80 x 1.36 x 1.18 |  |

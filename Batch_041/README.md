@@ -142,32 +142,34 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_CopperBrowned | 1.0 | 1024 px |
-| M_BM_EarthPacked | 2.0 | 2048 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_GravelCompacted | 2.0 | 2048 px |
-| M_BM_HarborCopperPatina | 1.0 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_LimePlaster | 4.0 | 2048 px |
-| M_BM_OldLimestone | 2.0 | 2048 px |
-| M_BM_PaintRedClay | 1.0 | 1024 px |
-| M_BM_PaintSlateBlue | 1.0 | 1024 px |
-| M_BM_PaintedRelicWare | 0.9 | 1024 px |
-| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_SackJute | 0.4 | 1024 px |
-| M_BM_SignPaintGreen | 1.0 | 1024 px |
-| M_BM_SkyMosaic | 2.4 | 2048 px |
-| M_BM_SkyMosaicLong | 4.8 | 2048 px |
-| M_BM_SoilTilled | 1.0 | 1024 px |
-| M_BM_StovePolish | 1.0 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_CopperBrowned | 1.0 | 1024 px |  |
+| M_BM_EarthPacked | 2.0 | 2048 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_GravelCompacted | 2.0 | 2048 px |  |
+| M_BM_HarborCopperPatina | 1.0 | 1024 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_LimePlaster | 4.0 | 2048 px |  |
+| M_BM_OldLimestone | 2.0 | 2048 px |  |
+| M_BM_PaintRedClay | 1.0 | 1024 px |  |
+| M_BM_PaintSlateBlue | 1.0 | 1024 px |  |
+| M_BM_PaintedRelicWare | 0.9 | 1024 px |  |
+| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_SackJute | 0.4 | 1024 px |  |
+| M_BM_SignPaintGreen | 1.0 | 1024 px |  |
+| M_BM_SkyMosaic | 2.4 | 2048 px |  |
+| M_BM_SkyMosaicLong | 4.8 | 2048 px |  |
+| M_BM_SoilTilled | 1.0 | 1024 px |  |
+| M_BM_StovePolish | 1.0 | 1024 px |  |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
 
 ## What was checked
 

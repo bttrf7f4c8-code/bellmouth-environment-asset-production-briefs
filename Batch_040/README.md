@@ -12,7 +12,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 * **They are still models.** One pose, closed mesh, no bones, no weights, no animation. `rig_joints.json` holds suggested joint positions (metres, left side) as a help for a rigger. It is not a rig, and these poses are not neutral: for a rig, start from the neutral animals of Batch_017.
 * **They look along +X** (Unreal: +X). The pivot is between the feet at ground level unless the table says otherwise: fish turn round their own centre, songbirds sit on z = 0, the fresh butterfly hangs from z = 0.
 * **They are our own animals.** They stay close to real anatomy, but none is a copy of a certain species, scan or bought model.
-* **Fur, down and feathers are cards and texture.** Closer than about 2 m the coats look smooth between the cards.
+* **Fur, down and feathers are thin spikes of real geometry over a painted coat.** Closer than about 2 m the coats look smooth between the spikes.
 
 ## Pairs at a glance
 | Row | Young or small (V2) | Full-grown or large (V3) |
@@ -41,7 +41,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 ## LOD advice
 | Use | Setting |
 |---|---|
-| Standing still as scenery | Nanite on, cards keep area (`Preserve Area`) |
+| Standing still as scenery | Nanite on, thin parts keep area (`Preserve Area`) |
 | Rigged later (skeletal mesh) | LOD1 50 %, LOD2 22 %, LOD3 8 % at screen sizes 0.35, 0.15, 0.05 |
 | Birds, hares and cubs beyond 60 m | hide them |
 | Schools `0930` and `1430` | instance `ORRA-0930_Fry_Single` or `ORRA-1430_ShoalFish_Single` and move them in the material (UV2: x = swing of the tail, y = phase) |
@@ -159,111 +159,93 @@ The percentages are a starting point, not a measurement.
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_Anemone | 0.1 | 1024 px |
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BarkPlated | 1.0 | 1024 px |
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_ClamShell | 0.1 | 1024 px |
-| M_BM_ClothStriped | 1.0 | 1024 px |
-| M_BM_DragonflyWing | 0.06 | 1024 px |
-| M_BM_EarthPacked | 2.0 | 2048 px |
-| M_BM_EggShell | 0.03 | 512 px |
-| M_BM_Eyes | 0.02 | 512 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_Horn | 0.1 | 512 px |
-| M_BM_InsectHusk | 0.04 | 512 px |
-| M_BM_KitchenTimber | 1.0 | 1024 px |
-| M_BM_LeatherTan | 0.5 | 1024 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_RushCord | 0.25 | 512 px |
-| M_BM_SailCanvas | 1.0 | 1024 px |
-| M_BM_SkinButterflyFresh | 0.0709 | 1024 px |
-| M_BM_SkinButterflyLarge | 0.1506 | 1024 px |
-| M_BM_SkinCrabOld | 1.4855 | 2048 px |
-| M_BM_SkinCrabYoung | 0.1595 | 1024 px |
-| M_BM_SkinDragonflyLarge | 0.1105 | 1024 px |
-| M_BM_SkinDragonflyYoung | 0.0569 | 1024 px |
-| M_BM_SkinDrakeStanding | 1.1194 | 2048 px |
-| M_BM_SkinDuckling | 0.2368 | 1024 px |
-| M_BM_SkinFledgling | 0.1877 | 1024 px |
-| M_BM_SkinFoxCub | 1.1245 | 1024 px |
-| M_BM_SkinFoxOld | 1.9939 | 2048 px |
-| M_BM_SkinFry | 0.0327 | 512 px |
-| M_BM_SkinGoatBilly | 3.2963 | 2048 px |
-| M_BM_SkinGoatKid | 1.5675 | 1024 px |
-| M_BM_SkinHareBig | 1.1989 | 1024 px |
-| M_BM_SkinHatchling | 0.074 | 512 px |
-| M_BM_SkinLeveret | 0.4806 | 1024 px |
-| M_BM_SkinLizardOld | 0.9447 | 1024 px |
-| M_BM_SkinLizardYoung | 0.2473 | 1024 px |
-| M_BM_SkinMarshBirdOld | 1.525 | 2048 px |
-| M_BM_SkinMarshBirdYoung | 0.7002 | 1024 px |
-| M_BM_SkinMothLarge | 0.147 | 1024 px |
-| M_BM_SkinMothSmall | 0.0404 | 1024 px |
-| M_BM_SkinPackFoal | 3.0648 | 2048 px |
-| M_BM_SkinPackOx | 5.0633 | 2048 px |
-| M_BM_SkinRiverFishOld | 0.639 | 2048 px |
-| M_BM_SkinRiverFishYoung | 0.1186 | 1024 px |
-| M_BM_SkinShoalFish | 0.1445 | 1024 px |
-| M_BM_SkinShoreChick | 0.1429 | 1024 px |
-| M_BM_SkinShorebirdRoost | 0.4324 | 1024 px |
-| M_BM_SkinSongbirdSinging | 0.2291 | 1024 px |
-| M_BM_SnailShell | 0.04 | 1024 px |
-| M_BM_WillowRod | 0.25 | 512 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_Anemone | 0.1 | 1024 px |  |
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BarkPlated | 1.0 | 1024 px |  |
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_ClamShell | 0.1 | 1024 px |  |
+| M_BM_ClothStriped | 1.0 | 1024 px |  |
+| M_BM_DragonflyWing | 0.06 | 1024 px |  |
+| M_BM_EarthPacked | 2.0 | 2048 px |  |
+| M_BM_EggShell | 0.03 | 512 px |  |
+| M_BM_Eyes | 0.02 | 512 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_Horn | 0.1 | 512 px |  |
+| M_BM_InsectHusk | 0.04 | 512 px |  |
+| M_BM_KitchenTimber | 1.0 | 1024 px |  |
+| M_BM_LeatherTan | 0.5 | 1024 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_RushCord | 0.25 | 512 px |  |
+| M_BM_SailCanvas | 1.0 | 1024 px |  |
+| M_BM_SkinButterflyFresh | 0.0709 | 1024 px |  |
+| M_BM_SkinButterflyLarge | 0.1506 | 1024 px |  |
+| M_BM_SkinCrabOld | 1.4855 | 2048 px |  |
+| M_BM_SkinCrabYoung | 0.1595 | 1024 px |  |
+| M_BM_SkinDragonflyLarge | 0.1105 | 1024 px |  |
+| M_BM_SkinDragonflyYoung | 0.0569 | 1024 px |  |
+| M_BM_SkinDrakeStanding | 1.1194 | 2048 px |  |
+| M_BM_SkinDuckling | 0.2368 | 1024 px |  |
+| M_BM_SkinFledgling | 0.1877 | 1024 px |  |
+| M_BM_SkinFoxCub | 1.1245 | 1024 px |  |
+| M_BM_SkinFoxOld | 1.9939 | 2048 px |  |
+| M_BM_SkinFry | 0.0327 | 512 px |  |
+| M_BM_SkinGoatBilly | 3.2963 | 2048 px |  |
+| M_BM_SkinGoatKid | 1.5675 | 1024 px |  |
+| M_BM_SkinHareBig | 1.1989 | 1024 px |  |
+| M_BM_SkinHatchling | 0.074 | 512 px |  |
+| M_BM_SkinLeveret | 0.4806 | 1024 px |  |
+| M_BM_SkinLizardOld | 0.9447 | 1024 px |  |
+| M_BM_SkinLizardYoung | 0.2473 | 1024 px |  |
+| M_BM_SkinMarshBirdOld | 1.525 | 2048 px |  |
+| M_BM_SkinMarshBirdYoung | 0.7002 | 1024 px |  |
+| M_BM_SkinMothLarge | 0.147 | 1024 px |  |
+| M_BM_SkinMothSmall | 0.0404 | 1024 px |  |
+| M_BM_SkinPackFoal | 3.0648 | 2048 px |  |
+| M_BM_SkinPackOx | 5.0633 | 2048 px |  |
+| M_BM_SkinRiverFishOld | 0.639 | 2048 px |  |
+| M_BM_SkinRiverFishYoung | 0.1186 | 1024 px |  |
+| M_BM_SkinShoalFish | 0.1445 | 1024 px |  |
+| M_BM_SkinShoreChick | 0.1429 | 1024 px |  |
+| M_BM_SkinShorebirdRoost | 0.4324 | 1024 px |  |
+| M_BM_SkinSongbirdSinging | 0.2291 | 1024 px |  |
+| M_BM_SnailShell | 0.04 | 1024 px |  |
+| M_BM_WillowRod | 0.25 | 512 px |  |
 
 ## What was checked
 
-Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 18 passed clean, 32 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
+Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 25 passed clean, 25 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
 
 Warnings:
 
 * ORRA-0921_ShorebirdChick: texel_density: M_BM_SkinShoreChick: 0.288x the density its 0.1429 m tile implies
-* ORRA-0921_ShorebirdChick: normals: 0 zero-length/non-finite, 8.91% of corners oppose their face
-* ORRA-0922_MarshBird_Young: normals: 0 zero-length/non-finite, 10.46% of corners oppose their face
-* ORRA-0923_Duckling: texel_density: M_BM_SkinDuckling: 0.293x the density its 0.2368 m tile implies
-* ORRA-0923_Duckling: normals: 0 zero-length/non-finite, 8.92% of corners oppose their face
-* ORRA-0924_Fledgling: normals: 0 zero-length/non-finite, 6.16% of corners oppose their face
+* ORRA-0923_Duckling: texel_density: M_BM_SkinDuckling: 0.292x the density its 0.2368 m tile implies
 * ORRA-0925_Moth_RoofWinged: texel_density: M_BM_Eyes: 4.59x the density its 0.02 m tile implies
-* ORRA-0925_Moth_RoofWinged: normals: 0 zero-length/non-finite, 3.05% of corners oppose their face
 * ORRA-0926_Butterfly_FreshFromChrysalis: texel_density: M_BM_Eyes: 3.3x the density its 0.02 m tile implies
-* ORRA-0926_Butterfly_FreshFromChrysalis: normals: 0 zero-length/non-finite, 2.01% of corners oppose their face
 * ORRA-0927_Dragonfly_FreshOnReed: texel_density: M_BM_DragonflyWing: 2.41x the density its 0.06 m tile implies; M_BM_Eyes: 2.01x the density its 0.02 m tile implies
 * ORRA-0928_CoastalCrab_Young: texel_density: M_BM_Eyes: 3.16x the density its 0.02 m tile implies
 * ORRA-0931_SnailShells_Tiny: texel_density: M_BM_SnailShell: 3.79x the density its 0.04 m tile implies
 * ORRA-0933_Leveret: texel_density: M_BM_SkinLeveret: 0.29x the density its 0.4806 m tile implies
-* ORRA-0933_Leveret: normals: 0 zero-length/non-finite, 10.06% of corners oppose their face (declared: undersides of the hair locks use the normal of the coat)
 * ORRA-0934_FoxCub_Sitting: texel_density: M_BM_SkinFoxCub: 0.289x the density its 1.1245 m tile implies
-* ORRA-0934_FoxCub_Sitting: normals: 0 zero-length/non-finite, 10.18% of corners oppose their face (declared: undersides of the hair locks use the normal of the coat)
 * ORRA-0935_GoatKid: texel_density: M_BM_Eyes: 0.395x the density its 0.02 m tile implies
-* ORRA-0935_GoatKid: normals: 0 zero-length/non-finite, 10.63% of corners oppose their face (declared: undersides of the hair locks use the normal of the coat)
 * ORRA-0936_PackAnimal_Foal: texel_density: M_BM_SkinPackFoal: 0.287x the density its 3.0648 m tile implies; M_BM_Eyes: 0.274x the density its 0.02 m tile implies
-* ORRA-0936_PackAnimal_Foal: normals: 0 zero-length/non-finite, 19.88% of corners oppose their face (declared: undersides of the hair locks use the normal of the coat)
 * ORRA-0937_Anemones_Young: texel_density: M_BM_Anemone: 6.38x the density its 0.1 m tile implies
 * ORRA-0938_Clams_Small: texel_density: M_BM_ClamShell: 2.68x the density its 0.1 m tile implies
-* ORRA-1421_Shorebird_Asleep: normals: 0 zero-length/non-finite, 1.10% of corners oppose their face
-* ORRA-1422_MarshBird_Stalking: normals: 0 zero-length/non-finite, 3.09% of corners oppose their face
-* ORRA-1425_Moth_EyeSpots: normals: 0 zero-length/non-finite, 6.18% of corners oppose their face
-* ORRA-1426_TwilightButterfly_Basking: normals: 0 zero-length/non-finite, 3.03% of corners oppose their face
 * ORRA-1429_RiverFish_Old: texel_density: M_BM_Eyes: 0.396x the density its 0.02 m tile implies
 * ORRA-1431_SnailShells_Large: texel_density: M_BM_SnailShell: 0.325x the density its 0.04 m tile implies
 * ORRA-1432_Lizard_Basking: degenerate_triangles: 1 of 40132 triangles have (near) zero area
 * ORRA-1433_Hare_Standing: texel_density: M_BM_SkinHareBig: 0.299x the density its 1.1989 m tile implies; M_BM_Eyes: 0.423x the density its 0.02 m tile implies
-* ORRA-1433_Hare_Standing: normals: 0 zero-length/non-finite, 11.02% of corners oppose their face (declared: undersides of the hair locks use the normal of the coat)
 * ORRA-1434_Fox_Resting: texel_density: M_BM_SkinFoxOld: 0.276x the density its 1.9939 m tile implies
-* ORRA-1434_Fox_Resting: normals: 0 zero-length/non-finite, 12.30% of corners oppose their face (declared: undersides of the hair locks use the normal of the coat)
 * ORRA-1435_Goat_Billy: texel_density: M_BM_SkinGoatBilly: 0.271x the density its 3.2963 m tile implies; M_BM_Eyes: 0.278x the density its 0.02 m tile implies
-* ORRA-1435_Goat_Billy: normals: 0 zero-length/non-finite, 21.20% of corners oppose their face (declared: undersides of the hair locks use the normal of the coat)
 * ORRA-1436_PackAnimal_Large: texel_density: M_BM_SkinPackOx: 0.275x the density its 5.0633 m tile implies; M_BM_Eyes: 0.189x the density its 0.02 m tile implies
-* ORRA-1436_PackAnimal_Large: normals: 0 zero-length/non-finite, 19.26% of corners oppose their face (declared: undersides of the hair locks use the normal of the coat)
 * ORRA-1438_Clam_LargeOld: texel_density: M_BM_ClamShell: 0.348x the density its 0.1 m tile implies
 * ORRA-1439_StickNest_Large: texel_density: M_BM_EggShell: 0.272x the density its 0.03 m tile implies
-* ORRA-0924_Fledgling_NoTwig: normals: 0 zero-length/non-finite, 6.18% of corners oppose their face
 * ORRA-0926_Butterfly_Fresh_NoTwig: texel_density: M_BM_Eyes: 3.3x the density its 0.02 m tile implies
-* ORRA-0926_Butterfly_Fresh_NoTwig: normals: 0 zero-length/non-finite, 2.02% of corners oppose their face
 * ORRA-1438_Clam_LargeHalf: texel_density: M_BM_ClamShell: 0.346x the density its 0.1 m tile implies
 * ORRA-1436_PackAnimal_Large_Saddle: pivot: origin is 0.731 m outside the bounds
 * ORRA-1436_PackAnimal_Large_Saddle: texel_density: M_BM_RopeFibre: 2.1x the density its 0.125 m tile implies
@@ -276,7 +258,7 @@ Warnings:
 ## Materials to set up by hand
 * **Dragonfly wings** (`M_BM_DragonflyWing`) are partly transparent: Masked with dithering or Translucent, two-sided. Nanite does not take translucent slots.
 * **Leaves, grass and reed** are masked cards, two-sided foliage, the same atlas as in the flora batches.
-* **Fur and feather cards** use the skin material of the animal itself: opaque, two-sided.
+* **Fur and feather spikes** use the skin material of the animal itself: opaque, one-sided, no masked cards.
 
 ## What goes together
 | Place | Pieces |
@@ -301,7 +283,7 @@ Warnings:
 ## Tests
 * **Re-import:** all 50 FBX files were loaded into an empty Blender scene; names, scale, materials, collision hulls and pivots were compared with the manifest (`validation/`).
 * **Orientation and faces:** every mesh was checked for surfaces that are turned inside out or missing from behind. For this batch the check was made finer, so that it also sees animals of a few centimetres.
-* **Fur:** the FBX check warns about "normals against the winding" on the eight animals with hair locks. This is on purpose: the undersides of the locks are lit like the coat around them, so the fur looks soft and not like small dark spikes. The manifest names these meshes (`custom_normals`). Import the normals; do not recalculate them.
+* **Fur:** every lock has normals of its own, turned towards the viewer (corrected on 27 December: before, the undersides pointed away and beards and manes were black). Import the normals; do not recalculate them.
 
 ## Known weak points
 * Nothing here has been seen in Unreal.

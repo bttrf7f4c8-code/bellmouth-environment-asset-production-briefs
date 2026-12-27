@@ -14,7 +14,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0346_SchoolBell | WARN | 6672 | 3 | 0.85 x 0.54 x 1.60 | WARN `texel_density`: M_BM_RopeFibre: 2.86x the density its 0.125 m tile implies |
 | ORRA-0347_SchoolCoatRack | PASS | 37210 | 3 | 1.70 x 0.38 x 1.49 |  |
 | ORRA-0348_InkpotQuill | PASS | 4292 | 1 | 0.36 x 0.18 x 0.28 |  |
-| ORRA-0349_StudyGlobe | PASS | 6660 | 2 | 0.51 x 0.51 x 0.55 |  |
+| ORRA-0349_StudyGlobe | PASS | 6420 | 2 | 0.51 x 0.51 x 0.55 |  |
 | ORRA-0350_PupilSlate | WARN | 2160 | 1 | 0.33 x 0.29 x 0.21 | WARN `uv_area`: 18 of 2160 triangles (0.83%) have no UV area<br>WARN `texel_density`: M_BM_SchoolSlate: 2.6x the density its 1.6 m tile implies; M_BM_RopeFibre: 5.76x the density its 0.125 m tile implies |
 | ORRA-0351_ClinicCounter | PASS | 29686 | 4 | 2.12 x 0.68 x 1.63 |  |
 | ORRA-0352_ExaminationCot | PASS | 44256 | 4 | 1.99 x 1.04 x 1.01 |  |

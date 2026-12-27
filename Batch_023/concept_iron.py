@@ -46,12 +46,12 @@ def spandrel(b, p, d, R, seed, w=.045, mat=GIRON, drop=None):
     """Arched bracket in the corner between a post and a beam, with a ring in the angle. p = inner corner, d = horizontal direction away from the post, R = reach, drop = height."""
     d = unit(d); up = V3(0, 0, 1); side = np.cross(up, d); H = drop or R; a = np.linspace(0, math.pi / 2, 13); arc = lambda q: p + d * R * (1 - math.cos(q)) - up * H * (1 - math.sin(q))
     P = np.array([arc(q) for q in a]); sweep(b, P, w, .018, side, mat, seed, .5); sweep(b, P, .010, .046, side, mat, seed + 1, .5); m = min(R, H); c = p + (d - up) * .148 * m; ring(b, c, .137 * m, .0085, side, mat, seed, n=22, seg=6); u = unit(d - up); rod(b, c + u * .137 * m, arc(math.pi / 4), .0085, mat, seed, 6)
-def ball_rail(b, p0, p1, seed, z=(.55, 1.05), post=1.5, r=.026, rp=.030, mat=GIRON, foot=True, ends=(True, True)):
+def ball_rail(b, p0, p1, seed, z=(.55, 1.05), post=1.5, r=.026, rp=.030, mat=GIRON, foot=True, ends=(True, True), cap=False):
     """Pipe railing with ball joints and flanged feet between two points on the floor."""
     p0, p1 = V3(*p0), V3(*p1); L_ = np.linalg.norm(p1 - p0); d = (p1 - p0) / L_; n = max(1, int(round(L_ / post))); up = V3(0, 0, 1); X = [k for k in range(n + 1) if (k or ends[0]) and (k < n or ends[1])]
     for q in z: rod(b, p0 + up * q, p1 + up * q, r, mat, seed + int(q * 100), 12, grime=.35)
     for k in X:
-        c = p0 + d * L_ * k / n; lathe(b, [(rp * .0, 0), (rp * 2.4, 0), (rp * 2.4, .014), (rp * 1.5, .022), (rp * 1.35, .06), (rp, .075), (rp * .94, z[-1])], c, n=14, mat=mat, seed=seed + k, grime=.5)
+        c = p0 + d * L_ * k / n; lathe(b, [(rp * .0, 0), (rp * 2.4, 0), (rp * 2.4, .014), (rp * 1.5, .022), (rp * 1.35, .06), (rp, .075), (rp * .94, z[-1])] + [(0, z[-1])] * cap, c, n=14, mat=mat, seed=seed + k, grime=.5)
         for q in z: lathe(b, [(0, -r * 1.75), (r * 1.0, -r * 1.55), (r * 1.6, -r * .8), (r * 1.78, 0), (r * 1.6, r * .8), (r * 1.0, r * 1.55), (0, r * 1.75)], c + up * q, n=14, mat=mat, seed=seed + k, grime=.35); [lathe(b, [(r * 1.0, 0), (r * 1.28, .002), (r * 1.28, .016), (r * 1.0, .018)], c + up * q + d * s * r * 1.62, d * s, n=12, mat=mat, seed=k) for s in (-1, 1) if (k or s > 0) and (k < n or s < 0)]
         if foot: [bolt(b, c + (*(rot("z", a)[:2, :2] @ d[:2] * rp * 1.95), .014), (0, 0, 1), .007, seed, mat) for a in (.785, 2.356, 3.927, 5.498)]
 def hand_wheel(b, c, R, axis, seed, r=.014, n=5, mat=IRON, hub=.03):

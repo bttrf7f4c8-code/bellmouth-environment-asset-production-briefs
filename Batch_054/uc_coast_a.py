@@ -39,7 +39,7 @@ def quay_lever(seed):
 # ---------------------------------------------------------------- 2243 well behind a wattle screen
 def dune_well(seed):
     ctx = Ctx(seed); b = ctx.b; r = np.random.default_rng(seed); prof = lambda z: .82 - .10 * z; drum_wall(b, 0, 2 * math.pi, (-.10, prof), [.28, .24, .22], .60, seed, .30, .55, moss=.25); n = 9; e = np.arange(n + 1) * 2 * math.pi / n + .2
-    [ring_stone(b, p + .004, q - .004, .84, .82, .56, .64, .76, key_seed(seed, "c", p), ch=.03, amp=.008, moss=.2, na=4) for p, q in zip(e[:-1], e[1:])]; lathe(b, [(.60, .64), (.60, -.1)], (0, 0, 0), UP, 36, LIME, 2, grime=.9); disc_water(b, (0, 0), .60, .12)
+    [ring_stone(b, p + .004, q - .004, .84, .82, .56, .64, .76, key_seed(seed, "c", p), ch=.03, amp=.008, moss=.2, na=4, inner=True) for p, q in zip(e[:-1], e[1:])]; lathe(b, [(.60, .64), (.60, -.1)], (0, 0, 0), UP, 36, LIME, 2, grime=.9); disc_water(b, (0, 0), .60, .12)
     for i, w in enumerate(np.linspace(-.52, .52, 7)):                                     # lid: planks with a hole half covered by the iron flap
         h = math.sqrt(.70 ** 2 - w ** 2); tb(b, FL, w - .083, w + .083, -h if abs(w) > .30 else -.16, h, .762, .800, BLEACH, key_seed(seed, "l", i), "v", checks=2, moss=.1)
     for y in (.24, .52): tb(b, FL, -math.sqrt(.70 ** 2 - y ** 2) + .03, math.sqrt(.70 ** 2 - y ** 2) - .03, y - .04, y + .04, .801, .835, BLEACH, key_seed(seed, "b", y), checks=1)

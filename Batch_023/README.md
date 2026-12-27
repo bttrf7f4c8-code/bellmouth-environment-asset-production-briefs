@@ -107,7 +107,7 @@ Water in the basins at z = -0.45, basin floor at -1.37; both belong to the level
 | ORRA-1260_PumpHall_ArchedBay | primary | 4 x 13.22 x 9.06 | 4 x 0 x 0 | 44,262 | 14 | centre line of the hall at the rib that starts the bay, z = 0 on the floor |
 | ORRA-1260_PumpHall_EntranceGable | companion | 1.95 x 13.13 x 8.67 | one-off | 59,960 | 9 | centre line of the hall at the first rib, z = 0 on the floor; outside is -X |
 | ORRA-1260_PumpHall_EndWall | companion | 1.37 x 13.13 x 8.54 | one-off | 61,432 | 2 | centre line of the hall at the end of the last bay, z = 0 on the floor; outside is +X |
-| ORRA-1260_PumpHall_WalkBay | companion | 4 x 2.31 x 2.66 | 4 x 0 x 0 | 19,272 | 5 | centre line of the walk at the start of the bay, z = 0 on the grating |
+| ORRA-1260_PumpHall_WalkBay | companion | 4 x 2.31 x 2.66 | 4 x 0 x 0 | 19,338 | 5 | centre line of the walk at the start of the bay, z = 0 on the grating |
 | ORRA-1260_PumpHall_WeirBay | companion | 4 x 2.89 x 3.05 | 4 x 0 x 0 | 15,667 | 7 | basin edge at the start of the bay (y = 0, basin towards -Y), z = 0 at the height of the grating walk |
 | ORRA-1260_PumpHall_PumpSet | companion | 1.81 x 1.01 x 2.64 | one-off | 8,060 | 5 | centre of the plinth, z = 0 on the platform, dials towards -Y |
 | ORRA-1260_PumpHall_MainInlet | companion | 1.57 x 1.7 x 1.62 | one-off | 10,662 | 5 | centre of the foot flange on the platform, back of the stone frame at y = +0.975 |

@@ -114,6 +114,7 @@ def ret_wall(ctx, f, fr, L, P, gz, pm, w, info):
     back = lambda l: (O + R @ np.array([l, 0, -t]), R @ np.diag([-1, 1, -1.])); us = np.linspace(0, Lw, n + 1); zs = np.linspace(za, zb, n) if n > 1 else [za]
     for i in range(n):
         a, c, z = us[i], us[i + 1], float(zs[i]); surf(ctx, q, a, c, lo, z - .115, [], RUBBLE, .016, .3, wf, ends=False); surf(ctx, back(Lw), Lw - c, Lw - a, lo, z - .115, [], RUBBLE, .016, .3, wf, ends=False); m = max(1, int(round((c - a) / .72))); ea, ec = (.05 if i == 0 or zs[i - 1] < z - .01 else 0), (.05 if i == n - 1 or zs[i + 1] < z - .01 else 0)
+        if f.get("flush"): ea, ec = (0 if i == 0 else ea), (0 if i == n - 1 else ec)                                # rows of houses: the coping stops at the plot line
         for k in range(m): bx(b, q, a + (c - a) * k / m + .003 - (ea if k == 0 else 0), a + (c - a) * (k + 1) / m - .003 + (ec if k == m - 1 else 0), z - .12, z, -t - .05, .05, LIME, ctx.sd("cp"), moss=.25, **HW)
         ctx.hull(q, a, c, lo, z, -t, 0)
         for e, zn, s in ((a, zs[i - 1] if i else lo, 1), (c, zs[i + 1] if i < n - 1 else lo, -1)):          # dressed end where a section stands higher than its neighbour

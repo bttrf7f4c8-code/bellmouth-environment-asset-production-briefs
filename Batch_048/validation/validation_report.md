@@ -52,7 +52,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2110_StepChannel_Cascade | PASS | 11573 | 3 | 2.00 x 0.61 x 0.54 |  |
 | ORRA-2111_CrossGrate_FullWidth | PASS | 17292 | 1 | 0.60 x 4.00 x 0.46 |  |
 | ORRA-2112_Culvert_DropInlet | WARN | 47956 | 10 | 3.18 x 3.78 x 2.29 | WARN `texel_density`: M_BM_BarkFissured: 3.04x the density its 1.0 m tile implies |
-| ORRA-2113_RakeWall_SteppedCoping | WARN | 10685 | 3 | 2.05 x 0.58 x 1.41 | WARN `texel_density`: M_BM_BarkFissured: 3.72x the density its 1.0 m tile implies |
+| ORRA-2113_RakeWall_SteppedCoping | WARN | 10876 | 3 | 2.05 x 0.58 x 1.41 | WARN `texel_density`: M_BM_BarkFissured: 3.72x the density its 1.0 m tile implies |
 | ORRA-2113_RakeWall_EndPillar | PASS | 8856 | 2 | 0.75 x 0.75 x 2.14 |  |
 | ORRA-2114_TerraceWall_ThreeBeds | PASS | 60276 | 15 | 4.00 x 2.67 x 3.49 |  |
 | ORRA-2115_TrestleRamp_Cleated | PASS | 17916 | 3 | 3.00 x 2.60 x 1.74 |  |

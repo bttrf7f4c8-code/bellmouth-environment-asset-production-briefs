@@ -68,7 +68,7 @@ for `1264`, `1267` and `1263` one to three lights are enough. Flames do not flic
 | ORRA-0763_PorchLantern_PulleyBracket | primary | 0.19 x 0.55 x 1.1 | one-off | 5,084 | 1 | on the wall face (y = 0), street side to -Y, in the middle of the wall plate; fix it at 2.6 m |
 | ORRA-0764_PassagePendant_BellGlass | primary | 0.33 x 0.33 x 0.51 | one-off | 4,108 | 1 | on the ceiling; the lamp hangs down |
 | ORRA-0765_NightLamp_FingerLoop | primary | 0.16 x 0.12 x 0.18 | one-off | 6,464 | 1 | centre of the base |
-| ORRA-0766_CornerSconce_CopperLeaves | primary | 0.18 x 0.16 x 0.47 | one-off | 2,020 | 1 | in the inner corner of two walls (x = 0 and y = 0), room towards +X and -Y; fix it at 1.6 to 1.8 m |
+| ORRA-0766_CornerSconce_CopperLeaves | primary | 0.16 x 0.16 x 0.47 | one-off | 2,020 | 1 | in the inner corner of two walls (x = 0 and y = 0), room towards +X and -Y; fix it at 1.6 to 1.8 m |
 | ORRA-0767_WindowJar_WireHanger | primary | 0.1 x 0.1 x 0.41 | one-off | 4,092 | 1 | hook on the head of the window or door frame; the jar hangs down |
 | ORRA-0768_WallBench_FoldDown | primary | 1.12 x 0.39 x 0.84 | one-off | 3,348 | 2 | on the ground at the wall face, middle |
 | ORRA-0769_CornerSeat_QuarterStone | primary | 0.76 x 0.8 x 0.5 | one-off | 3,506 | 4 | in the inner corner of two walls (x = 0 and y = 0), at ground level; the seat opens to +X and -Y |
@@ -153,38 +153,40 @@ for `1264`, `1267` and `1263` one to three lights are enough. Flames do not flic
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_AwningStriped | 1.0 | 1024 px |
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_CandleWax | 0.25 | 256 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_ClothStriped | 1.0 | 1024 px |
-| M_BM_CopperBrowned | 1.0 | 1024 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_GlazedCeramic | 0.5 | 1024 px |
-| M_BM_GlazedCream | 0.5 | 1024 px |
-| M_BM_HarborCopperPatina | 1.0 | 1024 px |
-| M_BM_IronPaintGreen | 1.0 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_KitchenTimber | 1.0 | 1024 px |
-| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_LinenClay | 1.0 | 1024 px |
-| M_BM_NoticePaper | 0.6 | 1024 px |
-| M_BM_PaintHullGreen | 1.0 | 1024 px |
-| M_BM_PaintSlateBlue | 1.0 | 1024 px |
-| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_PineRaw | 1.0 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_SailCanvas | 1.0 | 1024 px |
-| M_BM_SoilTilled | 1.0 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_WillowRod | 0.25 | 512 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_AwningStriped | 1.0 | 1024 px |  |
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_CandleWax | 0.25 | 256 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_ClothStriped | 1.0 | 1024 px |  |
+| M_BM_CopperBrowned | 1.0 | 1024 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_GlazedCeramic | 0.5 | 1024 px |  |
+| M_BM_GlazedCream | 0.5 | 1024 px |  |
+| M_BM_HarborCopperPatina | 1.0 | 1024 px |  |
+| M_BM_IronPaintGreen | 1.0 | 1024 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_KitchenTimber | 1.0 | 1024 px |  |
+| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_LinenClay | 1.0 | 1024 px |  |
+| M_BM_NoticePaper | 0.6 | 1024 px |  |
+| M_BM_PaintHullGreen | 1.0 | 1024 px |  |
+| M_BM_PaintSlateBlue | 1.0 | 1024 px |  |
+| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_PineRaw | 1.0 | 1024 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_SailCanvas | 1.0 | 1024 px |  |
+| M_BM_SoilTilled | 1.0 | 1024 px |  |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_WillowRod | 0.25 | 512 px |  |
 
 ## What was checked
 

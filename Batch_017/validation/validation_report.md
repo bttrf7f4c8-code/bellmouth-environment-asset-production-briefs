@@ -1,27 +1,27 @@
 # Validation: Batch_017
 
-53 assets re-imported in Blender 5.2.6 LTS: **42 pass, 11 pass with warnings, 0 fail**. Batch-level checks: PASS.
+53 assets re-imported in Blender 5.2.6 LTS: **43 pass, 10 pass with warnings, 0 fail**. Batch-level checks: PASS.
 
 This covers the files only. Nothing here was tested in Unreal.
 
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0421_Shorebird | PASS | 32924 | 1 | 0.25 x 0.09 x 0.12 |  |
-| ORRA-0422_MarshBird | WARN | 27474 | 1 | 0.62 x 0.17 x 0.87 | WARN `normals`: 0 zero-length/non-finite, 2.29% of corners oppose their face |
+| ORRA-0422_MarshBird | PASS | 27474 | 1 | 0.62 x 0.17 x 0.87 |  |
 | ORRA-0423_RiverDuck | PASS | 33652 | 1 | 0.49 x 0.20 x 0.27 |  |
 | ORRA-0424_Songbird | PASS | 19848 | 1 | 0.12 x 0.30 x 0.12 |  |
-| ORRA-0425_Moth | WARN | 13674 | 1 | 0.06 x 0.09 x 0.02 | WARN `texel_density`: M_BM_Eyes: 2.95x the density its 0.02 m tile implies<br>WARN `normals`: 0 zero-length/non-finite, 3.73% of corners oppose their face |
-| ORRA-0426_TwilightButterfly | WARN | 11860 | 1 | 0.08 x 0.12 x 0.06 | WARN `texel_density`: M_BM_Eyes: 2.44x the density its 0.02 m tile implies<br>WARN `normals`: 0 zero-length/non-finite, 2.19% of corners oppose their face |
+| ORRA-0425_Moth | WARN | 13674 | 1 | 0.06 x 0.09 x 0.02 | WARN `texel_density`: M_BM_Eyes: 2.95x the density its 0.02 m tile implies |
+| ORRA-0426_TwilightButterfly | WARN | 11860 | 1 | 0.08 x 0.12 x 0.06 | WARN `texel_density`: M_BM_Eyes: 2.44x the density its 0.02 m tile implies |
 | ORRA-0427_Dragonfly | PASS | 10000 | 1 | 0.25 x 0.09 x 0.03 |  |
 | ORRA-0428_CoastalCrab | WARN | 23792 | 1 | 0.19 x 0.22 x 0.06 | WARN `degenerate_triangles`: 6 of 23792 triangles have (near) zero area |
 | ORRA-0429_RiverFish | PASS | 15796 | 1 | 0.37 x 0.10 x 0.15 |  |
 | ORRA-0430_SmallFishSchool | PASS | 32552 | 1 | 1.14 x 0.64 x 0.31 |  |
 | ORRA-0431_SnailShells | PASS | 20800 | 1 | 0.12 x 0.08 x 0.03 |  |
 | ORRA-0432_Lizard | PASS | 28300 | 1 | 0.38 x 0.14 x 0.05 |  |
-| ORRA-0433_Hare | WARN | 44396 | 1 | 0.47 x 0.22 x 0.49 | WARN `texel_density`: M_BM_Eyes: 0.453x the density its 0.02 m tile implies<br>WARN `normals`: 0 zero-length/non-finite, 11.13% of corners oppose their face |
-| ORRA-0434_SmallFox | WARN | 63120 | 1 | 0.99 x 0.23 x 0.54 | WARN `texel_density`: M_BM_SkinFox: 0.292x the density its 1.3293 m tile implies<br>WARN `normals`: 0 zero-length/non-finite, 10.02% of corners oppose their face |
-| ORRA-0435_GrazingGoat | WARN | 97980 | 1 | 1.25 x 0.40 x 0.81 | WARN `texel_density`: M_BM_SkinGoat: 0.277x the density its 1.9427 m tile implies; M_BM_Eyes: 0.334x the density its 0.02 m tile implies<br>WARN `normals`: 0 zero-length/non-finite, 19.11% of corners oppose their face |
-| ORRA-0436_PackAnimal | WARN | 106292 | 1 | 2.18 x 0.64 x 1.57 | WARN `texel_density`: M_BM_SkinPackBeast: 0.282x the density its 3.6696 m tile implies; M_BM_Eyes: 0.214x the density its 0.02 m tile implies<br>WARN `normals`: 0 zero-length/non-finite, 18.06% of corners oppose their face |
+| ORRA-0433_Hare | WARN | 44396 | 1 | 0.47 x 0.22 x 0.49 | WARN `texel_density`: M_BM_Eyes: 0.453x the density its 0.02 m tile implies |
+| ORRA-0434_SmallFox | WARN | 63120 | 1 | 0.99 x 0.23 x 0.54 | WARN `texel_density`: M_BM_SkinFox: 0.292x the density its 1.3293 m tile implies |
+| ORRA-0435_GrazingGoat | WARN | 97980 | 1 | 1.25 x 0.40 x 0.81 | WARN `texel_density`: M_BM_SkinGoat: 0.277x the density its 1.9427 m tile implies; M_BM_Eyes: 0.334x the density its 0.02 m tile implies |
+| ORRA-0436_PackAnimal | WARN | 106292 | 1 | 2.18 x 0.64 x 1.57 | WARN `texel_density`: M_BM_SkinPackBeast: 0.282x the density its 3.6696 m tile implies; M_BM_Eyes: 0.214x the density its 0.02 m tile implies |
 | ORRA-0437_TidepoolAnemone | PASS | 18060 | 1 | 0.20 x 0.17 x 0.07 |  |
 | ORRA-0438_ClamPair | PASS | 3996 | 1 | 0.06 x 0.08 x 0.06 |  |
 | ORRA-0439_BirdNest | PASS | 23786 | 1 | 0.28 x 0.29 x 0.10 |  |
@@ -48,7 +48,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0460_BuriedFoundation | PASS | 50244 | 6 | 6.80 x 5.20 x 1.26 |  |
 | ORRA-0436_PackAnimal_Saddle | WARN | 16448 | 3 | 1.59 x 0.68 x 0.97 | WARN `pivot`: origin is 0.656 m outside the bounds<br>WARN `texel_density`: M_BM_RopeFibre: 2.39x the density its 0.125 m tile implies |
 | ORRA-0424_Songbird_NoTwig | PASS | 19760 | 1 | 0.12 x 0.05 x 0.12 |  |
-| ORRA-0426_TwilightButterfly_Closed | WARN | 11860 | 1 | 0.08 x 0.03 x 0.09 | WARN `texel_density`: M_BM_Eyes: 2.44x the density its 0.02 m tile implies<br>WARN `normals`: 0 zero-length/non-finite, 2.19% of corners oppose their face |
+| ORRA-0426_TwilightButterfly_Closed | WARN | 11860 | 1 | 0.08 x 0.03 x 0.09 | WARN `texel_density`: M_BM_Eyes: 2.44x the density its 0.02 m tile implies |
 | ORRA-0427_Dragonfly_NoReed | PASS | 9616 | 1 | 0.08 x 0.09 x 0.02 |  |
 | ORRA-0430_SmallFish_Single | PASS | 1252 | 1 | 0.08 x 0.01 x 0.03 |  |
 | ORRA-0438_ClamHalf | PASS | 1968 | 1 | 0.04 x 0.08 x 0.02 |  |

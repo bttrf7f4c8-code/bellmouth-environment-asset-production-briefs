@@ -1,7 +1,7 @@
 ## Materials to set up by hand
 * **Dragonfly wings** (`M_BM_DragonflyWing`) are partly transparent: Masked with dithering or Translucent, two-sided. Nanite does not take translucent slots.
 * **Leaves, grass and reed** are masked cards, two-sided foliage, the same atlas as in the flora batches.
-* **Fur and feather cards** use the skin material of the animal itself: opaque, two-sided.
+* **Fur and feather spikes** use the skin material of the animal itself: opaque, one-sided, no masked cards.
 
 ## What goes together
 | Place | Pieces |
@@ -26,7 +26,7 @@
 ## Tests
 * **Re-import:** all 50 FBX files were loaded into an empty Blender scene; names, scale, materials, collision hulls and pivots were compared with the manifest (`validation/`).
 * **Orientation and faces:** every mesh was checked for surfaces that are turned inside out or missing from behind. For this batch the check was made finer, so that it also sees animals of a few centimetres.
-* **Fur:** the FBX check warns about "normals against the winding" on the eight animals with hair locks. This is on purpose: the undersides of the locks are lit like the coat around them, so the fur looks soft and not like small dark spikes. The manifest names these meshes (`custom_normals`). Import the normals; do not recalculate them.
+* **Fur:** every lock has normals of its own, turned towards the viewer (corrected on 27 December: before, the undersides pointed away and beards and manes were black). Import the normals; do not recalculate them.
 
 ## Known weak points
 * Nothing here has been seen in Unreal.

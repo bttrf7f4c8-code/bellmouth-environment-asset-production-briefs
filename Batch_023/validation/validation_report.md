@@ -54,7 +54,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1260_PumpHall_ArchedBay | PASS | 44262 | 14 | 4.00 x 13.22 x 9.06 |  |
 | ORRA-1260_PumpHall_EntranceGable | PASS | 59960 | 9 | 1.95 x 13.13 x 8.67 |  |
 | ORRA-1260_PumpHall_EndWall | PASS | 61432 | 2 | 1.37 x 13.13 x 8.54 |  |
-| ORRA-1260_PumpHall_WalkBay | PASS | 19272 | 5 | 4.00 x 2.31 x 2.66 |  |
+| ORRA-1260_PumpHall_WalkBay | PASS | 19338 | 5 | 4.00 x 2.31 x 2.66 |  |
 | ORRA-1260_PumpHall_WeirBay | PASS | 15667 | 7 | 4.00 x 2.89 x 3.05 |  |
 | ORRA-1260_PumpHall_PumpSet | PASS | 8060 | 5 | 1.81 x 1.01 x 2.64 |  |
 | ORRA-1260_PumpHall_MainInlet | PASS | 10662 | 5 | 1.57 x 1.70 x 1.62 |  |

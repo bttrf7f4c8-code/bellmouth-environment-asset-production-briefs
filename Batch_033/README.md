@@ -79,7 +79,7 @@ the notes give its size.
 | ORRA-0657_TimberEdge_WaterSurface | companion | 4 x 0.99 x 0 | 4 x 0 x 0 | 3,952 | 0 | same origin as ORRA-0657_TimberEdge_Wattle |
 | ORRA-0658_RillCascade_TwoDrops | primary | 4 x 1.56 x 2 | 4 x 0 x -2 | 7,426 | 0 | rill inlet on the centre line, z = 0 at bank grade (same origin as ORRA-0658_RillCascade_Rock) |
 | ORRA-0658_RillCascade_Rock | companion | 4 x 2.71 x 3.1 | 4 x 0 x -2 | 70,394 | 12 | rill inlet on the centre line, z = 0 at bank grade (same origin as the spill) |
-| ORRA-0659_MillLaunder_Trestle | primary | 4 x 1.88 x 2.47 | 4 x 0 x 0 | 48,608 | 11 | start of the run on the centre line, z = 0 at the ground under the trestles; flow is +X |
+| ORRA-0659_MillLaunder_Trestle | primary | 4 x 1.88 x 2.47 | 4 x 0 x 0 | 49,044 | 11 | start of the run on the centre line, z = 0 at the ground under the trestles; flow is +X |
 | ORRA-0659_MillLaunder_WaterSurface | companion | 4 x 0.51 x 0.01 | 4 x 0 x 0 | 1,920 | 0 | same origin as ORRA-0659_MillLaunder_Trestle |
 | ORRA-0659_MillLaunder_GateSpout | companion | 1.78 x 1.88 x 3.39 | one-off | 28,644 | 10 | joint to the launder on the centre line, z = 0 at the ground; flow is +X |
 | ORRA-0659_MillLaunder_SpoutWater | companion | 2.12 x 0.6 x 0.89 | one-off | 600 | 0 | same origin as ORRA-0659_MillLaunder_GateSpout |
@@ -212,207 +212,129 @@ the notes give its size.
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BasaltSett | 1.0 | 1024 px |
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_CoastalShingle | 2.0 | 2048 px |
-| M_BM_EarthPacked | 2.0 | 2048 px |
-| M_BM_FoamEdge | 4.0 | 2048 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_GrassSoil | 2.0 | 2048 px |
-| M_BM_IronPaintGreen | 1.0 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_Moss | 1.0 | 1024 px |
-| M_BM_PuddleFilm | 1.0 | 1024 px |
-| M_BM_ReedBlade | 0.5 | 512 px |
-| M_BM_RiverPebbles | 2.0 | 2048 px |
-| M_BM_RiverStone | 1.0 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_ShoreRock | 2.0 | 2048 px |
-| M_BM_SiltDark | 1.0 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_WaterSurface | 1.0 | 1024 px |
-| M_BM_WaterfallSheet | 2.0 | 1024 px |
-| M_BM_WetSand | 2.0 | 2048 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BasaltSett | 1.0 | 1024 px |  |
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_CoastalShingle | 2.0 | 2048 px |  |
+| M_BM_EarthPacked | 2.0 | 2048 px |  |
+| M_BM_FoamEdge | 4.0 | 2048 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_GrassSoil | 2.0 | 2048 px |  |
+| M_BM_IronPaintGreen | 1.0 | 1024 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_Moss | 1.0 | 1024 px |  |
+| M_BM_PuddleFilm | 1.0 | 1024 px |  |
+| M_BM_ReedBlade | 0.5 | 512 px |  |
+| M_BM_RiverPebbles | 2.0 | 2048 px |  |
+| M_BM_RiverStone | 1.0 | 1024 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_ShoreRock | 2.0 | 2048 px |  |
+| M_BM_SiltDark | 1.0 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_WaterSurface | 1.0 | 1024 px |  |
+| M_BM_WaterfallSheet | 2.0 | 1024 px |  |
+| M_BM_WetSand | 2.0 | 2048 px |  |
 
 ## What was checked
 
-Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 0 passed clean, 81 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
+Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 23 passed clean, 58 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
 
 Warnings:
 
-* ORRA-0641_Rill_TurfBanks: preview_present: missing: previews/ORRA-0641_Rill_TurfBanks.png
-* ORRA-0641_Rill_WaterSurface: preview_present: missing: previews/ORRA-0641_Rill_TurfBanks.png
 * ORRA-0641_Rill_WaterSurface: pivot: origin is 0.136 m outside the bounds
 * ORRA-0641_Rill_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0642_RillBend_S: preview_present: missing: previews/ORRA-0642_RillBend_S.png
-* ORRA-0642_RillBend_WaterSurface: preview_present: missing: previews/ORRA-0642_RillBend_S.png
 * ORRA-0642_RillBend_WaterSurface: pivot: origin is 0.137 m outside the bounds
 * ORRA-0642_RillBend_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0643_SideDrain_CoverSlabs: preview_present: missing: previews/ORRA-0643_SideDrain_CoverSlabs.png
 * ORRA-0643_SideDrain_CoverSlabs: degenerate_triangles: 3 of 56254 triangles have (near) zero area
-* ORRA-0643_SideDrain_WaterSurface: preview_present: missing: previews/ORRA-0643_SideDrain_CoverSlabs.png
 * ORRA-0643_SideDrain_WaterSurface: pivot: origin is 0.429 m outside the bounds
 * ORRA-0643_SideDrain_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0644_CourtPond_SunkOctagon: preview_present: missing: previews/ORRA-0644_CourtPond_SunkOctagon.png
 * ORRA-0644_CourtPond_SunkOctagon: degenerate_triangles: 98 of 25300 triangles have (near) zero area
-* ORRA-0644_CourtPond_WaterSurface: preview_present: missing: previews/ORRA-0644_CourtPond_SunkOctagon.png
 * ORRA-0644_CourtPond_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0645_StepWell_PoolSurface: preview_present: missing: previews/ORRA-0645_StepWell_PoolSurface.png
 * ORRA-0645_StepWell_PoolSurface: pivot: origin is 0.916 m outside the bounds
 * ORRA-0645_StepWell_PoolSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0645_StepWell_Court: preview_present: missing: previews/ORRA-0645_StepWell_PoolSurface.png
 * ORRA-0645_StepWell_Court: degenerate_triangles: 40 of 114909 triangles have (near) zero area
-* ORRA-0646_InletWater_TwoWalls: preview_present: missing: previews/ORRA-0646_InletWater_TwoWalls.png
 * ORRA-0646_InletWater_TwoWalls: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0646_InletWater_HarbourMouth: preview_present: missing: previews/ORRA-0646_InletWater_HarbourMouth.png
 * ORRA-0646_InletWater_HarbourMouth: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0647_RockPools_TwoLevels: preview_present: missing: previews/ORRA-0647_RockPools_TwoLevels.png
-* ORRA-0647_RockPools_WaterSurface: preview_present: missing: previews/ORRA-0647_RockPools_TwoLevels.png
 * ORRA-0647_RockPools_WaterSurface: pivot: origin is 0.098 m outside the bounds
 * ORRA-0647_RockPools_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0648_FoamInletHead_HalfRound: preview_present: missing: previews/ORRA-0648_FoamInletHead_HalfRound.png
 * ORRA-0648_FoamInletHead_HalfRound: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0649_PocketBeach_WallFoot: preview_present: missing: previews/ORRA-0649_PocketBeach_WallFoot.png
 * ORRA-0649_PocketBeach_WallFoot: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0649_PocketBeach_WaterSurface: preview_present: missing: previews/ORRA-0649_PocketBeach_WallFoot.png
 * ORRA-0649_PocketBeach_WaterSurface: pivot: origin is 0.295 m outside the bounds
 * ORRA-0649_PocketBeach_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0650_FloodedFootpath_Planks: preview_present: missing: previews/ORRA-0650_FloodedFootpath_Planks.png
-* ORRA-0650_FloodedFootpath_WaterSurface: preview_present: missing: previews/ORRA-0650_FloodedFootpath_Planks.png
 * ORRA-0650_FloodedFootpath_WaterSurface: pivot: origin is 0.350 m outside the bounds
 * ORRA-0650_FloodedFootpath_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0651_KerbPuddle_Long: preview_present: missing: previews/ORRA-0651_KerbPuddle_Long.png
 * ORRA-0651_KerbPuddle_Long: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0651_StepPuddles_Three: preview_present: missing: previews/ORRA-0651_StepPuddles_Three.png
 * ORRA-0651_StepPuddles_Three: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0652_StepGutter_CutStone: preview_present: missing: previews/ORRA-0652_StepGutter_CutStone.png
 * ORRA-0652_StepGutter_CutStone: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0652_StepGutter_WaterSurface: preview_present: missing: previews/ORRA-0652_StepGutter_CutStone.png
 * ORRA-0652_StepGutter_WaterSurface: pivot: origin is 0.068 m outside the bounds
 * ORRA-0652_StepGutter_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0653_SpringHead_SlabLintel: preview_present: missing: previews/ORRA-0653_SpringHead_SlabLintel.png
-* ORRA-0653_SpringHead_WaterSurface: preview_present: missing: previews/ORRA-0653_SpringHead_SlabLintel.png
 * ORRA-0653_SpringHead_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0654_RillFord_WornBanks: preview_present: missing: previews/ORRA-0654_RillFord_WornBanks.png
 * ORRA-0654_RillFord_WornBanks: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0654_RillFord_WaterSurface: preview_present: missing: previews/ORRA-0654_RillFord_WornBanks.png
 * ORRA-0654_RillFord_WaterSurface: pivot: origin is 0.135 m outside the bounds
 * ORRA-0654_RillFord_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0655_ReedFringe_LaneSide: preview_present: missing: previews/ORRA-0655_ReedFringe_LaneSide.png
-* ORRA-0655_ReedFringe_WaterSurface: preview_present: missing: previews/ORRA-0655_ReedFringe_LaneSide.png
 * ORRA-0655_ReedFringe_WaterSurface: pivot: origin is 0.560 m outside the bounds
 * ORRA-0655_ReedFringe_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0656_RillRiffle_GravelBar: preview_present: missing: previews/ORRA-0656_RillRiffle_GravelBar.png
 * ORRA-0656_RillRiffle_GravelBar: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0656_RillRiffle_WaterSurface: preview_present: missing: previews/ORRA-0656_RillRiffle_GravelBar.png
 * ORRA-0656_RillRiffle_WaterSurface: pivot: origin is 0.134 m outside the bounds
 * ORRA-0656_RillRiffle_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0657_TimberEdge_Wattle: preview_present: missing: previews/ORRA-0657_TimberEdge_Wattle.png
 * ORRA-0657_TimberEdge_Wattle: seam_x: 2 of 566 open seam vertices are more than 1 mm from the opposite edge (worst 1.2 mm)
-* ORRA-0657_TimberEdge_WaterSurface: preview_present: missing: previews/ORRA-0657_TimberEdge_Wattle.png
 * ORRA-0657_TimberEdge_WaterSurface: pivot: origin is 0.499 m outside the bounds
 * ORRA-0657_TimberEdge_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0658_RillCascade_TwoDrops: preview_present: missing: previews/ORRA-0658_RillCascade_TwoDrops.png
 * ORRA-0658_RillCascade_TwoDrops: pivot: origin is 0.138 m outside the bounds
 * ORRA-0658_RillCascade_TwoDrops: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0658_RillCascade_Rock: preview_present: missing: previews/ORRA-0658_RillCascade_TwoDrops.png
-* ORRA-0659_MillLaunder_Trestle: preview_present: missing: previews/ORRA-0659_MillLaunder_Trestle.png
-* ORRA-0659_MillLaunder_WaterSurface: preview_present: missing: previews/ORRA-0659_MillLaunder_Trestle.png
+* ORRA-0659_MillLaunder_Trestle: degenerate_triangles: 2 of 49044 triangles have (near) zero area
 * ORRA-0659_MillLaunder_WaterSurface: pivot: origin is 2.097 m outside the bounds
 * ORRA-0659_MillLaunder_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0659_MillLaunder_GateSpout: preview_present: missing: previews/ORRA-0659_MillLaunder_GateSpout.png
-* ORRA-0659_MillLaunder_SpoutWater: preview_present: missing: previews/ORRA-0659_MillLaunder_GateSpout.png
 * ORRA-0659_MillLaunder_SpoutWater: pivot: origin is 1.220 m outside the bounds
 * ORRA-0659_MillLaunder_SpoutWater: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-0660_BoardWeir_Notch: preview_present: missing: previews/ORRA-0660_BoardWeir_Notch.png
-* ORRA-0660_BoardWeir_WaterSurface: preview_present: missing: previews/ORRA-0660_BoardWeir_Notch.png
 * ORRA-0660_BoardWeir_WaterSurface: pivot: origin is 0.139 m outside the bounds
 * ORRA-0660_BoardWeir_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1141_River_Shallows: preview_present: missing: previews/ORRA-1141_River_Shallows.png
 * ORRA-1141_River_Shallows: seam_x: 3 of 1251 open seam vertices are more than 1 mm from the opposite edge (worst 27.9 mm); all 27 capped seam vertices lie within 1 mm of the opposite edge
-* ORRA-1141_River_WaterSurface: preview_present: missing: previews/ORRA-1141_River_Shallows.png
 * ORRA-1141_River_WaterSurface: pivot: origin is 0.288 m outside the bounds
 * ORRA-1141_River_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1142_RiverBend45_FallenTree: preview_present: missing: previews/ORRA-1142_RiverBend45_FallenTree.png
-* ORRA-1142_RiverBend45_WaterSurface: preview_present: missing: previews/ORRA-1142_RiverBend45_FallenTree.png
 * ORRA-1142_RiverBend45_WaterSurface: pivot: origin is 0.291 m outside the bounds
 * ORRA-1142_RiverBend45_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1143_FloodDrain_SeatSteps: preview_present: missing: previews/ORRA-1143_FloodDrain_SeatSteps.png
 * ORRA-1143_FloodDrain_SeatSteps: seam_x: 4 of 884 open seam vertices are more than 1 mm from the opposite edge (worst 29.2 mm)
-* ORRA-1143_FloodDrain_WaterSurface: preview_present: missing: previews/ORRA-1143_FloodDrain_SeatSteps.png
 * ORRA-1143_FloodDrain_WaterSurface: pivot: origin is 1.418 m outside the bounds
 * ORRA-1143_FloodDrain_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1144_CivicBasin_IronFountain: preview_present: missing: previews/ORRA-1144_CivicBasin_IronFountain.png
-* ORRA-1144_CivicBasin_WaterSurface: preview_present: missing: previews/ORRA-1144_CivicBasin_IronFountain.png
 * ORRA-1144_CivicBasin_WaterSurface: pivot: origin is 0.231 m outside the bounds
 * ORRA-1144_CivicBasin_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1145_CisternHall_PoolSurface: preview_present: missing: previews/ORRA-1145_CisternHall_PoolSurface.png
 * ORRA-1145_CisternHall_PoolSurface: pivot: origin is 1.045 m outside the bounds
 * ORRA-1145_CisternHall_PoolSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1145_CisternHall_Arcades: preview_present: missing: previews/ORRA-1145_CisternHall_PoolSurface.png
-* ORRA-1146_HarbourWater_Swell32m: preview_present: missing: previews/ORRA-1146_HarbourWater_Swell32m.png
 * ORRA-1146_HarbourWater_Swell32m: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1146_HarbourWater_QuayCorner: preview_present: missing: previews/ORRA-1146_HarbourWater_QuayCorner.png
 * ORRA-1146_HarbourWater_QuayCorner: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1147_RockShelf_ThreePools: preview_present: missing: previews/ORRA-1147_RockShelf_ThreePools.png
-* ORRA-1147_RockShelf_WaterSurface: preview_present: missing: previews/ORRA-1147_RockShelf_ThreePools.png
 * ORRA-1147_RockShelf_WaterSurface: pivot: origin is 0.118 m outside the bounds
 * ORRA-1147_RockShelf_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1148_SurfFoam_16m: preview_present: missing: previews/ORRA-1148_SurfFoam_16m.png
 * ORRA-1148_SurfFoam_16m: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1148_BreakerRow_16m: preview_present: missing: previews/ORRA-1148_BreakerRow_16m.png
 * ORRA-1148_BreakerRow_16m: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1149_CuspBeach_12m: preview_present: missing: previews/ORRA-1149_CuspBeach_12m.png
 * ORRA-1149_CuspBeach_12m: seam_x: all 402 open seam vertices lie within 1 mm of the opposite edge; 1 of 33 capped seam vertices are more than 1 mm from the opposite edge (worst 1.2 mm): ends are closed, so a visible step, not a hole
-* ORRA-1149_CuspBeach_WaterSurface: preview_present: missing: previews/ORRA-1149_CuspBeach_12m.png
 * ORRA-1149_CuspBeach_WaterSurface: pivot: origin is 0.880 m outside the bounds
 * ORRA-1149_CuspBeach_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1150_CausewayFlooded_DepthPosts: preview_present: missing: previews/ORRA-1150_CausewayFlooded_DepthPosts.png
-* ORRA-1150_CausewayFlooded_WaterSurface: preview_present: missing: previews/ORRA-1150_CausewayFlooded_DepthPosts.png
 * ORRA-1150_CausewayFlooded_WaterSurface: pivot: origin is 0.250 m outside the bounds
 * ORRA-1150_CausewayFlooded_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1151_YardPuddle_Islands: preview_present: missing: previews/ORRA-1151_YardPuddle_Islands.png
 * ORRA-1151_YardPuddle_Islands: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1151_RutPuddles_Pair: preview_present: missing: previews/ORRA-1151_RutPuddles_Pair.png
 * ORRA-1151_RutPuddles_Pair: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1152_Spillway_BaffleBlocks: preview_present: missing: previews/ORRA-1152_Spillway_BaffleBlocks.png
-* ORRA-1152_Spillway_WaterSheet: preview_present: missing: previews/ORRA-1152_Spillway_BaffleBlocks.png
 * ORRA-1152_Spillway_WaterSheet: pivot: origin is 0.160 m outside the bounds
 * ORRA-1152_Spillway_WaterSheet: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1153_SpringHouse_ThreeArches: preview_present: missing: previews/ORRA-1153_SpringHouse_ThreeArches.png
-* ORRA-1153_SpringHouse_WaterSurface: preview_present: missing: previews/ORRA-1153_SpringHouse_ThreeArches.png
 * ORRA-1153_SpringHouse_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1154_WagonFord_Slabs: preview_present: missing: previews/ORRA-1154_WagonFord_Slabs.png
-* ORRA-1154_WagonFord_WaterSurface: preview_present: missing: previews/ORRA-1154_WagonFord_Slabs.png
 * ORRA-1154_WagonFord_WaterSurface: pivot: origin is 0.286 m outside the bounds
 * ORRA-1154_WagonFord_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1155_ReedMarsh_WindingChannel: preview_present: missing: previews/ORRA-1155_ReedMarsh_WindingChannel.png
-* ORRA-1155_ReedMarsh_WaterSurface: preview_present: missing: previews/ORRA-1155_ReedMarsh_WindingChannel.png
 * ORRA-1155_ReedMarsh_WaterSurface: pivot: origin is 0.139 m outside the bounds
 * ORRA-1155_ReedMarsh_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1156_RiverIsland_Gravel: preview_present: missing: previews/ORRA-1156_RiverIsland_Gravel.png
-* ORRA-1156_RiverIsland_WaterSurface: preview_present: missing: previews/ORRA-1156_RiverIsland_Gravel.png
 * ORRA-1156_RiverIsland_WaterSurface: pivot: origin is 0.291 m outside the bounds
 * ORRA-1156_RiverIsland_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1157_CanalWall_StairLadder: preview_present: missing: previews/ORRA-1157_CanalWall_StairLadder.png
-* ORRA-1157_CanalWall_WaterSurface: preview_present: missing: previews/ORRA-1157_CanalWall_StairLadder.png
 * ORRA-1157_CanalWall_WaterSurface: pivot: origin is 0.498 m outside the bounds
 * ORRA-1157_CanalWall_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1158_RiverFall_TwoCurtains: preview_present: missing: previews/ORRA-1158_RiverFall_TwoCurtains.png
 * ORRA-1158_RiverFall_TwoCurtains: pivot: origin is 0.292 m outside the bounds
 * ORRA-1158_RiverFall_TwoCurtains: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1158_RiverFall_RockFace: preview_present: missing: previews/ORRA-1158_RiverFall_TwoCurtains.png
-* ORRA-1159_MillraceTwin_RackGates: preview_present: missing: previews/ORRA-1159_MillraceTwin_RackGates.png
-* ORRA-1159_MillraceTwin_WaterSurface: preview_present: missing: previews/ORRA-1159_MillraceTwin_RackGates.png
 * ORRA-1159_MillraceTwin_WaterSurface: pivot: origin is 0.349 m outside the bounds
 * ORRA-1159_MillraceTwin_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1160_RiverWeir_StepsChute: preview_present: missing: previews/ORRA-1160_RiverWeir_StepsChute.png
-* ORRA-1160_RiverWeir_WaterSurface: preview_present: missing: previews/ORRA-1160_RiverWeir_StepsChute.png
 * ORRA-1160_RiverWeir_WaterSurface: pivot: origin is 0.296 m outside the bounds
 * ORRA-1160_RiverWeir_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
 

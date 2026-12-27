@@ -7,14 +7,14 @@ Forty families: twenty animals and traces of animals (rows 0421 to 0440) and twe
 * **They are still models.** One neutral pose, closed mesh, no bones, no weights, no animation. `rig_joints.json` holds suggested joint positions for the fourteen that would move (left side, metres); it is a help for a rigger, not a rig.
 * **They look along +X** (Unreal: +X). The pivot is between the feet, or as noted in the manifest: the fish swim round their own centre, the songbird sits on z = 0.
 * **They are our own animals.** Built up from simple bodies in `orra_creatures.py`, `orra_animals.py`, `orra_birds.py` and `orra_small.py`. They stay close to real anatomy, but none is a copy of a certain species, scan or bought model.
-* **Fur and feathers are cards and texture.** Mane, tail tufts and grass are masked cards; the coat itself is painted on.
+* **Fur and feathers are thin spikes of real geometry over a painted coat.** Only grass and leaves are masked cards.
 * The pack animal comes without gear; its saddle (`ORRA-0436_PackAnimal_Saddle`) is cut to its back and shares its pivot.
 
 ### LOD advice for the animals
 
 | Use | Setting |
 |---|---|
-| Standing still as scenery | Nanite on, cards keep area (`Preserve Area`) |
+| Standing still as scenery | Nanite on, thin parts keep area (`Preserve Area`) |
 | Rigged later (skeletal mesh) | no Nanite needed: LOD1 50 %, LOD2 22 %, LOD3 8 % at screen sizes 0.35, 0.15, 0.05 |
 | Birds and hare beyond 60 m | hide them; nobody reads them at that distance |
 | School of fish | use `ORRA-0430_SmallFish_Single` as an instance and move it in the material; the ready-made school is for still water |
@@ -159,86 +159,80 @@ The percentages are a starting point, not a measurement.
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_Anemone | 0.1 | 1024 px |
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BarkPlated | 1.0 | 1024 px |
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_ClamShell | 0.1 | 1024 px |
-| M_BM_ClothStriped | 1.0 | 1024 px |
-| M_BM_CopperBrowned | 1.0 | 1024 px |
-| M_BM_DragonflyWing | 0.06 | 1024 px |
-| M_BM_EarthPacked | 2.0 | 2048 px |
-| M_BM_EggShell | 0.03 | 512 px |
-| M_BM_Eyes | 0.02 | 512 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_GlazedCream | 0.5 | 1024 px |
-| M_BM_GravelCompacted | 2.0 | 2048 px |
-| M_BM_HarborCopperPatina | 1.0 | 1024 px |
-| M_BM_Horn | 0.1 | 512 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_KitchenTimber | 1.0 | 1024 px |
-| M_BM_LeatherTan | 0.5 | 1024 px |
-| M_BM_LimePlaster | 4.0 | 2048 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_OldLimestone | 2.0 | 2048 px |
-| M_BM_PaintRedClay | 1.0 | 1024 px |
-| M_BM_PaintSlateBlue | 1.0 | 1024 px |
-| M_BM_PaintedRelicWare | 0.9 | 1024 px |
-| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_RushCord | 0.25 | 512 px |
-| M_BM_SailCanvas | 1.0 | 1024 px |
-| M_BM_SignPaintGreen | 1.0 | 1024 px |
-| M_BM_SkinButterfly | 0.1029 | 1024 px |
-| M_BM_SkinCrab | 0.4474 | 1024 px |
-| M_BM_SkinDragonfly | 0.0783 | 1024 px |
-| M_BM_SkinFox | 1.3293 | 1024 px |
-| M_BM_SkinGoat | 1.9427 | 2048 px |
-| M_BM_SkinHare | 0.8608 | 1024 px |
-| M_BM_SkinLizard | 0.4503 | 1024 px |
-| M_BM_SkinMarshBird | 0.8499 | 1024 px |
-| M_BM_SkinMoth | 0.075 | 1024 px |
-| M_BM_SkinPackBeast | 3.6696 | 2048 px |
-| M_BM_SkinRiverDuck | 0.6353 | 1024 px |
-| M_BM_SkinRiverFish | 0.3381 | 1024 px |
-| M_BM_SkinShorebird | 0.3102 | 1024 px |
-| M_BM_SkinSmallFish | 0.0702 | 512 px |
-| M_BM_SkinSongbird | 0.1731 | 1024 px |
-| M_BM_SkyMosaic | 2.4 | 2048 px |
-| M_BM_SnailShell | 0.04 | 1024 px |
-| M_BM_StovePolish | 1.0 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_WillowRod | 0.25 | 512 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_Anemone | 0.1 | 1024 px |  |
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BarkPlated | 1.0 | 1024 px |  |
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_ClamShell | 0.1 | 1024 px |  |
+| M_BM_ClothStriped | 1.0 | 1024 px |  |
+| M_BM_CopperBrowned | 1.0 | 1024 px |  |
+| M_BM_DragonflyWing | 0.06 | 1024 px |  |
+| M_BM_EarthPacked | 2.0 | 2048 px |  |
+| M_BM_EggShell | 0.03 | 512 px |  |
+| M_BM_Eyes | 0.02 | 512 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_GlazedCream | 0.5 | 1024 px |  |
+| M_BM_GravelCompacted | 2.0 | 2048 px |  |
+| M_BM_HarborCopperPatina | 1.0 | 1024 px |  |
+| M_BM_Horn | 0.1 | 512 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_KitchenTimber | 1.0 | 1024 px |  |
+| M_BM_LeatherTan | 0.5 | 1024 px |  |
+| M_BM_LimePlaster | 4.0 | 2048 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_OldLimestone | 2.0 | 2048 px |  |
+| M_BM_PaintRedClay | 1.0 | 1024 px |  |
+| M_BM_PaintSlateBlue | 1.0 | 1024 px |  |
+| M_BM_PaintedRelicWare | 0.9 | 1024 px |  |
+| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_RushCord | 0.25 | 512 px |  |
+| M_BM_SailCanvas | 1.0 | 1024 px |  |
+| M_BM_SignPaintGreen | 1.0 | 1024 px |  |
+| M_BM_SkinButterfly | 0.1029 | 1024 px |  |
+| M_BM_SkinCrab | 0.4474 | 1024 px |  |
+| M_BM_SkinDragonfly | 0.0783 | 1024 px |  |
+| M_BM_SkinFox | 1.3293 | 1024 px |  |
+| M_BM_SkinGoat | 1.9427 | 2048 px |  |
+| M_BM_SkinHare | 0.8608 | 1024 px |  |
+| M_BM_SkinLizard | 0.4503 | 1024 px |  |
+| M_BM_SkinMarshBird | 0.8499 | 1024 px |  |
+| M_BM_SkinMoth | 0.075 | 1024 px |  |
+| M_BM_SkinPackBeast | 3.6696 | 2048 px |  |
+| M_BM_SkinRiverDuck | 0.6353 | 1024 px |  |
+| M_BM_SkinRiverFish | 0.3381 | 1024 px |  |
+| M_BM_SkinShorebird | 0.3102 | 1024 px |  |
+| M_BM_SkinSmallFish | 0.0702 | 512 px |  |
+| M_BM_SkinSongbird | 0.1731 | 1024 px |  |
+| M_BM_SkyMosaic | 2.4 | 2048 px |  |
+| M_BM_SnailShell | 0.04 | 1024 px |  |
+| M_BM_StovePolish | 1.0 | 1024 px |  |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_WillowRod | 0.25 | 512 px |  |
 
 ## What was checked
 
-Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 42 passed clean, 11 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
+Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 43 passed clean, 10 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
 
 Warnings:
 
-* ORRA-0422_MarshBird: normals: 0 zero-length/non-finite, 2.29% of corners oppose their face
 * ORRA-0425_Moth: texel_density: M_BM_Eyes: 2.95x the density its 0.02 m tile implies
-* ORRA-0425_Moth: normals: 0 zero-length/non-finite, 3.73% of corners oppose their face
 * ORRA-0426_TwilightButterfly: texel_density: M_BM_Eyes: 2.44x the density its 0.02 m tile implies
-* ORRA-0426_TwilightButterfly: normals: 0 zero-length/non-finite, 2.19% of corners oppose their face
 * ORRA-0428_CoastalCrab: degenerate_triangles: 6 of 23792 triangles have (near) zero area
 * ORRA-0433_Hare: texel_density: M_BM_Eyes: 0.453x the density its 0.02 m tile implies
-* ORRA-0433_Hare: normals: 0 zero-length/non-finite, 11.13% of corners oppose their face
 * ORRA-0434_SmallFox: texel_density: M_BM_SkinFox: 0.292x the density its 1.3293 m tile implies
-* ORRA-0434_SmallFox: normals: 0 zero-length/non-finite, 10.02% of corners oppose their face
 * ORRA-0435_GrazingGoat: texel_density: M_BM_SkinGoat: 0.277x the density its 1.9427 m tile implies; M_BM_Eyes: 0.334x the density its 0.02 m tile implies
-* ORRA-0435_GrazingGoat: normals: 0 zero-length/non-finite, 19.11% of corners oppose their face
 * ORRA-0436_PackAnimal: texel_density: M_BM_SkinPackBeast: 0.282x the density its 3.6696 m tile implies; M_BM_Eyes: 0.214x the density its 0.02 m tile implies
-* ORRA-0436_PackAnimal: normals: 0 zero-length/non-finite, 18.06% of corners oppose their face
 * ORRA-0454_SignalTower: duplicate_faces: 18 triangles duplicate another one in the same place
 * ORRA-0436_PackAnimal_Saddle: pivot: origin is 0.656 m outside the bounds
 * ORRA-0436_PackAnimal_Saddle: texel_density: M_BM_RopeFibre: 2.39x the density its 0.125 m tile implies
 * ORRA-0426_TwilightButterfly_Closed: texel_density: M_BM_Eyes: 2.44x the density its 0.02 m tile implies
-* ORRA-0426_TwilightButterfly_Closed: normals: 0 zero-length/non-finite, 2.19% of corners oppose their face
 
 ## Not verified
 
@@ -249,7 +243,7 @@ Warnings:
 
 * Nothing here has been seen in Unreal: scale, collision, materials and frame time are untested there.
 * **No animal is rigged or animated.** An animal that stands perfectly still is noticed after a few seconds. Use them far off, asleep or for a moment, until there is a rig.
-* The coat of the mammals is a painted surface with a few cards, not fur. Closer than about 2 m it looks smooth.
+* The coat of the mammals is a painted surface with a few tufts of real geometry, not a hair system. Closer than about 2 m it looks smooth.
 * The large ruins are heavy (up to about 430,000 triangles) because every stone is a separate body. They are meant for Nanite. Without Nanite they need LODs before they can be used.
 * The broken window panes use the translucent glass of the kit: no Nanite on that part, and it costs overdraw.
 * Doors, gate leaf, signal arms, levers and the wind cup do not move.

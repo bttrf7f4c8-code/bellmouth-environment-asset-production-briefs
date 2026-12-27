@@ -185,12 +185,9 @@ def flora_mesh(name, buf, texdir, clips=(), sharp=52.):
     cn = np.empty(len(lv) * 3, np.float32); me.corner_normals.foreach_get("vector", cn); cn = cn.reshape(-1, 3); q = N[lv]; g = np.isfinite(q).all(1) & (np.linalg.norm(np.nan_to_num(q), axis=1) > .05); cn[g] = q[g]; me.normals_split_custom_set(cn.tolist()); me.update(); return me
 C.to_mesh = flora_mesh
 
-FUR = ("Leveret", "FoxCub", "GoatKid", "PackAnimal_Foal", "Hare_", "Fox_", "Goat_", "PackAnimal_Large")
 class FBatch(C.Batch):
     def write(s, entries, partial):
         for e in entries: e["uv_sets"] = ["UVMap", "Wind"]
-        for e in entries:
-            if any(k in e["name"] for k in FUR) and "Saddle" not in e["name"]: e["custom_normals"] = "undersides of the hair locks use the normal of the coat"
         super().write(entries, partial)
 
 # =====================================================================================

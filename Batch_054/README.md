@@ -51,7 +51,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1751_CoveredGutter_LeafGuard2m | primary | 2 x 0.24 x 0.28 | 2 x 0 x 0 | 2,796 | 0 | centre of the rim at the start; the eaves board is behind it at y = 0.13 |
 | ORRA-1751_CoveredGutter_SettlingBox | companion | 0.63 x 0.34 x 1.43 | one-off | 4,536 | 0 | centre of the rim at the start, same as the gutter |
 | ORRA-1752_ShroudRotor_GableHood | primary | 1.9 x 0.7 x 2.21 | one-off | 8,694 | 2 | on the wall face (y = 0) at the height of the shaft |
-| ORRA-1752_ShroudRotor_Fan | companion | 1.16 x 0.19 x 1.16 | one-off | 2,746 | 0 | centre of the hub; turns about Y |
+| ORRA-1752_ShroudRotor_Fan | companion | 1.16 x 0.19 x 1.16 | one-off | 2,866 | 0 | centre of the hub; turns about Y |
 | ORRA-1753_WindTurret_LouvredHouse | primary | 2.76 x 3.02 x 6.22 | one-off | 41,558 | 12 | centre of the tower, z = 0 at grade, door towards -Y |
 | ORRA-1753_WindTurret_Drum | companion | 1.71 x 1.71 x 1.72 | one-off | 3,904 | 0 | lower bearing; turns about Z |
 | ORRA-1754_SunBench_GlazedLeanTo | primary | 2.33 x 1.33 x 2.14 | one-off | 14,352 | 1 | on the wall face (y = 0) at grade, centre of the bench; the glass looks towards -Y |
@@ -65,7 +65,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-2241_QuayFountain_WaveWornBlock | primary | 2.5 x 1.98 x 1.9 | one-off | 24,260 | 4 | centre, z = 0 on the quay; people stand at -Y, the sea is at +Y |
 | ORRA-2242_QuayPump_StoneJacket | primary | 2.2 x 1.82 x 1.84 | one-off | 23,530 | 9 | centre, z = 0 at grade; people stand at -Y, the sea is at +Y |
 | ORRA-2242_QuayPump_Lever | companion | 0.06 x 0.99 x 0.3 | one-off | 2,224 | 0 | the pivot pin; turns about X, 25 degrees each way |
-| ORRA-2243_DuneWell_WindWall | primary | 2.93 x 2.78 x 2.05 | one-off | 40,798 | 7 | centre of the well, z = 0 at grade; open side towards -Y, the sea is at +Y |
+| ORRA-2243_DuneWell_WindWall | primary | 2.93 x 2.78 x 2.05 | one-off | 40,888 | 7 | centre of the well, z = 0 at grade; open side towards -Y, the sea is at +Y |
 | ORRA-2244_NettedJar_StoneCradle | primary | 1.35 x 1.42 x 1.6 | one-off | 19,554 | 2 | centre of the cradle, z = 0 at grade; tap towards -Y |
 | ORRA-2245_HeadlandCistern_SlabDome | primary | 3.95 x 4.14 x 2.46 | one-off | 25,534 | 3 | centre, z = 0 at grade; low door towards -Y, the sea is at +Y |
 | ORRA-2246_QuayTank_HoseArm | primary | 3.1 x 2.1 x 2.69 | one-off | 11,290 | 5 | centre under the vat, z = 0 on the quay; the boats lie at -Y |
@@ -108,7 +108,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-2755_SleevedLamp_NewShaft | primary | 0.73 x 0.57 x 4.07 | one-off | 6,008 | 4 | centre of the post, z = 0 at grade |
 | ORRA-2756_OldLantern_NewPanels | primary | 0.34 x 0.51 x 0.73 | one-off | 3,526 | 2 | on the wall face (y = 0); the foot of the lantern is at z = 0.09 |
 | ORRA-2757_BrickCabinet_OddDoors | primary | 1.96 x 0.72 x 2.07 | one-off | 9,058 | 2 | centre of the back edge at grade, doors towards -Y |
-| ORRA-2758_OldBin_NewSlats | primary | 0.68 x 0.69 x 1.45 | one-off | 6,302 | 4 | centre of the bin, z = 0 at grade |
+| ORRA-2758_OldBin_NewSlats | primary | 0.68 x 0.69 x 1.45 | one-off | 6,830 | 4 | centre of the bin, z = 0 at grade |
 | ORRA-2759_OldOutfall_NewLintel | primary | 2.6 x 2.59 x 1.77 | one-off | 22,200 | 10 | centre of the headwall face (y = 0), z = 0 at the floor of the channel |
 | ORRA-2760_OldFilterShed_NewPanels | primary | 4.34 x 3.22 x 3.28 | one-off | 41,090 | 7 | middle of the front wall (y = 0), z = 0 at grade, door towards -Y |
 

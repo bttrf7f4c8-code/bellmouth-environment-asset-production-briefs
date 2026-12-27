@@ -32,7 +32,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2004_BrickFoundationHill | PASS | 27155 | 9 | 6.21 x 2.39 x 2.90 |  |
 | ORRA-2005_CurvedCornerHill | PASS | 26210 | 12 | 2.40 x 4.39 x 4.95 |  |
 | ORRA-2006_ChamferedCornerHill | PASS | 27348 | 19 | 4.71 x 6.61 x 7.96 |  |
-| ORRA-2007_RowhouseHill | PASS | 21624 | 26 | 4.10 x 11.54 x 5.46 |  |
+| ORRA-2007_RowhouseHill | PASS | 23568 | 26 | 4.01 x 11.54 x 5.46 |  |
 | ORRA-2008_FishermansHouseHill | PASS | 76674 | 34 | 13.50 x 7.79 x 10.32 |  |
 | ORRA-2009_MerchantHouseHill | PASS | 172260 | 43 | 16.10 x 11.11 x 14.40 |  |
 | ORRA-2010_HillsideCottageCross | PASS | 118068 | 81 | 12.43 x 10.66 x 9.48 |  |

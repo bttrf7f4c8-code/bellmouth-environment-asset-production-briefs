@@ -60,7 +60,7 @@ All stairs and balconies are made for an upper floor 3.0 m above the ground floo
 | ORRA-0525_FlatParapetRoof_TerraceHood | primary | 3.1 x 9.76 x 2.58 | one-off | 30,114 | 15 | front left corner of the house: x = 0, y = 0 on the wall faces, z = 0 on the wall head (3.0 m above the floor of ORRA-0507) |
 | ORRA-0525_FlatParapetRoof_HoodDoor | companion | 0.73 x 0.08 x 1.83 | one-off | 1,278 | 1 | hinge line at the bottom edge |
 | ORRA-0526_CurvedSlateRoof_PointedBay2m | primary | 2.04 x 4.55 x 3.57 | 2 x 0 x 0 | 8,566 | 12 | front left corner of the bay: y = 0 front wall face, z = 0 wall head |
-| ORRA-0526_CurvedSlateRoof_PointedGable | companion | 0.49 x 4.55 x 3.58 | one-off | 4,996 | 2 | same corner as the bay it closes |
+| ORRA-0526_CurvedSlateRoof_PointedGable | companion | 0.49 x 4.55 x 3.58 | one-off | 5,044 | 2 | same corner as the bay it closes |
 | ORRA-0527_RidgeCap_NarrowComb2m | primary | 2.03 x 0.34 x 0.34 | 2 x 0 x 0 | 2,816 | 1 | start of the strip on the ridge line of the roof (point `ridge` of ORRA-0521) |
 | ORRA-0527_RidgeCap_NarrowSpike | companion | 0.33 x 0.33 x 0.9 | one-off | 2,316 | 2 | outer end on the ridge line; the tile runs along +X |
 | ORRA-0528_RainGutter_TimberTrough2m | primary | 2 x 0.14 x 0.17 | 2 x 0 x 0 | 1,060 | 1 | start of the piece, middle of the channel at rim height (point `gutter_front` of the roofs) |
@@ -94,7 +94,7 @@ All stairs and balconies are made for an upper floor 3.0 m above the ground floo
 | ORRA-1024_SawtoothRoof_WideEndEave | companion | 0.15 x 12.2 x 0.22 | one-off | 2,010 | 1 | same corner as the last bay, x = 0 in its valley gutter |
 | ORRA-1025_FlatParapetRoof_TerracePergola | primary | 7.12 x 8.33 x 2.87 | one-off | 26,860 | 26 | front left corner of the house: x = 0, y = 0 on the wall faces, z = 0 on the wall head (3.0 m above the floor of ORRA-1007) |
 | ORRA-1026_CurvedSlateRoof_SegmentBay5m | primary | 5.02 x 10.88 x 2.7 | 5 x 0 x 0 | 22,616 | 14 | front left corner of the bay: y = 0 front wall face, z = 0 wall head |
-| ORRA-1026_CurvedSlateRoof_SegmentGable | companion | 0.53 x 10.86 x 2.72 | one-off | 8,956 | 2 | same corner as the bay it closes |
+| ORRA-1026_CurvedSlateRoof_SegmentGable | companion | 0.53 x 10.86 x 2.72 | one-off | 9,004 | 2 | same corner as the bay it closes |
 | ORRA-1027_RidgeCap_VentRidge3m | primary | 3 x 0.75 x 0.48 | 3 x 0 x 0 | 2,354 | 1 | start of the strip on the ridge line of the roof (point `ridge` of ORRA-0021 and 1021) |
 | ORRA-1027_RidgeCap_VentEndCap | companion | 0.48 x 0.88 x 0.79 | one-off | 1,038 | 2 | joint with the strip lies at x = 0.40; outer end at x = 0 on the ridge line |
 | ORRA-1028_RainGutter_LeadBox3m | primary | 3 x 0.3 x 0.55 | 3 x 0 x 0 | 562 | 3 | start of the piece at rim height; the axis lies 68 mm in front of the fascia, as for ORRA-0028 |

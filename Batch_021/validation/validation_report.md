@@ -31,7 +31,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0590_BoatCradle_LaunchTrolley | PASS | 11724 | 6 | 2.85 x 1.21 x 0.81 |  |
 | ORRA-0591_NetDryingRack_TwoPost | WARN | 22488 | 4 | 2.54 x 1.59 x 2.84 | WARN `texel_density`: M_BM_RopeFibre: 2.34x the density its 0.125 m tile implies |
 | ORRA-0592_CargoWinch_LogWindlass | PASS | 6952 | 3 | 1.60 x 2.32 x 1.45 |  |
-| ORRA-0593_CraneLatticeFrame_DavitJib | WARN | 37026 | 3 | 0.89 x 3.03 x 2.59 | WARN `pivot`: origin is 0.965 m outside the bounds |
+| ORRA-0593_CraneLatticeFrame_DavitJib | WARN | 37130 | 3 | 0.89 x 3.03 x 2.59 | WARN `pivot`: origin is 0.965 m outside the bounds |
 | ORRA-0593_CraneLatticeFrame_DavitFoot | PASS | 1592 | 2 | 0.93 x 0.93 x 2.66 |  |
 | ORRA-1090_BoatCradle_RailCarriage | PASS | 38532 | 16 | 8.81 x 4.10 x 2.60 |  |
 | ORRA-1091_NetDryingRack_DryingHall | WARN | 131486 | 15 | 9.68 x 4.06 x 4.74 | WARN `texel_density`: M_BM_RopeFibre: 3.92x the density its 0.125 m tile implies |

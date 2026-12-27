@@ -81,7 +81,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-0590_BoatCradle_LaunchTrolley | primary | 2.85 x 1.21 x 0.81 | one-off | 11,724 | 6 | under the axle, z = 0 at grade; drawbar along +X |
 | ORRA-0591_NetDryingRack_TwoPost | primary | 2.54 x 1.59 x 2.84 | one-off | 22,488 | 4 | centre, z = 0 at grade; ridge along X |
 | ORRA-0592_CargoWinch_LogWindlass | primary | 1.6 x 2.32 x 1.45 | one-off | 6,952 | 3 | centre of the frame, z = 0 at grade; the rope leaves towards -Y |
-| ORRA-0593_CraneLatticeFrame_DavitJib | primary | 0.89 x 3.03 x 2.59 | one-off | 37,026 | 3 | slewing axis, z = 0 on the quay (same as the foot); jib towards -Y |
+| ORRA-0593_CraneLatticeFrame_DavitJib | primary | 0.89 x 3.03 x 2.59 | one-off | 37,130 | 3 | slewing axis, z = 0 on the quay (same as the foot); jib towards -Y |
 | ORRA-0593_CraneLatticeFrame_DavitFoot | companion | 0.93 x 0.93 x 2.66 | one-off | 1,592 | 2 | slewing axis, z = 0 on the quay |
 | ORRA-1090_BoatCradle_RailCarriage | primary | 8.81 x 4.1 x 2.6 | one-off | 38,532 | 16 | centre between the rails, z = 0 at the rail heads; hauling chain at +X (uphill) |
 | ORRA-1091_NetDryingRack_DryingHall | primary | 9.68 x 4.06 x 4.74 | one-off | 131,486 | 15 | start of the ridge line on the ground: x = 0..9, centre at y = 0, z = 0 at grade |

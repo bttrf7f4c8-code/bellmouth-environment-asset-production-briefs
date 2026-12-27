@@ -1,6 +1,6 @@
 # Manifest check: Batch_058
 
-**PASS**: 0 fail, 0 warn, 77 info across 69 assets and 399 files. 69 meshes compared for repeated geometry.
+**WARN**: 0 fail, 3 warn, 77 info across 69 assets and 403 files. 69 meshes compared for repeated geometry.
 
 Catalog progress: **60 of 3000 rows completed**, 0 made but not validated, 480 P1 rows not started.
 
@@ -19,4 +19,6 @@ Next P1 rows in catalog order: ORRA-0001 Rough limestone wall panel, ORRA-0002 W
 
 ## Findings
 
-- no FAIL or WARN
+- WARN `file_unlisted` Batch_058 / textures/T_BM_Moss_BC.png: on disk but not referenced by the manifest
+- WARN `file_unlisted` Batch_058 / textures/T_BM_Moss_N.png: on disk but not referenced by the manifest
+- WARN `file_unlisted` Batch_058 / textures/T_BM_Moss_ORM.png: on disk but not referenced by the manifest

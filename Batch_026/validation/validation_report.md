@@ -11,7 +11,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0763_PorchLantern_PulleyBracket | WARN | 5084 | 1 | 0.19 x 0.55 x 1.10 | WARN `texel_density`: M_BM_RopeFibre: 3.86x the density its 0.125 m tile implies |
 | ORRA-0764_PassagePendant_BellGlass | PASS | 4108 | 1 | 0.33 x 0.33 x 0.51 |  |
 | ORRA-0765_NightLamp_FingerLoop | PASS | 6464 | 1 | 0.16 x 0.12 x 0.18 |  |
-| ORRA-0766_CornerSconce_CopperLeaves | WARN | 2020 | 1 | 0.18 x 0.16 x 0.47 | WARN `texel_density`: M_BM_BrassAged: 0.485x the density its 0.5 m tile implies |
+| ORRA-0766_CornerSconce_CopperLeaves | WARN | 2020 | 1 | 0.16 x 0.16 x 0.47 | WARN `texel_density`: M_BM_BrassAged: 0.485x the density its 0.5 m tile implies |
 | ORRA-0767_WindowJar_WireHanger | PASS | 4092 | 1 | 0.10 x 0.10 x 0.41 |  |
 | ORRA-0768_WallBench_FoldDown | WARN | 3348 | 2 | 1.12 x 0.39 x 0.84 | WARN `pivot`: origin is 0.100 m outside the bounds |
 | ORRA-0769_CornerSeat_QuarterStone | PASS | 3506 | 4 | 0.76 x 0.80 x 0.50 |  |
