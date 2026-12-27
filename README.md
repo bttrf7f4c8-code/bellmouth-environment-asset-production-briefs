@@ -68,6 +68,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_049` | Shopfronts and shop fittings: deep arcade, harbour-facing and repaired versions, 177 meshes | ORRA-1561 to 1580, ORRA-2061 to 2080, ORRA-2561 to 2580 |
 | `Batch_050` | Terrain: wet, sun-dried and broken-off forms | ORRA-1621 to 1640, 2121 to 2140, 2621 to 2640 |
 | `Batch_054` | Water and town utilities: roofed, coastal and repaired versions, 74 meshes | ORRA-1741 to 1760, ORRA-2241 to 2260, ORRA-2741 to 2760 |
+| `Batch_056` | Lighting and street furniture: sheltered, rain-exposed and repaired versions, 62 meshes | ORRA-1761 to 1780, ORRA-2261 to 2280, ORRA-2761 to 2780 |
 
 ## Where to start
 
