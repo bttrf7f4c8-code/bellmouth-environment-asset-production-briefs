@@ -1,12 +1,12 @@
 # Production tracker
 
-Updated 2026-12-27 02:04 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-27 02:21 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
 | Completed (files exist) | 1980 |
-| Validated (file checks passed) | 1688 |
-| Uploaded (content verified on GitHub) | 1693 |
+| Validated (file checks passed) | 1748 |
+| Uploaded (content verified on GitHub) | 1753 |
 | Remaining (not started) | 1020 |
 | Total | 3000 |
 
@@ -62,6 +62,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_042 | ORRA-0961 to ORRA-1480 (40) | [commit 5c9cfbd](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/5c9cfbd9749021ff10a5b9faed9b3f8c1c1c86f3/Batch_042) | 302 MB | 2026-12-26 18:09 |
 | Batch_043 | ORRA-0981 to ORRA-1500 (40) | [commit 2788c75](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/2788c75e95af179ab5ad367517c497c627ddbeae/Batch_043) | 187 MB | 2026-12-27 00:11 |
 | Batch_044 | ORRA-1501 to ORRA-2520 (60) | [commit 39d6fcf](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/39d6fcfd262f2865ddfa125aad186edcb4955198/Batch_044) | 360 MB | 2026-12-26 22:15 |
+| Batch_046 | ORRA-1581 to ORRA-2600 (60) | [commit 051edc6](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/051edc62bbd80cd54269e91d2628268bd9870ae4/Batch_046) | 226 MB | 2026-12-27 02:21 |
 | Batch_047 | ORRA-1541 to ORRA-2560 (60) | [commit 2585614](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/2585614e11468351923d6c02515bb07e77fcbb81/Batch_047) | 162 MB | 2026-12-26 22:20 |
 | Batch_050 | ORRA-1621 to ORRA-2640 (60) | [commit 9b3ad09](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/9b3ad0948593d598d4d2e8740b2da063ba9b6915/Batch_050) | 612 MB | 2026-12-27 02:02 |
 
@@ -73,7 +74,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Roofs, galleries and structure | 120 | 120 | 60 | 60 | 0 |
 | Doors, windows and glazing | 120 | 120 | 120 | 120 | 0 |
 | Commerce and facade detail | 120 | 120 | 60 | 60 | 0 |
-| Harbor and coastal structures | 120 | 120 | 60 | 60 | 0 |
+| Harbor and coastal structures | 120 | 120 | 120 | 120 | 0 |
 | Roads, pathways and circulation | 120 | 120 | 73 | 73 | 0 |
 | Terrain and geological formations | 120 | 120 | 120 | 120 | 0 |
 | Water, shore and wet ground | 120 | 120 | 60 | 60 | 0 |
