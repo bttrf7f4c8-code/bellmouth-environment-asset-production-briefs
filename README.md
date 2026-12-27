@@ -77,6 +77,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_057` | Kitchen, bakery and dining: in use, washed and worn, 60 meshes | ORRA-1781 to 1800, ORRA-2281 to 2300, ORRA-2781 to 2800 |
 | `Batch_058` | Homes and interiors: softer, daily-use and repaired versions, 69 meshes | ORRA-1801 to 1820, ORRA-2301 to 2320, ORRA-2801 to 2820 |
 | `Batch_059` | Workshops and trades: at work, worn down and repaired, 60 meshes | ORRA-1821 to 1840, ORRA-2321 to 2340, ORRA-2821 to 2840 |
+| `Batch_060` | Farms, orchards and gardens: in use, in wet weather, after the harvest, 80 meshes | ORRA-1701 to 1720, ORRA-2201 to 2220, ORRA-2701 to 2720 |
 
 ## Where to start
 
