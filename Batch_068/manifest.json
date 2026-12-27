@@ -1,0 +1,6188 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_068",
+ "title": "Local wildlife: in shelter, by the water, other rest poses",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_Anemone",
+   "kind": "surface",
+   "tile_size_m": 0.1,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Anemone_BC.png",
+    "N": "textures/T_BM_Anemone_N.png",
+    "ORM": "textures/T_BM_Anemone_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BarkFissured",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BarkFissured_BC.png",
+    "N": "textures/T_BM_BarkFissured_N.png",
+    "ORM": "textures/T_BM_BarkFissured_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BarkPlated",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BarkPlated_BC.png",
+    "N": "textures/T_BM_BarkPlated_N.png",
+    "ORM": "textures/T_BM_BarkPlated_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClamShell",
+   "kind": "surface",
+   "tile_size_m": 0.1,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ClamShell_BC.png",
+    "N": "textures/T_BM_ClamShell_N.png",
+    "ORM": "textures/T_BM_ClamShell_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_DragonflyWing",
+   "kind": "masked",
+   "tile_size_m": 0.06,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_DragonflyWing_BC.png",
+    "N": "textures/T_BM_DragonflyWing_N.png",
+    "ORM": "textures/T_BM_DragonflyWing_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_EarthPacked",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_EarthPacked_BC.png",
+    "N": "textures/T_BM_EarthPacked_N.png",
+    "ORM": "textures/T_BM_EarthPacked_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_EggShell",
+   "kind": "surface",
+   "tile_size_m": 0.03,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_EggShell_BC.png",
+    "N": "textures/T_BM_EggShell_N.png",
+    "ORM": "textures/T_BM_EggShell_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Eyes",
+   "kind": "surface",
+   "tile_size_m": 0.02,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_Eyes_BC.png",
+    "N": "textures/T_BM_Eyes_N.png",
+    "ORM": "textures/T_BM_Eyes_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FoliageAtlas",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoliageAtlas_BC.png",
+    "N": "textures/T_BM_FoliageAtlas_N.png",
+    "ORM": "textures/T_BM_FoliageAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Horn",
+   "kind": "surface",
+   "tile_size_m": 0.1,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_Horn_BC.png",
+    "N": "textures/T_BM_Horn_N.png",
+    "ORM": "textures/T_BM_Horn_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Moss",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Moss_BC.png",
+    "N": "textures/T_BM_Moss_N.png",
+    "ORM": "textures/T_BM_Moss_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_MusselShell",
+   "kind": "surface",
+   "tile_size_m": 0.1,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_MusselShell_BC.png",
+    "N": "textures/T_BM_MusselShell_N.png",
+    "ORM": "textures/T_BM_MusselShell_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RushCord",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RushCord_BC.png",
+    "N": "textures/T_BM_RushCord_N.png",
+    "ORM": "textures/T_BM_RushCord_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinBottomFish",
+   "kind": "surface",
+   "tile_size_m": 0.3855,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinBottomFish_BC.png",
+    "N": "textures/T_BM_SkinBottomFish_N.png",
+    "ORM": "textures/T_BM_SkinBottomFish_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinButterflyDrinking",
+   "kind": "surface",
+   "tile_size_m": 0.0844,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinButterflyDrinking_BC.png",
+    "N": "textures/T_BM_SkinButterflyDrinking_N.png",
+    "ORM": "textures/T_BM_SkinButterflyDrinking_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinButterflyUnderLeaf",
+   "kind": "surface",
+   "tile_size_m": 0.108,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinButterflyUnderLeaf_BC.png",
+    "N": "textures/T_BM_SkinButterflyUnderLeaf_N.png",
+    "ORM": "textures/T_BM_SkinButterflyUnderLeaf_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinButterflyWorn",
+   "kind": "surface",
+   "tile_size_m": 0.1214,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinButterflyWorn_BC.png",
+    "N": "textures/T_BM_SkinButterflyWorn_N.png",
+    "ORM": "textures/T_BM_SkinButterflyWorn_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinCrabHidden",
+   "kind": "surface",
+   "tile_size_m": 0.5156,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinCrabHidden_BC.png",
+    "N": "textures/T_BM_SkinCrabHidden_N.png",
+    "ORM": "textures/T_BM_SkinCrabHidden_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinCrabRegrown",
+   "kind": "surface",
+   "tile_size_m": 0.8217,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinCrabRegrown_BC.png",
+    "N": "textures/T_BM_SkinCrabRegrown_N.png",
+    "ORM": "textures/T_BM_SkinCrabRegrown_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinCrabSwimming",
+   "kind": "surface",
+   "tile_size_m": 0.9301,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinCrabSwimming_BC.png",
+    "N": "textures/T_BM_SkinCrabSwimming_N.png",
+    "ORM": "textures/T_BM_SkinCrabSwimming_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinDragonflyNightWing",
+   "kind": "surface",
+   "tile_size_m": 0.0796,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinDragonflyNightWing_BC.png",
+    "N": "textures/T_BM_SkinDragonflyNightWing_N.png",
+    "ORM": "textures/T_BM_SkinDragonflyNightWing_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinDragonflyRust",
+   "kind": "surface",
+   "tile_size_m": 0.0893,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinDragonflyRust_BC.png",
+    "N": "textures/T_BM_SkinDragonflyRust_N.png",
+    "ORM": "textures/T_BM_SkinDragonflyRust_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinDragonflyUnderLeaf",
+   "kind": "surface",
+   "tile_size_m": 0.0824,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinDragonflyUnderLeaf_BC.png",
+    "N": "textures/T_BM_SkinDragonflyUnderLeaf_N.png",
+    "ORM": "textures/T_BM_SkinDragonflyUnderLeaf_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinDuckAsleep",
+   "kind": "surface",
+   "tile_size_m": 0.7641,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinDuckAsleep_BC.png",
+    "N": "textures/T_BM_SkinDuckAsleep_N.png",
+    "ORM": "textures/T_BM_SkinDuckAsleep_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinDuckDabbling",
+   "kind": "surface",
+   "tile_size_m": 0.9257,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinDuckDabbling_BC.png",
+    "N": "textures/T_BM_SkinDuckDabbling_N.png",
+    "ORM": "textures/T_BM_SkinDuckDabbling_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinDuckScratching",
+   "kind": "surface",
+   "tile_size_m": 0.9041,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinDuckScratching_BC.png",
+    "N": "textures/T_BM_SkinDuckScratching_N.png",
+    "ORM": "textures/T_BM_SkinDuckScratching_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinFoxBow",
+   "kind": "surface",
+   "tile_size_m": 1.9179,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinFoxBow_BC.png",
+    "N": "textures/T_BM_SkinFoxBow_N.png",
+    "ORM": "textures/T_BM_SkinFoxBow_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinFoxCurl",
+   "kind": "surface",
+   "tile_size_m": 1.0446,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinFoxCurl_BC.png",
+    "N": "textures/T_BM_SkinFoxCurl_N.png",
+    "ORM": "textures/T_BM_SkinFoxCurl_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinFoxShore",
+   "kind": "surface",
+   "tile_size_m": 1.5684,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinFoxShore_BC.png",
+    "N": "textures/T_BM_SkinFoxShore_N.png",
+    "ORM": "textures/T_BM_SkinFoxShore_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinGoatClimb",
+   "kind": "surface",
+   "tile_size_m": 3.2982,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinGoatClimb_BC.png",
+    "N": "textures/T_BM_SkinGoatClimb_N.png",
+    "ORM": "textures/T_BM_SkinGoatClimb_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinGoatKneel",
+   "kind": "surface",
+   "tile_size_m": 2.5436,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinGoatKneel_BC.png",
+    "N": "textures/T_BM_SkinGoatKneel_N.png",
+    "ORM": "textures/T_BM_SkinGoatKneel_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinGoatLying",
+   "kind": "surface",
+   "tile_size_m": 2.4556,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinGoatLying_BC.png",
+    "N": "textures/T_BM_SkinGoatLying_N.png",
+    "ORM": "textures/T_BM_SkinGoatLying_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinHareForm",
+   "kind": "surface",
+   "tile_size_m": 0.7886,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinHareForm_BC.png",
+    "N": "textures/T_BM_SkinHareForm_N.png",
+    "ORM": "textures/T_BM_SkinHareForm_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinHareSalt",
+   "kind": "surface",
+   "tile_size_m": 0.9651,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinHareSalt_BC.png",
+    "N": "textures/T_BM_SkinHareSalt_N.png",
+    "ORM": "textures/T_BM_SkinHareSalt_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinHareWash",
+   "kind": "surface",
+   "tile_size_m": 1.2292,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinHareWash_BC.png",
+    "N": "textures/T_BM_SkinHareWash_N.png",
+    "ORM": "textures/T_BM_SkinHareWash_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinHatchling",
+   "kind": "surface",
+   "tile_size_m": 0.074,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_SkinHatchling_BC.png",
+    "N": "textures/T_BM_SkinHatchling_N.png",
+    "ORM": "textures/T_BM_SkinHatchling_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinLizardCurled",
+   "kind": "surface",
+   "tile_size_m": 0.5289,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinLizardCurled_BC.png",
+    "N": "textures/T_BM_SkinLizardCurled_N.png",
+    "ORM": "textures/T_BM_SkinLizardCurled_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinLizardRegrown",
+   "kind": "surface",
+   "tile_size_m": 0.6472,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinLizardRegrown_BC.png",
+    "N": "textures/T_BM_SkinLizardRegrown_N.png",
+    "ORM": "textures/T_BM_SkinLizardRegrown_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinLizardWater",
+   "kind": "surface",
+   "tile_size_m": 0.8388,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinLizardWater_BC.png",
+    "N": "textures/T_BM_SkinLizardWater_N.png",
+    "ORM": "textures/T_BM_SkinLizardWater_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinMarshBirdHunched",
+   "kind": "surface",
+   "tile_size_m": 0.8884,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinMarshBirdHunched_BC.png",
+    "N": "textures/T_BM_SkinMarshBirdHunched_N.png",
+    "ORM": "textures/T_BM_SkinMarshBirdHunched_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinMarshBirdLunge",
+   "kind": "surface",
+   "tile_size_m": 1.045,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinMarshBirdLunge_BC.png",
+    "N": "textures/T_BM_SkinMarshBirdLunge_N.png",
+    "ORM": "textures/T_BM_SkinMarshBirdLunge_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinMarshBirdPreen",
+   "kind": "surface",
+   "tile_size_m": 1.0463,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinMarshBirdPreen_BC.png",
+    "N": "textures/T_BM_SkinMarshBirdPreen_N.png",
+    "ORM": "textures/T_BM_SkinMarshBirdPreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinMothInBark",
+   "kind": "surface",
+   "tile_size_m": 0.0937,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinMothInBark_BC.png",
+    "N": "textures/T_BM_SkinMothInBark_N.png",
+    "ORM": "textures/T_BM_SkinMothInBark_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinMothOnReed",
+   "kind": "surface",
+   "tile_size_m": 0.0564,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinMothOnReed_BC.png",
+    "N": "textures/T_BM_SkinMothOnReed_N.png",
+    "ORM": "textures/T_BM_SkinMothOnReed_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinMothTornWing",
+   "kind": "surface",
+   "tile_size_m": 0.0824,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinMothTornWing_BC.png",
+    "N": "textures/T_BM_SkinMothTornWing_N.png",
+    "ORM": "textures/T_BM_SkinMothTornWing_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinPackLying",
+   "kind": "surface",
+   "tile_size_m": 3.9498,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinPackLying_BC.png",
+    "N": "textures/T_BM_SkinPackLying_N.png",
+    "ORM": "textures/T_BM_SkinPackLying_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinPackWade",
+   "kind": "surface",
+   "tile_size_m": 4.2691,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinPackWade_BC.png",
+    "N": "textures/T_BM_SkinPackWade_N.png",
+    "ORM": "textures/T_BM_SkinPackWade_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinPackWind",
+   "kind": "surface",
+   "tile_size_m": 4.2148,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinPackWind_BC.png",
+    "N": "textures/T_BM_SkinPackWind_N.png",
+    "ORM": "textures/T_BM_SkinPackWind_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinSandEel",
+   "kind": "surface",
+   "tile_size_m": 0.1482,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_SkinSandEel_BC.png",
+    "N": "textures/T_BM_SkinSandEel_N.png",
+    "ORM": "textures/T_BM_SkinSandEel_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinScarredFish",
+   "kind": "surface",
+   "tile_size_m": 0.3801,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinScarredFish_BC.png",
+    "N": "textures/T_BM_SkinScarredFish_N.png",
+    "ORM": "textures/T_BM_SkinScarredFish_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinSeaRunFish",
+   "kind": "surface",
+   "tile_size_m": 0.5216,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinSeaRunFish_BC.png",
+    "N": "textures/T_BM_SkinSeaRunFish_N.png",
+    "ORM": "textures/T_BM_SkinSeaRunFish_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinShoalFish",
+   "kind": "surface",
+   "tile_size_m": 0.1445,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinShoalFish_BC.png",
+    "N": "textures/T_BM_SkinShoalFish_N.png",
+    "ORM": "textures/T_BM_SkinShoalFish_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinShorebirdCrouch",
+   "kind": "surface",
+   "tile_size_m": 0.4008,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinShorebirdCrouch_BC.png",
+    "N": "textures/T_BM_SkinShorebirdCrouch_N.png",
+    "ORM": "textures/T_BM_SkinShorebirdCrouch_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinShorebirdProbe",
+   "kind": "surface",
+   "tile_size_m": 0.4089,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinShorebirdProbe_BC.png",
+    "N": "textures/T_BM_SkinShorebirdProbe_N.png",
+    "ORM": "textures/T_BM_SkinShorebirdProbe_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinShorebirdStretch",
+   "kind": "surface",
+   "tile_size_m": 0.476,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinShorebirdStretch_BC.png",
+    "N": "textures/T_BM_SkinShorebirdStretch_N.png",
+    "ORM": "textures/T_BM_SkinShorebirdStretch_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinSmallFish",
+   "kind": "surface",
+   "tile_size_m": 0.0702,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_SkinSmallFish_BC.png",
+    "N": "textures/T_BM_SkinSmallFish_N.png",
+    "ORM": "textures/T_BM_SkinSmallFish_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinSongbirdFluffed",
+   "kind": "surface",
+   "tile_size_m": 0.2025,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinSongbirdFluffed_BC.png",
+    "N": "textures/T_BM_SkinSongbirdFluffed_N.png",
+    "ORM": "textures/T_BM_SkinSongbirdFluffed_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinSongbirdPreen",
+   "kind": "surface",
+   "tile_size_m": 0.2231,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinSongbirdPreen_BC.png",
+    "N": "textures/T_BM_SkinSongbirdPreen_N.png",
+    "ORM": "textures/T_BM_SkinSongbirdPreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SkinStreambird",
+   "kind": "surface",
+   "tile_size_m": 0.2271,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SkinStreambird_BC.png",
+    "N": "textures/T_BM_SkinStreambird_N.png",
+    "ORM": "textures/T_BM_SkinStreambird_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SnailShell",
+   "kind": "surface",
+   "tile_size_m": 0.04,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SnailShell_BC.png",
+    "N": "textures/T_BM_SnailShell_N.png",
+    "ORM": "textures/T_BM_SnailShell_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WaterFilm",
+   "kind": "water",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_WillowRod",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_WillowRod_BC.png",
+    "N": "textures/T_BM_WillowRod_N.png",
+    "ORM": "textures/T_BM_WillowRod_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-1921",
+   "family_id": "F421",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1921_Shorebird_BehindStone",
+   "asset_name": "Small shorebird resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1921_Shorebird_BehindStone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1921_Shorebird_BehindStone.png"
+   },
+   "dimensions_m": [
+    0.6099,
+    0.4705,
+    0.1332
+   ],
+   "bounds_min_m": [
+    -0.2992,
+    -0.2307,
+    -0.016
+   ],
+   "bounds_max_m": [
+    0.3107,
+    0.2398,
+    0.1172
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinShorebirdCrouch",
+    "M_BM_Eyes",
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_BarkFissured"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 72260,
+   "vertices": 46606,
+   "geometry_sha256": "2d3010522f23296f50b61440c7f1cc9e08d29fc6246266f56cae0ad7ac7d5278",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1008291843,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small shorebird pressed flat on gravelly sand behind a water-worn stone, feathers fluffed, head drawn in between the shoulders. Whole piece 61 x 47 cm, stone 12 cm high, the bird 25 cm long and 10 cm high. The edge of the ground dives under z = 0.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinShorebirdCrouch: 0.297x the density its 0.4008 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1921",
+   "family_id": "F421",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1921_Shorebird_Crouched_Alone",
+   "asset_name": "Small shorebird resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1921_Shorebird_Crouched_Alone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1921_Shorebird_Crouched_Alone.png"
+   },
+   "dimensions_m": [
+    0.2493,
+    0.1213,
+    0.1059
+   ],
+   "bounds_min_m": [
+    -0.138,
+    -0.0607,
+    -0.0047
+   ],
+   "bounds_max_m": [
+    0.1113,
+    0.0606,
+    0.1012
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinShorebirdCrouch",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 53092,
+   "vertices": 36798,
+   "geometry_sha256": "6e49ae35556cb2249babf04287cf5fe9fb79d515ea34529931634297c7a8d562",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 799047061,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same crouched shorebird without stone and ground: 25 cm long, 10 cm high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinShorebirdCrouch: 0.297x the density its 0.4008 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2421",
+   "family_id": "F421",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2421_Shorebird_LongBillProbing",
+   "asset_name": "Small shorebird resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2421_Shorebird_LongBillProbing.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2421_Shorebird_LongBillProbing.png"
+   },
+   "dimensions_m": [
+    0.5492,
+    0.3304,
+    0.1963
+   ],
+   "bounds_min_m": [
+    -0.2695,
+    -0.1621,
+    -0.0073
+   ],
+   "bounds_max_m": [
+    0.2797,
+    0.1684,
+    0.1891
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinShorebirdProbe",
+    "M_BM_Eyes",
+    "M_BM_JointGrit",
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 59922,
+   "vertices": 30163,
+   "geometry_sha256": "0be760e493e3fa818cf8779bb950f43e17afae5f1b8cf89d174619099012a9d6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 398351533,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Long-billed shorebird of the mud flats, larger than ORRA-0421 and without its dark breast band: it leans far forward, the tip of the 9 cm bill in wet sand. Bird 28 cm long, 19 cm high. The patch of wet sand, 55 x 33 cm, has old bill holes and two shallow puddles (slot M_BM_WaterFilm).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2421",
+   "family_id": "F421",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2421_Shorebird_Probing_Alone",
+   "asset_name": "Small shorebird resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2421_Shorebird_Probing_Alone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2421_Shorebird_Probing_Alone.png"
+   },
+   "dimensions_m": [
+    0.2813,
+    0.0917,
+    0.1963
+   ],
+   "bounds_min_m": [
+    -0.1406,
+    -0.0459,
+    -0.0073
+   ],
+   "bounds_max_m": [
+    0.1407,
+    0.0459,
+    0.1891
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinShorebirdProbe",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 44116,
+   "vertices": 22136,
+   "geometry_sha256": "ad1eb666b3e3bf4fc4f008bb3e370f999de16cb6115685b564cbf81fdd9add66",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1747058333,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same probing shorebird without the sand: the bill reaches 7 mm below z = 0.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2921",
+   "family_id": "F421",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2921_Shorebird_WingLegStretch",
+   "asset_name": "Small shorebird resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2921_Shorebird_WingLegStretch.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2921_Shorebird_WingLegStretch.png"
+   },
+   "dimensions_m": [
+    0.2772,
+    0.1497,
+    0.2295
+   ],
+   "bounds_min_m": [
+    -0.1532,
+    -0.0987,
+    0.0003
+   ],
+   "bounds_max_m": [
+    0.124,
+    0.0509,
+    0.2298
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinShorebirdStretch",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 57676,
+   "vertices": 31235,
+   "geometry_sha256": "942554a1f239b61470ab24187ca26c76e3095859282a30f0d3c38d84ec0dde2a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 103913585,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Shorebird stretching the wing and the leg of its right side backwards while it stands on the left leg. 28 cm long, 23 cm high; left and right side are different.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1922",
+   "family_id": "F422",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1922_MarshBird_Hunched",
+   "asset_name": "Long-legged marsh bird static mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1922_MarshBird_Hunched.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1922_MarshBird_Hunched.png"
+   },
+   "dimensions_m": [
+    0.4147,
+    0.1996,
+    0.7507
+   ],
+   "bounds_min_m": [
+    -0.195,
+    -0.1003,
+    0.0009
+   ],
+   "bounds_max_m": [
+    0.2198,
+    0.0994,
+    0.7516
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinMarshBirdHunched",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 41886,
+   "vertices": 34755,
+   "geometry_sha256": "5954c84d10ab47b96e8d32682bda227ee328da5ba6125e8dd285faf00a4ba88d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1640196333,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Marsh bird in bad weather: neck folded into the shoulders, feathers fluffed, both feet down. 75 cm high; ORRA-0422 stands 87 cm high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinMarshBirdHunched: 0.286x the density its 0.8884 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2422",
+   "family_id": "F422",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2422_MarshBird_FishingLunge",
+   "asset_name": "Long-legged marsh bird static mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2422_MarshBird_FishingLunge.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2422_MarshBird_FishingLunge.png"
+   },
+   "dimensions_m": [
+    0.7305,
+    0.2167,
+    0.4267
+   ],
+   "bounds_min_m": [
+    -0.3201,
+    -0.1038,
+    0.0009
+   ],
+   "bounds_max_m": [
+    0.4104,
+    0.1129,
+    0.4275
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinMarshBirdLunge",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 27666,
+   "vertices": 15646,
+   "geometry_sha256": "d39ce3c1b9e7c414f7d9e553d6c5dc2ffd67ca9fcbd64be9321e3837982bcd52",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1843475824,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Marsh bird in the moment of fishing: deep crouch, neck shot forward and down, the bill tip at the water line z = 0. Legs dark and wet at the bottom. 73 cm long, 43 cm high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2922",
+   "family_id": "F422",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2922_MarshBird_Preening",
+   "asset_name": "Long-legged marsh bird static mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2922_MarshBird_Preening.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2922_MarshBird_Preening.png"
+   },
+   "dimensions_m": [
+    0.447,
+    0.2159,
+    0.8201
+   ],
+   "bounds_min_m": [
+    -0.2339,
+    -0.1291,
+    0.0009
+   ],
+   "bounds_max_m": [
+    0.2131,
+    0.0869,
+    0.8209
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinMarshBirdPreen",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 28986,
+   "vertices": 16316,
+   "geometry_sha256": "80871e27d5f3545771f8ffbc7098b1d4395f6a6494ac9c4df781029a37ee11b3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1879777447,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Marsh bird preening: neck bent back over the right shoulder, the bill lifts single feathers out of the wing. 82 cm high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1923",
+   "family_id": "F423",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1923_RiverDuck_AsleepInABall",
+   "asset_name": "River duck resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1923_RiverDuck_AsleepInABall.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1923_RiverDuck_AsleepInABall.png"
+   },
+   "dimensions_m": [
+    0.4305,
+    0.2085,
+    0.2529
+   ],
+   "bounds_min_m": [
+    -0.246,
+    -0.1042,
+    -0.0038
+   ],
+   "bounds_max_m": [
+    0.1845,
+    0.1043,
+    0.2491
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinDuckAsleep"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 42328,
+   "vertices": 28740,
+   "geometry_sha256": "5f173e4e3105d1cee779e26ad36b135af0d5111fb65f3af7c4f884493af206f7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 137980968,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Drake asleep on the ground, body drawn into a ball, bill under raised shoulder feathers, eyes shut, feet hidden. 43 cm long, 25 cm high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2423",
+   "family_id": "F423",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2423_RiverDuck_Dabbling",
+   "asset_name": "River duck resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2423_RiverDuck_Dabbling.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2423_RiverDuck_Dabbling.png"
+   },
+   "dimensions_m": [
+    0.3524,
+    0.2584,
+    0.5926
+   ],
+   "bounds_min_m": [
+    -0.1845,
+    -0.1136,
+    -0.3112
+   ],
+   "bounds_max_m": [
+    0.1679,
+    0.1448,
+    0.2814
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the water line, under the middle of the body; the mesh reaches below z = 0",
+   "material_slots": [
+    "M_BM_SkinDuckDabbling",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 35272,
+   "vertices": 17726,
+   "geometry_sha256": "bb9921d0b224d610c475c08610059fd7f25fdaea74ef5ea44e35acad112280d3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1126776453,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Drake dabbling: tail up, head and breast under water, one webbed foot pushes. z = 0 is the water line: 28 cm stand above it, 31 cm hang below it. No water mesh; everything under the line is painted darker.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2923",
+   "family_id": "F423",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2923_RiverDuck_ScratchingCheek",
+   "asset_name": "River duck resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2923_RiverDuck_ScratchingCheek.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2923_RiverDuck_ScratchingCheek.png"
+   },
+   "dimensions_m": [
+    0.4951,
+    0.2309,
+    0.3224
+   ],
+   "bounds_min_m": [
+    -0.2549,
+    -0.1313,
+    0.0008
+   ],
+   "bounds_max_m": [
+    0.2402,
+    0.0996,
+    0.3233
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinDuckScratching",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 31762,
+   "vertices": 16221,
+   "geometry_sha256": "c857b24a62952ec50c714f0e3cb9dab613162143c97d2d9170175c08e9da1e36",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1894919111,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Drake on its left leg, leaning over it, scratching its cheek with the right foot. 50 cm long, 32 cm high; left and right side are different.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1924",
+   "family_id": "F424",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1924_Songbird_FluffedByStub",
+   "asset_name": "Forest songbird perched mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1924_Songbird_FluffedByStub.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1924_Songbird_FluffedByStub.png"
+   },
+   "dimensions_m": [
+    0.1662,
+    0.2506,
+    0.2459
+   ],
+   "bounds_min_m": [
+    -0.0852,
+    -0.153,
+    -0.1218
+   ],
+   "bounds_max_m": [
+    0.081,
+    0.0976,
+    0.1241
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "the point on the branch between its feet; the wood reaches below z = 0",
+   "material_slots": [
+    "M_BM_SkinSongbirdFluffed",
+    "M_BM_Eyes",
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 48982,
+   "vertices": 45657,
+   "geometry_sha256": "7c7fa7583cb9b8fac6dd79fdaabf1bdb0769abb81360eb5b2183ff2e272044db",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1789168950,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Songbird fluffed into a ball, pressed against the lee side of an upright broken stub on its branch. Bird 13 cm long with its tail, wood 25 cm high and 25 cm wide.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinSongbirdFluffed: 0.288x the density its 0.2025 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1924",
+   "family_id": "F424",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1924_Songbird_Fluffed_Alone",
+   "asset_name": "Forest songbird perched mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1924_Songbird_Fluffed_Alone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1924_Songbird_Fluffed_Alone.png"
+   },
+   "dimensions_m": [
+    0.1335,
+    0.0645,
+    0.0916
+   ],
+   "bounds_min_m": [
+    -0.0852,
+    -0.0324,
+    -0.0105
+   ],
+   "bounds_max_m": [
+    0.0483,
+    0.0321,
+    0.081
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between its feet, on whatever it sits on",
+   "material_slots": [
+    "M_BM_SkinSongbirdFluffed",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 47876,
+   "vertices": 45013,
+   "geometry_sha256": "51b2017510f7d7dd4ad0fd42a2535395f9e24a4150c8952c9188bcea360687cd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1272223083,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same fluffed songbird without wood, 13 cm long, 9 cm high; its toes are closed round a twig 12 mm thick.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinSongbirdFluffed: 0.288x the density its 0.2025 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2424",
+   "family_id": "F424",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2424_Streambird_WetStone",
+   "asset_name": "Forest songbird perched mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2424_Streambird_WetStone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2424_Streambird_WetStone.png"
+   },
+   "dimensions_m": [
+    0.252,
+    0.1614,
+    0.1722
+   ],
+   "bounds_min_m": [
+    -0.1176,
+    -0.0718,
+    -0.0836
+   ],
+   "bounds_max_m": [
+    0.1344,
+    0.0896,
+    0.0886
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet, on the top of the stone; the stone reaches below z = 0",
+   "material_slots": [
+    "M_BM_SkinStreambird",
+    "M_BM_Eyes",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 31264,
+   "vertices": 15802,
+   "geometry_sha256": "3b74b09c9e068dac0c6b80860bbee2a9e986ed676ff04b2dddd3180783ebd4a3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 504694542,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Stout stream bird with a white bib and a short cocked tail on a rounded stone, wet below. Bird 14 cm long and 9 cm high, stone 25 x 16 cm.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2424",
+   "family_id": "F424",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2424_Streambird_Alone",
+   "asset_name": "Forest songbird perched mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2424_Streambird_Alone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2424_Streambird_Alone.png"
+   },
+   "dimensions_m": [
+    0.137,
+    0.0608,
+    0.0886
+   ],
+   "bounds_min_m": [
+    -0.0615,
+    -0.0304,
+    0.0001
+   ],
+   "bounds_max_m": [
+    0.0755,
+    0.0304,
+    0.0886
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinStreambird",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22692,
+   "vertices": 11426,
+   "geometry_sha256": "4fd50c6e3111f5a2b14ad76521b4331edf3324c5eba2a789c1c58770dc5b2af7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 811594610,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same stream bird without the stone, for stones of your own: 14 cm long, 9 cm high, feet flat on z = 0.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2924",
+   "family_id": "F424",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2924_Songbird_SortingWing",
+   "asset_name": "Forest songbird perched mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2924_Songbird_SortingWing.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2924_Songbird_SortingWing.png"
+   },
+   "dimensions_m": [
+    0.1382,
+    0.2808,
+    0.1249
+   ],
+   "bounds_min_m": [
+    -0.074,
+    -0.1281,
+    -0.0285
+   ],
+   "bounds_max_m": [
+    0.0643,
+    0.1526,
+    0.0963
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "the point on the branch between its feet; the wood reaches below z = 0",
+   "material_slots": [
+    "M_BM_SkinSongbirdPreen",
+    "M_BM_Eyes",
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 25682,
+   "vertices": 13002,
+   "geometry_sha256": "fbe47aae7a2b5d21bb6477ca2048c9331f7f62ea77676de90b85f51f73d698f8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1550292743,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Songbird with its head turned right back, drawing the feathers of the drooped right wing through its bill, on a twig with leaves. Bird 11 cm long, twig 28 cm.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2924",
+   "family_id": "F424",
+   "variant_id": "V6",
+   "role": "companion",
+   "name": "ORRA-2924_Songbird_Sorting_Alone",
+   "asset_name": "Forest songbird perched mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2924_Songbird_Sorting_Alone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2924_Songbird_Sorting_Alone.png"
+   },
+   "dimensions_m": [
+    0.1107,
+    0.0644,
+    0.1171
+   ],
+   "bounds_min_m": [
+    -0.074,
+    -0.0369,
+    -0.0208
+   ],
+   "bounds_max_m": [
+    0.0367,
+    0.0274,
+    0.0963
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between its feet, on whatever it sits on",
+   "material_slots": [
+    "M_BM_SkinSongbirdPreen",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 25344,
+   "vertices": 12776,
+   "geometry_sha256": "e447a04b4e8c8d08296c10b20950fd146dfe5a0794174d9b447900dc979695fe",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 531493597,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same preening songbird without the twig; its toes are closed round a twig 11 mm thick.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1925",
+   "family_id": "F425",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1925_Moth_InACrackOfBark",
+   "asset_name": "Moth resting wing mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1925_Moth_InACrackOfBark.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1925_Moth_InACrackOfBark.png"
+   },
+   "dimensions_m": [
+    0.2017,
+    0.0542,
+    0.2788
+   ],
+   "bounds_min_m": [
+    -0.1008,
+    -0.0168,
+    -0.1495
+   ],
+   "bounds_max_m": [
+    0.1009,
+    0.0373,
+    0.1293
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the bark under the middle of the moth; the bark faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_SkinMothInBark",
+    "M_BM_Eyes",
+    "M_BM_BarkFissured"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 102968,
+   "vertices": 53918,
+   "geometry_sha256": "ecf305a17ef8dcb7dabe88106f1a286e21f4bf567be31131d51ea3cd8f2f6a3d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1687939748,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bark-grey moth pressed into a crack, fore wings laid over each other; it sits on a piece of bark 19 cm wide.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Eyes: 2.36x the density its 0.02 m tile implies; M_BM_BarkFissured: 2.92x the density its 1.0 m tile implies",
+     "normals: 0 zero-length/non-finite, 2.25% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1925",
+   "family_id": "F425",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1925_Moth_WingsFolded_NoBark",
+   "asset_name": "Moth resting wing mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1925_Moth_WingsFolded_NoBark.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1925_Moth_WingsFolded_NoBark.png"
+   },
+   "dimensions_m": [
+    0.0381,
+    0.0186,
+    0.0668
+   ],
+   "bounds_min_m": [
+    -0.019,
+    -0.0186,
+    -0.0409
+   ],
+   "bounds_max_m": [
+    0.019,
+    -0.0,
+    0.0259
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the body on the wall it sits on; its back faces -Y (Unreal: +Y), head up",
+   "material_slots": [
+    "M_BM_SkinMothInBark",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15932,
+   "vertices": 10398,
+   "geometry_sha256": "ce87d4baa3496e472d580065cbe4c3b2bdcb6c3f4390333816ea327b2827838c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 473821502,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same moth without the bark, for your own trunks and walls.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Eyes: 2.36x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2425",
+   "family_id": "F425",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2425_Moth_RolledRoundAReed",
+   "asset_name": "Moth resting wing mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2425_Moth_RolledRoundAReed.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2425_Moth_RolledRoundAReed.png"
+   },
+   "dimensions_m": [
+    0.1986,
+    0.0345,
+    0.3602
+   ],
+   "bounds_min_m": [
+    -0.1107,
+    -0.0072,
+    -0.17
+   ],
+   "bounds_max_m": [
+    0.0879,
+    0.0273,
+    0.1902
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "in the reed stem beside the middle of the moth",
+   "material_slots": [
+    "M_BM_SkinMothOnReed",
+    "M_BM_Eyes",
+    "M_BM_WillowRod",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 13372,
+   "vertices": 8474,
+   "geometry_sha256": "543361788adb7117ab1ea6eb6baf50d53a6cb2b4643be32bb5adfb66fa9ee299",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1018534028,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Straw-coloured moth with its wings rolled round a reed stem; the stem is 36 cm long.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Eyes: 3.6x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2425",
+   "family_id": "F425",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2425_Moth_Rolled_NoReed",
+   "asset_name": "Moth resting wing mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2425_Moth_Rolled_NoReed.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2425_Moth_Rolled_NoReed.png"
+   },
+   "dimensions_m": [
+    0.0163,
+    0.0144,
+    0.0611
+   ],
+   "bounds_min_m": [
+    -0.0071,
+    -0.0072,
+    -0.0296
+   ],
+   "bounds_max_m": [
+    0.0092,
+    0.0072,
+    0.0315
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the surface of the stem beside the middle of the moth; fits stems of 8 to 9 mm",
+   "material_slots": [
+    "M_BM_SkinMothOnReed",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12488,
+   "vertices": 7928,
+   "geometry_sha256": "d1fdf07844c299d411687e61f9b9a53763514ba48d10ad0a3053a1c74a20f000",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1810049423,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same moth without the reed. Its wings close round a stem of 8 to 9 mm.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Eyes: 3.6x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2925",
+   "family_id": "F425",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2925_Moth_TornWing",
+   "asset_name": "Moth resting wing mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2925_Moth_TornWing.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2925_Moth_TornWing.png"
+   },
+   "dimensions_m": [
+    0.0619,
+    0.0735,
+    0.0364
+   ],
+   "bounds_min_m": [
+    -0.0288,
+    -0.044,
+    -0.0005
+   ],
+   "bounds_max_m": [
+    0.0331,
+    0.0294,
+    0.0359
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the body on the surface it sits on, looking along +X",
+   "material_slots": [
+    "M_BM_SkinMothTornWing",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15464,
+   "vertices": 10164,
+   "geometry_sha256": "aef8e3e6e5babc6e149bfa64f1faafc961c70de430591279ab8447aaf2737d1b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1162649836,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Moth sitting askew: its left fore wing is torn off at half length and stands up. The flat side is z = 0.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Eyes: 2.68x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1926",
+   "family_id": "F426",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1926_Butterfly_UnderALeaf",
+   "asset_name": "Large twilight butterfly mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1926_Butterfly_UnderALeaf.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1926_Butterfly_UnderALeaf.png"
+   },
+   "dimensions_m": [
+    0.2728,
+    0.0885,
+    0.1481
+   ],
+   "bounds_min_m": [
+    -0.1754,
+    -0.0443,
+    -0.132
+   ],
+   "bounds_max_m": [
+    0.0973,
+    0.0443,
+    0.0161
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "where the feet hold the leaf",
+   "material_slots": [
+    "M_BM_SkinButterflyUnderLeaf",
+    "M_BM_Eyes",
+    "M_BM_FoliageAtlas",
+    "M_BM_WillowRod"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 13068,
+   "vertices": 8061,
+   "geometry_sha256": "df5fa6eb83077cd89fd60608a9b44c12ab03ae9ee23595abfd5c69bfab7af6fe",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 563325834,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Butterfly hanging under a big leaf with shut wings.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Eyes: 2.32x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1926",
+   "family_id": "F426",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1926_Butterfly_WingsShut_NoLeaf",
+   "asset_name": "Large twilight butterfly mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1926_Butterfly_WingsShut_NoLeaf.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1926_Butterfly_WingsShut_NoLeaf.png"
+   },
+   "dimensions_m": [
+    0.0883,
+    0.0263,
+    0.0948
+   ],
+   "bounds_min_m": [
+    -0.0257,
+    -0.0132,
+    -0.0857
+   ],
+   "bounds_max_m": [
+    0.0627,
+    0.0131,
+    0.0091
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "where the feet hold on; it hangs down from there",
+   "material_slots": [
+    "M_BM_SkinButterflyUnderLeaf",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12092,
+   "vertices": 7516,
+   "geometry_sha256": "b8557ed03bd125b6f75b7ea06c85c5d5b07d8ab531bdbd5f333e87e4d444d37c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1453255579,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same butterfly without the leaf, for ledges, eaves and your own plants.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Eyes: 2.32x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2426",
+   "family_id": "F426",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2426_Butterfly_DrinkingAtMud",
+   "asset_name": "Large twilight butterfly mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2426_Butterfly_DrinkingAtMud.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2426_Butterfly_DrinkingAtMud.png"
+   },
+   "dimensions_m": [
+    0.1838,
+    0.141,
+    0.0855
+   ],
+   "bounds_min_m": [
+    -0.0933,
+    -0.0723,
+    -0.007
+   ],
+   "bounds_max_m": [
+    0.0904,
+    0.0687,
+    0.0785
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the mud patch at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_EarthPacked",
+    "M_BM_LimestoneWeathered",
+    "M_BM_WillowRod",
+    "M_BM_SkinButterflyDrinking",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 24248,
+   "vertices": 13739,
+   "geometry_sha256": "d9f585606abe01197e4a2a29bd6501680716eb1d4f1eb5340b5550e7190c1084",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1332652740,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small dark butterfly with its tongue in wet mud, wings half shut; the patch of mud is 18 cm long.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Eyes: 2.97x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2426",
+   "family_id": "F426",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2426_Butterfly_Drinking_NoMud",
+   "asset_name": "Large twilight butterfly mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2426_Butterfly_Drinking_NoMud.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2426_Butterfly_Drinking_NoMud.png"
+   },
+   "dimensions_m": [
+    0.0664,
+    0.06,
+    0.0727
+   ],
+   "bounds_min_m": [
+    -0.0333,
+    -0.0324,
+    -0.0004
+   ],
+   "bounds_max_m": [
+    0.0331,
+    0.0276,
+    0.0723
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the feet, looking along +X",
+   "material_slots": [
+    "M_BM_SkinButterflyDrinking",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11976,
+   "vertices": 7460,
+   "geometry_sha256": "cd723d63029bce6560dbf971c01cd4d48c2f0dfd8080c321b726ea74a294e532",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 634130830,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same butterfly without the mud.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Eyes: 2.97x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2926",
+   "family_id": "F426",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2926_Butterfly_WornOnSeedHead",
+   "asset_name": "Large twilight butterfly mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2926_Butterfly_WornOnSeedHead.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2926_Butterfly_WornOnSeedHead.png"
+   },
+   "dimensions_m": [
+    0.108,
+    0.1329,
+    0.3482
+   ],
+   "bounds_min_m": [
+    -0.0518,
+    -0.0813,
+    -0.2551
+   ],
+   "bounds_max_m": [
+    0.0562,
+    0.0516,
+    0.0931
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "top of the seed head under the feet; the stalk reaches 25 cm below it",
+   "material_slots": [
+    "M_BM_SkinButterflyWorn",
+    "M_BM_Eyes",
+    "M_BM_WillowRod",
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 37212,
+   "vertices": 22753,
+   "geometry_sha256": "8d9c9d25e40bcee813dae7601094fef7e36e00e7a506e1e0a2f78989e8b298f1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 460766188,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old butterfly with rubbed scales; its right hind wing has broken off. It sits tilted on a dry seed head.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Eyes: 2.07x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1927",
+   "family_id": "F427",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1927_Dragonfly_UnderABentLeaf",
+   "asset_name": "Dragonfly resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1927_Dragonfly_UnderABentLeaf.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1927_Dragonfly_UnderABentLeaf.png"
+   },
+   "dimensions_m": [
+    0.341,
+    0.0583,
+    0.4531
+   ],
+   "bounds_min_m": [
+    -0.209,
+    -0.0163,
+    -0.3001
+   ],
+   "bounds_max_m": [
+    0.132,
+    0.042,
+    0.153
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "in the thorax, 1.5 cm below the bend of the leaf; the back faces -Y (Unreal: +Y), head up",
+   "material_slots": [
+    "M_BM_SkinDragonflyUnderLeaf",
+    "M_BM_DragonflyWing",
+    "M_BM_Eyes",
+    "M_BM_FoliageAtlas",
+    "M_BM_WillowRod"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 10804,
+   "vertices": 5538,
+   "geometry_sha256": "a5ec690df36fb87272986712f5d347215452336de6c2d0d40f38ec569f080e6e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 236858417,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Ochre dragonfly hanging upright under the bend of a reed leaf, span 10 cm.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1927",
+   "family_id": "F427",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1927_Dragonfly_Hanging_NoLeaf",
+   "asset_name": "Dragonfly resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1927_Dragonfly_Hanging_NoLeaf.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1927_Dragonfly_Hanging_NoLeaf.png"
+   },
+   "dimensions_m": [
+    0.1004,
+    0.0215,
+    0.0802
+   ],
+   "bounds_min_m": [
+    -0.0502,
+    -0.0163,
+    -0.0594
+   ],
+   "bounds_max_m": [
+    0.0502,
+    0.0052,
+    0.0208
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "in the thorax; the feet hold on 1.5 cm above and 5 mm behind it",
+   "material_slots": [
+    "M_BM_SkinDragonflyUnderLeaf",
+    "M_BM_DragonflyWing",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 10096,
+   "vertices": 5086,
+   "geometry_sha256": "fa6971c2ba08350a157ddb2f085d35ee01c39a912277942f8ce201352df3a75f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1700980341,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same dragonfly without the leaf.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2427",
+   "family_id": "F427",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2427_DarkWinged_AtTheStream",
+   "asset_name": "Dragonfly resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2427_DarkWinged_AtTheStream.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2427_DarkWinged_AtTheStream.png"
+   },
+   "dimensions_m": [
+    0.1479,
+    0.1164,
+    0.3602
+   ],
+   "bounds_min_m": [
+    -0.0597,
+    -0.0639,
+    -0.2101
+   ],
+   "bounds_max_m": [
+    0.0882,
+    0.0525,
+    0.1501
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "in the thorax, looking along +X",
+   "material_slots": [
+    "M_BM_SkinDragonflyNightWing",
+    "M_BM_Eyes",
+    "M_BM_WillowRod",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11190,
+   "vertices": 5712,
+   "geometry_sha256": "90724f1c8f80f42517d264c8c594aca70117dbffbb60eddd18edcaf78c93d5d8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1450782104,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Slender green-blue dragonfly with broad dark wings shut above its back, on a rush stem.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Eyes: 2.15x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2927",
+   "family_id": "F427",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2927_Dragonfly_TailRaised_OnStone",
+   "asset_name": "Dragonfly resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2927_Dragonfly_TailRaised_OnStone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2927_Dragonfly_TailRaised_OnStone.png"
+   },
+   "dimensions_m": [
+    0.1748,
+    0.1265,
+    0.0694
+   ],
+   "bounds_min_m": [
+    -0.0916,
+    -0.0647,
+    -0.0098
+   ],
+   "bounds_max_m": [
+    0.0831,
+    0.0618,
+    0.0595
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the middle of the stone at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_SkinDragonflyRust",
+    "M_BM_DragonflyWing",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 17046,
+   "vertices": 8650,
+   "geometry_sha256": "310bd635979f35d0f5d5b2c8b79a0e3cefb881ec8c3ee493efd51e1a76b7b30e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1862158711,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Rust-red dragonfly on a stone, wings pulled forward and down, abdomen bent up and to its left.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 2 of 17046 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2927",
+   "family_id": "F427",
+   "variant_id": "V6",
+   "role": "companion",
+   "name": "ORRA-2927_Dragonfly_TailRaised_NoStone",
+   "asset_name": "Dragonfly resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2927_Dragonfly_TailRaised_NoStone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2927_Dragonfly_TailRaised_NoStone.png"
+   },
+   "dimensions_m": [
+    0.0837,
+    0.0931,
+    0.0335
+   ],
+   "bounds_min_m": [
+    -0.0492,
+    -0.0466,
+    -0.0
+   ],
+   "bounds_max_m": [
+    0.0345,
+    0.0466,
+    0.0334
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the feet, looking along +X",
+   "material_slots": [
+    "M_BM_SkinDragonflyRust",
+    "M_BM_DragonflyWing",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 10932,
+   "vertices": 5504,
+   "geometry_sha256": "14e5d4f111ef998f824fb07bd3a646232ce4d66e66bb9b8033361d19103c4ef7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 64328038,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same dragonfly without the stone.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 2 of 10932 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1939",
+   "family_id": "F439",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1939_DomedNest_UnderALedge",
+   "asset_name": "Bird nest prop",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1939_DomedNest_UnderALedge.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1939_DomedNest_UnderALedge.png"
+   },
+   "dimensions_m": [
+    0.5024,
+    0.3787,
+    0.4363
+   ],
+   "bounds_min_m": [
+    -0.2599,
+    -0.1315,
+    -0.0288
+   ],
+   "bounds_max_m": [
+    0.2425,
+    0.2473,
+    0.4075
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the middle of the stone at ground level; the open side faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_Moss",
+    "M_BM_WillowRod",
+    "M_BM_RushCord",
+    "M_BM_FoliageAtlas",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 56496,
+   "vertices": 33054,
+   "geometry_sha256": "bf131b7edb47ae430be4b14b380b378db6858af1b43d8dd801b1d98d44771474",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1888900044,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Ball of moss and grass, 15 cm wide, under a limestone ledge; the entrance is in its side.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1939",
+   "family_id": "F439",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1939_DomedNest_Hatchlings_Alone",
+   "asset_name": "Bird nest prop",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1939_DomedNest_Hatchlings_Alone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1939_DomedNest_Hatchlings_Alone.png"
+   },
+   "dimensions_m": [
+    0.1839,
+    0.1653,
+    0.1606
+   ],
+   "bounds_min_m": [
+    -0.0926,
+    -0.0894,
+    -0.0057
+   ],
+   "bounds_max_m": [
+    0.0914,
+    0.0759,
+    0.1549
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the middle of the nest; the entrance faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_Moss",
+    "M_BM_WillowRod",
+    "M_BM_RushCord",
+    "M_BM_FoliageAtlas",
+    "M_BM_SkinHatchling"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 73784,
+   "vertices": 41956,
+   "geometry_sha256": "127d5fcc9471e83a44640607005f8d605d67e372ac76448db8561b8f28f388de",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 173557711,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same nest without the ledge; two hatchlings look out of the entrance.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2439",
+   "family_id": "F439",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2439_FloatingNest_InTheReed",
+   "asset_name": "Bird nest prop",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2439_FloatingNest_InTheReed.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2439_FloatingNest_InTheReed.png"
+   },
+   "dimensions_m": [
+    0.9417,
+    1.0647,
+    1.5384
+   ],
+   "bounds_min_m": [
+    -0.3946,
+    -0.5662,
+    -0.4203
+   ],
+   "bounds_max_m": [
+    0.547,
+    0.4985,
+    1.1181
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the raft at the water line; the stems reach 0.42 m below it",
+   "material_slots": [
+    "M_BM_RushCord",
+    "M_BM_WillowRod",
+    "M_BM_FoliageAtlas",
+    "M_BM_EggShell"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 40431,
+   "vertices": 27208,
+   "geometry_sha256": "27e5ef618256e7950eb84a0ccbc9fd463c62151284b8cb62c8b2b23005442250",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1010552112,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Floating nest of water plants, 0.55 m wide, tied to nine reed stems, with five eggs.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_EggShell: 0.363x the density its 0.03 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2439",
+   "family_id": "F439",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2439_FloatingNest_Empty",
+   "asset_name": "Bird nest prop",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2439_FloatingNest_Empty.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2439_FloatingNest_Empty.png"
+   },
+   "dimensions_m": [
+    1.0399,
+    1.0556,
+    1.5481
+   ],
+   "bounds_min_m": [
+    -0.5318,
+    -0.5021,
+    -0.4204
+   ],
+   "bounds_max_m": [
+    0.5081,
+    0.5534,
+    1.1277
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the raft at the water line; the stems reach 0.42 m below it",
+   "material_slots": [
+    "M_BM_RushCord",
+    "M_BM_WillowRod",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 37571,
+   "vertices": 25493,
+   "geometry_sha256": "9ae1c91211333a2a153f1c42227bc5e26ac770885d6d1b681278c142c3adaee9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 675922249,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same nest without eggs.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2939",
+   "family_id": "F439",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2939_SlippedNest_BrokenEgg",
+   "asset_name": "Bird nest prop",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2939_SlippedNest_BrokenEgg.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2939_SlippedNest_BrokenEgg.png"
+   },
+   "dimensions_m": [
+    0.4006,
+    0.2549,
+    0.3277
+   ],
+   "bounds_min_m": [
+    -0.2141,
+    -0.1345,
+    -0.2127
+   ],
+   "bounds_max_m": [
+    0.1864,
+    0.1204,
+    0.115
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "in the fork of the branch",
+   "material_slots": [
+    "M_BM_RushCord",
+    "M_BM_WillowRod",
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas",
+    "M_BM_BarkFissured",
+    "M_BM_EggShell"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 37579,
+   "vertices": 23323,
+   "geometry_sha256": "9d9f799e7978735ace32f160aa7e63502670459546bd2ba4fa3ed1b0a415a01f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2135136735,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Last year's cup nest has slid out of its fork and hangs by its own grass; half an egg shell is caught in it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1940",
+   "family_id": "F440",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1940_Burrow_UnderARoot",
+   "asset_name": "Burrow entrance ground prop",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1940_Burrow_UnderARoot.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1940_Burrow_UnderARoot.png"
+   },
+   "dimensions_m": [
+    1.6028,
+    1.4377,
+    0.6011
+   ],
+   "bounds_min_m": [
+    -0.8021,
+    -0.6161,
+    -0.0461
+   ],
+   "bounds_max_m": [
+    0.8007,
+    0.8216,
+    0.555
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the hump at ground level; the hole faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_EarthPacked",
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 46250,
+   "vertices": 32208,
+   "geometry_sha256": "19b2095038c5f68fbbcdbf16c90d1a293cdabd0966e42beb8adcbe81bc92bc75",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1939859938,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hole under a thick root in a low bank, 1.4 m wide, with dry leaves blown in front of it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2440",
+   "family_id": "F440",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2440_Burrow_RiverBankSlide",
+   "asset_name": "Burrow entrance ground prop",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2440_Burrow_RiverBankSlide.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2440_Burrow_RiverBankSlide.png"
+   },
+   "dimensions_m": [
+    2.0858,
+    1.4577,
+    1.1507
+   ],
+   "bounds_min_m": [
+    -1.0438,
+    -0.605,
+    -0.1772
+   ],
+   "bounds_max_m": [
+    1.0421,
+    0.8527,
+    0.9735
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the bank at the water line; the hole faces -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_EarthPacked",
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 74160,
+   "vertices": 45064,
+   "geometry_sha256": "f5baa08dc97ea3b7e5cb720961a4e597751c3af82ace73feafaa189ec58f2289",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1247027487,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Entrance in a steep river bank just above the water, with a wet slide worn into the clay.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2940",
+   "family_id": "F440",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2940_Burrow_RoofFallenIn",
+   "asset_name": "Burrow entrance ground prop",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2940_Burrow_RoofFallenIn.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2940_Burrow_RoofFallenIn.png"
+   },
+   "dimensions_m": [
+    1.653,
+    1.6657,
+    0.5774
+   ],
+   "bounds_min_m": [
+    -0.7311,
+    -0.7881,
+    -0.0557
+   ],
+   "bounds_max_m": [
+    0.9218,
+    0.8775,
+    0.5217
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the hump at ground level; the trench opens towards -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_EarthPacked",
+    "M_BM_FoliageAtlas",
+    "M_BM_BarkFissured",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 95366,
+   "vertices": 54852,
+   "geometry_sha256": "aca335dc96e0204655f7213d22451dc3e4fc475c982d2bdaf25a1dd9a8691300",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 443937856,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old burrow whose roof has come down: an open trench with clods, the thrown-out earth to one side, a second hole begun and given up.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1933",
+   "family_id": "F433",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1933_Hare_InItsForm",
+   "asset_name": "Hare neutral pose mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1933_Hare_InItsForm.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1933_Hare_InItsForm.png"
+   },
+   "dimensions_m": [
+    0.8646,
+    0.6538,
+    0.3005
+   ],
+   "bounds_min_m": [
+    -0.4226,
+    -0.3294,
+    -0.03
+   ],
+   "bounds_max_m": [
+    0.4419,
+    0.3245,
+    0.2705
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the hollow at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinHareForm",
+    "M_BM_Eyes",
+    "M_BM_Horn",
+    "M_BM_EarthPacked",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 61543,
+   "vertices": 73101,
+   "geometry_sha256": "b5fa111576c59617e7d1d6df0cbca664ac95b683008020acdc10688e0981d16b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 102658509,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hare pressed flat into its form, a hollow in long grass; the grass behind it leans over its back, ears flat.",
+   "custom_normals": "undersides of the hair locks use the normal of the coat",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinHareForm: 0.291x the density its 0.7886 m tile implies; M_BM_Eyes: 0.474x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1933",
+   "family_id": "F433",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1933_Hare_InItsForm_Alone",
+   "asset_name": "Hare neutral pose mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1933_Hare_InItsForm_Alone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1933_Hare_InItsForm_Alone.png"
+   },
+   "dimensions_m": [
+    0.5015,
+    0.2883,
+    0.213
+   ],
+   "bounds_min_m": [
+    -0.2596,
+    -0.1443,
+    -0.0129
+   ],
+   "bounds_max_m": [
+    0.2419,
+    0.144,
+    0.2
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinHareForm",
+    "M_BM_Eyes",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 43092,
+   "vertices": 52131,
+   "geometry_sha256": "9925a0e45138a5473e8949efe9bddea71b03b855cf651dba5caa1c8a8863b5ab",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 14411051,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same hare without its hollow, to lay in grass of your own.",
+   "custom_normals": "undersides of the hair locks use the normal of the coat",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinHareForm: 0.291x the density its 0.7886 m tile implies; M_BM_Eyes: 0.474x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2433",
+   "family_id": "F433",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2433_Hare_SaltMarshDrinking",
+   "asset_name": "Hare neutral pose mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2433_Hare_SaltMarshDrinking.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2433_Hare_SaltMarshDrinking.png"
+   },
+   "dimensions_m": [
+    0.5014,
+    0.291,
+    0.2902
+   ],
+   "bounds_min_m": [
+    -0.2707,
+    -0.1455,
+    -0.0035
+   ],
+   "bounds_max_m": [
+    0.2308,
+    0.1455,
+    0.2867
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at the water line, looking along +X",
+   "material_slots": [
+    "M_BM_SkinHareSalt",
+    "M_BM_Eyes",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 50668,
+   "vertices": 52619,
+   "geometry_sha256": "eb2aefc43701cf1624bce89055e38a3a00fa7b29c5206dc0adc383bbe9579b2e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1320324583,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Grey hare of the salt marsh crouching to drink; mouth at the water line z = 0, forelegs and chin wet.",
+   "custom_normals": "undersides of the hair locks use the normal of the coat",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Eyes: 0.474x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2933",
+   "family_id": "F433",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2933_Hare_WashingAnEar",
+   "asset_name": "Hare neutral pose mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2933_Hare_WashingAnEar.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2933_Hare_WashingAnEar.png"
+   },
+   "dimensions_m": [
+    0.41,
+    0.2912,
+    0.5428
+   ],
+   "bounds_min_m": [
+    -0.2628,
+    -0.146,
+    -0.005
+   ],
+   "bounds_max_m": [
+    0.1473,
+    0.1452,
+    0.5378
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinHareWash",
+    "M_BM_Eyes",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 52380,
+   "vertices": 56769,
+   "geometry_sha256": "c33659614cab288829882588f1adb17dc89b7e94b4aa7a63368d083fff1f2eea",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1835261235,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hare sitting up, the left ear drawn down between both forepaws; left and right side are different.",
+   "custom_normals": "undersides of the hair locks use the normal of the coat",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Eyes: 0.474x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1934",
+   "family_id": "F434",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1934_Fox_CurledAsleep",
+   "asset_name": "Small fox neutral pose mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1934_Fox_CurledAsleep.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1934_Fox_CurledAsleep.png"
+   },
+   "dimensions_m": [
+    0.4058,
+    0.4824,
+    0.2326
+   ],
+   "bounds_min_m": [
+    -0.1938,
+    -0.2619,
+    -0.0259
+   ],
+   "bounds_max_m": [
+    0.212,
+    0.2205,
+    0.2067
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the ring at ground level",
+   "material_slots": [
+    "M_BM_SkinFoxCurl",
+    "M_BM_Eyes",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 62996,
+   "vertices": 76159,
+   "geometry_sha256": "65ea9d3abeb04427a2e9be99c21ef53f9d52300dba215e66b216403f9e1642ca",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1508954184,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fox asleep in a ring with its brush over nose and feet, eyes shut, 0.47 m across.",
+   "custom_normals": "undersides of the hair locks use the normal of the coat",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinFoxCurl: 0.282x the density its 1.0446 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2434",
+   "family_id": "F434",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2434_Fox_NoseToTheSand",
+   "asset_name": "Small fox neutral pose mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2434_Fox_NoseToTheSand.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2434_Fox_NoseToTheSand.png"
+   },
+   "dimensions_m": [
+    0.8404,
+    0.2371,
+    0.4201
+   ],
+   "bounds_min_m": [
+    -0.5014,
+    -0.1175,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.339,
+    0.1196,
+    0.4201
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinFoxShore",
+    "M_BM_Eyes",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 56256,
+   "vertices": 48370,
+   "geometry_sha256": "4c913790fcfec8e8fe47a1c59d6e4b83015114c0d01f85b8735e631a11797549",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1585257149,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fox walking along the tide line with its nose down; legs, belly and brush wet.",
+   "custom_normals": "undersides of the hair locks use the normal of the coat",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinFoxShore: 0.291x the density its 1.5684 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2934",
+   "family_id": "F434",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2934_Fox_Stretching",
+   "asset_name": "Small fox neutral pose mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2934_Fox_Stretching.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2934_Fox_Stretching.png"
+   },
+   "dimensions_m": [
+    0.9466,
+    0.248,
+    0.5151
+   ],
+   "bounds_min_m": [
+    -0.5601,
+    -0.1177,
+    -0.0084
+   ],
+   "bounds_max_m": [
+    0.3865,
+    0.1303,
+    0.5067
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinFoxBow",
+    "M_BM_Eyes",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 65540,
+   "vertices": 67644,
+   "geometry_sha256": "b04c263ea395dfcfaaae8f92fd7ac500ee35457866bf3e16d43b3ac22d46f0c4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 223844897,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fox stretching after sleep: elbows down, rump and brush up.",
+   "custom_normals": "undersides of the hair locks use the normal of the coat",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinFoxBow: 0.291x the density its 1.9179 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1935",
+   "family_id": "F435",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1935_Goat_LyingDown",
+   "asset_name": "Grazing goat analogue neutral mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1935_Goat_LyingDown.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1935_Goat_LyingDown.png"
+   },
+   "dimensions_m": [
+    1.1477,
+    0.5068,
+    0.9184
+   ],
+   "bounds_min_m": [
+    -0.5301,
+    -0.2509,
+    -0.0666
+   ],
+   "bounds_max_m": [
+    0.6176,
+    0.2559,
+    0.8518
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the middle of the body at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinGoatLying",
+    "M_BM_Horn",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 94110,
+   "vertices": 108878,
+   "geometry_sha256": "eb40fef5f21b719103a199b6c3307382e96ea6a1a1fac111d551ba23fc340eba",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1728953666,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Goat lying down with folded legs, head up, eyes half shut.",
+   "custom_normals": "undersides of the hair locks use the normal of the coat",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinGoatLying: 0.277x the density its 2.4556 m tile implies; M_BM_Eyes: 0.334x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2435",
+   "family_id": "F435",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2435_Goat_ForefeetOnLedge",
+   "asset_name": "Grazing goat analogue neutral mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2435_Goat_ForefeetOnLedge.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2435_Goat_ForefeetOnLedge.png"
+   },
+   "dimensions_m": [
+    1.348,
+    0.7512,
+    1.5438
+   ],
+   "bounds_min_m": [
+    -0.5281,
+    -0.3942,
+    -0.033
+   ],
+   "bounds_max_m": [
+    0.8198,
+    0.357,
+    1.5108
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the body at the height of the hind feet, looking along +X",
+   "material_slots": [
+    "M_BM_SkinGoatClimb",
+    "M_BM_Horn",
+    "M_BM_Eyes",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 109560,
+   "vertices": 116721,
+   "geometry_sha256": "8251ce9af91683c2c0a8a2e793743a562b44ce7e496e64189e9d23dd8dc022d7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 416471636,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Goat with its forefeet on a tide-worn ledge, 0.30 and 0.37 m up, looking out to one side.",
+   "custom_normals": "undersides of the hair locks use the normal of the coat",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinGoatClimb: 0.273x the density its 3.2982 m tile implies; M_BM_Eyes: 0.334x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2435",
+   "family_id": "F435",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2435_Goat_ForefeetUp_Alone",
+   "asset_name": "Grazing goat analogue neutral mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2435_Goat_ForefeetUp_Alone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2435_Goat_ForefeetUp_Alone.png"
+   },
+   "dimensions_m": [
+    1.1639,
+    0.3969,
+    1.5111
+   ],
+   "bounds_min_m": [
+    -0.534,
+    -0.1994,
+    -0.0003
+   ],
+   "bounds_max_m": [
+    0.6299,
+    0.1976,
+    1.5108
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the body at the height of the hind feet, looking along +X",
+   "material_slots": [
+    "M_BM_SkinGoatClimb",
+    "M_BM_Horn",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 101598,
+   "vertices": 112642,
+   "geometry_sha256": "f81f7ce37aee1908dcc9a1fab07f47af070478d92a859e6f4db00b1f744770ca",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1083092592,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same goat without the ledge: put the forefeet on something 0.30 m (left) and 0.37 m (right) high, 0.28 and 0.39 m in front of the pivot.",
+   "custom_normals": "undersides of the hair locks use the normal of the coat",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinGoatClimb: 0.273x the density its 3.2982 m tile implies; M_BM_Eyes: 0.334x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2935",
+   "family_id": "F435",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2935_Goat_GrazingOnKnees",
+   "asset_name": "Grazing goat analogue neutral mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2935_Goat_GrazingOnKnees.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2935_Goat_GrazingOnKnees.png"
+   },
+   "dimensions_m": [
+    1.1686,
+    0.3944,
+    0.8272
+   ],
+   "bounds_min_m": [
+    -0.5506,
+    -0.1958,
+    -0.047
+   ],
+   "bounds_max_m": [
+    0.618,
+    0.1986,
+    0.7802
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinGoatKneel",
+    "M_BM_Horn",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 100158,
+   "vertices": 111907,
+   "geometry_sha256": "7e35a6da24566a52d42e8421731c1810b6b0121382f513dcd6f178012732f774",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1805549400,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Goat grazing on its knees, the right horn broken off.",
+   "custom_normals": "undersides of the hair locks use the normal of the coat",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinGoatKneel: 0.273x the density its 2.5436 m tile implies; M_BM_Eyes: 0.334x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1936",
+   "family_id": "F436",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1936_PackAnimal_TailToTheWind",
+   "asset_name": "Pack animal neutral base mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1936_PackAnimal_TailToTheWind.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1936_PackAnimal_TailToTheWind.png"
+   },
+   "dimensions_m": [
+    1.9455,
+    0.7187,
+    1.3515
+   ],
+   "bounds_min_m": [
+    -0.8473,
+    -0.3461,
+    -0.0011
+   ],
+   "bounds_max_m": [
+    1.0981,
+    0.3726,
+    1.3504
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinPackWind",
+    "M_BM_Eyes",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 116098,
+   "vertices": 129936,
+   "geometry_sha256": "640a1128455bb403ddca9ff6dae89c970ba40778c72b7fc81d03645dfa0919f9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1739573232,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pack animal standing with its tail to the wind: head low, feet close together, long hair blown forward.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinPackWind: 0.277x the density its 4.2148 m tile implies; M_BM_Eyes: 0.214x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2436",
+   "family_id": "F436",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2436_PackAnimal_WadingToDrink",
+   "asset_name": "Pack animal neutral base mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2436_PackAnimal_WadingToDrink.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2436_PackAnimal_WadingToDrink.png"
+   },
+   "dimensions_m": [
+    2.013,
+    0.6581,
+    1.3561
+   ],
+   "bounds_min_m": [
+    -1.0205,
+    -0.332,
+    -0.301
+   ],
+   "bounds_max_m": [
+    0.9926,
+    0.3261,
+    1.055
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the body at the WATER LINE; the feet stand 0.30 m deeper",
+   "material_slots": [
+    "M_BM_SkinPackWade",
+    "M_BM_Eyes",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 109426,
+   "vertices": 119010,
+   "geometry_sha256": "0e1053ecf59b6a93d1f6fbb4d54cfc6d059e98b8f193af0d45a9c918ef78156f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1443922680,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pack animal drinking; mouth at the water line z = 0, the feet 0.30 m below it, legs wet.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinPackWade: 0.28x the density its 4.2691 m tile implies; M_BM_Eyes: 0.214x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2936",
+   "family_id": "F436",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2936_PackAnimal_AsleepHeadBack",
+   "asset_name": "Pack animal neutral base mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2936_PackAnimal_AsleepHeadBack.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2936_PackAnimal_AsleepHeadBack.png"
+   },
+   "dimensions_m": [
+    2.1064,
+    1.1265,
+    0.8903
+   ],
+   "bounds_min_m": [
+    -1.0619,
+    -0.5408,
+    -0.1703
+   ],
+   "bounds_max_m": [
+    1.0445,
+    0.5857,
+    0.7201
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the middle of the body at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinPackLying",
+    "M_BM_Eyes",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 103990,
+   "vertices": 116318,
+   "geometry_sha256": "70f6e638e5f6f2da1d1733199758cf28e611a243fb1fb0b16e0257e0ade30b7a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1418231580,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pack animal asleep on the ground: head laid back along the left flank, right foreleg stretched out.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_SkinPackLying: 0.278x the density its 3.9498 m tile implies; M_BM_Eyes: 0.214x the density its 0.02 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1928",
+   "family_id": "F428",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1928_Crab_UnderALedge",
+   "asset_name": "Coastal crab model",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1928_Crab_UnderALedge.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1928_Crab_UnderALedge.png"
+   },
+   "dimensions_m": [
+    0.5419,
+    0.4679,
+    0.1703
+   ],
+   "bounds_min_m": [
+    -0.26,
+    -0.2424,
+    -0.0222
+   ],
+   "bounds_max_m": [
+    0.2819,
+    0.2255,
+    0.1481
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the crab on the sand, looking along +X",
+   "material_slots": [
+    "M_BM_SkinCrabHidden",
+    "M_BM_Eyes",
+    "M_BM_Horn",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 39472,
+   "vertices": 19865,
+   "geometry_sha256": "577c725784b6370dbf0e0bbf32c9446ef848f11e30392654dbc98bb27872c476",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1442160273,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Crab pressed into the sand under a ledge, sand on its shell, claws folded.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1928",
+   "family_id": "F428",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1928_Crab_Buried_Alone",
+   "asset_name": "Coastal crab model",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1928_Crab_Buried_Alone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1928_Crab_Buried_Alone.png"
+   },
+   "dimensions_m": [
+    0.2092,
+    0.171,
+    0.0507
+   ],
+   "bounds_min_m": [
+    -0.0519,
+    -0.0848,
+    -0.0007
+   ],
+   "bounds_max_m": [
+    0.1573,
+    0.0862,
+    0.05
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the crab on the sand, looking along +X; the shell reaches below z = 0",
+   "material_slots": [
+    "M_BM_SkinCrabHidden",
+    "M_BM_Eyes",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 23332,
+   "vertices": 11686,
+   "geometry_sha256": "695d460d46cb7eb71418a75537eba9bed2e8339c522899790594744c09d5a8ad",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 595533365,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same crab without ledge and sand: the lower part of the shell lies under z = 0.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2428",
+   "family_id": "F428",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2428_Crab_Swimming",
+   "asset_name": "Coastal crab model",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2428_Crab_Swimming.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2428_Crab_Swimming.png"
+   },
+   "dimensions_m": [
+    0.3445,
+    0.2915,
+    0.0905
+   ],
+   "bounds_min_m": [
+    -0.1406,
+    -0.1463,
+    0.0008
+   ],
+   "bounds_max_m": [
+    0.2039,
+    0.1452,
+    0.0913
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinCrabSwimming",
+    "M_BM_Eyes",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 33404,
+   "vertices": 16699,
+   "geometry_sha256": "06f81debafae2686dbbbdcd654f6f1eb7eefb77cdddf1c3abea55d6fe38d19b3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1694311149,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Swimming crab: flat grey-green shell with a spine on each side, last pair of legs broadened to paddles.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2928",
+   "family_id": "F428",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2928_Crab_ClawGrowingBack",
+   "asset_name": "Coastal crab model",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2928_Crab_ClawGrowingBack.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2928_Crab_ClawGrowingBack.png"
+   },
+   "dimensions_m": [
+    0.3223,
+    0.3004,
+    0.0978
+   ],
+   "bounds_min_m": [
+    -0.0792,
+    -0.1388,
+    0.0004
+   ],
+   "bounds_max_m": [
+    0.2431,
+    0.1616,
+    0.0981
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinCrabRegrown",
+    "M_BM_Eyes",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 28980,
+   "vertices": 14506,
+   "geometry_sha256": "70fbcf32768fcb5c5ab570bf792cd96e1210314b52ac3aa99bd4f7eae63bd665",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 216760991,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Crab with six walking legs instead of eight, a large left claw and a small pale right one that is growing back.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1929",
+   "family_id": "F429",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1929_Fish_RestingOnTheBottom",
+   "asset_name": "Freshwater fish neutral model",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1929_Fish_RestingOnTheBottom.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1929_Fish_RestingOnTheBottom.png"
+   },
+   "dimensions_m": [
+    0.3513,
+    0.1961,
+    0.0984
+   ],
+   "bounds_min_m": [
+    -0.1915,
+    -0.0981,
+    -0.0054
+   ],
+   "bounds_max_m": [
+    0.1598,
+    0.0981,
+    0.093
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the river bed under the body, looking along +X",
+   "material_slots": [
+    "M_BM_SkinBottomFish",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18444,
+   "vertices": 9342,
+   "geometry_sha256": "0700336287f88d424aecfc02b464818d7dac0eff8ee8ccc4bbcb3a79ba796eaf",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1919912718,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bottom fish at rest: broad head, eyes on top, breast fins spread on the ground, two back fins.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2429",
+   "family_id": "F429",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2429_Fish_SeaRunSilver",
+   "asset_name": "Freshwater fish neutral model",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2429_Fish_SeaRunSilver.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2429_Fish_SeaRunSilver.png"
+   },
+   "dimensions_m": [
+    0.5895,
+    0.1205,
+    0.1819
+   ],
+   "bounds_min_m": [
+    -0.338,
+    -0.0499,
+    -0.0796
+   ],
+   "bounds_max_m": [
+    0.2515,
+    0.0706,
+    0.1023
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the body",
+   "material_slots": [
+    "M_BM_SkinSeaRunFish",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15108,
+   "vertices": 7673,
+   "geometry_sha256": "58ed3ff3ab26c8e97ff9a721e0623bdd63918c685eb2b9021b001a8707776b35",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1735114496,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Sea-run fish fresh from salt water: slim, silver, dark back, deeply forked tail.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2929",
+   "family_id": "F429",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2929_Fish_ScarredRubbing",
+   "asset_name": "Freshwater fish neutral model",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2929_Fish_ScarredRubbing.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2929_Fish_ScarredRubbing.png"
+   },
+   "dimensions_m": [
+    0.4397,
+    0.1778,
+    0.1541
+   ],
+   "bounds_min_m": [
+    -0.2473,
+    -0.0752,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.1924,
+    0.1027,
+    0.1541
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the river bed under the body, looking along +X",
+   "material_slots": [
+    "M_BM_SkinScarredFish",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 16220,
+   "vertices": 8230,
+   "geometry_sha256": "b238cd571b2015617e10777e40b4e23385a45682da58abd4c23160326d75e003",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1991772513,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old scarred fish that rolls on its side and rubs on the gravel: right breast fin and tail are damaged.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1930",
+   "family_id": "F430",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1930_SmallFish_InTheLeeOfAStone",
+   "asset_name": "School of small fish visual mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1930_SmallFish_InTheLeeOfAStone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1930_SmallFish_InTheLeeOfAStone.png"
+   },
+   "dimensions_m": [
+    0.7259,
+    0.2726,
+    0.2035
+   ],
+   "bounds_min_m": [
+    -0.395,
+    -0.1476,
+    -0.1064
+   ],
+   "bounds_max_m": [
+    0.3309,
+    0.1251,
+    0.0971
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the school; put it under water",
+   "material_slots": [
+    "M_BM_SkinSmallFish"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 55088,
+   "vertices": 27896,
+   "geometry_sha256": "62c04f66c4b7fa8c1837580bdaecfaca02b74a3ab26aa8f01fb7d5323406e370",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1083842379,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "44 small fish packed into the still water behind a stone, all heads up the current.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2430",
+   "family_id": "F430",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2430_SilverRibbon_AlongTheShore",
+   "asset_name": "School of small fish visual mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2430_SilverRibbon_AlongTheShore.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2430_SilverRibbon_AlongTheShore.png"
+   },
+   "dimensions_m": [
+    2.333,
+    0.4949,
+    0.178
+   ],
+   "bounds_min_m": [
+    -1.1868,
+    -0.1843,
+    -0.1049
+   ],
+   "bounds_max_m": [
+    1.1462,
+    0.3106,
+    0.073
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the school; put it under water",
+   "material_slots": [
+    "M_BM_SkinSandEel"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 102960,
+   "vertices": 51840,
+   "geometry_sha256": "44e28f5f9fd8f0c3e4b658e6e82e0cba3582422114347d4ab829da47215dc9e9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 240581879,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "60 slim silver fish, 11 to 17 cm long, in a winding ribbon.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2930",
+   "family_id": "F430",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2930_LooseRing_WithStragglers",
+   "asset_name": "School of small fish visual mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2930_LooseRing_WithStragglers.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2930_LooseRing_WithStragglers.png"
+   },
+   "dimensions_m": [
+    1.8482,
+    1.5532,
+    0.5817
+   ],
+   "bounds_min_m": [
+    -0.7027,
+    -0.7888,
+    -0.3393
+   ],
+   "bounds_max_m": [
+    1.1455,
+    0.7644,
+    0.2425
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the ring; put it under water",
+   "material_slots": [
+    "M_BM_SkinShoalFish"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 48444,
+   "vertices": 24618,
+   "geometry_sha256": "c38f5fde6fd1c3295ff45b0d511d716764926c689d6d9b7ca9cf457bb1c88cb4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1669771373,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "33 fish circling in an open ring, three of them just coming in.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1932",
+   "family_id": "F432",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1932_Lizard_CurledInAHollow",
+   "asset_name": "Lizard resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1932_Lizard_CurledInAHollow.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1932_Lizard_CurledInAHollow.png"
+   },
+   "dimensions_m": [
+    0.4201,
+    0.3618,
+    0.2097
+   ],
+   "bounds_min_m": [
+    -0.2228,
+    -0.1443,
+    -0.0246
+   ],
+   "bounds_max_m": [
+    0.1973,
+    0.2175,
+    0.1851
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the hollow at ground level",
+   "material_slots": [
+    "M_BM_SkinLizardCurled",
+    "M_BM_Eyes",
+    "M_BM_JointGrit",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 59752,
+   "vertices": 30009,
+   "geometry_sha256": "01904132aa5c35fd65fe72af3465b038723c98902e989df31bca0f6667573a78",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 949524274,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Lizard curled up in a weathered hollow of the rock, tail round its feet.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1932",
+   "family_id": "F432",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1932_Lizard_Curled_Alone",
+   "asset_name": "Lizard resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1932_Lizard_Curled_Alone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1932_Lizard_Curled_Alone.png"
+   },
+   "dimensions_m": [
+    0.2512,
+    0.2091,
+    0.0644
+   ],
+   "bounds_min_m": [
+    -0.1136,
+    -0.1018,
+    -0.0132
+   ],
+   "bounds_max_m": [
+    0.1376,
+    0.1073,
+    0.0512
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the ring on the ground",
+   "material_slots": [
+    "M_BM_SkinLizardCurled",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 44252,
+   "vertices": 22181,
+   "geometry_sha256": "db93109436ab5dd62d161bf12f8ac5d5679a3e3b14d961e05291774c69a2e95d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1562920761,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same lizard without the rock.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2432",
+   "family_id": "F432",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2432_WaterLizard_OnDriftwood",
+   "asset_name": "Lizard resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2432_WaterLizard_OnDriftwood.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2432_WaterLizard_OnDriftwood.png"
+   },
+   "dimensions_m": [
+    0.7954,
+    0.2328,
+    0.1664
+   ],
+   "bounds_min_m": [
+    -0.4295,
+    -0.0916,
+    -0.0035
+   ],
+   "bounds_max_m": [
+    0.3659,
+    0.1412,
+    0.1629
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the trunk at ground level",
+   "material_slots": [
+    "M_BM_SkinLizardWater",
+    "M_BM_Eyes",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 41260,
+   "vertices": 20784,
+   "geometry_sha256": "7dbe212ec5941edc84e92df2ffd9f3a99b481fcc9bc6edc6910c33cd2a4454b0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1370100379,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Dark water lizard with a tall rudder tail on a stranded trunk.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2432",
+   "family_id": "F432",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2432_WaterLizard_Alone",
+   "asset_name": "Lizard resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2432_WaterLizard_Alone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2432_WaterLizard_Alone.png"
+   },
+   "dimensions_m": [
+    0.4891,
+    0.1846,
+    0.1252
+   ],
+   "bounds_min_m": [
+    -0.335,
+    -0.0916,
+    -0.0443
+   ],
+   "bounds_max_m": [
+    0.1541,
+    0.093,
+    0.0809
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet on the branch or stone it sits on",
+   "material_slots": [
+    "M_BM_SkinLizardWater",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 36268,
+   "vertices": 18182,
+   "geometry_sha256": "26ceecf7bd2b2e812eae050c09f6423c8213f876f06a0d2315b179d68296ca53",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1959057033,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same lizard without the trunk; the tail hangs below the pivot.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2932",
+   "family_id": "F432",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2932_Lizard_RegrownTail",
+   "asset_name": "Lizard resting mesh",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2932_Lizard_RegrownTail.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2932_Lizard_RegrownTail.png"
+   },
+   "dimensions_m": [
+    0.3324,
+    0.1808,
+    0.0709
+   ],
+   "bounds_min_m": [
+    -0.2217,
+    -0.0847,
+    -0.0095
+   ],
+   "bounds_max_m": [
+    0.1106,
+    0.0961,
+    0.0615
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SkinLizardRegrown",
+    "M_BM_Eyes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 31664,
+   "vertices": 15886,
+   "geometry_sha256": "688e5abae61a76726ec7d80aef3dd79cf435d5d9100e8c422832e17dc6c21c42",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 341540953,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Lizard looking back over its shoulder with the left forefoot lifted; the end of its tail has grown back short and plain.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1931",
+   "family_id": "F431",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1931_SnailShells_SealedInACleft",
+   "asset_name": "Small snail shell cluster",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1931_SnailShells_SealedInACleft.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1931_SnailShells_SealedInACleft.png"
+   },
+   "dimensions_m": [
+    0.3032,
+    0.1851,
+    0.2161
+   ],
+   "bounds_min_m": [
+    -0.1465,
+    -0.0678,
+    -0.018
+   ],
+   "bounds_max_m": [
+    0.1567,
+    0.1173,
+    0.1981
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the middle of the stone",
+   "material_slots": [
+    "M_BM_SnailShell",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 94296,
+   "vertices": 47228,
+   "geometry_sha256": "6cf70012565eb92a06628da1b849491615d589beac319122e9f15205350e58da",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1289210188,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "19 garden snail shells side by side in a cleft of a mossy limestone block, mouths pressed to the rock.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2431",
+   "family_id": "F431",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2431_WinklesAndLimpets_TideStone",
+   "asset_name": "Small snail shell cluster",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2431_WinklesAndLimpets_TideStone.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2431_WinklesAndLimpets_TideStone.png"
+   },
+   "dimensions_m": [
+    0.2357,
+    0.1835,
+    0.1052
+   ],
+   "bounds_min_m": [
+    -0.1146,
+    -0.0894,
+    -0.0138
+   ],
+   "bounds_max_m": [
+    0.121,
+    0.0941,
+    0.0914
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the middle of the stone",
+   "material_slots": [
+    "M_BM_ClamShell",
+    "M_BM_SnailShell",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 57670,
+   "vertices": 29476,
+   "geometry_sha256": "4b61f585008eaaeb398cba39f0f319b5237650b375c4d033d14774aa87783999",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 91243992,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "14 winkles, 7 limpets and a crust of barnacles on a wet tide stone.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_ClamShell: 2.04x the density its 0.1 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2931",
+   "family_id": "F431",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2931_SnailShells_BrokenOpen",
+   "asset_name": "Small snail shell cluster",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2931_SnailShells_BrokenOpen.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2931_SnailShells_BrokenOpen.png"
+   },
+   "dimensions_m": [
+    0.1823,
+    0.1038,
+    0.0292
+   ],
+   "bounds_min_m": [
+    -0.0785,
+    -0.0495,
+    -0.0008
+   ],
+   "bounds_max_m": [
+    0.1038,
+    0.0543,
+    0.0284
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_SnailShell",
+    "M_BM_ClamShell"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 56944,
+   "vertices": 30196,
+   "geometry_sha256": "5b766ee8a9e52efc1998ec8cd7f8fa67f8f90da373ada97ef0f2a6377a5130cc",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1490829998,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Three broken shells with real wall thickness (one shows its twisted spindle), six shards and two whole shells.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1937",
+   "family_id": "F437",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1937_Anemones_ShadedNook",
+   "asset_name": "Tidepool anemone analogue",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1937_Anemones_ShadedNook.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1937_Anemones_ShadedNook.png"
+   },
+   "dimensions_m": [
+    0.3832,
+    0.2784,
+    0.2634
+   ],
+   "bounds_min_m": [
+    -0.1824,
+    -0.1086,
+    -0.018
+   ],
+   "bounds_max_m": [
+    0.2009,
+    0.1699,
+    0.2454
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the middle of the rock",
+   "material_slots": [
+    "M_BM_Anemone",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 64200,
+   "vertices": 33582,
+   "geometry_sha256": "75b1bb0fb363b1dcd53410dd81579b0e2fbc35ce7f0580810193f42f2f1b4b9b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1996076789,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Eleven anemones under an overhang, nine open and two shut.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Anemone: 2.53x the density its 0.1 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2437",
+   "family_id": "F437",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2437_Anemones_ShutAtLowTide",
+   "asset_name": "Tidepool anemone analogue",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2437_Anemones_ShutAtLowTide.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2437_Anemones_ShutAtLowTide.png"
+   },
+   "dimensions_m": [
+    0.3031,
+    0.2065,
+    0.1928
+   ],
+   "bounds_min_m": [
+    -0.1422,
+    -0.0743,
+    -0.0168
+   ],
+   "bounds_max_m": [
+    0.1609,
+    0.1322,
+    0.176
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the middle of the stone",
+   "material_slots": [
+    "M_BM_Anemone",
+    "M_BM_WaterFilm",
+    "M_BM_ClamShell",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 27758,
+   "vertices": 14905,
+   "geometry_sha256": "fe4b1536c0416b22498b1da45f1fd051c004f5fd0f4d3db2a3292fc3d5d47da1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 531308940,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Eight shut anemones and one half open one hang on the side of a wet stone; three carry a water drop.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_ClamShell: 2.53x the density its 0.1 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2937",
+   "family_id": "F437",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2937_Anemones_InTheCurrent",
+   "asset_name": "Tidepool anemone analogue",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2937_Anemones_InTheCurrent.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2937_Anemones_InTheCurrent.png"
+   },
+   "dimensions_m": [
+    0.301,
+    0.2157,
+    0.1511
+   ],
+   "bounds_min_m": [
+    -0.1506,
+    -0.1061,
+    -0.018
+   ],
+   "bounds_max_m": [
+    0.1504,
+    0.1096,
+    0.1331
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the middle of the stone; the current runs along +X",
+   "material_slots": [
+    "M_BM_Anemone",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 38928,
+   "vertices": 20552,
+   "geometry_sha256": "8c8c8c99c07faf8bc4f9fb64d7a1c8630e60bfc2ac4e2d27c9d7720206dee1a1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1713310978,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Seven anemones that lean over in a current along +X; the one in front is parting in two.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_Anemone: 2.14x the density its 0.1 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1938",
+   "family_id": "F438",
+   "variant_id": "V4",
+   "role": "primary",
+   "name": "ORRA-1938_Clams_HalfBuriedInSand",
+   "asset_name": "Clam shell pair",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1938_Clams_HalfBuriedInSand.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-1938_Clams_HalfBuriedInSand.png"
+   },
+   "dimensions_m": [
+    0.2738,
+    0.2254,
+    0.047
+   ],
+   "bounds_min_m": [
+    -0.1342,
+    -0.1177,
+    -0.0108
+   ],
+   "bounds_max_m": [
+    0.1396,
+    0.1077,
+    0.0362
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_JointGrit",
+    "M_BM_ClamShell",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 26842,
+   "vertices": 14025,
+   "geometry_sha256": "d58ddea59b1fb6b049ca0e810bbdc9b67c5d9e1384a0357b291e456d35b2c0b6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1222038342,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "One clam stands half buried, an empty pair lies beside it; four breathing holes in the sand.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2438",
+   "family_id": "F438",
+   "variant_id": "V5",
+   "role": "primary",
+   "name": "ORRA-2438_RiverMussels_MotherOfPearl",
+   "asset_name": "Clam shell pair",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2438_RiverMussels_MotherOfPearl.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2438_RiverMussels_MotherOfPearl.png"
+   },
+   "dimensions_m": [
+    0.1624,
+    0.1738,
+    0.0395
+   ],
+   "bounds_min_m": [
+    -0.044,
+    -0.1051,
+    -0.001
+   ],
+   "bounds_max_m": [
+    0.1185,
+    0.0687,
+    0.0385
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_MusselShell",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 21560,
+   "vertices": 11454,
+   "geometry_sha256": "e1cb5853445f40bc6a73a356c72816380e795835b1d23566c2d837c4bb24959a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1746210304,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "River mussels: an open pair, a single half and a shut young one; dark skin outside, mother of pearl inside.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2938",
+   "family_id": "F438",
+   "variant_id": "V6",
+   "role": "primary",
+   "name": "ORRA-2938_Clams_UnequalPairBored",
+   "asset_name": "Clam shell pair",
+   "category": "Local wildlife and environmental life",
+   "priority": "P3_Lore_Wildlife",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2938_Clams_UnequalPairBored.fbx",
+    "blend": "source/Batch_068.blend",
+    "preview": "previews/ORRA-2938_Clams_UnequalPairBored.png"
+   },
+   "dimensions_m": [
+    0.1717,
+    0.0971,
+    0.0631
+   ],
+   "bounds_min_m": [
+    -0.0447,
+    -0.0298,
+    -0.0012
+   ],
+   "bounds_max_m": [
+    0.1271,
+    0.0673,
+    0.0619
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "between the feet at ground level, looking along +X",
+   "material_slots": [
+    "M_BM_ClamShell",
+    "M_BM_Horn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18524,
+   "vertices": 9866,
+   "geometry_sha256": "88249db23e9867c2e5c0e5ed97be4d802d83e31e29c7a0a8af36b7397c5f0e78",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "see README: Nanite for the still mesh, own LODs when rigged",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 714500263,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Unequal pair: deep lower half, flat upper half with a bored hole 4 mm wide; a broken half beside it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ]
+}
