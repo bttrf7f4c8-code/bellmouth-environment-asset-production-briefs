@@ -88,6 +88,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_068` | Wildlife, versions 4 to 6: in shelter, by the water and in other rest poses, 78 meshes | ORRA-1921 to 1940, ORRA-2421 to 2440, ORRA-2921 to 2940 |
 | `Batch_069` | Joining pieces for harbour and quay streets: quay corners and free ends, breakwater heads, cross float, railing corners, street bends, 23 meshes | companion pieces of ORRA-0082, 0085, 0088, 0097, 0098, 0102, 1098, 1602 (no new catalogue rows) |
 | `Batch_070` | Landmarks of the concept pictures: clock tower with two horns and bell, iron arch bridge with stone towers, glass shipyard hall, airfield with hangar, 25 meshes | companion pieces of ORRA-1094, 1116, 1246, 1280, 1412 (no new catalogue rows) |
+| `Batch_071` | Ship, shipyard and aeroplane of the concept pictures: cargo steamer with lifeboat, timber hull on the stocks, steam box, scaffolding, high-wing aeroplane with folding wings and cockpit front, 16 meshes | companion pieces of ORRA-1090, 1405, 1412 (no new catalogue rows) |
 
 ## Where to start
 
