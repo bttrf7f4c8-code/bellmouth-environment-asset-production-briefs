@@ -1,13 +1,13 @@
 # Production tracker
 
-Updated 2026-12-27 06:20 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-27 06:41 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
-| Completed (files exist) | 2340 |
-| Validated (file checks passed) | 2100 |
-| Uploaded (content verified on GitHub) | 2100 |
-| Remaining (not started) | 660 |
+| Completed (files exist) | 2400 |
+| Validated (file checks passed) | 2160 |
+| Uploaded (content verified on GitHub) | 2160 |
+| Remaining (not started) | 600 |
 | Total | 3000 |
 
 Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_001, Batch_006). Everything else is untested there. Row by row: `tracker/tracker.csv`.
@@ -70,6 +70,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_050 | ORRA-1621 to ORRA-2640 (60) | [commit 9b3ad09](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/9b3ad0948593d598d4d2e8740b2da063ba9b6915/Batch_050) | 612 MB | 2026-12-27 02:02 |
 | Batch_051 | ORRA-1641 to ORRA-2660 (60) | [commit cc2c8f8](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/cc2c8f834fd666acdcbd6f04aa637b730ed82564/Batch_051) | 481 MB | 2026-12-27 06:19 |
 | Batch_054 | ORRA-1741 to ORRA-2760 (60) | [commit 1999556](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/19995569863069977ce32cf556ea65d94a4b307f/Batch_054) | 200 MB | 2026-12-27 05:04 |
+| Batch_055 | ORRA-1721 to ORRA-2740 (60) | [commit c503473](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/c50347304480124c17bf7b1e0a3220d8c7353add/Batch_055) | 182 MB | 2026-12-27 06:40 |
 | Batch_056 | ORRA-1761 to ORRA-2780 (60) | [commit a3a6e54](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/a3a6e54289cc07135b5b02e2b4a64fc242941075/Batch_056) | 193 MB | 2026-12-27 05:54 |
 
 ## By category
@@ -84,10 +85,10 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Roads, pathways and circulation | 120 | 120 | 120 | 120 | 0 |
 | Terrain and geological formations | 120 | 120 | 120 | 120 | 0 |
 | Water, shore and wet ground | 120 | 120 | 120 | 120 | 0 |
-| Trees and woody vegetation | 120 | 60 | 60 | 60 | 60 |
+| Trees and woody vegetation | 120 | 120 | 60 | 60 | 0 |
 | Understory and ground cover | 120 | 120 | 60 | 60 | 0 |
 | Farms, orchards and gardens | 120 | 60 | 60 | 60 | 60 |
-| Player settlement construction kit | 120 | 120 | 60 | 60 | 0 |
+| Player settlement construction kit | 120 | 120 | 120 | 120 | 0 |
 | Water, energy and town utilities | 120 | 120 | 120 | 120 | 0 |
 | Lighting and street furniture | 120 | 120 | 120 | 120 | 0 |
 | Kitchen, bakery and dining | 120 | 120 | 60 | 60 | 0 |
