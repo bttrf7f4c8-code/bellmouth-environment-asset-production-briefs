@@ -18,7 +18,7 @@ It needs `bpy` and was built and tested with the `bpy` 5.2.6 module. The second 
 | `unit_scale` | raw size in cm is wrong | right only if the importer honours UnitScaleFactor |
 | `bounds`, `counts` | more than 2 mm off, triangle count differs | vertex count differs |
 | `material_slots` | empty, unused, missing or undocumented slot | order differs |
-| `uv_layer`, `uv_area` | missing, non-finite, or over 5% of triangles without UV area | over 0.5% |
+| `uv_layer`, `uv_area` | missing, non-finite, or over 5% of triangles without UV area (for a material whose `tile_size_m` is over 100 m, such as one picture over a sky dome, the area is measured against that size) | over 0.5% |
 | `texel_density` | outside 0.1 to 10x of the tile size | outside 0.5 to 2x |
 | `vertex_colors` | missing or outside 0..1 | other layer name |
 | `degenerate_triangles`, `duplicate_faces` | over 0.5%, over 1% | any |

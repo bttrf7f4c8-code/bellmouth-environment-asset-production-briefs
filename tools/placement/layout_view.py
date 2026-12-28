@@ -3,15 +3,17 @@
 
 Cameras, water and stand-in ground come from "view" in layout.json:
   {"water": -1.6, "ground": [{"points": [[x, y], ...], "z": 0, "kind": "paving"}], "cameras": [{"name": "quay", "eye": [..], "look": [..], "lens": 28, "figure": [..], "hide": ["ceiling"], "hide_ids": [12, 13], "exposure": 0}],
-"lamps": [{"at": [x, y, z], "watt": 35}], "haze": {"start": 30, "depth": 1500, "colour": [.62, .53, .47]}}
-kind: paving, earth, grass, floor, sea bed, or the name of a batch material such as M_BM_GrassSoil. Pieces of the batch "generated" come from the folder of the layout. hide: groups that are left out of this picture (cutaways). Meshes come from the .blend of their batch if it is there, else from the FBX (then without textures). Water, ground, haze (distance at which everything has turned into the colour; the sky stays) and sky are stand-ins for the picture only.
+"lamps": [{"at": [x, y, z], "watt": 35}], "haze": {"start": 30, "depth": 1500, "colour": [.62, .53, .47]},
+"sky": {"image": "../../textures/T_BM_SkyTwilight_BC.png", "sun": [azimuth, elevation]}, "swell": .25, "water_colour": [r, g, b], "tint": [{"asset": "0301_Name", "material": "M_BM_X", "rgb": [1.2, 1, .8]}]}
+sky: equirectangular panorama with the sun in the middle, turned so that it stands at the azimuth (degrees, 0 = +X, 90 = +Y); the sun lamp goes to the same place. swell: long waves in metres. water_colour, tint: linear colours; tint multiplies the base colour of one material on one piece, a stand-in for a material instance in Unreal.
+kind: paving, earth, grass, meadow, turf, forest, mud, floor, bed, or the name of a batch material such as M_BM_GrassSoil. Pieces of the batch "generated" come from the folder of the layout. hide: groups that are left out of this picture (cutaways). Meshes come from the .blend of their batch if it is there, else from the FBX (then without textures). Water, ground, haze (distance at which everything has turned into the colour; the sky stays) and sky are stand-ins for the picture only.
 Rendered in Blender, not in Unreal. Needs bpy."""
 import argparse, glob, json, math, os, sys
 import bpy
 from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path[:0] = [HERE, os.path.join(ROOT, "shared")]; sys.dont_write_bytecode = True
 import orra_core as core, orra_place as O
-KIND = dict(paving=((.20, .18, .15), (.30, .27, .22), 1.4), earth=((.055, .045, .030), (.115, .090, .060), 1.1), grass=((.040, .052, .020), (.095, .100, .045), 1.5), floor=((.17, .11, .065), (.23, .155, .095), .8), bed=((.030, .035, .028), (.06, .065, .05), .7), mud=((.028, .024, .017), (.060, .050, .036), .8), forest=((.026, .022, .013), (.072, .058, .034), 1.3), turf=((.034, .046, .016), (.098, .098, .040), .16))
+KIND = dict(paving=((.20, .18, .15), (.30, .27, .22), 1.4), earth=((.055, .045, .030), (.115, .090, .060), 1.1), grass=((.040, .052, .020), (.095, .100, .045), 1.5), floor=((.17, .11, .065), (.23, .155, .095), .8), bed=((.030, .035, .028), (.06, .065, .05), .7), mud=((.028, .024, .017), (.060, .050, .036), .8), forest=((.026, .022, .013), (.072, .058, .034), 1.3), turf=((.034, .046, .016), (.098, .098, .040), .16), meadow=((.040, .072, .018), (.125, .155, .042), .35))
 
 REAL = dict(paving=("M_BM_FlagstonePathLarge", 4.), grass=("M_BM_GrassSoil", 2.), earth=("M_BM_EarthPacked", 2.), mud=("M_BM_SiltDark", 1.), M_BM_SiltDark=("M_BM_SiltDark", 1.))          # surfaces of the batches for the stand-in ground: name, metres per tile
 
@@ -21,8 +23,17 @@ def mat(name, c0, c1, scale, rough=.92, bump=.25):
     L.new(g.outputs["Position"], t.inputs["Vector"]); L.new(t.outputs["Fac"], r.inputs["Fac"]); L.new(r.outputs["Color"], b.inputs["Base Color"]); L.new(t.outputs["Fac"], u.inputs["Height"]); L.new(u.outputs["Normal"], b.inputs["Normal"]); return m
 
 
-def water():
-    m = mat("ViewWater", (.010, .022, .024), (.016, .032, .034), .9, .09, .35); return m
+def water(swell=0., colour=None):
+    """Stand-in water; swell = height of long waves in metres (open sea), colour = its own colour (R, G, B, linear)."""
+    c = colour or (.013, .027, .029); m = mat("ViewWater", tuple(.8 * x for x in c), tuple(1.2 * x for x in c), .9, .09, .35)
+    if swell:
+        N, L = m.node_tree.nodes, m.node_tree.links; g = N.new("ShaderNodeNewGeometry"); u = next(n for n in N if n.type == "BUMP"); last = None
+        for sc, h in ((.035, 1.), (.16, .35), (.6, .12)):
+            t, b = N.new("ShaderNodeTexNoise"), N.new("ShaderNodeBump"); t.inputs["Scale"].default_value = sc; t.inputs["Detail"].default_value = 4; b.inputs["Strength"].default_value = 1.; b.inputs["Distance"].default_value = swell * h; L.new(g.outputs["Position"], t.inputs["Vector"]); L.new(t.outputs["Fac"], b.inputs["Height"])
+            if last: L.new(last.outputs["Normal"], b.inputs["Normal"])
+            last = b
+        L.new(last.outputs["Normal"], u.inputs["Normal"])
+    return m
 
 
 def ground(kind):
@@ -95,6 +106,15 @@ def meshes(R, folder):
     return ME
 
 
+def sky(s, q, folder):
+    """Sky panorama (equirectangular, sun in the middle of the picture) and the sun lamp in the same place: image, sun = [azimuth, elevation] in degrees, strength, energy, fill (light of the sky on matt surfaces; without it the same as strength)."""
+    az, el = (math.radians(v) for v in q.get("sun", (-41.6, 9.))); nt = s.world.node_tree; N, L = nt.nodes, nt.links; e = N.new("ShaderNodeTexEnvironment"); e.image = bpy.data.images.load(os.path.normpath(os.path.join(folder, q["image"]))); c, m, b = N.new("ShaderNodeTexCoord"), N.new("ShaderNodeMapping"), next(n for n in N if n.type == "BACKGROUND")
+    m.inputs["Scale"].default_value = (1, -1, 1); m.inputs["Rotation"].default_value = (0, 0, az); L.new(c.outputs["Generated"], m.inputs["Vector"]); L.new(m.outputs["Vector"], e.inputs["Vector"]); L.new(e.outputs["Color"], b.inputs["Color"]); b.inputs["Strength"].default_value = q.get("strength", 1.)
+    if q.get("fill"):                                                                        # light of the sky on matt surfaces, apart from the brightness of the sky in the picture and in mirrors
+        lp, mx = N.new("ShaderNodeLightPath"), N.new("ShaderNodeMix"); mx.data_type = "FLOAT"; mx.inputs[2].default_value, mx.inputs[3].default_value = q.get("strength", 1.), q["fill"]; L.new(lp.outputs["Is Diffuse Ray"], mx.inputs[0]); L.new(mx.outputs[0], b.inputs["Strength"])
+    o = bpy.data.objects["PV_Sun"]; o.rotation_euler = Vector((-math.cos(el) * math.cos(az), -math.cos(el) * math.sin(az), -math.sin(el))).to_track_quat("-Z", "Y").to_euler(); o.data.energy = q.get("energy", 6.); o.data.color = q.get("colour", (1., .60, .32)); o.data.angle = math.radians(1.2)
+
+
 def daylight_glass():
     """Window glass that lets the sun through: the renderer has no caustics, so clear glass would throw the shadow of a wall."""
     for m in bpy.data.materials:
@@ -102,6 +122,24 @@ def daylight_glass():
         N, L = m.node_tree.nodes, m.node_tree.links; b = next((n for n in N if n.type == "BSDF_PRINCIPLED"), None); out = next((n for n in N if n.type == "OUTPUT_MATERIAL"), None)
         if b is None or out is None or not ("Glass" in m.name or b.inputs["Transmission Weight"].default_value > .3) or not out.inputs["Surface"].links: continue
         t, p, x = N.new("ShaderNodeBsdfTransparent"), N.new("ShaderNodeLightPath"), N.new("ShaderNodeMixShader"); t.inputs[0].default_value = (.82, .84, .80, 1); L.new(p.outputs["Is Shadow Ray"], x.inputs[0]); L.new(out.inputs["Surface"].links[0].from_socket, x.inputs[1]); L.new(t.outputs[0], x.inputs[2]); L.new(x.outputs[0], out.inputs["Surface"])
+
+
+def tint(ME, t):
+    """Stand-in for a material instance: colour multiplier on one material of the pieces whose name contains `asset`."""
+    for name, me in ME.items():
+        if t["asset"] not in name: continue
+        for k, m in enumerate(me.materials):
+            if m is None or m.name.split(".")[0] != t["material"]: continue
+            m = m.copy(); me.materials[k] = m; N, L = m.node_tree.nodes, m.node_tree.links
+            for x in [x for x in N if x.type == "VALTORGB" and t["material"].startswith("M_BM_Water")]:      # water has no colour map: its depth ramp takes the colour, more with depth; "scatter" = light coming back out of deep water
+                for e in x.color_ramp.elements: e.color = [c * r ** min(1., e.position * 1.6) for c, r in zip(e.color[:3], t["rgb"])] + [1.]
+                if not t.get("scatter"): continue
+                tr = next(l.to_node for l in x.outputs[0].links if l.to_node.type == "BSDF_TRANSPARENT"); to = [l.to_socket for l in tr.outputs[0].links]; d, x2, f = N.new("ShaderNodeBsdfDiffuse"), N.new("ShaderNodeMixShader"), N.new("ShaderNodeMath"); f.operation = "MULTIPLY"; f.inputs[1].default_value = t.get("amount", .5); L.new(x.inputs[0].links[0].from_socket, f.inputs[0]); d.inputs[0].default_value = (*t["scatter"], 1.)
+                L.new(f.outputs[0], x2.inputs[0]); L.new(tr.outputs[0], x2.inputs[1]); L.new(d.outputs[0], x2.inputs[2]); [L.new(x2.outputs[0], q) for q in to]
+            for x in [x for x in N if x.type == "TEX_IMAGE" and x.image and "_BC" in x.image.name]:
+                to = [l.to_socket for l in x.outputs[0].links]; q = N.new("ShaderNodeMix"); q.data_type = "RGBA"; q.blend_type = "MULTIPLY"; q.inputs[0].default_value = 1.; q.inputs[7].default_value = (*t["rgb"], 1)
+                for d in to: L.new(q.outputs[2], d)
+                L.new(x.outputs[0], q.inputs[6])
 
 
 def paint(q, folder, i):
@@ -118,16 +156,18 @@ def main():
     G = []
     for r in D["placements"]:
         o = bpy.data.objects.new("P%04d" % r["id"], ME[r["asset"]]); s.collection.objects.link(o); G.append((r["group"], o)); o.matrix_world = Matrix.Translation((r["x_m"], r["y_m"], r["z_m"])) @ Matrix.Rotation(math.radians(r["yaw_deg"]), 4, "Z") @ Matrix.Rotation(-math.radians(r["pitch_deg"]), 4, "Y") @ Matrix.Rotation(math.radians(r["roll_deg"]), 4, "X") @ Matrix.Scale(r["scale"], 4)
+    for t in V.get("tint", []): tint(ME, t)
     lo, hi = D["bounds_min_m"], D["bounds_max_m"]; K = {}; far = 900.
     for g in V.get("ground", []): k = g.get("kind", "earth"); K[k] = K.get(k) or ground(k); flat(g["points"], g.get("z", 0.), *K[k])
     GV, GF, GK = O.ground_file(a.folder, V)
     if GV:
         me = bpy.data.meshes.new("ViewLand"); me.from_pydata(GV, [], GF); names = sorted(set(GK)); [K.setdefault(k, ground(k)) for k in names if k not in K]; [me.materials.append(K[k][0]) for k in names]; me.polygons.foreach_set("material_index", [names.index(k) for k in GK]); uv = me.uv_layers.new(name="UVMap"); co = [GV[i][:2] for f in GF for i in f]; uv.data.foreach_set("uv", [c / K[k][1] for f, k in zip(GF, GK) for i in f for c in GV[i][:2]]); vc = me.color_attributes.new("Col", "FLOAT_COLOR", "CORNER"); vc.data.foreach_set("color", [0., .12, .3, .5] * len(co)); me.polygons.foreach_set("use_smooth", [True] * len(GF)); s.collection.objects.link(bpy.data.objects.new("ViewLand", me))
     if len(ME) > 60: s.render.use_simplify = True; s.cycles.texture_limit_render = "512"          # many different pieces: smaller textures, or the memory runs out
-    if V.get("water") is not None: sea = water(); [flat(q, V["water"], sea) for q in around(V.get("water_box"), far)]; flat([(-far, -far), (far, -far), (far, far), (-far, far)], V["water"] - 2.4 if V.get("bed") is None else V["bed"], mat("View_bed", *KIND["bed"]))
+    if V.get("water") is not None: sea = water(V.get("swell", 0.), V.get("water_colour")); [flat(q, V["water"], sea) for q in around(V.get("water_box"), far)]; flat([(-far, -far), (far, -far), (far, far), (-far, far)], V["water"] - 2.4 if V.get("bed") is None else V["bed"], mat("View_bed", *KIND["bed"]))
     elif V.get("land", True): flat([(-far, -far), (far, -far), (far, far), (-far, far)], V["land_z"] if V.get("land_z") is not None else min([g.get("z", 0.) for g in V.get("ground", [])] or [0.]) - .02, mat("View_land", *KIND["grass"]))
     for i, q in enumerate(V.get("paint", [])): paint(q, a.folder, i)
     daylight_glass()
+    if V.get("sky"): sky(s, V["sky"], a.folder)
     if V.get("haze"): haze(s, V["haze"])
     for i, q in enumerate(V.get("lamps", [])): l = bpy.data.lights.new("Lamp%d" % i, "POINT"); l.energy = q.get("watt", 35); l.color = (1., .68, .38); l.shadow_soft_size = .09; o = bpy.data.objects.new(l.name, l); o.location = q["at"]; s.collection.objects.link(o); G.append((q.get("group", "light"), o))
     c, L = [(l + q) / 2 for l, q in zip(lo, hi)], max(hi[0] - lo[0], hi[1] - lo[1]); cams = V.get("cameras") or [dict(name="overview", eye=[c[0] - .75 * L, c[1] - 1.05 * L, .62 * L + 2], look=[c[0], c[1], 0], lens=32)]; cam, f = bpy.data.objects["PV_Cam"], bpy.data.objects["PV_Figure"]; cam.data.shift_x = cam.data.shift_y = 0; cam.data.clip_start, cam.data.clip_end = .03, 4000

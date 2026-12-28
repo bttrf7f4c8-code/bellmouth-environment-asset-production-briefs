@@ -40,4 +40,6 @@ Import the batches first and keep the asset names. Then read `placements.csv` wi
 
 `view.paint` in a layout adds flat pictures with clear parts (sign faces of tool K): `image`, `at`, `yaw`, `size`.
 
+`view.sky` puts a panorama behind the layout (`image`, `sun` = azimuth and elevation in degrees, `strength`, `energy`, and `fill` = light of the sky on matt surfaces, apart from how bright the sky itself looks) and turns the sun lamp to the same place. `view.swell` and `view.water_colour` change the stand-in water. `view.tint` multiplies the colour of one material on one piece (`asset`, `material`, `rgb`); do the same in Unreal with a material instance. On a water material `tint` colours the deep water; `scatter` (colour) and `amount` (0 to 1) add light that comes back out of it.
+
 The pictures are Blender renders. Their windows let the sun through and their lamps are plain point lights, so they show the arrangement, not the lighting of the game.

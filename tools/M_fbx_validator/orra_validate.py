@@ -317,7 +317,8 @@ def check_uv(ck, m, a, mats):
     if not np.isfinite(uv).all(): return ck.add("uv_layer", "FAIL", f"{int((~np.isfinite(uv)).any(1).sum())} non-finite UVs")
     if list(m.uvs) == list(want): ck.add("uv_layer", "PASS", f"{want} present and finite", uv_min=rnd(uv.min(0), 3), uv_max=rnd(uv.max(0), 3))
     p = uv[m.tl]; q = p[:, 1] - p[:, 0]; r = p[:, 2] - p[:, 0]; sa = .5 * (q[:, 0] * r[:, 1] - q[:, 1] * r[:, 0]); ua = np.abs(sa)
-    solid = m.alt > T["degenerate_alt_m"]; z = solid & (ua < 1e-6 * m.area) ; n = max(int(solid.sum()), 1); share = z.sum() / n
+    solid = m.alt > T["degenerate_alt_m"]; big = np.array([(mats.get(s) or {}).get("tile_size_m") or 1. for s in m.slots] or [1.])[np.clip(m.tm, 0, max(len(m.slots) - 1, 0))]; z = solid & (ua < 1e-6 * m.area / np.where(big > 100., big, 1.) ** 2)          # one picture over a sky or a far backdrop: measured against its own size
+    n = max(int(solid.sum()), 1); share = z.sum() / n
     lev = "FAIL" if share > T["uv_zero_fail"] else "WARN" if share > T["uv_zero_warn"] else "PASS"
     ck.add("uv_area", lev, f"{int(z.sum())} of {n} triangles ({share:.2%}) have no UV area", mirrored_uv_share=rnd((sa[solid] < 0).mean() if n else 0, 4),
            **({"where_m": at(m, np.flatnonzero(z))} if z.any() else {}))
