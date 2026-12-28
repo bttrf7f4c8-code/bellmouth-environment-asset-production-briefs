@@ -1,0 +1,8571 @@
+{
+ "schema": "orra-validation-report/1",
+ "tool": "orra_validate",
+ "version": "1.0.0",
+ "label": null,
+ "batch": "Batch_076",
+ "blender": "5.2.6 LTS",
+ "partial": false,
+ "manifest_sha256": "f4730a6b64cb06f2239839297eddb1e938c1851594cdaae589c911a5664ad1a8",
+ "thresholds": {
+  "bounds_m": 0.002,
+  "transform": 0.0001,
+  "unit_rel": 0.002,
+  "unit_abs_m": 0.002,
+  "refcube_m": 0.0001,
+  "degenerate_alt_m": 1e-06,
+  "degenerate_fail": 0.005,
+  "uv_zero_warn": 0.005,
+  "uv_zero_fail": 0.05,
+  "texel_warn": [
+   0.5,
+   2.0
+  ],
+  "texel_fail": [
+   0.1,
+   10.0
+  ],
+  "dup_fail": 0.01,
+  "normal_flip_warn": 0.01,
+  "normal_flip_fail": 0.2,
+  "normal_flip_fur": 0.3,
+  "shell_noise": 0.001,
+  "open_shell_ratio": 0.03,
+  "convex_abs_m": 0.001,
+  "convex_rel": 0.005,
+  "ucx_over_warn": 0.15,
+  "ucx_over_fail": 0.5,
+  "pivot_m": 0.01,
+  "seam_m": 0.001,
+  "seam_plane_m": 0.0005,
+  "seam_warn_share": 0.01,
+  "seam_back_m": 0.006,
+  "color_eps": 0.001
+ },
+ "scope": "File-level checks in Blender only. Not tested in Unreal.",
+ "batch_result": "PASS",
+ "summary": {
+  "assets": 29,
+  "PASS": 25,
+  "WARN": 4,
+  "FAIL": 0
+ },
+ "batch_checks": [
+  {
+   "check": "textures:M_BM_FarLeaves",
+   "level": "PASS",
+   "reason": "BC, N, ORM at 1024 px",
+   "data": {
+    "sizes": {
+     "BC": [
+      1024,
+      1024
+     ],
+     "N": [
+      1024,
+      1024
+     ],
+     "ORM": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  {
+   "check": "textures:M_BM_FarPaint",
+   "level": "PASS",
+   "reason": "BC, N, ORM at 512 px",
+   "data": {
+    "sizes": {
+     "BC": [
+      512,
+      512
+     ],
+     "N": [
+      512,
+      512
+     ],
+     "ORM": [
+      512,
+      512
+     ]
+    }
+   }
+  },
+  {
+   "check": "textures:M_BM_FarSlope",
+   "level": "PASS",
+   "reason": "BC, N, ORM at 1024 px",
+   "data": {
+    "sizes": {
+     "BC": [
+      1024,
+      1024
+     ],
+     "N": [
+      1024,
+      1024
+     ],
+     "ORM": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  {
+   "check": "textures:M_BM_FarSmoke",
+   "level": "PASS",
+   "reason": "BC, N, ORM at 1024 px",
+   "data": {
+    "sizes": {
+     "BC": [
+      1024,
+      1024
+     ],
+     "N": [
+      1024,
+      1024
+     ],
+     "ORM": [
+      1024,
+      1024
+     ]
+    }
+   }
+  },
+  {
+   "check": "textures:M_BM_FarTown",
+   "level": "PASS",
+   "reason": "BC, N, ORM at 2048 px",
+   "data": {
+    "sizes": {
+     "BC": [
+      2048,
+      2048
+     ],
+     "N": [
+      2048,
+      2048
+     ],
+     "ORM": [
+      2048,
+      2048
+     ]
+    }
+   }
+  },
+  {
+   "check": "textures:M_BM_LampGlow",
+   "level": "SKIP",
+   "reason": "texture-less slot"
+  },
+  {
+   "check": "reference_cube",
+   "level": "PASS",
+   "reason": "re-imports as [1.0, 1.0, 1.0] m; raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+   "data": {
+    "unit_scale_factor": 1.0,
+    "raw_size_file_axes": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "expected_cm_file_axes": [
+     100.0,
+     100.0,
+     100.0
+    ]
+   }
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-1009",
+   "name": "ORRA-1009_FarTown_QuayRow72m",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1009_FarTown_QuayRow72m.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.14 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       7244.0,
+       2310.702,
+       2212.0
+      ],
+      "expected_cm_file_axes": [
+       7244.0,
+       2310.7,
+       2212.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [72.44, 22.12, 23.107] m",
+     "data": {
+      "min_m": [
+       -0.22,
+       -0.12,
+       -4.4
+      ],
+      "max_m": [
+       72.22,
+       22.0,
+       18.70702
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "4001 triangles, 7403 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "4 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 1829,
+       "M_BM_FarPaint": 1626,
+       "M_BM_LampGlow": 66,
+       "M_BM_FarLeaves": 480
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -0.087,
+       -0.181
+      ],
+      "uv_max": [
+       3.912,
+       1.912
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 4001 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0399,
+        "expected": 0.0417,
+        "ratio": 0.959,
+        "texels_per_m": 82.0
+       },
+       "M_BM_LampGlow": {
+        "uv_per_m": 0.978,
+        "expected": 1.0,
+        "ratio": 0.978,
+        "texels_per_m": 0.0
+       },
+       "M_BM_FarLeaves": {
+        "uv_per_m": 0.1507,
+        "expected": 0.1667,
+        "ratio": 0.904,
+        "texels_per_m": 154.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.041
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       0.9
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 7403
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "15 closed shells face outward",
+     "data": {
+      "closed_shells": 15
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 1806 open shell(s), 1806 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 7133
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "b046ed55ef60cf4f01d6f37c23f43c5ff551e526fd4426df64f0a1390ab496f7",
+   "bytes": 142588,
+   "triangles": 4001,
+   "vertices": 7403,
+   "bounds_min_m": [
+    -0.22,
+    -0.12,
+    -4.4
+   ],
+   "bounds_max_m": [
+    72.22,
+    22.0,
+    18.70702
+   ],
+   "dimensions_m": [
+    72.44,
+    22.12,
+    23.10702
+   ],
+   "surface_area_m2": 7824.401,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow",
+    "M_BM_FarLeaves"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "2425a1671f60a031b8006ced",
+    "triangles": 4001,
+    "vertices": 7403,
+    "area_m2": 7824.400662,
+    "dims_m": [
+     72.44,
+     22.12,
+     23.107
+    ],
+    "moments": [
+     381.941,
+     34.0657,
+     27.4314,
+     -2.4224,
+     -0.688545,
+     13.2167
+    ],
+    "third": [
+     -74.1109,
+     -148.646,
+     21.3458
+    ],
+    "shape": [
+     0.0386064,
+     0.100034,
+     0.861359,
+     17.6448
+    ]
+   },
+   "seconds": 0.07,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1010",
+   "name": "ORRA-1010_FarTown_HillBlock_Dense",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1010_FarTown_HillBlock_Dense.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.24 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       6000.0,
+       3387.432,
+       4850.952
+      ],
+      "expected_cm_file_axes": [
+       6000.0,
+       3387.43,
+       4850.95
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [60.0, 48.51, 33.874] m",
+     "data": {
+      "min_m": [
+       0.0,
+       -0.50952,
+       -4.0
+      ],
+      "max_m": [
+       60.0,
+       48.0,
+       29.87431
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "6630 triangles, 10962 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "4 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 3654,
+       "M_BM_FarPaint": 1228,
+       "M_BM_LampGlow": 68,
+       "M_BM_FarLeaves": 1680
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -0.117,
+       -0.186
+      ],
+      "uv_max": [
+       3.429,
+       1.858
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 6630 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0376,
+        "expected": 0.0417,
+        "ratio": 0.901,
+        "texels_per_m": 77.0
+       },
+       "M_BM_LampGlow": {
+        "uv_per_m": 0.978,
+        "expected": 1.0,
+        "ratio": 0.978,
+        "texels_per_m": 0.0
+       },
+       "M_BM_FarLeaves": {
+        "uv_per_m": 0.151,
+        "expected": 0.1667,
+        "ratio": 0.906,
+        "texels_per_m": 155.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.079
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       0.93
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 1810
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "63 closed shells face outward",
+     "data": {
+      "closed_shells": 63
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 2523 open shell(s), 2523 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 9996
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "ff25378979fbc007b7d94a7a995a246caa481e94d957ae1d91a2a5241abf4b2c",
+   "bytes": 239308,
+   "triangles": 6630,
+   "vertices": 10962,
+   "bounds_min_m": [
+    0.0,
+    -0.50952,
+    -4.0
+   ],
+   "bounds_max_m": [
+    60.0,
+    48.0,
+    29.87431
+   ],
+   "dimensions_m": [
+    60.0,
+    48.50952,
+    33.87431
+   ],
+   "surface_area_m2": 17496.271,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow",
+    "M_BM_FarLeaves"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "0c53ca28a099406c0f01c8cc",
+    "triangles": 6630,
+    "vertices": 10962,
+    "area_m2": 17496.270641,
+    "dims_m": [
+     60.0,
+     48.5095,
+     33.8743
+    ],
+    "moments": [
+     279.974,
+     189.643,
+     49.7979,
+     8.47443,
+     5.64987,
+     76.3263
+    ],
+    "third": [
+     -249.034,
+     -47.0643,
+     25.3194
+    ],
+    "shape": [
+     0.0311813,
+     0.426464,
+     0.542354,
+     33.6846
+    ]
+   },
+   "seconds": 0.08,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1010",
+   "name": "ORRA-1010_FarTown_HillBlock_Square",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1010_FarTown_HillBlock_Square.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.20 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       6000.0,
+       3392.91,
+       4854.617
+      ],
+      "expected_cm_file_axes": [
+       6000.0,
+       3392.91,
+       4854.62
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [60.0, 48.546, 33.929] m",
+     "data": {
+      "min_m": [
+       0.0,
+       -0.07056,
+       -4.0
+      ],
+      "max_m": [
+       60.0,
+       48.47561,
+       29.9291
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "5097 triangles, 8123 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "4 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 2685,
+       "M_BM_FarPaint": 832,
+       "M_BM_LampGlow": 60,
+       "M_BM_FarLeaves": 1520
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -0.141,
+       -0.325
+      ],
+      "uv_max": [
+       3.429,
+       1.966
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 5097 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0379,
+        "expected": 0.0417,
+        "ratio": 0.91,
+        "texels_per_m": 78.0
+       },
+       "M_BM_LampGlow": {
+        "uv_per_m": 0.978,
+        "expected": 1.0,
+        "ratio": 0.978,
+        "texels_per_m": 0.0
+       },
+       "M_BM_FarLeaves": {
+        "uv_per_m": 0.1509,
+        "expected": 0.1667,
+        "ratio": 0.906,
+        "texels_per_m": 155.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.069
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       0.984
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 1566
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "58 closed shells face outward",
+     "data": {
+      "closed_shells": 58
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 1835 open shell(s), 1835 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 7247
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "4e70dacf5c988a73b4b488b09aec786a5bc1796d83242df0d0d8f0d61e001d01",
+   "bytes": 195516,
+   "triangles": 5097,
+   "vertices": 8123,
+   "bounds_min_m": [
+    0.0,
+    -0.07056,
+    -4.0
+   ],
+   "bounds_max_m": [
+    60.0,
+    48.47561,
+    29.9291
+   ],
+   "dimensions_m": [
+    60.0,
+    48.54617,
+    33.9291
+   ],
+   "surface_area_m2": 15058.494,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow",
+    "M_BM_FarLeaves"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "2a402bc03d51c8dfccf69ffb",
+    "triangles": 5097,
+    "vertices": 8123,
+    "area_m2": 15058.494043,
+    "dims_m": [
+     60.0,
+     48.5462,
+     33.9291
+    ],
+    "moments": [
+     249.852,
+     185.804,
+     50.3356,
+     7.14612,
+     6.54859,
+     78.7145
+    ],
+    "third": [
+     -179.25,
+     -224.216,
+     10.9803
+    ],
+    "shape": [
+     0.0291914,
+     0.450928,
+     0.519881,
+     30.9851
+    ]
+   },
+   "seconds": 0.07,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1010",
+   "name": "ORRA-1010_FarTown_HillBlock_Gardens",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1010_FarTown_HillBlock_Gardens.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.18 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       6000.0,
+       3121.713,
+       4902.754
+      ],
+      "expected_cm_file_axes": [
+       6000.0,
+       3121.71,
+       4902.75
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [60.0, 49.028, 31.217] m",
+     "data": {
+      "min_m": [
+       0.0,
+       -0.25738,
+       -4.0
+      ],
+      "max_m": [
+       60.0,
+       48.77016,
+       27.21712
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "4457 triangles, 6451 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "4 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 1799,
+       "M_BM_FarPaint": 872,
+       "M_BM_LampGlow": 26,
+       "M_BM_FarLeaves": 1760
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -0.217,
+       -0.675
+      ],
+      "uv_max": [
+       3.429,
+       1.981
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 4457 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0361,
+        "expected": 0.0417,
+        "ratio": 0.867,
+        "texels_per_m": 74.0
+       },
+       "M_BM_LampGlow": {
+        "uv_per_m": 1.2599,
+        "expected": 1.0,
+        "ratio": 1.26,
+        "texels_per_m": 0.0
+       },
+       "M_BM_FarLeaves": {
+        "uv_per_m": 0.1528,
+        "expected": 0.1667,
+        "ratio": 0.917,
+        "texels_per_m": 156.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.109
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       0.932
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 1513
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "64 closed shells face outward",
+     "data": {
+      "closed_shells": 64
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 1373 open shell(s), 1373 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 5443
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "790008f2a696d8e3864382d2650e1c691a8fbc5fd8ec2c65491867e0320b52cb",
+   "bytes": 181708,
+   "triangles": 4457,
+   "vertices": 6451,
+   "bounds_min_m": [
+    0.0,
+    -0.25738,
+    -4.0
+   ],
+   "bounds_max_m": [
+    60.0,
+    48.77016,
+    27.21712
+   ],
+   "dimensions_m": [
+    60.0,
+    49.02754,
+    31.21712
+   ],
+   "surface_area_m2": 11209.616,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow",
+    "M_BM_FarLeaves"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "f3347174b2fbafe131881a17",
+    "triangles": 4457,
+    "vertices": 6451,
+    "area_m2": 11209.616494,
+    "dims_m": [
+     60.0,
+     49.0275,
+     31.2171
+    ],
+    "moments": [
+     281.035,
+     189.805,
+     42.9298,
+     22.8157,
+     3.39821,
+     74.8692
+    ],
+    "third": [
+     380.84,
+     215.19,
+     41.2646
+    ],
+    "shape": [
+     0.0221348,
+     0.416188,
+     0.561677,
+     21.8183
+    ]
+   },
+   "seconds": 0.09,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1010",
+   "name": "ORRA-1010_FarTown_HillEdge_Right",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1010_FarTown_HillEdge_Right.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.18 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       4400.0,
+       3723.108,
+       4806.0
+      ],
+      "expected_cm_file_axes": [
+       4400.0,
+       3723.11,
+       4806.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [44.0, 48.06, 37.231] m",
+     "data": {
+      "min_m": [
+       0.0,
+       -0.06,
+       -10.15639
+      ],
+      "max_m": [
+       44.0,
+       48.0,
+       27.07469
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "3707 triangles, 3719 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "5 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarSlope": 339,
+       "M_BM_FarTown": 656,
+       "M_BM_FarPaint": 462,
+       "M_BM_LampGlow": 10,
+       "M_BM_FarLeaves": 2240
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -0.264,
+       -0.344
+      ],
+      "uv_max": [
+       2.127,
+       2.053
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "WARN",
+     "reason": "33 of 3707 triangles (0.89%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0,
+      "where_m": [
+       [
+        44.0,
+        0.013,
+        -6.818
+       ],
+       [
+        44.0,
+        2.673,
+        -3.817
+       ],
+       [
+        44.0,
+        6.667,
+        -2.041
+       ]
+      ]
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarSlope": {
+        "uv_per_m": 0.033,
+        "expected": 0.0312,
+        "ratio": 1.057,
+        "texels_per_m": 34.0
+       },
+       "M_BM_FarTown": {
+        "uv_per_m": 0.038,
+        "expected": 0.0417,
+        "ratio": 0.912,
+        "texels_per_m": 78.0
+       },
+       "M_BM_LampGlow": {
+        "uv_per_m": 0.978,
+        "expected": 1.0,
+        "ratio": 0.978,
+        "texels_per_m": 0.0
+       },
+       "M_BM_FarLeaves": {
+        "uv_per_m": 0.152,
+        "expected": 0.1667,
+        "ratio": 0.912,
+        "texels_per_m": 156.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       1.0
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 2373
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "67 closed shells face outward",
+     "data": {
+      "closed_shells": 67
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 571 open shell(s), 571 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 2321
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "1b19eac8f52deeb2156e4321b1f5d8f5254c7d557ef8d9185c5917c8e1803732",
+   "bytes": 183468,
+   "triangles": 3707,
+   "vertices": 3719,
+   "bounds_min_m": [
+    0.0,
+    -0.06,
+    -10.15639
+   ],
+   "bounds_max_m": [
+    44.0,
+    48.0,
+    27.07469
+   ],
+   "dimensions_m": [
+    44.0,
+    48.06,
+    37.23108
+   ],
+   "surface_area_m2": 8039.772,
+   "material_slots": [
+    "M_BM_FarSlope",
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow",
+    "M_BM_FarLeaves"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "accb207cee37e97bbf500355",
+    "triangles": 3707,
+    "vertices": 3719,
+    "area_m2": 8039.772213,
+    "dims_m": [
+     44.0,
+     48.06,
+     37.2311
+    ],
+    "moments": [
+     178.867,
+     194.702,
+     46.7804,
+     -2.66387,
+     -8.90127,
+     85.4756
+    ],
+    "third": [
+     930.133,
+     -44.1686,
+     -0.272618
+    ],
+    "shape": [
+     0.0176614,
+     0.424587,
+     0.557752,
+     19.1264
+    ]
+   },
+   "seconds": 0.15,
+   "result": "WARN"
+  },
+  {
+   "asset_id": "ORRA-1010",
+   "name": "ORRA-1010_FarTown_HillEdge_Left",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1010_FarTown_HillEdge_Left.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.19 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       4400.0,
+       3700.708,
+       4806.0
+      ],
+      "expected_cm_file_axes": [
+       4400.0,
+       3700.71,
+       4806.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [44.0, 48.06, 37.007] m",
+     "data": {
+      "min_m": [
+       -44.0,
+       -0.06,
+       -10.40236
+      ],
+      "max_m": [
+       0.0,
+       48.0,
+       26.60472
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "3981 triangles, 4267 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "5 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarSlope": 339,
+       "M_BM_FarTown": 706,
+       "M_BM_FarPaint": 678,
+       "M_BM_LampGlow": 18,
+       "M_BM_FarLeaves": 2240
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -1.375,
+       -0.373
+      ],
+      "uv_max": [
+       1.983,
+       2.062
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "WARN",
+     "reason": "33 of 3981 triangles (0.83%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0,
+      "where_m": [
+       [
+        -44.0,
+        0.013,
+        -7.062
+       ],
+       [
+        -44.0,
+        1.347,
+        -7.121
+       ],
+       [
+        -44.0,
+        5.333,
+        -5.274
+       ]
+      ]
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarSlope": {
+        "uv_per_m": 0.033,
+        "expected": 0.0312,
+        "ratio": 1.057,
+        "texels_per_m": 34.0
+       },
+       "M_BM_FarTown": {
+        "uv_per_m": 0.038,
+        "expected": 0.0417,
+        "ratio": 0.912,
+        "texels_per_m": 78.0
+       },
+       "M_BM_LampGlow": {
+        "uv_per_m": 0.978,
+        "expected": 1.0,
+        "ratio": 0.978,
+        "texels_per_m": 0.0
+       },
+       "M_BM_FarLeaves": {
+        "uv_per_m": 0.152,
+        "expected": 0.1667,
+        "ratio": 0.912,
+        "texels_per_m": 156.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       1.0
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 2424
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "67 closed shells face outward",
+     "data": {
+      "closed_shells": 67
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 708 open shell(s), 708 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 2869
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "86800c7441bf8a06569d4b6708d1fe7fc23668e8f6bb53892e5c49bc816f2e62",
+   "bytes": 190572,
+   "triangles": 3981,
+   "vertices": 4267,
+   "bounds_min_m": [
+    -44.0,
+    -0.06,
+    -10.40236
+   ],
+   "bounds_max_m": [
+    0.0,
+    48.0,
+    26.60472
+   ],
+   "dimensions_m": [
+    44.0,
+    48.06,
+    37.00708
+   ],
+   "surface_area_m2": 8485.057,
+   "material_slots": [
+    "M_BM_FarSlope",
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow",
+    "M_BM_FarLeaves"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "e663b035e706b5e830289554",
+    "triangles": 3981,
+    "vertices": 4267,
+    "area_m2": 8485.056763,
+    "dims_m": [
+     44.0,
+     48.06,
+     37.0071
+    ],
+    "moments": [
+     178.395,
+     195.871,
+     49.8576,
+     1.3624,
+     11.7268,
+     85.7772
+    ],
+    "third": [
+     -1085.52,
+     -73.9147,
+     -13.9779
+    ],
+    "shape": [
+     0.0226885,
+     0.420481,
+     0.556831,
+     20.0061
+    ]
+   },
+   "seconds": 0.14,
+   "result": "WARN"
+  },
+  {
+   "asset_id": "ORRA-1013",
+   "name": "ORRA-1013_FarTown_Warehouses54m",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1013_FarTown_Warehouses54m.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.04 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       5400.0,
+       2116.0,
+       3412.0
+      ],
+      "expected_cm_file_axes": [
+       5400.0,
+       2116.0,
+       3412.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [54.0, 34.12, 21.16] m",
+     "data": {
+      "min_m": [
+       0.0,
+       -0.12,
+       -4.4
+      ],
+      "max_m": [
+       54.0,
+       34.0,
+       16.76
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "853 triangles, 1765 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "2 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 286,
+       "M_BM_FarPaint": 567
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       0.0,
+       0.001
+      ],
+      "uv_max": [
+       3.204,
+       0.999
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 853 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0351,
+        "expected": 0.0417,
+        "ratio": 0.842,
+        "texels_per_m": 72.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.3,
+       0.1
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       0.88
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 1765
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 456 open shell(s), 456 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 1765
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "99592d2259e134b421e9699322773c415ef174fe94c0fea703cf246cadd1f54e",
+   "bytes": 43564,
+   "triangles": 853,
+   "vertices": 1765,
+   "bounds_min_m": [
+    0.0,
+    -0.12,
+    -4.4
+   ],
+   "bounds_max_m": [
+    54.0,
+    34.0,
+    16.76
+   ],
+   "dimensions_m": [
+    54.0,
+    34.12,
+    21.16
+   ],
+   "surface_area_m2": 9062.993,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "48734dc9345f9a1caa232b60",
+    "triangles": 853,
+    "vertices": 1765,
+    "area_m2": 9062.993064,
+    "dims_m": [
+     54.0,
+     34.12,
+     21.16
+    ],
+    "moments": [
+     203.772,
+     61.9963,
+     25.7536,
+     3.01138,
+     3.84774,
+     10.5955
+    ],
+    "third": [
+     -131.701,
+     -226.637,
+     2.34409
+    ],
+    "shape": [
+     0.0783333,
+     0.222133,
+     0.699534,
+     31.0885
+    ]
+   },
+   "seconds": 0.09,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1012",
+   "name": "ORRA-1012_FarTown_CouncilHall",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1012_FarTown_CouncilHall.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.06 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       4669.945,
+       3160.0,
+       2620.0
+      ],
+      "expected_cm_file_axes": [
+       4669.95,
+       3160.0,
+       2620.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [46.699, 26.2, 31.6] m",
+     "data": {
+      "min_m": [
+       -23.5516,
+       -9.2,
+       -4.6
+      ],
+      "max_m": [
+       23.14785,
+       17.0,
+       27.0
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "996 triangles, 1322 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "4 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 410,
+       "M_BM_FarPaint": 80,
+       "M_BM_LampGlow": 26,
+       "M_BM_FarLeaves": 480
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -0.206,
+       -0.863
+      ],
+      "uv_max": [
+       2.528,
+       2.032
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 996 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0341,
+        "expected": 0.0417,
+        "ratio": 0.818,
+        "texels_per_m": 70.0
+       },
+       "M_BM_LampGlow": {
+        "uv_per_m": 0.8909,
+        "expected": 1.0,
+        "ratio": 0.891,
+        "texels_per_m": 0.0
+       },
+       "M_BM_FarLeaves": {
+        "uv_per_m": 0.1522,
+        "expected": 0.1667,
+        "ratio": 0.913,
+        "texels_per_m": 156.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.096
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       0.9
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 564
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "12 closed shells face outward",
+     "data": {
+      "closed_shells": 12
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 271 open shell(s), 271 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 1058
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "c3bec2939018ccc964a74f425c4690b9f0fde481451444bd7bbcc384f70452db",
+   "bytes": 59804,
+   "triangles": 996,
+   "vertices": 1322,
+   "bounds_min_m": [
+    -23.5516,
+    -9.2,
+    -4.6
+   ],
+   "bounds_max_m": [
+    23.14785,
+    17.0,
+    27.0
+   ],
+   "dimensions_m": [
+    46.69945,
+    26.2,
+    31.6
+   ],
+   "surface_area_m2": 5018.394,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow",
+    "M_BM_FarLeaves"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "366366fd699682a203a40936",
+    "triangles": 996,
+    "vertices": 1322,
+    "area_m2": 5018.393774,
+    "dims_m": [
+     46.6995,
+     26.2,
+     31.6
+    ],
+    "moments": [
+     94.806,
+     34.7004,
+     43.0394,
+     4.70279,
+     0.631856,
+     9.78779
+    ],
+    "third": [
+     -11.8433,
+     -14.0301,
+     79.3895
+    ],
+    "shape": [
+     0.162498,
+     0.285708,
+     0.551794,
+     29.0844
+    ]
+   },
+   "seconds": 0.1,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1014",
+   "name": "ORRA-1014_FarTown_Farm",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1014_FarTown_Farm.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.12 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       5200.0,
+       1318.415,
+       4100.0
+      ],
+      "expected_cm_file_axes": [
+       5200.0,
+       1318.42,
+       4100.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [52.0, 41.0, 13.184] m",
+     "data": {
+      "min_m": [
+       -26.0,
+       -13.0,
+       -3.34988
+      ],
+      "max_m": [
+       26.0,
+       28.0,
+       9.83427
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "2324 triangles, 2176 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "5 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarSlope": 286,
+       "M_BM_FarTown": 388,
+       "M_BM_FarPaint": 206,
+       "M_BM_LampGlow": 4,
+       "M_BM_FarLeaves": 1440
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -0.812,
+       -0.858
+      ],
+      "uv_max": [
+       1.993,
+       1.926
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 2324 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarSlope": {
+        "uv_per_m": 0.0312,
+        "expected": 0.0312,
+        "ratio": 1.0,
+        "texels_per_m": 32.0
+       },
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0404,
+        "expected": 0.0417,
+        "ratio": 0.97,
+        "texels_per_m": 83.0
+       },
+       "M_BM_LampGlow": {
+        "uv_per_m": 0.978,
+        "expected": 1.0,
+        "ratio": 0.978,
+        "texels_per_m": 0.0
+       },
+       "M_BM_FarLeaves": {
+        "uv_per_m": 0.1504,
+        "expected": 0.1667,
+        "ratio": 0.902,
+        "texels_per_m": 154.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.7,
+       1.0
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 1350
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "42 closed shells face outward",
+     "data": {
+      "closed_shells": 42
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 304 open shell(s), 304 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 1252
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "380a1319cdb372c00843c26f9d6f0e82591761a596ced7f2d4f64ad364de2090",
+   "bytes": 121484,
+   "triangles": 2324,
+   "vertices": 2176,
+   "bounds_min_m": [
+    -26.0,
+    -13.0,
+    -3.34988
+   ],
+   "bounds_max_m": [
+    26.0,
+    28.0,
+    9.83427
+   ],
+   "dimensions_m": [
+    52.0,
+    41.0,
+    13.18415
+   ],
+   "surface_area_m2": 5363.989,
+   "material_slots": [
+    "M_BM_FarSlope",
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow",
+    "M_BM_FarLeaves"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "05ba90496c2586a72a735985",
+    "triangles": 2324,
+    "vertices": 2176,
+    "area_m2": 5363.989076,
+    "dims_m": [
+     52.0,
+     41.0,
+     13.1842
+    ],
+    "moments": [
+     184.44,
+     105.772,
+     9.8955,
+     -4.88244,
+     4.38651,
+     4.67163
+    ],
+    "third": [
+     -325.092,
+     -201.546,
+     18.707
+    ],
+    "shape": [
+     0.0318096,
+     0.352285,
+     0.615906,
+     17.8736
+    ]
+   },
+   "seconds": 0.06,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1093",
+   "name": "ORRA-1093_FarHarbour_Crane_JibUp",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1093_FarHarbour_Crane_JibUp.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.05 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       1593.417,
+       2925.78,
+       1194.054
+      ],
+      "expected_cm_file_axes": [
+       1593.42,
+       2925.78,
+       1194.05
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [15.934, 11.941, 29.258] m",
+     "data": {
+      "min_m": [
+       -5.28379,
+       -7.6145,
+       -1.5
+      ],
+      "max_m": [
+       10.65038,
+       4.32604,
+       27.7578
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "642 triangles, 1304 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "2 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 66,
+       "M_BM_FarPaint": 576
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       0.0,
+       0.079
+      ],
+      "uv_max": [
+       1.197,
+       0.98
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 642 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0407,
+        "expected": 0.0417,
+        "ratio": 0.977,
+        "texels_per_m": 83.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.3,
+       0.1
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       0.7
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 1304
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 331 open shell(s), 331 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 1304
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "c271015913a916b4d7a9a24b27cdc5868a530de25735598120b1cf79a6c1195c",
+   "bytes": 47628,
+   "triangles": 642,
+   "vertices": 1304,
+   "bounds_min_m": [
+    -5.28379,
+    -7.6145,
+    -1.5
+   ],
+   "bounds_max_m": [
+    10.65038,
+    4.32604,
+    27.7578
+   ],
+   "dimensions_m": [
+    15.93417,
+    11.94054,
+    29.2578
+   ],
+   "surface_area_m2": 565.804,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "9e93c5f26e2dc94c662edc40",
+    "triangles": 642,
+    "vertices": 1304,
+    "area_m2": 565.803703,
+    "dims_m": [
+     15.9342,
+     11.9405,
+     29.2578
+    ],
+    "moments": [
+     10.7511,
+     5.97427,
+     36.8991,
+     -6.40828,
+     13.6863,
+     -9.49236
+    ],
+    "third": [
+     36.1023,
+     -11.2447,
+     233.838
+    ],
+    "shape": [
+     0.028416,
+     0.115113,
+     0.856471,
+     10.5512
+    ]
+   },
+   "seconds": 0.05,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1093",
+   "name": "ORRA-1093_FarHarbour_Crane_JibOut",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1093_FarHarbour_Crane_JibOut.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.05 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       1404.069,
+       2181.144,
+       2419.892
+      ],
+      "expected_cm_file_axes": [
+       1404.07,
+       2181.14,
+       2419.89
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [14.041, 24.199, 21.811] m",
+     "data": {
+      "min_m": [
+       -10.18113,
+       -18.72679,
+       -1.5
+      ],
+      "max_m": [
+       3.85957,
+       5.47213,
+       20.31144
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "642 triangles, 1304 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "2 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 66,
+       "M_BM_FarPaint": 576
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       0.0,
+       0.079
+      ],
+      "uv_max": [
+       1.197,
+       0.98
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 642 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0407,
+        "expected": 0.0417,
+        "ratio": 0.977,
+        "texels_per_m": 83.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.3,
+       0.1
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       0.7
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 1304
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 331 open shell(s), 331 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 1304
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "9b725e4bf98e71caa78542d6454a7b37910a58f25767ffd7e1176abb7e03b693",
+   "bytes": 47740,
+   "triangles": 642,
+   "vertices": 1304,
+   "bounds_min_m": [
+    -10.18113,
+    -18.72679,
+    -1.5
+   ],
+   "bounds_max_m": [
+    3.85957,
+    5.47213,
+    20.31144
+   ],
+   "dimensions_m": [
+    14.04069,
+    24.19892,
+    21.81144
+   ],
+   "surface_area_m2": 567.842,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "26907444e8bcfcf4d325e82b",
+    "triangles": 642,
+    "vertices": 1304,
+    "area_m2": 567.841757,
+    "dims_m": [
+     14.0407,
+     24.1989,
+     21.8114
+    ],
+    "moments": [
+     8.49807,
+     26.4777,
+     21.531,
+     13.216,
+     -8.19641,
+     -15.3419
+    ],
+    "third": [
+     -29.7313,
+     -213.0,
+     45.5551
+    ],
+    "shape": [
+     0.0266121,
+     0.161249,
+     0.812139,
+     10.0491
+    ]
+   },
+   "seconds": 0.06,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1260",
+   "name": "ORRA-1260_FarHarbour_EngineHall",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1260_FarHarbour_EngineHall.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.12 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       6000.0,
+       3550.1,
+       3825.0
+      ],
+      "expected_cm_file_axes": [
+       6000.0,
+       3550.1,
+       3825.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [60.0, 38.25, 35.501] m",
+     "data": {
+      "min_m": [
+       -30.0,
+       -10.25,
+       -5.5
+      ],
+      "max_m": [
+       30.0,
+       28.0,
+       30.001
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "3492 triangles, 7148 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "3 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 2342,
+       "M_BM_FarPaint": 1144,
+       "M_BM_LampGlow": 6
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       0.0,
+       0.0
+      ],
+      "uv_max": [
+       5.002,
+       1.0
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 3492 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "WARN",
+     "reason": "M_BM_LampGlow: 0.299x the density its 1.0 m tile implies",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0353,
+        "expected": 0.0417,
+        "ratio": 0.847,
+        "texels_per_m": 72.0
+       },
+       "M_BM_LampGlow": {
+        "uv_per_m": 0.2991,
+        "expected": 1.0,
+        "ratio": 0.299,
+        "texels_per_m": 0.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.3
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       0.8
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 7148
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 1828 open shell(s), 1828 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 7148
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "6c125a865ec68f7c20fd0ff5052061da39a958c1ae10ff44979a90eac3da2362",
+   "bytes": 123036,
+   "triangles": 3492,
+   "vertices": 7148,
+   "bounds_min_m": [
+    -30.0,
+    -10.25,
+    -5.5
+   ],
+   "bounds_max_m": [
+    30.0,
+    28.0,
+    30.001
+   ],
+   "dimensions_m": [
+    60.0,
+    38.25,
+    35.501
+   ],
+   "surface_area_m2": 7864.371,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "41879d144c55fba61a0c49ab",
+    "triangles": 3492,
+    "vertices": 7148,
+    "area_m2": 7864.370607,
+    "dims_m": [
+     60.0,
+     38.25,
+     35.501
+    ],
+    "moments": [
+     187.005,
+     93.0665,
+     46.575,
+     -15.3624,
+     -5.66144,
+     14.02
+    ],
+    "third": [
+     109.767,
+     -27.2683,
+     165.247
+    ],
+    "shape": [
+     0.130605,
+     0.288086,
+     0.581309,
+     24.0761
+    ]
+   },
+   "seconds": 0.12,
+   "result": "WARN"
+  },
+  {
+   "asset_id": "ORRA-1094",
+   "name": "ORRA-1094_FarHarbour_ShipHall",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1094_FarHarbour_ShipHall.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.07 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       2660.0,
+       2343.2,
+       7500.963
+      ],
+      "expected_cm_file_axes": [
+       2660.0,
+       2343.2,
+       7500.96
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [26.6, 75.01, 23.432] m",
+     "data": {
+      "min_m": [
+       -13.3,
+       -26.00963,
+       -6.0
+      ],
+      "max_m": [
+       13.3,
+       49.0,
+       17.432
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "1744 triangles, 3504 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "2 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 270,
+       "M_BM_FarPaint": 1474
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       0.0,
+       0.079
+      ],
+      "uv_max": [
+       2.87,
+       0.98
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 1744 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0289,
+        "expected": 0.0417,
+        "ratio": 0.694,
+        "texels_per_m": 59.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.3,
+       0.15
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       0.7
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 144
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 3504
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 880 open shell(s), 880 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 3504
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "844adb5f93a1ffb49a0b33eedf7f387a0087b6dc0964b2b762b04281570d53be",
+   "bytes": 74796,
+   "triangles": 1744,
+   "vertices": 3504,
+   "bounds_min_m": [
+    -13.3,
+    -26.00963,
+    -6.0
+   ],
+   "bounds_max_m": [
+    13.3,
+    49.0,
+    17.432
+   ],
+   "dimensions_m": [
+    26.6,
+    75.00963,
+    23.432
+   ],
+   "surface_area_m2": 10541.752,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "d1e77e16e30d4d0717deb97e",
+    "triangles": 1744,
+    "vertices": 3504,
+    "area_m2": 10541.751935,
+    "dims_m": [
+     26.6,
+     75.0096,
+     23.432
+    ],
+    "moments": [
+     73.2751,
+     209.569,
+     43.8489,
+     0.166742,
+     0.00246544,
+     17.405
+    ],
+    "third": [
+     0.00573869,
+     -1215.64,
+     58.8605
+    ],
+    "shape": [
+     0.128685,
+     0.224293,
+     0.647022,
+     32.2681
+    ]
+   },
+   "seconds": 0.06,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1405",
+   "name": "ORRA-1405_FarHarbour_Steamer",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1405_FarHarbour_Steamer.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.04 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       5036.576,
+       2040.0,
+       799.905
+      ],
+      "expected_cm_file_axes": [
+       5036.58,
+       2040.0,
+       799.9
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [50.366, 7.999, 20.4] m",
+     "data": {
+      "min_m": [
+       -24.51576,
+       -3.99952,
+       -1.4
+      ],
+      "max_m": [
+       25.85,
+       3.99952,
+       19.0
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "558 triangles, 1138 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "3 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 2,
+       "M_BM_FarPaint": 544,
+       "M_BM_LampGlow": 12
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       0.0,
+       0.0
+      ],
+      "uv_max": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 558 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.047,
+        "expected": 0.0417,
+        "ratio": 1.128,
+        "texels_per_m": 96.0
+       },
+       "M_BM_LampGlow": {
+        "uv_per_m": 1.543,
+        "expected": 1.0,
+        "ratio": 1.543,
+        "texels_per_m": 0.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.1
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.3,
+       0.8
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 1138
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 290 open shell(s), 290 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 1138
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "ef102710cafe2ab893ca6989591df7ad37b6e071fd82d83171a26e69a5c79fa0",
+   "bytes": 40364,
+   "triangles": 558,
+   "vertices": 1138,
+   "bounds_min_m": [
+    -24.51576,
+    -3.99952,
+    -1.4
+   ],
+   "bounds_max_m": [
+    25.85,
+    3.99952,
+    19.0
+   ],
+   "dimensions_m": [
+    50.36576,
+    7.99905,
+    20.4
+   ],
+   "surface_area_m2": 1707.678,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "3687a3aebbdfda1110e4e913",
+    "triangles": 558,
+    "vertices": 1138,
+    "area_m2": 1707.677775,
+    "dims_m": [
+     50.3658,
+     7.999,
+     20.4
+    ],
+    "moments": [
+     132.744,
+     4.03645,
+     11.4897,
+     0.260264,
+     -3.94445,
+     -0.0019838
+    ],
+    "third": [
+     544.425,
+     0.00257501,
+     26.114
+    ],
+    "shape": [
+     0.0272201,
+     0.0766275,
+     0.896152,
+     11.5174
+    ]
+   },
+   "seconds": 0.13,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1406",
+   "name": "ORRA-1406_FarHarbour_FishingFleet",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1406_FarHarbour_FishingFleet.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.12 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       3790.0,
+       1151.04,
+       1682.644
+      ],
+      "expected_cm_file_axes": [
+       3790.0,
+       1151.04,
+       1682.64
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [37.9, 16.826, 11.51] m",
+     "data": {
+      "min_m": [
+       -9.45,
+       -1.7847,
+       -0.62
+      ],
+      "max_m": [
+       28.45,
+       15.04173,
+       10.8904
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "1948 triangles, 3962 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "2 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 14,
+       "M_BM_FarPaint": 1934
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       0.0,
+       0.126
+      ],
+      "uv_max": [
+       0.952,
+       0.98
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 1948 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0626,
+        "expected": 0.0417,
+        "ratio": 1.503,
+        "texels_per_m": 128.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.3,
+       0.1
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.3,
+       0.8
+      ],
+      "constant_channels": [
+       "R",
+       "G",
+       "B"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 3962
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 1007 open shell(s), 1007 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 3962
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "c0d3c0bbbd80864fb933cb335bfcb080102bbe083387b971a0a954b457959322",
+   "bytes": 118700,
+   "triangles": 1948,
+   "vertices": 3962,
+   "bounds_min_m": [
+    -9.45,
+    -1.7847,
+    -0.62
+   ],
+   "bounds_max_m": [
+    28.45,
+    15.04173,
+    10.8904
+   ],
+   "dimensions_m": [
+    37.9,
+    16.82644,
+    11.5104
+   ],
+   "surface_area_m2": 1037.153,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "662cc09eafdddfecbc7fa8ad",
+    "triangles": 1948,
+    "vertices": 3962,
+    "area_m2": 1037.153409,
+    "dims_m": [
+     37.9,
+     16.8264,
+     11.5104
+    ],
+    "moments": [
+     96.2932,
+     21.7855,
+     2.06413,
+     5.82702,
+     -0.178799,
+     -0.0304816
+    ],
+    "third": [
+     237.766,
+     -8.67266,
+     4.158
+    ],
+    "shape": [
+     0.0171777,
+     0.17756,
+     0.805262,
+     8.63267
+    ]
+   },
+   "seconds": 0.11,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1406",
+   "name": "ORRA-1406_FarHarbour_BoatUnderSail",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1406_FarHarbour_BoatUnderSail.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.03 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       1207.5,
+       1157.408,
+       349.485
+      ],
+      "expected_cm_file_axes": [
+       1207.5,
+       1157.41,
+       349.49
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [12.075, 3.495, 11.574] m",
+     "data": {
+      "min_m": [
+       -5.75,
+       -1.74743,
+       -0.575
+      ],
+      "max_m": [
+       6.325,
+       1.74743,
+       10.99908
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "318 triangles, 644 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "1 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarPaint": 318
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       0.02,
+       0.77
+      ],
+      "uv_max": [
+       0.952,
+       0.98
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 318 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "SKIP",
+     "reason": "no slot has a tile_size_m"
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.3,
+       0.1
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.3,
+       0.7
+      ],
+      "constant_channels": [
+       "R",
+       "G",
+       "B"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 644
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 163 open shell(s), 163 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 644
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "7ad49a7128c850c4fcc81ba5c6b2f540a9554c171b99c46a1fa31ea13f3b1d26",
+   "bytes": 30812,
+   "triangles": 318,
+   "vertices": 644,
+   "bounds_min_m": [
+    -5.75,
+    -1.74743,
+    -0.575
+   ],
+   "bounds_max_m": [
+    6.325,
+    1.74743,
+    10.99908
+   ],
+   "dimensions_m": [
+    12.075,
+    3.49485,
+    11.57408
+   ],
+   "surface_area_m2": 210.739,
+   "material_slots": [
+    "M_BM_FarPaint"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "928045adc8a9e61feffe6c8d",
+    "triangles": 318,
+    "vertices": 644,
+    "area_m2": 210.739306,
+    "dims_m": [
+     12.075,
+     3.4949,
+     11.5741
+    ],
+    "moments": [
+     7.93651,
+     0.447882,
+     8.54344,
+     -0.0612727,
+     -0.003514,
+     0.304132
+    ],
+    "third": [
+     -0.104655,
+     -0.157487,
+     17.0453
+    ],
+    "shape": [
+     0.0257549,
+     0.46887,
+     0.505375,
+     12.4493
+    ]
+   },
+   "seconds": 0.09,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1098",
+   "name": "ORRA-1098_FarHarbour_Mole72m",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1098_FarHarbour_Mole72m.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.07 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       7406.263,
+       1905.0,
+       1793.867
+      ],
+      "expected_cm_file_axes": [
+       7406.26,
+       1905.0,
+       1793.87
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [74.063, 17.939, 19.05] m",
+     "data": {
+      "min_m": [
+       -0.86263,
+       -8.96934,
+       -5.0
+      ],
+      "max_m": [
+       73.19999,
+       8.96934,
+       14.05
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "1194 triangles, 2488 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "3 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 1008,
+       "M_BM_FarPaint": 170,
+       "M_BM_LampGlow": 16
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       0.0,
+       0.0
+      ],
+      "uv_max": [
+       3.779,
+       1.0
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 1194 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0432,
+        "expected": 0.0417,
+        "ratio": 1.036,
+        "texels_per_m": 88.0
+       },
+       "M_BM_LampGlow": {
+        "uv_per_m": 1.4374,
+        "expected": 1.0,
+        "ratio": 1.437,
+        "texels_per_m": 0.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.214
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.8,
+       0.85
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 2488
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 647 open shell(s), 647 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 2488
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "29ae57de808d6c8a09de7108512997e5408b18e3c7765217eb132e607a1f4d41",
+   "bytes": 68700,
+   "triangles": 1194,
+   "vertices": 2488,
+   "bounds_min_m": [
+    -0.86263,
+    -8.96934,
+    -5.0
+   ],
+   "bounds_max_m": [
+    73.19999,
+    8.96934,
+    14.05
+   ],
+   "dimensions_m": [
+    74.06262,
+    17.93867,
+    19.05
+   ],
+   "surface_area_m2": 3022.02,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "fa39500367ec77bb850d4df0",
+    "triangles": 1194,
+    "vertices": 2488,
+    "area_m2": 3022.020076,
+    "dims_m": [
+     74.0626,
+     17.9387,
+     19.05
+    ],
+    "moments": [
+     306.434,
+     24.5147,
+     8.85522,
+     -3.29968,
+     4.69151,
+     0.279365
+    ],
+    "third": [
+     403.479,
+     -24.9979,
+     21.2034
+    ],
+    "shape": [
+     0.0258217,
+     0.072051,
+     0.902127,
+     8.89344
+    ]
+   },
+   "seconds": 0.06,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1280",
+   "name": "ORRA-1280_FarLandmark_ClockTower",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1280_FarLandmark_ClockTower.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.05 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       826.0,
+       3970.0,
+       826.0
+      ],
+      "expected_cm_file_axes": [
+       826.0,
+       3970.0,
+       826.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [8.26, 8.26, 39.7] m",
+     "data": {
+      "min_m": [
+       -4.13,
+       -4.13,
+       -5.0
+      ],
+      "max_m": [
+       4.13,
+       4.13,
+       34.7
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "940 triangles, 1944 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "2 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 266,
+       "M_BM_FarPaint": 674
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       0.013,
+       0.079
+      ],
+      "uv_max": [
+       1.288,
+       0.98
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 940 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0406,
+        "expected": 0.0417,
+        "ratio": 0.974,
+        "texels_per_m": 83.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.3,
+       0.1
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       0.8
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 1944
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 502 open shell(s), 502 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 1944
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "2e5d9b0403bfd03e28712fa7bc4d3e3de1e79e38be268a2d29e873efc8c1c83f",
+   "bytes": 50092,
+   "triangles": 940,
+   "vertices": 1944,
+   "bounds_min_m": [
+    -4.13,
+    -4.13,
+    -5.0
+   ],
+   "bounds_max_m": [
+    4.13,
+    4.13,
+    34.7
+   ],
+   "dimensions_m": [
+    8.26,
+    8.26,
+    39.7
+   ],
+   "surface_area_m2": 1537.545,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "e3420e3ec914e1ce68db4b1e",
+    "triangles": 940,
+    "vertices": 1944,
+    "area_m2": 1537.544916,
+    "dims_m": [
+     8.26,
+     8.26,
+     39.7
+    ],
+    "moments": [
+     5.44622,
+     5.39859,
+     99.019,
+     0.0266959,
+     0.000624634,
+     0.146383
+    ],
+    "third": [
+     -5.75672e-09,
+     0.0419085,
+     23.4046
+    ],
+    "shape": [
+     0.0490283,
+     0.0496809,
+     0.901291,
+     13.995
+    ]
+   },
+   "seconds": 0.12,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1096",
+   "name": "ORRA-1096_FarLandmark_HeadlandBell",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1096_FarLandmark_HeadlandBell.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.06 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       4000.0,
+       2166.25,
+       3600.0
+      ],
+      "expected_cm_file_axes": [
+       4000.0,
+       2166.25,
+       3600.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [40.0, 36.0, 21.662] m",
+     "data": {
+      "min_m": [
+       -20.0,
+       -18.0,
+       -7.1305
+      ],
+      "max_m": [
+       20.0,
+       18.0,
+       14.532
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "1066 triangles, 1687 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "3 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarSlope": 336,
+       "M_BM_FarTown": 256,
+       "M_BM_FarPaint": 474
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -0.625,
+       -0.783
+      ],
+      "uv_max": [
+       1.961,
+       0.98
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 1066 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarSlope": {
+        "uv_per_m": 0.031,
+        "expected": 0.0312,
+        "ratio": 0.992,
+        "texels_per_m": 32.0
+       },
+       "M_BM_FarTown": {
+        "uv_per_m": 0.043,
+        "expected": 0.0417,
+        "ratio": 1.032,
+        "texels_per_m": 88.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.25,
+       0.2
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.3,
+       0.75
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 1687
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 382 open shell(s), 382 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 1544
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "65be3e13f461e6531ee7bcb26098865e3be8d0dfec412ad33268ad9038b6e662",
+   "bytes": 59036,
+   "triangles": 1066,
+   "vertices": 1687,
+   "bounds_min_m": [
+    -20.0,
+    -18.0,
+    -7.1305
+   ],
+   "bounds_max_m": [
+    20.0,
+    18.0,
+    14.532
+   ],
+   "dimensions_m": [
+    40.0,
+    36.0,
+    21.6625
+   ],
+   "surface_area_m2": 1872.666,
+   "material_slots": [
+    "M_BM_FarSlope",
+    "M_BM_FarTown",
+    "M_BM_FarPaint"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "9344f46bcbc2f656266cf4e1",
+    "triangles": 1066,
+    "vertices": 1687,
+    "area_m2": 1872.666,
+    "dims_m": [
+     40.0,
+     36.0,
+     21.6625
+    ],
+    "moments": [
+     110.764,
+     90.3381,
+     14.2609,
+     0.000184354,
+     -0.0339254,
+     -0.0449666
+    ],
+    "third": [
+     -0.903289,
+     1.95,
+     63.6412
+    ],
+    "shape": [
+     0.0662181,
+     0.41947,
+     0.514312,
+     8.69541
+    ]
+   },
+   "seconds": 0.12,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1116",
+   "name": "ORRA-1116_FarBridge_StoneFiveArches",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1116_FarBridge_StoneFiveArches.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.06 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       6300.0,
+       1145.0,
+       1020.0
+      ],
+      "expected_cm_file_axes": [
+       6300.0,
+       1145.0,
+       1020.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [63.0, 10.2, 11.45] m",
+     "data": {
+      "min_m": [
+       -31.7,
+       -5.1,
+       -10.0
+      ],
+      "max_m": [
+       31.3,
+       5.1,
+       1.45
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "1608 triangles, 3272 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "1 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 1608
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -0.0,
+       0.079
+      ],
+      "uv_max": [
+       3.54,
+       0.124
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 1608 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.2363
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0408,
+        "expected": 0.0417,
+        "ratio": 0.98,
+        "texels_per_m": 84.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.3,
+       0.2
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       0.75
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 3272
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 832 open shell(s), 832 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 3272
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "8b946fe6164eb0209afc67bca190e4168e20fd493832793192fe94088b8aba4c",
+   "bytes": 60684,
+   "triangles": 1608,
+   "vertices": 3272,
+   "bounds_min_m": [
+    -31.7,
+    -5.1,
+    -10.0
+   ],
+   "bounds_max_m": [
+    31.3,
+    5.1,
+    1.45
+   ],
+   "dimensions_m": [
+    63.0,
+    10.2,
+    11.45
+   ],
+   "surface_area_m2": 2469.618,
+   "material_slots": [
+    "M_BM_FarTown"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "1059b02a9fd76100e0e65bad",
+    "triangles": 1608,
+    "vertices": 3272,
+    "area_m2": 2469.61752,
+    "dims_m": [
+     63.0,
+     10.2,
+     11.45
+    ],
+    "moments": [
+     313.243,
+     6.47334,
+     10.4683,
+     0.431373,
+     0.00395429,
+     -0.00593274
+    ],
+    "third": [
+     -1.02119,
+     -0.0252695,
+     -21.4898
+    ],
+    "shape": [
+     0.0196034,
+     0.0317046,
+     0.948692,
+     7.47951
+    ]
+   },
+   "seconds": 0.1,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1116",
+   "name": "ORRA-1116_FarBridge_IronArch",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1116_FarBridge_IronArch.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.10 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       5800.0,
+       2400.0,
+       970.0
+      ],
+      "expected_cm_file_axes": [
+       5800.0,
+       2400.0,
+       970.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [58.0, 9.7, 24.0] m",
+     "data": {
+      "min_m": [
+       -29.0,
+       -4.85,
+       -12.4
+      ],
+      "max_m": [
+       29.0,
+       4.85,
+       11.6
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "2714 triangles, 5452 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "3 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 1394,
+       "M_BM_FarPaint": 1308,
+       "M_BM_LampGlow": 12
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       0.0,
+       0.0
+      ],
+      "uv_max": [
+       1.612,
+       1.0
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 2714 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0722
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "WARN",
+     "reason": "M_BM_LampGlow: 3.09x the density its 1.0 m tile implies",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0405,
+        "expected": 0.0417,
+        "ratio": 0.973,
+        "texels_per_m": 83.0
+       },
+       "M_BM_LampGlow": {
+        "uv_per_m": 3.0861,
+        "expected": 1.0,
+        "ratio": 3.086,
+        "texels_per_m": 0.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.2
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       0.75
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 5452
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 1369 open shell(s), 1369 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 5452
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "cbbd6d44d6f4c51f30ccc285688781a21283aa5fc6f8b7370a4623dd8f64c4ab",
+   "bytes": 97052,
+   "triangles": 2714,
+   "vertices": 5452,
+   "bounds_min_m": [
+    -29.0,
+    -4.85,
+    -12.4
+   ],
+   "bounds_max_m": [
+    29.0,
+    4.85,
+    11.6
+   ],
+   "dimensions_m": [
+    58.0,
+    9.7,
+    24.0
+   ],
+   "surface_area_m2": 3940.216,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "0a10c01effae38ed00789a28",
+    "triangles": 2714,
+    "vertices": 5452,
+    "area_m2": 3940.215624,
+    "dims_m": [
+     58.0,
+     9.7,
+     24.0
+    ],
+    "moments": [
+     288.938,
+     6.5367,
+     38.3308,
+     0.0620268,
+     0.213372,
+     -0.00021387
+    ],
+    "third": [
+     37.6233,
+     -0.000379427,
+     76.7093
+    ],
+    "shape": [
+     0.0195823,
+     0.114829,
+     0.865588,
+     11.8039
+    ]
+   },
+   "seconds": 0.1,
+   "result": "WARN"
+  },
+  {
+   "asset_id": "ORRA-1117",
+   "name": "ORRA-1117_FarBridge_PipeSuspension",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1117_FarBridge_PipeSuspension.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.08 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       8320.0,
+       1670.586,
+       680.0
+      ],
+      "expected_cm_file_axes": [
+       8320.0,
+       1670.59,
+       680.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [83.2, 6.8, 16.706] m",
+     "data": {
+      "min_m": [
+       -41.6,
+       -3.4,
+       -7.00586
+      ],
+      "max_m": [
+       41.6,
+       3.4,
+       9.7
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "2216 triangles, 4432 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "2 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 548,
+       "M_BM_FarPaint": 1668
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       0.013,
+       0.079
+      ],
+      "uv_max": [
+       1.001,
+       0.98
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 2216 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0414,
+        "expected": 0.0417,
+        "ratio": 0.994,
+        "texels_per_m": 85.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.3,
+       0.3
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       0.7
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 4432
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 1108 open shell(s), 1108 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 4432
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "afd076b6ef822e6efe87b7125879626d1462764f2af75a8fa675fd15542d16bb",
+   "bytes": 78348,
+   "triangles": 2216,
+   "vertices": 4432,
+   "bounds_min_m": [
+    -41.6,
+    -3.4,
+    -7.00586
+   ],
+   "bounds_max_m": [
+    41.6,
+    3.4,
+    9.7
+   ],
+   "dimensions_m": [
+    83.2,
+    6.8,
+    16.70586
+   ],
+   "surface_area_m2": 1652.199,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "fa36fe15cc38e6a46b6bf275",
+    "triangles": 2216,
+    "vertices": 4432,
+    "area_m2": 1652.198905,
+    "dims_m": [
+     83.2,
+     6.8,
+     16.7059
+    ],
+    "moments": [
+     506.043,
+     2.91232,
+     9.4776,
+     0.0178449,
+     0.000608744,
+     -0.0663251
+    ],
+    "third": [
+     0.391542,
+     -1.20945,
+     26.6356
+    ],
+    "shape": [
+     0.00561626,
+     0.0182826,
+     0.976101,
+     3.18691
+    ]
+   },
+   "seconds": 0.11,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1162",
+   "name": "ORRA-1162_FarTrees_BroadGroup",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1162_FarTrees_BroadGroup.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.18 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       4363.869,
+       1173.307,
+       2910.501
+      ],
+      "expected_cm_file_axes": [
+       4363.87,
+       1173.31,
+       2910.5
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [43.639, 29.105, 11.733] m",
+     "data": {
+      "min_m": [
+       -22.70605,
+       -15.03824,
+       -0.94324
+      ],
+      "max_m": [
+       20.93264,
+       14.06677,
+       10.78983
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "3550 triangles, 2282 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "2 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarPaint": 190,
+       "M_BM_FarLeaves": 3360
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -0.377,
+       -0.449
+      ],
+      "uv_max": [
+       2.163,
+       2.237
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 3550 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarLeaves": {
+        "uv_per_m": 0.153,
+        "expected": 0.1667,
+        "ratio": 0.918,
+        "texels_per_m": 157.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.419,
+       1.0
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 2282
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "111 closed shells face outward",
+     "data": {
+      "closed_shells": 111
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 95 open shell(s), 95 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 380
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "73b1379d559d37834310e86197a8e502e47d23064b30fbbb9f0dae344c8259f9",
+   "bytes": 183948,
+   "triangles": 3550,
+   "vertices": 2282,
+   "bounds_min_m": [
+    -22.70605,
+    -15.03824,
+    -0.94324
+   ],
+   "bounds_max_m": [
+    20.93264,
+    14.06677,
+    10.78983
+   ],
+   "dimensions_m": [
+    43.63869,
+    29.10501,
+    11.73307
+   ],
+   "surface_area_m2": 5543.763,
+   "material_slots": [
+    "M_BM_FarPaint",
+    "M_BM_FarLeaves"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "82677a3f69b22125b25e8da0",
+    "triangles": 3550,
+    "vertices": 2282,
+    "area_m2": 5543.763005,
+    "dims_m": [
+     43.6387,
+     29.105,
+     11.7331
+    ],
+    "moments": [
+     122.947,
+     38.3893,
+     3.87304,
+     12.9532,
+     1.04906,
+     -0.779043
+    ],
+    "third": [
+     -333.809,
+     12.4804,
+     -2.53209
+    ],
+    "shape": [
+     0.0232417,
+     0.220786,
+     0.755973,
+     33.5561
+    ]
+   },
+   "seconds": 0.13,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1165",
+   "name": "ORRA-1165_FarTrees_NarrowRow48m",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1165_FarTrees_NarrowRow48m.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.07 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       4830.977,
+       1473.153,
+       219.935
+      ],
+      "expected_cm_file_axes": [
+       4830.98,
+       1473.15,
+       219.93
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [48.31, 2.199, 14.732] m",
+     "data": {
+      "min_m": [
+       -24.24482,
+       -1.2116,
+       -0.6
+      ],
+      "max_m": [
+       24.06496,
+       0.98775,
+       14.13153
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "1050 triangles, 718 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "2 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarPaint": 110,
+       "M_BM_FarLeaves": 940
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -0.629,
+       -0.846
+      ],
+      "uv_max": [
+       2.014,
+       2.079
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 1050 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarLeaves": {
+        "uv_per_m": 0.1594,
+        "expected": 0.1667,
+        "ratio": 0.956,
+        "texels_per_m": 163.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.3,
+       0.974
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 721
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "14 closed shells face outward",
+     "data": {
+      "closed_shells": 14
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 55 open shell(s), 55 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 220
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "feb0e4ea768949a61f3ebec7720f03e4571ddb595a7b59f29260f6cf242e331d",
+   "bytes": 65612,
+   "triangles": 1050,
+   "vertices": 718,
+   "bounds_min_m": [
+    -24.24482,
+    -1.2116,
+    -0.6
+   ],
+   "bounds_max_m": [
+    24.06496,
+    0.98775,
+    14.13153
+   ],
+   "dimensions_m": [
+    48.30977,
+    2.19935,
+    14.73153
+   ],
+   "surface_area_m2": 589.163,
+   "material_slots": [
+    "M_BM_FarPaint",
+    "M_BM_FarLeaves"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "f220110f9f8bf2fba769c94f",
+    "triangles": 1050,
+    "vertices": 718,
+    "area_m2": 589.16348,
+    "dims_m": [
+     48.3098,
+     2.1993,
+     14.7315
+    ],
+    "moments": [
+     220.616,
+     0.174705,
+     8.28121,
+     0.715288,
+     -5.14863,
+     -0.0468793
+    ],
+    "third": [
+     374.909,
+     -0.00337546,
+     11.7321
+    ],
+    "shape": [
+     0.000752036,
+     0.0356069,
+     0.963641,
+     2.57196
+    ]
+   },
+   "seconds": 0.1,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1140",
+   "name": "ORRA-1140_FarHill_Wooded300m",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1140_FarHill_Wooded300m.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "1.33 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       30000.0,
+       7851.849,
+       13056.175
+      ],
+      "expected_cm_file_axes": [
+       30000.0,
+       7851.85,
+       13056.18
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [300.0, 130.562, 78.518] m",
+     "data": {
+      "min_m": [
+       -150.0,
+       -0.56174,
+       -3.00001
+      ],
+      "max_m": [
+       150.0,
+       130.0,
+       75.51848
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "26560 triangles, 16638 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "3 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarSlope": 1890,
+       "M_BM_FarLeaves": 23640,
+       "M_BM_FarPaint": 1030
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -4.688,
+       -1.088
+      ],
+      "uv_max": [
+       4.688,
+       4.578
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 26560 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.009
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarSlope": {
+        "uv_per_m": 0.0285,
+        "expected": 0.0312,
+        "ratio": 0.913,
+        "texels_per_m": 29.0
+       },
+       "M_BM_FarLeaves": {
+        "uv_per_m": 0.1563,
+        "expected": 0.1667,
+        "ratio": 0.938,
+        "texels_per_m": 160.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.3,
+       1.0
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 16634
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "873 closed shells face outward",
+     "data": {
+      "closed_shells": 873
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 516 open shell(s), 516 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 2192
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "44b457f5f856bebd8d5921f39af74ce87a040e08ac0022a5eab7b05cce9259dd",
+   "bytes": 1333468,
+   "triangles": 26560,
+   "vertices": 16638,
+   "bounds_min_m": [
+    -150.0,
+    -0.56174,
+    -3.00001
+   ],
+   "bounds_max_m": [
+    150.0,
+    130.0,
+    75.51848
+   ],
+   "dimensions_m": [
+    299.99999,
+    130.56174,
+    78.51849
+   ],
+   "surface_area_m2": 205230.28,
+   "material_slots": [
+    "M_BM_FarSlope",
+    "M_BM_FarLeaves",
+    "M_BM_FarPaint"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "d73ebe39b560ccbb5b1bdf50",
+    "triangles": 26560,
+    "vertices": 16638,
+    "area_m2": 205230.280486,
+    "dims_m": [
+     300.0,
+     130.5617,
+     78.5185
+    ],
+    "moments": [
+     6710.08,
+     1178.61,
+     326.187,
+     10.7185,
+     88.2619,
+     73.1943
+    ],
+    "third": [
+     -15010.1,
+     5863.83,
+     -1374.1
+    ],
+    "shape": [
+     0.0388031,
+     0.144225,
+     0.816972,
+     24.9828
+    ]
+   },
+   "seconds": 0.25,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1140",
+   "name": "ORRA-1140_FarHill_Fields280m",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1140_FarHill_Fields280m.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.31 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       28000.0,
+       4595.663,
+       15000.0
+      ],
+      "expected_cm_file_axes": [
+       28000.0,
+       4595.66,
+       15000.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [280.0, 150.0, 45.957] m",
+     "data": {
+      "min_m": [
+       -140.0,
+       -0.0,
+       -4.2
+      ],
+      "max_m": [
+       140.0,
+       150.0,
+       41.75662
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "6388 triangles, 5074 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "5 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarSlope": 2350,
+       "M_BM_FarLeaves": 3000,
+       "M_BM_FarTown": 190,
+       "M_BM_FarPaint": 842,
+       "M_BM_LampGlow": 6
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -4.375,
+       -1.008
+      ],
+      "uv_max": [
+       4.375,
+       5.577
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "2 of 6388 triangles (0.03%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0188,
+      "where_m": [
+       [
+        -36.738,
+        142.0,
+        33.106
+       ],
+       [
+        -40.709,
+        140.0,
+        34.929
+       ]
+      ]
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarSlope": {
+        "uv_per_m": 0.0333,
+        "expected": 0.0312,
+        "ratio": 1.065,
+        "texels_per_m": 34.0
+       },
+       "M_BM_FarLeaves": {
+        "uv_per_m": 0.153,
+        "expected": 0.1667,
+        "ratio": 0.918,
+        "texels_per_m": 157.0
+       },
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0285,
+        "expected": 0.0417,
+        "ratio": 0.683,
+        "texels_per_m": 58.0
+       },
+       "M_BM_LampGlow": {
+        "uv_per_m": 1.2599,
+        "expected": 1.0,
+        "ratio": 1.26,
+        "texels_per_m": 0.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.7,
+       1.0
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 5004
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "123 closed shells face outward",
+     "data": {
+      "closed_shells": 123
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 522 open shell(s), 522 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 2224
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "eb96daf84b779e806a36f0fb925005697b81abe44285059f90861036e030779a",
+   "bytes": 309228,
+   "triangles": 6388,
+   "vertices": 5074,
+   "bounds_min_m": [
+    -140.0,
+    -0.0,
+    -4.2
+   ],
+   "bounds_max_m": [
+    140.0,
+    150.0,
+    41.75662
+   ],
+   "dimensions_m": [
+    279.99999,
+    150.0,
+    45.95662
+   ],
+   "surface_area_m2": 63498.601,
+   "material_slots": [
+    "M_BM_FarSlope",
+    "M_BM_FarLeaves",
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "543725634da86e64cc1ef50f",
+    "triangles": 6388,
+    "vertices": 5074,
+    "area_m2": 63498.600928,
+    "dims_m": [
+     280.0,
+     150.0,
+     45.9566
+    ],
+    "moments": [
+     5354.11,
+     1710.6,
+     173.563,
+     -7.16458,
+     16.9446,
+     391.087
+    ],
+    "third": [
+     -19483.6,
+     6984.42,
+     638.85
+    ],
+    "shape": [
+     0.0110129,
+     0.249283,
+     0.739704,
+     8.77262
+    ]
+   },
+   "seconds": 0.11,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1207",
+   "name": "ORRA-1207_FarFields_Terraces64m",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1207_FarFields_Terraces64m.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.09 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       6400.0,
+       2648.497,
+       4500.0
+      ],
+      "expected_cm_file_axes": [
+       6400.0,
+       2648.5,
+       4500.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [64.0, 45.0, 26.485] m",
+     "data": {
+      "min_m": [
+       0.0,
+       -0.0,
+       -3.0
+      ],
+      "max_m": [
+       64.0,
+       45.0,
+       23.48497
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "2106 triangles, 3174 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "3 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 388,
+       "M_BM_FarPaint": 998,
+       "M_BM_FarLeaves": 720
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       -0.211,
+       -0.36
+      ],
+      "uv_max": [
+       3.658,
+       1.971
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 2106 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.041,
+        "expected": 0.0417,
+        "ratio": 0.985,
+        "texels_per_m": 84.0
+       },
+       "M_BM_FarLeaves": {
+        "uv_per_m": 0.1519,
+        "expected": 0.1667,
+        "ratio": 0.911,
+        "texels_per_m": 156.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.096
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.75,
+       1.0
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 514
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "21 closed shells face outward",
+     "data": {
+      "closed_shells": 21
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 693 open shell(s), 693 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 2772
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "13e9e8e938df460c4699e6731f13658166464c05a1c6899be09eaaa08afc5c10",
+   "bytes": 87420,
+   "triangles": 2106,
+   "vertices": 3174,
+   "bounds_min_m": [
+    0.0,
+    -0.0,
+    -3.0
+   ],
+   "bounds_max_m": [
+    64.0,
+    45.0,
+    23.48497
+   ],
+   "dimensions_m": [
+    64.0,
+    45.0,
+    26.48497
+   ],
+   "surface_area_m2": 8944.148,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_FarLeaves"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "d31ac6053cd587dcf216364b",
+    "triangles": 2106,
+    "vertices": 3174,
+    "area_m2": 8944.148415,
+    "dims_m": [
+     64.0,
+     45.0,
+     26.485
+    ],
+    "moments": [
+     275.619,
+     196.856,
+     21.5406,
+     -8.51987,
+     -2.25398,
+     40.6418
+    ],
+    "third": [
+     -383.264,
+     -440.155,
+     -3.48497
+    ],
+    "shape": [
+     0.0254583,
+     0.414411,
+     0.560131,
+     18.105
+    ]
+   },
+   "seconds": 0.11,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1216",
+   "name": "ORRA-1216_FarFields_Glasshouses",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1216_FarFields_Glasshouses.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.02 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       3120.0,
+       716.0,
+       2600.0
+      ],
+      "expected_cm_file_axes": [
+       3120.0,
+       716.0,
+       2600.0
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [31.2, 26.0, 7.16] m",
+     "data": {
+      "min_m": [
+       -15.6,
+       -1.0,
+       -2.5
+      ],
+      "max_m": [
+       15.6,
+       25.0,
+       4.66
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "192 triangles, 390 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "2 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarTown": 90,
+       "M_BM_FarPaint": 102
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       0.0,
+       0.079
+      ],
+      "uv_max": [
+       2.029,
+       0.98
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 192 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarTown": {
+        "uv_per_m": 0.0255,
+        "expected": 0.0417,
+        "ratio": 0.611,
+        "texels_per_m": 52.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.3,
+       0.3
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.7,
+       0.7
+      ],
+      "constant_channels": [
+       "R",
+       "G"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 390
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 99 open shell(s), 99 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 390
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "e02a6640b5fe8f32b61055c2655998b831b7eea9ebf4e56e42a5f88626ad907d",
+   "bytes": 22252,
+   "triangles": 192,
+   "vertices": 390,
+   "bounds_min_m": [
+    -15.6,
+    -1.0,
+    -2.5
+   ],
+   "bounds_max_m": [
+    15.6,
+    25.0,
+    4.66
+   ],
+   "dimensions_m": [
+    31.2,
+    26.0,
+    7.16
+   ],
+   "surface_area_m2": 3058.027,
+   "material_slots": [
+    "M_BM_FarTown",
+    "M_BM_FarPaint"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "861d401c3e39db8649a5ce0b",
+    "triangles": 192,
+    "vertices": 390,
+    "area_m2": 3058.026912,
+    "dims_m": [
+     31.2,
+     26.0,
+     7.16
+    ],
+    "moments": [
+     41.7179,
+     45.9655,
+     2.61451,
+     7.46626,
+     0.00837618,
+     -0.279271
+    ],
+    "third": [
+     -5.62547,
+     -3.12887,
+     1.47078
+    ],
+    "shape": [
+     0.0289334,
+     0.399568,
+     0.571498,
+     33.866
+    ]
+   },
+   "seconds": 0.08,
+   "result": "PASS"
+  },
+  {
+   "asset_id": "ORRA-1260",
+   "name": "ORRA-1260_FarSmoke_Stack30m",
+   "role": "companion",
+   "fbx": "meshes/ORRA-1260_FarSmoke_Stack30m.fbx",
+   "checks": [
+    {
+     "check": "file_present",
+     "level": "PASS",
+     "reason": "0.02 MB"
+    },
+    {
+     "check": "finite_coords",
+     "level": "PASS",
+     "reason": "all raw vertex positions finite"
+    },
+    {
+     "check": "object_names",
+     "level": "PASS",
+     "reason": "1 render mesh + 0 UCX",
+     "data": {
+      "objects": 1
+     }
+    },
+    {
+     "check": "transforms",
+     "level": "PASS",
+     "reason": "raw FBX node has no Lcl transform; Blender only adds the file's unit/axis conversion",
+     "data": {
+      "lcl_translation": [
+       0.0,
+       0,
+       0
+      ],
+      "lcl_rotation_deg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lcl_scaling": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "blender_scale": [
+       0.01,
+       0.01,
+       0.01
+      ],
+      "unit_scale_factor": 1.0
+     }
+    },
+    {
+     "check": "unit_scale",
+     "level": "PASS",
+     "reason": "raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion",
+     "data": {
+      "unit_scale_factor": 1.0,
+      "raw_size_file_axes": [
+       2910.887,
+       3000.0,
+       1226.544
+      ],
+      "expected_cm_file_axes": [
+       2910.89,
+       3000.0,
+       1226.54
+      ]
+     }
+    },
+    {
+     "check": "bounds",
+     "level": "PASS",
+     "reason": "within 2 mm; size [29.109, 12.265, 30.0] m",
+     "data": {
+      "min_m": [
+       -4.51187,
+       -6.13272,
+       -0.36
+      ],
+      "max_m": [
+       24.597,
+       6.13272,
+       29.64
+      ]
+     }
+    },
+    {
+     "check": "pivot",
+     "level": "PASS",
+     "reason": "origin inside or touching the bounds"
+    },
+    {
+     "check": "counts",
+     "level": "PASS",
+     "reason": "4 triangles, 8 vertices"
+    },
+    {
+     "check": "material_slots",
+     "level": "PASS",
+     "reason": "1 slot(s), all used",
+     "data": {
+      "triangles_per_slot": {
+       "M_BM_FarSmoke": 4
+      }
+     }
+    },
+    {
+     "check": "uv_layer",
+     "level": "PASS",
+     "reason": "['UVMap'] present and finite",
+     "data": {
+      "uv_min": [
+       0.0,
+       0.0
+      ],
+      "uv_max": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "check": "uv_area",
+     "level": "PASS",
+     "reason": "0 of 4 triangles (0.00%) have no UV area",
+     "data": {
+      "mirrored_uv_share": 0.0
+     }
+    },
+    {
+     "check": "texel_density",
+     "level": "PASS",
+     "reason": "area-weighted median within 0.5-2x of tile size for every slot",
+     "data": {
+      "per_material": {
+       "M_BM_FarSmoke": {
+        "uv_per_m": 0.0333,
+        "expected": 0.0333,
+        "ratio": 1.0,
+        "texels_per_m": 34.0
+       }
+      }
+     }
+    },
+    {
+     "check": "vertex_colors",
+     "level": "PASS",
+     "reason": "Col present, 0..1",
+     "data": {
+      "min": [
+       0.0,
+       0.0,
+       0.0,
+       0.5
+      ],
+      "max": [
+       0.0,
+       0.0,
+       0.0,
+       0.5
+      ],
+      "constant_channels": [
+       "R",
+       "G",
+       "B",
+       "A"
+      ]
+     }
+    },
+    {
+     "check": "degenerate_triangles",
+     "level": "PASS",
+     "reason": "none"
+    },
+    {
+     "check": "loose_geometry",
+     "level": "PASS",
+     "reason": "0 loose vertices, 0 loose edges"
+    },
+    {
+     "check": "duplicate_faces",
+     "level": "PASS",
+     "reason": "none",
+     "data": {
+      "back_to_back_pairs": 0
+     }
+    },
+    {
+     "check": "normals",
+     "level": "PASS",
+     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "data": {
+      "corners": 8
+     }
+    },
+    {
+     "check": "winding",
+     "level": "PASS",
+     "reason": "0 closed shells face outward",
+     "data": {
+      "closed_shells": 0
+     }
+    },
+    {
+     "check": "open_shells",
+     "level": "PASS",
+     "reason": "informational: 2 open shell(s), 2 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "data": {
+      "open_edges": 8
+     }
+    },
+    {
+     "check": "ucx_count",
+     "level": "SKIP",
+     "reason": "no collision hulls; manifest collision type: none"
+    },
+    {
+     "check": "seam",
+     "level": "SKIP",
+     "reason": "not declared as continuously tiling"
+    }
+   ],
+   "sha256": "5376b5a1bc0b694dc2c22b97a18ea3109691ecea195d638427edec517ab0b7de",
+   "bytes": 15836,
+   "triangles": 4,
+   "vertices": 8,
+   "bounds_min_m": [
+    -4.51187,
+    -6.13272,
+    -0.36
+   ],
+   "bounds_max_m": [
+    24.597,
+    6.13272,
+    29.64
+   ],
+   "dimensions_m": [
+    29.10887,
+    12.26544,
+    30.0
+   ],
+   "surface_area_m2": 1800.0,
+   "material_slots": [
+    "M_BM_FarSmoke"
+   ],
+   "ucx_hulls": 0,
+   "geometry_fingerprint": {
+    "hash": "46ed43473eef0596af48555d",
+    "triangles": 4,
+    "vertices": 8,
+    "area_m2": 1799.999931,
+    "dims_m": [
+     29.1089,
+     12.2654,
+     30.0
+    ],
+    "moments": [
+     23.5368,
+     7.73263,
+     25.0,
+     1.83138e-06,
+     24.2574,
+     1.30365e-06
+    ],
+    "third": [
+     9.70128e-14,
+     6.85988e-06,
+     6.46752e-13
+    ],
+    "shape": [
+     -2.76227e-17,
+     0.137421,
+     0.862579,
+     31.9889
+    ]
+   },
+   "seconds": 0.07,
+   "result": "PASS"
+  }
+ ]
+}
