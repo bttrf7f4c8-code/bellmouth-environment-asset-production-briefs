@@ -16,6 +16,7 @@ import math
 import bpy
 import numpy as np
 from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
 
 
 def read(me, slots):
@@ -58,8 +59,8 @@ def _curve(c):
     return k
 
 
-def thin(a, t, p, keep, grow=1., seed=0, shoots=True, least=0):
-    """Triangles of leaves t (indices) with part numbers p. Returns the triangles that stay, their part numbers and the growth in area. least = number of shoots that stay at any rate."""
+def thin(a, t, p, keep, grow=1., seed=0, shoots=True, least=0, rim=False):
+    """Triangles of leaves t (indices) with part numbers p. Returns the triangles that stay, their part numbers and the growth in area. least = number of shoots that stay at any rate, rim = the shoots that reach out farthest to the six sides stay too."""
     u, q = np.unique(p, return_inverse=True); n = len(u); ar = np.bincount(q, _area(a, t), n); cen = a["V"][a["L"][a["T"][t]]].mean(1); c = np.stack([np.bincount(q, cen[:, j], n) for j in range(3)], 1) / np.bincount(q, minlength=n)[:, None]; nt = np.bincount(q, minlength=n)
     ph = np.zeros(n); np.maximum.at(ph, q, a["W"][a["T"][t]].max(1)[:, 1]); g = np.arange(n); f, fi = np.unique(np.round(ph, 5), return_inverse=True)
     if shoots: z = np.bincount(fi)[fi]; _, g = np.unique(np.where(z <= 30, fi, len(f) + g), return_inverse=True)          # a shoot of up to 30 parts goes or stays as one; where a branch or a whole plant swings together every leaf counts alone
@@ -67,6 +68,8 @@ def thin(a, t, p, keep, grow=1., seed=0, shoots=True, least=0):
     o = np.lexsort((_curve(gc), kind)); stay = np.zeros(m, bool); r = (seed * .6180339 + .37) % 1.
     for k in np.unique(kind):
         i = o[kind[o] == k]; e = max(keep, min(1., max(3. / len(i), least / m))); s = np.floor(np.arange(1, len(i) + 1) * e + r) - np.floor(np.arange(len(i)) * e + r); stay[i[s > 0]] = True
+    if rim:                                                                              # a few long shoots make the outline of a plant: without them the level is visibly smaller
+        X = a["V"][a["L"][a["T"][t]]]; stay[[g[q[f(X[:, :, j]).argmax()]] for j in range(3) for f in (lambda v: v.max(1), lambda v: -v.min(1))]] = True
     ok = stay[g][q]; lost = w.sum() / max(w[stay].sum(), 1e-12); k = lost ** grow; T = t[ok]; qq = q[ok]; return T, qq, k
 
 
@@ -129,7 +132,10 @@ def branches(a, s, ratio, p, both=False):
             b = collapse(a, q, ratio * x) if ratio * x < 1 else dict(a, T=a["T"][q], V=a["V"].copy(), M=a["M"][q]); _near(tree, b, np.arange(len(b["T"])), tol); f, v = _round(b["V"], b["L"][b["T"]])
             if len(b["T"]) and (flat or (f < .4 and v > 0)) and _agree(own, b, np.arange(len(b["T"]))) > .6 and (not both or _kept(b, np.arange(len(b["T"])), a, s[i == k]) > .7): break
         out.append(b)
-    g = ~bad[r["M"]]; return [dict(r, T=r["T"][g], M=real[r["M"][g]], slots=a["slots"])] + out
+    g = ~bad[r["M"]]; r = dict(r, T=r["T"][g], M=real[r["M"][g]], slots=a["slots"])
+    if len(r["T"]):                                                                      # slivers of one to three triangles that broke off a twig and face the wrong way: away with them
+        q = parts(r); n = np.bincount(q); go = np.array([k for k in np.nonzero((n > 0) & (n < 4))[0] if _agree(tree, r, q == k) < .5], int); g = ~np.isin(q, go); r = dict(r, T=r["T"][g], M=r["M"][g])
+    return [r] + out
 
 
 def lumps(a, s, p):
@@ -161,6 +167,19 @@ def bearers(a, s, s1, p):
     return out
 
 
+def bundles(lo, hi, ar, g):
+    """Which of the small parts g stay because they lie close together and are seen as one thing: the splinters on a broken trunk, a nest. Loose twigs inside a crown fill their box thinly and do not count."""
+    if len(g) < 4: return g[:0]
+    c = (hi[g] + lo[g]) / 2; kd = KDTree(len(g)); [kd.insert(v.tolist(), i) for i, v in enumerate(c)]; kd.balance(); lab = np.arange(len(g)); out = []
+    for i in range(len(g)):
+        for _, j, _ in kd.find_range(c[i].tolist(), .12):
+            if lab[i] != lab[j]: lab[lab == max(lab[i], lab[j])] = min(lab[i], lab[j])
+    for k in np.unique(lab):
+        w = g[lab == k]; A = ar[w].sum(); x, y, z = hi[w].max(0) - lo[w].min(0)
+        if len(w) >= 4 and A > .15 and A > .007 * len(w) and A > .7 * (x * y + y * z + z * x): out.append(w)
+    return np.concatenate(out) if out else g[:0]
+
+
 def cut_faces(a, l, p, tree):
     """Numbers of the parts among the leaf triangles l that are cut faces of wood painted in the leaf material: flat and round, at least eight triangles (four when larger than 20 cm2), lying against the trunk or a branch."""
     nt = np.bincount(p[l], minlength=p.max() + 1); ar = np.bincount(p[l], _area(a, l), p.max() + 1); out = []
@@ -170,9 +189,9 @@ def cut_faces(a, l, p, tree):
     return np.array(out, int)
 
 
-def reduce(a, leaf, keep, solid, twigs=0., grow=1., seed=0, shoots=True, fine=None, least=0, both=False):
-    """keep = share of the leaves that stay, solid = share of the triangles of trunk and branches, twigs = solid parts below this size in metres go (stones and other lumps stay),
-    fine = leaves of more than six triangles are simplified to this share as well, least = number of shoots that stay at any rate, both = no branch may lose one of its sides (more triangles on thin twigs). Returns a list of soups: dict(V, F, U, C, W, N, M) with vertices per corner group."""
+def reduce(a, leaf, keep, solid, twigs=0., grow=1., seed=0, shoots=True, fine=None, least=0, both=False, rim=False, crumbs=0):
+    """keep = share of the leaves that stay, solid = share of the triangles of trunk and branches, twigs = solid parts below this size in metres go (stones and other lumps stay, and roots that lie on the ground, and bundles),
+    fine = leaves of more than six triangles are simplified to this share as well, least = number of shoots that stay at any rate, both = no branch may lose one of its sides (more triangles on thin twigs), rim = the leaves that reach out farthest to the six sides stay, crumbs = loose bits of wood with fewer triangles than this go: a stub can collapse into an open flap that shows its back. Returns a list of soups: dict(V, F, U, C, W, N, M) with vertices per corner group."""
     p = parts(a); lf = np.array([leaf(s) for s in a["slots"]], bool)[a["M"]]; t = np.arange(len(p)); out = []
     big = np.bincount(p)[p] > 260                                                        # a large part in the leaf material is a trunk or a lump: treat it as solid
     s = s0 = t[~lf | big]
@@ -180,7 +199,8 @@ def reduce(a, leaf, keep, solid, twigs=0., grow=1., seed=0, shoots=True, fine=No
         lump = lumps(a, s, p); s1, s = s[lump[p[s]]], s[~lump[p[s]]]
         if len(s1): out.append(stones(a, s1, solid, p) if solid < 1 else dict(a, T=a["T"][s1], M=a["M"][s1]))
         if twigs and len(s):
-            P = a["V"][a["L"][a["T"][s]]]; n = p.max() + 1; hi, lo = np.full((n, 3), -1e9), np.full((n, 3), 1e9); np.maximum.at(hi, p[s], P.max(1)); np.minimum.at(lo, p[s], P.min(1)); stay = np.linalg.norm(hi - lo, axis=1) >= twigs; stay |= bearers(a, s[~stay[p[s]]], s1, p); s = s[stay[p[s]]]
+            P = a["V"][a["L"][a["T"][s]]]; n = p.max() + 1; hi, lo = np.full((n, 3), -1e9), np.full((n, 3), 1e9); np.maximum.at(hi, p[s], P.max(1)); np.minimum.at(lo, p[s], P.min(1)); stay = np.linalg.norm(hi - lo, axis=1) >= twigs; stay |= bearers(a, s[~stay[p[s]]], s1, p); ar = np.bincount(p[s], _area(a, s), n); stay |= (lo[:, 2] < .10) & (ar > .02)          # roots at the foot stay, a trunk without its flare looks sawn off
+            stay[bundles(lo, hi, ar, np.nonzero((ar > 0) & ~stay)[0])] = True; s = s[stay[p[s]]]
         if len(s): out += branches(a, s, solid, p, both) if solid < 1 else [dict(a, T=a["T"][s], M=a["M"][s])]
     l = t[lf & ~big]
     if len(l):                                                                           # what is no leaf although it has the leaf material stays as it is, only the leaves are thinned and grow: dark boards inside a hedge that keep the light out, cut faces of wood
@@ -191,7 +211,7 @@ def reduce(a, leaf, keep, solid, twigs=0., grow=1., seed=0, shoots=True, fine=No
         board |= cut; b = l[board[p[l]]]; l = l[~board[p[l]]]
         if len(b): out.append(dict(a, T=a["T"][b], M=a["M"][b]))
         if len(l):                                                                       # with only a few leaves all of them count as boards and stay
-            T, q, k = thin(a, l, p[l], keep, grow, seed, shoots, least); X = enlarge(a, T, q, k); K = a["T"][T]; _, v = np.unique(a["L"][K], return_inverse=True); v = v.reshape(-1); V = np.zeros((v.max() + 1, 3)); V[v] = X.reshape(-1, 3); r = dict(a, V=V, L=np.zeros(len(a["L"]), np.int32), T=K, M=a["M"][T]); r["L"][K.ravel()] = v
+            T, q, k = thin(a, l, p[l], keep, grow, seed, shoots, least, rim); X = enlarge(a, T, q, k); K = a["T"][T]; _, v = np.unique(a["L"][K], return_inverse=True); v = v.reshape(-1); V = np.zeros((v.max() + 1, 3)); V[v] = X.reshape(-1, 3); r = dict(a, V=V, L=np.zeros(len(a["L"]), np.int32), T=K, M=a["M"][T]); r["L"][K.ravel()] = v
             if fine and fine < 1:
                 nt = np.bincount(q)[q]; h = np.nonzero(nt > 6)[0]
                 if len(h) > 200: f = collapse(r, h, fine, 180.); _near(BVHTree.FromPolygons(r["V"].tolist(), r["L"][r["T"][h]].tolist()), f, np.arange(len(f["T"])), .02); z = np.nonzero(nt <= 6)[0]; out += [f, dict(r, T=r["T"][z], M=r["M"][z])]
@@ -200,6 +220,10 @@ def reduce(a, leaf, keep, solid, twigs=0., grow=1., seed=0, shoots=True, fine=No
             out[-1]["grown"] = k
     for m in sorted(set(a["M"].tolist()) - {int(v) for x in out for v in np.unique(x["M"])}):     # no material slot may end up empty (the slots of all levels must agree): the largest part of it stays
         s = t[a["M"] == m]; ar = np.bincount(p[s], _area(a, s)); s = s[p[s] == ar.argmax()]; out.append(collapse(a, s, max(.2, 40. / len(s))) if len(s) > 60 else dict(a, T=a["T"][s], M=a["M"][s]))
+    if crumbs:
+        lv = np.array([leaf(s) for s in a["slots"]], bool)
+        for i, x in enumerate(out):
+            q = parts(x); k = (np.bincount(q)[q] >= crumbs) | lv[x["M"]]; out[i] = dict(x, T=x["T"][k], M=x["M"][k])
     return [soup(x, lf_=np.array([leaf(s) for s in a["slots"]], bool)) for x in out]
 
 
