@@ -76,7 +76,7 @@ People and animals of the pictures are missing in all of them: characters are no
 | Name | Role | Size x/y/z (m) | Snap module (m) | Triangles | Hulls | Pivot |
 |---|---|---|---|---|---|---|
 | ORRA-1127_SpringGrotto_Overhang | companion | 18.88 x 9.2 x 9.49 | one-off | 291,483 | 8 | common frame of the spring grotto: x along the rock face, rock towards +Y, z = 0 at the floor of the gallery; the cave opens at x = -6 to 0, the niche for the arcade is centred at x = 4.4 |
-| ORRA-1153_SpringGrotto_ThreeArchFront | companion | 4.43 x 2.61 x 5.58 | one-off | 85,094 | 13 | left end of the spring house front: origin on the front of the arcade at floor level, x along the front, the pool lies towards -Y; the middle arch stands at x = 2.5 |
+| ORRA-1153_SpringGrotto_ThreeArchFront | companion | 4.43 x 2.61 x 5.58 | one-off | 89,890 | 13 | left end of the spring house front: origin on the front of the arcade at floor level, x along the front, the pool lies towards -Y; the middle arch stands at x = 2.5 |
 | ORRA-1158_SpringGrotto_TorrentBed | companion | 7.51 x 7.75 x 3.81 | one-off | 73,148 | 30 | common frame of the spring grotto: x along the rock face, rock towards +Y, z = 0 at the floor of the gallery |
 | ORRA-1158_SpringGrotto_TorrentWater | companion | 6.23 x 6.95 x 4.16 | one-off | 19,040 | 0 | same origin as ORRA-1158_SpringGrotto_TorrentBed |
 | ORRA-1145_SpringGrotto_PoolBasin | companion | 18.24 x 12.8 x 3.53 | one-off | 131,558 | 63 | common frame of the spring grotto: x along the rock face, rock towards +Y, z = 0 at the floor of the gallery; the outlet leaves at (0, -12), 0.46 m lower |
@@ -216,7 +216,7 @@ All tests ran on the finished files in Blender and Python. **Nothing has been op
 * **Faces in the same plane:** none.
 * **Looking in from outside:** 19 of 30 closed. The dome is meant to be seen from inside. The pool basin (3.3 % of the view rays), the bed of the torrent (4.3 %), the channel pieces, the bell headland and the chard row are open below or at the ends, where ground, rock or the next piece covers them. The clamped pipe is open at the end that goes into the wall. The moss curtains (7 and 10 %) have an open upper edge, which goes into the rock. The bough is closed; the check looks through leaf textures, and its cut end uses one.
 * **Wrong corners in flat faces:** none. **Grain across the wood:** the check found no long boards in this batch, so there was nothing to test.
-* **Overlaps in the layouts:** the collision bodies of all twelve layouts were compared with each other: no two pieces stand in each other by accident.
+* **Overlaps in the layouts (corrected after delivery):** this line used to say that no two pieces stand in each other by accident. **That was wrong.** The check had been told that every overlap was meant. Looked at again on the visible meshes, 27 pairs overlap that should not (engine 1, farm 2, garden 16, gorge 1, harbour 1, market 4, street 2), by 3 to 39 cm. Most are garden paving; the ones you would notice are two street houses, boulders in the trestle bridge, a crate in a clay pot and a shorebird on a boulder. The list is `validation/layout_overlaps.json`. The meshes are not affected. **Use the layouts of Batch_082 instead; they are corrected.**
 * **Floors:** the walk check finds no floor in the pieces that a player could not reach or get out of. The layouts themselves were not walked through.
 
 ## Known weak points

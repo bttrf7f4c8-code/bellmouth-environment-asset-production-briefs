@@ -32,6 +32,9 @@ L.write("out", {}, {})
 
 `allow(a, b)` says that two pieces may touch or stand in each other, such as a post in its deck. `overlaps()` compares bounding boxes only; `layout_check.py` is the exact test. It leaves joined and allowed pairs out of the verdict, but prints how many of them really overlap and writes them to `layout_check.json` (`overlap_on_purpose`, with depth). `--strict` lists them. Read that list before you trust a clean result: a rule such as "every piece may touch every other piece" makes the verdict worthless.
 
+`python pair_meshes.py <layout folder> [--all]` takes the pairs that `layout_check.py` reported and tests the visible meshes themselves: "INSIDE" with the depth, or "apart" when only the coarse collision bodies touch. **Do not allow all pieces at once** (`L.allow(*L.items)`): then the check can no longer find anything. That happened in Batch_079 and Batch_080; Batch_082 names each kind of pair that may overlap, with the reason.
+
+
 ## Placing a layout in Unreal
 
 Import the batches first and keep the asset names. Then read `placements.csv` with a script of your own or a Data Table: spawn `asset` at (`ue_x_cm`, `ue_y_cm`, `ue_z_cm`) with rotation (pitch `ue_pitch_deg`, yaw `ue_yaw_deg`, roll `ue_roll_deg`) and scale `scale`. All positions are relative to the origin of the layout. Try it in an empty test level, not in Bellmouth.

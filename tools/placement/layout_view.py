@@ -6,14 +6,14 @@ Cameras, water and stand-in ground come from "view" in layout.json:
 "lamps": [{"at": [x, y, z], "watt": 35}], "haze": {"start": 30, "depth": 1500, "colour": [.62, .53, .47]},
 "sky": {"image": "../../textures/T_BM_SkyTwilight_BC.png", "sun": [azimuth, elevation]}, "swell": .25, "water_colour": [r, g, b], "tint": [{"asset": "0301_Name", "material": "M_BM_X", "rgb": [1.2, 1, .8]}]}
 sky: equirectangular panorama with the sun in the middle, turned so that it stands at the azimuth (degrees, 0 = +X, 90 = +Y); the sun lamp goes to the same place. swell: long waves in metres. water_colour, tint: linear colours; tint multiplies the base colour of one material on one piece, a stand-in for a material instance in Unreal.
-kind: paving, earth, grass, meadow, turf, forest, mud, floor, bed, or the name of a batch material such as M_BM_GrassSoil. Pieces of the batch "generated" come from the folder of the layout. hide: groups that are left out of this picture (cutaways). Meshes come from the .blend of their batch if it is there, else from the FBX (then without textures). Water, ground, haze (distance at which everything has turned into the colour; the sky stays) and sky are stand-ins for the picture only.
+kind: paving, earth, grass, meadow, field (darker long grass), turf, forest, mud, floor, bed, or the name of a batch material such as M_BM_GrassSoil. Pieces of the batch "generated" come from the folder of the layout. hide: groups that are left out of this picture (cutaways). Meshes come from the .blend of their batch if it is there, else from the FBX (then without textures). Water, ground, haze (distance at which everything has turned into the colour; the sky stays) and sky are stand-ins for the picture only.
 Rendered in Blender, not in Unreal. Needs bpy."""
 import argparse, glob, json, math, os, sys
 import bpy
 from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path[:0] = [HERE, os.path.join(ROOT, "shared")]; sys.dont_write_bytecode = True
 import orra_core as core, orra_place as O
-KIND = dict(paving=((.20, .18, .15), (.30, .27, .22), 1.4), earth=((.055, .045, .030), (.115, .090, .060), 1.1), grass=((.040, .052, .020), (.095, .100, .045), 1.5), floor=((.17, .11, .065), (.23, .155, .095), .8), bed=((.030, .035, .028), (.06, .065, .05), .7), mud=((.028, .024, .017), (.060, .050, .036), .8), forest=((.026, .022, .013), (.072, .058, .034), 1.3), turf=((.034, .046, .016), (.098, .098, .040), .16), meadow=((.040, .072, .018), (.125, .155, .042), .35))
+KIND = dict(paving=((.20, .18, .15), (.30, .27, .22), 1.4), earth=((.055, .045, .030), (.115, .090, .060), 1.1), grass=((.040, .052, .020), (.095, .100, .045), 1.5), floor=((.17, .11, .065), (.23, .155, .095), .8), bed=((.030, .035, .028), (.06, .065, .05), .7), mud=((.028, .024, .017), (.060, .050, .036), .8), forest=((.026, .022, .013), (.072, .058, .034), 1.3), turf=((.034, .046, .016), (.098, .098, .040), .16), meadow=((.040, .072, .018), (.125, .155, .042), .35), field=((.004, .017, .005), (.012, .038, .012), .55))
 
 REAL = dict(paving=("M_BM_FlagstonePathLarge", 4.), grass=("M_BM_GrassSoil", 2.), earth=("M_BM_EarthPacked", 2.), mud=("M_BM_SiltDark", 1.), M_BM_SiltDark=("M_BM_SiltDark", 1.))          # surfaces of the batches for the stand-in ground: name, metres per tile
 
@@ -48,7 +48,7 @@ def flat(points, z, m, tile=2.):
 def haze(s, q):
     """Air between the camera and far things: every surface turns towards one colour by distance, 1 - e^-3d at the given depth, also in the mirror image on water; the sky keeps its own colour.
     It sits in the materials, so that glass, leaves and smoke with a soft edge keep their edge."""
-    s.cycles.transparent_max_bounces = 24
+    s.cycles.transparent_max_bounces = 64
     for m in [m for m in bpy.data.materials if m.node_tree]:
         N, K = m.node_tree.nodes, m.node_tree.links; out = next((n for n in N if n.type == "OUTPUT_MATERIAL" and n.is_active_output), None)
         if out is None or not out.inputs[0].links: continue
@@ -59,6 +59,8 @@ def haze(s, q):
             return n.outputs[0]
         src, cam, ray = out.inputs[0].links[0].from_socket, N.new("ShaderNodeCameraData"), N.new("ShaderNodeLightPath"); far = f("MAXIMUM", f("SUBTRACT", cam.outputs["View Distance"], float(q.get("start", 0))), 0.)
         k = f("MULTIPLY", f("SUBTRACT", 1., f("EXPONENT", f("MULTIPLY", far, -3. / q["depth"]))), f("ADD", ray.outputs["Is Camera Ray"], ray.outputs["Is Glossy Ray"], True)); air = N.new("ShaderNodeEmission"); air.inputs[0].default_value = (*q["colour"], 1); mix = N.new("ShaderNodeMixShader"); K.new(k, mix.inputs[0]); K.new(src, mix.inputs[1]); K.new(air.outputs[0], mix.inputs[2]); top = mix.outputs[0]
+        if src.node.type == "MIX_SHADER" and src.node.inputs[1].links and src.node.inputs[1].links[0].from_node.type == "BSDF_TRANSPARENT":          # cut-out leaves and tree pictures: air only where there is something, not on the holes
+            cut = src.node; K.new(cut.inputs[2].links[0].from_socket, mix.inputs[1]); K.new(mix.outputs[0], cut.inputs[2]); continue
         b = src.node; a = b.inputs.get("Alpha") if b.type == "BSDF_PRINCIPLED" else None
         if a is not None and a.links:          # cut-outs and smoke: the air belongs to the visible part only
             w, t, c = a.links[0].from_socket, N.new("ShaderNodeBsdfTransparent"), N.new("ShaderNodeMixShader"); K.remove(a.links[0]); a.default_value = 1.; K.new(w, c.inputs[0]); K.new(t.outputs[0], c.inputs[1]); K.new(top, c.inputs[2]); top = c.outputs[0]

@@ -17,7 +17,7 @@ All tests ran on the finished files in Blender and Python. **Nothing has been op
 * **Faces in the same plane:** none.
 * **Looking in from outside:** 31 of 41 closed. The eight clay-tile pieces (0.4 to 1.5 % of the view rays) are open at the upper ends of their tiles, where the next course or the ridge covers them. The two walls with remains of plaster (0.7 %) are open along the upper edge of the 12 mm plaster skin, which the next storey covers.
 * **Wrong corners in flat faces:** none. **Grain across the wood:** 10 long boards looked at, none across.
-* **Overlaps in the layouts:** the collision bodies of all eleven layouts were compared with each other: no two pieces stand in each other by accident.
+* **Overlaps in the layouts (corrected after delivery):** this line used to say that no two pieces stand in each other by accident. **That was wrong.** The check had been told that every overlap was meant. Looked at again on the visible meshes, 33 pairs overlap that should not (engine 1, farm 2, garden 14, gorge 1, harbour 1, kitchen 1, market 4, pumphall 2, street 7), by 3 to 39 cm. Most are garden paving; the ones you would notice are two street houses, boulders in the trestle bridge, a crate in a clay pot and a gull inside a boulder. The list is `validation/layout_overlaps.json`. The meshes are not affected. **Use the layouts of Batch_082 instead; they are corrected.**
 * **Floors:** the walk check finds no floor in the pieces that a player could not reach or get out of. The layouts themselves were not walked through.
 
 ## Known weak points
