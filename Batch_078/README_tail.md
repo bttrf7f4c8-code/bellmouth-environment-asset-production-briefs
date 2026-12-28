@@ -1,6 +1,6 @@
 ## Materials to set up by hand
 * `M_BM_WaterSurface` is a **water shader**, as in Batch_033. The vertex colour carries depth (R), foam (G) and speed (B); the manifest names the three helper maps. Foam appears where the foam map is brighter than 1 - G; let it drift along +U. A light milky tint where G is above 0 makes it look like moving water instead of paint.
-* `M_BM_FoliageAtlas` (grass tufts, ferns) is **masked and two-sided**.
+* `M_BM_FoliageAtlas` (grass tufts, ferns) is **opaque and two-sided**: the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed.
 * `M_BM_IronPaintGreen_MainPipe` is the shared green iron with the tint of the town main, see `shared/MATERIAL_TINTS.csv`.
 * All other materials are the same as in the earlier batches: import each texture name once into one shared folder.
 

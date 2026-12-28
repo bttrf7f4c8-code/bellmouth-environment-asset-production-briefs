@@ -213,7 +213,7 @@ Warnings:
 
 ## Materials to set up by hand
 * `M_BM_WaterSurface` and `M_BM_WaterfallSheet` are **water shaders**, as in Batch_033: the vertex colour carries depth (R), foam (G) and speed (B); the manifest names the helper maps. Without movement the falls look like corrugated sheet.
-* `M_BM_FoliageAtlas` with its tints and the other leaf materials are **masked and two-sided**.
+* `M_BM_FoliageAtlas` with its tints and the other leaf materials are **opaque and two-sided**: the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed.
 * Materials with a tint in their name use the maps of the plain material times a colour; the values are in `shared/MATERIAL_TINTS.csv`. Some layouts tint a material further (`view.tint` in their `layout.json`): use a material instance.
 * All other materials are the same as in the earlier batches: import each texture name once into one shared folder.
 

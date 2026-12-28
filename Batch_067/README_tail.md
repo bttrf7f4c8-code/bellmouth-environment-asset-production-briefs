@@ -15,7 +15,7 @@
 ## Materials to set up by hand
 * **Glass** slots (`M_BM_PaneGlass` in `1948`, `2448`, `2459`, `2946`, `2948`, `2949`, `2954` and `2956`) have no texture and need a translucent material. Nanite does not render translucent sections: switch it off for these meshes or split the glass off.
 * **Water** in the rock pool, in the stone hand, in the basin and in the runnel uses `M_BM_WaterFilm` or the project's own still-water material.
-* **Leaves** (`M_BM_FoliageAtlas`, masked, two-sided) use the second UV set for wind, as in Batches 031 and 052.
+* **Leaves** (`M_BM_FoliageAtlas`, Opaque, two-sided; the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed) use the second UV set for wind, as in Batches 031 and 052.
 * Slots ending in `_Renewed`, `_OldRepair`, `_Replaced`, `_Silver`, `_Tarred`, `_DeepGreen` and similar are tints of one texture set each. The exact colours are in the materials table above and, for all batches, in `MATERIAL_TINTS.csv` (`UNREAL_IMPORT.md`, 4d).
 
 ## Pictures

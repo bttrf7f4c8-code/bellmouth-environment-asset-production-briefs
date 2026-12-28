@@ -2,7 +2,7 @@
 * **Glass** slots (`M_BM_LampGlass`, `M_BM_PaneGlass`, `M_BM_AmberGlass` and similar, 23 meshes) have no texture and need a translucent material. Nanite does not render translucent sections: switch it off for these meshes or split the glass off.
 * **Mirror** (`M_BM_MirrorSilvered` on `1767`): metallic with low roughness. It shows only what the renderer offers (reflection capture or Lumen).
 * **Glow:** `M_BM_LampGlow` (flames, holes of the tin pane) and `M_BM_OpalGlass` are emissive. Drive both with one parameter, so that lamps can be switched.
-* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage. The vertex colours carry the wind data as in Batch_009: see `UNREAL_IMPORT.md`.
+* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed). The vertex colours carry the wind data as in Batch_009: see `UNREAL_IMPORT.md`.
 * **Paper** on the notice boards has pen strokes only. Replace the texture for real notices.
 * Slots ending in `_Replaced` are the same textures in a lighter tint; they are the new boards, stones and tiles. To age a repair, give the slot the plain material.
 

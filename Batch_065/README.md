@@ -352,7 +352,7 @@ Wheels, rudders, levers, switch blades, blinds, curtains, hoods, sheets and sail
 
 * **Water inside hulls.** The floating open boats (1905, 1907, 1908, 2406, 2407, 2907, 2908) reach below the waterline: mask the water surface inside them.
 * **Glass** has the slot `M_BM_PaneGlass`: use a translucent material and switch Nanite off for this slot. **Water** in drain and gutter (2413, 2414) has the slot `M_BM_WaterFilm`.
-* **Leaves, grass and straw** use the shared atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage. **Cloth** is modelled with two sides and real thickness.
+* **Leaves, grass and straw** use the shared atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed). **Cloth** is modelled with two sides and real thickness.
 * **Wet places** are painted in the red channel of the vertex colour (green moss, blue grime, alpha random). Without the wetness function of `UNREAL_IMPORT.md` the V5 pieces look drier than meant.
 
 ## Pictures

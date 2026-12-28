@@ -27,7 +27,7 @@ The drum of 1717, the sluice boards of 1711, the taps, the plough, the barrow an
 | `M_BM_WillowRod_Living` | `M_BM_WillowRod` | 0.62 / 0.74 / 0.46 | green willow |
 | `M_BM_SailCanvas_DyedRust` | `M_BM_SailCanvas` | 0.72 / 0.36 / 0.24 | cloth strips |
 
-* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage. The second UV set `Wind` carries the wind data as in the earlier batches: see `UNREAL_IMPORT.md`.
+* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed). The second UV set `Wind` carries the wind data as in the earlier batches: see `UNREAL_IMPORT.md`.
 * **Water** has its own slot `M_BM_WaterFilm`, partly as separate `..._Water` meshes, partly inside troughs, tubs and tanks. **Glass** has the slot `M_BM_PaneGlass`: use a translucent material and switch Nanite off for this slot.
 * **Wet places** are painted in the red channel of the vertex colour (green moss, blue grime, alpha random). Without the wetness function of `UNREAL_IMPORT.md` the V5 pieces look drier than meant.
 

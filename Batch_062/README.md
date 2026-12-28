@@ -319,7 +319,7 @@ Warnings:
 * **Water** in bowls, tubs and puddles uses `M_BM_WaterFilm` or the project's own still-water material. The puddles are flat sheets 1 to 2 mm above the ground: on a sloping street sink or remove them, or use a decal.
 * **Ice** uses one opaque material with a light, rough surface. A subsurface material looks better if you have one.
 * **Nets, gauze and wire mesh** (`2862`, `2871`, `2872`, `2875`, `2879`) are real threads and wires, no cut-out texture. They cost triangles and can shimmer from far away: use a lower detail level, or replace them there by a masked plane.
-* **Leaves** use the masked, two-sided foliage atlas.
+* **Leaves** use the two-sided foliage atlas; the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed.
 * Slots ending in `_White`, `_Dark`, `_Buff`, `_Sage`, `_Rose`, `_Tarred` and similar are tints of one texture set each; a material instance with another colour is enough.
 
 ## Putting a market together

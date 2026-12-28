@@ -331,7 +331,7 @@ Warnings:
 * **Glass** slots (`M_BM_LampGlass`, `M_BM_PaneGlass`) have no texture and need a translucent material. Nanite does not render translucent sections: switch it off for these meshes or split the glass off.
 * **Glow:** `M_BM_LampGlow` (lamp and candle flames) is emissive. Only `2308` burns; it has no light source of its own.
 * **Thin cloth** (`1813`, `1814`, `2315`): a Two Sided Foliage or Subsurface material lets the window light through. As delivered the cloth is opaque.
-* **Leaves and flowers** use the shared atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage.
+* **Leaves and flowers** use the shared atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed).
 * Slots ending in `_Sage`, `_Slate`, `_Ochre`, `_Clay`, `_Washed`, `_Replaced` and similar are tints of one texture set each; a material instance with another colour is enough.
 * **Whole pictures:** the rugs `2316` and `2816`, the woven picture `1818` and the painted screens and pictures use a texture once over the whole piece. Do not tile them.
 

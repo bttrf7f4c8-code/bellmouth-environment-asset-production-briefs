@@ -275,7 +275,7 @@ Warnings:
 | `M_BM_LeatherTan_Dark` | `M_BM_LeatherTan` | 0.62, 0.52, 0.46 |
 * **Lamp bulbs** (`1361`, `1376`, `1377`) use `M_BM_LampGlow`: emissive colour, about 6 to 10. Real light comes from a spot or point light; for `1361` the light points are in the manifest.
 * **Glass:** the bell `0875` uses `M_BM_PaneGlass`, the lantern of `1380` `M_BM_LampGlass`: Translucent or Masked, whichever the project uses for windows (`UNREAL_IMPORT.md`, section 4c).
-* **Leaves** use `M_BM_FoliageAtlas` (Masked, two-sided), the same as in the plant sets.
+* **Leaves** use `M_BM_FoliageAtlas` (Opaque, two-sided; the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed), the same as in the plant sets.
 * **Cloth** has a thickness of 3 to 4 mm and needs no two-sided material.
 * **Chalk pictures** are thin raised strokes of `M_BM_PaintBoneWhite` on the slate material `M_BM_StovePolish`: goods and tally strokes, no letters or figures.
 
