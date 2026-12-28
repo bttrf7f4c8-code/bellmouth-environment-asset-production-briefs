@@ -1,0 +1,2871 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_086",
+ "title": "Fields by the river: boulder walls and water channel, sluice, leafy crops, vines, market stalls and the stone town behind them",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BarkFissured",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BarkFissured_BC.png",
+    "N": "textures/T_BM_BarkFissured_N.png",
+    "ORM": "textures/T_BM_BarkFissured_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron_RustBrown",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_CastIron",
+    "multiply_linear_rgb": [
+     2.6,
+     1.55,
+     1.0
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_ChardLeaf",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ChardLeaf_BC.png",
+    "N": "textures/T_BM_ChardLeaf_N.png",
+    "ORM": "textures/T_BM_ChardLeaf_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClayRoofTile",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ClayRoofTile_BC.png",
+    "N": "textures/T_BM_ClayRoofTile_N.png",
+    "ORM": "textures/T_BM_ClayRoofTile_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPatina",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperPatina_BC.png",
+    "N": "textures/T_BM_CopperPatina_N.png",
+    "ORM": "textures/T_BM_CopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPatina_Downpipe",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperPatina_BC.png",
+    "N": "textures/T_BM_CopperPatina_N.png",
+    "ORM": "textures/T_BM_CopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_CopperPatina",
+    "multiply_linear_rgb": [
+     0.44,
+     0.31,
+     0.235
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_FoliageAtlas",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoliageAtlas_BC.png",
+    "N": "textures/T_BM_FoliageAtlas_N.png",
+    "ORM": "textures/T_BM_FoliageAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GrassSoil",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_GrassSoil_BC.png",
+    "N": "textures/T_BM_GrassSoil_N.png",
+    "ORM": "textures/T_BM_GrassSoil_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen_Black",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_IronPaintGreen",
+    "multiply_linear_rgb": [
+     0.52,
+     0.4,
+     0.42
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimePlaster",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimePlaster_BC.png",
+    "N": "textures/T_BM_LimePlaster_N.png",
+    "ORM": "textures/T_BM_LimePlaster_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered_FieldStone",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_LimestoneWeathered",
+    "multiply_linear_rgb": [
+     0.96,
+     0.9,
+     0.8
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_Moss",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Moss_BC.png",
+    "N": "textures/T_BM_Moss_N.png",
+    "ORM": "textures/T_BM_Moss_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_Cream",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/paint mask, NOT metallic: set Metallic 0 (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PaintedTimber",
+    "multiply_linear_rgb": [
+     0.8,
+     0.72,
+     0.55
+    ],
+    "only_painted_area": true
+   }
+  },
+  {
+   "name": "M_BM_PaintedTimber_TownTeal",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/paint mask, NOT metallic: set Metallic 0 (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PaintedTimber",
+    "multiply_linear_rgb": [
+     0.05,
+     0.15,
+     0.145
+    ],
+    "only_painted_area": true
+   }
+  },
+  {
+   "name": "M_BM_PineRaw",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PineRaw_BC.png",
+    "N": "textures/T_BM_PineRaw_N.png",
+    "ORM": "textures/T_BM_PineRaw_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RiverStone",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RiverStone_BC.png",
+    "N": "textures/T_BM_RiverStone_N.png",
+    "ORM": "textures/T_BM_RiverStone_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RoofSlate",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RoofSlate_BC.png",
+    "N": "textures/T_BM_RoofSlate_N.png",
+    "ORM": "textures/T_BM_RoofSlate_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailCanvas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailCanvas_MarketCream",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_SailCanvas",
+    "multiply_linear_rgb": [
+     1.1,
+     0.97,
+     0.7
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_SoilTilled",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SoilTilled_BC.png",
+    "N": "textures/T_BM_SoilTilled_N.png",
+    "ORM": "textures/T_BM_SoilTilled_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Terracotta",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Terracotta_BC.png",
+    "N": "textures/T_BM_Terracotta_N.png",
+    "ORM": "textures/T_BM_Terracotta_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberEndGrain",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_TimberEndGrain_BC.png",
+    "N": "textures/T_BM_TimberEndGrain_N.png",
+    "ORM": "textures/T_BM_TimberEndGrain_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered_BenchGrey",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_TimberWeathered",
+    "multiply_linear_rgb": [
+     0.8,
+     0.76,
+     0.68
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_TimberWeathered_PoleBrown",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_TimberWeathered",
+    "multiply_linear_rgb": [
+     0.72,
+     0.6,
+     0.47
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_TimberWeathered_WetDark",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_TimberWeathered",
+    "multiply_linear_rgb": [
+     0.42,
+     0.36,
+     0.31
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_TownMasonry",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TownMasonry_BC.png",
+    "N": "textures/T_BM_TownMasonry_N.png",
+    "ORM": "textures/T_BM_TownMasonry_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TownStone",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TownStone_BC.png",
+    "N": "textures/T_BM_TownStone_N.png",
+    "ORM": "textures/T_BM_TownStone_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WaterFilm",
+   "kind": "water",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {},
+   "notes": "Smooth channel water: ripple normal (1 m tile), pan along +U. Its vertex colours are the usual ones (wet, moss, grime, random), not depth and foam.",
+   "shader_maps": {
+    "N": "textures/T_BM_WaterRipple_N.png"
+   }
+  },
+  {
+   "name": "M_BM_WaterSurface",
+   "kind": "water",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {},
+   "notes": "Water shader, see README. N = DirectX ripple normal (1 m tile), FOAM = linear foam height, 2 m tile, sample at UV0 x 0.5, threshold at 1 - G; EDGE = harbour edge mask, only used by ORRA-0146. No base colour map.",
+   "shader_maps": {
+    "N": "textures/T_BM_WaterRipple_N.png",
+    "FOAM": "textures/T_BM_WaterFoam_M.png",
+    "EDGE": "textures/T_BM_HarborEdgeMask_M.png"
+   }
+  },
+  {
+   "name": "M_BM_WaterfallSheet",
+   "kind": "water",
+   "tile_size_m": 2.0,
+   "texture_px": 1024,
+   "textures": {},
+   "notes": "Falling water: streak height, U runs down the fall (2 m tile), threshold at 1 - G. Pan along +U. Ripple normal at UV0 x 2.",
+   "shader_maps": {
+    "N": "textures/T_BM_WaterRipple_N.png",
+    "FOAM": "textures/T_BM_WaterfallStreaks_M.png"
+   }
+  },
+  {
+   "name": "M_BM_WillowRod",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_WillowRod_BC.png",
+    "N": "textures/T_BM_WillowRod_N.png",
+    "ORM": "textures/T_BM_WillowRod_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WindowGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_FoodSkins",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_FoodSkins_BC.png",
+    "N": "textures/T_BM_FoodSkins_N.png",
+    "ORM": "textures/T_BM_FoodSkins_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-1213",
+   "family_id": "F213",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1213_FieldWall_MossBoulders4m",
+   "asset_name": "Low orchard fence",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1213_FieldWall_MossBoulders4m.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1213_FieldWall_MossBoulders4m.png"
+   },
+   "dimensions_m": [
+    4.3346,
+    1.466,
+    1.1804
+   ],
+   "bounds_min_m": [
+    -0.1606,
+    -0.7212,
+    -0.2044
+   ],
+   "bounds_max_m": [
+    4.174,
+    0.7448,
+    0.976
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the wall on its centre line, z = 0 at ground level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimestoneWeathered_FieldStone",
+    "M_BM_RiverStone",
+    "M_BM_SoilTilled",
+    "M_BM_Moss",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 31090,
+   "vertices": 18876,
+   "geometry_sha256": "b4691ba204838bae9431a5cf618d491c51591a7e482e14a7f68a9144d817c404",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 975469182,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low dry wall of round, mossy boulders, both sides finished, 0.85 m high and 0.8 m thick. Lengths follow each other every 4 m; their ends interlock like any two stones, so leave no gap. It reaches 0.16 m into the ground.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1211",
+   "family_id": "F211",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1211_BoulderChannel_Bank4m",
+   "asset_name": "Primitive irrigation channel",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1211_BoulderChannel_Bank4m.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1211_BoulderChannel_Bank4m.png"
+   },
+   "dimensions_m": [
+    4.2418,
+    1.3439,
+    1.4555
+   ],
+   "bounds_min_m": [
+    -0.1213,
+    -0.2042,
+    -1.1697
+   ],
+   "bounds_max_m": [
+    4.1206,
+    1.1397,
+    0.2858
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the length on the upper edge of the wall, z = 0 at field level; the water is at -Y, the field at +Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_FieldStone",
+    "M_BM_RiverStone",
+    "M_BM_LimestoneWeathered",
+    "M_BM_SoilTilled",
+    "M_BM_GrassSoil",
+    "M_BM_Moss",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 19249,
+   "vertices": 13458,
+   "geometry_sha256": "8b3fc50fade34e6db3c68213c75eecdc2516d0d9d8f7411c4bbec734d5d91fd8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 521926737,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bank of the water channel: mossy boulders, 1.1 m high, leaning back, with a grassy strip behind them. For the other bank turn it by 180 degrees. A channel 1.7 m wide between the upper edges fits ORRA-1211_BoulderChannel_Bed4m, the water and the sluice.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1211",
+   "family_id": "F211",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1211_BoulderChannel_BendOuterBank",
+   "asset_name": "Primitive irrigation channel",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1211_BoulderChannel_BendOuterBank.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1211_BoulderChannel_BendOuterBank.png"
+   },
+   "dimensions_m": [
+    5.5071,
+    2.6647,
+    1.461
+   ],
+   "bounds_min_m": [
+    -0.1273,
+    -1.591,
+    -1.1587
+   ],
+   "bounds_max_m": [
+    5.3798,
+    1.0737,
+    0.3023
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.761447483636975,
+       -1.6486680920175,
+       0.0
+      ],
+      "dir": [
+       0.785887260776948,
+       -0.618369803069737,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the bend on the upper edge of the wall, z = 0 at field level; the water is at -Y, the field at +Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_FieldStone",
+    "M_BM_RiverStone",
+    "M_BM_LimestoneWeathered",
+    "M_BM_SoilTilled",
+    "M_BM_GrassSoil",
+    "M_BM_Moss",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 21613,
+   "vertices": 14819,
+   "geometry_sha256": "c58a3518b87ac51a19ccd2da0149c129884c7859745d71c997aae1d29950014e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 648278058,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Outer bank of a bend: 5.13 m along the upper edge, radius 7.7 m, turns right by 38.2 degrees; belongs to ORRA-1211_BoulderChannel_BendInnerBank.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1211",
+   "family_id": "F211",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1211_BoulderChannel_BendInnerBank",
+   "asset_name": "Primitive irrigation channel",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1211_BoulderChannel_BendInnerBank.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1211_BoulderChannel_BendInnerBank.png"
+   },
+   "dimensions_m": [
+    3.8043,
+    2.0395,
+    1.4053
+   ],
+   "bounds_min_m": [
+    -0.1542,
+    0.0311,
+    -1.1476
+   ],
+   "bounds_max_m": [
+    3.6501,
+    2.0706,
+    0.2577
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       3.710218818418422,
+       1.2846764353383122,
+       0.0
+      ],
+      "dir": [
+       0.785887260776948,
+       0.618369803069737,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the bend on the upper edge of the wall, z = 0 at field level; the water is at -Y, the field at +Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_LimestoneWeathered_FieldStone",
+    "M_BM_RiverStone",
+    "M_BM_SoilTilled",
+    "M_BM_GrassSoil",
+    "M_BM_Moss",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18817,
+   "vertices": 13145,
+   "geometry_sha256": "d715378b39e84d074a560e7eaa8518e3f527dd7d84587ff385d3186f9bc67936",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 935749469,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Inner bank of a bend: 4 m along the upper edge, radius 6.0 m, turns left by 38.2 degrees. Together with ORRA-1211_BoulderChannel_BendOuterBank on the other side (from its own start, so turned by 180 degrees plus the bend) it leaves the same 1.7 m between the upper edges as the straight lengths.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.031 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1211",
+   "family_id": "F211",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1211_BoulderChannel_Bed4m",
+   "asset_name": "Primitive irrigation channel",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1211_BoulderChannel_Bed4m.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1211_BoulderChannel_Bed4m.png"
+   },
+   "dimensions_m": [
+    4.0,
+    1.4793,
+    0.2276
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.73,
+    -1.0551
+   ],
+   "bounds_max_m": [
+    4.0,
+    0.7493,
+    -0.8275
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": []
+   },
+   "pivot": "start of the length on the centre line of the channel, z = 0 at field level",
+   "material_slots": [
+    "M_BM_SoilTilled",
+    "M_BM_LimestoneWeathered_FieldStone",
+    "M_BM_RiverStone"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7500,
+   "vertices": 4046,
+   "geometry_sha256": "16b33fa7b5507664ba6cdc17682a6018d0f8f0f0a7d82faae8cddced078f694d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 102186567,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Muddy bed with round stones for the channel between two boulder banks, 0.9 to 1.0 m deep.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.828 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1211",
+   "family_id": "F211",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1211_BoulderChannel_Water4m",
+   "asset_name": "Primitive irrigation channel",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1211_BoulderChannel_Water4m.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1211_BoulderChannel_Water4m.png"
+   },
+   "dimensions_m": [
+    4.0,
+    1.52,
+    0.0202
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.76,
+    -0.5601
+   ],
+   "bounds_max_m": [
+    4.0,
+    0.76,
+    -0.5399
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": []
+   },
+   "pivot": "same as the bed: start of the length on the centre line of the channel, z = 0 at field level",
+   "material_slots": [
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4800,
+   "vertices": 2511,
+   "geometry_sha256": "d99974b6c0b7261a2c4bdfc2c86094eb63a4e0526fe8b12c9537788021059596",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 502650084,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water of the channel, surface at -0.55 m, small ripples along +X. Above a sluice put it at z = +0.27, below one at -0.23.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.540 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1211",
+   "family_id": "F211",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1211_BoulderChannel_BendBed",
+   "asset_name": "Primitive irrigation channel",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1211_BoulderChannel_BendBed.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1211_BoulderChannel_BendBed.png"
+   },
+   "dimensions_m": [
+    4.6872,
+    2.7704,
+    0.2358
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.73,
+    -1.0498
+   ],
+   "bounds_max_m": [
+    4.6872,
+    2.0404,
+    -0.8139
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.235833151027698,
+       1.466672263677906,
+       0.0
+      ],
+      "dir": [
+       0.785887260776948,
+       0.618369803069737,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the bend on the centre line of the channel, z = 0 at field level",
+   "material_slots": [
+    "M_BM_SoilTilled",
+    "M_BM_LimestoneWeathered_FieldStone",
+    "M_BM_RiverStone"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8920,
+   "vertices": 4796,
+   "geometry_sha256": "65c4e6d6789680939797236e92e6a87af63c6c4afd53db979cafdbd9e28a18ea",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1601830140,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bed for a bend of the channel, radius 6.85 m in the middle, turns left by 38.2 degrees; for a bend to the right start from its other end.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.814 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1211",
+   "family_id": "F211",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1211_BoulderChannel_BendWater",
+   "asset_name": "Primitive irrigation channel",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1211_BoulderChannel_BendWater.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1211_BoulderChannel_BendWater.png"
+   },
+   "dimensions_m": [
+    4.7058,
+    2.8239,
+    0.0201
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.76,
+    -0.56
+   ],
+   "bounds_max_m": [
+    4.7058,
+    2.0639,
+    -0.5399
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.235833151027698,
+       1.466672263677906,
+       0.0
+      ],
+      "dir": [
+       0.785887260776948,
+       0.618369803069737,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "same as the bed of the bend: start on the centre line of the channel, z = 0 at field level",
+   "material_slots": [
+    "M_BM_WaterFilm"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5460,
+   "vertices": 2852,
+   "geometry_sha256": "63f20e7385c2dead1d72a4bc290252c2a9ca01b64d45c3b3bd803c55b873870e",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1344175655,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water for ORRA-1211_BoulderChannel_BendBed, surface at -0.55 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.540 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1207",
+   "family_id": "F207",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1207_ChardPlant_RedRibs",
+   "asset_name": "Leafy vegetable row",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1207_ChardPlant_RedRibs.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1207_ChardPlant_RedRibs.png"
+   },
+   "dimensions_m": [
+    1.0078,
+    1.0966,
+    0.6463
+   ],
+   "bounds_min_m": [
+    -0.5083,
+    -0.5709,
+    -0.0069
+   ],
+   "bounds_max_m": [
+    0.4995,
+    0.5257,
+    0.6394
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "where the plant leaves the soil",
+   "material_slots": [
+    "M_BM_ChardLeaf",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6795,
+   "vertices": 3900,
+   "geometry_sha256": "d44de763eb6797ccd0c08873b717c3cbf6a73db19a94ae508d0b369337ece497",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 652509521,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Single chard with red ribs, 0.65 m high and 1.0 to 1.1 m across. No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1207",
+   "family_id": "F207",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1207_ChardPlant_BroadGreen",
+   "asset_name": "Leafy vegetable row",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1207_ChardPlant_BroadGreen.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1207_ChardPlant_BroadGreen.png"
+   },
+   "dimensions_m": [
+    1.1041,
+    1.1699,
+    0.7742
+   ],
+   "bounds_min_m": [
+    -0.5485,
+    -0.5703,
+    -0.0093
+   ],
+   "bounds_max_m": [
+    0.5556,
+    0.5996,
+    0.765
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "where the plant leaves the soil",
+   "material_slots": [
+    "M_BM_ChardLeaf",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6965,
+   "vertices": 3985,
+   "geometry_sha256": "00af8dd2616bb463d9511bde72daa39aed9e33a885d7409443b1be0e4fa6ea25",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1303449896,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Single broad-leaved chard with pale ribs, 0.77 m high and 1.1 to 1.2 m across. No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1207",
+   "family_id": "F207",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1207_ChardRow_RuffledMix4m",
+   "asset_name": "Leafy vegetable row",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1207_ChardRow_RuffledMix4m.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1207_ChardRow_RuffledMix4m.png"
+   },
+   "dimensions_m": [
+    4.6405,
+    1.185,
+    0.7897
+   ],
+   "bounds_min_m": [
+    -0.2959,
+    -0.611,
+    -0.061
+   ],
+   "bounds_max_m": [
+    4.3446,
+    0.574,
+    0.7286
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.0,
+     0.8,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the row on its centre line, mean ground level",
+   "material_slots": [
+    "M_BM_SoilTilled",
+    "M_BM_ChardLeaf",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 30006,
+   "vertices": 17776,
+   "geometry_sha256": "b27b392043dbe17981c31614d6b13f0e8ae38d83d1fe4fcf4398c03cd4073bef",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 577364637,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Row of chard, 4 m, red and green ribs mixed, with its strip of loosened soil. Rows stand 0.8 m apart; turn every second one by 180 degrees (then its pivot is at the far end). No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1207",
+   "family_id": "F207",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1207_BushBeanRow_InFlower4m",
+   "asset_name": "Leafy vegetable row",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1207_BushBeanRow_InFlower4m.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1207_BushBeanRow_InFlower4m.png"
+   },
+   "dimensions_m": [
+    4.2954,
+    0.8283,
+    0.5945
+   ],
+   "bounds_min_m": [
+    -0.1324,
+    -0.4283,
+    -0.0635
+   ],
+   "bounds_max_m": [
+    4.163,
+    0.4,
+    0.531
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.0,
+     0.7,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the row on its centre line, mean ground level",
+   "material_slots": [
+    "M_BM_SoilTilled",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 14902,
+   "vertices": 17444,
+   "geometry_sha256": "0e4b534d2aa058485150d105fe9b8fbb502c1818bf13bd24a7f46f0d25d86946",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 859538655,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low row of bush beans in flower, 4 m, 0.4 m high, with its soil. Fills the ground between the chard and the path. No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1209",
+   "family_id": "F209",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1209_CaneRow_SplitStakesDense4m",
+   "asset_name": "Berry cane row",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1209_CaneRow_SplitStakesDense4m.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1209_CaneRow_SplitStakesDense4m.png"
+   },
+   "dimensions_m": [
+    4.2447,
+    0.9901,
+    1.9551
+   ],
+   "bounds_min_m": [
+    -0.1644,
+    -0.4884,
+    -0.35
+   ],
+   "bounds_max_m": [
+    4.0803,
+    0.5017,
+    1.6051
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the row on its centre line at ground level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron",
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 17542,
+   "vertices": 16754,
+   "geometry_sha256": "c50e18fde9d493c498ca4fd21e7a11320f0e43a466a2ff072016ad528ceb46dc",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 15885416,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Dense row of climbers on split chestnut stakes and two iron wires, 4 m, 1.5 m high, stakes 1 m apart. Rows stand 1.6 m or more apart.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1208",
+   "family_id": "F208",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1208_BeanRow_GlasshouseDense3m",
+   "asset_name": "Climbing bean trellis",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1208_BeanRow_GlasshouseDense3m.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1208_BeanRow_GlasshouseDense3m.png"
+   },
+   "dimensions_m": [
+    3.2341,
+    0.7523,
+    2.4581
+   ],
+   "bounds_min_m": [
+    -0.1092,
+    -0.3864,
+    -0.1203
+   ],
+   "bounds_max_m": [
+    3.125,
+    0.366,
+    2.3378
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     3.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the row on its centre line at ground level",
+   "material_slots": [
+    "M_BM_SoilTilled",
+    "M_BM_WillowRod",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 27536,
+   "vertices": 23042,
+   "geometry_sha256": "a436041430aba2b1a42838095c932c5429246d157ffa6faa3aecf80491bbdd79",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 531396707,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Dense row of climbing beans on canes, 3 m, 2.3 m high, with its soil. Fits the 3 m bays of the long glasshouse ORRA-1216 of Batch_084.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1216",
+   "family_id": "F216",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1216_LongGlasshouse_PottingBench",
+   "asset_name": "Small seedling greenhouse",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1216_LongGlasshouse_PottingBench.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1216_LongGlasshouse_PottingBench.png"
+   },
+   "dimensions_m": [
+    2.4796,
+    0.6685,
+    1.3329
+   ],
+   "bounds_min_m": [
+    -1.2191,
+    -0.3284,
+    -0.0007
+   ],
+   "bounds_max_m": [
+    1.2605,
+    0.34,
+    1.3321
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base",
+   "material_slots": [
+    "M_BM_TimberWeathered_BenchGrey",
+    "M_BM_PineRaw",
+    "M_BM_CastIron",
+    "M_BM_SoilTilled",
+    "M_BM_FoliageAtlas",
+    "M_BM_Terracotta"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 56910,
+   "vertices": 34169,
+   "geometry_sha256": "62dbf60485f14295d82815d739462509d6f5eeae29d70b69fa248af6e5870c73",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1618258288,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Potting bench, 2.4 x 0.66 m, 0.84 m high: three seed trays, five pots, empty pots nested on the shelf. For the glasshouse; stand it with the back to the panes.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1361",
+   "family_id": "F361",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1361_FieldCrate_YoungGreens",
+   "asset_name": "Produce market display crate",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1361_FieldCrate_YoungGreens.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1361_FieldCrate_YoungGreens.png"
+   },
+   "dimensions_m": [
+    0.9074,
+    0.6825,
+    0.3565
+   ],
+   "bounds_min_m": [
+    -0.4423,
+    -0.3517,
+    0.0029
+   ],
+   "bounds_max_m": [
+    0.4651,
+    0.3307,
+    0.3594
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base",
+   "material_slots": [
+    "M_BM_PineRaw",
+    "M_BM_CastIron",
+    "M_BM_SoilTilled",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 13056,
+   "vertices": 7980,
+   "geometry_sha256": "271239aa600ee6ee48fa3ffa8db354f71c8ddf14eab3a8c0c674cc077992c9ab",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1591207543,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Slatted field crate, 0.62 x 0.42 x 0.27 m, full of young leafy plants.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1361",
+   "family_id": "F361",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1361_FieldCrate_YoungGreensOnTop",
+   "asset_name": "Produce market display crate",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1361_FieldCrate_YoungGreensOnTop.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1361_FieldCrate_YoungGreensOnTop.png"
+   },
+   "dimensions_m": [
+    0.8644,
+    0.6946,
+    0.6287
+   ],
+   "bounds_min_m": [
+    -0.4387,
+    -0.3571,
+    0.004
+   ],
+   "bounds_max_m": [
+    0.4257,
+    0.3376,
+    0.6327
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base",
+   "material_slots": [
+    "M_BM_PineRaw",
+    "M_BM_CastIron",
+    "M_BM_SoilTilled",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 24652,
+   "vertices": 14719,
+   "geometry_sha256": "58de57c07326947956e85dddd572038bb2d25872536dc664f7727f262d398311",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 825676178,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two field crates on top of each other, 0.56 m, the upper one full of leafy plants, as beside the glasshouse door.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1210",
+   "family_id": "F210",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1210_FieldStake_SplitChestnut",
+   "asset_name": "Orchard support stake",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1210_FieldStake_SplitChestnut.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1210_FieldStake_SplitChestnut.png"
+   },
+   "dimensions_m": [
+    0.1309,
+    0.0682,
+    1.6962
+   ],
+   "bounds_min_m": [
+    -0.0466,
+    -0.0425,
+    -0.4
+   ],
+   "bounds_max_m": [
+    0.0844,
+    0.0257,
+    1.2962
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "ground point of the stake; 0.4 m of it stand in the ground",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 272,
+   "vertices": 161,
+   "geometry_sha256": "da6f819afd1832495bb0ef3f5c6d20c228f85606936f35a9e0b157404686e57a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1233599565,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Single stake split from a chestnut round, 1.28 m above ground. Turn and lean each one a little: roll and pitch up to 5 degrees.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1193",
+   "family_id": "F193",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1193_PurpleSpikes_BankClump",
+   "asset_name": "Cream flower meadow tuft",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1193_PurpleSpikes_BankClump.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1193_PurpleSpikes_BankClump.png"
+   },
+   "dimensions_m": [
+    0.6768,
+    0.7438,
+    1.2065
+   ],
+   "bounds_min_m": [
+    -0.3404,
+    -0.3926,
+    -0.105
+   ],
+   "bounds_max_m": [
+    0.3364,
+    0.3512,
+    1.1015
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre on the ground",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6047,
+   "vertices": 6778,
+   "geometry_sha256": "09ee88c52cdc09087cba3a6a34139bfdf4109fe999b114fe2eddad31e0faff07",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 531114387,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Clump of tall purple flower spikes, 1.1 m, with narrow leaves and grass at the foot. For the banks, among the cream umbels ORRA-1193. No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1211",
+   "family_id": "F211",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1211_BoulderChannel_SluiceGate",
+   "asset_name": "Primitive irrigation channel",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1211_BoulderChannel_SluiceGate.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1211_BoulderChannel_SluiceGate.png"
+   },
+   "dimensions_m": [
+    0.645,
+    2.4681,
+    2.2418
+   ],
+   "bounds_min_m": [
+    -0.3035,
+    -1.2442,
+    -1.1638
+   ],
+   "bounds_max_m": [
+    0.3415,
+    1.2239,
+    1.078
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       -0.31,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       0.33,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "hand_wheel",
+      "pos_m": [
+       0,
+       0,
+       1.0050000000000001
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the gate on the centre line of the channel, z = 0 at field level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_FieldStone",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron_RustBrown",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_WetDark",
+    "M_BM_Moss",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 42955,
+   "vertices": 22373,
+   "geometry_sha256": "a432a302f44ad7e5afe305623106e87a710a3b7aa50b02b74af20ac4cbc9a731",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 930052625,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Sluice for the channel with boulder banks: stone posts, rusty iron frame, plank gate drawn up 9 cm, screw and hand wheel. The banks run through behind the posts, so it can stand anywhere on a length of 4 m, best at a joint. Water runs along +X: upper water at z = -0.28, lower water at -0.78 (put ORRA-1211_BoulderChannel_Water4m at +0.27 above and at -0.23 below the gate). The gate does not move.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1211",
+   "family_id": "F211",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1211_BoulderChannel_SluiceWater",
+   "asset_name": "Primitive irrigation channel",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1211_BoulderChannel_SluiceWater.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1211_BoulderChannel_SluiceWater.png"
+   },
+   "dimensions_m": [
+    2.32,
+    1.48,
+    0.485
+   ],
+   "bounds_min_m": [
+    -0.02,
+    -0.74,
+    -0.804
+   ],
+   "bounds_max_m": [
+    2.3,
+    0.74,
+    -0.319
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "downstream",
+      "pos_m": [
+       2.3,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same as the sluice: middle of the gate on the centre line of the channel, z = 0 at field level",
+   "material_slots": [
+    "M_BM_WaterfallSheet",
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 10552,
+   "vertices": 6220,
+   "geometry_sha256": "b4bc99708f05a31260dba0055dd0aa9a476bd616d2fbf90d1660fb154b36116d",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1726883735,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water shooting out under the gate of ORRA-1211_BoulderChannel_SluiceGate, over the sill and into the lower water at -0.78. Its foam lies just above the plain water piece.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.319 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1378",
+   "family_id": "F378",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1378_MarketTent_PitchedCream",
+   "asset_name": "Rain-covered produce tray",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1378_MarketTent_PitchedCream.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1378_MarketTent_PitchedCream.png"
+   },
+   "dimensions_m": [
+    5.0027,
+    4.514,
+    3.0239
+   ],
+   "bounds_min_m": [
+    -2.5012,
+    -2.2579,
+    -0.1847
+   ],
+   "bounds_max_m": [
+    2.5015,
+    2.2561,
+    2.8392
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre on the ground",
+   "material_slots": [
+    "M_BM_TimberWeathered_PoleBrown",
+    "M_BM_SailCanvas_MarketCream",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 26868,
+   "vertices": 13860,
+   "geometry_sha256": "f22716b7ebac110b68cb1e7cb62b3e888c622f5742925414bd747cd083cd666a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1171660725,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Market tent, 3.4 x 2.7 m, ridge 2.8 m, cream canvas on crooked poles, plank counter with a cloth in front (0.82 m) and a second table behind. Put the goods of Batches 013, 038 and 062 on the boards.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.83x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1378",
+   "family_id": "F378",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1378_MarketTent_LeanToCream",
+   "asset_name": "Rain-covered produce tray",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1378_MarketTent_LeanToCream.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1378_MarketTent_LeanToCream.png"
+   },
+   "dimensions_m": [
+    4.1883,
+    3.2854,
+    2.7071
+   ],
+   "bounds_min_m": [
+    -2.0939,
+    -2.1148,
+    -0.1915
+   ],
+   "bounds_max_m": [
+    2.0944,
+    1.1707,
+    2.5157
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre on the ground",
+   "material_slots": [
+    "M_BM_TimberWeathered_PoleBrown",
+    "M_BM_SailCanvas_MarketCream",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 16204,
+   "vertices": 8344,
+   "geometry_sha256": "64ae5e9205f528dadd7d46899ee2cdde0e89f3e4a30ecfd5d2cda61db7cbb72a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1144432705,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Lean-to market tent, 2.9 x 2.1 m, high side 2.5 m to the front, cloth at the back, plank counter 0.80 m high. Stands beside ORRA-1378_MarketTent_PitchedCream or against a wall.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.83x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1009",
+   "family_id": "F009",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1009_RiverHouse_ShutteredLoft",
+   "asset_name": "Three-storey merchant house shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1009_RiverHouse_ShutteredLoft.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1009_RiverHouse_ShutteredLoft.png"
+   },
+   "dimensions_m": [
+    12.148,
+    10.6846,
+    13.5285
+   ],
+   "bounds_min_m": [
+    -0.308,
+    -1.718,
+    -0.5836
+   ],
+   "bounds_max_m": [
+    11.84,
+    8.9666,
+    12.9449
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_TownMasonry",
+    "M_BM_TownStone",
+    "M_BM_PaintedTimber_TownTeal",
+    "M_BM_WindowGlass",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_SailCanvas"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 107325,
+   "vertices": 79651,
+   "geometry_sha256": "d9ea3008c9bb0702ad4387be70ca5e04201a3997d9ac4c360e40eb7fac97ab76",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 31
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 602738537,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed shell, NOT enterable. Three storeys, slate gable, boarded loft with a row of teal shutters, balcony under a canvas awning, broad chimney; lower part on the right. Walls carry the town stone of Batch_085 as a texture (its houses near the player are laid block by block). Pivot: left front corner, z = 0 at the ground floor; the ground in front lies 0.18 m lower. About 107k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1007",
+   "family_id": "F007",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1007_RiverHouse_ClayGable",
+   "asset_name": "Ground-floor narrow rowhouse shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1007_RiverHouse_ClayGable.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1007_RiverHouse_ClayGable.png"
+   },
+   "dimensions_m": [
+    11.8063,
+    10.068,
+    9.512
+   ],
+   "bounds_min_m": [
+    -0.5463,
+    -0.328,
+    -0.5837
+   ],
+   "bounds_max_m": [
+    11.26,
+    9.74,
+    8.9283
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_TownMasonry",
+    "M_BM_TownStone",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_TownTeal"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 105294,
+   "vertices": 79427,
+   "geometry_sha256": "8cdc21cddc1c90410a349f60c4af135549547029869233bb5d22c7ae986a6dca",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 24
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1579863809,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed shell, NOT enterable. Low clay gable towards the street, lower part on the right with its own roof, three chimneys. Walls carry the town stone of Batch_085 as a texture (its houses near the player are laid block by block). Pivot: left front corner, z = 0 at the ground floor; the ground in front lies 0.18 m lower. About 105k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1009",
+   "family_id": "F009",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1009_RiverHouse_PaleTall",
+   "asset_name": "Three-storey merchant house shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1009_RiverHouse_PaleTall.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1009_RiverHouse_PaleTall.png"
+   },
+   "dimensions_m": [
+    6.988,
+    9.4346,
+    12.145
+   ],
+   "bounds_min_m": [
+    -0.288,
+    -1.268,
+    -0.5831
+   ],
+   "bounds_max_m": [
+    6.7,
+    8.1666,
+    11.5619
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_TownMasonry",
+    "M_BM_TownStone",
+    "M_BM_PaintedTimber_TownTeal",
+    "M_BM_WindowGlass",
+    "M_BM_LimePlaster",
+    "M_BM_SailCanvas"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 81678,
+   "vertices": 60392,
+   "geometry_sha256": "fb62e07a68a4829c043bb52ff0c4242e3a1ec38f9267c646db32e08ff4a9fb4b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 464933812,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed shell, NOT enterable. Narrow three-storey house, stone below, pale plaster above, clay roof, awning over the shop window. Walls carry the town stone of Batch_085 as a texture (its houses near the player are laid block by block). Pivot: left front corner, z = 0 at the ground floor; the ground in front lies 0.18 m lower.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1007",
+   "family_id": "F007",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1007_RiverHouse_LeanToShop",
+   "asset_name": "Ground-floor narrow rowhouse shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1007_RiverHouse_LeanToShop.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1007_RiverHouse_LeanToShop.png"
+   },
+   "dimensions_m": [
+    9.6526,
+    9.6119,
+    9.0323
+   ],
+   "bounds_min_m": [
+    -0.5263,
+    -0.4853,
+    -0.5828
+   ],
+   "bounds_max_m": [
+    9.1263,
+    9.1266,
+    8.4495
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_TownMasonry",
+    "M_BM_TownStone",
+    "M_BM_PaintedTimber_TownTeal",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_Cream",
+    "M_BM_CopperPatina"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 72996,
+   "vertices": 54607,
+   "geometry_sha256": "de6f92f723ca494428f2c65c503cd3610b8664dd6d6ba860a06d72fff4e7a8a0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 23
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 84728504,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed shell, NOT enterable. Low house with a hipped slate roof and a shop under a clay lean-to. Walls carry the town stone of Batch_085 as a texture (its houses near the player are laid block by block). Pivot: left front corner, z = 0 at the ground floor; the ground in front lies 0.18 m lower.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1008",
+   "family_id": "F008",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1008_RiverHouse_TwoRoofs",
+   "asset_name": "Two-storey fisherman's house shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1008_RiverHouse_TwoRoofs.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-1008_RiverHouse_TwoRoofs.png"
+   },
+   "dimensions_m": [
+    12.5943,
+    9.1319,
+    11.0267
+   ],
+   "bounds_min_m": [
+    -0.288,
+    -0.5653,
+    -0.5837
+   ],
+   "bounds_max_m": [
+    12.3063,
+    8.5666,
+    10.443
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_TownMasonry",
+    "M_BM_TownStone",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_TownTeal",
+    "M_BM_RoofSlate"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 112468,
+   "vertices": 85273,
+   "geometry_sha256": "525e7ef9b4580c45ae40dba13551f3f257d76ad82f9b74f9f49d0b5e20434fb8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 25
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1273943753,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed shell, NOT enterable. Two houses grown together: clay roof along the street, a taller slate-roofed part on the right. Walls carry the town stone of Batch_085 as a texture (its houses near the player are laid block by block). Pivot: left front corner, z = 0 at the ground floor; the ground in front lies 0.18 m lower. About 112k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0166",
+   "family_id": "F166",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0166_PearTree_LongLimb",
+   "asset_name": "Broadleaf orchard tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0166_PearTree_LongLimb.fbx",
+    "blend": "source/Batch_086.blend",
+    "preview": "previews/ORRA-0166_PearTree_LongLimb.png"
+   },
+   "dimensions_m": [
+    4.7263,
+    3.3419,
+    4.8107
+   ],
+   "bounds_min_m": [
+    -1.5467,
+    -1.6267,
+    -0.3725
+   ],
+   "bounds_max_m": [
+    3.1796,
+    1.7153,
+    4.4382
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the trunk at ground level (z = 0); the long limb reaches 3.2 m towards +X",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_FoodSkins",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 158452,
+   "vertices": 126913,
+   "geometry_sha256": "86bb39817f9a4e5638c10f0120c639bea3bf50529ad1181d09c4cad4845e20c1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1135799888,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old pear tree, 4.4 m high: mossy leaning trunk 0.35 m thick, open crown and one long low limb towards +X, 30 ripe pears on curved stalks. For the edge of a field, a bank or the near corner of a view; turn the limb over the path or the water.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.09% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  }
+ ],
+ "water_vertex_color": {
+  "name": "Col",
+  "applies_to": [
+   "M_BM_WaterSurface",
+   "M_BM_WaterfallSheet"
+  ],
+  "R": "depth, 0 = shoreline, 1 = about 0.45 m or more",
+  "G": "foam / edge mask",
+  "B": "flow speed 0..1",
+  "A": "unused (0.5)"
+ }
+}
