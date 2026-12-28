@@ -24,11 +24,22 @@ def load(path):
     return [M @ v.co for v in me.vertices], [(tuple(p.vertices), mats[p.material_index]) for p in me.polygons]
 
 
+def twins(V, faces):
+    """Faces that lie back to back with another face on the same corners (a sheet with a front on both sides). Whichever of the two a ray meets, the eye sees the front of one."""
+    ids = {}; key = [ids.setdefault((round(v[0] * 1e5), round(v[1] * 1e5), round(v[2] * 1e5)), len(ids)) for v in V]; seen = collections.defaultdict(list)
+    for i, (f, _) in enumerate(faces):
+        q = [key[k] for k in f]; m = q.index(min(q)); q = tuple(q[m:] + q[:m]); seen[q].append(i)
+    out = set()
+    for q, i in seen.items():
+        if (q[0],) + q[:0:-1] in seen: out.update(i)
+    return out
+
+
 def share(V, faces, n=60, views=48):
     """Share of surface hits that show a back face, and where."""
     faces = [f for f in faces if not any(k in f[1] for k in ONE_SIDED)]
     if not faces: return 0., collections.Counter()
-    tree = BVHTree.FromPolygons(V, [f[0] for f in faces]); A = np.array(V); lo, hi = A.min(0), A.max(0)
+    both = twins(V, faces); tree = BVHTree.FromPolygons(V, [f[0] for f in faces]); A = np.array(V); lo, hi = A.min(0), A.max(0)
     c = Vector((lo + hi) / 2); R = float(np.linalg.norm(hi - lo)) / 2; hit = back = 0; where = collections.Counter()
     for k in range(views):
         az, el = k * 2.399963, math.radians(4 + (k % 8) * 9)
@@ -38,13 +49,13 @@ def share(V, faces, n=60, views=48):
                 p, normal, index, _ = tree.ray_cast(c + d * R * 2 + r * R * i + u * R * j, -d)
                 if p is None or p.z < lo[2] + .02: continue
                 hit += 1
-                if normal.dot(d) < -.05: back += 1; where[(round(p.x, 1), round(p.y, 1), round(p.z, 1), faces[index][1])] += 1
+                if normal.dot(d) < -.05 and index not in both: back += 1; where[(round(p.x, 1), round(p.y, 1), round(p.z, 1), faces[index][1])] += 1
     return back / max(hit, 1), where
 
 
 def picture(V, faces, W=230):
     from PIL import Image
-    tree = BVHTree.FromPolygons(V, [f[0] for f in faces]); A = np.array(V); lo, hi = A.min(0), A.max(0); c = Vector((lo + hi) / 2); R = float(np.linalg.norm(hi - lo)) / 2
+    both = twins(V, faces); tree = BVHTree.FromPolygons(V, [f[0] for f in faces]); A = np.array(V); lo, hi = A.min(0), A.max(0); c = Vector((lo + hi) / 2); R = float(np.linalg.norm(hi - lo)) / 2
     keys = {m: (i * 37) % 50 for i, m in enumerate(sorted({f[1] for f in faces}))}; out = Image.new("RGB", (W * 5, W), (235, 232, 226))
     for k, (az, el) in enumerate(((-60, 22), (30, 22), (120, 22), (210, 22), (-60, 70))):
         a, e = math.radians(az), math.radians(el); d = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))); r = Vector((0, 0, 1)).cross(d).normalized(); u = d.cross(r)
@@ -54,7 +65,7 @@ def picture(V, faces, W=230):
                 p, normal, index, _ = tree.ray_cast(c + d * R * 3 + r * w * ((i + .5) / W * 2 - 1) + u * w * (1 - (j + .5) / W * 2), -d)
                 if p is None: continue
                 s = .35 + .65 * abs(normal.dot(light)); g = keys[faces[index][1]]
-                I[j, i] = (int(235 * s), 30, 30) if normal.dot(d) < -.02 else (int((175 + g) * s), int(185 * s), int((205 - g) * s))
+                I[j, i] = (int(235 * s), 30, 30) if normal.dot(d) < -.02 and index not in both else (int((175 + g) * s), int(185 * s), int((205 - g) * s))
         out.paste(Image.fromarray(I), (k * W, 0))
     return out
 

@@ -30,6 +30,10 @@ class T(unittest.TestCase):
         a = s.L.put("0081_Deck", (10, 5, 0), 30); b = s.L.join("0081", "x-", a, "x+"); c = s.L.join("0081", "shore", b, "x+"); s.assertAlmostEqual(b.yaw, 30); s.assertAlmostEqual(c.yaw, 120); s.assertLess(max(g["gap_mm"] for g in s.L.gaps()), .01); s.assertTrue(all(g["facing"] for g in s.L.gaps())); s.assertEqual(s.L.overlaps(), [])
     def test_post_under_deck(s): a = s.L.put("0081", (0, 0, 0), 45); p = s.L.join("0083", "top", a, "post"); s.assertAlmostEqual(p.pos[0], 3 / 2 ** .5); s.assertAlmostEqual(p.yaw, 45); s.assertEqual(s.L.overlaps(), [])
     def test_overlap_is_found(s): a = s.L.put("0081", (0, 0, 0)); b = s.L.put("0081", (3, 0, 0)); s.L.put("0081", (4, 0, 0)); s.L.put("0081", (0, 0, 5)); s.assertEqual([(x.id, y.id) for x, y in s.L.overlaps()], [(1, 2), (2, 3)]); s.L.allow(a, b); s.assertEqual(len(s.L.overlaps()), 1)
+    def test_allow_named_allows_only_what_is_named(s):
+        a, b = s.L.put("0081", (0, 0, 0)), s.L.put("0081", (3, 0, 0)); p = s.L.put("0083", (2, -1, 0)); s.L.allow_named([("^0083", "^0081", "post through the deck")]); s.assertEqual([(x.id, y.id) for x, y in s.L.overlaps()], [(a.id, b.id)])
+        s.L.allow_named([]); s.assertEqual([(x.id, y.id) for x, y in s.L.overlaps()], [(a.id, b.id), (a.id, p.id)])
+    def test_blanket_permission_is_noticed(s): s.assertTrue(O.everything_allowed(86, 86 * 85 // 2)); s.assertFalse(O.everything_allowed(86, 58)); s.assertFalse(O.everything_allowed(4, 6))
     def test_unknown_name(s): s.assertRaises(KeyError, s.P.find, "9999"); s.assertEqual(s.P.find("0083").name, "ORRA-0083_Post")
     def test_files(s):
         s.L.put("0081", (0, 0, 0), group="deck"); s.L.check("a test", True); o = os.path.join(s.t.name, "out"); D = s.L.write(o); R = list(csv.DictReader(open(o + "/placements.csv"))); s.assertEqual((len(R), R[0]["asset"], D["passed"]), (1, "ORRA-0081_Deck", True)); s.assertIn("<polygon", open(o + "/plan.svg").read())

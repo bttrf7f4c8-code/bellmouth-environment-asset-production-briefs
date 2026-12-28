@@ -4,7 +4,7 @@ Plain Python 3, nothing to install. Reads the manifests of the batches; writes C
 
 Axes as in the manifests: metres, Z up, fronts face -Y, vehicles face +X, yaw counter-clockwise seen from above.
 pitch > 0 lifts the +X end, roll turns about +X. The columns ue_* are the same place in Unreal: centimetres, Y and yaw with the opposite sign."""
-import csv, glob, html, json, math, os
+import csv, glob, html, json, math, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HEAD = ["id", "group", "batch", "asset", "ue_x_cm", "ue_y_cm", "ue_z_cm", "ue_pitch_deg", "ue_yaw_deg", "ue_roll_deg", "scale", "x_m", "y_m", "z_m", "pitch_deg", "yaw_deg", "roll_deg", "triangles", "note"]
@@ -19,6 +19,11 @@ def matrix(yaw=0., pitch=0., roll=0.):
 
 
 def turn(R, v): return tuple(sum(R[i][k] * v[k] for k in range(3)) for i in range(3))
+
+
+def everything_allowed(pieces, pairs):
+    """True when a layout of more than 40 pairs allows (nearly) all of them to stand in each other: an overlap test of it says nothing."""
+    n = pieces * (pieces - 1) // 2; return n > 40 and pairs >= .995 * n
 
 
 class Piece:
@@ -95,6 +100,12 @@ class Layout:
         for a in items:
             for b in items:
                 if a is not b: s.free.add((min(a.id, b.id), max(a.id, b.id)))
+    def allow_named(s, rules):
+        """The honest way to allow overlaps: rules = [(pattern, pattern, reason)], patterns are searched in the piece names without "ORRA-". Allows the joined pairs and the pairs of a rule, nothing else."""
+        N = [p.piece.name.replace("ORRA-", "") for p in s.items]; R = [(re.compile(a), re.compile(b)) for a, b, _ in rules]; s.free = {(min(p.id, o.id), max(p.id, o.id)) for p in s.items for o, _ in p.joined.values()}
+        for i, p in enumerate(s.items):
+            for j in range(i):
+                if any(a.search(N[i]) and b.search(N[j]) or a.search(N[j]) and b.search(N[i]) for a, b in R): s.free.add((min(p.id, s.items[j].id), max(p.id, s.items[j].id)))
     def bounds(s): c = [q for p in s.items for q in p.corners()]; return [min(q[i] for q in c) for i in range(3)], [max(q[i] for q in c) for i in range(3)]
 
     # ---- tests ----

@@ -7,6 +7,7 @@ An asset fails when more than 1 % of its surface or more than 0.02 m2 is turned.
 
 Method: rays come in from all directions above the ground and hit the finished asset. A connected shell that shows (nearly) only its back side is turned.
 Single rays that slip into the thin gap between the front and back of a paper sheet do not count: at least 3 % as many hits as rays aimed at one shell are needed.
+Two faces back to back on the same three corners count as a front, whichever of them the ray meets: one of them always faces the eye.
 Hollow shapes (ditches, ponds, tunnels) are judged correctly. Water, leaves and other two-sided sheets are skipped, and so are shells nobody can see.
 A piece with "faces_inward": true in the manifest (a sky dome) has to show its back side to the outside: for it the same test runs the other way round."""
 import sys, os, json, math, hashlib, subprocess; import numpy as np, bpy; from mathutils import Vector; from mathutils.bvhtree import BVHTree
@@ -24,12 +25,13 @@ def check(path, name, two_sided=(), inward=False):
     V = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", V); V = V.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]; T = np.array([t.vertices[:] for t in me.loop_triangles]); mt = np.array([t.material_index for t in me.loop_triangles])
     if (np.linalg.det(M[:3, :3]) < 0) != inward: T = T[:, ::-1]
     k = np.round(V * 1e5).astype(np.int64); _, inv = np.unique(k, axis=0, return_inverse=True); inv = inv.ravel(); _, sh = np.unique(shells(inv.max() + 1, inv[T]), return_inverse=True); a, b, c = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]; N = np.cross(b - a, c - a); A = np.linalg.norm(N, axis=1) / 2; N /= np.maximum(2 * A, 1e-15)[:, None]
+    K = inv[T]; O_ = np.argsort(K, axis=1); odd = (O_[:, 0] > O_[:, 1]) ^ (O_[:, 1] > O_[:, 2]) ^ (O_[:, 0] > O_[:, 2]); _, g_ = np.unique(np.take_along_axis(K, O_, 1), axis=0, return_inverse=True); g_ = g_.ravel(); m_ = g_.max() + 1; twin = (np.bincount(g_[odd], minlength=m_) > 0)[g_] & (np.bincount(g_[~odd], minlength=m_) > 0)[g_]          # the same three corners once each way round: a sheet with a front on both sides
     slot = [m.name.split(".")[0] if m else "" for m in me.materials]; rg = np.random.default_rng(1); far = float(np.ptp(V, axis=0).max()) * 2 + 1; tree = BVHTree.FromPolygons([tuple(q) for q in V], [tuple(int(i) for i in t) for t in T]); ns = sh.max() + 1; front, back = np.zeros(ns), np.zeros(ns); order = np.argsort(sh, kind="stable"); cuts = np.r_[0, np.nonzero(np.diff(sh[order]))[0] + 1, len(T)]; per = int(np.clip(120000 / ns, 24, 600))
     for i, j in zip(cuts[:-1], cuts[1:]):
         t = order[i:j]; w = A[t] + 1e-12; q = rg.choice(t, per, p=w / w.sum()); r = rg.random((per, 2)); f = r.sum(1) > 1; r[f] = 1 - r[f]; P = a[q] + (b[q] - a[q]) * r[:, :1] + (c[q] - a[q]) * r[:, 1:]; D = rg.normal(size=(per, 3)); D /= np.linalg.norm(D, axis=1)[:, None]; D[:, 2] = np.abs(D[:, 2])
         for o_, d in zip(P + D * far, -D):
             h = tree.ray_cast(Vector(o_), Vector(d), 2 * far)
-            if h[0] is not None: (front if N[h[2]] @ d < 0 else back)[sh[h[2]]] += 1
+            if h[0] is not None: (front if twin[h[2]] or N[h[2]] @ d < 0 else back)[sh[h[2]]] += 1
     ar = np.bincount(sh, A, ns); mt0 = mt[order[cuts[:-1]]]; turned = [q for q in range(ns) if back[q] >= max(8, .03 * per) and front[q] < .15 * back[q] and slot[mt0[q]] not in two_sided]; worst = {}
     for q in turned: worst[slot[mt0[q]]] = worst.get(slot[mt0[q]], 0) + 1
     return ar[turned].sum() / max(ar.sum(), 1e-12), float(ar[turned].sum()), worst

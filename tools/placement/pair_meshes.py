@@ -3,7 +3,7 @@
 
     python pair_meshes.py <layout folder> [--all]        --all: also the pairs that may stand in each other (layout.json, "may_touch")
 
-For each pair: how many corner points of one piece lie inside the other (rays in three directions, two of three must say "inside"; open meshes such as cloth can mislead) and how deep the deepest is.
+For each pair: how many corner points of one piece lie inside the other (rays in three directions, two of three must say "inside"; open meshes such as cloth can mislead) and how deep the deepest is, but never more than the way one piece must be pushed until both are apart.
 "apart" = no corner point more than 5 mm inside. A thin bar that passes right through a board without a corner point in it is not found.
 Writes pair_meshes.json. Needs the Blender module (bpy) and numpy."""
 import argparse, json, os, sys
@@ -48,10 +48,32 @@ def one(A, FA, B, FB, limit=1500):
     k = max(1, len(P) // limit); d = inside(P[::k], BVHTree.FromPolygons(B.tolist(), FB)); return int((d > .005).sum()) * k, float(d.max())
 
 
+def outline(P):
+    """Convex outline of the points seen from above."""
+    P = sorted(map(tuple, np.unique(np.round(P[:, :2], 3), axis=0)))
+    def half(P):
+        h = []
+        for p in P:
+            while len(h) > 1 and (h[-1][0] - h[-2][0]) * (p[1] - h[-2][1]) - (h[-1][1] - h[-2][1]) * (p[0] - h[-2][0]) <= 0: h.pop()
+            h.append(p)
+        return h[:-1]
+    return np.array(half(P) + half(P[::-1])) if len(P) > 2 else np.array(P)
+
+
+def limit_(A, B):
+    """How far one piece has to be pushed at most until both are apart: no depth can be greater. Needed because rays misjudge open meshes (houses without a floor)."""
+    best = min(A[:, 2].max() - B[:, 2].min(), B[:, 2].max() - A[:, 2].min()); P, Q = outline(A), outline(B)
+    for W in (P, Q):
+        for e in np.roll(W, -1, 0) - W:
+            l = np.linalg.norm(e)
+            if l > .02: n = np.array([e[1], -e[0]]) / l; u, v = P @ n, Q @ n; best = min(best, u.max() - v.min(), v.max() - u.min())
+    return max(float(best), 0.)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("folder"); p.add_argument("--all", action="store_true"); a = p.parse_args(); R = {r["id"]: r for r in json.load(open(os.path.join(a.folder, "layout.json"), encoding="utf-8"))["placements"]}; C = json.load(open(os.path.join(a.folder, "layout_check.json"))); rows = []
     for h in C["stand_in_each_other"] + (C["overlap_on_purpose"] if a.all else []):
-        q, r = R[h["a"]], R[h["b"]]; (A, FA), (B, FB) = mesh(q), mesh(r); n, d = one(A, FA, B, FB); m, e = one(B, FB, A, FA); rows.append(dict(h, points=n + m, mesh_depth_m=round(max(d, e), 3)))
+        q, r = R[h["a"]], R[h["b"]]; (A, FA), (B, FB) = mesh(q), mesh(r); n, d = one(A, FA, B, FB); m, e = one(B, FB, A, FA); rows.append(dict(h, points=n + m, mesh_depth_m=round(min(max(d, e), limit_(A, B)), 3)))
     rows.sort(key=lambda h: -h["mesh_depth_m"]); json.dump(rows, open(os.path.join(a.folder, "pair_meshes.json"), "w"), indent=1)
     for h in rows: print("%-7s %.3f m, %5d points | hull %.2f | %d %s / %d %s at %s" % ("apart" if h["mesh_depth_m"] <= .005 else "INSIDE", h["mesh_depth_m"], h["points"], h["depth_m"], h["a"], h["a_name"][5:], h["b"], h["b_name"][5:], h["at_m"]))
     print("%d pairs, %d really stand in each other" % (len(rows), sum(h["mesh_depth_m"] > .005 for h in rows)))
