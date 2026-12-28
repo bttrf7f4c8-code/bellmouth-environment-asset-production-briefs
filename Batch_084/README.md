@@ -1,6 +1,6 @@
 # Batch_084 - Third pass on the concept pictures
 
-Batch_082 listed what still differed between the layouts and the concept pictures. This folder holds **@N@ meshes** made from that list, and seven layouts once more with these pieces in place.
+Batch_082 listed what still differed between the layouts and the concept pictures. This folder holds **27 meshes** made from that list, and seven layouts once more with these pieces in place.
 
 **These are not new catalogue rows.** All 3,000 rows were already made. Each mesh is a companion piece and carries the number of the row it belongs to.
 
@@ -61,7 +61,15 @@ The library had gravel beds and angular rocks, but no loose round river stones a
 ## 7. The layouts
 Seven layouts of Batch_082 once more. Each folder `validation/scenes/<name>/` holds `placements.csv` (Unreal values), `layout.json` and the overlap check. Import the batches in the list first. The ground in the pictures is a stand-in (`ground.json`), not a mesh for the game. Triangles are the sum of all placed pieces in millions, without levels of detail (Batch_081 and Batch_083 have lighter plants).
 
-@TABLE@
+| Layout | Pieces | Different meshes | Million triangles | From batches | What still differs from the concept picture |
+|---|---:|---:|---:|---|---|
+| `engine` | 124 | 45 | 5.1 | 004 014 015 019 021 023 024 044 069 073 074 076 077 079 080 082 084 | no people; the glass of the hall is paler, so it glows less than in the picture; the town houses are plain |
+| `farm` | 370 | 46 | 15.0 | 002 007 009 013 015 025 026 027 030 060 072 074 076 079 080 082 084 | no people, no market stalls, no fence posts; the roof of the glasshouse is rounder than in the picture and runs through in one piece; the town is pink and plain; the pear bough ends as a cut bough |
+| `gorge` | 2067 | 52 | 76.1 | 007 023 030 031 033 052 073 076 077 078 080 082 084 | the valley closes in woods instead of opening to the sea, and the stone bridge at its end hardly shows; fewer trees on the rock faces; the white water lies in even bands |
+| `harbour` | 163 | 59 | 4.9 | 004 005 010 012 014 019 029 044 056 063 069 070 071 076 077 080 082 084 | no people; the roof of the boat's cabin is bare; the cargo steamer is mostly hidden behind the mast |
+| `pumphall` | 104 | 22 | 2.2 | 023 076 080 082 084 | no people, no steam, no play of light on the floor of the basin; the towel is smooth; the lamps are white; the pumps stand further back |
+| `river` | 1227 | 48 | 61.3 | 002 004 007 024 027 030 031 038 052 074 079 082 084 | nobody poles the boat; the light is flatter and the barrel of the arch paler; no white water behind the boat; the far hill is lower; the pipe ends above the parapet; the door is seen at a slant, so the second picture shows it from the bank |
+| `street` | 222 | 72 | 4.2 | 001 005 007 008 009 015 018 019 023 024 026 029 044 072 074 076 077 080 082 084 | no people; the sea hardly shows between the houses; the houses are plastered and pale instead of weathered stone with wisteria; even cobbles instead of worn slabs; the overhead wires look too red; no oven behind the counter |
 
 `market`, `garden` and `airfield` stay as they are in Batch_082, `kitchen` as in Batch_080, `spring` as in Batch_079. People and animals of the pictures are missing in all of them: characters are not part of this library.
 
@@ -200,7 +208,17 @@ Warnings:
 
 ## Tests
 
-@TESTS@
+All tests ran on the finished files in Blender and Python. **Nothing has been opened in Unreal.**
+
+* **Files:** every FBX was imported again into an empty scene: 27 files, 22 without a remark, 5 with a notice, no failure. Four notices say that the origin lies outside the body (`1260_PumpHall_RibCoverPlates`, `1116_StoneBridge_PierPipe_OverParapet` and the two moss pieces). That is on purpose: they share the origin of the piece they belong to, so that both go to the same place. The fifth: 248 of the 192,305 triangles of the cabin boat have next to no area. One does not see them; they are only waste.
+* **Direction of the faces:** 27 of 27 as meant.
+* **Faces in the same plane:** one file. On the cabin boat the corners of the brass window frames share a plane in 40 places, at most 2 cm2 each and 84 cm2 in all. Close up they could flicker.
+* **Looking in from outside:** 22 of 27 closed. The two moss pieces are open shells (24 % of the view rays); they lie on a wall and need no back. The two far hills (1.4 and 1.8 %) are partly made of flat tree pictures. `1249_CopperMain_Bay4m` (0.7 %) has open pipe ends, where the next length joins.
+* **Wrong corners in flat faces:** none in 200 checked. **Grain across the wood:** none in 36 long boards.
+* **Overlaps in the layouts:** each of the seven layouts was checked on its collision bodies, with every intended overlap named. No two pieces stand in each other by accident.
+* **Heights in the layouts:** `tools/placement/ground_check.py` compares every plant, tree and stone with the ground, in the four layouts that have a ground grid (`farm`, `river`, `gorge`, `street`). It found five pieces that hung in the air or were buried; they were put right. What is left are four boughs that frame a picture and hang free on purpose. `harbour`, `engine` and `pumphall` have no ground grid and were judged on the pictures.
+* **Joints:** measured: the quay pieces of `engine` (14 joints) and the pieces of the gorge (60 joints) meet with 0.00 mm between them, and both ends of a copper main length have the same outline to 0.00 mm. The joints between the glasshouse bays were judged on the pictures only.
+* **Floors:** the walk check finds no floor in the pieces that a player could not reach or get out of. The layouts themselves were not walked through.
 
 ## Known weak points
 

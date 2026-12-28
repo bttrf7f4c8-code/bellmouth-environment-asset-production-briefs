@@ -1,6 +1,6 @@
 # Batch_084 - Third pass on the concept pictures
 
-Batch_082 listed what still differed between the layouts and the concept pictures. This folder holds **@N@ meshes** made from that list, and seven layouts once more with these pieces in place.
+Batch_082 listed what still differed between the layouts and the concept pictures. This folder holds **27 meshes** made from that list, and seven layouts once more with these pieces in place.
 
 **These are not new catalogue rows.** All 3,000 rows were already made. Each mesh is a companion piece and carries the number of the row it belongs to.
 
@@ -61,6 +61,14 @@ The library had gravel beds and angular rocks, but no loose round river stones a
 ## 7. The layouts
 Seven layouts of Batch_082 once more. Each folder `validation/scenes/<name>/` holds `placements.csv` (Unreal values), `layout.json` and the overlap check. Import the batches in the list first. The ground in the pictures is a stand-in (`ground.json`), not a mesh for the game. Triangles are the sum of all placed pieces in millions, without levels of detail (Batch_081 and Batch_083 have lighter plants).
 
-@TABLE@
+| Layout | Pieces | Different meshes | Million triangles | From batches | What still differs from the concept picture |
+|---|---:|---:|---:|---|---|
+| `engine` | 124 | 45 | 5.1 | 004 014 015 019 021 023 024 044 069 073 074 076 077 079 080 082 084 | no people; the glass of the hall is paler, so it glows less than in the picture; the town houses are plain |
+| `farm` | 370 | 46 | 15.0 | 002 007 009 013 015 025 026 027 030 060 072 074 076 079 080 082 084 | no people, no market stalls, no fence posts; the roof of the glasshouse is rounder than in the picture and runs through in one piece; the town is pink and plain; the pear bough ends as a cut bough |
+| `gorge` | 2067 | 52 | 76.1 | 007 023 030 031 033 052 073 076 077 078 080 082 084 | the valley closes in woods instead of opening to the sea, and the stone bridge at its end hardly shows; fewer trees on the rock faces; the white water lies in even bands |
+| `harbour` | 163 | 59 | 4.9 | 004 005 010 012 014 019 029 044 056 063 069 070 071 076 077 080 082 084 | no people; the roof of the boat's cabin is bare; the cargo steamer is mostly hidden behind the mast |
+| `pumphall` | 104 | 22 | 2.2 | 023 076 080 082 084 | no people, no steam, no play of light on the floor of the basin; the towel is smooth; the lamps are white; the pumps stand further back |
+| `river` | 1227 | 48 | 61.3 | 002 004 007 024 027 030 031 038 052 074 079 082 084 | nobody poles the boat; the light is flatter and the barrel of the arch paler; no white water behind the boat; the far hill is lower; the pipe ends above the parapet; the door is seen at a slant, so the second picture shows it from the bank |
+| `street` | 222 | 72 | 4.2 | 001 005 007 008 009 015 018 019 023 024 026 029 044 072 074 076 077 080 082 084 | no people; the sea hardly shows between the houses; the houses are plastered and pale instead of weathered stone with wisteria; even cobbles instead of worn slabs; the overhead wires look too red; no oven behind the counter |
 
 `market`, `garden` and `airfield` stay as they are in Batch_082, `kitchen` as in Batch_080, `spring` as in Batch_079. People and animals of the pictures are missing in all of them: characters are not part of this library.

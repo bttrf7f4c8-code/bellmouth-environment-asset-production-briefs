@@ -12,12 +12,13 @@ Anyone with a normal login to the repository can run "release" later; it needs t
 
 Rules
   * A batch is refused when an asset is not "validated", when an FBX no longer has the hash that was validated, or when a required part is
-    missing (FBX, .blend, textures, previews, manifest, validation report, README, import guide, provenance) or a picture file is damaged.
+    missing (FBX, .blend, textures, previews, manifest, validation report, README, import guide, provenance), when a picture file is damaged
+    or when a README still holds a place holder such as @TABLE@.
   * A release stays a draft until every attachment reports state "uploaded" and GitHub's own SHA-256 and size equal the local file.
   * "record" needs origin/main to hold exactly the local files of the batch (git compares content hashes) and no uncommitted file.
   * "uploaded" in the tracker is only set after one of these two comparisons. Nothing is ever deleted from the staging folders.
 """
-import csv, datetime, glob, hashlib, json, os, struct, subprocess, sys, time, zlib
+import csv, datetime, glob, hashlib, json, os, re, struct, subprocess, sys, time, zlib
 import finalize_batch
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "deliveries"); STATE = os.path.join(ROOT, "tracker", "releases.json"); CAT = os.path.join(ROOT, "catalog", "Orra_Bellmouth_3000_Asset_Catalog.csv")
 REPO = subprocess.run(["git", "-C", ROOT, "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip().removesuffix(".git").split("github.com")[-1].strip("/:")
@@ -72,6 +73,9 @@ def problems(b):
         if not x or x["result"] != "PASS" or (os.path.exists(f) and x["sha256"] != sha(f)): bad.append(f"{e['name']}: {'surfaces turned inside out' if x and x['result'] != 'PASS' else 'orientation not checked for this FBX (tools/orient_check.py)'}")
     for want in ("README.md", "generator.py", "orra_core.py", "status.csv", "licences/PROVENANCE.md"):
         if not os.path.exists(P(want)): bad.append(f"{want} is missing")
+    for doc in ("README.md", "README_head.md", "README_tail.md"):
+        left = sorted(set(re.findall(r"@[A-Z][A-Z_]*@", open(P(doc), encoding="utf-8").read()))) if os.path.exists(P(doc)) else []
+        if left: bad.append(f"{doc}: place holders were never filled in: {' '.join(left)}")
     if not glob.glob(P("source", "*.blend")): bad.append("source/*.blend is missing")
     if not glob.glob(P("textures", "*_BC.png")): bad.append("textures are missing")
     for p in sorted(glob.glob(P("textures", "*.png")) + glob.glob(P("previews", "*.png"))):

@@ -183,5 +183,7 @@ Only shared materials, no new one and no new tint: `M_BM_TimberWeathered`, `M_BM
 * **Inner walls stand on the grid line.** A stair or a door right behind the wall can be blocked by its thickness; the walk test found one such place in the first layout of the hipped house.
 * **The bay window corner `ORRA-1230_AngledCorner_BayWindow` (Batch_034) had an open slit of 4 cm on both sides of the bay**, seen from inside. The fault lay in that piece and is repaired there; use the current Batch_034.
 * **Two equal panels side by side show the same boards**, as everywhere in the kit.
-* **The assembler of `tools/J_construction_kit` does not know these pieces yet.** Use the placement files, or `scenes.py` as a pattern.
+* **Two roofs over cut corners directly side by side do not work** when both are `RoofCorner_Cut2m` or `Cut4m`: each brings the same hip caps, so up to 3,090 cm2 lie in one plane and would flicker. Keep a roof panel between them. `RoofCorner_Cut1m` may stand beside any of them.
+* **`FloorPanel_StairWell_Long`** has its edge boards in one plane with the wall heads of 0730, 1224, 1227 and 2724 (up to 155 cm2) on the side x0. On all other walls it fits.
+* Since 2026-12-28 the assembler of `tools/J_construction_kit` knows these pieces and refuses such pairs; three of its examples use them (`hipped_house`, `l_house`, `corner_house`).
 * **Sizes are rules of thumb.** Rafters, beams and struts were chosen for plausible proportions, nothing was calculated.
