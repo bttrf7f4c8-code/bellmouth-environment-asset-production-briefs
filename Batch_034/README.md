@@ -114,7 +114,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1228_DoorwayWall_SlidingLeaf | companion | 1.15 x 0.1 x 2.62 | one-off | 2,476 | 1 | lower left corner of the wheels' path: top edge of the rail, left edge of the leaf |
 | ORRA-1229_GablePanel_Loft_4m | primary | 4 x 1.33 x 1.59 | 4 x 0 x 1.5 | 4,044 | 3 | outer wall face, lower left corner, on the wall head |
 | ORRA-1229_GablePanel_LoftDoor | companion | 0.78 x 0.08 x 0.92 | one-off | 1,292 | 1 | hinge line on the left, lower edge |
-| ORRA-1230_AngledCorner_BayWindow | primary | 4.21 x 4.22 x 3 | 4 x 4 x 3 | 12,458 | 6 | grid point of the outer corner that is cut off, floor level |
+| ORRA-1230_AngledCorner_BayWindow | primary | 4.21 x 4.22 x 3 | 4 x 4 x 3 | 12,854 | 6 | grid point of the outer corner that is cut off, floor level |
 | ORRA-1230_AngledCorner_BayGlass | companion | 1.37 x 1.37 x 1.42 | one-off | 288 | 1 | same origin as AngledCorner_BayWindow |
 | ORRA-1230_AngledCorner_BayFloor | companion | 4 x 4 x 0.22 | 4 x 4 x 3 | 1,526 | 1 | grid point of the cut-off corner, walking surface |
 | ORRA-1231_EaveExtension_Veranda_4m | primary | 4.1 x 1.5 x 1.73 | 4 x 0 x 0 | 9,468 | 4 | outer edge of the wall head, left end |
@@ -238,7 +238,7 @@ Warnings:
 * ORRA-0733_StairModule_Steep_1m: pivot: origin is 0.078 m outside the bounds
 * ORRA-1221_FloorPanel_StairWellGuard: pivot: origin is 1.919 m outside the bounds
 * ORRA-1227_IronWindowWall_Glass: pivot: origin is 0.930 m outside the bounds
-* ORRA-1230_AngledCorner_BayWindow: uv_area: 192 of 12458 triangles (1.54%) have no UV area
+* ORRA-1230_AngledCorner_BayWindow: uv_area: 192 of 12854 triangles (1.49%) have no UV area
 * ORRA-1230_AngledCorner_BayGlass: pivot: origin is 1.277 m outside the bounds
 * ORRA-1230_AngledCorner_BayFloor: pivot: origin is 0.014 m outside the bounds
 * ORRA-1232_RidgeJoint_Lantern_4m: texel_density: M_BM_TimberEndGrain: 0.43x the density its 0.5 m tile implies

@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0721_FloorPanel_Hatch_1m | PASS | 3742 | 4 | 1.00 x 1.99 x 0.19 |  |
@@ -55,7 +49,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-1228_DoorwayWall_SlidingLeaf | PASS | 2476 | 1 | 1.15 x 0.10 x 2.62 |  |
 | ORRA-1229_GablePanel_Loft_4m | PASS | 4044 | 3 | 4.00 x 1.33 x 1.59 |  |
 | ORRA-1229_GablePanel_LoftDoor | PASS | 1292 | 1 | 0.78 x 0.08 x 0.92 |  |
-| ORRA-1230_AngledCorner_BayWindow | WARN | 12458 | 6 | 4.21 x 4.22 x 3.00 | WARN `uv_area`: 192 of 12458 triangles (1.54%) have no UV area |
+| ORRA-1230_AngledCorner_BayWindow | WARN | 12854 | 6 | 4.21 x 4.22 x 3.00 | WARN `uv_area`: 192 of 12854 triangles (1.49%) have no UV area |
 | ORRA-1230_AngledCorner_BayGlass | WARN | 288 | 1 | 1.37 x 1.37 x 1.42 | WARN `pivot`: origin is 1.277 m outside the bounds |
 | ORRA-1230_AngledCorner_BayFloor | WARN | 1526 | 1 | 4.00 x 4.00 x 0.22 | WARN `pivot`: origin is 0.014 m outside the bounds |
 | ORRA-1231_EaveExtension_Veranda_4m | PASS | 9468 | 4 | 4.10 x 1.50 x 1.73 |  |

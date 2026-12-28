@@ -181,7 +181,7 @@ Only shared materials, no new one and no new tint: `M_BM_TimberWeathered`, `M_BM
 * **No roof over the corners 1230 with a gable**, and none for a 4 m cut corner on a house less than 8 m deep.
 * **The hulls of the roof pieces are simple slabs.** They keep a character on the roof surface but do not follow caps, struts or gutter.
 * **Inner walls stand on the grid line.** A stair or a door right behind the wall can be blocked by its thickness; the walk test found one such place in the first layout of the hipped house.
-* **The bay window corner `ORRA-1230_AngledCorner_BayWindow` (Batch_034) has an open slit of 4 cm on both sides of the bay**, seen from inside. The fault lies in that piece, not here; it was only found now.
+* **The bay window corner `ORRA-1230_AngledCorner_BayWindow` (Batch_034) had an open slit of 4 cm on both sides of the bay**, seen from inside. The fault lay in that piece and is repaired there; use the current Batch_034.
 * **Two equal panels side by side show the same boards**, as everywhere in the kit.
 * **The assembler of `tools/J_construction_kit` does not know these pieces yet.** Use the placement files, or `scenes.py` as a pattern.
 * **Sizes are rules of thumb.** Rafters, beams and struts were chosen for plausible proportions, nothing was calculated.
