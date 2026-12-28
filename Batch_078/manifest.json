@@ -1,0 +1,3178 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_078",
+ "title": "The gorge: crag walls, white-water river, slopes, fallen blocks, town main round the hillside",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BasaltSett",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BasaltSett_BC.png",
+    "N": "textures/T_BM_BasaltSett_N.png",
+    "ORM": "textures/T_BM_BasaltSett_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrassAged",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BrassAged_BC.png",
+    "N": "textures/T_BM_BrassAged_N.png",
+    "ORM": "textures/T_BM_BrassAged_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPipe",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_CopperPipe_BC.png",
+    "N": "textures/T_BM_CopperPipe_N.png",
+    "ORM": "textures/T_BM_CopperPipe_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_EarthPacked",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_EarthPacked_BC.png",
+    "N": "textures/T_BM_EarthPacked_N.png",
+    "ORM": "textures/T_BM_EarthPacked_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FoliageAtlas",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoliageAtlas_BC.png",
+    "N": "textures/T_BM_FoliageAtlas_N.png",
+    "ORM": "textures/T_BM_FoliageAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GrassSoil",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_GrassSoil_BC.png",
+    "N": "textures/T_BM_GrassSoil_N.png",
+    "ORM": "textures/T_BM_GrassSoil_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GrassSoil_Dry",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_GrassSoil_BC.png",
+    "N": "textures/T_BM_GrassSoil_N.png",
+    "ORM": "textures/T_BM_GrassSoil_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_GrassSoil",
+    "multiply_linear_rgb": [
+     1.62,
+     1.42,
+     1.18
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_GravelCompacted",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_GravelCompacted_BC.png",
+    "N": "textures/T_BM_GravelCompacted_N.png",
+    "ORM": "textures/T_BM_GravelCompacted_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen_MainPipe",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_IronPaintGreen",
+    "multiply_linear_rgb": [
+     0.96,
+     1.27,
+     1.48
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered_Sun",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_LimestoneWeathered",
+    "multiply_linear_rgb": [
+     1.12,
+     1.09,
+     1.03
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_RiverPebbles",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_RiverPebbles_BC.png",
+    "N": "textures/T_BM_RiverPebbles_N.png",
+    "ORM": "textures/T_BM_RiverPebbles_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RiverStone",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RiverStone_BC.png",
+    "N": "textures/T_BM_RiverStone_N.png",
+    "ORM": "textures/T_BM_RiverStone_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WaterSurface",
+   "kind": "water",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {},
+   "notes": "Water shader, see README. N = DirectX ripple normal (1 m tile), FOAM = linear foam height, 2 m tile, sample at UV0 x 0.5, threshold at 1 - G, EDGE = harbour edge mask for ORRA-0146 (8 m, UV0 / 8). No base colour map.",
+   "shader_maps": {
+    "N": "textures/T_BM_WaterRipple_N.png",
+    "FOAM": "textures/T_BM_WaterFoam_M.png",
+    "EDGE": "textures/T_BM_HarborEdgeMask_M.png"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-1121",
+   "family_id": "F121",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1121_Gorge_Wall16m_Buttress",
+   "asset_name": "Layered coastal sandstone cliff module",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1121_Gorge_Wall16m_Buttress.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1121_Gorge_Wall16m_Buttress.png"
+   },
+   "dimensions_m": [
+    16.0,
+    9.6736,
+    17.9824
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.6736,
+    -3.0
+   ],
+   "bounds_max_m": [
+    16.0,
+    8.0,
+    14.9824
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     16.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       16.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "slope",
+      "pos_m": [
+       8.0,
+       8.0,
+       15.0
+      ],
+      "dir": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the foot line, z = 0 at bank grade; the rock lies towards +y (Unreal: -Y), the river in front of it",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_GrassSoil",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 247778,
+   "vertices": 123553,
+   "geometry_sha256": "9109e4c119ef7569550b32ad6f4e051020dcee9c175bddf10a5be0937c91d8dc",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 18
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1488102884,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Straight crag, 16 m, with two buttresses and two turf ledges. The foot reaches 3 m below bank grade, so the river in front of it may fall up to 2.5 m along the piece. Not climbable; the ledges are out of reach.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1121",
+   "family_id": "F121",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1121_Gorge_Wall16m_Pillar",
+   "asset_name": "Layered coastal sandstone cliff module",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1121_Gorge_Wall16m_Pillar.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1121_Gorge_Wall16m_Pillar.png"
+   },
+   "dimensions_m": [
+    16.0,
+    10.3425,
+    17.9836
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -2.3425,
+    -3.0
+   ],
+   "bounds_max_m": [
+    16.0,
+    8.0,
+    14.9836
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     16.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       16.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "slope",
+      "pos_m": [
+       8.0,
+       8.0,
+       15.0
+      ],
+      "dir": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the foot line, z = 0 at bank grade; the rock lies towards +y (Unreal: -Y), the river in front of it",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_GrassSoil",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 256080,
+   "vertices": 127676,
+   "geometry_sha256": "45cee6949689992c13b61cc6b43ccfd142cb1a863c3f212e966a936b06c530e9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 18
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 890650577,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Straight crag, 16 m: one broad pillar up to the lip and a slanting chimney beside it. Same joints as all other wall pieces.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1121",
+   "family_id": "F121",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1121_Gorge_Wall16m_Cleft",
+   "asset_name": "Layered coastal sandstone cliff module",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1121_Gorge_Wall16m_Cleft.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1121_Gorge_Wall16m_Cleft.png"
+   },
+   "dimensions_m": [
+    16.0,
+    9.5587,
+    17.9824
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.5587,
+    -3.0
+   ],
+   "bounds_max_m": [
+    16.0,
+    8.0,
+    14.9824
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     16.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       16.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "slope",
+      "pos_m": [
+       8.0,
+       8.0,
+       15.0
+      ],
+      "dir": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the foot line, z = 0 at bank grade; the rock lies towards +y (Unreal: -Y), the river in front of it",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_GrassSoil",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 263852,
+   "vertices": 131545,
+   "geometry_sha256": "1e6287cf74663ca59d496c4a0a4e697dbbcc2187405934d431683162ab74dca9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 18
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1105705575,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Straight crag, 16 m, split by a cleft 3 m deep in which boulders have jammed. A place for a trickle of water, a rope or a nest.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1121",
+   "family_id": "F121",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1121_Gorge_WallBend45_Inner",
+   "asset_name": "Layered coastal sandstone cliff module",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1121_Gorge_WallBend45_Inner.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1121_Gorge_WallBend45_Inner.png"
+   },
+   "dimensions_m": [
+    6.7467,
+    8.8437,
+    17.9825
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.5413,
+    -3.0
+   ],
+   "bounds_max_m": [
+    6.7467,
+    8.3024,
+    14.9825
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       6.364,
+       2.636,
+       0.0
+      ],
+      "dir": [
+       0.70711,
+       0.70711,
+       0.0
+      ]
+     },
+     {
+      "name": "slope",
+      "pos_m": [
+       0.383,
+       8.076,
+       15.0
+      ],
+      "dir": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the foot line, z = 0 at bank grade; the rock lies towards +y (Unreal: -Y), the river in front of it",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_GrassSoil",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 107206,
+   "vertices": 53466,
+   "geometry_sha256": "1f7d7ac8b6e761ff258dca45e59efccb5c04fa66ba6ad87585c3dbd50c3db1b0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1250053858,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Spur on the inner bank of the 45 degree river bend; foot line 7.07 m long on a radius of 9 m. The next wall stands at the end point, turned by +45 degrees (Unreal: -45). Behind it the two neighbouring slopes run into each other; let them overlap.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1121",
+   "family_id": "F121",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1121_Gorge_WallBend45_Outer",
+   "asset_name": "Layered coastal sandstone cliff module",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1121_Gorge_WallBend45_Outer.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1121_Gorge_WallBend45_Outer.png"
+   },
+   "dimensions_m": [
+    19.0918,
+    13.9478,
+    17.9824
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -5.9478,
+    -3.0
+   ],
+   "bounds_max_m": [
+    19.0918,
+    7.9999,
+    14.9824
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       13.435,
+       -5.565,
+       0.0
+      ],
+      "dir": [
+       0.70711,
+       -0.70711,
+       0.0
+      ]
+     },
+     {
+      "name": "slope",
+      "pos_m": [
+       10.332,
+       5.945,
+       15.0
+      ],
+      "dir": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the foot line, z = 0 at bank grade; the rock lies towards +y (Unreal: -Y), the river in front of it",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_GrassSoil",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 234844,
+   "vertices": 117072,
+   "geometry_sha256": "879605137371a7b488515458993e02dc1a8099b9a0ea503ea13003fb99c26021",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 18
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1399541114,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hollow crag on the outer bank of the 45 degree river bend; foot line 14.9 m long on a radius of 19 m. The next wall stands at the end point, turned by -45 degrees (Unreal: +45).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1121",
+   "family_id": "F121",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1121_Gorge_WallEnd_Right",
+   "asset_name": "Layered coastal sandstone cliff module",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1121_Gorge_WallEnd_Right.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1121_Gorge_WallEnd_Right.png"
+   },
+   "dimensions_m": [
+    12.4243,
+    9.0041,
+    17.982
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -1.0041,
+    -3.0
+   ],
+   "bounds_max_m": [
+    12.4243,
+    8.0,
+    14.982
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the foot line, z = 0 at bank grade; the rock lies towards +y (Unreal: -Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_GrassSoil",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 163472,
+   "vertices": 81596,
+   "geometry_sha256": "d5417a170b693240a37d5a22db9ed422c0101fc4afc8fc505f609c999bb72634",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 145371902,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closes a row of walls on its right side as seen from the river: the face swings back and the lip comes down over 12 m. Terrain has to close the open hillside behind it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1121",
+   "family_id": "F121",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1121_Gorge_WallEnd_Left",
+   "asset_name": "Layered coastal sandstone cliff module",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1121_Gorge_WallEnd_Left.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1121_Gorge_WallEnd_Left.png"
+   },
+   "dimensions_m": [
+    12.6767,
+    8.7652,
+    17.982
+   ],
+   "bounds_min_m": [
+    -12.6767,
+    -0.7652,
+    -3.0
+   ],
+   "bounds_max_m": [
+    0.0,
+    8.0,
+    14.982
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "end",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "end of the foot line, z = 0 at bank grade; the rock lies towards +y (Unreal: -Y)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_GrassSoil",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 159596,
+   "vertices": 79594,
+   "geometry_sha256": "1258352705aa53202e790a815206d23485387ce35c8a44a12cff39724a8180f2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2091063257,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closes a row of walls on its left side as seen from the river: the face swings back and the lip comes down over 12 m. Terrain has to close the open hillside behind it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1141",
+   "family_id": "F141",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1141_Gorge_Rapids8m_Run",
+   "asset_name": "Shallow stream bed mesh",
+   "category": "Water, shore and wet ground",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1141_Gorge_Rapids8m_Run.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1141_Gorge_Rapids8m_Run_Water.png"
+   },
+   "dimensions_m": [
+    8.0,
+    10.3097,
+    1.912
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -5.1077,
+    -1.6215
+   ],
+   "bounds_max_m": [
+    8.0,
+    5.202,
+    0.2905
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     8,
+     0,
+     -0.45
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       8.0,
+       0.0,
+       -0.45
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.3
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "upstream end on the channel centre line, z = 0 at bank grade; flow is +X",
+   "material_slots": [
+    "M_BM_RiverPebbles",
+    "M_BM_EarthPacked",
+    "M_BM_GrassSoil",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RiverStone",
+    "M_BM_BasaltSett",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 77165,
+   "vertices": 43334,
+   "geometry_sha256": "b6406e25f5e3c691e8fde109c236277236fbd020923b9a88282e0e2182aec2a7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 61
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 155536902,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "White-water section of the 10 m river family, 8 m long: the river falls 0.45 m in three short steps between broken limestone blocks. Ends are the family section; the next piece stands at (8, 0, -0.45).",
+   "water_level_m": -0.3,
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1141",
+   "family_id": "F141",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1141_Gorge_Rapids8m_Run_Water",
+   "asset_name": "Shallow stream bed mesh",
+   "category": "Water, shore and wet ground",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1141_Gorge_Rapids8m_Run_Water.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1141_Gorge_Rapids8m_Run_Water.png"
+   },
+   "dimensions_m": [
+    8.0,
+    8.375,
+    0.6044
+   ],
+   "bounds_min_m": [
+    0.0,
+    -4.1875,
+    -0.8348
+   ],
+   "bounds_max_m": [
+    8.0,
+    4.1875,
+    -0.2304
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     8,
+     0,
+     -0.45
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       8.0,
+       0.0,
+       -0.45
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.3
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-1141_Gorge_Rapids8m_Run",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 33112,
+   "vertices": 16892,
+   "geometry_sha256": "34f596e106d7b98e5c9acffb757a3141dfb4f3d58b0582cf0e8bc1c78d38f4c9",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 575357431,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Falling water sheet with foam in the vertex colour (G) at the steps and round the blocks. Meets the river family at z = -0.30 and z = -0.75.",
+   "water_level_m": -0.3,
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.230 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1141",
+   "family_id": "F141",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1141_Gorge_Rapids8m_BlockBar",
+   "asset_name": "Shallow stream bed mesh",
+   "category": "Water, shore and wet ground",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1141_Gorge_Rapids8m_BlockBar.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1141_Gorge_Rapids8m_BlockBar_Water.png"
+   },
+   "dimensions_m": [
+    8.0,
+    10.1929,
+    2.7156
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -5.1083,
+    -1.9404
+   ],
+   "bounds_max_m": [
+    8.0,
+    5.0846,
+    0.7751
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     8,
+     0,
+     -0.75
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       8.0,
+       0.0,
+       -0.75
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.3
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "upstream end on the channel centre line, z = 0 at bank grade; flow is +X",
+   "material_slots": [
+    "M_BM_RiverPebbles",
+    "M_BM_EarthPacked",
+    "M_BM_GrassSoil",
+    "M_BM_LimestoneWeathered",
+    "M_BM_RiverStone",
+    "M_BM_BasaltSett",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 78227,
+   "vertices": 44010,
+   "geometry_sha256": "79e1c32311d20041cff5ec0f3827f334de5a788fc346ca0b3a32cadd3dca2a8f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 61
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1407028357,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "White-water section of the 10 m river family, 8 m long: a bar of jammed blocks across the river, below it a pool; the river falls 0.75 m. The next piece stands at (8, 0, -0.75). Blocks stand 0.3 to 0.8 m out of the water; not a planned crossing.",
+   "water_level_m": -0.3,
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1141",
+   "family_id": "F141",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1141_Gorge_Rapids8m_BlockBar_Water",
+   "asset_name": "Shallow stream bed mesh",
+   "category": "Water, shore and wet ground",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1141_Gorge_Rapids8m_BlockBar_Water.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1141_Gorge_Rapids8m_BlockBar_Water.png"
+   },
+   "dimensions_m": [
+    8.0,
+    8.5625,
+    0.9661
+   ],
+   "bounds_min_m": [
+    0.0,
+    -4.125,
+    -1.1831
+   ],
+   "bounds_max_m": [
+    8.0,
+    4.4375,
+    -0.217
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     8,
+     0,
+     -0.75
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       8.0,
+       0.0,
+       -0.75
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "water_level",
+      "pos_m": [
+       0,
+       0,
+       -0.3
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-1141_Gorge_Rapids8m_BlockBar",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 32670,
+   "vertices": 16728,
+   "geometry_sha256": "21a1fc8bf27e9c6a7cedab57ae004dbaa2d94ce0a1ec05727ca35274154bb400",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 811990551,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water over the bar of blocks and the pool below it. Meets the river family at z = -0.30 and z = -1.05. Spray belongs into Niagara at x = 3.5.",
+   "water_level_m": -0.3,
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.217 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1130",
+   "family_id": "F130",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1130_Gorge_Hillside16m_Meadow",
+   "asset_name": "Stepped hillside terrace",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1130_Gorge_Hillside16m_Meadow.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1130_Gorge_Hillside16m_Meadow.png"
+   },
+   "dimensions_m": [
+    16.0,
+    24.2,
+    10.3716
+   ],
+   "bounds_min_m": [
+    -0.0,
+    7.8,
+    12.2
+   ],
+   "bounds_max_m": [
+    16.0,
+    32.0,
+    22.5716
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     16.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "end",
+      "pos_m": [
+       16.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "path end",
+      "pos_m": [
+       16.0,
+       25.6,
+       17.56
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "pipe end",
+      "pos_m": [
+       16.0,
+       22.35,
+       17.1
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "path start",
+      "pos_m": [
+       0.0,
+       25.6,
+       17.56
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "pipe start",
+      "pos_m": [
+       0.0,
+       22.35,
+       17.1
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "the same as the wall in front of it: start of the foot line of the crag, z = 0 at bank grade of the river; the hillside lies at y = 8 to 32",
+   "material_slots": [
+    "M_BM_GrassSoil",
+    "M_BM_GrassSoil_Dry",
+    "M_BM_GravelCompacted",
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_EarthPacked",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 200090,
+   "vertices": 123602,
+   "geometry_sha256": "4a8329aa44e8cf2e75112ac4f1939083261dee58264b648419ba9528f9f590a0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 28
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1561662394,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hillside behind a straight crag, 16 m: rocky meadow, ledge for the town main, path 3.2 m wide, back slope. The path is level and can be walked from end to end.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 12.200 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1130",
+   "family_id": "F130",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1130_Gorge_Hillside16m_Outcrops",
+   "asset_name": "Stepped hillside terrace",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1130_Gorge_Hillside16m_Outcrops.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1130_Gorge_Hillside16m_Outcrops.png"
+   },
+   "dimensions_m": [
+    16.0,
+    24.2,
+    11.2814
+   ],
+   "bounds_min_m": [
+    -0.0,
+    7.8,
+    12.2
+   ],
+   "bounds_max_m": [
+    16.0,
+    32.0,
+    23.4814
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     16.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "end",
+      "pos_m": [
+       16.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "path end",
+      "pos_m": [
+       16.0,
+       25.6,
+       17.56
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "pipe end",
+      "pos_m": [
+       16.0,
+       22.35,
+       17.1
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "path start",
+      "pos_m": [
+       0.0,
+       25.6,
+       17.56
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "pipe start",
+      "pos_m": [
+       0.0,
+       22.35,
+       17.1
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "the same as the wall in front of it: start of the foot line of the crag, z = 0 at bank grade of the river; the hillside lies at y = 8 to 32",
+   "material_slots": [
+    "M_BM_GrassSoil",
+    "M_BM_GrassSoil_Dry",
+    "M_BM_GravelCompacted",
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_EarthPacked",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 201188,
+   "vertices": 124421,
+   "geometry_sha256": "2689118e9562882324d6f4416bd502f592cc3ae8da4d476a47eb8ef06c642bd3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 28
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1241004151,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Second straight hillside, 16 m, with other rocks and outcrops; the same joints as all hillside pieces.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 12.200 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1130",
+   "family_id": "F130",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1130_Gorge_HillsideBend45_Outer",
+   "asset_name": "Stepped hillside terrace",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1130_Gorge_HillsideBend45_Outer.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1130_Gorge_HillsideBend45_Outer.png"
+   },
+   "dimensions_m": [
+    36.0624,
+    32.0536,
+    11.0094
+   ],
+   "bounds_min_m": [
+    -0.0,
+    -0.0537,
+    12.2
+   ],
+   "bounds_max_m": [
+    36.0624,
+    31.9999,
+    23.2094
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "end",
+      "pos_m": [
+       13.435,
+       -5.565,
+       0.0
+      ],
+      "dir": [
+       0.7071068,
+       -0.7071068,
+       0.0
+      ]
+     },
+     {
+      "name": "path end",
+      "pos_m": [
+       31.537,
+       12.537,
+       17.56
+      ],
+      "dir": [
+       0.7071068,
+       -0.7071068,
+       0.0
+      ]
+     },
+     {
+      "name": "pipe end",
+      "pos_m": [
+       29.239,
+       10.239,
+       17.1
+      ],
+      "dir": [
+       0.7071068,
+       -0.7071068,
+       0.0
+      ]
+     },
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "path start",
+      "pos_m": [
+       0.0,
+       25.6,
+       17.56
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "pipe start",
+      "pos_m": [
+       0.0,
+       22.35,
+       17.1
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "the same as the wall in front of it: start of the foot line of the crag, z = 0 at bank grade of the river; the hillside lies at y = 8 to 32",
+   "material_slots": [
+    "M_BM_GrassSoil",
+    "M_BM_GrassSoil_Dry",
+    "M_BM_GravelCompacted",
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_EarthPacked",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 271097,
+   "vertices": 159195,
+   "geometry_sha256": "20b09500c3fe10033769adeb7f7023c1f8b1648f38f505a0703bae96c5956dfa",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 42
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 761157823,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hillside behind the hollow crag on the outer bank of the 45 degree bend: ledge and path follow the curve (path radius 44.6 m).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 12.200 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1130",
+   "family_id": "F130",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1130_Gorge_HillsideSpur_Right",
+   "asset_name": "Stepped hillside terrace",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1130_Gorge_HillsideSpur_Right.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1130_Gorge_HillsideSpur_Right.png"
+   },
+   "dimensions_m": [
+    16.4971,
+    24.2,
+    10.9969
+   ],
+   "bounds_min_m": [
+    -0.4971,
+    7.8,
+    12.2
+   ],
+   "bounds_max_m": [
+    16.0,
+    32.0,
+    23.1969
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "end",
+      "pos_m": [
+       16.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "path end",
+      "pos_m": [
+       16.0,
+       25.6,
+       17.56
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "pipe end",
+      "pos_m": [
+       16.0,
+       22.35,
+       17.1
+      ],
+      "dir": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "path cut",
+      "pos_m": [
+       6.876,
+       25.6,
+       17.56
+      ],
+      "dir": [
+       -0.92388,
+       0.38268,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "the same as the wall in front of it: start of the foot line of the crag, z = 0 at bank grade of the river; the hillside lies at y = 8 to 32",
+   "material_slots": [
+    "M_BM_GrassSoil",
+    "M_BM_GrassSoil_Dry",
+    "M_BM_GravelCompacted",
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_EarthPacked",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 167500,
+   "vertices": 107494,
+   "geometry_sha256": "b4a3d6abc0f42bd044eb25c2ddc0006f7285ed70251c942cfd4c9aef8d74c49a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 23
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1746819445,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hillside behind the first straight crag after the spur on the inner bank. Its start is cut along the bisector of the bend, so it meets its counterpart; the path makes a bend of 45 degrees there.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 12.200 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1130",
+   "family_id": "F130",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1130_Gorge_HillsideSpur_Left",
+   "asset_name": "Stepped hillside terrace",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1130_Gorge_HillsideSpur_Left.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1130_Gorge_HillsideSpur_Left.png"
+   },
+   "dimensions_m": [
+    16.4971,
+    24.2,
+    10.1871
+   ],
+   "bounds_min_m": [
+    -16.0,
+    7.8,
+    12.2
+   ],
+   "bounds_max_m": [
+    0.4971,
+    32.0,
+    22.3871
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "end",
+      "pos_m": [
+       -16.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "path end",
+      "pos_m": [
+       -16.0,
+       25.6,
+       17.56
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "pipe end",
+      "pos_m": [
+       -16.0,
+       22.35,
+       17.1
+      ],
+      "dir": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "path cut",
+      "pos_m": [
+       -6.876,
+       25.6,
+       17.56
+      ],
+      "dir": [
+       0.92388,
+       0.38268,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "the same as the wall in front of it: start of the foot line of the crag, z = 0 at bank grade of the river; the hillside lies at y = 8 to 32",
+   "material_slots": [
+    "M_BM_GrassSoil",
+    "M_BM_GrassSoil_Dry",
+    "M_BM_GravelCompacted",
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_EarthPacked",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 164281,
+   "vertices": 106230,
+   "geometry_sha256": "e15af4b4d820834e291864dab460abd288b91fb3fbc8df32199595666a600ae4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 23
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 488735443,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hillside behind the last straight crag before the spur on the inner bank: counterpart of the other cut piece. Origin = END of that wall; the hillside runs towards -x.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 12.200 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1123",
+   "family_id": "F123",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1123_Gorge_FallenBlock_Single",
+   "asset_name": "Wind-rounded limestone boulder",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1123_Gorge_FallenBlock_Single.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1123_Gorge_FallenBlock_Single.png"
+   },
+   "dimensions_m": [
+    4.8268,
+    3.9953,
+    3.2731
+   ],
+   "bounds_min_m": [
+    -2.289,
+    -2.0184,
+    -0.8183
+   ],
+   "bounds_max_m": [
+    2.5378,
+    1.9769,
+    2.4548
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the piece at ground level; sunk by about a quarter, so it also fits uneven ground",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_GrassSoil"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 35576,
+   "vertices": 17842,
+   "geometry_sha256": "372621bf5dadc337f50542931cc4701f0a82a3dc8a28b6f98902fcdccb0e8b99",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1985687584,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Single block the size of a cart that broke out of the crag. Good cover; 2 m high, not climbable without help.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1123",
+   "family_id": "F123",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1123_Gorge_FallenBlock_Split",
+   "asset_name": "Wind-rounded limestone boulder",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1123_Gorge_FallenBlock_Split.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1123_Gorge_FallenBlock_Split.png"
+   },
+   "dimensions_m": [
+    5.0013,
+    4.9528,
+    3.1856
+   ],
+   "bounds_min_m": [
+    -2.5203,
+    -2.9097,
+    -0.7964
+   ],
+   "bounds_max_m": [
+    2.481,
+    2.0432,
+    2.3892
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the piece at ground level; sunk by about a quarter, so it also fits uneven ground",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_GrassSoil"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 61176,
+   "vertices": 30654,
+   "geometry_sha256": "da332ec6568980d3ea197eea9ee567f036b18a9074dc42fd684c6b4e3311ec2a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1309045301,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Block that split in two when it landed; the gap is too narrow for the player.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1123",
+   "family_id": "F123",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1123_Gorge_FallenBlocks_Heap",
+   "asset_name": "Wind-rounded limestone boulder",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1123_Gorge_FallenBlocks_Heap.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1123_Gorge_FallenBlocks_Heap.png"
+   },
+   "dimensions_m": [
+    7.7043,
+    6.3378,
+    3.8518
+   ],
+   "bounds_min_m": [
+    -4.0213,
+    -3.1719,
+    -0.5888
+   ],
+   "bounds_max_m": [
+    3.683,
+    3.166,
+    3.2631
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the piece at ground level; sunk by about a quarter, so it also fits uneven ground",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_GrassSoil"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 99882,
+   "vertices": 50040,
+   "geometry_sha256": "9141d8e0f51d3aa71c7a54bc62635023e2f48d415f83a7c24d4c079cfa02a29d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 241369001,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Heap of six blocks at the foot of a crag, 8 x 6 m. Put it with its back against a wall or beside the rapids, half in the water.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1125",
+   "family_id": "F125",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1125_Gorge_ScreeFan9m",
+   "asset_name": "Large talus slope scatter kit",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1125_Gorge_ScreeFan9m.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1125_Gorge_ScreeFan9m.png"
+   },
+   "dimensions_m": [
+    10.3108,
+    5.8062,
+    3.9113
+   ],
+   "bounds_min_m": [
+    -5.1552,
+    -3.6,
+    -0.3
+   ],
+   "bounds_max_m": [
+    5.1556,
+    2.2062,
+    3.6113
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the fan on the foot line of the crag, z = 0 at grade; the fan spreads towards -y (Unreal: +Y), its back lies inside the wall",
+   "material_slots": [
+    "M_BM_GravelCompacted",
+    "M_BM_EarthPacked",
+    "M_BM_GrassSoil",
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 171713,
+   "vertices": 88217,
+   "geometry_sha256": "fd9401dabaf640af3cdc385e8db8a7fde444b5e0f69a96f4045642a34430bb84",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 526729618,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Broken stone below a cleft, 9 m wide and 3.6 m high. Stands with its origin on the foot line of a wall piece; 38 degrees steep.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 14 of 171713 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1117",
+   "family_id": "F117",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1117_Gorge_BridgeLanding",
+   "asset_name": "Suspended footbridge deck",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1117_Gorge_BridgeLanding.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1117_Gorge_BridgeLanding.png"
+   },
+   "dimensions_m": [
+    3.4093,
+    2.6212,
+    1.6203
+   ],
+   "bounds_min_m": [
+    -1.9993,
+    21.3998,
+    15.9454
+   ],
+   "bounds_max_m": [
+    1.4099,
+    24.0209,
+    17.5658
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tower",
+      "pos_m": [
+       0,
+       21.4,
+       17.56
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "path",
+      "pos_m": [
+       0,
+       24.0,
+       17.56
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "the same as the hillside piece it stands in: on the foot line of the crag; x = 0 is the middle of the bridge",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 86580,
+   "vertices": 43430,
+   "geometry_sha256": "349594afc0358d6a69a246f97f78e982a5e7e1c3d954c99b73738cdbc47f4d92",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 172997974,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fills the pipe ledge between the land side of PipeBridge_Long_Tower (Batch_073) and the path, 3.3 m wide. The main leaves the tower on the +x side, where the block is narrower.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 21.400 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1117",
+   "family_id": "F117",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1117_Gorge_BridgeLanding_FarBank",
+   "asset_name": "Suspended footbridge deck",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1117_Gorge_BridgeLanding_FarBank.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1117_Gorge_BridgeLanding_FarBank.png"
+   },
+   "dimensions_m": [
+    3.4099,
+    2.6234,
+    1.6193
+   ],
+   "bounds_min_m": [
+    -1.4099,
+    21.3983,
+    15.9457
+   ],
+   "bounds_max_m": [
+    2.0001,
+    24.0217,
+    17.565
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tower",
+      "pos_m": [
+       0,
+       21.4,
+       17.56
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "path",
+      "pos_m": [
+       0,
+       24.0,
+       17.56
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "the same as the hillside piece it stands in: on the foot line of the crag; x = 0 is the middle of the bridge",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 85644,
+   "vertices": 42956,
+   "geometry_sha256": "7fa38f45696eade85820249dcb13fd96767cf16ef0e75b2779f3c65774f42888",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 822520433,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fills the pipe ledge between the land side of PipeBridge_Long_TowerFarBank (Batch_073) and the path, 3.3 m wide. The main leaves the tower on the -x side, where the block is narrower.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 21.398 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1247",
+   "family_id": "F247",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1247_Gorge_MainPipe_Straight8m",
+   "asset_name": "Water pipe straight section",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1247_Gorge_MainPipe_Straight8m.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1247_Gorge_MainPipe_Straight8m.png"
+   },
+   "dimensions_m": [
+    8.0,
+    1.04,
+    1.04
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.52,
+    -0.52
+   ],
+   "bounds_max_m": [
+    8.0,
+    0.52,
+    0.52
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     8,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       8,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the start flange face; the main runs along +X; axis 0.90 m above the ledge",
+   "material_slots": [
+    "M_BM_IronPaintGreen_MainPipe",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 19016,
+   "vertices": 10176,
+   "geometry_sha256": "dc79c6708de38b5ce25b49cc6a9cbf5fe2b2f679d396720fee98963c8d721126",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 80226005,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Long length of the town main for open ground, with riveted seams and a sleeve joint in the middle. Same flanges as MainPipe_Straight3m. Two of them cover a hillside piece of 16 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1247",
+   "family_id": "F247",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1247_Gorge_MainPipe_IronStand",
+   "asset_name": "Water pipe straight section",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1247_Gorge_MainPipe_IronStand.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1247_Gorge_MainPipe_IronStand.png"
+   },
+   "dimensions_m": [
+    0.4606,
+    1.7788,
+    1.6637
+   ],
+   "bounds_min_m": [
+    -0.2298,
+    -0.8894,
+    -1.2438
+   ],
+   "bounds_max_m": [
+    0.2307,
+    0.8893,
+    0.4199
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pipe",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "ground",
+      "pos_m": [
+       0,
+       0,
+       -0.9
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "on the axis of the main, which runs along X; the ledge lies at z = -0.90",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron",
+    "M_BM_LimestoneWeathered_Sun"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 7928,
+   "vertices": 4036,
+   "geometry_sha256": "8fe89fcc1f11fc45dcfe7785d7e1e4f9689408aaa113651b7fbd58bc8c48ca0d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 97481014,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Iron stand that grips the main. The stone feet reach 0.34 m below the ledge, so it also stands on uneven ground. One every 2.7 m, not on a seam or flange: at 0.7, 3.0, 4.75 and 7.3 m of an 8 m length.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1248",
+   "family_id": "F248",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1248_Gorge_MainPipe_Curve11_R41",
+   "asset_name": "Water pipe elbow section",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1248_Gorge_MainPipe_Curve11_R41.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1248_Gorge_MainPipe_Curve11_R41.png"
+   },
+   "dimensions_m": [
+    8.1675,
+    1.8236,
+    1.04
+   ],
+   "bounds_min_m": [
+    0.0,
+    -1.3036,
+    -0.52
+   ],
+   "bounds_max_m": [
+    8.1675,
+    0.52,
+    0.52
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       8.067,
+       -0.7945,
+       0.0
+      ],
+      "dir": [
+       0.98079,
+       -0.19509,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the start flange face, travel along +X; axis 0.90 m above the ledge",
+   "material_slots": [
+    "M_BM_IronPaintGreen_MainPipe",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 8080,
+   "vertices": 4381,
+   "geometry_sha256": "dd167e9dc97afb0c7d3c92185b4c48a54b6b0d41a6749c42a9cd964062e23000",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 980623686,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Length of the main that follows the hollow bank: 11.25 degrees to the right on a radius of 41.35 m, 8.12 m long. Four of them cover Gorge_HillsideBend45_Outer. Turned over (roll 180) it curves to the left.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1248",
+   "family_id": "F248",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1248_Gorge_MainPipe_Bend45",
+   "asset_name": "Water pipe elbow section",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1248_Gorge_MainPipe_Bend45.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1248_Gorge_MainPipe_Bend45.png"
+   },
+   "dimensions_m": [
+    4.5811,
+    2.6309,
+    1.04
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.52,
+    -0.52
+   ],
+   "bounds_max_m": [
+    4.5811,
+    2.1109,
+    0.52
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.217,
+       1.7467,
+       0.0
+      ],
+      "dir": [
+       0.70711,
+       0.70711,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the start flange face, travel along +X; axis 0.90 m above the ledge",
+   "material_slots": [
+    "M_BM_IronPaintGreen_MainPipe",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 13232,
+   "vertices": 7101,
+   "geometry_sha256": "259094e1f8dd23609ea65032dcf7908bf482bfdd84c541df1b2975d56553e5b5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 900081367,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bend of 45 degrees round the spur on the inner bank, radius 5.98 m, built of short rings. With one 8 m length on each side it covers the two cut hillside pieces exactly. Give it a Gorge_MainPipe_ThrustBlock.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1248",
+   "family_id": "F248",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1248_Gorge_MainPipe_ThrustBlock",
+   "asset_name": "Water pipe elbow section",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1248_Gorge_MainPipe_ThrustBlock.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1248_Gorge_MainPipe_ThrustBlock.png"
+   },
+   "dimensions_m": [
+    2.2538,
+    1.8029,
+    1.7265
+   ],
+   "bounds_min_m": [
+    -1.1262,
+    -1.1782,
+    -1.3049
+   ],
+   "bounds_max_m": [
+    1.1276,
+    0.6247,
+    0.4216
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pipe",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "ground",
+      "pos_m": [
+       0,
+       0,
+       -0.9
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "on the axis of the main at the middle of the bend, tangent along X; the bend turns to the left (+Y), the block stands outside; the ledge lies at z = -0.90",
+   "material_slots": [
+    "M_BM_LimestoneWeathered_Sun",
+    "M_BM_JointGrit",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 38312,
+   "vertices": 19218,
+   "geometry_sha256": "eed6c4305450eefdd8e5ec23d6fd467eeb6284f0c4838c6751a8cc3abd1319b4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 887162740,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Thrust block of masonry with two iron straps for the middle of Gorge_MainPipe_Bend45. It has the same curve as the bend.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1249",
+   "family_id": "F249",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1249_Gorge_MainPipe_AirValve",
+   "asset_name": "Decorative shutoff valve housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1249_Gorge_MainPipe_AirValve.fbx",
+    "blend": "source/Batch_078.blend",
+    "preview": "previews/ORRA-1249_Gorge_MainPipe_AirValve.png"
+   },
+   "dimensions_m": [
+    0.4404,
+    0.9705,
+    1.57
+   ],
+   "bounds_min_m": [
+    -0.2203,
+    -0.4852,
+    -0.74
+   ],
+   "bounds_max_m": [
+    0.2201,
+    0.4853,
+    0.83
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pipe",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the axis of the main, which runs along X; the ledge lies at z = -0.90",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_CopperPipe"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 8136,
+   "vertices": 4254,
+   "geometry_sha256": "af63f7ddb47beef70798f2d8be1fd199b36333a2a719064e3d2fe2a959cbc651",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1174340843,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Air valve on a clamp, with four copper tubes looped over the main like those on the long bridge. One at every high point; it covers 0.42 m of plain barrel, away from seams, flanges and stands.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ],
+ "water_vertex_color": {
+  "name": "Col",
+  "applies_to": [
+   "M_BM_WaterSurface",
+   "M_BM_WaterfallSheet",
+   "M_BM_PuddleFilm"
+  ],
+  "R": "depth, 0 = shoreline, 1 = about 0.45 m or more",
+  "G": "foam / edge mask",
+  "B": "flow speed 0..1",
+  "A": "unused (0.5)"
+ }
+}
