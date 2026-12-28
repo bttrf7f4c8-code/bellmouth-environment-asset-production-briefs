@@ -62,7 +62,7 @@ For an upright run turn the pieces by 90 degrees about Y. `validation/scenes/kit
 | ORRA-1406_Trawler14m_HatchCover | companion | 1 x 1.19 x 0.17 | one-off | 9,112 | 1 | middle of the hatch, on top of the coaming |
 | ORRA-1406_Trawler14m_GateBoards | companion | 0.71 x 0.12 x 0.57 | one-off | 3,280 | 1 | middle of the gate in the bulwark, on the deck |
 | ORRA-1406_Trawler14m_TrawlBoard | companion | 1.49 x 0.42 x 1.77 | one-off | 13,848 | 1 | hook from which it hangs (z = 0); the board is 0.95 to 1.77 m below it |
-| ORRA-0091_TrawlNet_HeapWithFloats | companion | 2.22 x 1.89 x 0.5 | one-off | 93,298 | 1 | middle of the heap on the ground or deck |
+| ORRA-0091_TrawlNet_HeapWithFloats | companion | 2.22 x 1.89 x 0.54 | one-off | 113,814 | 1 | middle of the heap on the ground or deck |
 | ORRA-1406_Searchlight_Swivel | companion | 0.16 x 0.37 x 0.35 | one-off | 1,548 | 2 | middle of the foot on the roof or rail; the lamp turns about this axis |
 | ORRA-1406_Searchlight_Head | companion | 0.33 x 0.43 x 0.38 | one-off | 3,756 | 1 | tilting axis of the lamp; the light shines towards +X |
 | ORRA-0862_FishCreel_LiddedHip | companion | 0.59 x 0.41 x 0.33 | one-off | 50,044 | 1 | middle of the bottom on the ground |
@@ -103,7 +103,7 @@ For an upright run turn the pieces by 90 degrees about Y. `validation/scenes/kit
 * **ORRA-1406_Trawler14m_HatchCover**: Loose part of ORRA-1406_Trawler14m_GreenHull; cover of the fish hold, 1.00 x 1.18 m, six boards with iron straps and two lifting rings. Lies on 'hatch cover'; without it one looks into the boarded hold.
 * **ORRA-1406_Trawler14m_GateBoards**: Loose part of ORRA-1406_Trawler14m_GreenHull; boards that shut the gate in the bulwark at sea: three planks on two iron straps, two rope handles, 0.71 m wide. Place at 'gate port' or 'gate starboard' (turn it by 180 degrees there).
 * **ORRA-1406_Trawler14m_TrawlBoard**: Loose part of ORRA-1406_Trawler14m_GreenHull; trawl board (otter board) that spreads the mouth of the net, 1.45 x 0.78 m, oiled planks bound with iron, worn steel shoe, two brackets with towing eyes, hangs on two chains. One at each 'trawl board' point of the gallows, brackets outboard; turned by about 16 degrees it lies along the hull (Blender: yaw -16 at starboard, 196 at port; Unreal: +16 and 164).
-* **ORRA-0091_TrawlNet_HeapWithFloats**: Trawl net thrown down in a heap, about 2.1 x 1.5 m and 0.4 m high: four layers of real netting with 10 cm meshes, head line with ten cork floats, two netted buoys, a coil of rope. For the deck of the trawler ('net on deck'), a quay or a yard. The net does not move.
+* **ORRA-0091_TrawlNet_HeapWithFloats**: Trawl net thrown down in a heap, about 2.1 x 1.5 m and 0.4 m high: four layers of real netting with 10 cm meshes, head line with ten cork floats, two canvas floats in knotted nets, a coil of rope. For the deck of the trawler ('net on deck'), a quay or a yard. The net does not move.
 * **ORRA-1406_Searchlight_Swivel**: Swivel foot of the boat searchlight: brass flange with four screws, clamp, fork 0.36 m wide. Turns about Z; the lamp ORRA-1406_Searchlight_Head hangs on 'lamp axis'. Fits the roof of the trawler (point 'searchlight') or any flat surface of 16 cm.
 * **ORRA-1406_Searchlight_Head**: Lamp of the boat searchlight, 33 cm across, brass housing with a hollow reflector, domed glass, bulb in the glow slot. Put it on 'lamp axis' of ORRA-1406_Searchlight_Swivel; tilt it about local Y, turn it together with the fork.
 * **ORRA-0862_FishCreel_LiddedHip**: Angler's creel carried on the hip: flat back, woven belly, hinged wicker lid with a slot for the fish, leather strap with brass buckle, canvas shoulder band lying in front. 0.42 x 0.26 m, 0.33 m high. Single piece; the stacked market creels are ORRA-0862_Creels_Stacked.
@@ -174,7 +174,6 @@ Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
 | M_BM_SailTanned | 1.0 | 1024 px |  |
 | M_BM_SteelWorn | 0.25 | 512 px |  |
 | M_BM_StovePolish | 1.0 | 1024 px |  |
-| M_BM_Terracotta | 0.5 | 1024 px |  |
 | M_BM_TimberVarnished | 1.0 | 1024 px |  |
 | M_BM_TimberWeathered | 2.0 | 2048 px |  |
 | M_BM_TimberWeathered_Replaced | 2.0 | 2048 px | 1.62 x 1.34 x 0.98, everywhere |
@@ -190,7 +189,7 @@ Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 22 pa
 Warnings:
 
 * ORRA-1406_Trawler14m_GateBoards: texel_density: M_BM_RopeFibre: 2.03x the density its 0.125 m tile implies
-* ORRA-0091_TrawlNet_HeapWithFloats: texel_density: M_BM_RopeFibre: 3.3x the density its 0.125 m tile implies
+* ORRA-0091_TrawlNet_HeapWithFloats: texel_density: M_BM_RopeFibre: 3.31x the density its 0.125 m tile implies
 * ORRA-0862_EelBasket_TwoThroats: texel_density: M_BM_RopeFibre: 3.05x the density its 0.125 m tile implies
 * ORRA-0862_CrabPot_WickerDome: texel_density: M_BM_RopeFibre: 2.81x the density its 0.125 m tile implies
 * ORRA-0909_BoatFender_CorkInNet: texel_density: M_BM_RopeFibre: 2.81x the density its 0.125 m tile implies

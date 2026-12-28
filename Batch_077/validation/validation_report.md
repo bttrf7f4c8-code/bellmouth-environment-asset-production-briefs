@@ -11,7 +11,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1406_Trawler14m_HatchCover | PASS | 9112 | 1 | 1.00 x 1.19 x 0.17 |  |
 | ORRA-1406_Trawler14m_GateBoards | WARN | 3280 | 1 | 0.71 x 0.12 x 0.57 | WARN `texel_density`: M_BM_RopeFibre: 2.03x the density its 0.125 m tile implies |
 | ORRA-1406_Trawler14m_TrawlBoard | PASS | 13848 | 1 | 1.49 x 0.42 x 1.77 |  |
-| ORRA-0091_TrawlNet_HeapWithFloats | WARN | 93298 | 1 | 2.22 x 1.89 x 0.50 | WARN `texel_density`: M_BM_RopeFibre: 3.3x the density its 0.125 m tile implies |
+| ORRA-0091_TrawlNet_HeapWithFloats | WARN | 113814 | 1 | 2.22 x 1.89 x 0.54 | WARN `texel_density`: M_BM_RopeFibre: 3.31x the density its 0.125 m tile implies |
 | ORRA-1406_Searchlight_Swivel | PASS | 1548 | 2 | 0.16 x 0.37 x 0.35 |  |
 | ORRA-1406_Searchlight_Head | PASS | 3756 | 1 | 0.33 x 0.43 x 0.38 |  |
 | ORRA-0862_FishCreel_LiddedHip | PASS | 50044 | 1 | 0.59 x 0.41 x 0.33 |  |
@@ -74,7 +74,6 @@ This covers the files only. Nothing here was tested in Unreal.
 - PASS `textures:M_BM_SailTanned`: BC, N, ORM at 1024 px
 - PASS `textures:M_BM_SteelWorn`: BC, N, ORM at 512 px
 - PASS `textures:M_BM_StovePolish`: BC, N, ORM at 1024 px
-- PASS `textures:M_BM_Terracotta`: BC, N, ORM at 1024 px
 - PASS `textures:M_BM_TimberVarnished`: BC, N, ORM at 1024 px
 - PASS `textures:M_BM_TimberWeathered`: BC, N, ORM at 2048 px
 - PASS `textures:M_BM_TimberWeathered_Replaced`: BC, N, ORM at 2048 px

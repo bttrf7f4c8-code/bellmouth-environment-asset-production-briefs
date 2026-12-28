@@ -242,6 +242,17 @@ def trawl_board(seed):
     for x in (-.52, .42): loop(b, (x, 0, zt + .035), .045, .013, Y, STEELW, s("lp", x), 18, 8); beam(b, (x, 0, zt - .06), (x, 0, zt + .012), .064, .016, STOVE, s("lu", x), up=X, **IK); chain(b, [(x, 0, zt + .070), (0, 0, -.050)], .0085, s("ch", x))
     loop(b, (0, 0, -.034), .030, .011, X, STEELW, s("rg"), 18, 8)
     return res(b, [box_hull(-L / 2 - .02, L / 2, -.05, .05, zt - H - .04, zt)], pivot="hook from which it hangs (z = 0); the board is 0.95 to 1.77 m below it", view=dict(small(-1.1, 55, .82, .30), az=-118, ground=False), close=dict(at=(-.2, 0, -1.25), dist=1.6, az=-125, pitch=10), connections=[("hook", (0, 0, 0), (0, 0, 1))], notes=BP + "trawl board (otter board) that spreads the mouth of the net, 1.45 x 0.78 m, oiled planks bound with iron, worn steel shoe, two brackets with towing eyes, hangs on two chains. One at each 'trawl board' point of the gallows, brackets outboard; turned by about 16 degrees it lies along the hull (Blender: yaw -16 at starboard, 196 at port; Unreal: +16 and 164).")
+def net_ball(b, r, seed, n=9):
+    """Float of tarred canvas over cork, sewn from six gores, in a knotted net of diamond meshes that is gathered at both poles."""
+    g = np.random.default_rng(seed); q = PBuf(); blob(q, (0, 0, 0), (r, r, r * .97), CANVAS, seed, 4, .012, 2.2); weather(q, .30, .55, .01, seed); b.merge(q)
+    R = r + .0022; p = lambda la, lo: A([R * math.cos(la) * math.cos(lo), R * math.cos(la) * math.sin(lo), .97 * R * math.sin(la)]); top = 1.22; m = 4                         # m rows of meshes between the two rings
+    for k in range(6): tube(b, A([p(la, k * np.pi / 3 + .2) * .9925 for la in np.linspace(-1.45, 1.45, 25)]), .0022, ROPE, 4, key_seed(seed, "seam", k))
+    for s in (-1, 1): [tube(b, A([p(la, 2 * np.pi * (k + s * .5 * m * (la / top)) / n) for la in np.linspace(-top, top, 29)]), .0032, ROPE, 5, key_seed(seed, "nt", s, k)) for k in range(n)]
+    for j in range(2 * m + 1):
+        la = top * (j / m - 1)
+        if 0 < j < 2 * m: [blob(b, p(la, 2 * np.pi * (k + .5 * (j % 2 if m % 2 == 0 else (j + 1) % 2)) / n) * 1.006, (.0068, .0068, .0056), ROPE, key_seed(seed, "kn", j, k), 1, .15, spin=False) for k in range(n)]
+    for s in (-1, 1): loop(b, (0, 0, s * .97 * R * math.sin(top)), R * math.cos(top), .0062, Z, ROPE, key_seed(seed, "ring", s), 26, 7)
+    h = .97 * R * math.sin(top); T = np.linspace(0, 1, 25); laid(b, A([(R * .30 * math.cos(math.pi * (1 - t)), .02 * math.sin(6 * t), h + .004 + .11 * math.sin(math.pi * t)) for t in T]), .0075, key_seed(seed, "ear"))
 def net_heap(seed):
     b = PBuf(); g = np.random.default_rng(seed); o = g.uniform(0, 9, 6)
     def ht(x, y, k): r = np.hypot(x / .92, y / .62); return max(0., 1 - r ** 2.4) * (.30 - .05 * k) + (.030 + .012 * k) * math.sin(x * 9 + o[k] + 2 * math.sin(y * 7 + o[k + 1])) * math.sin(y * 11 + o[k + 2]) * max(0., 1 - r ** 4)
@@ -256,9 +267,9 @@ def net_heap(seed):
     f = lambda t: (1.00 * math.cos(t) * (1 + .07 * math.sin(3 * t + 1)), .70 * math.sin(t) * (1 + .08 * math.sin(4 * t)))
     T = np.linspace(-2.9, .9, 90); P = A([(*f(t), .030 + .10 * max(0, math.sin(t * 2.2 + .6)) ** 2) for t in T]); laid(b, P, .017, key_seed(seed, "hl")); m = [int(v) for v in np.linspace(5, 84, 10)]
     for i, j in enumerate(m): d = unit(P[j + 1] - P[j - 1]); cork(b, P[j] + Z * .034, d, .062, .135, key_seed(seed, "fl", i))
-    for i, (x, y) in enumerate(((-.42, .18), (.36, -.20))): z = .045 + ht(x, y, 0) + .10; q = PBuf(); blob(q, (0, 0, 0), (.115,) * 3, CORK if i else TERRA, key_seed(seed, "bl", i), 3, .02); [tube(q, A([(.121 * math.cos(t), .121 * math.sin(t) * math.cos(a_), .121 * math.sin(t) * math.sin(a_)) for t in np.linspace(0, 2 * np.pi, 27)[:-1]]), .0035, ROPE, 5, key_seed(seed, "bn", i, a_), closed=True) for a_ in np.arange(5) * np.pi / 5]; b.merge(q.xform(rot("z", g.uniform(0, 3)), (x, y, z)))
+    for i, (x, y, r) in enumerate(((-.42, .18, .150), (.36, -.20, .125))): z = .035 + ht(x, y, 0) + r * .86; q = PBuf(); net_ball(q, r, key_seed(seed, "bl", i)); b.merge(q.xform(rot("x", (.5, -.7)[i]) @ rot("y", (.9, -.6)[i]), (x, y, z)))
     coil(b, (.86, .62, 0), .19, .016, 4, 2, key_seed(seed, "co"))
-    return res(b, [[(x, y, z) for x, y, z in [(1.0 * math.cos(t), .70 * math.sin(t), 0) for t in np.arange(8) * np.pi / 4] + [(.62 * math.cos(t), .42 * math.sin(t), .34) for t in np.arange(8) * np.pi / 4]]], pivot="middle of the heap on the ground or deck", view=dict(small(.18, 50, .84, .62), az=-120), close=dict(at=(-.35, -.45, .20), dist=1.1, az=-118, pitch=24), notes="Trawl net thrown down in a heap, about 2.1 x 1.5 m and 0.4 m high: four layers of real netting with 10 cm meshes, head line with ten cork floats, two netted buoys, a coil of rope. For the deck of the trawler ('net on deck'), a quay or a yard. The net does not move.")
+    return res(b, [[(x, y, z) for x, y, z in [(1.0 * math.cos(t), .70 * math.sin(t), 0) for t in np.arange(8) * np.pi / 4] + [(.62 * math.cos(t), .42 * math.sin(t), .34) for t in np.arange(8) * np.pi / 4]]], pivot="middle of the heap on the ground or deck", view=dict(small(.18, 50, .84, .62), az=-120), close=dict(at=(-.35, -.45, .20), dist=1.1, az=-118, pitch=24), notes="Trawl net thrown down in a heap, about 2.1 x 1.5 m and 0.4 m high: four layers of real netting with 10 cm meshes, head line with ten cork floats, two canvas floats in knotted nets, a coil of rope. For the deck of the trawler ('net on deck'), a quay or a yard. The net does not move.")
 
 # ---------------------------------------------------------------- searchlight for boats
 HR = .150                                                                                    # radius of the housing
