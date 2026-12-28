@@ -24,12 +24,12 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0109_CurbCutRamp | PASS | 51152 | 7 | 4.00 x 2.17 x 0.31 |  |
 | ORRA-0110_DrainageChannel | PASS | 12552 | 6 | 2.00 x 0.50 x 0.19 |  |
 | ORRA-0111_DrainGrate | WARN | 7680 | 1 | 0.50 x 0.34 x 0.12 | WARN `pivot`: origin is 0.011 m outside the bounds |
-| ORRA-0112_CulvertEntrance | PASS | 165516 | 11 | 5.80 x 4.24 x 2.56 |  |
+| ORRA-0112_CulvertEntrance | PASS | 165720 | 11 | 5.80 x 4.24 x 2.56 |  |
 | ORRA-0113_LowRetainingWall_A | WARN | 16680 | 1 | 2.00 x 0.46 x 1.08 | WARN `seam_x`: 6 of 514 capped seam vertices are more than 1 mm from the opposite edge (worst 110.8 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0113_LowRetainingWall_B | WARN | 16620 | 1 | 2.00 x 0.46 x 1.09 | WARN `seam_x`: 6 of 514 capped seam vertices are more than 1 mm from the opposite edge (worst 110.8 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0114_TerracedWall | PASS | 81362 | 3 | 4.00 x 1.66 x 2.66 |  |
 | ORRA-0115_TimberBoardwalk | WARN | 32988 | 3 | 2.00 x 2.03 x 1.67 | WARN `seam_x`: 18 of 42 capped seam vertices are more than 1 mm from the opposite edge (worst 94.0 mm): ends are closed, so a visible step, not a hole |
-| ORRA-0116_StoneFootbridge | WARN | 232338 | 26 | 6.00 x 2.79 x 3.03 | WARN `loose_geometry`: 6 loose vertices, 0 loose edges |
+| ORRA-0116_StoneFootbridge | WARN | 236340 | 26 | 6.00 x 2.79 x 3.03 | WARN `loose_geometry`: 6 loose vertices, 0 loose edges |
 | ORRA-0117_RopeDeck_Bay2m | WARN | 19808 | 6 | 2.00 x 1.42 x 1.14 | WARN `texel_density`: M_BM_RopeFibre: 2.03x the density its 0.125 m tile implies |
 | ORRA-0117_RopeDeck_Span8m | PASS | 93090 | 30 | 10.81 x 2.13 x 2.12 |  |
 | ORRA-0118_CoveredBridgePortal | PASS | 126570 | 10 | 2.49 x 4.79 x 5.37 |  |

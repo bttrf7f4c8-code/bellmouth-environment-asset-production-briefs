@@ -111,8 +111,8 @@ FW = dict(W=2.06, D=.58, H=2.10, xh=1.005, z0=.150, w=.640, h=1.830)
 @lean(.5)
 def family_wardrobe(seed):
     b = PBuf(); W, D, H = FW["W"], FW["D"], FW["H"]; hx, hy = W / 2, D / 2; s = lambda *k: key_seed(seed, *k); yf = -hy; xm = .345; z0, z1 = .15, H - .10
-    for x in (-hx + .012, hx - .012): boards(b, (x, yf + .004, .02), (x, hy, .02), Z, H - .10, s("s", x), OILED, (.13, .19), .024)
-    for x in (-xm, xm): boards(b, (x, yf + .004, z0), (x, hy - .012, z0), Z, z1 - z0, s("m", x), OILED, (.14, .20), .022)
+    for x in (-hx + .012, hx - .012): boards(b, (x, yf + .0005, .02), (x, hy, .02), Z, H - .10, s("s", x), OILED, (.13, .19), .024)
+    for x in (-xm, xm): boards(b, (x, yf + .0005, z0), (x, hy - .012, z0), Z, z1 - z0, s("m", x), OILED, (.14, .20), .022)
     boards(b, (hx - .02, hy - .008, .06), (-hx + .02, hy - .008, .06), Z, H - .14, s("bk"), OILED, (.13, .20), .014); beam(b, (-hx + .02, .004, z0 - .012), (hx - .02, .004, z0 - .012), D - .03, .024, OILED, s("fl"), **OK); beam(b, (-hx + .02, .004, z1 + .012), (hx - .02, .004, z1 + .012), D - .03, .022, OILED, s("ce"), **OK); beam(b, (-hx, yf + .022, .070), (hx, yf + .022, .070), .032, .138, OILED, s("pl"), **OK)
     for i, (o, z, h) in enumerate(((.004, H - .080, .034), (.024, H - .049, .028), (.050, H - .022, .026), (.030, H + .002, .022))): slab(b, [(-hx - o, yf - o), (hx + o, yf - o), (hx + o, hy), (-hx - o, hy)], (A([0, 0, z + h / 2]), X3), h, OILED, s("co", i), r=.007)
     u = np.linspace(-.52, .52, 27); prism(b, [(q, H + .012 + .105 * math.cos(q / .52 * np.pi / 2) ** 1.4) for q in u][::-1], (A([0, yf - .012, 0]), XZY), .026, OILED, s("cr")); glyph(b, "wave", A([0, yf - .014, H + .062]), .13, s("gl"), OILED); w = FW["w"]; hd = FW["h"]

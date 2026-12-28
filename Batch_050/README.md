@@ -42,7 +42,7 @@ Everything else stands alone and needs no partner.
 
 | Name | Role | Size x/y/z (m) | Snap module (m) | Triangles | Hulls | Pivot |
 |---|---|---|---|---|---|---|
-| ORRA-1621_SeepCliff_8m | primary | 8 x 4.17 x 6.46 | 8 x 0 x 0 | 325,877 | 18 | start of the run (x = 0), z = 0 at the foot; cliff line at about y = 0.3, rock runs back to y = 3 |
+| ORRA-1621_SeepCliff_8m | primary | 8 x 4.17 x 6.46 | 8 x 0 x 0 | 325,971 | 18 | start of the run (x = 0), z = 0 at the foot; cliff line at about y = 0.3, rock runs back to y = 3 |
 | ORRA-1622_DripBasalt_HangingColumns | primary | 6.66 x 4.7 x 3.94 | one-off | 249,402 | 5 | middle of the brow line at ground, rock extends to +Y, columns buried 0.4 m |
 | ORRA-1623_DripBoulder_Undercut | primary | 4.3 x 3.4 x 1.88 | one-off | 119,494 | 2 | base centre at ground, buried 0.34 m |
 | ORRA-1624_TrickleStones_HalfSunk | primary | 2.7 x 2 x 0.46 | one-off | 88,544 | 6 | cluster centre at ground; the gravel bed dies out below z = 0 at its rim |
@@ -51,9 +51,9 @@ Everything else stands alone and needs no partner.
 | ORRA-1625_MossTalus_BlockB | companion | 1.06 x 1.06 x 0.71 | one-off | 11,351 | 1 | base centre at ground, sunk about a fifth |
 | ORRA-1625_MossTalus_BlockC | companion | 0.59 x 0.64 x 0.42 | one-off | 4,356 | 1 | base centre at ground, sunk about a fifth |
 | ORRA-1626_SlumpedBank_6m | primary | 6 x 4 x 2.83 | 6 x 0 x 0 | 113,522 | 64 | start of the run (x = 0), z = 0 at the bank foot, face near y = 0.6, bank top z = 2.4 from about y = 1 to 2.6; foot strip reaches y = -1.4 at z = -0.3 |
-| ORRA-1627_TufaLedge_CurtainAndPillar | primary | 6.59 x 5.44 x 3.97 | one-off | 317,012 | 80 | middle of the brow line at ground (x = 0, y = 0), rock extends to +Y, buried 0.36 m |
-| ORRA-1628_SpringCave_DryStep | primary | 8 x 7.49 x 6.46 | 8 x 0 x 0 | 283,902 | 85 | start of the run (x = 0), z = 0 at the foot; same line and ends as ORRA-0121, chamber to about y = 4.6, shell to y = 5.6 |
-| ORRA-1629_WeepShelter_FourBasins | primary | 7.62 x 5.46 x 3.89 | one-off | 210,503 | 70 | centre of the brow line (x = 0, y = 0) at ground, rock extends to +Y, buried 0.36 m |
+| ORRA-1627_TufaLedge_CurtainAndPillar | primary | 6.59 x 5.44 x 3.97 | one-off | 317,034 | 80 | middle of the brow line at ground (x = 0, y = 0), rock extends to +Y, buried 0.36 m |
+| ORRA-1628_SpringCave_DryStep | primary | 8 x 7.49 x 6.46 | 8 x 0 x 0 | 283,894 | 85 | start of the run (x = 0), z = 0 at the foot; same line and ends as ORRA-0121, chamber to about y = 4.6, shell to y = 5.6 |
+| ORRA-1629_WeepShelter_FourBasins | primary | 7.62 x 5.37 x 3.89 | one-off | 215,382 | 70 | centre of the brow line (x = 0, y = 0) at ground, rock extends to +Y, buried 0.36 m |
 | ORRA-1630_SoakedTerrace_8m | primary | 8 x 4.56 x 2.47 | 8 x 0 x 0 | 152,761 | 52 | start of the run (x = 0) at the lower grade, y = 0 in front of the first riser |
 | ORRA-1631_BogMound_PeatHags | primary | 7.98 x 6.95 x 1.3 | one-off | 153,298 | 56 | centre at ground; the rim of the 8 x 7 m footprint dips below z = 0 |
 | ORRA-1632_WetSlab_Runnels | primary | 5.51 x 4.79 x 1.48 | one-off | 88,514 | 45 | middle of the slab at ground, buried 0.3 m; low side towards -Y |
@@ -61,11 +61,11 @@ Everything else stands alone and needs no partner.
 | ORRA-1634_PipedBank_RootCurtain | primary | 6 x 3.91 x 1.88 | one-off | 122,898 | 4 | centre of the bank lip at the foot (x = 0, y = 0, z = 0), bank body to +Y, buried 0.36 m |
 | ORRA-1635_PittedClay_4m | primary | 4 x 4 x 0.15 | 4 x 4 x 0 | 137,952 | 1 | centre of the 4 x 4 m tile, z = 0 at the mean plate surface |
 | ORRA-1636_SpringMarsh_SedgeHumps | primary | 6.95 x 6.96 x 0.73 | 7 x 7 x 0 | 204,402 | 56 | centre of the 7 x 7 m footprint; edges at z = 0 except the outflow, hollow 0.4 m deep |
-| ORRA-1637_UndercutShelf_PoolRow | primary | 8 x 5.04 x 1.37 | 8 x 0 x 0 | 119,120 | 56 | start of the run (x = 0), seaward side y = 0, land side y = 5 at z = 0; lowest bench z = -0.98 |
+| ORRA-1637_UndercutShelf_PoolRow | primary | 8 x 5.04 x 1.34 | 8 x 0 x 0 | 123,118 | 56 | start of the run (x = 0), seaward side y = 0, land side y = 5 at z = 0; lowest bench z = -0.98 |
 | ORRA-1638_SeepGully_SteppedNotch | primary | 6 x 4.79 x 3.85 | 6 x 0 x 0 | 147,009 | 56 | low end at x = 0, z = 0 at the foot, wall grows towards +X; foot strip reaches y = -0.8 |
 | ORRA-1639_TerraceStream_FiveSills | primary | 6 x 4.13 x 2.42 | 6 x 0 x 0 | 105,658 | 75 | terrace side at the lower grade (x = 0, y = 0, z = 0) |
 | ORRA-1640_HangingValley_600m | primary | 600 x 409.03 x 121.73 | one-off | 24,736 | 0 | middle of the coast at the waterline (z = 0); the sea side faces -Y |
-| ORRA-2121_HoneycombCliff_8m | primary | 8 x 4.16 x 6.46 | 8 x 0 x 0 | 200,272 | 16 | start of the run (x = 0), z = 0 at the foot; cliff line at about y = 0.3, rock runs back to y = 3 |
+| ORRA-2121_HoneycombCliff_8m | primary | 8 x 4.16 x 6.46 | 8 x 0 x 0 | 200,266 | 16 | start of the run (x = 0), z = 0 at the foot; cliff line at about y = 0.3, rock runs back to y = 3 |
 | ORRA-2122_OnionBasalt_ShellCores | primary | 4.91 x 3.65 x 2.43 | one-off | 217,302 | 8 | base centre at ground, buried 0.34 m |
 | ORRA-2123_HollowBoulder_SeatNiche | primary | 3.56 x 2.86 x 2.61 | one-off | 94,426 | 5 | base centre at ground, buried 0.4 m |
 | ORRA-2124_SplitStones_SunCracked | primary | 1.95 x 1.63 x 0.71 | one-off | 115,309 | 10 | cluster centre at ground, stones sunk about a quarter |
@@ -74,9 +74,9 @@ Everything else stands alone and needs no partner.
 | ORRA-2125_GravelChute_BlockB | companion | 0.86 x 0.79 x 0.38 | one-off | 7,564 | 1 | base centre at ground, sunk about a sixth |
 | ORRA-2125_GravelChute_BlockC | companion | 0.55 x 0.51 x 0.23 | one-off | 5,542 | 1 | base centre at ground, sunk about a sixth |
 | ORRA-2126_NestHoleBank_6m | primary | 6 x 4 x 2.84 | 6 x 0 x 0 | 137,730 | 44 | start of the run (x = 0), z = 0 at the bank foot, face near y = 0.6, bank top z = 2.4 from about y = 1 to 2.6; foot strip reaches y = -1.4 at z = -0.3 |
-| ORRA-2127_TableRock_OnStem | primary | 4.61 x 3.66 x 3.55 | one-off | 125,520 | 4 | base centre of the stem at ground, buried 0.4 m |
-| ORRA-2128_WindowCave_RaisedChamber | primary | 8 x 6.04 x 6.46 | 8 x 0 x 0 | 223,070 | 79 | start of the run (x = 0), z = 0 at the foot; same line and ends as ORRA-0121, chamber to y = 4.5, shell to y = 5.0 |
-| ORRA-2129_ArchShelter_RockBench | primary | 9.03 x 5.68 x 4.16 | one-off | 221,044 | 67 | centre of the brow line (x = 0, y = 0) at ground, rock extends to +Y, buried 0.36 m |
+| ORRA-2127_TableRock_OnStem | primary | 4.61 x 3.66 x 3.56 | one-off | 126,442 | 4 | base centre of the stem at ground, buried 0.4 m |
+| ORRA-2128_WindowCave_RaisedChamber | primary | 8 x 6.04 x 6.46 | 8 x 0 x 0 | 223,082 | 79 | start of the run (x = 0), z = 0 at the foot; same line and ends as ORRA-0121, chamber to y = 4.5, shell to y = 5.0 |
+| ORRA-2129_ArchShelter_RockBench | primary | 9.03 x 5.68 x 4.16 | one-off | 221,040 | 67 | centre of the brow line (x = 0, y = 0) at ground, rock extends to +Y, buried 0.36 m |
 | ORRA-2130_TrackTerrace_Zigzag | primary | 8 x 4.53 x 2.44 | 8 x 0 x 0 | 106,086 | 53 | start of the run (x = 0) at the lower grade, y = 0 in front of the first riser |
 | ORRA-2131_BareMound_StoneStripes | primary | 8 x 6.96 x 1.38 | one-off | 123,436 | 56 | centre at ground; the rim of the 8 x 7 m footprint dips below z = 0 |
 | ORRA-2132_SheetSlab_PeelingDome | primary | 6.6 x 5.19 x 1.27 | one-off | 177,058 | 45 | middle of the slab at ground, buried 0.34 m |
@@ -88,17 +88,17 @@ Everything else stands alone and needs no partner.
 | ORRA-2138_CapStoneGully_FourPillars | primary | 6 x 4.79 x 3.83 | 6 x 0 x 0 | 127,624 | 12 | low end at x = 0, z = 0 at the foot, wall grows towards +X; foot strip reaches y = -0.8 |
 | ORRA-2139_RockRibTerrace_End | primary | 6 x 4.12 x 3.42 | 6 x 0 x 0 | 76,884 | 69 | terrace side at the lower grade (x = 0, y = 0, z = 0) |
 | ORRA-2140_SunlitRidge_FourStacks | primary | 600 x 453.75 x 127.32 | one-off | 24,960 | 0 | middle of the coast at the waterline (z = 0); the sea side faces -Y |
-| ORRA-2621_ScarCliff_LeaningPillar | primary | 8 x 4.6 x 6.46 | 8 x 0 x 0 | 235,516 | 18 | start of the run (x = 0), z = 0 at the foot; cliff line at about y = 0.3, rock runs back to y = 3 |
+| ORRA-2621_ScarCliff_LeaningPillar | primary | 8 x 4.6 x 6.46 | 8 x 0 x 0 | 235,752 | 18 | start of the run (x = 0), z = 0 at the foot; cliff line at about y = 0.3, rock runs back to y = 3 |
 | ORRA-2622_ToppledColumns_Domino | primary | 6.16 x 6.69 x 2.47 | one-off | 46,558 | 45 | middle of the outcrop at ground; stumps stand behind y = 0.6, the fallen columns point to -Y |
 | ORRA-2623_BoulderInThree_Fitting | primary | 4.12 x 3.5 x 2.21 | one-off | 93,060 | 3 | centre of the group at ground, stones sunk about 0.4 m |
 | ORRA-2624_BurstStone_NineShards | primary | 2.34 x 2.01 x 0.78 | one-off | 150,894 | 9 | centre of the burst at ground |
 | ORRA-2625_Rockfall_SplitBlock | primary | 7.6 x 7.66 x 3.66 | one-off | 177,704 | 12 | centre of the cone's toe at ground (x = 0, y = 0), cone climbs towards +Y to about z = 2.9 at y = 4.4; the big block stands at y = -1.5 |
 | ORRA-2625_Rockfall_BlockA | companion | 1.52 x 1.62 x 0.84 | one-off | 27,032 | 1 | base centre at ground, sunk about a sixth |
 | ORRA-2625_Rockfall_BlockB | companion | 1.1 x 0.97 x 0.55 | one-off | 23,330 | 1 | base centre at ground, sunk about a sixth |
-| ORRA-2625_Rockfall_BlockC | companion | 0.56 x 0.62 x 0.32 | one-off | 20,242 | 1 | base centre at ground, sunk about a sixth |
+| ORRA-2625_Rockfall_BlockC | companion | 0.56 x 0.62 x 0.31 | one-off | 20,408 | 1 | base centre at ground, sunk about a sixth |
 | ORRA-2626_SlumpBank_TurfBlocks | primary | 6 x 4 x 2.85 | 6 x 0 x 0 | 145,182 | 56 | start of the run (x = 0), z = 0 at the bank foot, face near y = 0.6, bank top z = 2.4 from about y = 1 to 2.6; foot strip reaches y = -1.4 at z = -0.3 |
-| ORRA-2627_FallenLedge_Ramp | primary | 8.03 x 6.13 x 2.36 | one-off | 195,316 | 70 | middle of the ledge front at ground (x = 0, y = 0), rock to +Y, buried 0.34 m |
-| ORRA-2628_RoofFallCave_Skylight | primary | 8 x 5.93 x 6.47 | 8 x 0 x 0 | 299,903 | 80 | start of the run (x = 0), z = 0 at the foot; same line and ends as ORRA-0121, chamber to y = 4.4, shell to y = 5.0 |
+| ORRA-2627_FallenLedge_Ramp | primary | 8.03 x 6.13 x 2.36 | one-off | 195,314 | 70 | middle of the ledge front at ground (x = 0, y = 0), rock to +Y, buried 0.34 m |
+| ORRA-2628_RoofFallCave_Skylight | primary | 8 x 5.93 x 6.47 | 8 x 0 x 0 | 299,417 | 80 | start of the run (x = 0), z = 0 at the foot; same line and ends as ORRA-0121, chamber to y = 4.4, shell to y = 5.0 |
 | ORRA-2629_HalfDownShelter_RoofSlab | primary | 7.91 x 5.28 x 3.33 | one-off | 217,810 | 71 | middle of the open side at ground (x = 0, y = 0), back wall at y = 2 to 4, buried 0.34 m |
 | ORRA-2630_BreachedTerrace_StoneRamp | primary | 8 x 4.36 x 2.42 | 8 x 0 x 0 | 124,422 | 73 | start of the run (x = 0) at the lower grade, y = 0 in front of the first riser |
 | ORRA-2631_SlippedMound_TurfRafts | primary | 7.96 x 6.98 x 1.55 | one-off | 140,958 | 56 | centre at ground; the rim of the 8 x 7 m footprint dips below z = 0 |
@@ -219,12 +219,13 @@ Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
 
 ## What was checked
 
-Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 58 passed clean, 11 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
+Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 57 passed clean, 12 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
 
 Warnings:
 
 * ORRA-1630_SoakedTerrace_8m: seam_x: all 48 open seam vertices lie within 1 mm of the opposite edge; 1 of 595 capped seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm): ends are closed, so a visible step, not a hole
 * ORRA-1633_SeepShingle_8m: loose_geometry: 6 loose vertices, 0 loose edges
+* ORRA-1637_UndercutShelf_PoolRow: loose_geometry: 2 loose vertices, 0 loose edges
 * ORRA-2130_TrackTerrace_Zigzag: seam_x: all 48 open seam vertices lie within 1 mm of the opposite edge; 1 of 595 capped seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm): ends are closed, so a visible step, not a hole
 * ORRA-2132_SheetSlab_PeelingDome: degenerate_triangles: 3 of 177058 triangles have (near) zero area
 * ORRA-2132_SheetSlab_PeelingDome: loose_geometry: 40 loose vertices, 0 loose edges
@@ -271,3 +272,11 @@ The `_assembly_*.png` pictures place the finished meshes together with modules o
 The pieces named here were built again; import them again if you already have them.
 
 * `2129_ArchShelter_RockBench` and `2629_HalfDownShelter_RoofSlab`: open edges between the rock skins closed. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1621_SeepCliff_8m`, `1627_TufaLedge_CurtainAndPillar`, `1628_SpringCave_DryStep`, `1629_WeepShelter_FourBasins`, `2121_HoneycombCliff_8m`, `2127_TableRock_OnStem`, `2128_WindowCave_RaisedChamber`, `2129_ArchShelter_RockBench`, `2621_ScarCliff_LeaningPillar`, `2627_FallenLedge_Ramp` and `2628_RoofFallCave_Skylight`: the surface of the rock no longer folds through itself at the undersides, the back and the module ends, so there are no holes to look through from inside; the shape changes by less than you can see from the path. The rear foot of `1629` was open and is now closed; it reaches 9 cm further back, into the slope. `2127` is closed on top. Origin, connection points and material names are unchanged; collision too, except for one body in `2628`.
+* Hanging moss, roots and weed on `1621` to `1623`, `1626` to `1629`, `1631`, `1634`, `1637`, `1638`, `2121`, `2126` to `2129`, `2621`, `2626` to `2628` and `2638` now start in the rock; before, many strands began up to 5 cm in front of it. The weed of `1637` lies on the ledges and hangs over their edges. `2625_Rockfall_BlockC`: the cut edge is closed.
+* `2628_RoofFallCave_Skylight`: a flap of rock as thin as paper that hung in the opening of the cave is gone. One collision body beside it changes with the rock by 6 cm.

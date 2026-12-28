@@ -77,7 +77,7 @@ RV = dict(az=-128, eye=1.9, fill=.92, ground_z=WL)
 def river_span(seed):
     b = PBuf(); L = 9.; h, sp, rise = 4., -3.3, 2.55; R = (h * h + rise * rise) / (2 * rise); cz = sp + rise - R; ar = [(4.5, cz, R, h, sp, .45)]; ha = math.asin(h / R)
     for s in (-1, 1): arched_face(b, YB, s, L, ar, HC, BB, -.17, key_seed(seed, "f", s))
-    soffit(b, 4.5, cz, R, ha, -YB + .30, YB - .30, key_seed(seed, "s"), moss=.12, wet=.3, grime=.9); core_fill(b, L, ar, BB, -.12, -YB + .12, YB - .12, 5); jambs(b, ar, BB, -YB + .10, YB - .10, HC[:9], key_seed(seed, "j"), moss=.3, wet=.35); _riverdeck(b, L, seed); _riverwet(b, seed); t = np.linspace(-ha, ha, 9)
+    soffit(b, 4.5, cz, R, ha, -YB + .30, YB - .30, key_seed(seed, "s"), front=(-YB - .026, YB + .026, .45), moss=.12, wet=.3, grime=.9); core_fill(b, L, ar, BB, -.12, -YB + .12, YB - .12, 5); jambs(b, ar, BB, -YB + .10, YB - .10, HC[:9], key_seed(seed, "j"), moss=.3, wet=.35); _riverdeck(b, L, seed); _riverwet(b, seed); t = np.linspace(-ha, ha, 9)
     return res(b, _deckhulls(L) + [box_hull(0, .5, -YB, YB, BB, -.4), box_hull(8.5, 9, -YB, YB, BB, -.4)] + [[(4.5 + r * math.sin(q), y, min(cz + r * math.cos(q), -.38)) for r in (R, R + .9) for q in (p, n) for y in (-YB, YB)] for p, n in zip(t[:-1], t[1:])], module=(9, 0, 0), connections=run_con(L, 0., ("water", (4.5, 0, WL), (0, 0, 1)), ("pipe bracket line", (0, -YB - .22, -1.), (-1, 0, 0))), pivot="start of the span on the centre line, z = 0 at the road", view=RV, close=dict(at=(2.2, -YB, -1.5), dist=4., az=-122, pitch=-8),
         notes="River span of the wide stone bridge: road 4.2 m between parapets, opening 8.0 m, crown 0.75 m below the road. Water is meant to stand at z = -5.0, which leaves 4.2 m of headroom for boats. Chain: FloodArch_RoundDoor, RiverPier, RiverSpan, RiverPier and so on; every end fits every other end.")
 @lean(.7)
@@ -105,7 +105,7 @@ def flood_abutment(seed):
     b = PBuf(); L = 6.2; ar = [(1.7, -3.1, 1.2, 1.2, -3.1, .34)]; dc = (4.55, -3.75, .80); rec = .34
     for s in (-1, 1): arched_face(b, YB, s, L, ar, HC, BB, -.17, key_seed(seed, "f", s), holes=[(dc[0], dc[1], dc[2] + .12)] if s < 0 else (), depth=.24)
     arch_ring(b, frame((0, -YB, 0), (0, -1, 0)), dc[0], dc[1], dc[2], dc[2] + .26, -math.pi / 2, 1.5 * math.pi, 17, .42, key_seed(seed, "dr"), proud=.05, moss=.3)
-    soffit(b, 1.7, -3.1, 1.2, math.pi / 2, -YB + .24, YB - .24, key_seed(seed, "s"), w=.42, moss=.2, wet=.35, grime=.9)
+    soffit(b, 1.7, -3.1, 1.2, math.pi / 2, -YB + .24, YB - .24, key_seed(seed, "s"), w=.42, front=(-YB - .026, YB + .026, .34), moss=.2, wet=.35, grime=.9)
     core_fill(b, 3.36, ar, BB, -.12, -YB + .12, YB - .12, 5)
     prism(b, rect(3.355, L - .002, BB, -.12), frame((0, -YB + rec, 0), (0, -1, 0)), 2 * YB - rec - .12, GRIT, 6, grime=.9); q = dc[2] + .14
     for x0, x1, z0, z1 in ((3.355, dc[0] - q, BB, -.12), (dc[0] + q, L - .002, BB, -.12), (dc[0] - q, dc[0] + q, BB, dc[1] - q), (dc[0] - q, dc[0] + q, dc[1] + q, -.12)): prism(b, rect(x0, x1, z0, z1), frame((0, -YB + .12, 0), (0, -1, 0)), rec - .10, GRIT, 7, grime=.9)
@@ -136,7 +136,7 @@ def bridge_pipe(seed):
 @lean(.75)
 def twin_culvert(seed):
     b = PBuf(); L, D, top = 5.2, 2.4, 2.02; hx = L / 2; ar = [(hx + s * .98, .62, .72, .72, .62, .25) for s in (-1, 1)]; hs = [.27, .26, .25, .26, .25, .24, .24, .25]; bot = -.02; q = PBuf(); arched_face(q, 0., -1, L, ar, hs, bot, top, key_seed(seed, "f"), .32, .62, .20, spacing=.045, moss=.35)
-    for a in ar: soffit(q, a[0], a[1], a[2], math.pi / 2, .20, D, key_seed(seed, "s", a[0]), w=.34, moss=.25, wet=.3, grime=.9)
+    for a in ar: soffit(q, a[0], a[1], a[2], math.pi / 2, .20, D, key_seed(seed, "s", a[0]), w=.34, front=(-.026, None, .25), moss=.25, wet=.3, grime=.9)
     core_fill(q, L, ar, bot, top - .02, .10, D, 5); jambs(q, ar, bot, .10, D, hs[:3], key_seed(seed, "j"), moss=.4, wet=.6); b.merge(q.xform(np.eye(3), (-hx, 0, 0)))
     P = [(p, i) for p, i in [(rect(a, c, y, y + .46), sid) for k, y in enumerate(np.arange(-1.62, D - .1, .46)) for a, c, _, _, sid in courses(3.7 + (1.1 if y < -.4 else 0), [1.], .42, .78, key_seed(seed, "ap", k), 0, 0, False, -(3.7 + (1.1 if y < -.4 else 0)) / 2)]]; lay_slabs(b, P, z=0., thick=.06, joint=.014, moss=.45, wet=.9, chips=.01, amp=.004); prism(b, rect(-hx + .05, hx - .05, -1.60, D), ((0, 0, -.045), np.eye(3)), .16, GRIT, 4, wet=.9, grime=.9)
     block(b, (.44, .60, .72), (0, -.20, .33), mat=LIME, seed=key_seed(seed, "n"), **SK, moss=.5, wet=.4); lathe(b, [(0, -.03), (.222, -.03), (.222, .69), (0, .69)], (0, -.46, 0), Z, 16, LIME, key_seed(seed, "nn"), closed=False, moss=.5, wet=.4); lathe(b, [(.25, .69), (.25, .75), (.0, .92), (0, .92)], (0, -.44, 0), Z, 16, LIME, key_seed(seed, "nc"), closed=False, moss=.5)
@@ -277,7 +277,7 @@ def cart_portal(seed):
         if abs(x - hx) > 2.25: return clip_poly(p, (0, 1), 3.55)
         k = us if x > hx else -us; m = unit([k * sl, 1.]); return clip_poly(p, m, float(m @ A([us * hx, ZR + .50])))
     for s, y in ((-1, 0.), (1, T)): q_ = PBuf(); arched_face(q_, y if s > 0 else 0., s, W_, ar, hs, bot, 9., key_seed(seed, "f", s), .42, .80, .22, extra=gab, moss=.3); q.merge(q_)
-    core_fill(q, W_, ar, bot, 3.4, .10, T - .10, 5, lambda x: topf(x) - .05); soffit(q, hx, 1.75, 1.62, math.pi / 2, .30, T - .30, key_seed(seed, "s"), ring=.24, w=.42, moss=.15); jambs(q, ar, bot, .10, T - .10, hs[:8], key_seed(seed, "j"), moss=.2)
+    core_fill(q, W_, ar, bot, 3.4, .10, T - .10, 5, lambda x: topf(x) - .05); soffit(q, hx, 1.75, 1.62, math.pi / 2, .30, T - .30, key_seed(seed, "s"), front=(-.026, T + .026, .40), ring=.24, w=.42, moss=.15); jambs(q, ar, bot, .10, T - .10, hs[:8], key_seed(seed, "j"), moss=.2)
     for s in (-1, 1):
         wall_face(q, frame((hx + s * hx, 0, 0), (s, 0, 0)), courses(T - .08, hs, .40, .52, key_seed(seed, "e", s), 0, bot, False, .04 if s > 0 else -T + .04), depth=.18, moss=.35, clip=lambda p: clip_poly(p, (0, 1), 3.55)); a, c = A([hx + s * 2.38, ZR + .55 - sl * 2.38]), A([hx + s * .02, ZR + .55]); m = 4
         for i in range(m): p0, p1 = a + (c - a) * i / m, a + (c - a) * (i + 1) / m; e = unit(p1 - p0) * .005; beam(q, (p0[0] + e[0], T / 2, p0[1] + e[1]), (p1[0] - e[0], T / 2, p1[1] - e[1]), T + .16, .14, LIME, key_seed(seed, "gc", s, i), up=(s * sl, 0, 1), r=.022, step=.11, amp=.005, chips=.014, moss=.5)

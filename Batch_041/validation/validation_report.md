@@ -23,7 +23,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0955_SealedDoor_Narrow | PASS | 43272 | 8 | 2.38 x 1.11 x 2.36 |  |
 | ORRA-0956_GlyphPanel_Corner | PASS | 52220 | 2 | 1.39 x 1.13 x 0.86 |  |
 | ORRA-0957_RelicFragments_HalfBowl | PASS | 5792 | 1 | 0.59 x 0.53 x 0.32 |  |
-| ORRA-0958_MemorialStair_Foot | PASS | 51714 | 5 | 3.20 x 2.15 x 1.00 |  |
+| ORRA-0958_MemorialStair_Foot | PASS | 51714 | 5 | 3.20 x 2.15 x 0.98 |  |
 | ORRA-0959_ResearchAnnex_InstrumentHut | PASS | 146620 | 3 | 3.73 x 3.30 x 3.40 |  |
 | ORRA-0960_BuriedFoundation_Corner | PASS | 16528 | 4 | 3.00 x 2.50 x 1.00 |  |
 | ORRA-1441_ReliefFrieze_4m | PASS | 171238 | 4 | 4.14 x 0.98 x 1.55 |  |
@@ -43,7 +43,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1455_SealedArchiveDoor_FourLeaves | PASS | 146460 | 7 | 5.79 x 1.47 x 4.34 |  |
 | ORRA-1456_GlyphPanel_ThreeSlabs | PASS | 290178 | 6 | 5.23 x 1.50 x 1.98 |  |
 | ORRA-1457_RelicFragments_StoreRow | WARN | 60170 | 11 | 5.50 x 3.10 x 1.11 | WARN `texel_density`: M_BM_PaintedRelicWare: 0.456x the density its 0.9 m tile implies; M_BM_Terracotta: 0.488x the density its 0.5 m tile implies |
-| ORRA-1458_MemorialStair_Wide | PASS | 305228 | 22 | 7.63 x 6.34 x 2.24 |  |
+| ORRA-1458_MemorialStair_Wide | PASS | 305228 | 22 | 7.63 x 6.34 x 2.22 |  |
 | ORRA-1459_ResearchAnnex_Portico | PASS | 675236 | 22 | 15.03 x 9.16 x 4.55 |  |
 | ORRA-1460_BuriedFoundation_Excavation | WARN | 156840 | 22 | 11.00 x 8.00 x 1.68 | WARN `texel_density`: M_BM_RopeFibre: 3.4x the density its 0.125 m tile implies<br>WARN `duplicate_faces`: 336 triangles duplicate another one in the same place |
 | ORRA-0946_RubbleKit_CornicePiece | PASS | 42628 | 1 | 1.61 x 1.09 x 0.65 |  |

@@ -33,3 +33,11 @@ All tests ran on the finished files in Blender and Python. **Nothing has been op
 
 ## Rebuild
 `python generator.py --previews --closeups` rebuilds the meshes in this folder. `python scenes.py [name ...]` places, checks and renders the layouts; it needs the whole repository, Batch_079 included (its sky, and its rocks for the pictures of the surf).
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0225_BrickWall_2m`, `0225_BrickWall_PlasterRemains_2m`, `0225_BrickWall_CornerQuoins`, `0227_BrickWindowWall_2m`, `0227_BrickWindowWall_PlasterRemains_2m` and `0228_BrickDoorwayWall_2m`: the top of the wall now ends at 2.993 m like the other walls of the kit; before, it lay exactly in the plane of the floor boards at 3.000 m and flickered. Origin, connection points, collision and material names are unchanged.
+* `0231_EaveExtension_ClayTile_2m`, the four `0231_RoofVerge_ClayTile` pieces and `1231_EaveExtension_ClayTileVeranda_4m`: the clay tiles at eave and verge now have undersides and side faces; before, one looked through them from the street. Origin, size, connection points, collision and material names are unchanged.
+* The four `0231_RoofVerge_ClayTile` pieces: the mortar along the gable now follows the underside of each tile; before, it came up through the tiles as a pale line. Origin, size, connection points, collision and material names are unchanged.

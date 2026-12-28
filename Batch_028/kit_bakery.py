@@ -337,7 +337,7 @@ def pantry_wall(seed):
 @lean(.6)
 def spice_wall(seed):
     b = PBuf(); g = np.random.default_rng(seed); W, H, D = 1.80, 1.42, .20; hx = W / 2; M = OILED; K = dict(OK)                       # shop-size rack: 3 x 8 drawers below, four stepped shelves above
-    boards(b, (hx - .01, -.007, .02), (-hx + .01, -.007, .02), Z, H - .05, seed, PINE, (.13, .18), .012); beam(b, (0, -.007, .022), (0, -.007, H - .034), W - .03, .004, PINE, seed + 9, up=Y, grime=.9, **{k: v for k, v in K.items() if k != "grime"}); [beam(b, (s * (hx - .012), -D / 2, 0), (s * (hx - .012), -D / 2, H - .03), D, .024, M, key_seed(seed, "s", s), up=X, **K) for s in (-1, 1)]
+    boards(b, (hx - .01, -.007, .02), (-hx + .01, -.007, .02), Z, H - .05, seed, PINE, (.13, .18), .012); beam(b, (0, -.007, .012), (0, -.007, H - .034), W - .03, .004, PINE, seed + 9, up=Y, grime=.9, **{k: v for k, v in K.items() if k != "grime"}); [beam(b, (s * (hx - .012), -D / 2, 0), (s * (hx - .012), -D / 2, H - .03), D, .024, M, key_seed(seed, "s", s), up=X, **K) for s in (-1, 1)]
     dz = .118; nd = 8; dw = (W - .056) / nd
     [beam(b, (-hx + .022, -D / 2, z), (hx - .022, -D / 2, z), D - .004, .014, M, key_seed(seed, "dv", z), **K) for z in (.010, .010 + dz, .010 + 2 * dz, .010 + 3 * dz)]
     for i in range(nd):

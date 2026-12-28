@@ -10,7 +10,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1742_PumpShelter_LeanTo | PASS | 13384 | 10 | 2.24 x 2.22 x 2.67 |  |
 | ORRA-1742_PumpShelter_Lever | PASS | 880 | 0 | 0.04 x 0.89 x 0.63 |  |
 | ORRA-1743_WellHouse_HatchGable | PASS | 42676 | 10 | 2.50 x 2.65 x 2.91 |  |
-| ORRA-1744_JarRack_TiledHood | PASS | 16880 | 7 | 1.79 x 0.84 x 2.24 |  |
+| ORRA-1744_JarRack_TiledHood | PASS | 17464 | 7 | 1.79 x 0.84 x 2.24 |  |
 | ORRA-1745_CisternHouse_TapPorch | PASS | 62352 | 8 | 4.14 x 4.09 x 3.61 |  |
 | ORRA-1746_WaterTower_BoardedIn | PASS | 27088 | 4 | 3.37 x 3.41 x 6.14 |  |
 | ORRA-1747_CasedPipe_Straight2m | PASS | 14798 | 2 | 2.00 x 0.47 x 0.63 |  |
@@ -29,7 +29,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1757_MeterAlcove_TiledPent | PASS | 21926 | 7 | 2.24 x 0.90 x 2.62 |  |
 | ORRA-1758_SwingBin_CopperHood | PASS | 3804 | 2 | 0.68 x 0.57 x 1.26 |  |
 | ORRA-1758_SwingBin_Flap | PASS | 302 | 0 | 0.43 x 0.04 x 0.12 |  |
-| ORRA-1759_CulvertMouth_CoveredChannel | PASS | 31040 | 18 | 3.02 x 3.59 x 2.27 |  |
+| ORRA-1759_CulvertMouth_CoveredChannel | PASS | 31330 | 18 | 3.02 x 3.59 x 2.27 |  |
 | ORRA-1760_FilterShed_Verandah | PASS | 39536 | 12 | 4.95 x 4.68 x 4.10 |  |
 | ORRA-2241_QuayFountain_WaveWornBlock | PASS | 24260 | 4 | 2.50 x 1.98 x 1.90 |  |
 | ORRA-2242_QuayPump_StoneJacket | PASS | 23530 | 9 | 2.20 x 1.82 x 1.84 |  |

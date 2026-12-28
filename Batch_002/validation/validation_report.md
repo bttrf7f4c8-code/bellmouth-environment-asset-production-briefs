@@ -17,8 +17,8 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0125_TalusBlock_A | PASS | 4958 | 1 | 1.45 x 1.48 x 1.00 |  |
 | ORRA-0125_TalusBlock_B | PASS | 4036 | 1 | 1.27 x 1.49 x 0.45 |  |
 | ORRA-0126_RiverbankBluff | PASS | 107104 | 9 | 6.00 x 4.00 x 2.84 |  |
-| ORRA-0127_OverhangingLedge | PASS | 169134 | 3 | 5.93 x 5.10 x 3.91 |  |
-| ORRA-0128_CliffCaveMouth | WARN | 219612 | 19 | 8.00 x 6.64 x 6.46 | WARN `seam_x`: 33 of 976 capped seam vertices are more than 1 mm from the opposite edge (worst 69.3 mm): ends are closed, so a visible step, not a hole |
+| ORRA-0127_OverhangingLedge | PASS | 170156 | 3 | 5.93 x 5.10 x 3.91 |  |
+| ORRA-0128_CliffCaveMouth | WARN | 219624 | 19 | 8.00 x 6.64 x 6.46 | WARN `seam_x`: all 4 open seam vertices lie within 1 mm of the opposite edge; 33 of 976 capped seam vertices are more than 1 mm from the opposite edge (worst 69.3 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0129_RockShelter | PASS | 162124 | 7 | 7.92 x 5.27 x 3.96 |  |
 | ORRA-0130_HillsideTerrace | PASS | 86780 | 4 | 8.00 x 4.17 x 2.42 |  |
 | ORRA-0131_GrassyMound | PASS | 38698 | 16 | 6.00 x 5.00 x 1.16 |  |

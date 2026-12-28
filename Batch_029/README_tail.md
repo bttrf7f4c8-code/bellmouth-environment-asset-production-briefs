@@ -34,3 +34,9 @@ Report: `validation/fit_report.json`. `python Batch_029/loose_parts.py` (run fro
 * 1071 is an indoor piece without feet below z = 0.
 * 1070: the hook of the hoist hangs 1.69 m above the street and the end of its rope 1.38 m, both in front of the gate. Hang the block higher, or leave it out, where people walk.
 * The room lamp in the picture `_assembly_bakery.png` is not part of the batch.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0579_LiftCase_Case`: the case now rests on its two brackets, and the joints between sides and front frame are closed. Origin, size, connection points, collision and material names are unchanged.

@@ -272,3 +272,4 @@ finished meshes; walls, floors, the window and the plain bench under the settle 
 The pieces named here were built again; import them again if you already have them.
 
 * `0801_CaptainBed_ThreeDrawers`, `0807_TallChest_SixDrawers`, `1306_FamilyWardrobe_ThreeBays`, `1307_LowChest_NineDrawers` and `1308_LongSideTable_LowerShelf`: on the drawer bottoms, the grain of the wood now runs along the board, before it ran across it. In `1308` the folded cloths are smaller and no longer stick out through the side of the basket. Origin, size, connection points, collision and material names are unchanged.
+* `1306_FamilyWardrobe_ThreeBays`: the sides now reach the closed door; before, there was a gap of 5 mm. Origin, size, connection points, collision and material names are unchanged.

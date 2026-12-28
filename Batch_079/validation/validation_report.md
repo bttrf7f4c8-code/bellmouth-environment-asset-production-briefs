@@ -7,7 +7,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1127_SpringGrotto_Overhang | PASS | 291483 | 8 | 18.88 x 9.20 x 9.49 |  |
-| ORRA-1153_SpringGrotto_ThreeArchFront | WARN | 89890 | 13 | 4.43 x 2.61 x 5.58 | WARN `pivot`: origin is 0.553 m outside the bounds |
+| ORRA-1153_SpringGrotto_ThreeArchFront | WARN | 90340 | 13 | 4.43 x 2.61 x 5.58 | WARN `pivot`: origin is 0.553 m outside the bounds |
 | ORRA-1158_SpringGrotto_TorrentBed | PASS | 73148 | 30 | 7.51 x 7.75 x 3.81 |  |
 | ORRA-1158_SpringGrotto_TorrentWater | PASS | 19040 | 0 | 6.23 x 6.95 x 4.16 |  |
 | ORRA-1145_SpringGrotto_PoolBasin | PASS | 131558 | 63 | 18.24 x 12.80 x 3.53 |  |
@@ -25,7 +25,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1211_FieldChannel_DryStone4m | PASS | 97372 | 8 | 4.00 x 2.95 x 1.22 |  |
 | ORRA-1211_FieldChannel_DryStone4mWater | WARN | 3840 | 0 | 4.00 x 1.12 x 0.01 | WARN `pivot`: origin is 0.477 m outside the bounds |
 | ORRA-1211_FieldChannel_SluiceDrop | PASS | 120938 | 13 | 4.01 x 2.93 x 2.73 |  |
-| ORRA-1211_FieldChannel_SluiceDropWater | WARN | 5280 | 0 | 4.00 x 1.12 x 0.45 | WARN `pivot`: origin is 0.475 m outside the bounds |
+| ORRA-1211_FieldChannel_SluiceDropWater | WARN | 5072 | 0 | 4.00 x 1.12 x 0.44 | WARN `pivot`: origin is 0.477 m outside the bounds |
 | ORRA-1096_HeadlandBell_RockyPoint | PASS | 257503 | 15 | 31.29 x 25.46 x 10.15 |  |
 | ORRA-1124_ShoreRocks_Group | PASS | 35808 | 4 | 8.02 x 4.71 x 3.26 |  |
 | ORRA-1137_ShoreRocks_Skerry | PASS | 39790 | 5 | 12.16 x 4.04 x 2.62 |  |

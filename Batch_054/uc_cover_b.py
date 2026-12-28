@@ -1,6 +1,6 @@
 """ORRA-1751 to 1760: gutters, wind and sun collectors, lamps, cabinets, bins, drains and the filter shed, all with a cover of their own."""
 from uc_base import *
-from orra_vault import arch_block
+from orra_vault import arc, arch_block, ring_bed
 
 # ---------------------------------------------------------------- 1751 covered gutter
 def leaf_gutter(seed):
@@ -142,6 +142,7 @@ def swing_flap(seed):
 # ---------------------------------------------------------------- 1759 vaulted storm drain
 def culvert_mouth(seed):
     ctx = Ctx(seed); b = ctx.b; r0, t, yv, zs, W = .62, .22, -1.55, .55, 1.45; hs = [0, .30, .58, .86, 1.14, 1.42, 1.70, 1.96]; R = r0 + t; ashlar(b, -W, W, 0, .42, hs, seed, .42, .85, sides="flr", holes=dict(f=[(W - r0 - .03, W + r0 + .03, 0, zs + r0 + .02)]), spacing=.075, moss=.4)
+    masonry_box(b, -W + .05, W - .05, .05, .37, 1.93, 1.972, 5); [masonry_box(b, *sorted((s * (r0 + .035), s * (R - .045))), *q, 6) for s in (-1, 1) for q in ((-.05, .312, -.066, zs + .02), (yv + .05, -.055, zs - .04, zs + .010))]      # mortar under the coping and where the vault meets the headwall
     r = np.random.default_rng(seed); x = -W - .06
     for l in split_len(2 * W + .12, .55, .95, r): hew(b, (l - .008, .56, .16), (x + l / 2, .20, 2.042), I3, LIME, key_seed(seed, "cp", x), r=.028, amp=.006, chips=.03, moss=.6); x += l
     for s in (-1, 1): ashlar(b, *sorted((s * R, s * r0)), yv, -.005, [0, .28, zs], key_seed(seed, "sw", s), .4, .75, sides="flr", spacing=.07, moss=.4, depth=.10)
@@ -149,14 +150,15 @@ def culvert_mouth(seed):
     for k in range(9):                                                                   # barrel of long stones along Y, inner faces on the curve
         am = (e[k] + e[k + 1]) / 2; y = yv + (.03 if k % 2 else 0.)
         for l in split_len(-.005 - y, .42, .72, r): arch_block(b, 0, zs, r0, R, am, e[1] - e[0], y, y + l, key_seed(seed, "v", k, y), rough=.006, chips=.018, moss=.6 * math.sin(am), grime=.6); y += l
-    a = np.linspace(-.07, math.pi + .07, 15); slab_grid(b, np.array([[((R - .05) * math.cos(q), y, zs + (R - .05) * math.sin(q)) for q in a] for y in (yv + .09, 0)]), .06, GRIT, 3, grime=.9); masonry_box(b, -r0 - .03, r0 + .03, .30, .40, 0, zs + r0, 4); [hew(b, (.24, .28, .30), (s * .585, .165, 1.10), I3, LIME, key_seed(seed, "cr", s), r=.02, amp=.004, chips=.015, moss=.4) for s in (-1, 1)]      # corner stones over the shoulders of the vault
+    ring_bed(b, arc(0, zs, r0, 0, math.pi), yv + .045, -.004, t)                              # mortar in the joints, behind the stones that stand 3 cm back
+    a = np.linspace(-.07, math.pi + .07, 15); slab_grid(b, np.array([[((R - .05) * math.cos(q), y, zs + (R - .05) * math.sin(q)) for q in a] for y in (yv + .09, 0)]), .06, GRIT, 3, grime=.9); masonry_box(b, -r0 - .03, r0 + .03, .30, .40, -.10, zs + r0, 4); [hew(b, (.24, .28, .30), (s * .585, .165, 1.10), I3, LIME, key_seed(seed, "cr", s), r=.02, amp=.004, chips=.015, moss=.4) for s in (-1, 1)]      # corner stones over the shoulders of the vault
     for q in np.linspace(0, math.pi, 9)[1:-1]: x = r0 * math.cos(q) * .995; rod(b, (x, -.42, .02), (x, -.42, zs + math.sqrt(max(r0 ** 2 - x ** 2, 0)) - .004), .014, IRON, key_seed(seed, "b", q), 8, grime=.8)
     [ts(b, (-r0 + .002, -.42, z), (r0 - .002, -.42, z), .012, .05, IRON, 5, up=UP, checks=0, r=.002, grime=.8) for z in (.30, .62)]
     y0 = -2.75; [hew(b, (.24, .60 - .008, .42 - .10 * k), (s * (R - .12), yv - .30 - .60 * k, (.42 - .10 * k) / 2 - .03), I3, LIME, key_seed(seed, "wk", s, k), r=.030, amp=.007, chips=.03, moss=.5) for s in (-1, 1) for k in (0, 1)]
     bed = lambda X, Y: .035 + .030 * n2_(X, Y) + .05 * (np.abs(X) / r0) ** 4; n2_ = lambda X, Y: fbm3(np.stack([X.ravel() * 3, Y.ravel() * 3, 0 * X.ravel()], 1), 8, 3).reshape(X.shape); xs = np.linspace(-r0 - .02, r0 + .02, 5); ys = np.r_[np.linspace(y0, -.02, 8)]
     for i in range(4):
         for j in range(7): hew(b, (xs[i + 1] - xs[i] - .010, ys[j + 1] - ys[j] - .010, .16), ((xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2, -.045 + r.uniform(-.012, .008)), I3, LIME, key_seed(seed, "bd", i, j), r=.026, amp=.007, chips=.03, moss=.5, grime=.8, wet=.6)
-    field(b, -r0 + .002, r0 - .002, y0 + .01, .29, .16, lambda X, Y: .060 + .010 * np.sin(X * 9 + Y * 5) * np.cos(Y * 7) - .004 * (Y < -2), WATER); prism(b, rect(-r0, r0, y0, .3), (V(0, 0, -.06), I3), .03, GRIT, 6)
+    field(b, -r0 - .035, r0 + .035, y0 + .01, .31, .16, lambda X, Y: .060 + .010 * np.sin(X * 9 + Y * 5) * np.cos(Y * 7) - .004 * (Y < -2), WATER); prism(b, rect(-r0 - .028, r0 + .028, y0, .302), (V(0, 0, -.06), I3), .03, GRIT, 6)
     for i in range(9): blob(b, (r.uniform(-.7, .7), y0 - r.uniform(-.05, .35), .02), (r.uniform(.07, .16), r.uniform(.07, .14), r.uniform(.05, .10)), LIME, key_seed(seed, "rk", i), 3, amp=.14, facet=.4, wet=.5, moss=.35)
     for s in (-1, 1): lathe(b, [(.050, 0), (.062, 0), (.062, .22), (.050, .22), (.050, .004)], (s * 1.12, .02, 1.28), (0, -1, -.06), 20, TERRA, key_seed(seed, "sp", s), grime=.7); lathe(b, [(.052, .01), (0, .01)], (s * 1.12, .02, 1.28), (0, -1, -.06), 16, GRIT, 7, grime=1.)
     [ctx.hbox(*sorted((s * W, s * (r0 + .03))), 0, .42, 0, 2.12) for s in (-1, 1)]; ctx.hbox(-r0 - .03, r0 + .03, -.44, .42, 0, 2.12); ctx.hulls += [[((R if o_ else r0) * math.cos(q) if z is None else 0, y, zs + (R if o_ else r0) * math.sin(q)) for q in (e[k], e[k + 1]) for o_ in (0, 1) for y in (yv, 0) for z in (None,)] for k in range(9)]; [ctx.hbox(*sorted((s * R, s * r0)), yv, 0, 0, zs) for s in (-1, 1)]; [ctx.hbox(*sorted((s * R, s * (R - .24))), yv - .6 * (k + 1), yv - .6 * k, 0, .39 - .10 * k) for s in (-1, 1) for k in (0, 1)]

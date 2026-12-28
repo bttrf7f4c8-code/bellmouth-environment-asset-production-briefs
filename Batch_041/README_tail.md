@@ -39,3 +39,4 @@
 The pieces named here were built again; import them again if you already have them.
 
 * `0945_HouseShell_Gable`: on the shelf over the fireplace, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.
+* `0958_MemorialStair_Foot` and `1458_MemorialStair_Wide`: coping stones, stone balls and the fire bowl now rest on the walls; before, there was an open joint of 1 to 3 cm under the stones. In `1458` the lowest coping stone lies level instead of bridging the bend. The outer size changes by 2 cm in height. Origin, collision and material names are unchanged.

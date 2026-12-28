@@ -41,7 +41,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1742_PumpShelter_LeanTo | primary | 2.24 x 2.22 x 2.67 | one-off | 13,384 | 10 | centre between the posts, z = 0 at grade; open towards -Y, boarded on +Y and half of -X |
 | ORRA-1742_PumpShelter_Lever | companion | 0.04 x 0.89 x 0.63 | one-off | 880 | 0 | the pivot pin; turns about X, 25 degrees each way |
 | ORRA-1743_WellHouse_HatchGable | primary | 2.5 x 2.65 x 2.91 | one-off | 42,676 | 10 | centre of the well, z = 0 at grade, hatch towards -Y, crank on +X |
-| ORRA-1744_JarRack_TiledHood | primary | 1.79 x 0.84 x 2.24 | one-off | 16,880 | 7 | on the wall face (y = 0) at grade, centre of the rack |
+| ORRA-1744_JarRack_TiledHood | primary | 1.79 x 0.84 x 2.24 | one-off | 17,464 | 7 | on the wall face (y = 0) at grade, centre of the rack |
 | ORRA-1745_CisternHouse_TapPorch | primary | 4.14 x 4.09 x 3.61 | one-off | 62,352 | 8 | centre of the front wall line (wall face at y = -0.20), z = 0 at grade, porch towards -Y |
 | ORRA-1746_WaterTower_BoardedIn | primary | 3.37 x 3.41 x 6.14 | one-off | 27,088 | 4 | centre of the tower, z = 0 at grade, door and tap towards -Y |
 | ORRA-1747_CasedPipe_Straight2m | primary | 2 x 0.47 x 0.63 | 2 x 0 x 0 | 14,798 | 2 | centre of the start flange; the pipe runs along +X, grade is at z = -0.21 |
@@ -60,7 +60,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1757_MeterAlcove_TiledPent | primary | 2.24 x 0.9 x 2.62 | one-off | 21,926 | 7 | on the wall line behind the alcove (y = 0) at grade, centre |
 | ORRA-1758_SwingBin_CopperHood | primary | 0.68 x 0.57 x 1.26 | one-off | 3,804 | 2 | centre of the bin, z = 0 at grade, opening towards -Y |
 | ORRA-1758_SwingBin_Flap | companion | 0.43 x 0.04 x 0.12 | one-off | 302 | 0 | hinge pin; turns about X, up to 70 degrees inwards |
-| ORRA-1759_CulvertMouth_CoveredChannel | primary | 3.02 x 3.59 x 2.27 | one-off | 31,040 | 18 | centre of the headwall face (y = 0), z = 0 at the foot of the channel |
+| ORRA-1759_CulvertMouth_CoveredChannel | primary | 3.02 x 3.59 x 2.27 | one-off | 31,330 | 18 | centre of the headwall face (y = 0), z = 0 at the foot of the channel |
 | ORRA-1760_FilterShed_Verandah | primary | 4.95 x 4.68 x 4.1 | one-off | 39,536 | 12 | centre of the front wall (y = 0), z = 0 at grade, verandah towards -Y |
 | ORRA-2241_QuayFountain_WaveWornBlock | primary | 2.5 x 1.98 x 1.9 | one-off | 24,260 | 4 | centre, z = 0 on the quay; people stand at -Y, the sea is at +Y |
 | ORRA-2242_QuayPump_StoneJacket | primary | 2.2 x 1.82 x 1.84 | one-off | 23,530 | 9 | centre, z = 0 at grade; people stand at -Y, the sea is at +Y |
@@ -293,3 +293,6 @@ The pieces named here were built again; import them again if you already have th
 
 * `1759_CulvertMouth_CoveredChannel`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. The vault is now made of whole stones, seen from above as well, and the two open corners between vault and wall are closed. Origin, size, connection points, collision and material names are unchanged.
 * `1742_PumpShelter_LeanTo`, `1743_WellHouse_HatchGable`, `1745_CisternHouse_TapPorch`, `1750_RainButt_SlattedBooth`, `1760_FilterShed_Verandah`, `2743_OldWell_SplicedPosts` and `2746_OldTank_NewStaves` (pails, casks and vats made of staves): the inside follows the taper of the outside and no longer comes out near the bottom, and the joints between the staves have proper side faces. Origin, size, connection points, collision and material names are unchanged.
+* `1759_CulvertMouth_CoveredChannel`: mortar now lies behind the joints of the stones in the face of the arch; before, one saw the sky through slits up to 14 cm high at the lower edge when standing under the arch. Origin, size, connection points, collision and material names are unchanged.
+* `1744_JarRack_TiledHood`: the hood now has closed boarding and a fillet under the clay tiles, and the lowest tiles have undersides; before, one saw through the tiles from below. The lids of the two jars are closed at the rim. Origin, size, connection points, collision and material names are unchanged.
+* `1759_CulvertMouth_CoveredChannel`: the back plate now goes down behind the bed and the water reaches the back and the sides; before, there was a line of light round the water. Mortar closes the slit under the coping and the joint between vault and headwall. Origin, size, connection points, collision and material names are unchanged.

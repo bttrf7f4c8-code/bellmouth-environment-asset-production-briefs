@@ -56,7 +56,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1144_CivicBasin_IronFountain | PASS | 64808 | 45 | 9.23 x 5.24 x 2.63 |  |
 | ORRA-1144_CivicBasin_WaterSurface | WARN | 9144 | 0 | 8.02 x 4.02 x 1.76 | WARN `pivot`: origin is 0.231 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-1145_CisternHall_PoolSurface | WARN | 18888 | 0 | 6.42 x 4.02 x 0.01 | WARN `pivot`: origin is 1.045 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
-| ORRA-1145_CisternHall_Arcades | PASS | 165848 | 62 | 8.80 x 6.20 x 5.92 |  |
+| ORRA-1145_CisternHall_Arcades | PASS | 168632 | 62 | 8.80 x 6.20 x 5.92 |  |
 | ORRA-1146_HarbourWater_Swell32m | WARN | 32768 | 0 | 32.00 x 32.00 x 0.41 | WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-1146_HarbourWater_QuayCorner | WARN | 6270 | 0 | 8.00 x 8.00 x 0.15 | WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-1147_RockShelf_ThreePools | PASS | 95111 | 39 | 9.32 x 5.50 x 1.88 |  |
@@ -71,7 +71,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1151_RutPuddles_Pair | WARN | 5892 | 0 | 5.80 x 2.03 x 0.00 | WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-1152_Spillway_BaffleBlocks | PASS | 65653 | 24 | 6.02 x 3.80 x 2.70 |  |
 | ORRA-1152_Spillway_WaterSheet | WARN | 8924 | 0 | 6.00 x 2.99 x 1.50 | WARN `pivot`: origin is 0.160 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
-| ORRA-1153_SpringHouse_ThreeArches | PASS | 180401 | 25 | 10.06 x 8.43 x 5.98 |  |
+| ORRA-1153_SpringHouse_ThreeArches | PASS | 180851 | 25 | 10.06 x 8.43 x 5.98 |  |
 | ORRA-1153_SpringHouse_WaterSurface | WARN | 15056 | 0 | 8.91 x 6.90 x 1.97 | WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-1154_WagonFord_Slabs | PASS | 82911 | 25 | 8.00 x 10.16 x 2.59 |  |
 | ORRA-1154_WagonFord_WaterSurface | WARN | 21686 | 0 | 8.00 x 8.33 x 0.04 | WARN `pivot`: origin is 0.286 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |

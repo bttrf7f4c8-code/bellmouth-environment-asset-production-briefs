@@ -94,7 +94,7 @@ the notes give its size.
 | ORRA-1144_CivicBasin_IronFountain | primary | 9.23 x 5.24 x 2.63 | one-off | 64,808 | 45 | centre of the basin, z = 0 at paving grade |
 | ORRA-1144_CivicBasin_WaterSurface | companion | 8.02 x 4.02 x 1.76 | one-off | 9,144 | 0 | same origin as ORRA-1144_CivicBasin_IronFountain |
 | ORRA-1145_CisternHall_PoolSurface | primary | 6.42 x 4.02 x 0.01 | 6.4 x 4 x 0 | 18,888 | 0 | centre of the pool, z = 0 at the walkway; the sheet sits at z = -1.05 |
-| ORRA-1145_CisternHall_Arcades | companion | 8.8 x 6.2 x 5.92 | one-off | 165,848 | 62 | centre of the pool, z = 0 at the walkway |
+| ORRA-1145_CisternHall_Arcades | companion | 8.8 x 6.2 x 5.92 | one-off | 168,632 | 62 | centre of the pool, z = 0 at the walkway |
 | ORRA-1146_HarbourWater_Swell32m | primary | 32 x 32 x 0.41 | 32 x 32 x 0 | 32,768 | 0 | corner of the 32 x 32 m sheet, z = 0 = mean water level |
 | ORRA-1146_HarbourWater_QuayCorner | companion | 8 x 8 x 0.15 | 8 x 8 x 0 | 6,270 | 0 | corner of the quay, z = 0 = mean water level; the quay fills the quadrant +X +Y |
 | ORRA-1147_RockShelf_ThreePools | primary | 9.32 x 5.5 x 1.88 | one-off | 95,111 | 39 | middle of the shelf, z = 0 at the surrounding grade; the skirt dips to -0.7 m |
@@ -109,7 +109,7 @@ the notes give its size.
 | ORRA-1151_RutPuddles_Pair | companion | 5.8 x 2.03 x 0 | one-off | 5,892 | 0 | middle between the two ruts, z = 0 on the ground, ruts along X |
 | ORRA-1152_Spillway_BaffleBlocks | primary | 6.02 x 3.8 x 2.7 | 6 x 0 x 0 | 65,653 | 24 | upstream end on the centre line, z = 0 at the ground beside the approach; flow is +X |
 | ORRA-1152_Spillway_WaterSheet | companion | 6 x 2.99 x 1.5 | one-off | 8,924 | 0 | same origin as ORRA-1152_Spillway_BaffleBlocks |
-| ORRA-1153_SpringHouse_ThreeArches | primary | 10.06 x 8.43 x 5.98 | one-off | 180,401 | 25 | middle of the outlet line is at (0, -5.4); origin under the front of the arcade, z = 0 at the gallery floor and at bank grade |
+| ORRA-1153_SpringHouse_ThreeArches | primary | 10.06 x 8.43 x 5.98 | one-off | 180,851 | 25 | middle of the outlet line is at (0, -5.4); origin under the front of the arcade, z = 0 at the gallery floor and at bank grade |
 | ORRA-1153_SpringHouse_WaterSurface | companion | 8.91 x 6.9 x 1.97 | one-off | 15,056 | 0 | same origin as ORRA-1153_SpringHouse_ThreeArches |
 | ORRA-1154_WagonFord_Slabs | primary | 8 x 10.16 x 2.59 | 8 x 0 x 0 | 82,911 | 25 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X, the ford crosses along Y |
 | ORRA-1154_WagonFord_WaterSurface | companion | 8 x 8.33 x 0.04 | 8 x 0 x 0 | 21,686 | 0 | same origin as ORRA-1154_WagonFord_Slabs |
@@ -376,3 +376,5 @@ The pieces named here were built again; import them again if you already have th
 
 * `1145_CisternHall_Arcades` and `1153_SpringHouse_ThreeArches`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. The mortar core no longer sticks out between the arches, and in `1153` the gap between wall and vault behind the columns is closed. Origin, size, connection points, collision and material names are unchanged.
 * `1143_FloodDrain_SeatSteps`: one hidden wall stone crossed the end of the tile by a hair, so that the two ends did not match there; both ends now match. Origin, size, connection points, collision and material names are unchanged.
+* `1145_CisternHall_Arcades` and `1153_SpringHouse_ThreeArches`: mortar now lies behind the joints of the stones in the face of the arch; before, one saw the sky through slits up to 14 cm high at the lower edge when standing under the arch. Origin, size, connection points, collision and material names are unchanged.
+* `1145_CisternHall_Arcades`: the core of the wall now reaches the stones above it and closes the gap over the arches; before, a line of light 1 cm high ran under them. Origin, size, connection points, collision and material names are unchanged.

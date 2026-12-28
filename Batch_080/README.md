@@ -83,12 +83,12 @@ Eleven layouts of Batch_079 once more, with the pieces of this batch in place an
 | ORRA-0215_GardenGate_PostPair_Green | companion | 1.47 x 0.31 x 2.39 | one-off | 4,848 | 3 | hinge axis of the leaf at the ground, posts along X, front towards -Y |
 | ORRA-0102_FlagPath_CurveR4_22 | companion | 1.91 x 2.23 x 0.11 | one-off | 12,532 | 2 | middle of the start edge, z = 0 at the walking surface, path towards +X, bend to the left (+Y) |
 | ORRA-0231_RoofPanel_ClayTile_2m | companion | 2.04 x 2.13 x 1.65 | 2 x 2 x 1.5 | 4,112 | 1 | outer edge of the wall head, left end |
-| ORRA-0231_EaveExtension_ClayTile_2m | companion | 2.03 x 0.93 x 1.11 | 2 x 0 x 0 | 2,878 | 1 | outer edge of the wall head, left end |
-| ORRA-1231_EaveExtension_ClayTileVeranda_4m | companion | 4.03 x 1.5 x 1.73 | 4 x 0 x 0 | 9,436 | 4 | outer edge of the wall head, left end |
-| ORRA-0231_RoofVerge_ClayTile_Left | companion | 0.54 x 2.15 x 1.68 | 0 x 2 x 1.5 | 1,854 | 1 | outer edge of the wall head at the gable wall |
-| ORRA-0231_RoofVerge_ClayTile_LeftEave | companion | 0.53 x 0.65 x 0.55 | 0 x 0 x 0 | 772 | 1 | outer edge of the wall head at the gable wall |
-| ORRA-0231_RoofVerge_ClayTile_Right | companion | 0.54 x 2.15 x 1.68 | 0 x 2 x 1.5 | 1,854 | 1 | outer edge of the wall head at the gable wall |
-| ORRA-0231_RoofVerge_ClayTile_RightEave | companion | 0.54 x 0.65 x 0.55 | 0 x 0 x 0 | 844 | 1 | outer edge of the wall head at the gable wall |
+| ORRA-0231_EaveExtension_ClayTile_2m | companion | 2.03 x 0.93 x 1.11 | 2 x 0 x 0 | 3,198 | 1 | outer edge of the wall head, left end |
+| ORRA-1231_EaveExtension_ClayTileVeranda_4m | companion | 4.03 x 1.5 x 1.73 | 4 x 0 x 0 | 10,716 | 4 | outer edge of the wall head, left end |
+| ORRA-0231_RoofVerge_ClayTile_Left | companion | 0.54 x 2.15 x 1.68 | 0 x 2 x 1.5 | 1,934 | 1 | outer edge of the wall head at the gable wall |
+| ORRA-0231_RoofVerge_ClayTile_LeftEave | companion | 0.53 x 0.65 x 0.55 | 0 x 0 x 0 | 764 | 1 | outer edge of the wall head at the gable wall |
+| ORRA-0231_RoofVerge_ClayTile_Right | companion | 0.54 x 2.15 x 1.68 | 0 x 2 x 1.5 | 1,934 | 1 | outer edge of the wall head at the gable wall |
+| ORRA-0231_RoofVerge_ClayTile_RightEave | companion | 0.54 x 0.65 x 0.55 | 0 x 0 x 0 | 836 | 1 | outer edge of the wall head at the gable wall |
 | ORRA-0232_RidgeJoint_ClayTile_2m | companion | 2.03 x 0.31 x 0.56 | 2 x 0 x 0 | 3,162 | 1 | ridge line where the undersides of both roof planes meet |
 | ORRA-0232_RidgeJoint_ClayTile_End | companion | 0.37 x 0.7 x 0.95 | one-off | 645 | 1 | ridge line at the gable wall |
 | ORRA-1162_FarTrees_LeafyGroup | companion | 23.74 x 22.36 x 13.16 | one-off | 76,001 | 9 | middle of the group at ground level |
@@ -101,12 +101,12 @@ Eleven layouts of Batch_079 once more, with the pieces of this batch in place an
 | ORRA-0293_GlazedBowl_Quinces | companion | 0.34 x 0.34 x 0.21 | one-off | 14,718 | 2 | middle of the foot ring |
 | ORRA-0300_ZincPail_WashCloth | companion | 0.33 x 0.35 x 0.29 | one-off | 4,026 | 1 | middle of the base |
 | ORRA-0300_StoneBlock_LinenCloth | companion | 1.42 x 0.8 x 0.64 | one-off | 34,940 | 1 | middle of the block at floor level |
-| ORRA-0225_BrickWall_2m | companion | 2 x 0.23 x 3.01 | 2 x 0 x 3 | 542 | 1 | outer wall face on the grid line, left end, floor level |
-| ORRA-0227_BrickWindowWall_2m | companion | 2 x 0.28 x 3.01 | 2 x 0 x 3 | 1,296 | 1 | outer wall face on the grid line, left end, floor level |
-| ORRA-0225_BrickWall_PlasterRemains_2m | companion | 2 x 0.23 x 3.01 | 2 x 0 x 3 | 17,206 | 1 | outer wall face on the grid line, left end, floor level |
-| ORRA-0227_BrickWindowWall_PlasterRemains_2m | companion | 2 x 0.28 x 3.01 | 2 x 0 x 3 | 13,429 | 1 | outer wall face on the grid line, left end, floor level |
+| ORRA-0225_BrickWall_2m | companion | 2 x 0.23 x 3 | 2 x 0 x 3 | 542 | 1 | outer wall face on the grid line, left end, floor level |
+| ORRA-0227_BrickWindowWall_2m | companion | 2 x 0.28 x 3 | 2 x 0 x 3 | 1,296 | 1 | outer wall face on the grid line, left end, floor level |
+| ORRA-0225_BrickWall_PlasterRemains_2m | companion | 2 x 0.23 x 3 | 2 x 0 x 3 | 17,206 | 1 | outer wall face on the grid line, left end, floor level |
+| ORRA-0227_BrickWindowWall_PlasterRemains_2m | companion | 2 x 0.28 x 3 | 2 x 0 x 3 | 13,429 | 1 | outer wall face on the grid line, left end, floor level |
 | ORRA-0225_BrickWall_CornerQuoins | companion | 0.52 x 0.52 x 3 | 0 x 0 x 3 | 1,188 | 1 | outer edge of the corner, floor level; walls run along +X and +Y |
-| ORRA-0228_BrickDoorwayWall_2m | companion | 2 x 0.25 x 3.1 | 2 x 0 x 3 | 1,228 | 3 | outer wall face on the grid line, left end, floor level |
+| ORRA-0228_BrickDoorwayWall_2m | companion | 2 x 0.25 x 3.09 | 2 x 0 x 3 | 1,228 | 3 | outer wall face on the grid line, left end, floor level |
 | ORRA-0229_BrickGable_LeftHalf_2m | companion | 2 x 0.2 x 1.49 | 2 x 0 x 1.5 | 90 | 1 | outer wall face, lower left corner, on the wall head |
 | ORRA-0229_BrickGable_RightHalf_2m | companion | 2 x 0.2 x 1.49 | 2 x 0 x 1.5 | 90 | 1 | outer wall face, lower left corner, on the wall head |
 | ORRA-0229_GablePanel_RightHalf_2m | companion | 2.07 x 0.19 x 1.58 | 2 x 0 x 1.5 | 1,250 | 1 | outer wall face, lower left corner, on the wall head |
@@ -245,3 +245,11 @@ All tests ran on the finished files in Blender and Python. **Nothing has been op
 
 ## Rebuild
 `python generator.py --previews --closeups` rebuilds the meshes in this folder. `python scenes.py [name ...]` places, checks and renders the layouts; it needs the whole repository, Batch_079 included (its sky, and its rocks for the pictures of the surf).
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0225_BrickWall_2m`, `0225_BrickWall_PlasterRemains_2m`, `0225_BrickWall_CornerQuoins`, `0227_BrickWindowWall_2m`, `0227_BrickWindowWall_PlasterRemains_2m` and `0228_BrickDoorwayWall_2m`: the top of the wall now ends at 2.993 m like the other walls of the kit; before, it lay exactly in the plane of the floor boards at 3.000 m and flickered. Origin, connection points, collision and material names are unchanged.
+* `0231_EaveExtension_ClayTile_2m`, the four `0231_RoofVerge_ClayTile` pieces and `1231_EaveExtension_ClayTileVeranda_4m`: the clay tiles at eave and verge now have undersides and side faces; before, one looked through them from the street. Origin, size, connection points, collision and material names are unchanged.
+* The four `0231_RoofVerge_ClayTile` pieces: the mortar along the gable now follows the underside of each tile; before, it came up through the tiles as a pale line. Origin, size, connection points, collision and material names are unchanged.

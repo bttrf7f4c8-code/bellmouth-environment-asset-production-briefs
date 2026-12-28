@@ -6,15 +6,17 @@ from ak_roofs import stamp, _tpl_pantile, ridge
 ZR = .190; SHAKES = K.shakes                               # height of the ridge tiles above the ridge line of the kit
 def claytiles(b, f, u0, u1, v0, v1, seed, w=.1425, step=0., ends=None, moss=.30, ex=.3125):
     """Interlocking clay tiles, ten to a panel of 2 m, eight courses to a slope of 2.5 m. The columns and courses run on over the seams of the pieces."""
-    n = int(round((v1 - v0) / ex)); m = max(1, int(round((u1 - u0) / .2))); cw = (u1 - u0) / m; A_, C_ = np.meshgrid(u0 + (np.arange(m) + .5) * cw, v0 + np.arange(n) * ex); A_, C_ = A_.ravel(), C_.ravel(); ln = ex + .07; stamp(b, _tpl_pantile(cw, ln), mv(f, w=w + .001), A_, C_, CLAY, seed, jit=(.004, .006, .003), moss=moss, ang=.010, sy=np.clip((v1 + .015 - C_) / ln, .12, 1))
-    if v0 < 0: T(b, u0 + .001, u1 - .001, v0 + .012, v0 + .050, w - .001, w + .026, GRIT, seed + 5, "u", f, r=.004, checks=0, grime=.6)                                        # mortar under the lowest course
-    if m == 1: x = u0 + .012 if u0 < -.1 else u1 - .046; T(b, x, x + .034, v0 + .004, v1 - .004, w - .001, w + .036, GRIT, seed + 6, "v", f, r=.005, checks=0, grime=.6)       # mortar edge along the gable
+    n = int(round((v1 - v0) / ex)); m = max(1, int(round((u1 - u0) / .2))); cw = (u1 - u0) / m; A_, C_ = np.meshgrid(u0 + (np.arange(m) + .5) * cw, v0 + np.arange(n) * ex); A_, C_ = A_.ravel(), C_.ravel(); ln = ex + .07; stamp(b, _tpl_pantile(cw, ln, m == 1 or v0 < 0), mv(f, w=w + .001), A_, C_, CLAY, seed, jit=(.004, .006, .003), moss=moss, ang=.010, sy=np.clip((v1 + .015 - C_) / ln, .12, 1))
+    if v0 < 0: T(b, u0 + .001, u1 - .001, v0 + .012, v0 + .050, w - .001, w + .019, GRIT, seed + 5, "u", f, r=.004, checks=0, grime=.6)                                        # mortar under the lowest course
+    if m == 1:                                                                                # mortar under the outer edge of the tiles along the gable: one wedge for each course, its top inside the thickness of the tile
+        left = u0 < -.1; x = u0 + .012 if left else u1 - .046; h0, h1 = (.015, .005) if left else (.045, .031); O, R = f
+        for k in range(n): a, c = v0 + k * ex - .008, min(v0 + (k + 1) * ex - .012, v1 - .004); a = max(a, v0 + .004); prism(b, ccw(np.array([(a, w - .001), (c, w - .001), (c, w + h1), (a, w + h0)])), (O + R[:, 0] * (x + .034), np.stack([R[:, 1], R[:, 2], R[:, 0]], 1)), .034, GRIT, seed + 6 + k, grime=.6)
 def tiled(fn, seed, note):
     """Builds a roof piece of the kit with clay tiles in the place of the shakes."""
     K.shakes = claytiles
     try: q = fn(seed)
     finally: K.shakes = SHAKES
-    q["notes"] = note; q["view"] = dict(q["view"], fill=.76); return q
+    q["notes"] = note; q["view"] = dict(q["view"], fill=.76); q.setdefault("ring_z", q["view"].get("ground_z", -.004)); return q
 def panel(seed): return tiled(K.roof_panel, seed, "Clay-tiled roof panel over one grid square: 2.00 m along the eave, 2.00 m of depth, 1.50 m of rise. Rafters and boarding as in RoofPanel_2m. The other side of the roof is the same piece turned by 180 degrees.")
 def eaves(seed): return tiled(K.eave, seed, "Carries a clay-tiled roof 0.50 m out over the wall: rafter tails, eave board, two curved struts, mortar under the lowest course of tiles. Fits RoofPanel_ClayTile_2m, place as EaveExtension_2m.")
 def verge_l(seed): return tiled(K.verge, seed, "Overhang of a clay-tiled roof beside its left end, 0.25 m, with barge board and a mortar edge. Place as RoofVerge_Left.")

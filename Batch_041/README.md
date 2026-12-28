@@ -65,7 +65,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-0955_SealedDoor_Narrow | primary | 2.38 x 1.11 x 2.36 | one-off | 43,272 | 8 | centre of the back on the wall plane y = 0, at ground level; the front faces -Y (Unreal: +Y) |
 | ORRA-0956_GlyphPanel_Corner | primary | 1.39 x 1.13 x 0.86 | one-off | 52,220 | 2 | centre on the ground |
 | ORRA-0957_RelicFragments_HalfBowl | primary | 0.59 x 0.53 x 0.32 | one-off | 5,792 | 1 | centre on the ground |
-| ORRA-0958_MemorialStair_Foot | primary | 3.2 x 2.15 x 1 | one-off | 51,714 | 5 | back edge of the third step, centre, at the lower ground level; you climb towards +Y (Unreal: -Y) |
+| ORRA-0958_MemorialStair_Foot | primary | 3.2 x 2.15 x 0.98 | one-off | 51,714 | 5 | back edge of the third step, centre, at the lower ground level; you climb towards +Y (Unreal: -Y) |
 | ORRA-0959_ResearchAnnex_InstrumentHut | primary | 3.73 x 3.3 x 3.4 | one-off | 146,620 | 3 | centre of the plan at ground level; the door faces -Y (Unreal: +Y) |
 | ORRA-0960_BuriedFoundation_Corner | primary | 3 x 2.5 x 1 | one-off | 16,528 | 4 | centre at the level of the old floor; the bank rises towards +Y (Unreal: -Y). Its rim lies 5 cm below z = 0 |
 | ORRA-1441_ReliefFrieze_4m | primary | 4.14 x 0.98 x 1.55 | one-off | 171,238 | 4 | centre of the back on the wall plane y = 0, at ground level; the front faces -Y (Unreal: +Y) |
@@ -85,7 +85,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1455_SealedArchiveDoor_FourLeaves | primary | 5.79 x 1.47 x 4.34 | one-off | 146,460 | 7 | centre of the back on the wall plane y = 0, at ground level; the front faces -Y (Unreal: +Y) |
 | ORRA-1456_GlyphPanel_ThreeSlabs | primary | 5.23 x 1.5 x 1.98 | one-off | 290,178 | 6 | centre of the back at ground level; the front faces -Y (Unreal: +Y) |
 | ORRA-1457_RelicFragments_StoreRow | primary | 5.5 x 3.1 x 1.11 | one-off | 60,170 | 11 | centre of the pit at the level of the old floor |
-| ORRA-1458_MemorialStair_Wide | primary | 7.63 x 6.34 x 2.24 | one-off | 305,228 | 22 | top edge of the stair, centre, at the lower ground level; you climb towards +Y (Unreal: -Y) |
+| ORRA-1458_MemorialStair_Wide | primary | 7.63 x 6.34 x 2.22 | one-off | 305,228 | 22 | top edge of the stair, centre, at the lower ground level; you climb towards +Y (Unreal: -Y) |
 | ORRA-1459_ResearchAnnex_Portico | primary | 15.03 x 9.16 x 4.55 | one-off | 675,236 | 22 | centre of the plan at ground level; the front faces -Y (Unreal: +Y) |
 | ORRA-1460_BuriedFoundation_Excavation | primary | 11 x 8 x 1.68 | one-off | 156,840 | 22 | centre at the level of the old floor; the slope rises towards +Y (Unreal: -Y). Its rim lies 5 cm below z = 0 |
 | ORRA-0946_RubbleKit_CornicePiece | companion | 1.61 x 1.09 x 0.65 | one-off | 42,628 | 1 | centre on the ground |
@@ -230,3 +230,4 @@ Warnings:
 The pieces named here were built again; import them again if you already have them.
 
 * `0945_HouseShell_Gable`: on the shelf over the fireplace, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.
+* `0958_MemorialStair_Foot` and `1458_MemorialStair_Wide`: coping stones, stone balls and the fire bowl now rest on the walls; before, there was an open joint of 1 to 3 cm under the stones. In `1458` the lowest coping stone lies level instead of bridging the bend. The outer size changes by 2 cm in height. Origin, collision and material names are unchanged.

@@ -23,7 +23,7 @@ def lc_top(x, y, yf): return LC_H - .20 * np.exp(-np.maximum(y - yf, 0) / .16) +
 
 def lc_solid(b, fld, lo_y, yb, seed, floor=None, keep=None, vox=4 / 118):
     m = lambda c, n: ((n[:, 2] > .55) & (c[:, 2] > LC_H - .32)) | ((n[:, 2] > .86) & (pn(c, .9, 6218, 2, LC_L) > .10) & (c[:, 2] > 1.1)); mats = (CLIFF, GRASS) if floor is None else (CLIFF, GRASS, GRAVEL); mf = m if floor is None else (lambda c, n: np.where(floor(c, n), 2, m(c, n)))
-    solid(b, fld, (-7 * vox, lo_y, -.44), (LC_L + 7 * vox, yb, LC_H + .22), vox, mats, mf, lambda V: lc_bed(V[:, 0], V[:, 2]), lambda V, N: rough(V, LC_L, .62, 6214), lay_paint(6216, LC_L), keep=keep, seed=seed); V = verts(b)
+    solid(b, fld, (-7 * vox, lo_y, -.44), (LC_L + 7 * vox, yb, LC_H + .22), vox, mats, mf, lambda V: lc_bed(V[:, 0], V[:, 2]), lambda V, N: rough(V, LC_L, .62, 6214), lay_paint(6216, LC_L), keep=keep, seed=seed, hold=(0., LC_L)); V = verts(b)
     end_sheets(b, fld, [(0., -1), (LC_L, 1)], (lo_y, -.44), (yb, LC_H + .16), CLIFF); prism(b, rect(0, LC_L, -.44, LC_H - .02), frame((LC_L, yb - .01, 0), (0, 1, 0)), .01, CLIFF, back=False); return V
 
 LC_CON = [("start", (0, .4, 0), (-1, 0, 0)), ("end", (4, .4, 0), (1, 0, 0)), ("cliff top", (2, 2, 3), (0, 1, 0))]

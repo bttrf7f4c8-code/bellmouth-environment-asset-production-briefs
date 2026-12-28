@@ -261,3 +261,4 @@ The pieces named here were built again; import them again if you already have th
 
 * `0783_TiledArch_FireBasket` and `1282_TownOven_TwoMouths`: the sawn ends of the logs show end grain and rings; before, they carried the bark texture. In `1282` the mortar of the four chimney walls no longer shares a plane at the corners. Origin, size, connection points, collision and material names are unchanged.
 * `0784_GreenCupboard_KneadingSlide` and `1297_PantryWall_ThreeBays`: a thin loose tongue inside the boards closes the open joints of 4 mm, so no light comes through. Origin, collision and material names are unchanged.
+* `0784_GreenCupboard_KneadingSlide`: the boards of the kneading slide lie close together; before, they had gaps of 4 mm. `1298_SpiceWall_DrawersAndJars`: the back now reaches the lowest shelf, so no light comes through under the drawers. Origin, connection points, collision and material names are unchanged.

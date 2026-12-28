@@ -341,9 +341,10 @@ def culvert(seed):
             for k, l in enumerate(split_len(hw - ri, .30, .55, np.random.default_rng(key_seed(seed, "j", ci, sg)))): a, c = sg * x, sg * (x + l); out.append((min(a, c), max(a, c), z, z + h, key_seed(seed, "j", ci, sg, k))); x += l
         z += h
     wall_face(b, fr, out, depth=.30, clip=clip, moss=.45, rr=.020, dome=.014); arch_ring(b, fr, 0, sp, ri, ro, 0, math.pi, 13, .36, seed, moss=.3)
-    lining(b, 0, sp, ri, 0, math.pi, .336, 1.995, key_seed(seed, "v"), 9, lo=.42, hi=.62, shift=.15, least=.06, under=(.03, 1.99), ring=.24, moss=.3, wet=.5, grime=.95)
+    lining(b, 0, sp, ri, 0, math.pi, .336, 1.995, key_seed(seed, "v"), 9, lo=.42, hi=.62, shift=.15, least=.06, front=(-.021, None, .28), ring=.24, moss=.3, wet=.5, grime=.95)
     for sg in (-1, 1): wall_face(b, frame((sg * ri, 0, 0), (-sg, 0, 0)), [(a if sg < 0 else -c, c if sg < 0 else -a, z0, z1, i) for a, c, z0, z1, i in courses(1.75, [.27, .25, .24], .35, .6, key_seed(seed, "in", sg), 0, -.16, False, .25)], depth=.22, moss=.4, wet=.6)
     for sg in (-1, 1): prism(b, rect(*sorted((sg * (ri + .05), sg * (hw - .03))), -.3, top - .02), frame((0, .04, 0), (0, -1, 0)), .42, GRIT, 3, grime=.9)
+    for sg in (-1, 1): prism(b, rect(*sorted((sg * (ri + .056), sg * (ri + .19))), -.29, sp + .03), frame((0, .44, 0), (0, -1, 0)), 1.54, GRIT, 7, grime=.9, wet=.5)      # mortar behind the side walls
     prism(b, rect(-hw + .03, hw - .03, sp + ro - .06, top - .02), frame((0, .05, 0), (0, -1, 0)), .42, GRIT, 4, grime=.9); prism(b, rect(-ri - .25, ri + .25, -.3, sp + ro), frame((0, 2.0, 0), (0, -1, 0)), .05, GRIT, 5, grime=1., wet=.8)
     for sg in (-1, 1):                                                 # splayed wing walls with raking copings
         d = np.array([sg * math.sin(math.radians(35)), -math.cos(math.radians(35)), 0]); O = np.array([sg * (hw - .22), .02, 0.]); nrm = np.array([-sg * d[1], sg * d[0], 0]) * 1.; nrm = -nrm if nrm[0] * sg > 0 else nrm; Lw = 1.7; topz = lambda u: 1.62 - .92 * u / Lw
@@ -399,12 +400,12 @@ def footbridge(seed):
             if p is None: return None
             c = poly_centroid(p); x = us * c[0]
             if c[1] < spz + .12: 
-                if .70 < x < 5.30: return None
+                if .92 < x < 5.08: return None
                 return clip_poly(p, (us, 0), .755) if x < 3 else clip_poly(p, (-us, 0), -5.245)
             return tc(p) if math.hypot(x - cx, c[1] - cz) < R + 1.2 else p
         hs = [.26, .24, .22, .25, .22, .24, .22, .22, .22, .22, .2, .2]; wall_face(b, fr, flip([q for q in courses(X1, hs, .32, .62, key_seed(seed, sg), 0, bot, False)]), depth=.30, clip=clip, moss=.35, rr=.020, dome=.014, min_area=.008)
         g = Buf(); arch_ring(g, fr, us * cx, cz, R, R + ring, math.pi / 2 - ha, math.pi / 2 + ha, 17, .46, key_seed(seed, "r", sg), proud=.035, moss=.25); b.merge(g)
-        for x0, x1 in ((0, .95), (5.05, 6.0)): prism(b, (lambda p: p if poly_area(p) > 0 else p[::-1])(np.array([(us * x0, bot), (us * x1, bot), (us * x1, float(zd(min(x1, 5.))) - .2 if x0 == 0 else -.05), (us * x0, -.05 if x0 == 0 else .10)])), (fr[0] - np.array([0, sg * .04, 0]), fr[1]), .30, GRIT, 3, grime=.9)
+        for x0, x1 in ((0, .95), (5.05, 6.0)): prism(b, (lambda p: p if poly_area(p) > 0 else p[::-1])(np.array([(us * x0, bot), (us * x1, bot), (us * x1, float(zd(min(x1, 5.))) - .09 if x0 == 0 else -.05), (us * x0, -.05 if x0 == 0 else .10)])), (fr[0] - np.array([0, sg * .04, 0]), fr[1]), .30, GRIT, 3, grime=.9)
         n = 24; t = np.linspace(math.pi / 2 + ha, math.pi / 2 - ha, n)                                       # spandrel backing above the ring
         for t0, t1 in zip(t[:-1], t[1:]):
             a_, c_ = [(cx + (R + .12) * math.cos(q), cz + (R + .12) * math.sin(q)) for q in (t0, t1)]; p = np.array([(us * a_[0], a_[1]), (us * c_[0], c_[1]), (us * c_[0], float(zd(c_[0])) - .10), (us * a_[0], float(zd(a_[0])) - .10)]); prism(b, p if poly_area(p) > 0 else p[::-1], (fr[0] - np.array([0, sg * .05, 0]), fr[1]), .2, GRIT, 2, grime=.9)
@@ -420,8 +421,8 @@ def footbridge(seed):
             z += h
         x = -.04
         for k, l in enumerate(split_len(X1 + .08, .6, .95, np.random.default_rng(key_seed(seed, "c", sg)))): block(g, (l - .008, PT + .10, .11), (x + l / 2, yc, z + .055), mat=LIME, seed=key_seed(seed, "c", sg, k), r=.020, step=(.08, .06, .05), amp=.005, chips=.014, moss=.45); x += l
-        block(g, (X1, PT - .10, z - .02), (X1 / 2, yc, z / 2), mat=GRIT, seed=4, r=.004, step=(.3, .2, .3), amp=0, grime=.9); b.merge(g.deform(shear))
-    lining(b, cx, cz, R, math.pi / 2 - ha, math.pi / 2 + ha, -hw + .43, hw - .43, key_seed(seed, "s"), 17, lo=.38, hi=.6, shift=.2, least=.06, under=(-hw + .03, hw - .03), moss=.2, wet=.35, grime=.9)      # soffit
+        block(g, (X1 - .012, PT - .10, z + .05), (X1 / 2, yc, z / 2 + .01), mat=GRIT, seed=4, r=.004, step=(.15, .2, .3), amp=0, grime=.9); b.merge(g.deform(shear))
+    lining(b, cx, cz, R, math.pi / 2 - ha, math.pi / 2 + ha, -hw + .43, hw - .43, key_seed(seed, "s"), 17, lo=.38, hi=.6, shift=.2, least=.06, front=(-hw - .026, hw + .026, .30), moss=.2, wet=.35, grime=.9)      # soffit
     for x_, d in ((1., 1), (5., -1)): wall_face(b, frame((x_, 0, 0), (d, 0, 0)), [(a, c, z0, z1, i) for a, c, z0, z1, i in courses(2 * hw + .02, [.26, .24, .22, .25], .38, .66, key_seed(seed, "ab", d), 0, bot, False, -hw - .01)], depth=.25, moss=.55, wet=.45); 
     bed = lambda X, Y: zd(X) - .020; field(b, 0, X1, -W / 2 - .02, W / 2 + .02, .06, bed, GRIT, lambda X, Y, Z: np.stack([0 * X + .1, .45 + .5 * pnoise_xy(X, Y, 6., 14, 1161, 2), 0 * X + .5, 0 * X + .5], -1))
     lay = [(p + (x_, 0.), i) for x_ in (1., 3., 5.) for p, i in slab_layout(2., 1162, int(x_))]

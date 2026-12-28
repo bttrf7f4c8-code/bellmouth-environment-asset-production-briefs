@@ -24,7 +24,10 @@ FIT = {1121: [(0, 0, 180, [(C6, 0, 0)], 1), (16, 0, 0, [(C6, 0, 0)], 0)], 1128: 
        1126: [(0, 0, 180, [(BK, 0, 0)], 1), (*q, -45, [(BK, -.62, 0)], 0)], 1130: [(0, 0, 180, [(TE, 0, 0), (TE, -4, 2)], 1), (8, 0, 0, [(TE, 0, 0), (TE, 4, 2)], 0)],
        1138: [(0, 0, 180, [(GU, 0, 0)], 1), (0, -3.4, 180, [(GU, 0, 0)], 0)], 1139: [(0, 0, 180, [(TE, 0, 0)], 1), (4, 4, 90, [(TE, 0, 0)], 0)]}
 def tile_seams(me): import cut_caps; [cut_caps.snap_seam(me, ax, 4.) for ax in (0, 1)]
-def fitted(n, f): return (lambda seed: dict(f(seed), post=ends(*FIT[n]))) if n in FIT else (lambda seed: dict(f(seed), post=tile_seams)) if n == 1135 else f
+TAMED = (627, 628, 1121, 1127, 1128, 1129)          # thin bed edges mended later (geo_base.tame): the collision stays as it was
+def fitted(n, f):
+    if n in TAMED: f = N.mended(f)
+    return (lambda seed: dict(f(seed), post=ends(*FIT[n]))) if n in FIT else (lambda seed: dict(f(seed), post=tile_seams)) if n == 1135 else f
 def main():
     for n, d, nm, f, l in ITEMS: B.add(n, d, nm, CAT, fitted(n, f), lod=l, priority="P1_Map_Core" if n <= 1000 else "P2_Map_Variation")
     import orra_ground_hulls; orra_ground_hulls.wrap(B, {"ScreeTongue_NarrowFan": (28, 16), "PathSlab_Polished": (6, 0), "BoulderField_WithTrack": (31, 30), "ScreeApron_8m_Path": (28, 0), "RiverBluff_Bend45": (48, 0, .10), "GrassRidge_14m": (28, 0), "StormBeach_ThreeRidges": (16, 0), "TidalPlatform_SurgeGullies": (24, 0), "TerraceNose_90deg": (24, 0)})      # collision fitted to the finished surface

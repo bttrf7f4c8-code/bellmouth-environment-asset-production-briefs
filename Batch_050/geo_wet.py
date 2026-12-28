@@ -1,5 +1,6 @@
 """ORRA-1621 to 1640: wet, shaded erosion forms. Springs, seeps, lime crust, moss, soaked turf. No water surface is part of a mesh: the notes give the level for each pool."""
 from geo_kit import *
+import geo_base as GB
 
 def rimstone(X, Y, c, R, n, H, seed, sy=1., rim=.045, dish=.05, lip=.10):
     """Height of a lime terrace: n pools step down from c outwards over the radius R, each behind a scalloped rim."""
@@ -158,7 +159,8 @@ def weep_shelter(seed):
         hol = 1.95 * np.clip(1 - ((Z - 1.25) / 1.02) ** 4, 0, 1) ** .6 * np.clip(1 - (np.abs(X + .10) / 2.70) ** 3.6, 0, 1) * (Y < 2.9); hol = np.maximum(hol, 1.05 * np.clip(1 - (np.abs(X + .10) / 2.70) ** 3.6, 0, 1) * (Z < 1.)); d0h = np.maximum(d0, (y0 + hol * (1 + .14 * pn2(X[:, :, 0], 0 * X[:, :, 0], .9, 16291, 2)[:, :, None]) - Y) * .8); near = np.abs(d0h) < 1.; rel = np.zeros(near.shape); rel[near] = bed_relief(u[near], Z3[near], 1629, None, v[near], amp=.30, fallen=.10, sp=(2.6, 5.5)); d = d0h - rel * np.where(hol > .15, .5, 1.); fl = np.maximum(d0 + .1, Z - .05 - .03 * pnoise_xy(X[:, :, 0] + 0 * Y[:, :, 0], Y[:, :, 0] + 0 * X[:, :, 0], 12., 16, 16292)[:, :, None])
         xx, yy = np.broadcast_arrays(X[:, :, 0], Y[:, :, 0]); h = np.full(xx.shape, .60); wn = pnoise_xy(xx, yy, 12., 40, 16293, 2)
         for x, y, a, c in BA: e = np.hypot((xx - x) / a, (yy - y) / c) + .15 * wn; h = h + .05 * np.exp(-((e - 1.05) / .14) ** 2) - .15 * sstep(1., .72, e)
-        bench = np.maximum(np.maximum(Z - h[:, :, None], y0 + 1.02 + .10 * np.sin(2.3 * X) + .09 * pn2(X[:, :, 0], 0 * X[:, :, 0], 2.6, 16288, 3)[:, :, None] + .05 * wn[:, :, None] - Y), np.abs(X + .10) - 2.6); return np.maximum(np.minimum(np.minimum(d * .85, bench * .8), fl), Z - 3.50 + .10 * pnoise_xy(xx, yy, 12., 8, 16294)[:, :, None])
+        bench = np.maximum(np.maximum(Z - h[:, :, None], y0 + 1.02 + .10 * np.sin(2.3 * X) + .09 * pn2(X[:, :, 0], 0 * X[:, :, 0], 2.6, 16288, 3)[:, :, None] + .05 * wn[:, :, None] - Y), np.abs(X + .10) - 2.6); D = np.maximum(np.minimum(np.minimum(d * .85, bench * .8), fl), Z - 3.50 + .10 * pnoise_xy(xx, yy, 12., 8, 16294)[:, :, None])
+        return np.maximum(D, Y - np.minimum(4.45 + .45 * rel, 4.68)) if GB.TAME else D          # the beds at the back end inside the working box, each at its own depth
     tz = lambda c: (c[:, 1] > .8) & (c[:, 1] < 2.5) & (c[:, 2] > .12) & (np.abs(c[:, 0]) < 2.6) & ((c[:, 2] < .72) | (c[:, 2] < 1.9) & (pn(c * (1, 1, .22), 1.7, 16295, 3) > .06))
     def paint(V, N, cav, C): C = strata_paint(16296)(V, N, cav, C); i = (V[:, 1] > .45) & (V[:, 1] < 2.6) & (V[:, 2] < 2.4) & (np.abs(V[:, 0]) < 2.7); C[:, 0] = np.where(i, np.clip(.5 + .7 * pn(V * (1, 1, .15), 2., 16297, 2), .3, .92), C[:, 0]); C[:, 1] = np.where(i, .75 * sstep(0, .35, pn(V, 1.6, 16298, 3)) * bell(V[:, 2], 1.2, .9), C[:, 1]); return C
     solid(b, fld, (-4., -.62, -.36), (4., 4.7, 3.70), .045, (CLIFF, GRASS, EARTH, TUFA), lambda c, n: np.where(tz(c), 3, np.where((n[:, 2] > .72) & (c[:, 2] < .3), 2, (n[:, 2] > .72) & (c[:, 2] > 2.3) & (pn(c, .7, 16299, 3) > -.14))), lambda V: V[:, 2] + off + .03 * V[:, 0], lambda V, N: rough(V, None, .8, 1629) * np.where((V[:, 1] > .7) & (V[:, 1] < 2.6) & (V[:, 2] < .75) & (V[:, 2] > .1), .25, 1), paint, seed=seed); V = b.V[-1]
@@ -285,6 +287,19 @@ def spring_marsh(seed):
     H = [box_hull(-hx, hx, -hx, hx, -.68, -.40)] + [[(x + s * .85 * math.cos(q), y + s * .85 * math.sin(q), z) for q in np.arange(6) * math.pi / 3 for z in (-.5, -.42 + h * .92)] for x, y, s, h in T] + [[(hx * c2, hx * s2, z) for c2, s2 in q for z in (-.6, 0.)] for q in (((-1, -1), (-.98, -1), (-1, 1), (-.80, .75), (-.80, -.55)), ((1, -1), (.98, -1), (1, 1), (.80, .75), (.80, -.55)), ((-1, 1), (1, 1), (-.7, .82), (.7, .82)))]
     return dict(buf=b, hulls=H, module=(7, 7, 0), tiles=(), sharp=60., grid=1., pivot="centre of the 7 x 7 m footprint; edges at z = 0 except the outflow, hollow 0.4 m deep", connections=[("outflow", (float(out(-hx)), -hx, -.36), (0, -1, 0))], view=dict(ground_z=-.70, az=-112, eye=2.5, fill=.62), close=dict(at=(-.4, -.4, -.2), dist=2.4, pitch=28, az=-115), notes="Lower the landscape by 0.7 m under the footprint. Spring eye with washed gravel at (-0.6, 0.7), black silt between about 45 sedge humps, outflow on the -Y edge. Water plane at z = -0.32: the humps stay 0.1 to 0.25 m above it and work as stepping places. Tall rushes come from the plant batches.")
 
+def wrack(b, P, L, seed):
+    """Weed that lies on a ledge, goes over its edge and hangs down in front of it. P = points near the edge; the edge itself is measured on the rock."""
+    if not GB.FINS: return hairs(b, P, L, seed, WRACK, (.008, .020), .9, .18, (0, -.09))          # reference for the collision
+    from mathutils.bvhtree import BVHTree
+    V, F = b.V[0], b.F[0] - b.F[0][b.F[0] >= 0].min(); T = BVHTree.FromPolygons(V.tolist(), [[int(i) for i in f if i >= 0] for f in F]); g = np.random.default_rng(seed)
+    down = lambda x, y, z: (lambda h: -9. if h is None else h)(T.ray_cast((x, y, z), (0, 0, -1))[3])
+    for q, p in enumerate(P):
+        d, ra, a, c = g.uniform(.5, 1.) * L, g.uniform(.008, .020), *g.normal(0, .18, 2); top = p[2] + .12; Y = np.arange(p[1] + .34, p[1] - .34, -.012); Z = top - np.array([down(p[0], y, top) for y in Y]); Z[Z > top + 1] = -9.
+        k = next((i for i in range(6, len(Y) - 12) if Z[i] > p[2] - .06 and Z[i + 7] < Z[i] - .08), None)          # the first place, coming from the land, where the rock ends
+        if k is None: continue
+        m = next((i for i in range(k, k + 8) if Z[i + 2] < Z[i] - .04), k + 7); e, z = Y[m], Z[m]; d = min(d, max(.10, z - Z[m + 3:m + 8].max() + .05)); f = min(.05, ra * 1.6); h = lambda t: (p[0] + a * d * t * t + .012 * math.sin(4 * t + q), e - f - .012 + c * d * t * t * .4 - .02 * t, z - .012 - d * t)
+        strand(b, [(p[0] + .02 * math.sin(q), Y[k - 6], Z[k - 6] - ra * .7), (p[0] + .01 * math.sin(q), Y[k - 3], Z[k - 3] + ra * .35)] + [(p[0], Y[k], Z[k] + ra * .45)] * (m > k + 1) + [(p[0], e - .004, z + ra * .45)] + [h(t) for t in (.12, .4, .7, 1.)], ra, key_seed(seed, q), WRACK, .9)
+
 def undercut_shelf(seed):
     b = Buf(); r = np.random.default_rng(seed); PO = [(1.35, 1.62, .55, .30), (2.75, 1.80, .62, .34), (4.25, 1.58, .70, .36), (5.65, 1.72, .50, .30), (6.75, 1.50, .38, .26)]; W = lambda x: box_w(x, .8, 1.7, 7.2, 6.3)
     def change(Hh, X, Y):
@@ -303,7 +318,7 @@ def undercut_shelf(seed):
     P = []
     for k in (1, 2, 3):
         for q in range(75): x = r.uniform(1.2, 6.8); y = one(lambda a, c: bench_line(k, a, c)[0], x, FR[k][0]); P.append((x, y + r.uniform(-.01, .06), one(hz, x, y + .12) + .01))
-    hairs(b, P, .34, seed + 2, WRACK, (.008, .020), .9, .18, (0, -.09)); n = 200; x = r.uniform(.3, 7.7, n); y = r.uniform(.1, 4., n); s = r.uniform(.012, .05, n); pebbles(b, np.c_[x, y, hz(x[:, None], y[:, None])[:, 0]], s, seed, LIME, wet=.8, per=TS_L)
+    wrack(b, P, .34, seed + 2); n = 200; x = r.uniform(.3, 7.7, n); y = r.uniform(.1, 4., n); s = r.uniform(.012, .05, n); pebbles(b, np.c_[x, y, hz(x[:, None], y[:, None])[:, 0]], s, seed, LIME, wet=.8, per=TS_L)
     return dict(buf=b, clips=tile_clips(0, TS_L), hulls=shelf_hulls((0, 8)), **SHELF_KW, connections=SHELF_CON, pivot="start of the run (x = 0), seaward side y = 0, land side y = 5 at z = 0; lowest bench z = -0.98", view=dict(ground_z=-1.03, az=-108, eye=2.6, target_z=-.45, fill=.80), close=dict(at=(4.2, 1.7, -.6), dist=2.6, pitch=26, az=-112), notes="Waves have hollowed the two upper steps to overhangs up to 0.8 m deep, five pools lie in a row on the second bench and drain into each other, weed hangs from the edges. Ends and land side are those of ORRA-0137. Pool water about z = -0.72.")
 
 def seep_gully(seed):

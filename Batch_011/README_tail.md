@@ -29,3 +29,5 @@ The pieces named here were built again; import them again if you already have th
 The pieces named here were built again; import them again if you already have them.
 
 * `0112_CulvertEntrance_Light`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. Origin, size, connection points, collision and material names are unchanged.
+* `0112_CulvertEntrance_Light`: mortar now lies behind the joints of the stones in the face of the arch; before, one saw the sky through slits up to 14 cm high at the lower edge when standing under the arch. Origin, size, connection points, collision and material names are unchanged.
+* `0112_CulvertEntrance_Light`: mortar lies behind the joints of the side walls in the passage; before, light came through them. Origin, size, connection points, collision and material names are unchanged.

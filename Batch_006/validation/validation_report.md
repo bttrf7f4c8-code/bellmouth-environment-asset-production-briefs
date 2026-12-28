@@ -32,7 +32,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0101_CobbleRoad_Calm_A | WARN | 66712 | 1 | 4.00 x 4.00 x 0.12 | WARN `loose_geometry`: 21 loose vertices, 0 loose edges<br>WARN `seam_y`: all 24 open seam vertices lie within 1 mm of the opposite edge; 3 of 1077 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0101_CobbleRoad_Calm_B | WARN | 66712 | 1 | 4.00 x 4.00 x 0.12 | WARN `loose_geometry`: 21 loose vertices, 0 loose edges<br>WARN `seam_y`: all 24 open seam vertices lie within 1 mm of the opposite edge; 3 of 1077 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0106_MossySteps_Light | PASS | 21068 | 1 | 2.36 x 2.51 x 1.23 |  |
-| ORRA-0116_StoneFootbridge_Light | PASS | 70453 | 26 | 6.00 x 2.78 x 3.03 |  |
+| ORRA-0116_StoneFootbridge_Light | PASS | 71608 | 26 | 6.00 x 2.78 x 3.03 |  |
 | ORRA-0117_RopeDeck_Span8m_Light | PASS | 54922 | 30 | 10.80 x 2.13 x 2.12 |  |
 | ORRA-0118_CoveredBridgePortal_Light | PASS | 57415 | 10 | 2.48 x 4.79 x 5.37 |  |
 | ORRA-0120_StairRestLanding_Light | PASS | 57306 | 12 | 4.43 x 3.18 x 2.34 |  |

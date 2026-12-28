@@ -102,7 +102,10 @@ def strand(b, P, r0, seed, mat=None, wet=.5, r1=None, seg=5): tube(b, P, np.lins
 def hairs(b, P, L, seed, mat=None, r=(.002, .005), wet=.5, sway=.10, out=(0, -.05)):
     """Fine hanging roots or weed from the points P."""
     g = np.random.default_rng(seed)
-    for q, p in enumerate(P): d = g.uniform(.5, 1.) * L; a, c = g.normal(0, sway, 2) * d; strand(b, [(p[0] + a * t * t + .012 * math.sin(4 * t + q), p[1] + out[1] + c * t * t * .4, p[2] - d * t) for t in np.linspace(0, 1, 6)], g.uniform(*r), key_seed(seed, q), mat or TIMBER, wet)
+    for q, p in enumerate(P):
+        d = g.uniform(.5, 1.) * L; a, c = g.normal(0, sway, 2) * d; Q = [(p[0] + a * t * t + .012 * math.sin(4 * t + q), p[1] + out[1] + c * t * t * .4, p[2] - d * t) for t in np.linspace(0, 1, 6)]
+        if out[1] and G.FINS: Q[0] = (p[0] + .012 * math.sin(q), p[1] + .008, p[2] + .006)          # it grows out of the surface behind it and does not begin in the air
+        strand(b, Q, g.uniform(*r), key_seed(seed, q), mat or TIMBER, wet)
 
 def shards(b, body, P, move, lo, hi, vox, mats, matfn=None, gap=.02, disp=None, paint=None, bedz=None, seed=0, cut_mat=None, turn=None, wob=.03):
     """Break the solid `body` along the planes between the seed points P and shift every piece by move[i]; turn[i] = (axis, angle) about the seed point.
@@ -133,8 +136,10 @@ def cliff6(b, front=None, post=None, mats=(CLIFF, GRASS), mf=None, paint=None, f
     def fld(X, Y, Z):
         f = cliff_front(X[:, 0], Z[0], 121); F = (f if front is None else front(X[:, 0], Z[0], f))[:, None, :]; t = cliff_top(X, np.minimum(Y, CL_D), F); D = np.array(np.maximum((F - Y) * .8, Z - (t if topz is None else t + topz(X, Y)))); return D if post is None else post(D, X, Y, Z)
     gm = lambda c, n: ((n[:, 2] > .55) & (c[:, 2] > CL_H - .42)) | ((n[:, 2] > .86) & (pn(c, .8, 1218, 2, CL_L) > .06) & (c[:, 2] > 2.2)); lp = lay_paint(1216, CL_L)
-    solid(b, fld, (-7 * vox, -.56 - front_cells * .04, -.44), (L + 7 * vox, YB, CL_H + .28 + zmax), vox, mats, (lambda c, n: np.where(gm(c, n), 1, 0)) if mf is None else (lambda c, n: mf(c, n, np.where(gm(c, n), 1, 0))), lambda V: cliff_bed(V[:, 0], V[:, 2]), lambda V, N: rough(V, CL_L), lp if paint is None else (lambda V, N, cav, C: paint(V, N, cav, lp(V, N, cav, C))), keep=keep or (None if full or YB <= CL_D else lambda c, n: (c[:, 1] < 3.06) | (c[:, 2] < 4.)), seed=121); V = b.V[-1]
-    end_sheets(b, fld, [(0., -1), (L, 1)], (-.56, -.44), (YB, CL_H + .2), CLIFF); prism(b, rect(0, L, -.44, CL_H - .02), frame((L, YB - .01, 0), (0, 1, 0)), .01, CLIFF, back=False); return V
+    solid(b, fld, (-7 * vox, -.56 - front_cells * .04, -.44), (L + 7 * vox, YB, CL_H + .28 + zmax), vox, mats, (lambda c, n: np.where(gm(c, n), 1, 0)) if mf is None else (lambda c, n: mf(c, n, np.where(gm(c, n), 1, 0))), lambda V: cliff_bed(V[:, 0], V[:, 2]), lambda V, N: rough(V, CL_L), lp if paint is None else (lambda V, N, cav, C: paint(V, N, cav, lp(V, N, cav, C))), keep=keep or (None if full or YB <= CL_D else lambda c, n: (c[:, 1] < 3.06) | (c[:, 2] < 4.)), seed=121, hold=(0., L)); V = b.V[-1]
+    end_sheets(b, fld, [(0., -1), (L, 1)], (-.56, -.44), (YB, CL_H + .2), CLIFF); e = .004 * (YB > CL_D and G.FINS); prism(b, rect(e, L - e, -.44, CL_H - .02), frame((L, YB - .01, 0), (0, 1, 0)), .01, CLIFF, back=False)          # e: its narrow sides stay behind the end sheets
+    if YB > CL_D and not full and keep is None and G.FINS: cave_lid(b, YB - .01)
+    return V
 
 def foot_blocks(b, seed, n, xs, y0=-.30, s=(.16, .5), mat=CLIFF, moss=.35, wet=.15, dy=.4, first=(), sink=.22):
     r = np.random.default_rng(seed)

@@ -32,3 +32,9 @@ All tests ran on the finished files in Blender and Python. **Nothing has been op
 
 ## Rebuild
 `python generator.py --previews --closeups` rebuilds the meshes in this folder. `python make_sky.py` paints the sky again. `python scenes.py [name ...]` places, checks and renders the layouts; it needs the whole repository, and `gorge_ground.json` holds the 899 level spots measured on the gorge pieces.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1153_SpringGrotto_ThreeArchFront`: mortar now lies behind the joints of the stones in the face of the arch; before, one saw the sky through slits up to 14 cm high at the lower edge when standing under the arch. Origin, size, connection points, collision and material names are unchanged.

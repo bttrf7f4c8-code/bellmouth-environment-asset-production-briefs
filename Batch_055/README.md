@@ -74,7 +74,7 @@ In Unreal the y value changes its sign, and so does the direction of a turn abou
 | ORRA-1721_FloorPanel_PoleFoot_2m | primary | 2 x 2 x 1.5 | 2 x 2 x 3 | 7,454 | 3 | corner of the panel, walking surface |
 | ORRA-1721_FloorPanel_PoleExtension | companion | 0.44 x 0.44 x 1.5 | 0 x 0 x 1.5 | 1,744 | 1 | middle of the post, upper end |
 | ORRA-1721_FloorPanel_PoleStone | companion | 1.04 x 1 x 0.72 | one-off | 3,116 | 2 | upper face, middle |
-| ORRA-1722_FoundationTile_HillVault_4m | primary | 4.05 x 4.05 x 2.51 | 4 x 4 x 3 | 49,330 | 9 | corner of the tile, walking surface |
+| ORRA-1722_FoundationTile_HillVault_4m | primary | 4.05 x 4.05 x 2.51 | 4 x 4 x 3 | 49,576 | 9 | corner of the tile, walking surface |
 | ORRA-1723_FoundationRamp_Trestle_4m | primary | 1.98 x 4.07 x 2.35 | 2 x 4 x 1 | 13,986 | 7 | left end of the upper edge, level with the floor it leads to |
 | ORRA-1724_HalfWall_SlopeBase_2m | primary | 2 x 0.35 x 2.46 | 2 x 0 x 1.5 | 12,763 | 2 | outer wall face on the grid line, left end, floor level |
 | ORRA-1725_FullWall_HillSide_2m | primary | 2.01 x 0.37 x 3.62 | 2 x 0 x 3 | 17,124 | 2 | outer wall face on the grid line, left end, floor level |
@@ -329,3 +329,4 @@ The pieces named here were built again; import them again if you already have th
 The pieces named here were built again; import them again if you already have them.
 
 * `1722_FoundationTile_HillVault_4m`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. Origin, size, connection points, collision and material names are unchanged.
+* `1722_FoundationTile_HillVault_4m`: mortar now lies behind the joints of the stones in the face of the arch; before, one saw the sky through slits up to 14 cm high at the lower edge when standing under the arch. The stones of the arch now stand 4 mm behind the plane of the walls that are placed on the tile, so nothing flickers there. Origin, size, connection points, collision and material names are unchanged.

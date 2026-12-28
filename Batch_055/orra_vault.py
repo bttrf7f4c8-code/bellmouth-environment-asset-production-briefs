@@ -38,28 +38,44 @@ def runs(y0, y1, off, shift, lo, hi, least, seed):
     if len(Q) > 1 and Q[-1][2] - Q[-1][1] <= least: Q[-2][2] = y1; Q = Q[:-1]
     return Q
 
-def beds(y0, y1, under, back):
-    """Mortar behind the lining and, further back, behind the open joints of the rings in front of it: (start, end, depth)."""
-    q = [(y0 + .004, y1 - .004, back)]; d = back + .024
-    if under: q += [(under[0], y0 + .03, d)] * (under[0] < y0 - .01) + [(y1 - .03, under[1], d)] * (under[1] > y1 + .01)
-    return q
+def ring_bed(b, P, yf, yb, rise, mat=GRIT, lift=.009, slope=.036, wet=0., lap=.012):
+    """Mortar in the joints of a ring of arch stones, so that nobody sees the sky through them. P = arch line (x, z) from left to right over the crown, yf = just behind the front of the ring stones, yb = where the lining begins, rise = height of the ring.
+    It lies `lift` above the faces, comes close to the front at the lower edge and slopes back behind the joints further up. A small step closes its rear end against the mortar of the lining. lap = how far it reaches beyond the first and the last stone: one figure or (left, right)."""
+    P = np.asarray(P, float); q = np.hypot(*np.diff(P, axis=0).T).mean(); P = P[np.r_[0:len(P) - 1:max(1, int(.10 / q)), len(P) - 1]] if q < .05 else P                                # a finely divided line needs a point every 10 cm only
+    for i, (e, l) in enumerate(zip((P[0] - P[1], P[-1] - P[-2]), lap if np.ndim(lap) else (lap, lap))):                      # l > 0: beyond the end, l < 0: short of it
+        e = P[-i] + e / np.hypot(*e) * l; P = P if l == 0 else np.vstack([P, e] if i else [e, P]) if l > 0 else np.vstack([P[:-1], e] if i else [e, P[1:]])
+    T = np.gradient(P, axis=0); T /= np.hypot(*T.T)[:, None]; N = np.stack([-T[:, 1], T[:, 0]], 1); s = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; sg = 1. if yb > yf else -1.; rise = max(rise - .02, lift + .06)
+    Q = [(lift + .015, yb), (lift, yb), (lift, yf), (lift + .045, yf + sg * slope * .8), (rise, yf + sg * slope)]; m, n = len(P), len(Q); V = np.array([(P[i, 0] + N[i, 0] * o, y, P[i, 1] + N[i, 1] * o) for i in range(m) for o, y in Q]); r = np.r_[0, np.cumsum([math.hypot(c[0] - a[0], c[1] - a[1]) for a, c in zip(Q[:-1], Q[1:])])]
+    i, j = (q.ravel() for q in np.meshgrid(np.arange(m - 1), np.arange(n - 1), indexing="ij")); a = i * n + j; F = np.stack([a, a + 1, a + n + 1, a + n], 1); F = F if sg < 0 else F[:, ::-1]; uv = np.stack([np.tile(r, m), np.repeat(s, n)], 1) / TILE_M[mat]; b.add(V, F, uv[F], np.tile([wet, 0., .9, .5], (len(V), 1)), mat)
+    for i, t in ((0, -T[0]), (m - 1, T[-1])):                                                 # ends: the bed under the first stone on either side
+        C = np.array([(P[i, 0] + N[i, 0] * o, y, P[i, 1] + N[i, 1] * o) for o, y in Q + [(rise, yb)]]); k = [(1, 2, 3), (1, 3, 5), (3, 4, 5)]; c = np.cross(C[2] - C[1], C[3] - C[1]); k = np.array(k if c[0] * t[0] + c[2] * t[1] > 0 else [q[::-1] for q in k])
+        w = np.array([(o, y) for o, y in Q + [(rise, yb)]]) / TILE_M[mat]; b.add(C, k, w[k], np.tile([wet, 0., .9, .5], (len(C), 1)), mat)
 
-def lining(b, cx, cz, R, a0, a1, y0, y1, seed, n=None, w=.50, lo=.60, hi=1.05, shift=.25, joint=.007, depth=.07, mat=LIME, bed=GRIT, back=.018, lap=.03, least=.08, under=None, ring=None, **k):
-    """Vault along Y between the angles a0 and a1: n rows of stones in bond, narrow joints, mortar behind them. under = range of the mortar along Y if it has to close the joints of a front ring as well. ring = thickness, for whole stones with backs where the vault can be seen from above."""
+def arc(cx, cz, R, a0, a1, err=.0012):
+    a = np.linspace(a1, a0, max(8, int(math.ceil((a1 - a0) / (2 * math.acos(1 - err / R))))) + 1); return np.stack([cx + R * np.cos(a), cz + R * np.sin(a)], 1)
+
+def fronts(b, P, y0, y1, front, bed, wet):
+    """front = (yf, yb or None, height of the ring[, lap]): rings of arch stones stand in front of the lining at one or both ends."""
+    if front and bed: [ring_bed(b, P, q, e, front[2], bed, wet=wet, lap=front[3] if len(front) > 3 else .012) for q, e in ((front[0], y0 + .03), (front[1], y1 - .03)) if q is not None]
+
+def lining(b, cx, cz, R, a0, a1, y0, y1, seed, n=None, w=.50, lo=.60, hi=1.05, shift=.25, joint=.007, depth=.07, mat=LIME, bed=GRIT, back=.018, lap=.03, least=.08, front=None, ring=None, **k):
+    """Vault along Y between the angles a0 and a1: n rows of stones in bond, narrow joints, mortar behind them. front = rings of separate stones before the lining, see fronts(). ring = thickness, for whole stones with backs where the vault can be seen from above."""
     n = n or max(5, int(round((a1 - a0) * R / w)) | 1); wd = (a1 - a0) * R / n; fine = min(.24, math.sqrt(8 * R * .0016))
     for i in range(n):
         t = a0 + (a1 - a0) * (i + .5) / n
         for j, ya, yb in runs(y0, y1, shift if i % 2 else 0, shift, lo, hi, least, key_seed(seed, i)):
             if ring: arch_block(b, cx, cz, R, R + ring, t, wd / R, ya, yb, key_seed(seed, i, j), mat, joint, fine=fine, **k); continue
             V, F, U, C = face_stone(yb - ya - joint, wd - joint, depth, key_seed(seed, i, j), mat, step=(.45, fine), **k); b.add(on_arch(V, cx, cz, R, t, (ya + yb) / 2), F, U, C, mat)
-    if bed: [mortar(b, cx, cz, R + q, a0 - lap / R, a1 + lap / R, ya, yb, bed, k.get("wet", 0.)) for ya, yb, q in beds(y0, y1, under, back)]
+    if bed: mortar(b, cx, cz, R + back, a0 - lap / R, a1 + lap / R, y0 + .004, y1 - .004, bed, k.get("wet", 0.))
+    fronts(b, arc(cx, cz, R, a0, a1), y0, y1, front, bed, k.get("wet", 0.))
 
-def lining_on(b, P, n, y0, y1, seed, lo=.60, hi=1.05, shift=.25, joint=.007, depth=.07, mat=LIME, bed=GRIT, back=.018, least=.08, under=None, **k):
+def lining_on(b, P, n, y0, y1, seed, lo=.60, hi=1.05, shift=.25, joint=.007, depth=.07, mat=LIME, bed=GRIT, back=.018, least=.08, front=None, **k):
     """The same on any arch line P, points (x, z) from left to right over the crown."""
     L, put = along(P); wd = L / n
     for i in range(n):
         for j, ya, yb in runs(y0, y1, shift if i % 2 else 0, shift, lo, hi, least, key_seed(seed, i)): V, F, U, C = face_stone(yb - ya - joint, wd - joint, depth, key_seed(seed, i, j), mat, step=(.45, .11), **k); b.add(put(V, (i + .5) * wd, (ya + yb) / 2), F, U, C, mat)
-    for y0, y1, back in beds(y0, y1, under, back) if bed else []: s = np.linspace(0, L, int(L / .09) + 2); m = len(s) - 1; q = put(np.c_[0 * s, s, 0 * s - back], 0., 0.); V = np.array([(p[0], y, p[2]) for p in q for y in (y0, y1)]); i = np.arange(m) * 2; F = np.stack([i, i + 1, i + 3, i + 2], 1); uv = np.stack([np.tile([y0, y1], m + 1), np.repeat(s, 2)], 1) / TILE_M[bed]; b.add(V, F, uv[F], np.tile([k.get("wet", 0.), 0., .9, .5], (len(V), 1)), bed)
+    fronts(b, P, y0, y1, front, bed, k.get("wet", 0.))
+    for y0, y1 in [(y0 + .004, y1 - .004)] if bed else []: s = np.linspace(0, L, int(L / .09) + 2); m = len(s) - 1; q = put(np.c_[0 * s, s, 0 * s - back], 0., 0.); V = np.array([(p[0], y, p[2]) for p in q for y in (y0, y1)]); i = np.arange(m) * 2; F = np.stack([i, i + 1, i + 3, i + 2], 1); uv = np.stack([np.tile([y0, y1], m + 1), np.repeat(s, 2)], 1) / TILE_M[bed]; b.add(V, F, uv[F], np.tile([k.get("wet", 0.), 0., .9, .5], (len(V), 1)), bed)
 
 def mortar(b, cx, cz, R, a0, a1, y0, y1, mat=GRIT, wet=0., err=.002):
     m = max(6, int(math.ceil((a1 - a0) / (2 * math.acos(1 - err / R))))); a = np.linspace(a1, a0, m + 1); q = np.stack([cx + R * np.cos(a), cz + R * np.sin(a)], 1); V = np.array([(p[0], y, p[1]) for p in q for y in (y0, y1)]); i = np.arange(m) * 2; F = np.stack([i, i + 1, i + 3, i + 2], 1)

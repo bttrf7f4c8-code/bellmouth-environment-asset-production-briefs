@@ -76,7 +76,7 @@ The percentages are a starting point, not a measurement.
 | ORRA-0455_SealedArchiveDoor | primary | 2.93 x 0.93 x 2.96 | one-off | 53,110 | 5 | centre of the back on the wall plane y = 0; the front faces -Y (Unreal: +Y), at ground level |
 | ORRA-0456_GlyphPanel | primary | 1.58 x 0.8 x 1.7 | one-off | 123,278 | 2 | centre of the back at ground level; the front faces -Y (Unreal: +Y) |
 | ORRA-0457_RelicFragments | primary | 1.01 x 0.94 x 0.47 | one-off | 10,968 | 1 | centre of the standing foot at ground level |
-| ORRA-0458_MemorialStair | primary | 3.98 x 3.27 x 1.71 | one-off | 176,116 | 8 | top edge of the stair, centre, at the lower ground level; you climb towards +Y (Unreal: -Y) |
+| ORRA-0458_MemorialStair | primary | 3.98 x 3.27 x 1.69 | one-off | 176,116 | 8 | top edge of the stair, centre, at the lower ground level; you climb towards +Y (Unreal: -Y) |
 | ORRA-0444_ObservationShelter | primary | 4.74 x 5.13 x 3.83 | one-off | 202,994 | 28 | centre of the round floor; the door faces -Y (Unreal: +Y), the slit looks along +X at the sun |
 | ORRA-0448_SolarCollector | primary | 4.6 x 4.17 x 2.18 | one-off | 34,836 | 3 | centre of the stand at ground level; the collectors face -Y (Unreal: +Y) |
 | ORRA-0450_UndergroundEntrance | primary | 6.22 x 4.84 x 4.05 | one-off | 165,388 | 11 | middle of the portal at ground level on the front plane of the bank; the front faces -Y (Unreal: +Y) |
@@ -218,7 +218,7 @@ Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
 
 ## What was checked
 
-Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 43 passed clean, 10 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
+Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 44 passed clean, 9 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
 
 Warnings:
 
@@ -229,7 +229,6 @@ Warnings:
 * ORRA-0434_SmallFox: texel_density: M_BM_SkinFox: 0.292x the density its 1.3293 m tile implies
 * ORRA-0435_GrazingGoat: texel_density: M_BM_SkinGoat: 0.277x the density its 1.9427 m tile implies; M_BM_Eyes: 0.334x the density its 0.02 m tile implies
 * ORRA-0436_PackAnimal: texel_density: M_BM_SkinPackBeast: 0.282x the density its 3.6696 m tile implies; M_BM_Eyes: 0.214x the density its 0.02 m tile implies
-* ORRA-0454_SignalTower: duplicate_faces: 18 triangles duplicate another one in the same place
 * ORRA-0436_PackAnimal_Saddle: pivot: origin is 0.656 m outside the bounds
 * ORRA-0436_PackAnimal_Saddle: texel_density: M_BM_RopeFibre: 2.39x the density its 0.125 m tile implies
 * ORRA-0426_TwilightButterfly_Closed: texel_density: M_BM_Eyes: 2.44x the density its 0.02 m tile implies
@@ -257,3 +256,4 @@ The pieces named here were built again; import them again if you already have th
 
 * `0444_ObservationShelter`, `0445_HouseShell`, both stumps of `0446_RubbleKit`, `0447_BrokenArch`, `0450_UndergroundEntrance`, `0453_ObservatoryDome`, `0454_SignalTower`, `0459_ResearchAnnex` and `0460_BuriedFoundation`: the ruin walls now have a rubble core between the two faces, so far less light comes through the joints. In `0450` the paving of the passage now runs under the side walls. Origin, size, connection points, collision and material names are unchanged.
 * `0427_Dragonfly` and `0427_Dragonfly_NoReed`: the eyes are closed at the back and sit on the head; before, they were open half shells that stood off it. `0428_CoastalCrab`: the eyes now stand on stalks that grow out of the shell and sit in a cup; before, the shell had torn faces and small holes in front of them; the texture `T_BM_SkinCrab` was made again to fit. Origin, size, connection points, collision and material names are unchanged.
+* `0458_MemorialStair`: the stone ball on the end of the right wall and the coping stones now rest on the wall; before, the ball hung 3 cm above it. `0454_SignalTower`: the two signal wires no longer lie in each other. Origin, collision and material names are unchanged.

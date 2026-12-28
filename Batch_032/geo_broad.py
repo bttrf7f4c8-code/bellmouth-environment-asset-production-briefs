@@ -1,5 +1,6 @@
 """ORRA-1121 to 1140: broad slopes and extended formations. Ends match the first terrain set (ORRA-0121 to 0140) where the notes say so."""
 from geo_base import *
+import geo_base as GB
 from geo_near import one, lay_paint
 
 def bell(x, c, w, p=2): return np.exp(-(np.abs((np.asarray(x, float) - c) / w)) ** p)
@@ -12,8 +13,8 @@ def long_front(x, z):
 def long_cliff(seed):
     b = Buf(); vox = 16 / 291; L = 16.; HH = 6.
     top = lambda X, Y, f: cliff_top(X, Y, f) + .85 * sstep(6.0, 7.4, X) * sstep(10.2, 8.8, X) * sstep(CL_D, CL_D - 1.4, Y)
-    def fld(X, Y, Z): f = long_front(X[:, 0], Z[0])[:, None, :]; return np.maximum((f - Y) * .8, Z - top(X, Y, f))
-    solid(b, fld, (-6 * vox, -2.1, -.44), (L + 6 * vox, CL_D, HH + 1.1), vox, (CLIFF, GRASS), lambda c, n: ((n[:, 2] > .55) & (c[:, 2] > CL_H - .42)) | ((n[:, 2] > .86) & (pn(c, .8, 1218, 2, CL_L) > .06) & (c[:, 2] > 2.2)), lambda V: cliff_bed(V[:, 0], V[:, 2]), lambda V, N: rough(V, CL_L), lay_paint(1216, CL_L), seed=121); V = verts(b)
+    def fld(X, Y, Z): f = long_front(X[:, 0], Z[0])[:, None, :]; f = np.minimum(f, CL_D - .42) if GB.TAME else f; return np.maximum((f - Y) * .8, Z - top(X, Y, f))          # the cleft ends in rock, 42 cm before the back of the module, so that the cliff top is whole there
+    solid(b, fld, (-6 * vox, -2.1, -.44), (L + 6 * vox, CL_D, HH + 1.1), vox, (CLIFF, GRASS), lambda c, n: ((n[:, 2] > .55) & (c[:, 2] > CL_H - .42)) | ((n[:, 2] > .86) & (pn(c, .8, 1218, 2, CL_L) > .06) & (c[:, 2] > 2.2)), lambda V: cliff_bed(V[:, 0], V[:, 2]), lambda V, N: rough(V, CL_L), lay_paint(1216, CL_L), seed=121, hold=(0., L)); V = verts(b)
     end_sheets(b, fld, [(0., -1), (L, 1)], (-.56, -.44), (CL_D, CL_H + .2), CLIFF, step=.04); prism(b, rect(0, L, -.44, CL_H - .02), frame((L, CL_D - .01, 0), (0, 1, 0)), .01, CLIFF, back=False); r = np.random.default_rng(seed)
     for q in range(24): s = [1.5, 1.15, .95, .85][q] if q < 4 else r.uniform(.2, .6); x = [11.6, 4.3, 10.7, 1.9][q] if q < 4 else r.uniform(1., 15.); y = float(long_front(x, .1)) - .55 - r.uniform(0, .5); rock(b, (x, y, -.02), (s, s * r.uniform(.6, .85), s * r.uniform(.38, .62)), key_seed(seed, q), planes=6, tilt=.22, moss=.35, wet=.15, bevel=.045, edge=max(.14, s * .16))
     H = cells_hulls(V[V[:, 2] < 6.02], [0, 2.6, 5.4, 7.8, 10.2, 11.1, 12.4, 14.2, L], [-.4, 2.95, CL_H], CL_D)
@@ -34,9 +35,9 @@ def twin_cave(seed):
     def paint(V, N, cav, C): C = base(V, N, cav, C); ins = sstep(.9, 2.2, V[:, 1]) * (V[:, 2] < 3.4) * (np.abs(V[:, 0] - 4) < 3.3); C[:, 0] = np.maximum(C[:, 0], ins * .5); C[:, 1] *= 1 - ins; C[:, 2] = np.clip(C[:, 2] + .25 * ins, 0, 1); return C
     isf = lambda c, n: (n[:, 2] > .75) & (c[:, 2] < .42) & (c[:, 1] > .1) & (np.abs(c[:, 0] - 4) < 3.4)
     hb = Buf()          # the collision keeps the outline it always had, from the surface with chips everywhere
-    for q_, d_ in ((hb, lambda V, N: rough(V, CL_L)), (b, chips)): solid(q_, fld, (-6 * vox, -.56, -.44), (CL_L + 6 * vox, YB, CL_H + .28), vox, (CLIFF, GRASS, GRAVEL), lambda c, n: np.where(isf(c, n), 2, ((n[:, 2] > .55) & (c[:, 2] > CL_H - .42)) | ((n[:, 2] > .86) & (pn(c, .8, 1218, 2, CL_L) > .06) & (c[:, 2] > 3.2))), lambda V: cliff_bed(V[:, 0], V[:, 2]), d_, paint, keep=lambda c, n: (c[:, 1] < 3.06) | (c[:, 2] < 4.), seed=121)
+    for q_, d_ in ((hb, lambda V, N: rough(V, CL_L)), (b, chips)): solid(q_, fld, (-6 * vox, -.56, -.44), (CL_L + 6 * vox, YB, CL_H + .28), vox, (CLIFF, GRASS, GRAVEL), lambda c, n: np.where(isf(c, n), 2, ((n[:, 2] > .55) & (c[:, 2] > CL_H - .42)) | ((n[:, 2] > .86) & (pn(c, .8, 1218, 2, CL_L) > .06) & (c[:, 2] > 3.2))), lambda V: cliff_bed(V[:, 0], V[:, 2]), d_, paint, keep=lambda c, n: (c[:, 1] < 3.06) | (c[:, 2] < 4.), seed=121, hold=(0., CL_L))
     V = verts(hb)
-    end_sheets(b, fld, [(0., -1), (CL_L, 1)], (-.56, -.44), (YB, CL_H + .2), CLIFF, step=.04); prism(b, rect(0, CL_L, -.44, CL_H - .02), frame((CL_L, YB - .01, 0), (0, 1, 0)), .01, CLIFF, back=False); r = np.random.default_rng(seed)
+    end_sheets(b, fld, [(0., -1), (CL_L, 1)], (-.56, -.44), (YB, CL_H + .2), CLIFF, step=.04); prism(b, rect(0, CL_L, -.44, CL_H - .02), frame((CL_L, YB - .01, 0), (0, 1, 0)), .01, CLIFF, back=False); cave_lid(b, YB - .01); r = np.random.default_rng(seed)
     for q in range(13): s = r.uniform(.16, .5); x = r.choice([.6, 3.75, 7.3]) + r.uniform(-.35, .35); rock(b, (x, -.30 - r.uniform(0, .45), -.02), (s, s * r.uniform(.6, .85), s * r.uniform(.4, .62)), key_seed(seed, q), planes=6, tilt=.22, moss=.35, wet=.2, bevel=.045, edge=.14)
     for q, (x, y, s) in enumerate(((1.35, 4.6, .5), (6.3, 4.9, .62), (6.75, 3.9, .34), (2.0, 5.45, .30), (3.9, 5.6, .42), (5.0, 5.55, .22))): rock(b, (x, y, .08), (s, s * .8, s * .5), key_seed(seed, "in", q), planes=6, wet=.5, moss=0, edge=.12)
     F = V[V[:, 1] < 2.2]; H = cells_hulls(F, [0, 1.1], [-.4, 3.0], 2.6) + cells_hulls(F, [3.3, 4.15], [-.4, 3.0], 2.5) + cells_hulls(F, [6.95, CL_L], [-.4, 3.0], 2.6) + cells_hulls(F, [0, 2.7, 5.4, CL_L], [3.2, CL_H], YB) + [box_hull(0, .75, 2.4, YB, -.3, 3.2), box_hull(7.2, CL_L, 2.4, YB, -.3, 3.2), box_hull(.7, 7.3, 6.0, YB, -.3, 3.2), [(x, y, z) for x in (.9, 7.1) for y, z in ((.0, -.2), (.0, .04), (6.05, .12), (6.05, -.2))]] + [[(sx(x), y, z) for z in (-.2, 3.1) for x, y in ((.7, 5.2), (.7, 6.1), (1.9, 6.1))] for sx in (lambda x: x, lambda x: 7.95 - x)]

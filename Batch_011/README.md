@@ -96,7 +96,7 @@ If it is easier, send `SiteSections.json` and the finished pieces come back.
 | ORRA-2102_PitchPave_EntryTaper | companion | 1.5 x 2 x 0.29 | one-off | 7,582 | 1 | start joint on the kerb side (y = 0), z = 0 at the walking surface; place it at y = 2.5, z = 0.12 of a PitchRoad piece |
 | ORRA-1610_KerbDrain_EntryTaperL | companion | 1.5 x 0.5 x 0.34 | one-off | 3,088 | 2 | start joint on the road edge (y = 0), z = 0 road level; pavement on +Y, place it at y = +2.0 |
 | ORRA-1610_KerbDrain_EntryTaperR | companion | 1.5 x 0.5 x 0.34 | one-off | 3,076 | 2 | start joint on the road edge (y = 0), z = 0 road level; pavement on -Y, place it at y = -2.0 |
-| ORRA-0112_CulvertEntrance_Light | alternate | 5.8 x 4.24 x 2.55 | one-off | 51,630 | 11 | centre of the opening at the face of the headwall, z = 0 water invert; channel leaves along -Y |
+| ORRA-0112_CulvertEntrance_Light | alternate | 5.8 x 4.24 x 2.55 | one-off | 51,642 | 11 | centre of the opening at the face of the headwall, z = 0 water invert; channel leaves along -Y |
 | ORRA-0114_TerracedWall_Light | alternate | 4 x 1.66 x 2.66 | 4 x 0 x 0 | 32,763 | 3 | start of the run, lower face on y = 0, z = 0 lower grade; retained earth beyond y = 1.6 |
 | ORRA-0119_SwitchbackLanding_Light | alternate | 4 x 4 x 2.21 | one-off | 30,722 | 11 | outer edge of the turn on the axis between the legs, z = 0 at the lower leg |
 
@@ -202,3 +202,5 @@ The pieces named here were built again; import them again if you already have th
 The pieces named here were built again; import them again if you already have them.
 
 * `0112_CulvertEntrance_Light`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. Origin, size, connection points, collision and material names are unchanged.
+* `0112_CulvertEntrance_Light`: mortar now lies behind the joints of the stones in the face of the arch; before, one saw the sky through slits up to 14 cm high at the lower edge when standing under the arch. Origin, size, connection points, collision and material names are unchanged.
+* `0112_CulvertEntrance_Light`: mortar lies behind the joints of the side walls in the passage; before, light came through them. Origin, size, connection points, collision and material names are unchanged.

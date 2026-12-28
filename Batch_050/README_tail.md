@@ -25,3 +25,11 @@ The `_assembly_*.png` pictures place the finished meshes together with modules o
 The pieces named here were built again; import them again if you already have them.
 
 * `2129_ArchShelter_RockBench` and `2629_HalfDownShelter_RoofSlab`: open edges between the rock skins closed. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1621_SeepCliff_8m`, `1627_TufaLedge_CurtainAndPillar`, `1628_SpringCave_DryStep`, `1629_WeepShelter_FourBasins`, `2121_HoneycombCliff_8m`, `2127_TableRock_OnStem`, `2128_WindowCave_RaisedChamber`, `2129_ArchShelter_RockBench`, `2621_ScarCliff_LeaningPillar`, `2627_FallenLedge_Ramp` and `2628_RoofFallCave_Skylight`: the surface of the rock no longer folds through itself at the undersides, the back and the module ends, so there are no holes to look through from inside; the shape changes by less than you can see from the path. The rear foot of `1629` was open and is now closed; it reaches 9 cm further back, into the slope. `2127` is closed on top. Origin, connection points and material names are unchanged; collision too, except for one body in `2628`.
+* Hanging moss, roots and weed on `1621` to `1623`, `1626` to `1629`, `1631`, `1634`, `1637`, `1638`, `2121`, `2126` to `2129`, `2621`, `2626` to `2628` and `2638` now start in the rock; before, many strands began up to 5 cm in front of it. The weed of `1637` lies on the ledges and hangs over their edges. `2625_Rockfall_BlockC`: the cut edge is closed.
+* `2628_RoofFallCave_Skylight`: a flap of rock as thin as paper that hung in the opening of the cave is gone. One collision body beside it changes with the rock by 6 cm.

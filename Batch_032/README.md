@@ -41,7 +41,7 @@ Everything else stands alone and needs no partner.
 | ORRA-0624_EdgeStones_2mRow | primary | 2.02 x 0.78 x 0.36 | one-off | 17,574 | 6 | middle of the row at ground; the path lies on the -Y side |
 | ORRA-0625_ScreeTongue_NarrowFan | primary | 3.4 x 2.42 x 1.63 | one-off | 62,344 | 28 | centre of the toe at ground (x = 0, y = 0); the tongue climbs towards +Y to z = 1.15 at y = 1.9 |
 | ORRA-0626_TurfBank_3m | primary | 3 x 1.52 x 1.4 | 3 x 0 x 0 | 38,542 | 2 | start of the run (x = 0), z = 0 at the foot; face near y = 0.4, turf top z = 1.0 from about y = 0.5 to 1.4 |
-| ORRA-0627_DripLedge_OverPath | primary | 4 x 2.85 x 3.46 | 4 x 0 x 0 | 74,422 | 10 | start of the run (x = 0), z = 0 at the foot; same line and end profile as ORRA-0621, roof blocks reach out to about y = -0.9 |
+| ORRA-0627_DripLedge_OverPath | primary | 4 x 2.85 x 3.46 | 4 x 0 x 0 | 74,418 | 10 | start of the run (x = 0), z = 0 at the foot; same line and end profile as ORRA-0621, roof blocks reach out to about y = -0.9 |
 | ORRA-0628_CaveCell_LowCliff | primary | 4 x 3.57 x 3.45 | 4 x 0 x 0 | 103,974 | 11 | start of the run (x = 0), z = 0 at the foot; same line and end profile as ORRA-0621, shell runs back to y = 3.3 |
 | ORRA-0629_LeaningSlab_ForOne | primary | 3.02 x 2.26 x 2.2 | one-off | 34,796 | 8 | middle of the shelter opening at ground; opening faces -Y |
 | ORRA-0630_TurfSteps_ThreeLedges | primary | 4 x 1.91 x 1.4 | 4 x 0 x 0 | 41,256 | 3 | start of the run at the lower grade (x = 0, y = 0, z = 0); climbs 1.05 m over 2 m towards +Y |
@@ -55,15 +55,15 @@ Everything else stands alone and needs no partner.
 | ORRA-0638_CutBank_SunkenPath | primary | 3 x 1.86 x 1.72 | 3 x 0 x 0 | 34,255 | 3 | low end (x = 0) at path level; face leans back from y = 0.2, land behind to y = 1.8 |
 | ORRA-0639_TurfSteps_SlopeEnd | primary | 2 x 2.07 x 1.4 | 2 x 0 x 0 | 25,969 | 4 | step side at the lower grade (x = 0, y = 0, z = 0) |
 | ORRA-0640_ArchHeadland_120m | primary | 124.51 x 33.56 x 28.73 | one-off | 33,722 | 0 | middle of the headland at the waterline (z = 0); the sea side faces -Y, the arch is at x = +31 |
-| ORRA-1121_LongCliff_16m_Buttress | primary | 16 x 5.71 x 7.33 | 16 x 0 x 0 | 202,734 | 16 | start of the run (x = 0), z = 0 at the foot; same line and end profiles as ORRA-0121, buttress reaches y = -1.6 |
+| ORRA-1121_LongCliff_16m_Buttress | primary | 16 x 5.7 x 7.33 | 16 x 0 x 0 | 202,112 | 16 | start of the run (x = 0), z = 0 at the foot; same line and end profiles as ORRA-0121, buttress reaches y = -1.6 |
 | ORRA-1122_BasaltCauseway_Broad | primary | 8.9 x 10.03 x 2.7 | one-off | 133,468 | 41 | middle of the causeway at beach level (z = 0); climbs from the water side (y = -4.7) to the land (y = 4.7) |
 | ORRA-1123_SplitGiant_WalkThrough | primary | 5.89 x 3.93 x 3.2 | one-off | 99,490 | 2 | middle of the gap at ground, buried 0.35 m |
 | ORRA-1124_BoulderField_WithTrack | primary | 9.07 x 6.29 x 1.17 | one-off | 104,074 | 31 | middle of the field at ground, stones sunk about a quarter |
 | ORRA-1125_ScreeApron_8m_Path | primary | 8 x 6.85 x 4.13 | 8 x 0 x 0 | 181,310 | 28 | start of the run at the toe (x = 0, y = 0, z = 0); climbs towards +Y to z = 3.6 at y = 6.2 |
 | ORRA-1126_RiverBluff_Bend45 | primary | 12.2 x 7.88 x 2.85 | one-off | 100,340 | 48 | upstream end (x = 0) at the bank foot, z = 0; foot line near y = 0.62, bends towards -Y with a radius of 15.3 m |
-| ORRA-1127_LongLedge_9m_Gallery | primary | 9.64 x 5.79 x 4 | one-off | 131,302 | 6 | middle of the gallery at ground; the rock is on the +Y side, buried 0.36 m |
-| ORRA-1128_TwinCave_OneHall | primary | 8 x 7.37 x 6.49 | 8 x 0 x 0 | 175,856 | 12 | start of the run (x = 0), z = 0 at the foot; same line and end profiles as ORRA-0121, shell runs back to y = 6.4 |
-| ORRA-1129_LongShelter_NaturalPier | primary | 11.86 x 6.57 x 4.07 | one-off | 177,884 | 9 | middle of the brow line (x = 0, y = 0) at ground, rock extends to +Y, buried 0.36 m |
+| ORRA-1127_LongLedge_9m_Gallery | primary | 9.64 x 5.79 x 4 | one-off | 131,298 | 6 | middle of the gallery at ground; the rock is on the +Y side, buried 0.36 m |
+| ORRA-1128_TwinCave_OneHall | primary | 8 x 7.37 x 6.49 | 8 x 0 x 0 | 175,864 | 12 | start of the run (x = 0), z = 0 at the foot; same line and end profiles as ORRA-0121, shell runs back to y = 6.4 |
+| ORRA-1129_LongShelter_NaturalPier | primary | 11.86 x 6.57 x 4.07 | one-off | 177,876 | 9 | middle of the brow line (x = 0, y = 0) at ground, rock extends to +Y, buried 0.36 m |
 | ORRA-1130_TerraceSlope_ZigzagPath | primary | 8 x 8.2 x 4.42 | 8 x 0 x 0 | 99,821 | 16 | start of the run at the lower grade (x = 0, y = 0, z = 0); climbs 4 m over 8 m towards +Y |
 | ORRA-1131_GrassRidge_14m | primary | 14 x 6 x 1.81 | one-off | 67,206 | 28 | middle of the ridge at ground; all edges of the 14 x 6 m footprint lie at z = 0 with a 0.3 m skirt |
 | ORRA-1132_PavementField_ThreeSteps | primary | 9.19 x 6.89 x 1.1 | one-off | 137,956 | 9 | middle of the field at ground; three levels at about 0.2, 0.46 and 0.73 m climb towards +Y, skirt buried 0.3 m |
@@ -193,3 +193,4 @@ The pieces named here were built again; import them again if you already have th
 
 * Collision of `0625`, `0632`, `1124`, `1125`, `1126`, `1131`, `1133`, `1137` and `1139`: the hulls are now fitted to the finished surface (6 to 48 convex hulls per piece). Where a person can stand, 82 to 100 % of the area now holds the feet within 10 cm of what you see; before it was 41 to 78 %. The walk check was run again for `1125`. The visible meshes are unchanged, except that `1125_ScreeApron_8m_Path` has two closed cut ends.
 * `1121_LongCliff_16m_Buttress`, `1123_SplitGiant_WalkThrough` and `1129_LongShelter_NaturalPier` keep their old, coarser collision: hulls that fit the top better would have closed the split in `1123` and parts of the walking area at the foot of the two cliffs. `1138_GullyHead_WithChute` keeps its collision too, because it closes the chute on purpose.
+* `0627_DripLedge_OverPath`, `0628_CaveCell_LowCliff`, `1121_LongCliff_16m_Buttress`, `1127_LongLedge_9m_Gallery`, `1128_TwinCave_OneHall` and `1129_LongShelter_NaturalPier`: the surface of the rock no longer folds through itself at the undersides, the back and the module ends, so there are no holes to look through from inside; the shape changes by less than you can see from the path. The cleft in `1121` now ends inside the rock; before, it opened the back. The outer size changes by up to 8 mm. Origin, connection points, collision and material names are unchanged.

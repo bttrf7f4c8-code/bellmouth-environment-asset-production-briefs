@@ -76,7 +76,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-0618_CoveredWalk_Entrance | primary | 2.16 x 2.92 x 3.51 | one-off | 23,104 | 9 | outer edge of the portal on the centre line, z = 0 at the deck; the bridge goes on along +X |
 | ORRA-0618_CoveredWalk_Bay2m | companion | 2 x 2.76 x 3.38 | 2 x 0 x 0 | 19,180 | 6 | start of the bay on the centre line, z = 0 at the deck |
 | ORRA-0619_PathHairpin_LogSteps | primary | 3.03 x 3.82 x 2.11 | one-off | 25,031 | 15 | turning post on the ground, z = 0 at the lower path; the hillside lies towards -X |
-| ORRA-0620_LaneStair_SeatNiche | primary | 4.17 x 1.94 x 2.5 | 4.1 x 0 x 1.32 | 51,228 | 10 | foot of the lower flight on the centre line: x = 0 is the first riser, z = 0 lower grade; house wall side on +Y |
+| ORRA-0620_LaneStair_SeatNiche | primary | 4.17 x 1.94 x 2.5 | 4.1 x 0 x 1.32 | 51,524 | 10 | foot of the lower flight on the centre line: x = 0 is the first riser, z = 0 lower grade; house wall side on +Y |
 | ORRA-1102_FlagRoad_CartTracks | primary | 4 x 4 x 0.24 | 4 x 4 x 0 | 31,546 | 1 | start of the run on the centre line, z = 0 at the walking surface |
 | ORRA-1103_TramCrossing_FlaggedWalk | primary | 4 x 4 x 0.18 | 4 x 4 x 0 | 32,784 | 1 | start of the run on the centre line of street and track, z = 0 at the street surface and the rail head |
 | ORRA-1104_GravelRoad_GrassCentre | primary | 4.09 x 4.57 x 0.63 | 4 x 0 x 0 | 41,446 | 2 | start of the run on the centre line, z = 0 at the road edges |
@@ -89,23 +89,23 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1110_DeepChannel_StoneCovers | primary | 2 x 0.81 x 0.68 | 2 x 0 x 0 | 12,450 | 4 | start of the run on the centre line, z = 0 at the street |
 | ORRA-1110_DeepChannel_Open | companion | 2 x 0.81 x 0.56 | 2 x 0 x 0 | 10,046 | 3 | start of the run on the centre line, z = 0 at the street |
 | ORRA-1111_DrainGrate_TwinFrame | primary | 1.64 x 0.94 x 0.62 | one-off | 8,584 | 1 | centre of the frame, z = 0 at the street |
-| ORRA-1112_Culvert_TwinArch | primary | 8.4 x 4.13 x 3.25 | one-off | 88,418 | 9 | middle of the head wall on its front face (y = 0), z = 0 at the channel bed; water comes from -Y |
+| ORRA-1112_Culvert_TwinArch | primary | 8.4 x 4.13 x 3.25 | one-off | 88,910 | 9 | middle of the head wall on its front face (y = 0), z = 0 at the channel bed; water comes from -Y |
 | ORRA-1113_PromenadeWall_PierAndRails | primary | 3.1 x 0.6 x 1.5 | 3 x 0 x 0 | 16,392 | 3 | start of the run on the middle line of the wall, z = 0 at grade; the pier stands at the start |
-| ORRA-1114_TerraceWall_BlindArch | primary | 4.03 x 1.24 x 4.77 | 4 x 0 x 0 | 78,191 | 7 | start of the run, front face on y = 0, z = 0 at the lower terrace; upper terrace on +Y at z = 4.34 |
+| ORRA-1114_TerraceWall_BlindArch | primary | 4.03 x 1.24 x 4.77 | 4 x 0 x 0 | 78,455 | 7 | start of the run, front face on y = 0, z = 0 at the lower terrace; upper terrace on +Y at z = 4.34 |
 | ORRA-1115_CargoBoardwalk_IronFrame | primary | 3 x 4.02 x 4.4 | 3 x 0 x 0 | 21,252 | 6 | start of the run on the centre line, z = 0 at the deck |
-| ORRA-1116_StoneBridge_RiverSpan9m | primary | 9 x 5.31 x 6.85 | 9 x 0 x 0 | 152,404 | 13 | start of the span on the centre line, z = 0 at the road |
+| ORRA-1116_StoneBridge_RiverSpan9m | primary | 9 x 5.31 x 6.85 | 9 x 0 x 0 | 153,232 | 13 | start of the span on the centre line, z = 0 at the road |
 | ORRA-1116_StoneBridge_RiverPier | companion | 3 x 7.86 x 6.85 | 2 x 0 x 0 | 72,006 | 8 | start of the piece on the centre line, z = 0 at the road |
-| ORRA-1116_StoneBridge_FloodArch_RoundDoor | companion | 6.5 x 6.47 x 7.12 | 6.2 x 0 x 0 | 165,846 | 8 | river end of the piece on the centre line, z = 0 at the road; the bank lies towards +X |
+| ORRA-1116_StoneBridge_FloodArch_RoundDoor | companion | 6.5 x 6.47 x 7.12 | 6.2 x 0 x 0 | 166,466 | 8 | river end of the piece on the centre line, z = 0 at the road; the bank lies towards +X |
 | ORRA-1116_StoneBridge_ClampedPipe | companion | 3.62 x 0.53 x 2.51 | one-off | 7,254 | 3 | the same pivot as the bridge pieces: centre line of the road, z = 0 at the road; the pipe hangs on the -Y face |
 | ORRA-1117_PipeBridge_Span_1of3 | primary | 8.03 x 3.89 x 5.82 | 8 x 0 x 0 | 46,700 | 4 | start of the piece on the centre line, z = 0 at the deck |
 | ORRA-1117_PipeBridge_Span_2of3 | companion | 8.02 x 3.8 x 2.6 | 8 x 0 x 0 | 46,772 | 4 | start of the piece on the centre line, z = 0 at the deck |
 | ORRA-1117_PipeBridge_Span_3of3 | companion | 8.03 x 3.9 x 5.82 | 8 x 0 x 0 | 46,772 | 4 | start of the piece on the centre line, z = 0 at the deck |
 | ORRA-1117_PipeBridge_Tower | companion | 1.74 x 5.07 x 6.88 | 1.6 x 0 x 0 | 58,334 | 6 | land side of the tower on the centre line, z = 0 at the deck; the span starts at x = 1.6 |
 | ORRA-1117_PipeBridge_Approach_Anchors | companion | 8.13 x 5.01 x 5.98 | 8 x 0 x 0 | 56,948 | 6 | land end of the approach on the centre line, z = 0 at the path; the tower follows at x = 8.0 |
-| ORRA-1118_CoveredCartBridge_StoneGate | primary | 3.26 x 6.52 x 5.82 | one-off | 104,028 | 17 | outer face of the stone gate on the centre line, z = 0 at the deck; the bridge goes on along +X |
+| ORRA-1118_CoveredCartBridge_StoneGate | primary | 3.26 x 6.52 x 5.82 | one-off | 108,330 | 17 | outer face of the stone gate on the centre line, z = 0 at the deck; the bridge goes on along +X |
 | ORRA-1118_CoveredCartBridge_LatticeBay3m | companion | 3 x 4.57 x 5.35 | 3 x 0 x 0 | 35,252 | 5 | start of the bay on the centre line, z = 0 at the deck |
 | ORRA-1119_HairpinLanding_CartTurn | primary | 7.84 x 9.39 x 2.31 | one-off | 67,999 | 28 | centre of the bend, z = 0 at the lower road; the hillside lies towards -X |
-| ORRA-1120_StairLanding_LampPillars | primary | 5.55 x 5.24 x 3.45 | 5.48 x 0 x 1.24 | 83,384 | 17 | foot of the lower flight on the centre line: x = 0 is the first riser, z = 0 lower grade |
+| ORRA-1120_StairLanding_LampPillars | primary | 5.55 x 5.24 x 3.45 | 5.48 x 0 x 1.24 | 85,328 | 17 | foot of the lower flight on the centre line: x = 0 is the first riser, z = 0 lower grade |
 
 ### Notes per asset
 
@@ -261,3 +261,6 @@ The pieces named here were built again; import them again if you already have th
 * `1116_StoneBridge_RiverPier`: on one of the two round noses the stones of the ledge were turned the wrong way and stood out like teeth; they now form an even ring, and mortar lies close behind the stones of the cone, so no light comes through. The outer size changes by 1 mm.
 * `1114_TerraceWall_BlindArch`: the stones on the underside of the small arch lie on the curve as well, the open joint of 8 cm where the arch starts is closed by a full course, and the string course no longer shares a plane with the wall. Origin, size, connection points, collision and material names are unchanged.
 * `1119_HairpinLanding_CartTurn`: the planted middle had two earth surfaces in the same plane, which showed as a black patch; one now lies 4 mm lower. Origin, size, connection points, collision and material names are unchanged.
+* `1116_StoneBridge_RiverSpan9m`, `1116_StoneBridge_FloodArch_RoundDoor`, `1112_Culvert_TwinArch`, `1114_TerraceWall_BlindArch` and `1118_CoveredCartBridge_StoneGate`: mortar now lies behind the joints of the stones in the face of the arch; before, one saw the sky through slits up to 14 cm high at the lower edge when standing under the arch. In `1118` the stones on the underside of the arch now lie on the curve as in the other bridges. Origin, size, connection points, collision and material names are unchanged.
+* `0620_LaneStair_SeatNiche` and `1120_StairLanding_LampPillars`: the side blocks of the niche, the cheek walls and the pillars now have mortar inside, so no light comes through the joints. Origin, size, connection points, collision and material names are unchanged.
+* `0620_LaneStair_SeatNiche`: mortar closes the slits under the stone slab of the niche and under the upper steps. `1114_TerraceWall_BlindArch`: the mortar now reaches the coping, so no line of light shows under it. Origin, size, connection points, collision and material names are unchanged.

@@ -7,7 +7,11 @@ from orra_arch_materials import *
 from orra_arch_parts import Ctx, wall, surround, quoins, bx, surf, prism, ZTop, damp
 A = np.array; G2, HW, TB = 2., 3., .20; FR = frame((0, 0, 0), (0, -1, 0)); WO = dict(type="window", x0=.50, x1=1.50, z0=.90, z1=2.20)
 CON = [("side_start", (0, 0, 0), (-1, 0, 0)), ("side_end", (G2, 0, 0), (1, 0, 0)), ("foot", (0, 0, 0), (0, 0, -1)), ("head", (0, 0, 3.), (0, 0, 1))]; PIV = "outer wall face on the grid line, left end, floor level"
-def out(ctx, **k): return dict(dict(buf=ctx.b, hulls=ctx.hulls, module=(G2, 0, HW), pivot=PIV, connections=CON, view=dict(az=-62, fill=.72), close=dict(at=(.7, 0, 1.7), dist=1.5, az=-64, pitch=6)), **k)
+HEAD = 2.993          # like the other walls of the kit: the head stays 7 mm below the floor boards at 3.00 m, so the two never lie in one plane
+def head(b, top, low):
+    """Lowers everything above `low` by the same amount, so that the highest point `top` ends at HEAD; the faces below stay."""
+    b.V = [np.where(np.arange(3) == 2, V - (V[:, 2:] > low) * (top - HEAD), V) for V in b.V]; return b
+def out(ctx, **k): head(ctx.b, HW, HW - .010); return dict(dict(buf=ctx.b, hulls=ctx.hulls, module=(G2, 0, HW), pivot=PIV, connections=CON, view=dict(az=-62, fill=.72), close=dict(at=(.7, 0, 1.7), dist=1.5, az=-64, pitch=6)), **k)
 def close_(ctx, seed, gap=None):
     """Mortar faces at both ends, the head and the foot between the two shells: a storey that stands free or ends at a corner is not open. gap = doorway."""
     b = ctx.b; O, R = FR; bk = (O - R[:, 2] * .002, R); D = TB - .004; r = lambda u0, u1, v0, v1, k: prism(b, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], bk, D, GRIT, key_seed(seed, "cap", k), grime=.6)
@@ -53,7 +57,7 @@ def window_plaster(seed): ctx = base(seed, [WO]); surround(ctx, FR, WO, "brick")
 def full_plaster(seed): ctx = base(seed, []); coat(ctx.b, 80225, [], -.06); return out(ctx, close=dict(at=(.9, 0, 1.4), dist=1.1, az=-64, pitch=4), notes="As ORRA-0225_BrickWall_2m, with the last of its lime plaster. The broken edges run through from its right to its left side, so several of these panels can stand side by side.")
 def corner(seed):
     ctx = Ctx(seed); quoins(ctx, (0, 0), (1, 0), (0, 1), .150, HW, proud=.026)
-    bx(ctx.b, FR, -.034, .30, -.004, .146, -.30, .036, LIME, key_seed(seed, "f"), hewn=True, step=.35, r=.012, grime=.5); ctx.hbox(-.034, .30, -.034, .30, 0, HW)
+    bx(ctx.b, FR, -.034, .30, -.004, .146, -.30, .036, LIME, key_seed(seed, "f"), hewn=True, step=.35, r=.012, grime=.5); ctx.hbox(-.034, .30, -.034, .30, 0, HW); head(ctx.b, max(float(V[:, 2].max()) for V in ctx.b.V), HW - .040)
     return dict(buf=ctx.b, hulls=ctx.hulls, pivot="outer edge of the corner, floor level; walls run along +X and +Y", module=(0, 0, HW), connections=[("foot", (0, 0, 0), (0, 0, -1)), ("head", (0, 0, HW), (0, 0, 1))], view=dict(az=-128, fill=.72), close=dict(at=(0, 0, 1.4), dist=1.2, az=-128, pitch=6), notes="Long and short limestone corner stones, one storey, 26 mm proud of the brick faces, with the corner stone of the string course. Stands over the corner of two brick panels; turn it by 90 degrees for the other corners.")
 DO = dict(type="door", x0=.44, x1=1.56, z0=0., z1=2.24)
 def door(seed):

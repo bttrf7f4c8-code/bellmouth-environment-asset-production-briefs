@@ -76,7 +76,7 @@ People and animals of the pictures are missing in all of them: characters are no
 | Name | Role | Size x/y/z (m) | Snap module (m) | Triangles | Hulls | Pivot |
 |---|---|---|---|---|---|---|
 | ORRA-1127_SpringGrotto_Overhang | companion | 18.88 x 9.2 x 9.49 | one-off | 291,483 | 8 | common frame of the spring grotto: x along the rock face, rock towards +Y, z = 0 at the floor of the gallery; the cave opens at x = -6 to 0, the niche for the arcade is centred at x = 4.4 |
-| ORRA-1153_SpringGrotto_ThreeArchFront | companion | 4.43 x 2.61 x 5.58 | one-off | 89,890 | 13 | left end of the spring house front: origin on the front of the arcade at floor level, x along the front, the pool lies towards -Y; the middle arch stands at x = 2.5 |
+| ORRA-1153_SpringGrotto_ThreeArchFront | companion | 4.43 x 2.61 x 5.58 | one-off | 90,340 | 13 | left end of the spring house front: origin on the front of the arcade at floor level, x along the front, the pool lies towards -Y; the middle arch stands at x = 2.5 |
 | ORRA-1158_SpringGrotto_TorrentBed | companion | 7.51 x 7.75 x 3.81 | one-off | 73,148 | 30 | common frame of the spring grotto: x along the rock face, rock towards +Y, z = 0 at the floor of the gallery |
 | ORRA-1158_SpringGrotto_TorrentWater | companion | 6.23 x 6.95 x 4.16 | one-off | 19,040 | 0 | same origin as ORRA-1158_SpringGrotto_TorrentBed |
 | ORRA-1145_SpringGrotto_PoolBasin | companion | 18.24 x 12.8 x 3.53 | one-off | 131,558 | 63 | common frame of the spring grotto: x along the rock face, rock towards +Y, z = 0 at the floor of the gallery; the outlet leaves at (0, -12), 0.46 m lower |
@@ -94,7 +94,7 @@ People and animals of the pictures are missing in all of them: characters are no
 | ORRA-1211_FieldChannel_DryStone4m | companion | 4 x 2.95 x 1.22 | 4 x 0 x 0 | 97,372 | 8 | upstream end on the channel centre line, z = 0 at field level; flow is +X |
 | ORRA-1211_FieldChannel_DryStone4mWater | companion | 4 x 1.12 x 0.01 | 4 x 0 x 0 | 3,840 | 0 | same origin as ORRA-1211_FieldChannel_DryStone4m |
 | ORRA-1211_FieldChannel_SluiceDrop | companion | 4.01 x 2.93 x 2.73 | one-off | 120,938 | 13 | upstream end on the channel centre line, z = 0 at field level; flow is +X |
-| ORRA-1211_FieldChannel_SluiceDropWater | companion | 4 x 1.12 x 0.45 | one-off | 5,280 | 0 | same origin as ORRA-1211_FieldChannel_SluiceDrop |
+| ORRA-1211_FieldChannel_SluiceDropWater | companion | 4 x 1.12 x 0.44 | one-off | 5,072 | 0 | same origin as ORRA-1211_FieldChannel_SluiceDrop |
 | ORRA-1096_HeadlandBell_RockyPoint | companion | 31.29 x 25.46 x 10.15 | one-off | 257,503 | 15 | middle of the level place for the bell drum, z = 0 on the rock; the land side is +Y, the sea lies at z = -7.0 |
 | ORRA-1124_ShoreRocks_Group | companion | 8.02 x 4.71 x 3.26 | one-off | 35,808 | 4 | middle of the group, z = 0 at the water line |
 | ORRA-1137_ShoreRocks_Skerry | companion | 12.16 x 4.04 x 2.62 | one-off | 39,790 | 5 | middle of the group, z = 0 at the water line |
@@ -126,8 +126,8 @@ People and animals of the pictures are missing in all of them: characters are no
 * **ORRA-1194_FlowerVerge_2m**: Flower verge 2.0 m long and 0.7 m wide for the edges of paths, walls and field channels: 7 white umbel plants, 13 clumps of violet spikes, grass. Set strips 1.7 to 2.0 m apart and turn every second one by 180 degrees. No ground included, no collision.
 * **ORRA-1211_FieldChannel_DryStone4m**: Field channel 1.0 m wide between low dry stone walls, 4 m long, water 0.37 m deep. Ends are cut flat and carry the same section, so pieces join in a row; grass verges of 0.4 m on both sides. The dressed channel with timber sides is ORRA-1211_SluiceChannel_Straight.
 * **ORRA-1211_FieldChannel_DryStone4mWater**: Water of the field channel at z = -0.48.
-* **ORRA-1211_FieldChannel_SluiceDrop**: Field channel with a sluice between stone posts: timber gate, iron screw rod, brass hand wheel on a timber beam. Behind the gate the channel falls 0.42 m; the next piece stands at (4, 0, -0.42), so bring the field down with it. The gate is part of the mesh, set with 0.13 m of water going over it.
-* **ORRA-1211_FieldChannel_SluiceDropWater**: Water of the field channel at z = -0.48, the sheet over the gate and the white water below it; behind the gate the water stands at z = -0.90.
+* **ORRA-1211_FieldChannel_SluiceDrop**: Field channel with a sluice between stone posts: timber gate, iron screw rod, brass hand wheel on a timber beam. Behind the gate the channel falls 0.42 m; the next piece stands at (4, 0, -0.42), so bring the field down with it. The gate is part of the mesh and stands 0.15 m open, so the water runs out below it over a stone sill.
+* **ORRA-1211_FieldChannel_SluiceDropWater**: Water of the field channel at z = -0.48, the jet below the open gate and the white water at its foot; behind the gate the water stands at z = -0.90.
 * **ORRA-1096_HeadlandBell_RockyPoint**: Rocky point of jointed granite-like limestone, 33 x 26 m and 7 m above the sea, with a level place 8.8 m across for ORRA-1096_HeadlandBell_Drum. The foot goes 2 m under water; the land side (+Y) runs into a slope. Grass on the ledges; pines and shrubs are set separately.
 * **ORRA-1124_ShoreRocks_Group**: Group of joined shore rocks, 8 x 4.5 m, up to 1.9 m above the water. The dark wet band reaches 0.75 m above the water line; the rocks go on 1 m below it. The underside is closed.
 * **ORRA-1137_ShoreRocks_Skerry**: Low skerry, 11 x 3.6 m, up to 0.8 m above the water: for the foot of quays, headlands and the mouth of the river. The dark wet band reaches 0.75 m above the water line; the rocks go on 1 m below it. The underside is closed.
@@ -185,7 +185,7 @@ Warnings:
 * ORRA-1116_StoneBridge_ClampedPipe_LeftHand: pivot: origin is 2.420 m outside the bounds
 * ORRA-0085_MooringLine_Taut: pivot: origin is 0.151 m outside the bounds
 * ORRA-1211_FieldChannel_DryStone4mWater: pivot: origin is 0.477 m outside the bounds
-* ORRA-1211_FieldChannel_SluiceDropWater: pivot: origin is 0.475 m outside the bounds
+* ORRA-1211_FieldChannel_SluiceDropWater: pivot: origin is 0.477 m outside the bounds
 * ORRA-0362_FishBox_Mackerel: uv_area: 768 of 52040 triangles (1.48%) have no UV area
 * ORRA-0362_FishBox_Mackerel: texel_density: M_BM_SkinMackerel: 4.91x the density its 1.0 m tile implies
 * ORRA-0362_FishBoxes_StackOfTwo: uv_area: 1200 of 84440 triangles (1.42%) have no UV area
@@ -231,3 +231,9 @@ All tests ran on the finished files in Blender and Python. **Nothing has been op
 
 ## Rebuild
 `python generator.py --previews --closeups` rebuilds the meshes in this folder. `python make_sky.py` paints the sky again. `python scenes.py [name ...]` places, checks and renders the layouts; it needs the whole repository, and `gorge_ground.json` holds the 899 level spots measured on the gorge pieces.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1153_SpringGrotto_ThreeArchFront`: mortar now lies behind the joints of the stones in the face of the arch; before, one saw the sky through slits up to 14 cm high at the lower edge when standing under the arch. Origin, size, connection points, collision and material names are unchanged.

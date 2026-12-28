@@ -154,6 +154,15 @@ def add_multi(b, V, F, U, C, mi, mats):
         idx.append(b.mats.index(m))
     b.V.append(V); b.F.append(F + b.n); b.U.append(U); b.C.append(np.clip(C, 0, 1)); b.M.append(np.array(idx)[mi]); b.n += len(V); return b
 
+def mended(f):
+    """The visible shape with tame(), the collision of the shape before."""
+    def g(seed, **k):
+        global TAME; H = f(seed, **k)["hulls"]; TAME = True
+        try: d = f(seed, **k)
+        finally: TAME = False
+        d["hulls"] = H; return d
+    return g
+
 def main_parts(F, nV, share=.02):
     """Faces of shells that hold at least `share` of the biggest shell; erosion noise otherwise leaves chips floating in the air."""
     p = np.arange(nV)
@@ -178,17 +187,35 @@ def smooth_labels(V, F, lab, N, it=2, mv=3):
         A = np.zeros_like(V); np.add.at(A, E[:, 0], V[E[:, 1]]); np.add.at(A, E[:, 1], V[E[:, 0]]); d = (A[move] / 2 - V[move]) * .6; d -= N[move] * (d * N[move]).sum(1)[:, None]; V[move] += d
     return V, K[lab]
 
-def solid(b, fn, lo, hi, vox, mats=(CLIFF,), matfn=None, bedz=None, disp=None, colour=None, keep=None, seed=0, blur=0):
+TAME = False                   # set by the generator for the pieces whose thin bed edges were mended later; the collision of those is still taken from the shape before
+def tame(V, F, N, dv, hold=()):
+    """Limit the roughness where it would push a thin bed edge through its own far side or turn a face over: such faces show their back, which is a hole in the engine.
+    Per vertex at most 30 % of the rock behind it, then up to twelve rounds that halve the offset round every corner that has turned over. hold = x positions of module ends that keep their outline."""
+    from mathutils.bvhtree import BVHTree
+    tr = BVHTree.FromPolygons(V.tolist(), F.tolist()); hit = [tr.ray_cast((p - n * .002).tolist(), (-n).tolist(), .30)[3] for p, n in zip(V, N)]; t = np.array([9. if h is None else h + .002 for h in hit]); d = np.maximum(dv, -.30 * t); fr = np.zeros(len(V), bool)
+    for x in hold: fr |= np.abs(V[:, 0] - x) < .12
+    d[fr] = dv[fr]; q = [(0, 1, 2), (1, 2, 3), (2, 3, 0), (3, 0, 1)]
+    def corners(P): return np.stack([np.cross(P[F[:, b]] - P[F[:, a]], P[F[:, c]] - P[F[:, b]]) for a, b, c in q], 1)
+    n0 = corners(V); m = n0.sum(1, keepdims=True); m /= np.maximum(np.linalg.norm(m, axis=2, keepdims=True), 1e-12)
+    for _ in range(12):
+        c = corners(V + N * d[:, None]); bad = ((c * m).sum(2) < .12 * np.linalg.norm(c, axis=2)).any(1)
+        if not bad.any(): break
+        k = np.zeros(len(V), bool); k[F[bad].ravel()] = True; k &= ~fr; d[k] *= .5
+    return d
+
+def solid(b, fn, lo, hi, vox, mats=(CLIFF,), matfn=None, bedz=None, disp=None, colour=None, keep=None, seed=0, blur=0, hold=()):
     """Mesh the implicit solid fn(X,Y,Z) (broadcastable grids) and add it with height-true strata UVs.
     disp(V,N)->offset along normals, bedz(V)->stratigraphic height for V coordinates, matfn(centroid,normal)->index into mats, keep(centroid,normal)->bool. blur > 0 for fields built from a height map with sheer steps: they alias into ribs on vertical walls otherwise."""
     vox = vox / DETAIL; lo, hi = np.asarray(lo, float), np.asarray(hi, float); n = [int(round((hi[a] - lo[a]) / vox)) + 1 for a in range(3)]; ax = [lo[a] + np.arange(n[a]) * vox for a in range(3)]
     D = np.broadcast_to(np.asarray(fn(ax[0][:, None, None], ax[1][None, :, None], ax[2][None, None, :]), np.float32), n)
+    if TAME and not len(hold):                                                  # free-standing pieces: the rock ends inside the working box, so no side is cut open by it
+        D = np.array(D); q = .06 * vox; D = np.maximum(D, .8 * np.maximum(np.maximum(np.maximum(lo[0] + q - ax[0], ax[0] - ax[0][-1] + q)[:, None, None], np.maximum(lo[1] + q - ax[1], ax[1] - ax[1][-1] + q)[None, :, None]), (ax[2] - ax[2][-1] + q)[None, None, :])).astype(np.float32)
     if blur:
         D = np.clip(D, -1.6 * vox, 1.6 * vox)
         for _ in range(blur):
             for q in (0, 1): P = np.pad(D, [(1, 1) if k == q else (0, 0) for k in range(3)], mode="edge"); D = (np.take(P, range(0, n[q]), q) + 2 * D + np.take(P, range(2, n[q] + 2), q)) / 4
     V, F = surface_nets(D, lo, vox); ok = main_parts(F, len(V)); used, inv = np.unique(F[ok], return_inverse=True); F, V = inv.reshape(-1, 4), V[used]; N, _ = vnormals(V, F)
-    if disp is not None: V = V + N * disp(V, N)[:, None]
+    if disp is not None: dv = disp(V, N); V = V + N * (tame(V, F, N, dv, hold) if TAME else dv)[:, None]
     N, fnm = vnormals(V, F); cen = V[F].mean(1)
     if keep is not None: k = keep(cen, fnm); F = F[k]; used, inv = np.unique(F, return_inverse=True); F = inv.reshape(-1, 4); V, N, fnm, cen = V[used], N[used], fnm[k], cen[k]
     mi = np.zeros(len(F), int) if matfn is None else np.asarray(matfn(cen, fnm), int); a = np.abs(fnm); top = a[:, 2] > np.where(np.array([m == CLIFF for m in mats])[mi], .80, .62); sidex = ~top & (a[:, 0] > a[:, 1] * 1.25); V, lab = smooth_labels(V, F, mi * 3 + top + 2 * sidex, N); mi, top, sidex = lab // 3, lab % 3 == 1, lab % 3 == 2; zb = V[:, 2] if bedz is None else bedz(V); r = np.random.default_rng(key_seed(seed, "uv")); o = r.random(2); T = np.array([TILE_M[m] for m in mats])[mi][:, None]; strat = np.array([m == CLIFF for m in mats])[mi]
@@ -318,11 +345,17 @@ def cliff_finish(b, field_, lo_y, hi_y, vox, seed, colour=None):
     disp = lambda V, N: rough(V, CL_L)
     def paint(V, N, cav, C):
         n = pn(V, 1.1, 1216, 3, CL_L); up = np.clip(N[:, 2], 0, 1); C[:, 0] = np.clip(.45 - V[:, 2] * .35, 0, .5) + .35 * sstep(.15, .5, pn(V * (1, 1, .12), 1.5, 1217, 2, CL_L)); C[:, 1] = up * (.42 + .9 * n) + .22 * sstep(.05, .5, n) * (V[:, 2] < 1.4); return C if colour is None else colour(V, N, cav, C)
-    return solid(b, field_, (-7 * vox, lo_y, -.44), (CL_L + 7 * vox, hi_y, CL_H + .28), vox, (CLIFF, GRASS), lambda c, n: ((n[:, 2] > .55) & (c[:, 2] > CL_H - .42)) | ((n[:, 2] > .86) & (pn(c, .8, 1218, 2, CL_L) > .06) & (c[:, 2] > 2.2)), bz, disp, paint, seed=seed)
+    return solid(b, field_, (-7 * vox, lo_y, -.44), (CL_L + 7 * vox, hi_y, CL_H + .28), vox, (CLIFF, GRASS), lambda c, n: ((n[:, 2] > .55) & (c[:, 2] > CL_H - .42)) | ((n[:, 2] > .86) & (pn(c, .8, 1218, 2, CL_L) > .06) & (c[:, 2] > 2.2)), bz, disp, paint, seed=seed, hold=(0., CL_L))
 
 def cliff_backing(b, fn, yb):
     """Back sheet and end sheets so a free end or a light from behind never shows a hollow shell."""
     end_sheets(b, fn, [(0., -1), (CL_L, 1)], (-.56, -.44), (yb, CL_H + .2), CLIFF); return prism(b, rect(0, CL_L, -.44, CL_H - .02), frame((CL_L, yb, 0), (0, 1, 0)), .01, CLIFF, back=False)
+
+def cave_lid(b, yb):
+    """Closes the shell round the chamber behind the crest of a cave module: a top from the last 10 cm of the crest to the back sheet and the two sides behind y = 3, 2 cm inside the module ends. Without them one looks into the hollow shell where no terrain covers it."""
+    x = np.linspace(0, CL_L, 5); V = np.array([(p, y, CL_H - .015) for p in x for y in (CL_D - .10, yb)]); i = np.arange(4) * 2; F = np.stack([i, i + 2, i + 3, i + 1], 1); b.add(V, F, (V[:, :2] / TILE_M[GRASS])[F], (.12, .55, .6, .45), GRASS)
+    for x, q in ((.02, (0, 3, 2, 1)), (CL_L - .02, (0, 1, 2, 3))): V = np.array([(x, y, z) for y, z in ((CL_D - .05, -.42), (yb, -.42), (yb, CL_H - .015), (CL_D - .05, CL_H - .015))]); F = np.array([q]); b.add(V, F, (V[:, 1:] / TILE_M[CLIFF])[F], (.1, 0, .6, .45), CLIFF)
+    return b
 
 def end_sheets(b, fn, ends, lo, hi, mat, step=.03, margin=.035):
     """Close the open module ends of an implicit solid so a free end never shows a hollow shell. ends = [(x, outward sign)], lo / hi = (y, z).
@@ -360,8 +393,8 @@ def cliff_cave(seed):
     def pc(V, N, cav, C):
         n = pn(V, 1.1, 1216, 3, CL_L); up = np.clip(N[:, 2], 0, 1); C[:, 0] = np.clip(.45 - V[:, 2] * .35, 0, .5) + .35 * sstep(.15, .5, pn(V * (1, 1, .12), 1.5, 1217, 2, CL_L)); C[:, 1] = up * (.42 + .9 * n) + .22 * sstep(.05, .5, n) * (V[:, 2] < 1.4); return paint(V, N, cav, C)
     isfloor = lambda c, n: (n[:, 2] > .75) & (c[:, 2] < .42) & (np.abs(c[:, 0] - 4.05) < 1.8) & (c[:, 1] > .1)
-    solid(b, fld, base, (CL_L + 7 * vox, YB, CL_H + .28), vox, (CLIFF, GRASS, GRAVEL), lambda c, n: np.where(isfloor(c, n), 2, ((n[:, 2] > .55) & (c[:, 2] > CL_H - .42)) | ((n[:, 2] > .86) & (pn(c, .8, 1218, 2, CL_L) > .06) & (c[:, 2] > 3.2))), bz, lambda V, N: rough(V, CL_L), pc, keep=lambda c, n: (c[:, 1] < 3.06) | (c[:, 2] < 4.), seed=121)
-    V = verts(b); cliff_backing(b, fld, YB - .01); r = np.random.default_rng(seed)
+    solid(b, fld, base, (CL_L + 7 * vox, YB, CL_H + .28), vox, (CLIFF, GRASS, GRAVEL), lambda c, n: np.where(isfloor(c, n), 2, ((n[:, 2] > .55) & (c[:, 2] > CL_H - .42)) | ((n[:, 2] > .86) & (pn(c, .8, 1218, 2, CL_L) > .06) & (c[:, 2] > 3.2))), bz, lambda V, N: rough(V, CL_L), pc, keep=lambda c, n: (c[:, 1] < 3.06) | (c[:, 2] < 4.), seed=121, hold=(0., CL_L))
+    V = verts(b); cliff_backing(b, fld, YB - .01); cave_lid(b, YB - .01); r = np.random.default_rng(seed)
     for q in range(15):
         s = [.95, .7][q] if q < 2 else r.uniform(.14, .42); x = [1.5, 6.6][q] if q < 2 else [r.uniform(.8, 2.3), r.uniform(5.8, 7.2)][q % 2]; rock(b, (x, -.30 - r.uniform(0, .5), -.02), (s, s * r.uniform(.6, .85), s * r.uniform(.4, .62)), key_seed(seed, q), planes=6, tilt=.22, moss=.35, wet=.2, bevel=.045, edge=.14)
     for q in range(9): s = r.uniform(.10, .24); sd = r.choice([-1, 1]); rock(b, (4.05 + sd * r.uniform(1.14, 1.32), r.uniform(1.2, 3.9), .06), (s, s * .8, s * .5), key_seed(seed, "in", q), planes=6, wet=.5, moss=0, edge=.1)
@@ -731,9 +764,9 @@ if __name__ == "__main__":
     B.add(125, "TalusBlock_A", "Large talus slope scatter kit", CAT, single_rock, role="companion", lod=LITE, dims=(1.5, 1.1, .85), mat=CLIFF, planes=7, edge=.12)
     B.add(125, "TalusBlock_B", "Large talus slope scatter kit", CAT, single_rock, role="companion", lod=LITE, dims=(1.35, .95, .38), mat=CLIFF, planes=6, edge=.12)
     B.add(126, "RiverbankBluff", "Riverbank eroded bluff", CAT, bluff)
-    B.add(127, "OverhangingLedge", "Overhanging rock ledge", CAT, ledge)
-    B.add(128, "CliffCaveMouth", "Weathered cliff cave mouth", CAT, cliff_cave)
-    B.add(129, "RockShelter", "Shallow rock shelter", CAT, shelter)
+    B.add(127, "OverhangingLedge", "Overhanging rock ledge", CAT, mended(ledge))
+    B.add(128, "CliffCaveMouth", "Weathered cliff cave mouth", CAT, mended(cliff_cave))
+    B.add(129, "RockShelter", "Shallow rock shelter", CAT, mended(shelter))
     B.add(130, "HillsideTerrace", "Stepped hillside terrace", CAT, hill_terrace)
     B.add(131, "GrassyMound", "Low grassy mound", CAT, mound)
     B.add(132, "BedrockPavement", "Exposed bedrock slab", CAT, pavement)
@@ -747,4 +780,10 @@ if __name__ == "__main__":
     B.add(140, "FarCoastalRidge", "Far-distance coastal ridge silhouette", CAT, far_ridge, lod="No Nanite needed, single LOD")
     import orra_ground_hulls; orra_ground_hulls.wrap(B, {"SandstoneCliff": (48, 0, .10, 1.), "TalusSlope": (40, 20), "GrassyMound": (16, 0), "ShingleBank": (12, 0), "TidalRockShelf": (18, 0), "GullyWall": (20, 0), "TerraceEndTransition": (18, 0)})      # collision fitted to the finished surface
     import cut_caps; cut_caps.wrap(B, ("ShingleBank", "TidalRockShelf", "CrackedClayTile"), sections=("SandstoneCliff", "CliffCaveMouth", "TidalRockShelf", "GullyWall", "HillsideTerrace", "TerraceEndTransition"), settle=("SandstoneCliff", "CliffCaveMouth", "TidalRockShelf", "GullyWall"))
+    # 0121: thin bed edges mended later (tame); its collision is still fitted to the surface before
+    def cliff_mended(seed, f=next(i for i in B.items if i["desc"] == "SandstoneCliff")["fn"], **k):
+        d0 = f(seed, **k); d = mended(f)(seed, **k); fit0 = d0["hull_fn"]
+        def hulls(me): m0 = core.to_mesh(me.name, d0["buf"], f"{B.out}/textures", d0.get("clips", ()), d0.get("sharp", 52.)); H = fit0(m0); core.bpy.data.meshes.remove(m0); return H
+        d["hull_fn"] = hulls; return d
+    next(i for i in B.items if i["desc"] == "SandstoneCliff")["fn"] = cliff_mended
     B.run()

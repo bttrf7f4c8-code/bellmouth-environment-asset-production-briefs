@@ -18,7 +18,7 @@ def jar_body(b, c, R, H, seed, mat, neck=.62, foot=.62, rim=.012, lid=True, n=40
     """Thrown jar; ax = direction of its axis when it leans."""
     ax = unit(ax); c = V(*c); P = bez([(R * foot, 0), (R * .82, H * .16), (R, H * .45), (R * .97, H * .66), (R * .78, H * .86), (R * neck, H * .95)], 6); pr = [(0, .004), (R * foot - .012, 0)] + [tuple(p) for p in P] + [(R * neck + rim, H * .965), (R * neck + rim * 1.4, H * .985), (R * neck + rim, H), (R * neck - .012, H), (R * neck - .016, H * .93), (R * .74, H * .84)] + ([] if lid else [(R * .8, H * .72), (0, H * .72)]); lathe(b, pr, c, ax, n, mat, seed, grime=.45)
     for q in lines: r = float(np.interp(q * H, P[:, 1], P[:, 0])); ring(b, c + ax * q * H, r, .004, ax, mat, seed, n)
-    if lid: r = R * neck; lathe(b, [(r + .020, H), (r + .024, H + .008), (r * .8, H + .030), (r * .35, H + .045), (.018, H + .050), (.016, H + .064), (.028, H + .078), (.026, H + .094), (0, H + .100)], c, ax, n, mat, seed + 1, grime=.4)
+    if lid: r = R * neck; lathe(b, [(r + .002, H + .0015), (r + .020, H + .0015), (r + .024, H + .008), (r * .8, H + .030), (r * .35, H + .045), (.018, H + .050), (.016, H + .064), (.028, H + .078), (.026, H + .094), (0, H + .100)], c, ax, n, mat, seed + 1, grime=.4)
     return lambda z: float(np.interp(z, P[:, 1], P[:, 0]))
 def cut_stones(st, holes):
     """Splits wall stones round rectangular openings (a, c, d, e)."""
@@ -62,7 +62,7 @@ def slope(b, ctx, A, al, dn, W, L_, seed, cover="slate", rafters=(), rh=.08, rw=
     """One roof slope. A = upper corner on top of the rafters, al = along the ridge, dn = down the slope. Covers: slate, plain, clay, shingle, shakes, copper, sheet."""
     A, al, dn = V(*A), unit(al), unit(dn); n = np.cross(al, dn); n = n if n[2] > 0 else -n
     for i, x in enumerate(rafters): ts(b, A + al * x - n * rh / 2 + dn * .01, A + al * x - n * rh / 2 + dn * (L_ - .03), rw, rh, TIMBER, key_seed(seed, "r", i), up=n, checks=1, step=.8)
-    if boards_: e = np.linspace(.0, L_ - .02, max(2, round(L_ / .16)) + 1); [ts(b, A + n * .011 + dn * (p + q) / 2, A + n * .011 + dn * (p + q) / 2 + al * W, q - p - .004, .022, TIMBER, key_seed(seed, "bd", p), up=n, checks=0, step=1.) for p, q in zip(e[:-1], e[1:])]
+    if boards_: e = np.linspace(.0, L_ + (.012 if cover == "clay" else -.02), max(2, round(L_ / .16)) + 1); [ts(b, A + n * .011 + dn * (p + q) / 2, A + n * .011 + dn * (p + q) / 2 + al * W, q - p - .004, .022, TIMBER, key_seed(seed, "bd", p), up=n, checks=0, step=1.) for p, q in zip(e[:-1], e[1:])]
     else: m = max(3, int(round(L_ / batt)) + 1); [ts(b, A + n * .011 + dn * u, A + n * .011 + dn * u + al * W, .06, .022, TIMBER, key_seed(seed, "bt", i), up=n, checks=0, step=1.2) for i, u in enumerate(np.linspace(.05, L_ - .05, m))]
     P = A + n * .023
     if cover == "shakes": shakes(b, P, al, dn, W, L_ + .03, seed, mat, expo=.155, moss=moss)
@@ -70,7 +70,8 @@ def slope(b, ctx, A, al, dn, W, L_, seed, cover="slate", rafters=(), rh=.08, rw=
     else:
         up = -dn; a = np.cross(up, n); E = P + dn * (L_ + .02) + (0 if a @ al > 0 else al * W); fr = (E, np.stack([a, up, n], 1))
         if cover == "copper": seam_sheet(b, fr, 0, W, L_ + .02, max(1, round(W / .46)), seed, PATINA, w=.005)
-        else: roofing(b, fr, rect(0, W, 0, L_ + .02), cover, seed, moss=moss)
+        else: roofing(b, fr, rect(0, W, 0, L_ + .02), cover, seed, moss=moss, eave=boards_)
+        if cover == "clay" and boards_: q = P + dn * (L_ - .005) + n * .0085; ts(b, q + al * .012, q + al * (W - .012), .038, .021, TIMBER, key_seed(seed, "fi"), up=n, checks=0, step=1.)      # fillet under the lowest course
     if hull: q = [A, A + al * W, A + al * W + dn * L_, A + dn * L_]; ctx.hulls.append([tuple(p + n * h) for p in q for h in (-rh, .06)])
     return n
 def lead_cap(b, p0, p1, seed, w=.13, mat=None):

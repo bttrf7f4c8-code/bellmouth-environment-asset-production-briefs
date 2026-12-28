@@ -144,6 +144,15 @@ def add_multi(b, V, F, U, C, mi, mats):
         idx.append(b.mats.index(m))
     b.V.append(V); b.F.append(F + b.n); b.U.append(U); b.C.append(np.clip(C, 0, 1)); b.M.append(np.array(idx)[mi]); b.n += len(V); return b
 
+def mended(f):
+    """The visible shape with tame(), the collision of the shape before."""
+    def g(seed, **k):
+        global TAME; H = f(seed, **k)["hulls"]; TAME = True
+        try: d = f(seed, **k)
+        finally: TAME = False
+        d["hulls"] = H; return d
+    return g
+
 def main_parts(F, nV, share=.02):
     """Faces of shells that hold at least `share` of the biggest shell; erosion noise otherwise leaves chips floating in the air."""
     p = np.arange(nV)
@@ -168,13 +177,31 @@ def smooth_labels(V, F, lab, N, it=2, mv=3):
         A = np.zeros_like(V); np.add.at(A, E[:, 0], V[E[:, 1]]); np.add.at(A, E[:, 1], V[E[:, 0]]); d = (A[move] / 2 - V[move]) * .6; d -= N[move] * (d * N[move]).sum(1)[:, None]; V[move] += d
     return V, K[lab]
 
+TAME = False                   # set by the generator for the pieces whose thin bed edges were mended later; the collision of those is still taken from the shape before
+def tame(V, F, N, dv, hold=()):
+    """Limit the roughness where it would push a thin bed edge through its own far side or turn a face over: such faces show their back, which is a hole in the engine.
+    Per vertex at most 30 % of the rock behind it, then up to twelve rounds that halve the offset round every corner that has turned over. hold = x positions of module ends that keep their outline."""
+    from mathutils.bvhtree import BVHTree
+    tr = BVHTree.FromPolygons(V.tolist(), F.tolist()); hit = [tr.ray_cast((p - n * .002).tolist(), (-n).tolist(), .30)[3] for p, n in zip(V, N)]; t = np.array([9. if h is None else h + .002 for h in hit]); d = np.maximum(dv, -.30 * t); fr = np.zeros(len(V), bool)
+    for x in hold: fr |= np.abs(V[:, 0] - x) < .12
+    d[fr] = dv[fr]; q = [(0, 1, 2), (1, 2, 3), (2, 3, 0), (3, 0, 1)]
+    def corners(P): return np.stack([np.cross(P[F[:, b]] - P[F[:, a]], P[F[:, c]] - P[F[:, b]]) for a, b, c in q], 1)
+    n0 = corners(V); m = n0.sum(1, keepdims=True); m /= np.maximum(np.linalg.norm(m, axis=2, keepdims=True), 1e-12)
+    for _ in range(12):
+        c = corners(V + N * d[:, None]); bad = ((c * m).sum(2) < .12 * np.linalg.norm(c, axis=2)).any(1)
+        if not bad.any(): break
+        k = np.zeros(len(V), bool); k[F[bad].ravel()] = True; k &= ~fr; d[k] *= .5
+    return d
+
 STRATA = {CLIFF}               # materials whose V coordinate follows the bedding
 FINS = True
-def solid(b, fn, lo, hi, vox, mats=(CLIFF,), matfn=None, bedz=None, disp=None, colour=None, keep=None, seed=0, blur=0, fins=False):
+def solid(b, fn, lo, hi, vox, mats=(CLIFF,), matfn=None, bedz=None, disp=None, colour=None, keep=None, seed=0, blur=0, fins=False, hold=()):
     """Mesh the implicit solid fn(X,Y,Z) (broadcastable grids) and add it with height-true strata UVs.
     disp(V,N)->offset along normals, bedz(V)->stratigraphic height for V coordinates, matfn(centroid,normal)->index into mats, keep(centroid,normal)->bool. blur > 0 for fields built from a height map with sheer steps: they alias into ribs on vertical walls otherwise."""
     vox = vox / DETAIL; lo, hi = np.asarray(lo, float), np.asarray(hi, float); n = [int(round((hi[a] - lo[a]) / vox)) + 1 for a in range(3)]; ax = [lo[a] + np.arange(n[a]) * vox for a in range(3)]
     D = np.broadcast_to(np.asarray(fn(ax[0][:, None, None], ax[1][None, :, None], ax[2][None, None, :]), np.float32), n)
+    if TAME and not len(hold):                                                  # free-standing pieces: the rock ends inside the working box, so no side is cut open by it
+        D = np.array(D); q = .06 * vox; D = np.maximum(D, .8 * np.maximum(np.maximum(np.maximum(lo[0] + q - ax[0], ax[0] - ax[0][-1] + q)[:, None, None], np.maximum(lo[1] + q - ax[1], ax[1] - ax[1][-1] + q)[None, :, None]), (ax[2] - ax[2][-1] + q)[None, None, :])).astype(np.float32)
     if blur:
         D = np.clip(D, -1.6 * vox, 1.6 * vox)
         for _ in range(blur):
@@ -184,6 +211,7 @@ def solid(b, fn, lo, hi, vox, mats=(CLIFF,), matfn=None, bedz=None, disp=None, c
         dv = disp(V, N)
         if fins and FINS:                                                       # ledges only a few centimetres thick: the roughness must not push one side through the other
             from mathutils.bvhtree import BVHTree; tr = BVHTree.FromPolygons(V.tolist(), F.tolist()); hit = [tr.ray_cast((p - n * .002).tolist(), (-n).tolist(), .12)[3] for p, n in zip(V, N)]; t = np.array([9. if h is None else h + .002 for h in hit]); dv = np.maximum(dv, -.30 * t)
+        if TAME: dv = tame(V, F, N, dv, hold)
         V = V + N * dv[:, None]
     N, fnm = vnormals(V, F); cen = V[F].mean(1)
     if keep is not None: k = keep(cen, fnm); F = F[k]; used, inv = np.unique(F, return_inverse=True); F = inv.reshape(-1, 4); V, N, fnm, cen = V[used], N[used], fnm[k], cen[k]
@@ -319,6 +347,12 @@ def cliff_finish(b, field_, lo_y, hi_y, vox, seed, colour=None):
 def cliff_backing(b, fn, yb):
     """Back sheet and end sheets so a free end or a light from behind never shows a hollow shell."""
     end_sheets(b, fn, [(0., -1), (CL_L, 1)], (-.56, -.44), (yb, CL_H + .2), CLIFF); return prism(b, rect(0, CL_L, -.44, CL_H - .02), frame((CL_L, yb, 0), (0, 1, 0)), .01, CLIFF, back=False)
+
+def cave_lid(b, yb):
+    """Closes the shell round the chamber behind the crest of a cave module: a top from the last 10 cm of the crest to the back sheet and the two sides behind y = 3, 2 cm inside the module ends. Without them one looks into the hollow shell where no terrain covers it."""
+    x = np.linspace(.002, CL_L - .002, 5); V = np.array([(p, y, CL_H - .015) for p in x for y in (CL_D - .10, yb)]); i = np.arange(4) * 2; F = np.stack([i, i + 2, i + 3, i + 1], 1); b.add(V, F, (V[:, :2] / TILE_M[GRASS])[F], (.12, .55, .6, .45), GRASS)
+    for x, q in ((.02, (0, 3, 2, 1)), (CL_L - .02, (0, 1, 2, 3))): V = np.array([(x, y, z) for y, z in ((CL_D - .05, -.42), (yb, -.42), (yb, CL_H - .015), (CL_D - .05, CL_H - .015))]); F = np.array([q]); b.add(V, F, (V[:, 1:] / TILE_M[CLIFF])[F], (.1, 0, .6, .45), CLIFF)
+    return b
 
 def end_sheets(b, fn, ends, lo, hi, mat, step=.03, margin=.014):
     """Close the open module ends of an implicit solid so a free end never shows a hollow shell. ends = [(x, outward sign)], lo / hi = (y, z).

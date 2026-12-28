@@ -1,6 +1,6 @@
 # Validation: Batch_017
 
-53 assets re-imported in Blender 5.2.6 LTS: **43 pass, 10 pass with warnings, 0 fail**. Batch-level checks: PASS.
+53 assets re-imported in Blender 5.2.6 LTS: **44 pass, 9 pass with warnings, 0 fail**. Batch-level checks: PASS.
 
 This covers the files only. Nothing here was tested in Unreal.
 
@@ -35,12 +35,12 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0455_SealedArchiveDoor | PASS | 53110 | 5 | 2.93 x 0.93 x 2.96 |  |
 | ORRA-0456_GlyphPanel | PASS | 123278 | 2 | 1.58 x 0.80 x 1.70 |  |
 | ORRA-0457_RelicFragments | PASS | 10968 | 1 | 1.01 x 0.94 x 0.47 |  |
-| ORRA-0458_MemorialStair | PASS | 176116 | 8 | 3.98 x 3.27 x 1.71 |  |
+| ORRA-0458_MemorialStair | PASS | 176116 | 8 | 3.98 x 3.27 x 1.69 |  |
 | ORRA-0444_ObservationShelter | PASS | 202994 | 28 | 4.74 x 5.13 x 3.83 |  |
 | ORRA-0448_SolarCollector | PASS | 34836 | 3 | 4.60 x 4.17 x 2.18 |  |
 | ORRA-0450_UndergroundEntrance | PASS | 165388 | 11 | 6.22 x 4.84 x 4.05 |  |
 | ORRA-0453_ObservatoryDome | PASS | 298926 | 39 | 8.00 x 6.71 x 5.60 |  |
-| ORRA-0454_SignalTower | WARN | 411014 | 32 | 5.40 x 8.86 x 7.67 | WARN `duplicate_faces`: 18 triangles duplicate another one in the same place |
+| ORRA-0454_SignalTower | PASS | 411014 | 32 | 5.40 x 8.86 x 7.67 |  |
 | ORRA-0459_ResearchAnnex | PASS | 440872 | 9 | 9.30 x 5.92 x 6.07 |  |
 | ORRA-0445_HouseShell | PASS | 349726 | 22 | 8.83 x 6.54 x 5.03 |  |
 | ORRA-0446_RubbleKit_Heap | PASS | 41106 | 3 | 3.35 x 2.60 x 1.22 |  |

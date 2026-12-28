@@ -2,11 +2,17 @@
 from ak_parts import *
 
 # ---------------------------------------------------------------- roof coverings (instanced template tiles)
-def _tpl_pantile(w=.23, ln=.40):
+def _tpl_pantile(w=.23, ln=.40, under=False):
+    """under = with a lower face, for eaves and verges that are seen from below."""
     n = 6; x = np.linspace(-w / 2 - .008, w / 2 + .012, n + 1); t = (x + w / 2) / w; z = -.010 * np.sin(np.pi * np.clip(t / .58, 0, 1)) + .040 * np.sin(np.pi * np.clip((t - .56) / .46, 0, 1)) ** .8
     V = np.vstack([np.c_[x, 0 * x - .012, z + .034], np.c_[x, 0 * x + ln - .012, z + .014], np.c_[x, 0 * x - .012, z + .018]]); i = np.arange(n); m = n + 1
     F = np.vstack([np.stack([i, i + 1, i + 1 + m, i + m], 1), np.stack([i + 2 * m, i + 1 + 2 * m, i + 1, i], 1)]); s = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(z)))]
-    U = np.vstack([np.c_[s, 0 * s], np.c_[s, 0 * s + ln], np.c_[s, 0 * s - .016]]); return V, F, U, np.r_[np.full(m, .15), np.full(m, .75), np.full(m, .9)]
+    U = np.vstack([np.c_[s, 0 * s], np.c_[s, 0 * s + ln], np.c_[s, 0 * s - .016]]); cv = np.r_[np.full(m, .15), np.full(m, .75), np.full(m, .9)]
+    if under:
+        lo = np.c_[x, 0 * x + ln - .012, z + .003]; V = np.vstack([V, lo] + [np.vstack([V[k], V[k + m], lo[k], V[k + 2 * m]]) for k in (0, n)]); q = 4 * m
+        U = np.vstack([U, np.c_[s, 0 * s - .016 - ln]] + 2 * [np.array([(0, 0), (0, ln), (.012, ln), (.016, 0)])]); cv = np.r_[cv, np.full(m + 8, .9)]
+        F = np.vstack([F, np.stack([i + 3 * m, i + 1 + 3 * m, i + 1 + 2 * m, i + 2 * m], 1), [(q, q + 1, q + 2, q + 3), (q + 7, q + 6, q + 5, q + 4)]])
+    return V, F, U, cv
 def _tpl_slate(w=1., ln=.42, th=.011, lift=.013):
     V = np.array([(-w / 2, 0, lift + th), (w / 2, 0, lift + th), (w / 2, ln, th * .6), (-w / 2, ln, th * .6), (-w / 2, 0, lift), (w / 2, 0, lift), (w / 2, ln, 0), (-w / 2, ln, 0)]); F = np.array([(0, 1, 2, 3), (4, 5, 1, 0), (5, 6, 2, 1), (7, 4, 0, 3)])
     return V, F, np.c_[V[:, 0] + np.sign(V[:, 0]) * np.repeat([0, .012], 4), V[:, 1] + V[:, 2]], np.array([.15, .15, .6, .6, .9, .9, .9, .9])
