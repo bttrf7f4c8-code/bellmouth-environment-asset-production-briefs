@@ -1,0 +1,2507 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_085",
+ "title": "Washing street and bakery: old stone houses, bakery front, worn paving, wash place and small street pieces",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BrassAged",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BrassAged_BC.png",
+    "N": "textures/T_BM_BrassAged_N.png",
+    "ORM": "textures/T_BM_BrassAged_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrickCoursed",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_BrickCoursed_BC.png",
+    "N": "textures/T_BM_BrickCoursed_N.png",
+    "ORM": "textures/T_BM_BrickCoursed_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrickFace",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BrickFace_BC.png",
+    "N": "textures/T_BM_BrickFace_N.png",
+    "ORM": "textures/T_BM_BrickFace_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClayRoofTile",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ClayRoofTile_BC.png",
+    "N": "textures/T_BM_ClayRoofTile_N.png",
+    "ORM": "textures/T_BM_ClayRoofTile_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPatina_Downpipe",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperPatina_BC.png",
+    "N": "textures/T_BM_CopperPatina_N.png",
+    "ORM": "textures/T_BM_CopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_CopperPatina",
+    "multiply_linear_rgb": [
+     0.44,
+     0.31,
+     0.235
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_CopperPipe_SheetBrown",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_CopperPipe_BC.png",
+    "N": "textures/T_BM_CopperPipe_N.png",
+    "ORM": "textures/T_BM_CopperPipe_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_CopperPipe",
+    "multiply_linear_rgb": [
+     0.8,
+     0.68,
+     0.62
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_CountryLoaves",
+   "kind": "surface",
+   "tile_size_m": 0.7,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_CountryLoaves_BC.png",
+    "N": "textures/T_BM_CountryLoaves_N.png",
+    "ORM": "textures/T_BM_CountryLoaves_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_EmberGlow",
+   "kind": "emissive",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_FlouredCrust",
+   "kind": "surface",
+   "tile_size_m": 0.45,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_FlouredCrust_BC.png",
+    "N": "textures/T_BM_FlouredCrust_N.png",
+    "ORM": "textures/T_BM_FlouredCrust_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FoliageAtlas",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoliageAtlas_BC.png",
+    "N": "textures/T_BM_FoliageAtlas_N.png",
+    "ORM": "textures/T_BM_FoliageAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCeramic",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCeramic_BC.png",
+    "N": "textures/T_BM_GlazedCeramic_N.png",
+    "ORM": "textures/T_BM_GlazedCeramic_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCream",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCream_BC.png",
+    "N": "textures/T_BM_GlazedCream_N.png",
+    "ORM": "textures/T_BM_GlazedCream_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen_Black",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_IronPaintGreen",
+    "multiply_linear_rgb": [
+     0.52,
+     0.4,
+     0.42
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_IronPaintGreen_ValveRed",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_IronPaintGreen",
+    "multiply_linear_rgb": [
+     3.1,
+     0.3,
+     0.26
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_JointCalm",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointCalm_BC.png",
+    "N": "textures/T_BM_JointCalm_N.png",
+    "ORM": "textures/T_BM_JointCalm_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LampGlow",
+   "kind": "emissive",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LimePlaster",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimePlaster_BC.png",
+    "N": "textures/T_BM_LimePlaster_N.png",
+    "ORM": "textures/T_BM_LimePlaster_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimePlaster_OldMortar",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimePlaster_BC.png",
+    "N": "textures/T_BM_LimePlaster_N.png",
+    "ORM": "textures/T_BM_LimePlaster_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_LimePlaster",
+    "multiply_linear_rgb": [
+     0.4,
+     0.345,
+     0.275
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_OvenBrick",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_OvenBrick_BC.png",
+    "N": "textures/T_BM_OvenBrick_N.png",
+    "ORM": "textures/T_BM_OvenBrick_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_TownTeal",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/paint mask, NOT metallic: set Metallic 0 (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PaintedTimber",
+    "multiply_linear_rgb": [
+     0.05,
+     0.15,
+     0.145
+    ],
+    "only_painted_area": true
+   }
+  },
+  {
+   "name": "M_BM_PaneGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_RailIron",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RailIron_BC.png",
+    "N": "textures/T_BM_RailIron_N.png",
+    "ORM": "textures/T_BM_RailIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RoofSlate",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RoofSlate_BC.png",
+    "N": "textures/T_BM_RoofSlate_N.png",
+    "ORM": "textures/T_BM_RoofSlate_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SackJute",
+   "kind": "surface",
+   "tile_size_m": 0.4,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SackJute_BC.png",
+    "N": "textures/T_BM_SackJute_N.png",
+    "ORM": "textures/T_BM_SackJute_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailCanvas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SettCalm",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SettCalm_BC.png",
+    "N": "textures/T_BM_SettCalm_N.png",
+    "ORM": "textures/T_BM_SettCalm_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SteelWorn",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_SteelWorn_BC.png",
+    "N": "textures/T_BM_SteelWorn_N.png",
+    "ORM": "textures/T_BM_SteelWorn_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_StripedTowel",
+   "kind": "surface",
+   "tile_size_m": 0.6,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_StripedTowel_BC.png",
+    "N": "textures/T_BM_StripedTowel_N.png",
+    "ORM": "textures/T_BM_StripedTowel_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberEndGrain",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_TimberEndGrain_BC.png",
+    "N": "textures/T_BM_TimberEndGrain_N.png",
+    "ORM": "textures/T_BM_TimberEndGrain_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered_OldDark",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_TimberWeathered",
+    "multiply_linear_rgb": [
+     0.4,
+     0.315,
+     0.265
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_TownMasonry",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TownMasonry_BC.png",
+    "N": "textures/T_BM_TownMasonry_N.png",
+    "ORM": "textures/T_BM_TownMasonry_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TownStone",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TownStone_BC.png",
+    "N": "textures/T_BM_TownStone_N.png",
+    "ORM": "textures/T_BM_TownStone_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WaterSurface",
+   "kind": "water",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {},
+   "notes": "Water shader, see README. N = DirectX ripple normal (1 m tile), FOAM = linear foam height, 2 m tile, sample at UV0 x 0.5, threshold at 1 - G; EDGE = harbour edge mask, only used by ORRA-0146. No base colour map.",
+   "shader_maps": {
+    "N": "textures/T_BM_WaterRipple_N.png",
+    "FOAM": "textures/T_BM_WaterFoam_M.png",
+    "EDGE": "textures/T_BM_HarborEdgeMask_M.png"
+   }
+  },
+  {
+   "name": "M_BM_WaterfallSheet",
+   "kind": "water",
+   "tile_size_m": 2.0,
+   "texture_px": 1024,
+   "textures": {},
+   "notes": "Falling water: streak height, U runs down the fall (2 m tile), threshold at 1 - G. Pan along +U. Ripple normal at UV0 x 2.",
+   "shader_maps": {
+    "N": "textures/T_BM_WaterRipple_N.png",
+    "FOAM": "textures/T_BM_WaterfallStreaks_M.png"
+   }
+  },
+  {
+   "name": "M_BM_WindowGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_WornSlab",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_WornSlab_BC.png",
+    "N": "textures/T_BM_WornSlab_N.png",
+    "ORM": "textures/T_BM_WornSlab_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-1063",
+   "family_id": "F063",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1063_BakeryHouse_StoneBrick",
+   "asset_name": "Baker's serving window",
+   "category": "Commerce and facade detail",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1063_BakeryHouse_StoneBrick.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1063_BakeryHouse_StoneBrick.png"
+   },
+   "dimensions_m": [
+    8.2726,
+    9.3719,
+    10.3843
+   ],
+   "bounds_min_m": [
+    -0.5863,
+    -0.5853,
+    -0.5828
+   ],
+   "bounds_max_m": [
+    7.6863,
+    8.7866,
+    9.8015
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main_S_floor0_opening",
+      "pos_m": [
+       3.75,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_TownStone",
+    "M_BM_LimePlaster_OldMortar",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_TownTeal",
+    "M_BM_TownMasonry",
+    "M_BM_BrickFace",
+    "M_BM_BrickCoursed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 163420,
+   "vertices": 109213,
+   "geometry_sha256": "5cb297daaa7ed81e70a62d7c47de9c157b28fc05538df7d2e2bdad077c026356",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 22
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 572074936,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed shell, NOT enterable. Bakery house: stone below, the upper street side mended in brick between the old stones, teal louvred shutters, hipped clay roof, wide brick chimney of the oven. The shop opening (5.60 x 3.25 m, its left end at x = 0.95) is open: put ORRA-1063_BakeryFront_TealOven at (0.95, 0, 0) into it, that mesh brings the room and the oven. About 163k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1008",
+   "family_id": "F008",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1008_OldCornerHouse_BalconyClayHip",
+   "asset_name": "Two-storey fisherman's house shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1008_OldCornerHouse_BalconyClayHip.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1008_OldCornerHouse_BalconyClayHip.png"
+   },
+   "dimensions_m": [
+    9.961,
+    8.8119,
+    9.5253
+   ],
+   "bounds_min_m": [
+    -0.6063,
+    -0.6053,
+    -0.5834
+   ],
+   "bounds_max_m": [
+    9.3547,
+    8.2066,
+    8.942
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_TownStone",
+    "M_BM_BrickFace",
+    "M_BM_LimePlaster_OldMortar",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_TownTeal",
+    "M_BM_TownMasonry",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_BrickCoursed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 139638,
+   "vertices": 97931,
+   "geometry_sha256": "776411fe6925e38c917f5c83136ad2df8ee82909a4d315e691ef4a7df419bf24",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 23
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1289260634,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed shell, NOT enterable. Old corner house: walls laid block by block on the two street sides (S and E) with corner stones that turn the corner, the other sides carry the same stone as a texture; stone balcony with an iron rail on scrolled brackets; teal louvred shutters; hipped clay roof. Flower pots and climbers are separate meshes. About 140k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1007",
+   "family_id": "F007",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1007_OldNarrowHouse_SlateHip",
+   "asset_name": "Ground-floor narrow rowhouse shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1007_OldNarrowHouse_SlateHip.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1007_OldNarrowHouse_SlateHip.png"
+   },
+   "dimensions_m": [
+    6.3893,
+    9.5719,
+    9.3959
+   ],
+   "bounds_min_m": [
+    -0.4863,
+    -0.4853,
+    -0.5825
+   ],
+   "bounds_max_m": [
+    5.9031,
+    9.0866,
+    8.8134
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_TownStone",
+    "M_BM_LimePlaster_OldMortar",
+    "M_BM_PaintedTimber_TownTeal",
+    "M_BM_WindowGlass",
+    "M_BM_BrickFace",
+    "M_BM_TownMasonry",
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_BrickCoursed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 103438,
+   "vertices": 69883,
+   "geometry_sha256": "40629a5015583501aa1271438a1ec62d70c822ee97097acffcacfda140615037",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 23
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1703331673,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed shell, NOT enterable. Narrow old house: block-laid street sides (S and E), hipped slate roof, broad brick chimney, balcony on the lane side. About 103k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1009",
+   "family_id": "F009",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1009_OldGableHouse_ThreeStorey",
+   "asset_name": "Three-storey merchant house shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1009_OldGableHouse_ThreeStorey.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1009_OldGableHouse_ThreeStorey.png"
+   },
+   "dimensions_m": [
+    8.2926,
+    9.588,
+    11.681
+   ],
+   "bounds_min_m": [
+    -0.5463,
+    -0.288,
+    -0.5828
+   ],
+   "bounds_max_m": [
+    7.7463,
+    9.3,
+    11.0981
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_ClayRoofTile",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_JointGrit",
+    "M_BM_TownStone",
+    "M_BM_LimePlaster_OldMortar",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_TownTeal",
+    "M_BM_TownMasonry",
+    "M_BM_BrickFace",
+    "M_BM_BrickCoursed"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 163450,
+   "vertices": 112481,
+   "geometry_sha256": "8fae2e864ba0f5514c83fb402c9a1cbc0b26b688db9b125b2feb59c6bbec6e91",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 14
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 487869196,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed shell, NOT enterable. Tall old house for the second row: block-laid gable side S and long side E, the other sides textured; low clay gable, three chimneys. About 163k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0101",
+   "family_id": "F101",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0101_WornSlabs_Street4x4",
+   "asset_name": "Uneven cobblestone road tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0101_WornSlabs_Street4x4.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-0101_WornSlabs_Street4x4.png"
+   },
+   "dimensions_m": [
+    4.6598,
+    4.0,
+    0.2761
+   ],
+   "bounds_min_m": [
+    -0.3078,
+    0.0,
+    -0.246
+   ],
+   "bounds_max_m": [
+    4.352,
+    4.0,
+    0.0301
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.0,
+     4.0,
+     0
+    ],
+    "tiles_along": [
+     "x",
+     "y"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "corner of the field, z = 0 = walking surface; courses run along X",
+   "material_slots": [
+    "M_BM_JointCalm",
+    "M_BM_WornSlab",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15663,
+   "vertices": 9610,
+   "geometry_sha256": "00e6d056951d071fd772477d1d262be6d8cc3175acd0ae57f70074742220b069",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1310516526,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old street of worn slabs in uneven courses along X, open mossy joints, a slab split here and there. 4 x 4 m; repeats in X and Y. The plain field and the mended one have the same courses and the same slabs on their edges, so they can be mixed; turn a row by 180 degrees to hide the repeat.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0601",
+   "family_id": "F101",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0601_WornSlabs_Street4x4_SettMend",
+   "asset_name": "Uneven cobblestone road tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0601_WornSlabs_Street4x4_SettMend.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-0601_WornSlabs_Street4x4_SettMend.png"
+   },
+   "dimensions_m": [
+    4.6598,
+    4.0,
+    0.2849
+   ],
+   "bounds_min_m": [
+    -0.3078,
+    0.0,
+    -0.246
+   ],
+   "bounds_max_m": [
+    4.352,
+    4.0,
+    0.0389
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.0,
+     4.0,
+     0
+    ],
+    "tiles_along": [
+     "x",
+     "y"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "corner of the field, z = 0 = walking surface; courses run along X",
+   "material_slots": [
+    "M_BM_JointCalm",
+    "M_BM_WornSlab",
+    "M_BM_SettCalm",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 23507,
+   "vertices": 14179,
+   "geometry_sha256": "250df1e392615ec03ae1eec73b9bd97f0e7833f5e3bdb50abee0f158341e9619",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1868403698,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old street of worn slabs in uneven courses along X, open mossy joints, a slab split here and there. 4 x 4 m; repeats in X and Y. With a mend in small setts where the slabs were taken up. The plain field and the mended one have the same courses and the same slabs on their edges, so they can be mixed; turn a row by 180 degrees to hide the repeat.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0102",
+   "family_id": "F102",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0102_WornFootway_RoundedKerb4m",
+   "asset_name": "Flat stone pedestrian path tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0102_WornFootway_RoundedKerb4m.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-0102_WornFootway_RoundedKerb4m.png"
+   },
+   "dimensions_m": [
+    5.3167,
+    1.7015,
+    0.402
+   ],
+   "bounds_min_m": [
+    -0.7593,
+    -0.0015,
+    -0.286
+   ],
+   "bounds_max_m": [
+    4.5574,
+    1.7,
+    0.116
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on the street edge of the kerb (y = 0), z = 0 = street level; the footway lies behind it, up to y = 1.70, 0.10 m higher",
+   "material_slots": [
+    "M_BM_JointCalm",
+    "M_BM_WornSlab",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7480,
+   "vertices": 4410,
+   "geometry_sha256": "9cc65c489312d05d18b74093fe3d0623898a2d0ac217339d82ee75729fd8076d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1791767498,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Raised footway in front of the shops: long kerb stones with a worn, rounded edge, slabs behind them. 4 m long, 1.70 m deep, kerb 0.10 m. Repeats along X.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0110",
+   "family_id": "F110",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0110_WornRunnel_4m",
+   "asset_name": "Roadside drainage channel",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0110_WornRunnel_4m.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-0110_WornRunnel_4m.png"
+   },
+   "dimensions_m": [
+    4.7475,
+    0.84,
+    0.3
+   ],
+   "bounds_min_m": [
+    -0.4397,
+    0.0,
+    -0.306
+   ],
+   "bounds_max_m": [
+    4.3078,
+    0.84,
+    -0.006
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on its left edge (y = 0), z = 0 = street level",
+   "material_slots": [
+    "M_BM_JointCalm",
+    "M_BM_WornSlab"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4388,
+   "vertices": 2638,
+   "geometry_sha256": "04463b4a0ebb2f19a06bf0f4ea7ecae7e640629af9248f3d07b2b437c4915023",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 291058664,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Shallow stone runnel across or along the street: four courses of narrow slabs laid to a dish 0.84 m wide and 60 mm deep, easy to step over and to drive through. Repeats along X. ORRA-0110_WornRunnel_Water4m is its water; ORRA-0111_DrainGrate fits at its end.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0110",
+   "family_id": "F110",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0110_WornRunnel_Water4m",
+   "asset_name": "Roadside drainage channel",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0110_WornRunnel_Water4m.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-0110_WornRunnel_Water4m.png"
+   },
+   "dimensions_m": [
+    4.0,
+    0.5922,
+    0.01
+   ],
+   "bounds_min_m": [
+    0.0,
+    0.1244,
+    -0.0392
+   ],
+   "bounds_max_m": [
+    4.0,
+    0.7165,
+    -0.0292
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0110_WornRunnel_4m",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 17216,
+   "vertices": 8910,
+   "geometry_sha256": "fb8bc424ed6feb8f4389a00a04ab1882b472c1cd69a677ae73b7694fb22c5b7a",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 516333426,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water running in the stone runnel ORRA-0110_WornRunnel_4m, about 25 mm deep in the middle. Repeats every 4 m; move the normal map along +X in the material (0.5 m a second).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.124 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1103",
+   "family_id": "F103",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1103_WornSlabs_TramTrack4m",
+   "asset_name": "Wet setts street crossing",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1103_WornSlabs_TramTrack4m.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1103_WornSlabs_TramTrack4m.png"
+   },
+   "dimensions_m": [
+    5.0805,
+    2.4,
+    0.2687
+   ],
+   "bounds_min_m": [
+    -0.5543,
+    0.0,
+    -0.26
+   ],
+   "bounds_max_m": [
+    4.5262,
+    2.4,
+    0.0087
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "track",
+      "pos_m": [
+       0,
+       1.2,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the run on its left edge (y = 0), z = 0 = walking surface = rail head; track centre at y = 1.20",
+   "material_slots": [
+    "M_BM_JointCalm",
+    "M_BM_WornSlab",
+    "M_BM_RailIron",
+    "M_BM_SteelWorn",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5192,
+   "vertices": 3287,
+   "geometry_sha256": "d5c7820f3744fe5ae911fe9d348315da0e8fd946f6f07217d197b680f2cbb94b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 852978882,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Tram track in the slab street: grooved rails, long worn slabs between and beside them. 4 m long, 2.40 m wide. Repeats along X; joins ORRA-0101_WornSlabs_Street4x4 along both sides.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1063",
+   "family_id": "F063",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1063_BakeryFront_TealOven",
+   "asset_name": "Baker's serving window",
+   "category": "Commerce and facade detail",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1063_BakeryFront_TealOven.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1063_BakeryFront_TealOven.png"
+   },
+   "dimensions_m": [
+    6.47,
+    3.4362,
+    3.6687
+   ],
+   "bounds_min_m": [
+    -0.64,
+    -0.2352,
+    -0.4248
+   ],
+   "bounds_max_m": [
+    5.83,
+    3.201,
+    3.2439
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     5.6,
+     0.0,
+     3.25
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "opening_left",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "opening_right",
+      "pos_m": [
+       5.6,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "counter",
+      "pos_m": [
+       2.7800000000000002,
+       -0.155,
+       1.08
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "awning",
+      "pos_m": [
+       2.8,
+       0,
+       2.76
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "left end of the 5.60 m wall opening on the wall face (front faces -Y), z = 0 = shop floor; the street side stands 0.18 m lower",
+   "material_slots": [
+    "M_BM_TownStone",
+    "M_BM_PaintedTimber_TownTeal",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_PaneGlass",
+    "M_BM_FlouredCrust",
+    "M_BM_LimePlaster",
+    "M_BM_JointGrit",
+    "M_BM_OvenBrick",
+    "M_BM_EmberGlow",
+    "M_BM_CastIron",
+    "M_BM_LampGlow",
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCeramic",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 100302,
+   "vertices": 61335,
+   "geometry_sha256": "50859ae362e9f4ea7c5a9a32a983ccaf322259a7478dfc94c0cf02197bf2cffd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 23649778,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Whole bakery front for the 5.60 x 3.25 m opening of ORRA-1063_BakeryHouse_StoneBrick: stone footing, teal pilasters, panelled counter front, open serving counter 2.84 m wide, two fixed lights with 2 x 4 panes and loaves on boards, blank fascia with a timber ledge, and the room behind it (3.1 m deep) with floor, ceiling beams, shelves, a kneading table, two lamps and, on the end wall, a brick oven with embers and flames that looks along the counter, so that it is seen from the street at a slant. The customers stay outside: there is no door in this front. Ember and lamp material glow; put a warm point light at (0.10, 1.31, 1.35) in the oven (flickering) and at both lamps (2.15, 1.35, 2.0), (4.30, 1.25, 2.0). See-through panes: Nanite off, 2 automatic LODs: see-through glass (UNREAL_IMPORT.md, 4c).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1073",
+   "family_id": "F073",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1073_BakeryAwning_SaggingCanvas",
+   "asset_name": "Retractable canvas awning",
+   "category": "Commerce and facade detail",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1073_BakeryAwning_SaggingCanvas.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1073_BakeryAwning_SaggingCanvas.png"
+   },
+   "dimensions_m": [
+    4.872,
+    1.4705,
+    1.155
+   ],
+   "bounds_min_m": [
+    -2.436,
+    -1.4705,
+    -1.1
+   ],
+   "bounds_max_m": [
+    2.436,
+    0.0,
+    0.055
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the awning on the wall face at the height of the roller",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_CastIron",
+    "M_BM_SailCanvas"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 16788,
+   "vertices": 9512,
+   "geometry_sha256": "a878bf4c861c546dfc1e3f522e89c684cf95850e75469fea6894eb43795f2b57",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 980096790,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old cream canvas awning, 4.70 m wide, reach 1.40 m: the cloth sags between its bars, short side pieces, plain valance, two iron arms with stays. Place at (2.80, 0, 2.76) of ORRA-1063_BakeryFront_TealOven. Lower edge of the valance 1.90 m above the shop floor; where the pavement lies 0.18 m lower a figure of 2.05 m passes under it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1288",
+   "family_id": "F288",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1288_BakeryLoaves_FlouredRow",
+   "asset_name": "Stacked bread loaves",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1288_BakeryLoaves_FlouredRow.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1288_BakeryLoaves_FlouredRow.png"
+   },
+   "dimensions_m": [
+    1.8348,
+    0.6779,
+    0.2132
+   ],
+   "bounds_min_m": [
+    -0.211,
+    -0.1918,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.6238,
+    0.4861,
+    0.2132
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the first loaf on the counter; the row runs along +X",
+   "material_slots": [
+    "M_BM_CountryLoaves"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 15630,
+   "vertices": 8605,
+   "geometry_sha256": "b100eec6d48d66570271a88de2d873586ba3a37ea11b36528e374c522c9fd812",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1108103437,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Five heavy country loaves with flour rings and open scores, laid as a row for the serving counter of ORRA-1063_BakeryFront_TealOven: place at (1.72, 0.10, 1.08) of the front.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1284",
+   "family_id": "F284",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1284_BakeryTowel_BlueStripes",
+   "asset_name": "Wooden baker prep counter",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1284_BakeryTowel_BlueStripes.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1284_BakeryTowel_BlueStripes.png"
+   },
+   "dimensions_m": [
+    0.4413,
+    0.2854,
+    0.5721
+   ],
+   "bounds_min_m": [
+    -0.2193,
+    -0.2202,
+    -0.5621
+   ],
+   "bounds_max_m": [
+    0.222,
+    0.0652,
+    0.01
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the towel on the counter top; the street edge of the counter lies at y = -0.155",
+   "material_slots": [
+    "M_BM_StripedTowel"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3516,
+   "vertices": 2008,
+   "geometry_sha256": "a0960975a720da7ee684805b46b18cfdd8647474492dfbf11de1ae61efb02103",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 846569703,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Linen kitchen towel with three blue stripes, thrown over the edge of the counter. Place at (2.45, 0, 1.08) of ORRA-1063_BakeryFront_TealOven.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1241",
+   "family_id": "F241",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1241_WashArcade_TwoArches",
+   "asset_name": "Stone public drinking fountain",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1241_WashArcade_TwoArches.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1241_WashArcade_TwoArches.png"
+   },
+   "dimensions_m": [
+    7.693,
+    0.8096,
+    4.7825
+   ],
+   "bounds_min_m": [
+    -0.0036,
+    -0.1045,
+    -0.2441
+   ],
+   "bounds_max_m": [
+    7.6894,
+    0.7051,
+    4.5384
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     7.6,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall pier for the riser",
+      "pos_m": [
+       0.75,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       7.6,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "left end of the wall pier, front face y = 0 (faces -Y), body back to y = 0.60, z = 0 = paving",
+   "material_slots": [
+    "M_BM_TownStone",
+    "M_BM_LimePlaster_OldMortar"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 40430,
+   "vertices": 21449,
+   "geometry_sha256": "70c5e32bea2197574017ac380fced9bf6cca61f0f6d763ff83af6ff0419c9f27",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 17
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1313803101,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Arcade of the wash place, 7.60 m long: a wall pier 1.50 m wide that carries the water pipe, then two round arches of 2.43 m clear width on square piers with capitals, 4.54 m high. Both sides are finished. ORRA-1241_WashArcade_Parapet closes the foot of one arch (x = 1.50, 4.55).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1241",
+   "family_id": "F241",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1241_WashArcade_Parapet",
+   "asset_name": "Stone public drinking fountain",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1241_WashArcade_Parapet.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1241_WashArcade_Parapet.png"
+   },
+   "dimensions_m": [
+    2.43,
+    0.4679,
+    1.412
+   ],
+   "bounds_min_m": [
+    0.0,
+    0.0657,
+    -0.24
+   ],
+   "bounds_max_m": [
+    2.43,
+    0.5336,
+    1.172
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     2.4299999999999997,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "left end between the piers, z = 0 = paving; same y = 0 as the arcade",
+   "material_slots": [
+    "M_BM_TownStone",
+    "M_BM_LimePlaster_OldMortar"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3240,
+   "vertices": 1812,
+   "geometry_sha256": "e4c868d7c22bfb21a0807e30d3fe37ab130308a624bbfe870135be2d0e1f4c7b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 828613136,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low wall between two piers of ORRA-1241_WashArcade_TwoArches, 2.43 m long, 1.17 m high, coping worn hollow where people lean. Place at x = 1.50 or 4.55 of the arcade.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.066 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1241",
+   "family_id": "F241",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1241_WashTrough_6m",
+   "asset_name": "Stone public drinking fountain",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1241_WashTrough_6m.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1241_WashTrough_6m.png"
+   },
+   "dimensions_m": [
+    6.0123,
+    1.7143,
+    0.9546
+   ],
+   "bounds_min_m": [
+    -0.0055,
+    -1.7124,
+    -0.2307
+   ],
+   "bounds_max_m": [
+    6.0068,
+    0.0019,
+    0.7239
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     6.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "left end of the back edge that stands against the wall (y = 0); the trough lies in front of it, z = 0 = paving",
+   "material_slots": [
+    "M_BM_TownStone",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22756,
+   "vertices": 11442,
+   "geometry_sha256": "58e09aa2c2ab09063ae1a4a8e6a4a1359a438239baa7f3354f4a29bfca2e7360",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 985631520,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Long public wash trough, 6.00 x 1.62 m, kerb 0.66 m high: heavy kerb blocks rounded and hollowed by use, two sloping rubbing stones inside, iron overflow at the right end. Water is a separate mesh: ORRA-1241_WashTrough_Water6m, same origin.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1241",
+   "family_id": "F241",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1241_WashTrough_Water6m",
+   "asset_name": "Stone public drinking fountain",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1241_WashTrough_Water6m.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1241_WashTrough_Water6m.png"
+   },
+   "dimensions_m": [
+    5.38,
+    1.11,
+    0.0212
+   ],
+   "bounds_min_m": [
+    0.31,
+    -1.31,
+    0.4942
+   ],
+   "bounds_max_m": [
+    5.69,
+    -0.2,
+    0.5154
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "same origin as ORRA-1241_WashTrough_6m",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 18480,
+   "vertices": 9495,
+   "geometry_sha256": "4ab0d33c5a37964893623a5a0e0be2a50c86e437d2504dc5f5ff8a013a06b8b5",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1641248973,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water in the wash trough, 0.44 m deep, with rings and foam under the two spouts of ORRA-1241_WashRiser_RedWheel (riser at x = 4.00 of the trough).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.494 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1241",
+   "family_id": "F241",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1241_WashRiser_RedWheel",
+   "asset_name": "Stone public drinking fountain",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1241_WashRiser_RedWheel.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1241_WashRiser_RedWheel.png"
+   },
+   "dimensions_m": [
+    1.7075,
+    0.572,
+    3.7113
+   ],
+   "bounds_min_m": [
+    -0.1655,
+    -0.542,
+    -0.16
+   ],
+   "bounds_max_m": [
+    1.542,
+    0.03,
+    3.5513
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "main above",
+      "pos_m": [
+       0,
+       -0.17,
+       3.55
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "on the wall face below the riser (faces -Y), z = 0 = paving",
+   "material_slots": [
+    "M_BM_CopperPipe_SheetBrown",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_IronPaintGreen_ValveRed"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 19696,
+   "vertices": 10644,
+   "geometry_sha256": "458bd76f3479b66bbb4f4655185843d80669239c6a63dc26dea219660a1943c2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 422289383,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Copper water main of the wash place: riser with a flanged valve and a red hand wheel, large elbow, pipe along the wall with two brass spouts at x = 0.67 and 1.37. Place at (0.75, 0, 0) of ORRA-1241_WashArcade_TwoArches with ORRA-1241_WashTrough_6m at (-3.25, 0, 0): the foot of the pipe stands on the back kerb of the trough. Running water is ORRA-1241_WashRiser_Streams, same origin.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1241",
+   "family_id": "F241",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1241_WashRiser_Streams",
+   "asset_name": "Stone public drinking fountain",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1241_WashRiser_Streams.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1241_WashRiser_Streams.png"
+   },
+   "dimensions_m": [
+    0.8363,
+    0.1338,
+    0.418
+   ],
+   "bounds_min_m": [
+    0.5875,
+    -0.6174,
+    0.48
+   ],
+   "bounds_max_m": [
+    1.4238,
+    -0.4836,
+    0.898
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "same origin as ORRA-1241_WashRiser_RedWheel",
+   "material_slots": [
+    "M_BM_WaterfallSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 4712,
+   "vertices": 2860,
+   "geometry_sha256": "7459ac202368c33b2e085578c2998e5c520577b92ea08c76b835a08d9012c536",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1158127901,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water that runs from the two spouts into the trough, drop 0.40 m, with a few drops where it lands. Move the texture along +U (2 m a second).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.587 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0401",
+   "family_id": "F401",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0401_MelonCart_DarkPlanks",
+   "asset_name": "Two-wheeled wooden handcart",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0401_MelonCart_DarkPlanks.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-0401_MelonCart_DarkPlanks.png"
+   },
+   "dimensions_m": [
+    2.0953,
+    1.374,
+    1.0644
+   ],
+   "bounds_min_m": [
+    -0.84,
+    -0.687,
+    0.0
+   ],
+   "bounds_max_m": [
+    1.2553,
+    0.687,
+    1.0644
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "load",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "push hoop",
+      "pos_m": [
+       1.19,
+       0,
+       1.04
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the ground under the axle; the push hoop points to +X",
+   "material_slots": [
+    "M_BM_TimberWeathered_OldDark",
+    "M_BM_CastIron",
+    "M_BM_SackJute"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 40044,
+   "vertices": 20628,
+   "geometry_sha256": "b35e49d195bb92dcf35b6b7976ddb34b376117c702ff0a1104598d7f11f714ab",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 10
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 532531310,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Heavy old market cart of dark planks with bolted posts and corner irons, ten-spoked wheels, two standing legs and a bent iron push hoop with a wooden grip. Burlap lies over the lowered end board. The melons of ORRA-0401_HandcartLoad_Melons (Batch_074) fit in it: same place, same yaw.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1120",
+   "family_id": "F120",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1120_LaneSteps_NarrowBlackRails_1m9",
+   "asset_name": "Public stair rest landing",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1120_LaneSteps_NarrowBlackRails_1m9.fbx",
+    "blend": "source/Batch_085.blend",
+    "preview": "previews/ORRA-1120_LaneSteps_NarrowBlackRails_1m9.png"
+   },
+   "dimensions_m": [
+    4.3304,
+    1.626,
+    3.3849
+   ],
+   "bounds_min_m": [
+    -0.023,
+    -0.8133,
+    -0.4757
+   ],
+   "bounds_max_m": [
+    4.3074,
+    0.8127,
+    2.9093
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.29,
+     0,
+     1.892
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "street",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "upper lane",
+      "pos_m": [
+       4.29,
+       0,
+       1.892
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the lowest step's front edge on the street; the flight climbs towards +X",
+   "material_slots": [
+    "M_BM_TownStone",
+    "M_BM_JointGrit",
+    "M_BM_IronPaintGreen_Black"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 82646,
+   "vertices": 42055,
+   "geometry_sha256": "8e6ca296dabf166728c5979187ddb8d5b361ac6ed1f48dee60a309227cc00798",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 17
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1159428634,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Narrow steps between the bakery and the next house: 11 rises of 17.2 cm, 1.89 m up, 1.02 m clear width, treads worn hollow, side walls of town stone that reach 0.47 m below the lowest step, so that the flight can stand on a falling street, black iron rails with rolled ends. A wider flight of the same build is ORRA-1120_LaneSteps_IronRails_2m45 in Batch_084.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ],
+ "water_vertex_color": {
+  "name": "Col",
+  "applies_to": [
+   "M_BM_WaterSurface",
+   "M_BM_WaterfallSheet"
+  ],
+  "R": "depth, 0 = shoreline, 1 = about 0.45 m or more",
+  "G": "foam / edge mask",
+  "B": "flow speed 0..1",
+  "A": "unused (0.5)"
+ }
+}
