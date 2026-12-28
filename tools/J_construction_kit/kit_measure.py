@@ -311,10 +311,6 @@ def pair(ea, ja, eb, jb, X, T, planes=True, back=""):
     if ka in COVERED and kb in COVERED and slit > K.GAP_MM:
         cover = K.cover(ja["look"], jb["look"], min(ja["length_m"], jb["length_m"])); half = K.COVER_HALF * 1000; left = np.where(on, np.where((-a * 1000 < half) & (-b * 1000 < half), 0., g), 0.); left[[0, -1]] = 0.; left = round(float(left.max()), 1)
         if planes and cover in T: S, _ = frame("wall_side", ja["at"], ja["to"], ja["dir"], ja); e = np.array([0., 0, 1]); w = S[2]; extra = [T[cover] @ np.stack([np.cross(w, e), w, e]) + np.array(ja["at"])]
-    if gate and lasting(g) > K.NAMED["gate joint"][0] and not (ja.get("one_of_four") or jb.get("one_of_four")):
-        c, w = (a, b) if ka == "gate_side" else (b, a); jg = ja if ka == "gate_side" else jb; cover = K.GATE_COVER; left = round(float(np.where((-c < K.GATE_REACH[0]) & (-w < K.GATE_REACH[1]), 0., g).max()), 1)
-        ew, jw = (eb, jb) if jg is ja else (ea, ja); F, _ = frame("yard_end", jw["at"], jw["to"], jw["dir"], jw); top = min(reach((T[ew["asset"]] - np.array(jw["at"])) @ F.T, [1.28], *s)[0] for s in ((-.18, -.15), (.15, .18))); left = left if top > -.05 else round(lasting(g), 1)          # the wall has to be as high and as thick as the cover
-        if planes and cover in T: n_ = np.array(jg["dir"]); extra = [T[cover] @ np.stack([n_, np.cross(K.Z, n_), np.array(K.Z)]) + np.array(jg["at"])]; extra = extra if jg is ja else [(extra[0] - np.array(jb["at"])) @ mover(jb, ja)[0].T + np.array(ja["at"])]
     into = float(max(-g[on].min(), 0.)); q = dict(kinds=ka + " / " + kb, a=ea["piece"], a_joint=ja["name"], b=eb["piece"], b_joint=jb["name"], look=" / ".join(look), slit_mm=slit, slit_over_60mm=round(lasting(g), 1), open_share=share, cover=cover, slit_with_cover_mm="" if left is None else left, into_each_other_mm=round(into, 1))
     if ka == "wall_side" or kb == "wall_side": q["front_step_mm"], q["back_step_mm"] = (round(abs(ja["depth_mm"][i] - jb["depth_mm"][i]), 1) for i in (0, 1))
     if "post_side" in (ka, kb): w, p = (ja, jb) if kb == "post_side" else (jb, ja); q["wall_behind_post_mm"] = round(max(w["depth_mm"][1] - p["depth_mm"][1], 0.), 1)

@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Makes the five joint covers of the construction kit: python tools/J_construction_kit/new_pieces/make_pieces.py [--previews] [--out folder]      Needs bpy.
+"""Makes the four joint covers of the construction kit: python tools/J_construction_kit/new_pieces/make_pieces.py [--previews] [--out folder]      Needs bpy.
 
 KIT_JointLath_3m, _1m5     timber lath on the inside of two wall panels, over the joint of their end posts
 KIT_JointMortar_3m, _1m5   mortar between the end stones of two stone wall panels; inside the wall, seen only in the bed joints
-KIT_JointMortar_Gate       mortar between the pier of the hoop gate 1737 and a yard wall, which leave 49 mm between them
 Writes meshes/*.fbx, manifest.json and previews/*.png. Same materials as the walls (M_BM_TimberWeathered, M_BM_TimberEndGrain, M_BM_JointGrit): nothing new to set up."""
 import argparse, json, os, sys
 sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE))); sys.path.insert(0, os.path.join(ROOT, "tools", "A_building_generator")); ARGV, sys.argv = sys.argv[1:], sys.argv[:1]
@@ -27,14 +26,7 @@ def mortar(h, seed):
                 notes="Mortar between the end stones of two stone wall panels. It stands inside the wall, 62 mm behind the face, and closes the holes at the bed joints (up to 80 mm wide, one joint high). Same grid point and same turn as the panel on its right.")
 
 
-def gate(h, seed):
-    b = core.Buf(); core.block(b, (h + .30, .32, .14), (-.015, 0, (h - .30) / 2), np.array([[0., 0, 1], [0, 1, 0], [-1, 0, 0]]).T, mat=GRIT, seed=seed, r=.004, step=.25, amp=.003, freq=6., grime=.7)
-    return dict(buf=b, hulls=[core.box_hull(-.085, .055, -.16, .16, -.30, h)], pivot="grid point between the gate and the yard wall, foot of the gate", connections=[("gate", (0, 0, 0), (-1, 0, 0)), ("wall", (0, 0, 0), (1, 0, 0))], h=h,
-                notes="Mortar between the pier of the hoop gate ORRA-1737 and a yard wall. The pier ends 49 mm before the grid line; this fills the space, 4 to 5 cm behind the faces of the wall, from 0.30 m below the ground up to the cap of the pier. +X points from the gate to the wall.")
-
-
-PIECES = [("KIT_JointLath_3m", "Joint lath for timber walls, storey", lath, 3.), ("KIT_JointLath_1m5", "Joint lath for timber walls, half storey", lath, 1.5), ("KIT_JointMortar_3m", "Joint mortar for stone walls, storey", mortar, 3.), ("KIT_JointMortar_1m5", "Joint mortar for stone walls, half storey", mortar, 1.5),
-          ("KIT_JointMortar_Gate", "Joint mortar between gate pier and yard wall", gate, 1.355)]
+PIECES = [("KIT_JointLath_3m", "Joint lath for timber walls, storey", lath, 3.), ("KIT_JointLath_1m5", "Joint lath for timber walls, half storey", lath, 1.5), ("KIT_JointMortar_3m", "Joint mortar for stone walls, storey", mortar, 3.), ("KIT_JointMortar_1m5", "Joint mortar for stone walls, half storey", mortar, 1.5)]
 
 
 def main():

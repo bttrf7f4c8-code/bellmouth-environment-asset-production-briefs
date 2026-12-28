@@ -19,7 +19,7 @@ FB = (np.zeros(3), np.stack([(-1., 0, 0), (0, 0, 1.), (0, 1., 0)], 1))          
 def back(y): return (np.array([0, y, 0.]), FB[1])
 def sf2(x): return (np.array([x, 0, 0.]), np.stack([(0, -1., 0), (0, 0, 1.), (-1., 0, 0)], 1))      # side plane facing -X: u = -y
 def edge(n, p):                                              # connection by name of the kit
-    return (n, p, dict(edge_x0=(-1, 0, 0), edge_x1=(1, 0, 0), edge_y0=(0, -1, 0), edge_y1=(0, 1, 0), foot=(0, 0, -1), head=(0, 0, 1), side_start=(-1, 0, 0), side_end=(1, 0, 0), ground=(0, 0, -1)).get(n, (0, -1, 0)))
+    return (n, p, dict(edge_x0=(-1, 0, 0), edge_x1=(1, 0, 0), edge_y0=(0, -1, 0), edge_y1=(0, 1, 0), foot=(0, 0, -1), head=(0, 0, 1), side_start=(-1, 0, 0), side_end=(1, 0, 0), start=(-1, 0, 0), end=(1, 0, 0), ground=(0, 0, -1)).get(n, (0, -1, 0)))
 def tedge(L=2., D=2.): return [edge("edge_x0", (0, D / 2, 0)), edge("edge_x1", (L, D / 2, 0)), edge("edge_y0", (L / 2, 0, 0)), edge("edge_y1", (L / 2, D, 0))]
 def pad(b, x, y, z, s, h, seed, mat=LIME, moss=.25, wet=.12): hew(b, (s, s * .94, h), (x, y, z - h / 2), I3, mat, seed, r=.026, amp=.009, chips=.018, moss=moss, wet=wet)
 def P(b, x, y, z0, z1, a, seed, mat=TIMBER, **k): T(b, x - a / 2, x + a / 2, z0, z1, -y - a / 2, -y + a / 2, mat, seed, "v", **{**dict(r=.010, wear=.006, checks=2, step=.4, grime=.55), **k})
@@ -41,6 +41,14 @@ def stonewall(b, L, zs, t, seed, cut=None, thr=(), moss=.12, y0=0., core=.05, in
             rough_course(b, f, p, q, a, c, (-t * .5 + .004) if inner else -t, -.001, key_seed(seed, j, k), l0, l1, first=fi, moss=m, wet=wt)
             if inner: rough_course(b, fb, -q, -p, a, c, -t * .5 + .004, -.001, key_seed(seed, j, k, "b"), l0, l1, first=fi, moss=m, wet=wt)
             if q - p > .16: bx(b, f, p + .04, q - .04, a - .004, c + .004 if j < len(zs) - 2 else c - .03, -t + core, -core, GRIT, 3, r=0, grime=1.)
+def skirt(b, z0, t, seed, moss=.28, lo=.22, hi=.46):
+    """The part of a stone wall below the floor, 2.00 m long, as a plinth: 8 mm in front of the wall outside, 2.5 cm behind its face inside. No foundation stone, floor or wall below has a face in these planes. Its top lies 5 mm inside the first course above."""
+    zs = zsplit(z0, -.004, .19, .30, key_seed(seed, "sk")); r = np.random.default_rng(key_seed(seed, "r"))
+    for j, (a, c) in enumerate(zip(zs[:-1], zs[1:])):
+        for i, (f, d) in enumerate(((yf(0), -.0064), ((np.array([2., t, 0.]), np.stack([(-1., 0, 0), (0, 0, 1.), (0, 1., 0)], 1)), .0255))):
+            x = .001
+            for k, l_ in enumerate(np.r_[.13 + .15 * (j % 2), split_len(1.998 - .13 - .15 * (j % 2), lo, hi, r)]): bx(b, f, x + .003, x + l_ - .003, a + .002, (c - .002 - r.uniform(0, .006)) if j < len(zs) - 2 else .006 - r.uniform(0, .002), -.115, -d - r.uniform(0, .0006), LIME, key_seed(seed, "st", j, i, k), hewn=True, r=.022, amp=.0010, chips=.016, moss=moss * r.uniform(.7, 1.3) + .03, wet=max(0., .18 - (a - z0) * .12), grime=.5); x += l_
+    bx(b, yf(0), .046, 1.954, z0 + .02, .03, -t + .055, -.055, GRIT, 3, r=0, grime=1.)
 def arch_cut(b, f, cx, zc, R, x0, x1, zs, w0, w1, seed, moss=.12, lo=.24, hi=.5):
     """Courses above the springing of an arch: the stones beside the ring have slanting ends that follow it."""
     h = lambda z: math.sqrt(max(R * R - max(z - zc, 0.) ** 2, 0.))

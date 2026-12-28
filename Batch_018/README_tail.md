@@ -34,7 +34,7 @@ The three buildings of the pictures `_assembly_kit_house`, `_assembly_kit_upper`
 
 * Nothing here has been seen in Unreal.
 * The kit has no inner walls, no ceiling lining and no chimney. Walls show their frame on the inside.
-* Kit roofs work with gables only: there is no hip, no valley and no roof over the cut corner 0230.
+* The kit roofs in this folder work with gables only. Hip, valley and the roofs over the cut corners 0730, 0230 and 1230 are in Batch_075.
 * The kit repeats every 2 m. Two equal panels side by side show the same boards; turn or mix panel types on long walls.
 * Several rows of the kit need a companion to look finished: corner posts at the wall ends, verges and `RidgeJoint_End` at the gables, end posts at fences and yard walls.
 * 0238 and 0239 are open to the weather side. 0239 stands against a wall and has no back.

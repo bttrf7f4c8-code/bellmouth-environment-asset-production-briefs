@@ -52,7 +52,6 @@ MUST_CLOSE = {"wall_side": "a wall, or a corner post / pier", "gable_ridge": "th
 # two wall panels side by side whose slit is wider than GAP_MM get a cover on the joint (new_pieces/); stone beside stone gets mortar, everything else a lath on the inside
 def cover(look_a, look_b, height): return "KIT_Joint%s_%s" % ("Mortar" if look_a == look_b == "stone" else "Lath", "1m5" if height < 2 else "3m")
 COVER_HALF, COVER_DEPTH = .045, dict(Lath=(.150, .196), Mortar=(.062, .238))
-GATE_COVER, GATE_REACH = "KIT_JointMortar_Gate", (.080, .055)          # mortar between the pier of the hoop gate and a yard wall: how far it goes into the pier and into the wall
 # joints a person walks over; the others that are not "tight" only touch, hang or stand beside each other
 WALKED = ("floor_edge", "ramp_top", "stair_top", "stair_foot", "balcony_side", "deck_access", "bridge_end", "bridge_seat")
 # where the 2 mm rule does not hold and why: the joint looks like the joints inside the piece itself. Limits in mm for a slit that stays open over more than 60 mm.
@@ -152,7 +151,7 @@ def rows(short, number, w=None, links=()):
             if short in ("StairModule_2m", "StairModule_NewNosings"): j("left", "stair_side", (0, 0, 0), (0, 2, h), neg(X), "rail_left"); j("right", "stair_side", (b, 0, 0), (b, 2, h), X, "rail_right")
             if short == "StairModule_RopeRail": j("right", "stair_side", (b, 0, 0), (b, 2, h), X, "rail_right")
     elif f == 234:
-        if short == "BalconyModule_EndRail": j("side", "balcony_end", (0, -1.5, 0), (0, 0, 0), X, "wall")
+        if short == "BalconyModule_EndRail": j("side", "balcony_end", (0, -1.5, 0), (0, 0, 0), X, "side")
         elif short == "BalconyModule_GalleryEnd": j("side", "balcony_end", (0, -2, 0), (0, 0, 0), X)
         elif short == "BalconyModule_HillAbutment": j("bridge", "bridge_seat", (0, 0, 0), (2, 0, 0), Y, "bridge")
         else:

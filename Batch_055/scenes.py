@@ -93,9 +93,9 @@ def steprow():
 def hillpath():
     """Garden stair of the site slope between a stepped wall and a raked fence, hoop gate at the top, roofed work deck on legs beside it."""
     start(); bpy.data.objects["PV_Ground"].hide_render = True; [put("StairModule_Terrace_2m", (0, 2 * j, .5 * j)) for j in range(4)]; [put("PerimeterWall_Stepped_2m", (2.3, 8 - 2 * j, 2. - .5 * j), -90) for j in range(3)]; [put("FenceSection_RakedRails_2m", (-.12, 8 - 2 * j, 2. - .5 * j), -90) for j in range(2)]; put("FenceSection_RakedEndPost", (-.12, 4, 1.), 180)
-    put("SettlementGate_HoopOnSteps_4m", (-1, 8.64, 2.)); put("WorkspaceBay_StiltDeck_4m", (-5.1, .4, 1.15))
+    put("SettlementGate_HoopOnSteps_4m", (-1, 8.50, 2.)); put("WorkspaceBay_StiltDeck_4m", (-5.1, .4, 1.15))
     [put("FloorPanel_PoleFoot_2m", (4.6 + 2 * i, 3.2 + 2 * j, 2.55)) for i in (0, 1) for j in (0, 1)]; run(["HalfWall_SlopeBase_2m"] * 2, (8.6, 7.2), 180, 2.55)
-    g = lambda X, Y: ip(Y, [-12, 0, 8, 9.2, 24], [-2., 0, 2., 2.46, 5.4]) + rough(X, Y, .03) * ((X < -.3) | (X > 2.3)); soil(-22, 0, -12, 24, g); soil(2., 24, -12, 24, g); soil(0, 2, -12, .02, g); soil(0, 2, 9.25, 24, g); shot("hillpath", (6.4, -7.4, 1.3), (-.2, 4.4, 1.75), 27, (1.1, 2.4, .667))
+    g = lambda X, Y: ip(Y, [-12, 0, 8, 9.06, 24], [-2., 0, 2., 2.46, 5.4]) + rough(X, Y, .03) * ((X < -.3) | (X > 2.3)); soil(-22, 0, -12, 24, g); soil(2., 24, -12, 24, g); soil(0, 2, -12, .02, g); soil(0, 2, 9.02, 24, g); shot("hillpath", (6.4, -7.4, 1.3), (-.2, 4.4, 1.75), 27, (1.1, 2.4, .667))
 def coasthouse():
     """House at the water's edge: sea plinths, cobble wall, flood boards in the door, storm shutters, corner that turns to the wind, roof held down by stones and ropes."""
     start(); ground(-.62); [put("FoundationTile_SeaPlinth_4m", (4 * i, 0, 0)) for i in (0, 1)]; run(["StoneWall_SeaCobble_2m", "DoorwayWall_FloodBoard_2m", "WindowWall_StormShutter_2m"], (0, 0), 0); put("AngledCorner_WindFacets", (8, 0, 0), 90); run(["WindowWall_StormShutter_2m"], (8, 2), 90); run(["FullWall_SilverShingle_2m"] * 4, (8, 4), 180); run(["FullWall_SilverShingle_2m", "StoneWall_SeaCobble_2m"], (0, 4), -90); put("StoneWall_SeaCobblePier", (0, 0, 0)); posts([(8, 4, 180), (0, 4, -90)])

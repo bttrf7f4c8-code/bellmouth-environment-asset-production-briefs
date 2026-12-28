@@ -273,10 +273,7 @@ class Building:
                 if j["kind"] == "post_side": at_post[tuple(round(v, 2) for v in j["A"][:2])].append((min(j["A"][2], j["B"][2]), max(j["A"][2], j["B"][2])))
         for (a, b), r in zip(s.joins, s.rows):
             kinds = {a["kind"], b["kind"]}
-            if kinds == {"yard_end", "gate_side"}:
-                g = a if a["kind"] == "gate_side" else b; m = s.kit.pair(a["piece"].name, a["name"], b["piece"].name, b["name"]); r["boundary"] = "straight joint at the gate"
-                if m and m["result"] == "fits with a cover": s.covers.append((m["cover"], g["A"], O.wrap(math.degrees(math.atan2(g["D"][1], g["D"][0]))), a["piece"], b["piece"])); r["cover"], r["boundary"] = m["cover"], "%s against %s: mortar between the gate pier and the wall" % (a["look"], b["look"])
-                continue
+            if kinds == {"yard_end", "gate_side"}: r["boundary"] = "straight joint at the gate"; continue
             if not kinds <= {"wall_side", "gable_ridge"}: r["boundary"] = ("same material" if a["look"] == b["look"] else {"wall_side": "the post covers the wall ends", "post_side": "the post covers the wall ends"}.get(a["kind"], "%s against %s: %s" % (a["look"], b["look"], r["what"]))); continue
             m = s.kit.pair(a["piece"].name, a["name"], b["piece"].name, b["name"]); z0, z1 = max(min(j["A"][2], j["B"][2]) for j in (a, b)), min(max(j["A"][2], j["B"][2]) for j in (a, b)); q = tuple(round(v, 2) for v in a["A"][:2]); stone = a["look"] == b["look"] == "stone"
             if any(lo <= z0 + EPS and hi >= z1 - EPS for lo, hi in at_post.get(q, [])): r["cover"], r["boundary"] = "post", "the post covers the joint"; continue

@@ -266,7 +266,7 @@ Warnings:
 
 ## Known weak points
 * **Nothing has been seen in Unreal.**
-* **No roof over the bay-window corner `1230`:** the kit still has gables only, no hip and no valley. Close it with a floor above, as in `_assembly_inn.png`.
+* **No roof over the bay-window corner `1230`:** this folder has gables only. Close the corner with a floor above, as in `_assembly_inn.png`, or use the roof `RoofCorner_Cut4m` of Batch_075, which also holds hips and valleys.
 * **`0733` is a ship's stair of 56 degrees.** The 0.36 m body of my walking test does not get up it, and a standard Unreal character probably will not either. Treat it like a ladder (climbing code or a ladder volume). For normal walking use `StairModule_2m` or `1233`.
 * **`0740` has rungs only.** Without climbing code its deck is reached from a floor beside it.
 * **`1238`:** the crane rail hangs from the trusses; hook and chain are one stiff mesh, they do not hang or turn by themselves.

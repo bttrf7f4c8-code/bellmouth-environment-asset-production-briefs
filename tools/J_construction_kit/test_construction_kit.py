@@ -41,11 +41,9 @@ class Lists(unittest.TestCase):
                 with s.subTest(e["piece"] + " " + j["name"]):
                     s.assertTrue(K.on_grid(j["at"])); s.assertTrue(j.get("free_end") or K.on_grid(j["to"])); s.assertAlmostEqual(B.length(j["dir"]), 1, 3); s.assertIn(j["kind"], K.KINDS)
                     if "ridge" not in j["kind"] and B.length(B.sub(j["to"], j["at"])) > .01: s.assertAlmostEqual(B.dot(B.sub(j["to"], j["at"]), j["dir"]), 0, 3)          # the direction stands square on the joint
-    def test_manifest_points_that_the_kit_list_corrects(s):
-        """The connection points of the manifests agree with the joints, with these exceptions (README, "What the list corrects")."""
-        off = {(e["piece"][5:], j["name"]) for e in PIECES for j in e["joints"] if j.get("manifest_off_mm", 0) > 1}; way = {(e["piece"][5:], j["name"]) for e in PIECES for j in e["joints"] if "manifest_dir" in j}; foot = {(n, "foot_00") for n in ("FloorPanel_2m", "FloorPanel_SpacedDeck_2m", "FloorPanel_Patched_2m")} | {("FloorPanel_Footing", "floor")}
-        s.assertEqual(off - foot, {("BalconyModule_EndRail", "side"), ("LookoutDeck_Mast_1m", "access"), ("RoofPanel_StepCheek", "lower_roof"), ("SettlementGate_HoopOnSteps_4m", "lower_path"), ("SettlementGate_HoopOnSteps_4m", "upper_path"), ("LookoutDeck_HillCantilever", "access")})
-        s.assertEqual(way, {("BalconyModule_EndRail", "side"), ("StairModule_WideBase", "flight")} | {(n, a) for n in ("FenceSection_RakedRails_2m", "PerimeterWall_Stepped_2m", "FenceSection_SandFence_2m", "PerimeterWall_SeaWall_2m") for a in ("start", "end")})
+    def test_manifest_points_agree_with_the_joints(s):
+        """The connection points of the manifests are the measured joints, but for the footing of the floors (README, "What the list corrects")."""
+        s.assertEqual({(e["piece"][5:], j["name"]) for e in PIECES for j in e["joints"] if j.get("manifest_off_mm", 0) > 1}, {(n, "foot_00") for n in ("FloorPanel_2m", "FloorPanel_SpacedDeck_2m", "FloorPanel_Patched_2m")} | {("FloorPanel_Footing", "floor")}); s.assertEqual([(e["piece"], j["name"]) for e in PIECES for j in e["joints"] if "manifest_dir" in j], [])
     def test_what_may_join_is_symmetric_and_known(s):
         for a, b, tight, means in K.JOINS: s.assertIn(a, K.KINDS); s.assertIn(b, K.KINDS); s.assertTrue(means); s.assertEqual(K.may_join(a, b), K.may_join(b, a))
         used = {j["kind"] for e in PIECES for j in e["joints"]}; s.assertEqual(used, {k for p in K.JOINS for k in p[:2]} & used | {"gable_heel", "ramp_foot"}); s.assertLessEqual(set(K.MUST_CLOSE), {k for p in K.JOINS for k in p[:2]})
@@ -96,6 +94,11 @@ class Works(unittest.TestCase):
     def test_the_example_in_the_readme(s): s.assertEqual(B.Building(json.loads(re.search(r"```json\n(.*?)```", text(HERE, "README.md"), re.S).group(1)), KIT).bad, [])
     def test_a_whole_box(s): b = make([q(TILE)] + box() + roof()); s.assertEqual(b.bad, []); s.assertEqual(collections.Counter(c[0] for c in b.covers), {"KIT_JointLath_3m": 4})
     def test_stone_joints_get_mortar(s): b = make([q(TILE)] + box(STONE, PIER) + roof()); s.assertEqual(b.bad, []); s.assertEqual({c[0] for c in b.covers}, {"KIT_JointMortar_3m"})
+    def test_doors_and_hillside_walls_on_a_stone_foundation(s):
+        """Sills and plinths of these pieces once lay in one plane with the foundation; they must keep fitting on every side of it."""
+        for n in ("2228_DoorwayWall_FloodBoard_2m", "2728_DoorwayWall_ClosedCartDoor_2m", "1724_HalfWall_SlopeBase_2m", "1725_FullWall_HillSide_2m", "1727_WindowWall_HighBand_2m"):
+            for x, y, w in ((0, 0, 0), (2, 0, 90), (2, 2, 180), (0, 2, -90)):
+                with s.subTest(n, yaw=w): s.assertEqual([t for c, t in make([q(TILE), q(n, x, y, 0, w)]).bad if c == "joints"], [])
     def test_inner_corner_takes_the_ordinary_post(s):
         """An L-shaped plan: the post stands in the corner of the two wall bodies and closes both wall ends."""
         L = [q(TILE, 0, 0), q(TILE, 2, 0), q(TILE, 2, -2), row([WALL] * 2, 0, 0, 0), row([WALL] * 2, 2, 0, -90), row([WALL] * 2, 2, -2, 0), row([WALL] * 4, 4, -2, 90), row([WALL] * 4, 4, 2, 180), row([WALL] * 2, 0, 2, -90)]; corners = [q(POST, 0, 0), q(POST, 2, -2), q(POST, 4, -2, 0, 90), q(POST, 4, 2, 0, 180), q(POST, 0, 2, 0, -90)]
@@ -125,13 +128,13 @@ class Refuses(unittest.TestCase):
     def test_door_upstairs_needs_a_balcony(s): s.bad([q(TILE)] + box() + [q("0221_FloorPanel_2m", level=1, repeat=[2, 2])] + box(level=1, front=[DOOR, WALL]) + roof(2), "doors", "outside of the door there is a drop")
     def test_stone_wall_with_a_timber_post(s): s.bad([q(TILE)] + box(STONE, POST), "joints", "need a stone pier")
     def test_yard_wall_at_a_gate(s):
-        """The ribs of the ship gate leave 17 cm, the hoop gate 5 cm: one needs an end pier, the other gets mortar. The lych gate is open at its side."""
+        """The ribs of the ship gate leave 17 cm and the lych gate is open at its side: both need an end pier. The pier of the hoop gate reaches the wall."""
         for g, w in (("2237_SettlementGate_ShipRibs_4m", 2), ("0737_SettlementGate_Lych_2m", 1)): L = [q(g), row(["0236_PerimeterWall_2m"], w, 0, 0), q("0236_PerimeterWall_EndPier", w + 1, 0)]; s.bad(L, "joints", "EndPier at the joint"); s.assertFalse([t for c, t in make(L + [q("0236_PerimeterWall_EndPier", w, 0)]).bad if c == "joints"])
-        b = make([q("1737_SettlementGate_HoopOnSteps_4m"), row(["0236_PerimeterWall_2m"], 2, 0, 0)]); s.assertEqual([c[0] for c in b.covers], ["KIT_JointMortar_Gate"]); s.assertFalse([t for c, t in b.bad if c == "joints"])
+        b = make([q("1737_SettlementGate_HoopOnSteps_4m"), row(["0236_PerimeterWall_2m"], 2, 0, 0)]); s.assertEqual(b.covers, []); s.assertFalse([t for c, t in b.bad if c == "joints"])
     def test_two_posts_in_one_place(s): s.bad([q("0235_FenceSection_2m"), q("0235_FenceSection_EndPost", 0, 0)], "joints", "faces in one plane")
     def test_gap_in_the_walking_surface(s): s.bad([q("2240_LookoutDeck_MastTop"), q("0233_StairModule_2m", 0, -1, .5)], "joints", "open joint")
     def test_wall_on_wall_without_a_floor(s): s.bad([q(TILE)] + box(STONE, PIER) + box(level=1), "joints", "a floor has to lie between")
-    def test_joints_that_were_measured_as_bad(s): s.bad([q(TILE), q("1725_FullWall_HillSide_2m", 2, 0, 0, 90)], "joints", "faces in one plane")
+    def test_joints_that_were_measured_as_bad(s): s.bad([q("0738_WorkspaceBay_Stall_2m"), q("0738_WorkspaceBay_Stall_2m", 1)], "joints", "faces in one plane")
     def test_inner_wall(s): s.bad([q(TILE)] + box() + [row([WALL] * 2, 1, 0, 90), q(POST, 1, 0)], "one place", "from inside")
     def test_what_is_accepted_is_written_down(s):
         b = make([q("0235_FenceSection_2m", open_ends={"start": "ends at the rock", "end": "ends at the rock"})]); s.assertEqual(b.bad, []); s.assertEqual(sum("ends at the rock" in n for n in b.notes), 2)

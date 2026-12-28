@@ -3,8 +3,8 @@
 
 Cameras, water and stand-in ground come from "view" in layout.json:
   {"water": -1.6, "ground": [{"points": [[x, y], ...], "z": 0, "kind": "paving"}], "cameras": [{"name": "quay", "eye": [..], "look": [..], "lens": 28, "figure": [..], "hide": ["ceiling"], "hide_ids": [12, 13], "exposure": 0}],
-"lamps": [{"at": [x, y, z], "watt": 35}]}
-kind: paving, earth, grass, floor, sea bed, or the name of a batch material such as M_BM_GrassSoil. Pieces of the batch "generated" come from the folder of the layout. hide: groups that are left out of this picture (cutaways). Meshes come from the .blend of their batch if it is there, else from the FBX (then without textures). Water, ground and sky are stand-ins for the picture only.
+"lamps": [{"at": [x, y, z], "watt": 35}], "haze": {"start": 30, "depth": 1500, "colour": [.62, .53, .47]}}
+kind: paving, earth, grass, floor, sea bed, or the name of a batch material such as M_BM_GrassSoil. Pieces of the batch "generated" come from the folder of the layout. hide: groups that are left out of this picture (cutaways). Meshes come from the .blend of their batch if it is there, else from the FBX (then without textures). Water, ground, haze (distance at which everything has turned into the colour; the sky stays) and sky are stand-ins for the picture only.
 Rendered in Blender, not in Unreal. Needs bpy."""
 import argparse, glob, json, math, os, sys
 import bpy
@@ -33,6 +33,13 @@ def ground(kind):
 def flat(points, z, m, tile=2.):
     me = bpy.data.meshes.new("ViewGround"); n = len(points); a = sum(points[i][0] * points[(i + 1) % n][1] - points[(i + 1) % n][0] * points[i][1] for i in range(n)); P = points if a > 0 else points[::-1]; me.from_pydata([(x, y, z) for x, y in P], [], [tuple(range(n))]); me.materials.append(m); me.uv_layers.new(name="UVMap").data.foreach_set("uv", [c / tile for x, y in P for c in (x, y)]); me.color_attributes.new("Col", "FLOAT_COLOR", "CORNER").data.foreach_set("color", [0., .12, .3, .5] * n); o = bpy.data.objects.new("ViewGround", me); bpy.context.scene.collection.objects.link(o)
 
+
+def haze(s, q):
+    """Air between the camera and far things: mixes the picture with one colour by distance, 1 - e^-3d at the given depth; the sky keeps its own colour."""
+    v = s.view_layers[0]; v.use_pass_mist = True; w = s.world.mist_settings; w.start, w.depth, w.falloff = q.get("start", 0), q["depth"], "LINEAR"
+    t = bpy.data.node_groups.new("Haze", "CompositorNodeTree"); t.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor"); s.compositing_node_group = t; s.render.use_compositing = True; s.render.compositor_device = "CPU"; N, K = t.nodes, t.links; r, o, m = N.new("CompositorNodeRLayers"), N.new("NodeGroupOutput"), N.new("ShaderNodeMix"); m.data_type = "RGBA"
+    def f(op, a, b): n = N.new("ShaderNodeMath"); n.operation = op; [K.new(x, n.inputs[i]) if hasattr(x, "links") else setattr(n.inputs[i], "default_value", x) for i, x in enumerate((a, b))]; return n.outputs[0]
+    d = r.outputs["Mist"]; g = f("MULTIPLY", f("SUBTRACT", 1., f("POWER", .0498, d)), f("LESS_THAN", d, .995)); K.new(g, m.inputs[0]); c = [i for i in m.inputs if i.type == "RGBA"]; K.new(r.outputs["Image"], c[0]); c[1].default_value = (*q["colour"], 1); K.new([i for i in m.outputs if i.type == "RGBA"][0], o.inputs[0])
 
 def around(box, far):
     """The stand-in sea: everything, or everything round a box that has its own water."""
@@ -109,6 +116,7 @@ def main():
     elif V.get("land", True): flat([(-far, -far), (far, -far), (far, far), (-far, far)], V["land_z"] if V.get("land_z") is not None else min([g.get("z", 0.) for g in V.get("ground", [])] or [0.]) - .02, mat("View_land", *KIND["grass"]))
     for i, q in enumerate(V.get("paint", [])): paint(q, a.folder, i)
     daylight_glass()
+    if V.get("haze"): haze(s, V["haze"])
     for i, q in enumerate(V.get("lamps", [])): l = bpy.data.lights.new("Lamp%d" % i, "POINT"); l.energy = q.get("watt", 35); l.color = (1., .68, .38); l.shadow_soft_size = .09; o = bpy.data.objects.new(l.name, l); o.location = q["at"]; s.collection.objects.link(o); G.append((q.get("group", "light"), o))
     c, L = [(l + q) / 2 for l, q in zip(lo, hi)], max(hi[0] - lo[0], hi[1] - lo[1]); cams = V.get("cameras") or [dict(name="overview", eye=[c[0] - .75 * L, c[1] - 1.05 * L, .62 * L + 2], look=[c[0], c[1], 0], lens=32)]; cam, f = bpy.data.objects["PV_Cam"], bpy.data.objects["PV_Figure"]; cam.data.shift_x = cam.data.shift_y = 0; cam.data.clip_start, cam.data.clip_end = .03, 4000
     for q in cams:
