@@ -16,6 +16,10 @@ SL = .17
 def road(x):
     """Height of the street along the picture axis: level in front, down to the tram, level under the rails, then down to the sea."""
     return -SL * (min(max(x, 9.5), 15.5) - 9.5) - .16 * max(0., min(x, 45) - 20) - .165 * max(0., min(x, 97) - 45)
+MEANT = [                                                                     # (piece, piece, why they stand in each other): everything else that overlaps is a fault
+    ("^0[16]01_WornSlabs", "^0[16]01_WornSlabs", "two runs of paving, 10 degrees apart, meet in a wedge"), ("^0101_WornSlabs", "^1103_WornSlabs", "the sloping lane runs in under the paving of the tram track"),
+    ("^0[16]01_WornSlabs|^0102_WornFootway", "^1063_|^1241_|^1120_|^0102_", "walls, steps, troughs and kerbs are bedded in the paving"), ("^1063_", "^1063_|^1073_", "shop front let into the house, awning fixed to the front"),
+    ("^1241_", "^1241_", "trough, riser and arcade belong together"), ("^1103_", "^1413_Overhead_Mast", "foot of the mast in the paving"), ("^0110_", "^0111_", "grate in the runnel"), ("^1260_PumpHall", "^1260_PumpHall", "bays share a rib")]
 def street(P):
     L = O.Layout(P, "street"); q = []; add = lambda k, x, y, z=0., w=0., g="street", **o: q.append(L.put(k, (round(x, 3), round(y, 3), round(z, 3)), w, group=g, **o)) or q[-1]; SEA_ = -16.
     # wash place: 10 degrees to the left of the axis
@@ -27,7 +31,7 @@ def street(P):
     w.put("0111_DrainGrate", -.55, -2.62, .004, 0, "road"); w.put("0320_WashBasket_HeapedLinen", -.95, -2.05, 0, 205, "wash", 1.12)
     # bakery: the front turns 9 degrees towards the axis
     b = At(L, (6.95, -3.10, 0), 171); b.put(F + "Front_TealOven", 0, 0, 0, 0, "bakery"); b.put(F + "House_StoneBrick", -.95, 0, 0, 0, "bakery"); b.put("1073_BakeryAwning_SaggingCanvas", 2.8, 0, 2.76, 0, "bakery"); b.put("1288_BakeryLoaves_FlouredRow", 2.35, .12, 1.079, 0, "bakery"); b.put("1284_BakeryTowel_BlueStripes", 2.55, 0, 1.079, 0, "bakery")
-    b.put("1256_HoodedLantern_ScrollArm", -.55, 0, 3.55, 0, "bakery"); add("0774_ClayPot_DoorShrub", 6.72, -2.60, 0, 40, "bakery"); c = add("0401_MelonCart_DarkPlanks", 2.95, -2.42, 0, 14, "cart"); L.put("0401_HandcartLoad_Melons", c.pos, c.yaw, group="cart")
+    b.put("1256_HoodedLantern_ScrollArm", -.55, 0, 3.55, 0, "bakery"); add("0774_ClayPot_DoorShrub", 6.72, -2.60, 0, 40, "bakery"); c = add("0401_MelonCart_DarkPlanks", 3.07, -1.66, 0, 14, "cart"); L.put("0401_HandcartLoad_Melons", c.pos, c.yaw, group="cart")
     [b.put("0102_WornFootway_RoundedKerb4m", 1.4 - 4 * i, -.02, 0, 0, "road") for i in range(2)]
     add("1120_LaneSteps_NarrowBlackRails_1m9", 7.45, -2.28, 0, -16, "steps")
     # street: slabs level in front, then down the slope
@@ -44,7 +48,7 @@ def street(P):
     for _ in range(4): a_ = o.join(H + "ArchedBay", "bay start", a_, "bay end", "hall")
     q += w.q + b.q + w2.q + o.q; add("0175_PlaneBough_TopEdge", 2.6, 1.92, 3.64, -62, "plants"); add("0175_PlaneBough_TopEdge", 3.0, 2.95, 3.84, -48, "plants"); add("1093_FarHarbour_Crane_JibUp", 122, -25.5, -15, 60, "harbour")
     def g(x, y): z = road(x) - 8 * sm(108, 122, x) - 14 * sm(30, 46, abs(y)) * sm(40, 60, x); z += 1.4 * sm(5, 9, -y) * sm(10, 13, x) * (1 - sm(24, 34, x)); z = max(z, 1.86) if 11.4 < x < 15.6 and -15 < y < -3.9 else z; return round(z, 3) - .030 - (.24 if -8 < x < 13.6 and -9 < y < 5 else 0)
-    L.allow(*q, *L.items); return L, dict(sky=dict(SKY(158, 19, .6, 9.), fill=2.0), haze=HAZE(16000, 60, (.23, .21, .29)), swell=.6, water_colour=[.008, .026, .050], water=SEA_, bed=SEA_ - 8, ground=[], ground_data=dict(grid(-20, -60, 1.0, 156, 121, g, lambda z: 0), kinds=["M_BM_CobblesWornLoaves", "M_BM_CobblesWornLoaves"]), lamps=LAMPS(b), cameras=[dict(name="wash_place_and_tram", eye=[0, 0, 1.90], look=[10, 0, 1.18], lens=24.5, exposure=.7)])
+    L.allow_named(MEANT); return L, dict(sky=dict(SKY(158, 19, .6, 9.), fill=2.0), haze=HAZE(16000, 60, (.23, .21, .29)), swell=.6, water_colour=[.008, .026, .050], water=SEA_, bed=SEA_ - 8, ground=[], ground_data=dict(grid(-20, -60, 1.0, 156, 121, g, lambda z: 0), kinds=["M_BM_CobblesWornLoaves", "M_BM_CobblesWornLoaves"]), lamps=LAMPS(b), cameras=[dict(name="wash_place_and_tram", eye=[0, 0, 1.90], look=[10, 0, 1.18], lens=24.5, exposure=.7)])
 def LAMPS(b): r = lambda *p: [round(v, 3) for v in b.at(p)]; return [dict(at=r(.10, 1.31, 1.33), watt=5), dict(at=r(.98, 1.31, 1.50), watt=9), dict(at=r(2.15, 1.35, 1.98), watt=11), dict(at=r(4.30, 1.25, 1.98), watt=11)]
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("--no-pictures", action="store_true"); p.add_argument("--size", default="1280x720"); p.add_argument("--samples", type=int, default=24); p.add_argument("--out", default=""); p.add_argument("--extra", default="", help="folder with a trial build of this batch"); a = p.parse_args(); P = O.Pieces(); os.chdir(HERE)
