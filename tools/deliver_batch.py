@@ -18,6 +18,7 @@ Rules
   * "uploaded" in the tracker is only set after one of these two comparisons. Nothing is ever deleted from the staging folders.
 """
 import csv, datetime, glob, hashlib, json, os, struct, subprocess, sys, time, zlib
+import finalize_batch
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "deliveries"); STATE = os.path.join(ROOT, "tracker", "releases.json"); CAT = os.path.join(ROOT, "catalog", "Orra_Bellmouth_3000_Asset_Catalog.csv")
 REPO = subprocess.run(["git", "-C", ROOT, "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip().removesuffix(".git").split("github.com")[-1].strip("/:")
 
@@ -138,7 +139,7 @@ def tracker():
     st = load(STATE, {}); rows = list(csv.DictReader(open(CAT, encoding="utf-8-sig"))); made, valid = {}, {}
     for p in sorted(glob.glob(f"{ROOT}/Batch_*/manifest.json")):
         b = os.path.basename(os.path.dirname(p))
-        for e in load(p)["assets"]:
+        for e in finalize_batch.manifest(b, sys.argv[2:])["assets"]:
             if e["role"] == "primary": made[e["asset_id"]] = b; e["status"] == "validated" and valid.setdefault(e["asset_id"], b)
     up = {i: b for b, s in st.items() for i in s["rows"]}; os.makedirs(f"{ROOT}/tracker", exist_ok=True)
     state = lambda i: "uploaded" if i in up else "validated" if i in valid else "completed" if i in made else "remaining"

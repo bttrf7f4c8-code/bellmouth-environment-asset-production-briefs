@@ -10,7 +10,7 @@ Reads <batch>/validation/validation_report.json (Tool M) and
   * updates PROGRESS.json in the staging root with the catalog IDs that are really done.
 Never touches meshes, textures or sources.
 """
-import csv, hashlib, json, os, sys
+import csv, hashlib, json, os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
 
@@ -61,15 +61,22 @@ def finalize(b):
         open(P("README.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     return m, counts
 
-def progress():
+def manifest(b, now=()):
+    """Manifest of a batch for the counts: a batch that is being corrected (uncommitted changes, not named in now) counts as it stands in the repository."""
+    p = f"{b}/manifest.json"; git = lambda *a: subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True, encoding="utf-8")
+    if b not in now and git("status", "--porcelain", "--", p).stdout.startswith((" M", "M")):
+        r = git("show", "HEAD:" + p)
+        if r.returncode == 0: return json.loads(r.stdout)
+    return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
+
+def progress(now=()):
     done, open_ = {}, {}
     for d in sorted(os.listdir(ROOT)):
-        p = os.path.join(ROOT, d, "manifest.json")
-        if d.startswith("Batch_") and os.path.exists(p):
-            for e in json.load(open(p, encoding="utf-8"))["assets"]:
+        if d.startswith("Batch_") and os.path.exists(os.path.join(ROOT, d, "manifest.json")):
+            for e in manifest(d, now)["assets"]:
                 if e["role"] == "primary": (done if e["status"] == "validated" else open_)[e["asset_id"]] = d
     json.dump(dict(rule="A row counts only when its primary FBX exists and passed Tool M without a FAIL. Unreal is unverified for all rows.", rows_total=3000, rows_validated=len(done), validated=dict(sorted(done.items())), generated_not_validated=dict(sorted(open_.items()))), open(os.path.join(ROOT, "PROGRESS.json"), "w"), indent=1); return len(done), len(open_)
 
 if __name__ == "__main__":
     for b in sys.argv[1:]: _, c = finalize(b); print(b, c)
-    print("catalog rows validated / open:", *progress())
+    print("catalog rows validated / open:", *progress(sys.argv[1:]))
