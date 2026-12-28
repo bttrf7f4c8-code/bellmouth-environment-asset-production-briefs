@@ -1,0 +1,6294 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_081",
+ "title": "Lighter levels of detail for the plants that are placed most",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BarkFissured",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BarkFissured_BC.png",
+    "N": "textures/T_BM_BarkFissured_N.png",
+    "ORM": "textures/T_BM_BarkFissured_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BarkPale",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BarkPale_BC.png",
+    "N": "textures/T_BM_BarkPale_N.png",
+    "ORM": "textures/T_BM_BarkPale_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BarkPlated",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BarkPlated_BC.png",
+    "N": "textures/T_BM_BarkPlated_N.png",
+    "ORM": "textures/T_BM_BarkPlated_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_EarthPacked",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_EarthPacked_BC.png",
+    "N": "textures/T_BM_EarthPacked_N.png",
+    "ORM": "textures/T_BM_EarthPacked_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FoliageAtlas",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoliageAtlas_BC.png",
+    "N": "textures/T_BM_FoliageAtlas_N.png",
+    "ORM": "textures/T_BM_FoliageAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FoliageAtlas_LavenderBlue",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoliageAtlas_BC.png",
+    "N": "textures/T_BM_FoliageAtlas_N.png",
+    "ORM": "textures/T_BM_FoliageAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_FoliageAtlas",
+    "multiply_linear_rgb": [
+     1.12,
+     1.42,
+     2.35
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_FoliageAtlas_WisteriaLilac",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoliageAtlas_BC.png",
+    "N": "textures/T_BM_FoliageAtlas_N.png",
+    "ORM": "textures/T_BM_FoliageAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_FoliageAtlas",
+    "multiply_linear_rgb": [
+     1.62,
+     1.52,
+     2.05
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_Moss",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Moss_BC.png",
+    "N": "textures/T_BM_Moss_N.png",
+    "ORM": "textures/T_BM_Moss_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-0161",
+   "family_id": "F161",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0161_WindShapedOak_LOD1",
+   "asset_name": "Wind-shaped coastal oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0161_WindShapedOak_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0161_WindShapedOak_LOD1.png"
+   },
+   "dimensions_m": [
+    6.3069,
+    4.6276,
+    4.3826
+   ],
+   "bounds_min_m": [
+    -0.7635,
+    -2.0433,
+    -0.3152
+   ],
+   "bounds_max_m": [
+    5.5434,
+    2.5843,
+    4.0674
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 30312,
+   "vertices": 51961,
+   "geometry_sha256": "aafc5b9268d92697ba5d90efb436faba4839832325b0f20f71a14734f619d625",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0161_WindShapedOak (Batch_007); 30312 of 80320 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1417256508,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0161_WindShapedOak in Batch_007, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0161_WindShapedOak",
+    "level": 1,
+    "triangles_level0": 80320,
+    "geometry_sha256_level0": "304be886d911347fdaa1a993de9bd2585ebb63e028ff14ae4b2f53e0a29fac7e"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0161",
+   "family_id": "F161",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0161_WindShapedOak_LOD2",
+   "asset_name": "Wind-shaped coastal oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0161_WindShapedOak_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0161_WindShapedOak_LOD2.png"
+   },
+   "dimensions_m": [
+    6.2684,
+    4.7177,
+    4.4319
+   ],
+   "bounds_min_m": [
+    -0.7307,
+    -2.0838,
+    -0.3227
+   ],
+   "bounds_max_m": [
+    5.5377,
+    2.6339,
+    4.1092
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 9767,
+   "vertices": 16453,
+   "geometry_sha256": "bc3384ec755262bf69885e818df2f969ac868078ec7fda249b3599d1872a6727",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0161_WindShapedOak (Batch_007); 9767 of 80320 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1299238790,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0161_WindShapedOak in Batch_007, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0161_WindShapedOak",
+    "level": 2,
+    "triangles_level0": 80320,
+    "geometry_sha256_level0": "304be886d911347fdaa1a993de9bd2585ebb63e028ff14ae4b2f53e0a29fac7e"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0162",
+   "family_id": "F162",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0162_MatureBroadOak_LOD1",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0162_MatureBroadOak_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0162_MatureBroadOak_LOD1.png"
+   },
+   "dimensions_m": [
+    12.4889,
+    12.2083,
+    11.5389
+   ],
+   "bounds_min_m": [
+    -5.9939,
+    -6.2168,
+    -0.3672
+   ],
+   "bounds_max_m": [
+    6.495,
+    5.9915,
+    11.1717
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 64909,
+   "vertices": 97142,
+   "geometry_sha256": "63a28d9b99723512568db2c5c1dbfd0850ac8c2c4aeedeb3251dfaea37c98973",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0162_MatureBroadOak (Batch_007); 64909 of 174722 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 531359324,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0162_MatureBroadOak in Batch_007, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0162_MatureBroadOak",
+    "level": 1,
+    "triangles_level0": 174722,
+    "geometry_sha256_level0": "e20f6e58f2f76f94f131419ab02179e43e552a7366ce55efbccc28d92191b3b6"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0162",
+   "family_id": "F162",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0162_MatureBroadOak_LOD2",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0162_MatureBroadOak_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0162_MatureBroadOak_LOD2.png"
+   },
+   "dimensions_m": [
+    12.4265,
+    12.2793,
+    11.5003
+   ],
+   "bounds_min_m": [
+    -5.9845,
+    -6.2422,
+    -0.3685
+   ],
+   "bounds_max_m": [
+    6.442,
+    6.0371,
+    11.1319
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 21061,
+   "vertices": 31184,
+   "geometry_sha256": "f5467b037cbcab68b4a772b376a53fde4119924408f137ae4fe4f7615f3abaa4",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0162_MatureBroadOak (Batch_007); 21061 of 174722 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 111327206,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0162_MatureBroadOak in Batch_007, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0162_MatureBroadOak",
+    "level": 2,
+    "triangles_level0": 174722,
+    "geometry_sha256_level0": "e20f6e58f2f76f94f131419ab02179e43e552a7366ce55efbccc28d92191b3b6"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0164",
+   "family_id": "F164",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0164_TwistedSaltPine_LOD1",
+   "asset_name": "Twisted salt-tolerant pine",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0164_TwistedSaltPine_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0164_TwistedSaltPine_LOD1.png"
+   },
+   "dimensions_m": [
+    5.2535,
+    4.5097,
+    6.2281
+   ],
+   "bounds_min_m": [
+    -1.6487,
+    -2.5357,
+    -0.3684
+   ],
+   "bounds_max_m": [
+    3.6048,
+    1.974,
+    5.8598
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 24838,
+   "vertices": 65366,
+   "geometry_sha256": "b11dfc9221e0a12e855c4a9825ed4a0ab2f4bbd6664fe8a08096332c5cefac7c",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0164_TwistedSaltPine (Batch_007); 24838 of 65811 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1313749921,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0164_TwistedSaltPine in Batch_007, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0164_TwistedSaltPine",
+    "level": 1,
+    "triangles_level0": 65811,
+    "geometry_sha256_level0": "de0dc64ebabf4b5a27c0195ad5c6d27734fec6ebb72046da2607c04569b47ac7"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0164",
+   "family_id": "F164",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0164_TwistedSaltPine_LOD2",
+   "asset_name": "Twisted salt-tolerant pine",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0164_TwistedSaltPine_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0164_TwistedSaltPine_LOD2.png"
+   },
+   "dimensions_m": [
+    5.2589,
+    4.6355,
+    6.2532
+   ],
+   "bounds_min_m": [
+    -1.6501,
+    -2.6256,
+    -0.3718
+   ],
+   "bounds_max_m": [
+    3.6087,
+    2.0099,
+    5.8814
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7817,
+   "vertices": 20594,
+   "geometry_sha256": "994165ed2bcd80f970c45ddaf19111cee5ec00ef5279b3a60a6ac2de1598394e",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0164_TwistedSaltPine (Batch_007); 7817 of 65811 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1464298011,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0164_TwistedSaltPine in Batch_007, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0164_TwistedSaltPine",
+    "level": 2,
+    "triangles_level0": 65811,
+    "geometry_sha256_level0": "de0dc64ebabf4b5a27c0195ad5c6d27734fec6ebb72046da2607c04569b47ac7"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0165",
+   "family_id": "F165",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0165_TallNarrowSpruce_LOD1",
+   "asset_name": "Tall narrow spruce analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0165_TallNarrowSpruce_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0165_TallNarrowSpruce_LOD1.png"
+   },
+   "dimensions_m": [
+    3.2049,
+    3.2763,
+    12.0713
+   ],
+   "bounds_min_m": [
+    -1.4045,
+    -1.6389,
+    -0.3025
+   ],
+   "bounds_max_m": [
+    1.8004,
+    1.6374,
+    11.7688
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 49796,
+   "vertices": 125947,
+   "geometry_sha256": "a057e7ad1637df1d8a5e5d947960ebb535421cd21bd70c00b6e42ad900289067",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0165_TallNarrowSpruce (Batch_007); 49796 of 132733 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 395603294,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0165_TallNarrowSpruce in Batch_007, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0165_TallNarrowSpruce",
+    "level": 1,
+    "triangles_level0": 132733,
+    "geometry_sha256_level0": "b462e385e6542d7141fe8fba6681060ea638c2e3b7e72cfbd89362424e773746"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0165",
+   "family_id": "F165",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0165_TallNarrowSpruce_LOD2",
+   "asset_name": "Tall narrow spruce analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0165_TallNarrowSpruce_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0165_TallNarrowSpruce_LOD2.png"
+   },
+   "dimensions_m": [
+    3.1826,
+    3.3144,
+    11.9997
+   ],
+   "bounds_min_m": [
+    -1.3737,
+    -1.6671,
+    -0.3034
+   ],
+   "bounds_max_m": [
+    1.8089,
+    1.6473,
+    11.6962
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15740,
+   "vertices": 40071,
+   "geometry_sha256": "0d8d6390a6737775672c5eef7c27ce0ddbbad15123d456491d207933548d33e2",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0165_TallNarrowSpruce (Batch_007); 15740 of 132733 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 245185764,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0165_TallNarrowSpruce in Batch_007, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0165_TallNarrowSpruce",
+    "level": 2,
+    "triangles_level0": 132733,
+    "geometry_sha256_level0": "b462e385e6542d7141fe8fba6681060ea638c2e3b7e72cfbd89362424e773746"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0166",
+   "family_id": "F166",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0166_OrchardTree_LOD1",
+   "asset_name": "Broadleaf orchard tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0166_OrchardTree_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0166_OrchardTree_LOD1.png"
+   },
+   "dimensions_m": [
+    4.0568,
+    4.139,
+    4.3791
+   ],
+   "bounds_min_m": [
+    -1.9941,
+    -2.1399,
+    -0.2626
+   ],
+   "bounds_max_m": [
+    2.0628,
+    1.9991,
+    4.1165
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22900,
+   "vertices": 35837,
+   "geometry_sha256": "92f1fda108c7f8423b2d7d08f307ba780f2d9967f3bea941bf47d966968475cc",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0166_OrchardTree (Batch_007); 22900 of 60145 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1694044665,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0166_OrchardTree in Batch_007, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0166_OrchardTree",
+    "level": 1,
+    "triangles_level0": 60145,
+    "geometry_sha256_level0": "b6c7646463c32ffba103f597617f9d63d6972473bc90ddb508ed74540ad1373a"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "uv_area: 140 of 22900 triangles (0.61%) have no UV area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0166",
+   "family_id": "F166",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0166_OrchardTree_LOD2",
+   "asset_name": "Broadleaf orchard tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0166_OrchardTree_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0166_OrchardTree_LOD2.png"
+   },
+   "dimensions_m": [
+    4.0604,
+    4.0553,
+    4.403
+   ],
+   "bounds_min_m": [
+    -1.9965,
+    -2.0983,
+    -0.2614
+   ],
+   "bounds_max_m": [
+    2.0638,
+    1.9569,
+    4.1415
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6948,
+   "vertices": 11229,
+   "geometry_sha256": "9360a16bc99aaefaf53d95977c88019669b2dd172e47d66be655549900725193",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0166_OrchardTree (Batch_007); 6948 of 60145 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2112897091,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0166_OrchardTree in Batch_007, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0166_OrchardTree",
+    "level": 2,
+    "triangles_level0": 60145,
+    "geometry_sha256_level0": "b6c7646463c32ffba103f597617f9d63d6972473bc90ddb508ed74540ad1373a"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0167",
+   "family_id": "F167",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0167_PollardStreetTree_LOD1",
+   "asset_name": "Pollarded street tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0167_PollardStreetTree_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0167_PollardStreetTree_LOD1.png"
+   },
+   "dimensions_m": [
+    4.1191,
+    4.3532,
+    5.5251
+   ],
+   "bounds_min_m": [
+    -2.2152,
+    -2.2383,
+    -0.3048
+   ],
+   "bounds_max_m": [
+    1.904,
+    2.1149,
+    5.2203
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12704,
+   "vertices": 19750,
+   "geometry_sha256": "782b9f2611a9f5fd7452b2d2588e1f5e29caaa5c4fc5f2fae8b754f6611eafb2",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0167_PollardStreetTree (Batch_007); 12704 of 34180 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1152099571,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0167_PollardStreetTree in Batch_007, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0167_PollardStreetTree",
+    "level": 1,
+    "triangles_level0": 34180,
+    "geometry_sha256_level0": "acbef1dbdcb79121584fd294659d03a78b3595b82030fafcf12bbbe03cac64fa"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0167",
+   "family_id": "F167",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0167_PollardStreetTree_LOD2",
+   "asset_name": "Pollarded street tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0167_PollardStreetTree_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0167_PollardStreetTree_LOD2.png"
+   },
+   "dimensions_m": [
+    4.0894,
+    4.2785,
+    5.5178
+   ],
+   "bounds_min_m": [
+    -2.1944,
+    -2.1982,
+    -0.3049
+   ],
+   "bounds_max_m": [
+    1.895,
+    2.0803,
+    5.2129
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4118,
+   "vertices": 6501,
+   "geometry_sha256": "f33b8f10d96b8f9af675814f0f812b24307b136438e95f98b04089b5b5097cbb",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0167_PollardStreetTree (Batch_007); 4118 of 34180 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1570960713,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0167_PollardStreetTree in Batch_007, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0167_PollardStreetTree",
+    "level": 2,
+    "triangles_level0": 34180,
+    "geometry_sha256_level0": "acbef1dbdcb79121584fd294659d03a78b3595b82030fafcf12bbbe03cac64fa"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0168",
+   "family_id": "F168",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0168_LowSpreadingTree_LOD1",
+   "asset_name": "Low spreading deciduous tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0168_LowSpreadingTree_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0168_LowSpreadingTree_LOD1.png"
+   },
+   "dimensions_m": [
+    9.3536,
+    8.414,
+    4.7674
+   ],
+   "bounds_min_m": [
+    -4.387,
+    -4.1931,
+    -0.3455
+   ],
+   "bounds_max_m": [
+    4.9666,
+    4.221,
+    4.4219
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 41491,
+   "vertices": 67800,
+   "geometry_sha256": "77411a9d93fb42a62f0409c12d786535b72ace849f399d48c51b7e3a181b9021",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0168_LowSpreadingTree (Batch_007); 41491 of 109269 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 165175290,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0168_LowSpreadingTree in Batch_007, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0168_LowSpreadingTree",
+    "level": 1,
+    "triangles_level0": 109269,
+    "geometry_sha256_level0": "7225b2e15c73aa60871a71dee60be812ae0ac0fe0122a36899062806f039257a"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0168",
+   "family_id": "F168",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0168_LowSpreadingTree_LOD2",
+   "asset_name": "Low spreading deciduous tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0168_LowSpreadingTree_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0168_LowSpreadingTree_LOD2.png"
+   },
+   "dimensions_m": [
+    9.4588,
+    8.4032,
+    4.8331
+   ],
+   "bounds_min_m": [
+    -4.4715,
+    -4.1787,
+    -0.3426
+   ],
+   "bounds_max_m": [
+    4.9873,
+    4.2245,
+    4.4905
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 13570,
+   "vertices": 21322,
+   "geometry_sha256": "e2819a40b4255e00fed7398d11a0f86cf71c249681b13ccaa96bd77663323a57",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0168_LowSpreadingTree (Batch_007); 13570 of 109269 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 282136128,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0168_LowSpreadingTree in Batch_007, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0168_LowSpreadingTree",
+    "level": 2,
+    "triangles_level0": 109269,
+    "geometry_sha256_level0": "7225b2e15c73aa60871a71dee60be812ae0ac0fe0122a36899062806f039257a"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0170",
+   "family_id": "F170",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0170_LeaningWillow_LOD1",
+   "asset_name": "Leaning river willow",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0170_LeaningWillow_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0170_LeaningWillow_LOD1.png"
+   },
+   "dimensions_m": [
+    6.3856,
+    5.9364,
+    7.0052
+   ],
+   "bounds_min_m": [
+    -0.9209,
+    -3.0256,
+    -0.4473
+   ],
+   "bounds_max_m": [
+    5.4647,
+    2.9108,
+    6.5578
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 27987,
+   "vertices": 43567,
+   "geometry_sha256": "075ec1585206e8c2d3d066fc9d100e1e80f60dc5d91dba3b5846a61d0bad9fee",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0170_LeaningWillow (Batch_007); 27987 of 74298 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1793432375,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0170_LeaningWillow in Batch_007, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0170_LeaningWillow",
+    "level": 1,
+    "triangles_level0": 74298,
+    "geometry_sha256_level0": "d8176a25853adafc33a1ee2424d5305a3c467f5012cfbdb9598e64762a9cdfce"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0170",
+   "family_id": "F170",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0170_LeaningWillow_LOD2",
+   "asset_name": "Leaning river willow",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0170_LeaningWillow_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0170_LeaningWillow_LOD2.png"
+   },
+   "dimensions_m": [
+    6.3023,
+    5.6037,
+    7.0344
+   ],
+   "bounds_min_m": [
+    -0.9168,
+    -2.7799,
+    -0.4483
+   ],
+   "bounds_max_m": [
+    5.3855,
+    2.8237,
+    6.5861
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7870,
+   "vertices": 12173,
+   "geometry_sha256": "bc76ce5e5d11c5a739685d902cd0c20bdc9c3b2fde517562d6d32593a0a4e789",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0170_LeaningWillow (Batch_007); 7870 of 74298 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1944898189,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0170_LeaningWillow in Batch_007, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0170_LeaningWillow",
+    "level": 2,
+    "triangles_level0": 74298,
+    "geometry_sha256_level0": "d8176a25853adafc33a1ee2424d5305a3c467f5012cfbdb9598e64762a9cdfce"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.15% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0171",
+   "family_id": "F171",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0171_WetlandShrub_LOD1",
+   "asset_name": "Multi-stem wetland shrub",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0171_WetlandShrub_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0171_WetlandShrub_LOD1.png"
+   },
+   "dimensions_m": [
+    2.1263,
+    2.3377,
+    2.2471
+   ],
+   "bounds_min_m": [
+    -1.2155,
+    -1.0868,
+    -0.1266
+   ],
+   "bounds_max_m": [
+    0.9108,
+    1.2509,
+    2.1206
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the root stool at ground level",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6932,
+   "vertices": 10442,
+   "geometry_sha256": "6664c02e8dc19864ff1c618d41fdd75448f9a3b135882c0f2e345b5b40e22e16",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0171_WetlandShrub (Batch_007); 6932 of 18776 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1415315679,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0171_WetlandShrub in Batch_007, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0171_WetlandShrub",
+    "level": 1,
+    "triangles_level0": 18776,
+    "geometry_sha256_level0": "0d9f9ca08633f2afa1960f2ad8bbcb24146b7728b1aeb2ede651ac77bdecf4ee"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 2.34% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0171",
+   "family_id": "F171",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0171_WetlandShrub_LOD2",
+   "asset_name": "Multi-stem wetland shrub",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0171_WetlandShrub_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0171_WetlandShrub_LOD2.png"
+   },
+   "dimensions_m": [
+    2.1872,
+    2.3619,
+    2.2508
+   ],
+   "bounds_min_m": [
+    -1.2577,
+    -1.094,
+    -0.1267
+   ],
+   "bounds_max_m": [
+    0.9295,
+    1.2679,
+    2.1241
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the root stool at ground level",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 1916,
+   "vertices": 3115,
+   "geometry_sha256": "4d317c9b9d667bfe0bc9f86b024f076a7467bdfec3a69cdb79fbebbba03e4d07",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0171_WetlandShrub (Batch_007); 1916 of 18776 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1297437029,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0171_WetlandShrub in Batch_007, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0171_WetlandShrub",
+    "level": 2,
+    "triangles_level0": 18776,
+    "geometry_sha256_level0": "0d9f9ca08633f2afa1960f2ad8bbcb24146b7728b1aeb2ede651ac77bdecf4ee"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 2.80% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0173",
+   "family_id": "F173",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0173_PaleShadeTree_LOD1",
+   "asset_name": "Shade-side pale-bark tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0173_PaleShadeTree_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0173_PaleShadeTree_LOD1.png"
+   },
+   "dimensions_m": [
+    4.3188,
+    4.249,
+    8.5016
+   ],
+   "bounds_min_m": [
+    -2.2359,
+    -2.1552,
+    -0.3056
+   ],
+   "bounds_max_m": [
+    2.0829,
+    2.0937,
+    8.196
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22778,
+   "vertices": 21760,
+   "geometry_sha256": "78b0f4b2c5f229fc57ea7fbba1de2174998853e99049f69b7227a6882f178e50",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0173_PaleShadeTree (Batch_007); 22778 of 63029 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1486595083,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0173_PaleShadeTree in Batch_007, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0173_PaleShadeTree",
+    "level": 1,
+    "triangles_level0": 63029,
+    "geometry_sha256_level0": "0e2fe8386935edd2279f58ce2c33ee3fe68e42d9c782504bf78810586fdff967"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.01% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0173",
+   "family_id": "F173",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0173_PaleShadeTree_LOD2",
+   "asset_name": "Shade-side pale-bark tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0173_PaleShadeTree_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0173_PaleShadeTree_LOD2.png"
+   },
+   "dimensions_m": [
+    4.3829,
+    4.3694,
+    8.52
+   ],
+   "bounds_min_m": [
+    -2.2777,
+    -2.1906,
+    -0.3064
+   ],
+   "bounds_max_m": [
+    2.1052,
+    2.1788,
+    8.2135
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4380,
+   "vertices": 5504,
+   "geometry_sha256": "c9eb5a3ed4f66471b2c4580f5a3686124c6704eed929b2fa7ca6cc99bf3c8638",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0173_PaleShadeTree (Batch_007); 4380 of 63029 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1100150193,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0173_PaleShadeTree in Batch_007, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0173_PaleShadeTree",
+    "level": 2,
+    "triangles_level0": 63029,
+    "geometry_sha256_level0": "0e2fe8386935edd2279f58ce2c33ee3fe68e42d9c782504bf78810586fdff967"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0174",
+   "family_id": "F174",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0174_SunwardTree_LOD1",
+   "asset_name": "Sunward asymmetrical canopy tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0174_SunwardTree_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0174_SunwardTree_LOD1.png"
+   },
+   "dimensions_m": [
+    6.3638,
+    5.6264,
+    7.5099
+   ],
+   "bounds_min_m": [
+    -0.9931,
+    -2.8146,
+    -0.3028
+   ],
+   "bounds_max_m": [
+    5.3707,
+    2.8118,
+    7.2071
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 36620,
+   "vertices": 61120,
+   "geometry_sha256": "1298ca6b4f34394784826c0cc343682bb9793267807d1e34c683217a66104ee2",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0174_SunwardTree (Batch_007); 36620 of 97167 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1212554202,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0174_SunwardTree in Batch_007, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0174_SunwardTree",
+    "level": 1,
+    "triangles_level0": 97167,
+    "geometry_sha256_level0": "51029f7f08c802233a069e61471b71099915cde980489847412d7c03c2324f0d"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.54% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0174",
+   "family_id": "F174",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0174_SunwardTree_LOD2",
+   "asset_name": "Sunward asymmetrical canopy tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0174_SunwardTree_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0174_SunwardTree_LOD2.png"
+   },
+   "dimensions_m": [
+    6.3443,
+    5.5609,
+    7.4449
+   ],
+   "bounds_min_m": [
+    -0.9964,
+    -2.7741,
+    -0.3063
+   ],
+   "bounds_max_m": [
+    5.3479,
+    2.7867,
+    7.1387
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11789,
+   "vertices": 19415,
+   "geometry_sha256": "2563ed1b96f8866e9a9abf980fd12d4578feca2a0882ddeaa9639bdff6eabe3d",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0174_SunwardTree (Batch_007); 11789 of 97167 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1364150880,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0174_SunwardTree in Batch_007, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0174_SunwardTree",
+    "level": 2,
+    "triangles_level0": 97167,
+    "geometry_sha256_level0": "51029f7f08c802233a069e61471b71099915cde980489847412d7c03c2324f0d"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.63% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0179",
+   "family_id": "F179",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0179_ThinBirch_LOD1",
+   "asset_name": "Sparse thin birch analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0179_ThinBirch_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0179_ThinBirch_LOD1.png"
+   },
+   "dimensions_m": [
+    2.9565,
+    3.0231,
+    8.6053
+   ],
+   "bounds_min_m": [
+    -1.4622,
+    -1.4644,
+    -0.3036
+   ],
+   "bounds_max_m": [
+    1.4943,
+    1.5587,
+    8.3017
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11341,
+   "vertices": 19117,
+   "geometry_sha256": "774e822429599474babd6c0fa1f52e55e4745e7636f97df13df9b624ba93c8da",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0179_ThinBirch (Batch_007); 11341 of 29737 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 134433763,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0179_ThinBirch in Batch_007, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0179_ThinBirch",
+    "level": 1,
+    "triangles_level0": 29737,
+    "geometry_sha256_level0": "07927a9e504a7c861411d0e3a90c9d2a2ac85210cf5af7ae36afc79f19b68e07"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0179",
+   "family_id": "F179",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0179_ThinBirch_LOD2",
+   "asset_name": "Sparse thin birch analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0179_ThinBirch_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0179_ThinBirch_LOD2.png"
+   },
+   "dimensions_m": [
+    3.0388,
+    2.9521,
+    8.6295
+   ],
+   "bounds_min_m": [
+    -1.5058,
+    -1.4442,
+    -0.3037
+   ],
+   "bounds_max_m": [
+    1.533,
+    1.508,
+    8.3258
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4038,
+   "vertices": 6216,
+   "geometry_sha256": "50853c5bcbac78b18eba2f6c5230170407e8a0c5d376967f267e15d0fdd840a6",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0179_ThinBirch (Batch_007); 4038 of 29737 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 285874777,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0179_ThinBirch in Batch_007, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0179_ThinBirch",
+    "level": 2,
+    "triangles_level0": 29737,
+    "geometry_sha256_level0": "07927a9e504a7c861411d0e3a90c9d2a2ac85210cf5af7ae36afc79f19b68e07"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0180",
+   "family_id": "F180",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0180_WindbreakHedge_2m_LOD1",
+   "asset_name": "Dense windbreak hedge module",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0180_WindbreakHedge_2m_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0180_WindbreakHedge_2m_LOD1.png"
+   },
+   "dimensions_m": [
+    2.2591,
+    1.2412,
+    2.0697
+   ],
+   "bounds_min_m": [
+    -0.1248,
+    -0.6115,
+    -0.1253
+   ],
+   "bounds_max_m": [
+    2.1343,
+    0.6297,
+    1.9443
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre line of the hedge at ground level, start of the 2 m module",
+   "material_slots": [
+    "M_BM_FoliageAtlas",
+    "M_BM_BarkFissured"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18729,
+   "vertices": 35387,
+   "geometry_sha256": "586fb48923a542e7ba61cdb088fb33575fd3c92151e8bf462f8c63099ed47543",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0180_WindbreakHedge_2m (Batch_007); 18729 of 49746 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 321417299,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0180_WindbreakHedge_2m in Batch_007, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0180_WindbreakHedge_2m",
+    "level": 1,
+    "triangles_level0": 49746,
+    "geometry_sha256_level0": "2026549a342fe6a1c2139e4c46a7e130aebf324759e8b5494fdefd1831cd4649"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0180",
+   "family_id": "F180",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0180_WindbreakHedge_2m_LOD2",
+   "asset_name": "Dense windbreak hedge module",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0180_WindbreakHedge_2m_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0180_WindbreakHedge_2m_LOD2.png"
+   },
+   "dimensions_m": [
+    2.3241,
+    1.2914,
+    2.0929
+   ],
+   "bounds_min_m": [
+    -0.1556,
+    -0.6562,
+    -0.1248
+   ],
+   "bounds_max_m": [
+    2.1685,
+    0.6352,
+    1.968
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre line of the hedge at ground level, start of the 2 m module",
+   "material_slots": [
+    "M_BM_FoliageAtlas",
+    "M_BM_BarkFissured"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6198,
+   "vertices": 11731,
+   "geometry_sha256": "bd9af389389bf632b30cd032476d65c23bf99dd8f7b316b212e484965e6c85b6",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0180_WindbreakHedge_2m (Batch_007); 6198 of 49746 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 169943529,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0180_WindbreakHedge_2m in Batch_007, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_007",
+    "name": "ORRA-0180_WindbreakHedge_2m",
+    "level": 2,
+    "triangles_level0": 49746,
+    "geometry_sha256_level0": "2026549a342fe6a1c2139e4c46a7e130aebf324759e8b5494fdefd1831cd4649"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0661",
+   "family_id": "F161",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0661_LowWindOak_LOD1",
+   "asset_name": "Wind-shaped coastal oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0661_LowWindOak_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0661_LowWindOak_LOD1.png"
+   },
+   "dimensions_m": [
+    3.0169,
+    2.3147,
+    1.9513
+   ],
+   "bounds_min_m": [
+    -0.2813,
+    -1.0611,
+    -0.2554
+   ],
+   "bounds_max_m": [
+    2.7356,
+    1.2537,
+    1.6959
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11536,
+   "vertices": 20427,
+   "geometry_sha256": "d82f8825a15c5e33a77e88b453ad0ed55c4cfe223cfd811c0f79ce44774c6ccb",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0661_LowWindOak (Batch_030); 11536 of 30828 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 118820211,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0661_LowWindOak in Batch_030, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-0661_LowWindOak",
+    "level": 1,
+    "triangles_level0": 30828,
+    "geometry_sha256_level0": "0a5279f9d24196fd135db2a7510e1a8c9bd1d2c4da77530efc40344a4294077c"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.12% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0661",
+   "family_id": "F161",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0661_LowWindOak_LOD2",
+   "asset_name": "Wind-shaped coastal oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0661_LowWindOak_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0661_LowWindOak_LOD2.png"
+   },
+   "dimensions_m": [
+    2.8975,
+    2.3747,
+    1.956
+   ],
+   "bounds_min_m": [
+    -0.132,
+    -1.1031,
+    -0.254
+   ],
+   "bounds_max_m": [
+    2.7655,
+    1.2716,
+    1.702
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3888,
+   "vertices": 6637,
+   "geometry_sha256": "a25e93f22474463ac8803a61d10b69a7d80d1abade91d85e4bc2294b7386a175",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0661_LowWindOak (Batch_030); 3888 of 30828 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 505175241,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0661_LowWindOak in Batch_030, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-0661_LowWindOak",
+    "level": 2,
+    "triangles_level0": 30828,
+    "geometry_sha256_level0": "0a5279f9d24196fd135db2a7510e1a8c9bd1d2c4da77530efc40344a4294077c"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.06% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0662",
+   "family_id": "F162",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0662_SlimYoungOak_LOD1",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0662_SlimYoungOak_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0662_SlimYoungOak_LOD1.png"
+   },
+   "dimensions_m": [
+    3.6432,
+    3.554,
+    6.8129
+   ],
+   "bounds_min_m": [
+    -1.7111,
+    -1.8405,
+    -0.3042
+   ],
+   "bounds_max_m": [
+    1.9322,
+    1.7135,
+    6.5088
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 19224,
+   "vertices": 33674,
+   "geometry_sha256": "1f984ed4cdd27240a867a32ca89e640aad9b7edb608e191f5e593c0e4fbfdc28",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0662_SlimYoungOak (Batch_030); 19224 of 50599 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 836705930,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0662_SlimYoungOak in Batch_030, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-0662_SlimYoungOak",
+    "level": 1,
+    "triangles_level0": 50599,
+    "geometry_sha256_level0": "11869a8663e63c4be9fab148aaff66355f6857e3455aeb9b9023f4180f77aa00"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.27% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0662",
+   "family_id": "F162",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0662_SlimYoungOak_LOD2",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0662_SlimYoungOak_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0662_SlimYoungOak_LOD2.png"
+   },
+   "dimensions_m": [
+    3.6281,
+    3.5189,
+    6.7906
+   ],
+   "bounds_min_m": [
+    -1.7468,
+    -1.7417,
+    -0.3033
+   ],
+   "bounds_max_m": [
+    1.8813,
+    1.7772,
+    6.4874
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6193,
+   "vertices": 10623,
+   "geometry_sha256": "d643658ec94635f938846a5680c92678390ab876b62c819ceedda2a6dee15d7e",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0662_SlimYoungOak (Batch_030); 6193 of 50599 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 685133616,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0662_SlimYoungOak in Batch_030, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-0662_SlimYoungOak",
+    "level": 2,
+    "triangles_level0": 50599,
+    "geometry_sha256_level0": "11869a8663e63c4be9fab148aaff66355f6857e3455aeb9b9023f4180f77aa00"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0679",
+   "family_id": "F179",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0679_ThreeStemBirch_LOD1",
+   "asset_name": "Sparse thin birch analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0679_ThreeStemBirch_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0679_ThreeStemBirch_LOD1.png"
+   },
+   "dimensions_m": [
+    2.6357,
+    2.5031,
+    5.6615
+   ],
+   "bounds_min_m": [
+    -1.4142,
+    -1.3751,
+    -0.2536
+   ],
+   "bounds_max_m": [
+    1.2215,
+    1.128,
+    5.4079
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11545,
+   "vertices": 19769,
+   "geometry_sha256": "5425f956e346e6339bc6c940d04262f0fa3f2681f1c3e976548da32ebf8e2d20",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0679_ThreeStemBirch (Batch_030); 11545 of 29532 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 86428851,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0679_ThreeStemBirch in Batch_030, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-0679_ThreeStemBirch",
+    "level": 1,
+    "triangles_level0": 29532,
+    "geometry_sha256_level0": "943da3606a9b899dfbc5506c262ef374e92e4d6195f8d9377c52ae43b8fd032a"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0679",
+   "family_id": "F179",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0679_ThreeStemBirch_LOD2",
+   "asset_name": "Sparse thin birch analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0679_ThreeStemBirch_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0679_ThreeStemBirch_LOD2.png"
+   },
+   "dimensions_m": [
+    2.6232,
+    2.5826,
+    5.6141
+   ],
+   "bounds_min_m": [
+    -1.414,
+    -1.4016,
+    -0.2524
+   ],
+   "bounds_max_m": [
+    1.2091,
+    1.181,
+    5.3617
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3832,
+   "vertices": 6145,
+   "geometry_sha256": "0c00b76450fb9896dddb391fc7eeaf748f5c1c93188304d24d3d0c08fdca1573",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0679_ThreeStemBirch (Batch_030); 3832 of 29532 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 472882441,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0679_ThreeStemBirch in Batch_030, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-0679_ThreeStemBirch",
+    "level": 2,
+    "triangles_level0": 29532,
+    "geometry_sha256_level0": "943da3606a9b899dfbc5506c262ef374e92e4d6195f8d9377c52ae43b8fd032a"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1161",
+   "family_id": "F161",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1161_LyingCoastOak_LOD1",
+   "asset_name": "Wind-shaped coastal oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1161_LyingCoastOak_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1161_LyingCoastOak_LOD1.png"
+   },
+   "dimensions_m": [
+    9.8524,
+    8.4251,
+    6.1921
+   ],
+   "bounds_min_m": [
+    -1.033,
+    -4.6028,
+    -0.4167
+   ],
+   "bounds_max_m": [
+    8.8195,
+    3.8223,
+    5.7754
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 46059,
+   "vertices": 72894,
+   "geometry_sha256": "2352d23e296e057dbda4b702c928150bef6342cdee49775535fbe359a4b0202d",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1161_LyingCoastOak (Batch_030); 46059 of 122607 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1999438770,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1161_LyingCoastOak in Batch_030, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1161_LyingCoastOak",
+    "level": 1,
+    "triangles_level0": 122607,
+    "geometry_sha256_level0": "b170969080bb7dd2759503af2e6d16246738c8c4fd7108d435cd15549cf4cf94"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1161",
+   "family_id": "F161",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1161_LyingCoastOak_LOD2",
+   "asset_name": "Wind-shaped coastal oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1161_LyingCoastOak_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1161_LyingCoastOak_LOD2.png"
+   },
+   "dimensions_m": [
+    9.8582,
+    8.3879,
+    6.072
+   ],
+   "bounds_min_m": [
+    -1.0319,
+    -4.5985,
+    -0.424
+   ],
+   "bounds_max_m": [
+    8.8263,
+    3.7894,
+    5.6481
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 14593,
+   "vertices": 23015,
+   "geometry_sha256": "320ac555f1a26be0ca94f4fac8e34d8943afbc4f685afb5a6e2de58d9aa50977",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1161_LyingCoastOak (Batch_030); 14593 of 122607 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1847874056,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1161_LyingCoastOak in Batch_030, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1161_LyingCoastOak",
+    "level": 2,
+    "triangles_level0": 122607,
+    "geometry_sha256_level0": "b170969080bb7dd2759503af2e6d16246738c8c4fd7108d435cd15549cf4cf94"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1162",
+   "family_id": "F162",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1162_HollowGiantOak_LOD1",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1162_HollowGiantOak_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1162_HollowGiantOak_LOD1.png"
+   },
+   "dimensions_m": [
+    15.4432,
+    14.2793,
+    12.0554
+   ],
+   "bounds_min_m": [
+    -7.5018,
+    -7.0896,
+    -0.4644
+   ],
+   "bounds_max_m": [
+    7.9414,
+    7.1897,
+    11.591
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 75019,
+   "vertices": 105386,
+   "geometry_sha256": "68687a6fd01456a08fe996b1849a1f511363a68f84ab680a59012e4700355288",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1162_HollowGiantOak (Batch_030); 75019 of 202791 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 597436274,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1162_HollowGiantOak in Batch_030, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1162_HollowGiantOak",
+    "level": 1,
+    "triangles_level0": 202791,
+    "geometry_sha256_level0": "8591ae04880ed40ad04b6ac48f03fecada67eb84767fe86f0a6dbbd9d67af966"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1162",
+   "family_id": "F162",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1162_HollowGiantOak_LOD2",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1162_HollowGiantOak_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1162_HollowGiantOak_LOD2.png"
+   },
+   "dimensions_m": [
+    15.3607,
+    14.286,
+    11.8578
+   ],
+   "bounds_min_m": [
+    -7.4834,
+    -7.1563,
+    -0.4569
+   ],
+   "bounds_max_m": [
+    7.8773,
+    7.1297,
+    11.4009
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 23658,
+   "vertices": 33195,
+   "geometry_sha256": "9187f1b7067e69b5f73fd11698c4d4f4e3fcfbb5a04e00cf000fe0461d4c91ad",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1162_HollowGiantOak (Batch_030); 23658 of 202791 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 982873800,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1162_HollowGiantOak in Batch_030, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1162_HollowGiantOak",
+    "level": 2,
+    "triangles_level0": 202791,
+    "geometry_sha256_level0": "8591ae04880ed40ad04b6ac48f03fecada67eb84767fe86f0a6dbbd9d67af966"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1164",
+   "family_id": "F164",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1164_RockPine_EightPads_LOD1",
+   "asset_name": "Twisted salt-tolerant pine",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1164_RockPine_EightPads_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1164_RockPine_EightPads_LOD1.png"
+   },
+   "dimensions_m": [
+    10.8224,
+    7.6888,
+    10.9196
+   ],
+   "bounds_min_m": [
+    -4.1347,
+    -4.0094,
+    -0.5531
+   ],
+   "bounds_max_m": [
+    6.6877,
+    3.6793,
+    10.3665
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 37845,
+   "vertices": 88810,
+   "geometry_sha256": "82043fa0e6047b31d83d573baf3b31a4356fb4dcd9354b2353a5eaceaef05eea",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1164_RockPine_EightPads (Batch_030); 37845 of 101620 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1650461093,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1164_RockPine_EightPads in Batch_030, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1164_RockPine_EightPads",
+    "level": 1,
+    "triangles_level0": 101620,
+    "geometry_sha256_level0": "5269bea557d9a6f0ebc3fe951ac24fa5869bcee3c3a325f95310ab3b45daafcd"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1164",
+   "family_id": "F164",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1164_RockPine_EightPads_LOD2",
+   "asset_name": "Twisted salt-tolerant pine",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1164_RockPine_EightPads_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1164_RockPine_EightPads_LOD2.png"
+   },
+   "dimensions_m": [
+    10.7332,
+    7.7482,
+    10.8235
+   ],
+   "bounds_min_m": [
+    -4.0236,
+    -4.04,
+    -0.5517
+   ],
+   "bounds_max_m": [
+    6.7096,
+    3.7081,
+    10.2718
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11763,
+   "vertices": 27987,
+   "geometry_sha256": "2c03240290cda46ab18180934c7f3e029e16f9be603508d5b52aca65b888f814",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1164_RockPine_EightPads (Batch_030); 11763 of 101620 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2070501407,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1164_RockPine_EightPads in Batch_030, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1164_RockPine_EightPads",
+    "level": 2,
+    "triangles_level0": 101620,
+    "geometry_sha256_level0": "5269bea557d9a6f0ebc3fe951ac24fa5869bcee3c3a325f95310ab3b45daafcd"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1165",
+   "family_id": "F165",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1165_RidgeSpruce_TwoTops_LOD1",
+   "asset_name": "Tall narrow spruce analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1165_RidgeSpruce_TwoTops_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1165_RidgeSpruce_TwoTops_LOD1.png"
+   },
+   "dimensions_m": [
+    6.0498,
+    5.7615,
+    16.2939
+   ],
+   "bounds_min_m": [
+    -2.8871,
+    -2.7522,
+    -0.3045
+   ],
+   "bounds_max_m": [
+    3.1627,
+    3.0094,
+    15.9894
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 41173,
+   "vertices": 85185,
+   "geometry_sha256": "1a9979401588857e0ea7cf2eb05e46e3155404ecd163fe65a8a856a46290a33e",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1165_RidgeSpruce_TwoTops (Batch_030); 41173 of 110962 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1477365715,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1165_RidgeSpruce_TwoTops in Batch_030, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1165_RidgeSpruce_TwoTops",
+    "level": 1,
+    "triangles_level0": 110962,
+    "geometry_sha256_level0": "79fb2eccf380c5f667f95866b0260cff681fdd875f0fc7001b3344946a1a9096"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1165",
+   "family_id": "F165",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1165_RidgeSpruce_TwoTops_LOD2",
+   "asset_name": "Tall narrow spruce analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1165_RidgeSpruce_TwoTops_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1165_RidgeSpruce_TwoTops_LOD2.png"
+   },
+   "dimensions_m": [
+    6.0913,
+    5.729,
+    16.3304
+   ],
+   "bounds_min_m": [
+    -2.8822,
+    -2.7794,
+    -0.3079
+   ],
+   "bounds_max_m": [
+    3.209,
+    2.9496,
+    16.0225
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPlated",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12509,
+   "vertices": 26939,
+   "geometry_sha256": "c36737e7620bc1596b3b000747b0c0e66f11cbec542226fb423602134cffc1da",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1165_RidgeSpruce_TwoTops (Batch_030); 12509 of 110962 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1091018345,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1165_RidgeSpruce_TwoTops in Batch_030, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1165_RidgeSpruce_TwoTops",
+    "level": 2,
+    "triangles_level0": 110962,
+    "geometry_sha256_level0": "79fb2eccf380c5f667f95866b0260cff681fdd875f0fc7001b3344946a1a9096"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1168",
+   "family_id": "F168",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1168_MeetingTree_FlatRoof_LOD1",
+   "asset_name": "Low spreading deciduous tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1168_MeetingTree_FlatRoof_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1168_MeetingTree_FlatRoof_LOD1.png"
+   },
+   "dimensions_m": [
+    13.9681,
+    12.6602,
+    5.2025
+   ],
+   "bounds_min_m": [
+    -6.5989,
+    -6.2103,
+    -0.442
+   ],
+   "bounds_max_m": [
+    7.3692,
+    6.4499,
+    4.7604
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 55622,
+   "vertices": 86986,
+   "geometry_sha256": "699c47a27fda37b759512c237bc176182dbf28d2f136cbcedb02f0f7ff03697e",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1168_MeetingTree_FlatRoof (Batch_030); 55622 of 148618 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2146665550,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1168_MeetingTree_FlatRoof in Batch_030, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1168_MeetingTree_FlatRoof",
+    "level": 1,
+    "triangles_level0": 148618,
+    "geometry_sha256_level0": "914fb65f3dac51f983e2fab6ac473c48d3278f62d0292fb31cf780a08190300d"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1168",
+   "family_id": "F168",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1168_MeetingTree_FlatRoof_LOD2",
+   "asset_name": "Low spreading deciduous tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1168_MeetingTree_FlatRoof_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1168_MeetingTree_FlatRoof_LOD2.png"
+   },
+   "dimensions_m": [
+    13.8566,
+    12.6362,
+    5.2872
+   ],
+   "bounds_min_m": [
+    -6.5034,
+    -6.238,
+    -0.4413
+   ],
+   "bounds_max_m": [
+    7.3533,
+    6.3981,
+    4.846
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18317,
+   "vertices": 27978,
+   "geometry_sha256": "46322f892a7b2345c0d3aa278921e108ebe3d60d68ddba30a51da4efc0a33712",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1168_MeetingTree_FlatRoof (Batch_030); 18317 of 148618 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1727714804,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1168_MeetingTree_FlatRoof in Batch_030, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1168_MeetingTree_FlatRoof",
+    "level": 2,
+    "triangles_level0": 148618,
+    "geometry_sha256_level0": "914fb65f3dac51f983e2fab6ac473c48d3278f62d0292fb31cf780a08190300d"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1170",
+   "family_id": "F170",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1170_SplitWillow_LeafRoom_LOD1",
+   "asset_name": "Leaning river willow",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1170_SplitWillow_LeafRoom_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1170_SplitWillow_LeafRoom_LOD1.png"
+   },
+   "dimensions_m": [
+    8.7273,
+    8.3493,
+    8.1005
+   ],
+   "bounds_min_m": [
+    -4.2087,
+    -4.1499,
+    -0.5164
+   ],
+   "bounds_max_m": [
+    4.5186,
+    4.1995,
+    7.584
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 51078,
+   "vertices": 73759,
+   "geometry_sha256": "7b04e2052d5c0a97fd91277489843166ea897f066c2b96553f4aab50d30c76c7",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1170_SplitWillow_LeafRoom (Batch_030); 51078 of 135990 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1166942207,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1170_SplitWillow_LeafRoom in Batch_030, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1170_SplitWillow_LeafRoom",
+    "level": 1,
+    "triangles_level0": 135990,
+    "geometry_sha256_level0": "d8b66d69ff6fb2a412e304e4c69814f7f37fd9ff57b65364358c823ffebe15d5"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1170",
+   "family_id": "F170",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1170_SplitWillow_LeafRoom_LOD2",
+   "asset_name": "Leaning river willow",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1170_SplitWillow_LeafRoom_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1170_SplitWillow_LeafRoom_LOD2.png"
+   },
+   "dimensions_m": [
+    8.6132,
+    8.1176,
+    7.904
+   ],
+   "bounds_min_m": [
+    -4.2205,
+    -4.1683,
+    -0.5185
+   ],
+   "bounds_max_m": [
+    4.3928,
+    3.9493,
+    7.3854
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12740,
+   "vertices": 18756,
+   "geometry_sha256": "ab7182a4b436f0bf54ef52d11bb4bb331092d50e31622948b719dc8e89a68088",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1170_SplitWillow_LeafRoom (Batch_030); 12740 of 135990 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1552371269,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1170_SplitWillow_LeafRoom in Batch_030, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1170_SplitWillow_LeafRoom",
+    "level": 2,
+    "triangles_level0": 135990,
+    "geometry_sha256_level0": "d8b66d69ff6fb2a412e304e4c69814f7f37fd9ff57b65364358c823ffebe15d5"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.72% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1173",
+   "family_id": "F173",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1173_SevenLayerPaleTree_LOD1",
+   "asset_name": "Shade-side pale-bark tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1173_SevenLayerPaleTree_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1173_SevenLayerPaleTree_LOD1.png"
+   },
+   "dimensions_m": [
+    8.1673,
+    8.6574,
+    13.5396
+   ],
+   "bounds_min_m": [
+    -4.0587,
+    -4.4356,
+    -0.3709
+   ],
+   "bounds_max_m": [
+    4.1086,
+    4.2218,
+    13.1688
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas",
+    "M_BM_BarkFissured"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 28934,
+   "vertices": 29647,
+   "geometry_sha256": "cf27f952a8147a48ce43cd4ab4fc3036dcd482acf6da96c51bb4ff4b71b01e05",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1173_SevenLayerPaleTree (Batch_030); 28934 of 78254 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 688238730,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1173_SevenLayerPaleTree in Batch_030, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1173_SevenLayerPaleTree",
+    "level": 1,
+    "triangles_level0": 78254,
+    "geometry_sha256_level0": "632af6dc01369d47afa92f1ce495ce7e7c6054673307dc55bb4389920314ad77"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1173",
+   "family_id": "F173",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1173_SevenLayerPaleTree_LOD2",
+   "asset_name": "Shade-side pale-bark tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1173_SevenLayerPaleTree_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1173_SevenLayerPaleTree_LOD2.png"
+   },
+   "dimensions_m": [
+    8.3362,
+    8.7035,
+    13.6049
+   ],
+   "bounds_min_m": [
+    -4.1956,
+    -4.5029,
+    -0.3734
+   ],
+   "bounds_max_m": [
+    4.1406,
+    4.2006,
+    13.2314
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas",
+    "M_BM_BarkFissured"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 9558,
+   "vertices": 9673,
+   "geometry_sha256": "7003c39ef4edfd4436413a958c7a0ff04cddae92b9758604d7cca20b8928c5de",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1173_SevenLayerPaleTree (Batch_030); 9558 of 78254 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 806150448,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1173_SevenLayerPaleTree in Batch_030, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1173_SevenLayerPaleTree",
+    "level": 2,
+    "triangles_level0": 78254,
+    "geometry_sha256_level0": "632af6dc01369d47afa92f1ce495ce7e7c6054673307dc55bb4389920314ad77"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1179",
+   "family_id": "F179",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1179_TwinHangingBirch_LOD1",
+   "asset_name": "Sparse thin birch analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1179_TwinHangingBirch_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1179_TwinHangingBirch_LOD1.png"
+   },
+   "dimensions_m": [
+    6.801,
+    5.4449,
+    12.8214
+   ],
+   "bounds_min_m": [
+    -3.7599,
+    -2.6501,
+    -0.3129
+   ],
+   "bounds_max_m": [
+    3.0411,
+    2.7947,
+    12.5085
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 31718,
+   "vertices": 50115,
+   "geometry_sha256": "333b30fb02b1985df0a617af4fa67209e3ee92afc9fd013831e645aa4ddc6f70",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1179_TwinHangingBirch (Batch_030); 31718 of 82897 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 930081648,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1179_TwinHangingBirch in Batch_030, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1179_TwinHangingBirch",
+    "level": 1,
+    "triangles_level0": 82897,
+    "geometry_sha256_level0": "97bdc5ab64f62f43672fd7e3cf712f96fcb1dd6d0e8af98b6421ff6b521fa490"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1179",
+   "family_id": "F179",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1179_TwinHangingBirch_LOD2",
+   "asset_name": "Sparse thin birch analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1179_TwinHangingBirch_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1179_TwinHangingBirch_LOD2.png"
+   },
+   "dimensions_m": [
+    6.8085,
+    5.3868,
+    12.8504
+   ],
+   "bounds_min_m": [
+    -3.7888,
+    -2.5983,
+    -0.3123
+   ],
+   "bounds_max_m": [
+    3.0197,
+    2.7885,
+    12.5381
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkPale",
+    "M_BM_FoliageAtlas",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11451,
+   "vertices": 16397,
+   "geometry_sha256": "01fcb856a86776d0db91aa310c93806170356575ba594d9b241515e1dd3f82e4",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1179_TwinHangingBirch (Batch_030); 11451 of 82897 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 778484426,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1179_TwinHangingBirch in Batch_030, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1179_TwinHangingBirch",
+    "level": 2,
+    "triangles_level0": 82897,
+    "geometry_sha256_level0": "97bdc5ab64f62f43672fd7e3cf712f96fcb1dd6d0e8af98b6421ff6b521fa490"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1180",
+   "family_id": "F180",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1180_LaidFieldHedge_2m_LOD1",
+   "asset_name": "Dense windbreak hedge module",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1180_LaidFieldHedge_2m_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1180_LaidFieldHedge_2m_LOD1.png"
+   },
+   "dimensions_m": [
+    2.4014,
+    2.1609,
+    3.8447
+   ],
+   "bounds_min_m": [
+    -0.2003,
+    -1.08,
+    -0.1626
+   ],
+   "bounds_max_m": [
+    2.2011,
+    1.0809,
+    3.6822
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre line of the hedge at ground level, start of the 2 m module",
+   "material_slots": [
+    "M_BM_FoliageAtlas",
+    "M_BM_BarkFissured",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 26463,
+   "vertices": 49040,
+   "geometry_sha256": "23981573c5b24b5e7f281e774d9e79577d4ccac446cc75154a8482afe8b166ed",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1180_LaidFieldHedge_2m (Batch_030); 26463 of 70057 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1316036957,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1180_LaidFieldHedge_2m in Batch_030, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1180_LaidFieldHedge_2m",
+    "level": 1,
+    "triangles_level0": 70057,
+    "geometry_sha256_level0": "0d1b3cdd0a88cc825bb25cedd70a512194c33cff79db25fe158cd1c61954d6d3"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1180",
+   "family_id": "F180",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1180_LaidFieldHedge_2m_LOD2",
+   "asset_name": "Dense windbreak hedge module",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1180_LaidFieldHedge_2m_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1180_LaidFieldHedge_2m_LOD2.png"
+   },
+   "dimensions_m": [
+    2.5225,
+    2.2213,
+    3.9458
+   ],
+   "bounds_min_m": [
+    -0.244,
+    -1.1094,
+    -0.1674
+   ],
+   "bounds_max_m": [
+    2.2784,
+    1.1119,
+    3.7784
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre line of the hedge at ground level, start of the 2 m module",
+   "material_slots": [
+    "M_BM_FoliageAtlas",
+    "M_BM_BarkFissured",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8015,
+   "vertices": 15016,
+   "geometry_sha256": "b2a943d718dd4e213a07c6baa937e48e2ce91beca2e6eaacb60dc886909ba088",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1180_LaidFieldHedge_2m (Batch_030); 8015 of 70057 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1467511015,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1180_LaidFieldHedge_2m in Batch_030, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_030",
+    "name": "ORRA-1180_LaidFieldHedge_2m",
+    "level": 2,
+    "triangles_level0": 70057,
+    "geometry_sha256_level0": "0d1b3cdd0a88cc825bb25cedd70a512194c33cff79db25fe158cd1c61954d6d3"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1186",
+   "family_id": "F186",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1186_ReedWall_2m_LOD1",
+   "asset_name": "Clustered wetland reeds",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1186_ReedWall_2m_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1186_ReedWall_2m_LOD1.png"
+   },
+   "dimensions_m": [
+    2.5145,
+    1.4232,
+    3.0819
+   ],
+   "bounds_min_m": [
+    -0.2392,
+    -0.6322,
+    -0.3003
+   ],
+   "bounds_max_m": [
+    2.2753,
+    0.791,
+    2.7816
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the 2 m module at the waterline, middle of its depth; stems go 0.3 m below it",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5697,
+   "vertices": 6845,
+   "geometry_sha256": "1499ca3061f424bcb76d21057e66be4260ba7fe29ac54be088e1ae9c294b4886",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1186_ReedWall_2m (Batch_031); 5697 of 14904 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 524594157,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1186_ReedWall_2m in Batch_031, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_031",
+    "name": "ORRA-1186_ReedWall_2m",
+    "level": 1,
+    "triangles_level0": 14904,
+    "geometry_sha256_level0": "12714903726ca1980e9304b78f83bfaa767ef946e194feaefbbd027673c915dd"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1186",
+   "family_id": "F186",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1186_ReedWall_2m_LOD2",
+   "asset_name": "Clustered wetland reeds",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1186_ReedWall_2m_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1186_ReedWall_2m_LOD2.png"
+   },
+   "dimensions_m": [
+    2.6567,
+    1.6565,
+    3.0918
+   ],
+   "bounds_min_m": [
+    -0.2703,
+    -0.842,
+    -0.3002
+   ],
+   "bounds_max_m": [
+    2.3864,
+    0.8145,
+    2.7915
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the 2 m module at the waterline, middle of its depth; stems go 0.3 m below it",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2443,
+   "vertices": 2683,
+   "geometry_sha256": "721fc4e6eee52e24ccf03442e445631844244f4fa3d63d4dc162948f05f4935b",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1186_ReedWall_2m (Batch_031); 2443 of 14904 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 105773655,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1186_ReedWall_2m in Batch_031, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_031",
+    "name": "ORRA-1186_ReedWall_2m",
+    "level": 2,
+    "triangles_level0": 14904,
+    "geometry_sha256_level0": "12714903726ca1980e9304b78f83bfaa767ef946e194feaefbbd027673c915dd"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1195",
+   "family_id": "F195",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1195_ThornThicket_2m6_LOD1",
+   "asset_name": "Spiny shrub silhouette",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1195_ThornThicket_2m6_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1195_ThornThicket_2m6_LOD1.png"
+   },
+   "dimensions_m": [
+    3.0261,
+    2.1499,
+    1.6597
+   ],
+   "bounds_min_m": [
+    -1.5129,
+    -1.1089,
+    -0.2346
+   ],
+   "bounds_max_m": [
+    1.5133,
+    1.0411,
+    1.4251
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the thicket at ground level, long side along X",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 17413,
+   "vertices": 21150,
+   "geometry_sha256": "bcaa0ea32617d2f1b464316ca92331215dab6c34a2aa21d06b79773ef169b00a",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1195_ThornThicket_2m6 (Batch_031); 17413 of 46975 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 10632636,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1195_ThornThicket_2m6 in Batch_031, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_031",
+    "name": "ORRA-1195_ThornThicket_2m6",
+    "level": 1,
+    "triangles_level0": 46975,
+    "geometry_sha256_level0": "1f86f3056f798c96cd3a6498f080335cb0aa1952661ee269290ccde751c36ebc"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.05% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1195",
+   "family_id": "F195",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1195_ThornThicket_2m6_LOD2",
+   "asset_name": "Spiny shrub silhouette",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1195_ThornThicket_2m6_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1195_ThornThicket_2m6_LOD2.png"
+   },
+   "dimensions_m": [
+    3.061,
+    2.1863,
+    1.6855
+   ],
+   "bounds_min_m": [
+    -1.5296,
+    -1.137,
+    -0.2246
+   ],
+   "bounds_max_m": [
+    1.5314,
+    1.0493,
+    1.4609
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the thicket at ground level, long side along X",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4979,
+   "vertices": 6629,
+   "geometry_sha256": "c88298b8e5a5c483da08344f9b9a5bded531789ac95d3dd88860692f31d1bdd1",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1195_ThornThicket_2m6 (Batch_031); 4979 of 46975 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 430664710,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1195_ThornThicket_2m6 in Batch_031, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_031",
+    "name": "ORRA-1195_ThornThicket_2m6",
+    "level": 2,
+    "triangles_level0": 46975,
+    "geometry_sha256_level0": "1f86f3056f798c96cd3a6498f080335cb0aa1952661ee269290ccde751c36ebc"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.53% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1200",
+   "family_id": "F200",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1200_FullMeadow_3m_LOD1",
+   "asset_name": "Mixed wet meadow vegetation patch",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1200_FullMeadow_3m_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1200_FullMeadow_3m_LOD1.png"
+   },
+   "dimensions_m": [
+    3.496,
+    3.4519,
+    1.2252
+   ],
+   "bounds_min_m": [
+    -1.858,
+    -1.8047,
+    -0.0437
+   ],
+   "bounds_max_m": [
+    1.6381,
+    1.6472,
+    1.1815
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the patch at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15132,
+   "vertices": 18744,
+   "geometry_sha256": "0bc107c57a988c3af691c75a4f6d645a6c2e8881f73ad7ca36dfcadfbe2eb813",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1200_FullMeadow_3m (Batch_031); 15132 of 39947 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 106196759,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1200_FullMeadow_3m in Batch_031, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_031",
+    "name": "ORRA-1200_FullMeadow_3m",
+    "level": 1,
+    "triangles_level0": 39947,
+    "geometry_sha256_level0": "ec695ce2134304a575b097a0ba01f1ee4d7b52f6fa207330d1308fa8315046b6"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1200",
+   "family_id": "F200",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1200_FullMeadow_3m_LOD2",
+   "asset_name": "Mixed wet meadow vegetation patch",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1200_FullMeadow_3m_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1200_FullMeadow_3m_LOD2.png"
+   },
+   "dimensions_m": [
+    3.2742,
+    3.1441,
+    1.2294
+   ],
+   "bounds_min_m": [
+    -1.7177,
+    -1.5336,
+    -0.0637
+   ],
+   "bounds_max_m": [
+    1.5564,
+    1.6105,
+    1.1657
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the patch at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2835,
+   "vertices": 4075,
+   "geometry_sha256": "ed7a3e795f00e49842821617e7d62fc778635c81f4196a912da150c325fdcd2d",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1200_FullMeadow_3m (Batch_031); 2835 of 39947 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 526204589,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1200_FullMeadow_3m in Batch_031, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_031",
+    "name": "ORRA-1200_FullMeadow_3m",
+    "level": 2,
+    "triangles_level0": 39947,
+    "geometry_sha256_level0": "ec695ce2134304a575b097a0ba01f1ee4d7b52f6fa207330d1308fa8315046b6"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1662",
+   "family_id": "F162",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1662_HalfCrownOak_StubSide_LOD1",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1662_HalfCrownOak_StubSide_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1662_HalfCrownOak_StubSide_LOD1.png"
+   },
+   "dimensions_m": [
+    8.7565,
+    7.6766,
+    9.4411
+   ],
+   "bounds_min_m": [
+    -1.6504,
+    -4.0153,
+    -0.4199
+   ],
+   "bounds_max_m": [
+    7.1062,
+    3.6613,
+    9.0212
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 52353,
+   "vertices": 74626,
+   "geometry_sha256": "e4e7fb4c599bec9ae2855487a9c0e81d6455e0782aa15a7558fbda2ad299a5ac",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1662_HalfCrownOak_StubSide (Batch_052); 52353 of 141575 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1700506182,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1662_HalfCrownOak_StubSide in Batch_052, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_052",
+    "name": "ORRA-1662_HalfCrownOak_StubSide",
+    "level": 1,
+    "triangles_level0": 141575,
+    "geometry_sha256_level0": "a005576610f1936bff039fc110ee888dceae0c1327b8c4c7cf019288f24c5bf8"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1662",
+   "family_id": "F162",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1662_HalfCrownOak_StubSide_LOD2",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1662_HalfCrownOak_StubSide_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1662_HalfCrownOak_StubSide_LOD2.png"
+   },
+   "dimensions_m": [
+    8.7633,
+    7.6317,
+    9.4026
+   ],
+   "bounds_min_m": [
+    -1.646,
+    -3.9554,
+    -0.4199
+   ],
+   "bounds_max_m": [
+    7.1173,
+    3.6763,
+    8.9826
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15978,
+   "vertices": 23313,
+   "geometry_sha256": "9a1c3c333dc46b658dcc0ab3a7f982e62e431dafa21cc80592facbf198c5d572",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1662_HalfCrownOak_StubSide (Batch_052); 15978 of 141575 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2085813244,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1662_HalfCrownOak_StubSide in Batch_052, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_052",
+    "name": "ORRA-1662_HalfCrownOak_StubSide",
+    "level": 2,
+    "triangles_level0": 141575,
+    "geometry_sha256_level0": "a005576610f1936bff039fc110ee888dceae0c1327b8c4c7cf019288f24c5bf8"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2161",
+   "family_id": "F161",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2161_BankOak_WaterArm_LOD1",
+   "asset_name": "Wind-shaped coastal oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2161_BankOak_WaterArm_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-2161_BankOak_WaterArm_LOD1.png"
+   },
+   "dimensions_m": [
+    4.7248,
+    9.2207,
+    7.0793
+   ],
+   "bounds_min_m": [
+    -1.9098,
+    -6.1491,
+    -1.2087
+   ],
+   "bounds_max_m": [
+    2.8149,
+    3.0716,
+    5.8706
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_Moss",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 38497,
+   "vertices": 58066,
+   "geometry_sha256": "e396d98409e7d6e056a10369db3f9a12e5fdc714da2f285e51f0f567ae357905",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-2161_BankOak_WaterArm (Batch_052); 38497 of 103991 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 434846155,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-2161_BankOak_WaterArm in Batch_052, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_052",
+    "name": "ORRA-2161_BankOak_WaterArm",
+    "level": 1,
+    "triangles_level0": 103991,
+    "geometry_sha256_level0": "8ad832ca0f3af76660e0968bd36e7196620d50fa9dc213c0e3a5d4a8af3cd333"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.60% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-2161",
+   "family_id": "F161",
+   "variant_id": "V5",
+   "role": "companion",
+   "name": "ORRA-2161_BankOak_WaterArm_LOD2",
+   "asset_name": "Wind-shaped coastal oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-2161_BankOak_WaterArm_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-2161_BankOak_WaterArm_LOD2.png"
+   },
+   "dimensions_m": [
+    4.7622,
+    9.2985,
+    6.9739
+   ],
+   "bounds_min_m": [
+    -1.9201,
+    -6.1835,
+    -1.0701
+   ],
+   "bounds_max_m": [
+    2.8421,
+    3.115,
+    5.9037
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_Moss",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12255,
+   "vertices": 18691,
+   "geometry_sha256": "17884d856310117b745065b393a15006e8a6f368ff0211c9087187c948f070fa",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-2161_BankOak_WaterArm (Batch_052); 12255 of 103991 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 14837873,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-2161_BankOak_WaterArm in Batch_052, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_052",
+    "name": "ORRA-2161_BankOak_WaterArm",
+    "level": 2,
+    "triangles_level0": 103991,
+    "geometry_sha256_level0": "8ad832ca0f3af76660e0968bd36e7196620d50fa9dc213c0e3a5d4a8af3cd333"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "normals: 0 zero-length/non-finite, 1.57% of corners oppose their face"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0165",
+   "family_id": "F165",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0165_Cypress_SlimColumn_LOD1",
+   "asset_name": "Tall narrow spruce analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0165_Cypress_SlimColumn_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0165_Cypress_SlimColumn_LOD1.png"
+   },
+   "dimensions_m": [
+    1.9113,
+    1.8739,
+    10.1643
+   ],
+   "bounds_min_m": [
+    -0.937,
+    -0.9093,
+    -0.3058
+   ],
+   "bounds_max_m": [
+    0.9743,
+    0.9646,
+    9.8585
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the stem at ground level (z = 0); the stem goes 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 72312,
+   "vertices": 140102,
+   "geometry_sha256": "b29371478ba59339f7a92ab5c8f682d94dfca65d2a2737aa6c95fd40e68ef532",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0165_Cypress_SlimColumn (Batch_077); 72312 of 189321 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 886095538,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0165_Cypress_SlimColumn in Batch_077, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_077",
+    "name": "ORRA-0165_Cypress_SlimColumn",
+    "level": 1,
+    "triangles_level0": 189321,
+    "geometry_sha256_level0": "8f854dabf180b05a96b6e404ff14e2902b379642c39230eb5d7b83546f146727"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0165",
+   "family_id": "F165",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0165_Cypress_SlimColumn_LOD2",
+   "asset_name": "Tall narrow spruce analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0165_Cypress_SlimColumn_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0165_Cypress_SlimColumn_LOD2.png"
+   },
+   "dimensions_m": [
+    1.9124,
+    1.852,
+    10.1166
+   ],
+   "bounds_min_m": [
+    -0.9652,
+    -0.8674,
+    -0.3058
+   ],
+   "bounds_max_m": [
+    0.9472,
+    0.9846,
+    9.8107
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the stem at ground level (z = 0); the stem goes 0.3 m below ground",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22937,
+   "vertices": 44910,
+   "geometry_sha256": "8c8ade011c679b68a9e47b0b66967bff15302792fc3c637b4c00a2325fb4dc4e",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0165_Cypress_SlimColumn (Batch_077); 22937 of 189321 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 769257224,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0165_Cypress_SlimColumn in Batch_077, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_077",
+    "name": "ORRA-0165_Cypress_SlimColumn",
+    "level": 2,
+    "triangles_level0": 189321,
+    "geometry_sha256_level0": "8f854dabf180b05a96b6e404ff14e2902b379642c39230eb5d7b83546f146727"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0197",
+   "family_id": "F197",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0197_Wisteria_Run2m_LOD1",
+   "asset_name": "Railing climbing vine",
+   "category": "Understory and ground cover",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0197_Wisteria_Run2m_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0197_Wisteria_Run2m_LOD1.png"
+   },
+   "dimensions_m": [
+    2.4961,
+    0.5019,
+    1.1563
+   ],
+   "bounds_min_m": [
+    -0.159,
+    -0.4789,
+    -0.5653
+   ],
+   "bounds_max_m": [
+    2.3371,
+    0.023,
+    0.591
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the run on the wall face (y = 0), on the axis of the stems",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_FoliageAtlas_WisteriaLilac",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 27665,
+   "vertices": 30376,
+   "geometry_sha256": "9859645a0a083fff3e19d95fa50c5b2d9720e4dbdea7a397fb926427e93ba3e6",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0197_Wisteria_Run2m (Batch_077); 27665 of 72528 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 728662488,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0197_Wisteria_Run2m in Batch_077, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_077",
+    "name": "ORRA-0197_Wisteria_Run2m",
+    "level": 1,
+    "triangles_level0": 72528,
+    "geometry_sha256_level0": "e41d22d40b9af5ea0a141706ee9a797057abadad5174f5ad36766b75a9ead02f"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0197",
+   "family_id": "F197",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0197_Wisteria_Run2m_LOD2",
+   "asset_name": "Railing climbing vine",
+   "category": "Understory and ground cover",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0197_Wisteria_Run2m_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0197_Wisteria_Run2m_LOD2.png"
+   },
+   "dimensions_m": [
+    2.2792,
+    0.5485,
+    1.1459
+   ],
+   "bounds_min_m": [
+    -0.1393,
+    -0.4982,
+    -0.5598
+   ],
+   "bounds_max_m": [
+    2.1399,
+    0.0502,
+    0.5861
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the run on the wall face (y = 0), on the axis of the stems",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas",
+    "M_BM_FoliageAtlas_WisteriaLilac",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5609,
+   "vertices": 7536,
+   "geometry_sha256": "80bb2c7842e637e95071ded896a3abd6ad75ed0df47cd94585841c187d1188c6",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0197_Wisteria_Run2m (Batch_077); 5609 of 72528 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 845664354,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0197_Wisteria_Run2m in Batch_077, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_077",
+    "name": "ORRA-0197_Wisteria_Run2m",
+    "level": 2,
+    "triangles_level0": 72528,
+    "geometry_sha256_level0": "e41d22d40b9af5ea0a141706ee9a797057abadad5174f5ad36766b75a9ead02f"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1181",
+   "family_id": "F181",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1181_GreenTurf_Plain_LOD1",
+   "asset_name": "Low coastal grass clump",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1181_GreenTurf_Plain_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1181_GreenTurf_Plain_LOD1.png"
+   },
+   "dimensions_m": [
+    3.0911,
+    3.0887,
+    0.1339
+   ],
+   "bounds_min_m": [
+    -1.5537,
+    -1.541,
+    -0.0133
+   ],
+   "bounds_max_m": [
+    1.5374,
+    1.5477,
+    0.1206
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the patch at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 20035,
+   "vertices": 30325,
+   "geometry_sha256": "606b00932b74f2a2b99f61d7fdc22bab45eb071f8eb84cd38e97d33ca69b2303",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1181_GreenTurf_Plain (Batch_079); 20035 of 52620 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1442669054,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1181_GreenTurf_Plain in Batch_079, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_079",
+    "name": "ORRA-1181_GreenTurf_Plain",
+    "level": 1,
+    "triangles_level0": 52620,
+    "geometry_sha256_level0": "9058b98c3dcf4a310d9bb2901c0e5a184a8ce3627ded2a381617e5222359daab"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1181",
+   "family_id": "F181",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1181_GreenTurf_Plain_LOD2",
+   "asset_name": "Low coastal grass clump",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1181_GreenTurf_Plain_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1181_GreenTurf_Plain_LOD2.png"
+   },
+   "dimensions_m": [
+    3.0902,
+    3.0436,
+    0.2161
+   ],
+   "bounds_min_m": [
+    -1.5524,
+    -1.5193,
+    -0.0135
+   ],
+   "bounds_max_m": [
+    1.5378,
+    1.5244,
+    0.2025
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the patch at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5484,
+   "vertices": 9116,
+   "geometry_sha256": "8be2f6d24051e6105ce332251cf840e586c861c4a5e81e05c41ca8a252be625e",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1181_GreenTurf_Plain (Batch_079); 5484 of 52620 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1291071556,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1181_GreenTurf_Plain in Batch_079, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_079",
+    "name": "ORRA-1181_GreenTurf_Plain",
+    "level": 2,
+    "triangles_level0": 52620,
+    "geometry_sha256_level0": "9058b98c3dcf4a310d9bb2901c0e5a184a8ce3627ded2a381617e5222359daab"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1181",
+   "family_id": "F181",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1181_GreenTurf_Daisies_LOD1",
+   "asset_name": "Low coastal grass clump",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1181_GreenTurf_Daisies_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1181_GreenTurf_Daisies_LOD1.png"
+   },
+   "dimensions_m": [
+    3.0638,
+    3.0407,
+    0.1715
+   ],
+   "bounds_min_m": [
+    -1.5284,
+    -1.5095,
+    -0.0135
+   ],
+   "bounds_max_m": [
+    1.5355,
+    1.5313,
+    0.158
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the patch at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 21273,
+   "vertices": 31694,
+   "geometry_sha256": "75b3531edf2b2a49641b77b3f8e972ece764b70199cef69138b7462d4ee63af4",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1181_GreenTurf_Daisies (Batch_079); 21273 of 55864 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1391132433,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1181_GreenTurf_Daisies in Batch_079, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_079",
+    "name": "ORRA-1181_GreenTurf_Daisies",
+    "level": 1,
+    "triangles_level0": 55864,
+    "geometry_sha256_level0": "06ea4710d9c7140b943ac58eaa569599ba4f9451a8b5b5d6225967907448ef6f"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1181",
+   "family_id": "F181",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1181_GreenTurf_Daisies_LOD2",
+   "asset_name": "Low coastal grass clump",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1181_GreenTurf_Daisies_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1181_GreenTurf_Daisies_LOD2.png"
+   },
+   "dimensions_m": [
+    3.0652,
+    3.0362,
+    0.1754
+   ],
+   "bounds_min_m": [
+    -1.5278,
+    -1.4908,
+    -0.0135
+   ],
+   "bounds_max_m": [
+    1.5375,
+    1.5454,
+    0.1618
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the patch at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5819,
+   "vertices": 9521,
+   "geometry_sha256": "9fd72835241bc0b784ad6d424d6df07cc0cf03fee9b8aa2255669d0fe577a84d",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1181_GreenTurf_Daisies (Batch_079); 5819 of 55864 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1273212587,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1181_GreenTurf_Daisies in Batch_079, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_079",
+    "name": "ORRA-1181_GreenTurf_Daisies",
+    "level": 2,
+    "triangles_level0": 55864,
+    "geometry_sha256_level0": "06ea4710d9c7140b943ac58eaa569599ba4f9451a8b5b5d6225967907448ef6f"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1194",
+   "family_id": "F194",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1194_FlowerVerge_2m_LOD1",
+   "asset_name": "Purple hillside flower cluster",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1194_FlowerVerge_2m_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1194_FlowerVerge_2m_LOD1.png"
+   },
+   "dimensions_m": [
+    2.679,
+    1.2705,
+    1.064
+   ],
+   "bounds_min_m": [
+    -1.3121,
+    -0.6432,
+    -0.0107
+   ],
+   "bounds_max_m": [
+    1.367,
+    0.6274,
+    1.0533
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the strip at ground level, long side along X",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 20096,
+   "vertices": 23301,
+   "geometry_sha256": "e3dc81728aba3b9db5b03e9c12a1714ae6b11858148e5995c21ac0eb3284ffaf",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1194_FlowerVerge_2m (Batch_079); 20096 of 52309 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1609850924,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1194_FlowerVerge_2m in Batch_079, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_079",
+    "name": "ORRA-1194_FlowerVerge_2m",
+    "level": 1,
+    "triangles_level0": 52309,
+    "geometry_sha256_level0": "6a384492b34cd770bdc87e42d70c63c48db584ba43776a59ab33770cfc870667"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1194",
+   "family_id": "F194",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1194_FlowerVerge_2m_LOD2",
+   "asset_name": "Purple hillside flower cluster",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1194_FlowerVerge_2m_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1194_FlowerVerge_2m_LOD2.png"
+   },
+   "dimensions_m": [
+    2.7421,
+    1.4726,
+    1.0764
+   ],
+   "bounds_min_m": [
+    -1.4199,
+    -0.6802,
+    -0.0106
+   ],
+   "bounds_max_m": [
+    1.3223,
+    0.7924,
+    1.0658
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the strip at ground level, long side along X",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4735,
+   "vertices": 6213,
+   "geometry_sha256": "37dc73c4133b3710acd774e78a636576b0f96fb23ab82314d376bc4bebf3adf6",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1194_FlowerVerge_2m (Batch_079); 4735 of 52309 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1190998422,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1194_FlowerVerge_2m in Batch_079, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_079",
+    "name": "ORRA-1194_FlowerVerge_2m",
+    "level": 2,
+    "triangles_level0": 52309,
+    "geometry_sha256_level0": "6a384492b34cd770bdc87e42d70c63c48db584ba43776a59ab33770cfc870667"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1200",
+   "family_id": "F200",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1200_GreenMeadow_WhiteUmbels_LOD1",
+   "asset_name": "Mixed wet meadow vegetation patch",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1200_GreenMeadow_WhiteUmbels_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1200_GreenMeadow_WhiteUmbels_LOD1.png"
+   },
+   "dimensions_m": [
+    3.3387,
+    3.4322,
+    1.0329
+   ],
+   "bounds_min_m": [
+    -1.6737,
+    -1.7007,
+    -0.0576
+   ],
+   "bounds_max_m": [
+    1.6651,
+    1.7315,
+    0.9753
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the patch at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 33288,
+   "vertices": 37516,
+   "geometry_sha256": "e7acfec2bb08ae35cc695811118e3b065a0b53d1b4e8d29fd68167b2684fdbe2",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1200_GreenMeadow_WhiteUmbels (Batch_079); 33288 of 87662 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1148812472,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1200_GreenMeadow_WhiteUmbels in Batch_079, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_079",
+    "name": "ORRA-1200_GreenMeadow_WhiteUmbels",
+    "level": 1,
+    "triangles_level0": 87662,
+    "geometry_sha256_level0": "ab16510fb570d6ba323b59f665a8af6931a2ca5b5420f005995ead5d308d9e22"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1200",
+   "family_id": "F200",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1200_GreenMeadow_WhiteUmbels_LOD2",
+   "asset_name": "Mixed wet meadow vegetation patch",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1200_GreenMeadow_WhiteUmbels_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1200_GreenMeadow_WhiteUmbels_LOD2.png"
+   },
+   "dimensions_m": [
+    3.235,
+    3.5776,
+    1.0403
+   ],
+   "bounds_min_m": [
+    -1.5807,
+    -1.8291,
+    -0.0543
+   ],
+   "bounds_max_m": [
+    1.6543,
+    1.7485,
+    0.986
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the patch at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7194,
+   "vertices": 9423,
+   "geometry_sha256": "8ba161f21ce8f9f738a3385fc77a05b7efd8dfe20967dabc21a57927e08f0fa2",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1200_GreenMeadow_WhiteUmbels (Batch_079); 7194 of 87662 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1567632642,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1200_GreenMeadow_WhiteUmbels in Batch_079, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_079",
+    "name": "ORRA-1200_GreenMeadow_WhiteUmbels",
+    "level": 2,
+    "triangles_level0": 87662,
+    "geometry_sha256_level0": "ab16510fb570d6ba323b59f665a8af6931a2ca5b5420f005995ead5d308d9e22"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1200",
+   "family_id": "F200",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1200_GreenMeadow_VioletSpikes_LOD1",
+   "asset_name": "Mixed wet meadow vegetation patch",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1200_GreenMeadow_VioletSpikes_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1200_GreenMeadow_VioletSpikes_LOD1.png"
+   },
+   "dimensions_m": [
+    3.2756,
+    3.3119,
+    0.5924
+   ],
+   "bounds_min_m": [
+    -1.6088,
+    -1.6566,
+    -0.0514
+   ],
+   "bounds_max_m": [
+    1.6668,
+    1.6553,
+    0.541
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the patch at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 25885,
+   "vertices": 30811,
+   "geometry_sha256": "82240cb418ee04b7c05bfbd0bfd5c66e1867e809d2240df0f60752724badb2ce",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1200_GreenMeadow_VioletSpikes (Batch_079); 25885 of 66733 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 836178189,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1200_GreenMeadow_VioletSpikes in Batch_079, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_079",
+    "name": "ORRA-1200_GreenMeadow_VioletSpikes",
+    "level": 1,
+    "triangles_level0": 66733,
+    "geometry_sha256_level0": "842641b2509579e72803727d8609da16bc05895f661e5703d423112a9b295ef3"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1200",
+   "family_id": "F200",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1200_GreenMeadow_VioletSpikes_LOD2",
+   "asset_name": "Mixed wet meadow vegetation patch",
+   "category": "Understory and ground cover",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1200_GreenMeadow_VioletSpikes_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1200_GreenMeadow_VioletSpikes_LOD2.png"
+   },
+   "dimensions_m": [
+    3.1628,
+    3.5101,
+    0.6873
+   ],
+   "bounds_min_m": [
+    -1.5778,
+    -1.7993,
+    -0.0554
+   ],
+   "bounds_max_m": [
+    1.585,
+    1.7109,
+    0.632
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the patch at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6054,
+   "vertices": 7997,
+   "geometry_sha256": "6b87573bc844e33e5886a8af23909171fa3125f48309d5547018c9e354dcbb93",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1200_GreenMeadow_VioletSpikes (Batch_079); 6054 of 66733 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 685654199,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1200_GreenMeadow_VioletSpikes in Batch_079, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_079",
+    "name": "ORRA-1200_GreenMeadow_VioletSpikes",
+    "level": 2,
+    "triangles_level0": 66733,
+    "geometry_sha256_level0": "842641b2509579e72803727d8609da16bc05895f661e5703d423112a9b295ef3"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1207",
+   "family_id": "F207",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1207_ChardRow_FullGrown2m_LOD1",
+   "asset_name": "Leafy vegetable row",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1207_ChardRow_FullGrown2m_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1207_ChardRow_FullGrown2m_LOD1.png"
+   },
+   "dimensions_m": [
+    2.4238,
+    0.9421,
+    0.7046
+   ],
+   "bounds_min_m": [
+    -0.1759,
+    -0.5284,
+    -0.0563
+   ],
+   "bounds_max_m": [
+    2.2479,
+    0.4137,
+    0.6482
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the row at ground level, row along +X; the next row piece follows at x = 2.0",
+   "material_slots": [
+    "M_BM_EarthPacked",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8571,
+   "vertices": 6215,
+   "geometry_sha256": "a198b2bf3a557145894d819f4bae378cc699b9840c3babeba6162d1199104fd3",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1207_ChardRow_FullGrown2m (Batch_079); 8571 of 20634 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1242634132,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1207_ChardRow_FullGrown2m in Batch_079, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_079",
+    "name": "ORRA-1207_ChardRow_FullGrown2m",
+    "level": 1,
+    "triangles_level0": 20634,
+    "geometry_sha256_level0": "d381aef065ff7822cab43f7f2d6cd2d47f95a802a7cd61fb8c4c278e7964ca8d"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_EarthPacked: 2.97x the density its 2.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1207",
+   "family_id": "F207",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1207_ChardRow_FullGrown2m_LOD2",
+   "asset_name": "Leafy vegetable row",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1207_ChardRow_FullGrown2m_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1207_ChardRow_FullGrown2m_LOD2.png"
+   },
+   "dimensions_m": [
+    2.3334,
+    1.0696,
+    0.656
+   ],
+   "bounds_min_m": [
+    -0.2503,
+    -0.5282,
+    -0.0562
+   ],
+   "bounds_max_m": [
+    2.0831,
+    0.5414,
+    0.5998
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the row at ground level, row along +X; the next row piece follows at x = 2.0",
+   "material_slots": [
+    "M_BM_EarthPacked",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 1759,
+   "vertices": 1237,
+   "geometry_sha256": "915b8063fc968ee3654d76cef97384bc76d8d1c1a4d57fd93a50494de8f4ba66",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1207_ChardRow_FullGrown2m (Batch_079); 1759 of 20634 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1394099758,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1207_ChardRow_FullGrown2m in Batch_079, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_079",
+    "name": "ORRA-1207_ChardRow_FullGrown2m",
+    "level": 2,
+    "triangles_level0": 20634,
+    "geometry_sha256_level0": "d381aef065ff7822cab43f7f2d6cd2d47f95a802a7cd61fb8c4c278e7964ca8d"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_EarthPacked: 2.95x the density its 2.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0194",
+   "family_id": "F194",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0194_Lavender_MoundFullBloom_LOD1",
+   "asset_name": "Purple hillside flower cluster",
+   "category": "Understory and ground cover",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0194_Lavender_MoundFullBloom_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0194_Lavender_MoundFullBloom_LOD1.png"
+   },
+   "dimensions_m": [
+    1.3791,
+    1.3824,
+    0.7657
+   ],
+   "bounds_min_m": [
+    -0.6721,
+    -0.6814,
+    -0.0007
+   ],
+   "bounds_max_m": [
+    0.707,
+    0.701,
+    0.765
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the plant at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas",
+    "M_BM_FoliageAtlas_LavenderBlue"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 19394,
+   "vertices": 32375,
+   "geometry_sha256": "4c2f6a3ab17e836cde8f3b410beb9b198a4a7d95811746cefbc20455a0fc1a32",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-0194_Lavender_MoundFullBloom (Batch_080); 19394 of 51216 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 295009598,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-0194_Lavender_MoundFullBloom in Batch_080, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_080",
+    "name": "ORRA-0194_Lavender_MoundFullBloom",
+    "level": 1,
+    "triangles_level0": 51216,
+    "geometry_sha256_level0": "82906a2be77ab229c1f73daf78d2e61171ccaf551b40e85b9c153b8db6462cd3"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0194",
+   "family_id": "F194",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0194_Lavender_MoundFullBloom_LOD2",
+   "asset_name": "Purple hillside flower cluster",
+   "category": "Understory and ground cover",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0194_Lavender_MoundFullBloom_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-0194_Lavender_MoundFullBloom_LOD2.png"
+   },
+   "dimensions_m": [
+    1.3636,
+    1.3943,
+    0.7582
+   ],
+   "bounds_min_m": [
+    -0.6481,
+    -0.6929,
+    -0.0005
+   ],
+   "bounds_max_m": [
+    0.7155,
+    0.7014,
+    0.7577
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the plant at ground level",
+   "material_slots": [
+    "M_BM_FoliageAtlas",
+    "M_BM_FoliageAtlas_LavenderBlue"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4650,
+   "vertices": 7862,
+   "geometry_sha256": "a9693ac8a01eb3033ffd0d8cb4fb31df56e05c7ce7a0bf6865e33ff9a7a3d09e",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-0194_Lavender_MoundFullBloom (Batch_080); 4650 of 51216 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 144452740,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-0194_Lavender_MoundFullBloom in Batch_080, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_080",
+    "name": "ORRA-0194_Lavender_MoundFullBloom",
+    "level": 2,
+    "triangles_level0": 51216,
+    "geometry_sha256_level0": "82906a2be77ab229c1f73daf78d2e61171ccaf551b40e85b9c153b8db6462cd3"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1702",
+   "family_id": "F202",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1702_LavenderHedge_FullBloom2m_LOD1",
+   "asset_name": "Raised stone herb bed",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1702_LavenderHedge_FullBloom2m_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1702_LavenderHedge_FullBloom2m_LOD1.png"
+   },
+   "dimensions_m": [
+    2.8677,
+    1.3789,
+    0.7976
+   ],
+   "bounds_min_m": [
+    -0.4222,
+    -0.2476,
+    -0.001
+   ],
+   "bounds_max_m": [
+    2.4454,
+    1.1313,
+    0.7967
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the row on the path side, at ground level (the row runs along +X, 0.9 m deep)",
+   "material_slots": [
+    "M_BM_FoliageAtlas",
+    "M_BM_FoliageAtlas_LavenderBlue"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 52334,
+   "vertices": 87375,
+   "geometry_sha256": "532e7fbe941747279f0e5fab490d561ef9b1c58cc76ab2ed55de578d3c6e06d6",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1702_LavenderHedge_FullBloom2m (Batch_080); 52334 of 138028 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1799183258,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1702_LavenderHedge_FullBloom2m in Batch_080, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_080",
+    "name": "ORRA-1702_LavenderHedge_FullBloom2m",
+    "level": 1,
+    "triangles_level0": 138028,
+    "geometry_sha256_level0": "40c38897882cdd501a13d9556c43f6717772a5f08002829cebd7f945e38b4e49"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1702",
+   "family_id": "F202",
+   "variant_id": "V4",
+   "role": "companion",
+   "name": "ORRA-1702_LavenderHedge_FullBloom2m_LOD2",
+   "asset_name": "Raised stone herb bed",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1702_LavenderHedge_FullBloom2m_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1702_LavenderHedge_FullBloom2m_LOD2.png"
+   },
+   "dimensions_m": [
+    2.8616,
+    1.3993,
+    0.7978
+   ],
+   "bounds_min_m": [
+    -0.4236,
+    -0.2475,
+    -0.0006
+   ],
+   "bounds_max_m": [
+    2.438,
+    1.1518,
+    0.7972
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "start of the row on the path side, at ground level (the row runs along +X, 0.9 m deep)",
+   "material_slots": [
+    "M_BM_FoliageAtlas",
+    "M_BM_FoliageAtlas_LavenderBlue"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 12422,
+   "vertices": 21056,
+   "geometry_sha256": "4f48a3912dad33869d2f70ad748533a7cdd612859698212b084116b30033eec6",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1702_LavenderHedge_FullBloom2m (Batch_080); 12422 of 138028 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1916013088,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1702_LavenderHedge_FullBloom2m in Batch_080, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_080",
+    "name": "ORRA-1702_LavenderHedge_FullBloom2m",
+    "level": 2,
+    "triangles_level0": 138028,
+    "geometry_sha256_level0": "40c38897882cdd501a13d9556c43f6717772a5f08002829cebd7f945e38b4e49"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1162",
+   "family_id": "F162",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1162_FarTrees_LeafyGroup_LOD1",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1162_FarTrees_LeafyGroup_LOD1.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1162_FarTrees_LeafyGroup_LOD1.png"
+   },
+   "dimensions_m": [
+    23.8034,
+    22.3737,
+    13.1802
+   ],
+   "bounds_min_m": [
+    -14.3235,
+    -9.6816,
+    -0.6237
+   ],
+   "bounds_max_m": [
+    9.4799,
+    12.6922,
+    12.5565
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the group at ground level",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 28257,
+   "vertices": 45924,
+   "geometry_sha256": "fa7a33c112c60455f950c3aab2023a22ae701a16414a82a254c32150fede6a24",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 1 of ORRA-1162_FarTrees_LeafyGroup (Batch_080); 28257 of 76001 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 532526580,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 1 of ORRA-1162_FarTrees_LeafyGroup in Batch_080, not a new design: import it as LOD 1 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_080",
+    "name": "ORRA-1162_FarTrees_LeafyGroup",
+    "level": 1,
+    "triangles_level0": 76001,
+    "geometry_sha256_level0": "7f536d12103fe17266f4f2946e2eb054892c73b060c1a826b92fc2d952324b9a"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1162",
+   "family_id": "F162",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1162_FarTrees_LeafyGroup_LOD2",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1162_FarTrees_LeafyGroup_LOD2.fbx",
+    "blend": "source/Batch_081.blend",
+    "preview": "previews/ORRA-1162_FarTrees_LeafyGroup_LOD2.png"
+   },
+   "dimensions_m": [
+    23.4277,
+    21.9497,
+    13.1798
+   ],
+   "bounds_min_m": [
+    -14.0018,
+    -9.282,
+    -0.6228
+   ],
+   "bounds_max_m": [
+    9.4259,
+    12.6677,
+    12.557
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the group at ground level",
+   "material_slots": [
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8703,
+   "vertices": 14607,
+   "geometry_sha256": "9b02b864c5ecd9d26b2cfdb8eeab8467433dc3939f0a4a9be7e9c06cef0860c3",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "level 2 of ORRA-1162_FarTrees_LeafyGroup (Batch_080); 8703 of 76001 triangles",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 112518222,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Level of detail 2 of ORRA-1162_FarTrees_LeafyGroup in Batch_080, not a new design: import it as LOD 2 of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.",
+   "lod_of": {
+    "batch": "Batch_080",
+    "name": "ORRA-1162_FarTrees_LeafyGroup",
+    "level": 2,
+    "triangles_level0": 76001,
+    "geometry_sha256_level0": "7f536d12103fe17266f4f2946e2eb054892c73b060c1a826b92fc2d952324b9a"
+   },
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ]
+}
