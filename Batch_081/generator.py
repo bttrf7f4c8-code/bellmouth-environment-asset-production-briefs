@@ -27,9 +27,17 @@ SOURCES = {
 #        leaves kept, triangles of the wood kept, twigs below this size go (m), bent leaves simplified to
 LEVELS = {1: dict(keep=.38, solid=.35, twigs=0., fine=None, least=80), 2: dict(keep=.12, solid=.10, twigs=.5, fine=.4, least=40)}
 SPECIAL = {(k, 2): dict(keep=.20, solid=.25, twigs=.1, fine=.7) for k in ("ReedWall_2m",)}                                            # (desc, level): other numbers for single pieces
+SPECIAL.update({(k, 2): dict(rim=True) for k in ("LeaningWillow", "FullMeadow_3m", "Wisteria_Run2m", "GreenMeadow_VioletSpikes")})          # a few long shoots make their outline
 TABLE = json.load(open(f"{HERE}/lod_table.json")) if os.path.exists(f"{HERE}/lod_table.json") else {}          # growth of the leaves that stay, measured by calibrate.py
 core.settle = lambda buf, log=None, **k: buf             # nothing is moved here: every mesh stays exactly on its source
 leaf = lambda s: core.MAT_KIND.get(s) == "foliage"
+
+
+def view(name, src):
+    """Camera of the preview. The ground lies at z = 0, as in the pictures of level 0; what hangs or reaches far below its pivot gets it under its lowest point."""
+    v = dict(az=-60, fill=.80, eye=1.7) if max(src["dimensions_m"]) > 4 else dict(az=-60, fill=.72, eye=1.3)
+    if src["bounds_min_m"][2] > -.65 and not any(k in name for k in ("Bough", "Hanging", "Wisteria_Run")): v["ground_z"] = 0.
+    return v
 
 
 def level(batch, name, n):
@@ -39,7 +47,7 @@ def level(batch, name, n):
         for q in reduce(a, leaf, seed=seed % 97, **dict(LEVELS[n], grow=TABLE.get(name, {}).get(str(n), {}).get("grow", 1.), **SPECIAL.get((name[5:], n), {}))):
             for m in np.unique(q["M"]):
                 i = np.nonzero(q["M"] == m)[0]; u, f = np.unique(q["F"][i], return_inverse=True); b.add(q["V"][u], f.reshape(-1, 3), q["U"][i], q["C"][u], a["slots"][m], q["N"][u], q["W"][u]); t += len(i)
-        size = float(max(src["dimensions_m"])); v = dict(az=-60, fill=.80, eye=1.7) if size > 4 else dict(az=-60, fill=.72, eye=1.3); lo = src["bounds_min_m"]
+        v = view(name, src); lo = src["bounds_min_m"]
         return dict(buf=b, pivot=src["pivot"], hulls=[], view=v, lod=f"level {n} of ORRA-{name} ({batch}); {t} of {len(a['M'])} triangles", notes=f"Level of detail {n} of ORRA-{name} in {batch}, not a new design: import it as LOD {n} of that mesh. Same pivot, scale, material slots and wind data. Collision is the one of level 0.")
     return make
 
