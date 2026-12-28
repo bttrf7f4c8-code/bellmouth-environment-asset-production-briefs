@@ -56,7 +56,7 @@ The library had gravel beds and angular rocks, but no loose round river stones a
 `1120_LaneSteps_IronRails_2m45`: fourteen steps up to 2.45 m between side walls, with green rails; the two lowest steps reach out on the open side.
 
 ## 6. Hills
-`1140_FarHill_RockyScrub260m` and `1140_FarHill_RockyRidge380m`: hills with rock between scrub and trees, for the engine house, river and farm pictures. The trees are the tree pictures of Batch_082 (`M_BM_TreeCards`). For distances of more than about 120 m.
+`1140_FarHill_RockyScrub260m` and `1140_FarHill_RockyRidge380m`: hills with rock between scrub and trees, for the engine house, river and farm pictures. The trees are the tree pictures of Batch_082 (`M_BM_TreeCards`). Its three textures were replaced by a second edition on 28 December 2026 (crowns with light and shade instead of smooth green paddles, see Batch_082); the meshes did not change, and the `_assembly_*` pictures of this batch still show the first edition. For distances of more than about 120 m.
 
 ## 7. The layouts
 Seven layouts of Batch_082 once more. Each folder `validation/scenes/<name>/` holds `placements.csv` (Unreal values), `layout.json` and the overlap check. Import the batches in the list first. The ground in the pictures is a stand-in (`ground.json`), not a mesh for the game. Triangles are the sum of all placed pieces in millions, without levels of detail (Batch_081 and Batch_083 have lighter plants).

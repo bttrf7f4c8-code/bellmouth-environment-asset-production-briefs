@@ -16,6 +16,8 @@ The round lumps on the far hills are gone. `bake_tree_cards.py` painted eight tr
 | `1140_FarHill_WoodedTrees300m` | takes the place of `1140_FarHill_Wooded300m` of Batch_076, same pivot |
 | `1140_FarHill_WoodedRidge420m`, `1140_FarHill_ValleySide160m` | a longer ridge; one side of a valley |
 
+**Second edition of the three textures (28 December 2026).** In the first edition every crown was evenly bright. From afar the trees therefore looked like smooth green paddles. The textures now show masses of leaves about two metres across, with bright tops, dark hollows and gaps at the rim. **Only the three `T_BM_TreeCards_*` textures changed**; the meshes, their UVs and the material stay as they were, so replacing the textures is enough. The pictures of the pieces were made anew; the `_assembly_*` pictures in this batch still show the first edition.
+
 **From 80 m on only.** From close by you see that they are flat. Material `M_BM_TreeCards`: *Masked*, two-sided, opacity mask from the alpha of `_BC`, clip value 0.33 to 0.4. Switch off dynamic shadows for the hills.
 
 ## 2. Street
