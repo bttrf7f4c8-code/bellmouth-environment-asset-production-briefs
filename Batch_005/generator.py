@@ -222,7 +222,7 @@ def arcade_bay(seed):
     for i, (y0, y1) in enumerate(zip(ys[:-1], ys[1:])): bx(b, FR, 0, L, 3.66, 3.695, -y1 + .002, -y0 - .002, TIMBER, ctx.sd("cb"), r=.004, grime=.6)
     bx(b, FR, .005, L - .005, 3.70, H - .02, -D + .012, -t + .02, PLASTER, 6, r=0, grime=.6); bx(b, FR, .002, L - .002, H - .02, H - .004, -D + .002, -.30, COPPER, 7, r=0, grime=.4, uv_off=(0, 0))
     for k in range(5): a, c = L * (k - .5) / 4, L * (k + .5) / 4; bx(b, FR, a + .003, c - .003, H - .17, H, -.50, .09, LIME, key_seed(seed, "cope", k % 4), hewn=True, r=.016, grime=.5, moss=.12); bx(b, FR, a + .003, c - .003, H - .42, H - .30, -.08, .045, LIME, key_seed(seed, "band", k % 4), hewn=True, r=.012, grime=.45)
-    hk = FR[1] @ np.array([2., 3.44, -1.6]); tube(b, [hk + (0, 0, 0), hk - (0, 0, .10)], .009, IRON, 6, 3); tube(b, [hk + (.035 * math.sin(a), 0, -.10 - .035 * (1 - math.cos(a))) for a in np.linspace(0, 4.6, 9)], .008, IRON, 6, 4)
+    hk = FR[1] @ np.array([2., 3.44, -1.6]); tube(b, [hk + (0, 0, .23), hk - (0, 0, .10)], .009, IRON, 6, 3); tube(b, [hk + (.035 * math.sin(a), 0, -.10 - .035 * (1 - math.cos(a))) for a in np.linspace(0, 4.6, 9)], .008, IRON, 6, 4)
     for x0, x1 in ((0, pw), (L - pw, L)): ctx.hbox(x0, x1, 0, t, g - .3, H)
     sx = np.linspace(pw, L - pw, 9)
     for a, c in zip(sx[:-1], sx[1:]): za, zc = (max(2.0, float(arch_z(np.array(q), o["x0"], o["x1"], 2.0, 1.15))) for q in (a, c)); ctx.hulls.append([(x, y, z) for x, zz in ((a, za), (c, zc)) for y in (0, t) for z in (zz, H)])
@@ -331,6 +331,8 @@ def shell(seed, spec="", notes="", view=None, module=None, pivot=None, connectio
     if spec == "narrow_rowhouse": close_ends(d["buf"], [((0, 0, 3.), np.array([0, 0, 1.]))], .02, lambda c: c[0] < .02 or c[0] > 3.98)
     return heavy(d)
 
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 B = Batch("Batch_005", "Modular town architecture", __file__)
 B.add(1, "RoughLimestoneWall", "Rough limestone wall panel", CAT, rough_limestone)
 B.add(2, "LimePlasterWall", "Whitewashed lime-plaster wall panel", CAT, plaster_wall)

@@ -115,7 +115,7 @@ def arcade_bay(seed, L=4., pw=.40, crown=3.15, rise=1.15, nk=4, bench=True, colu
     for i, (y0, y1) in enumerate(zip(ys[:-1], ys[1:])): bx(b, FR, 0, L, 3.66, 3.695, -y1 + .002, -y0 - .002, TIMBER, ctx.sd("cb"), r=.004, grime=.6)
     bx(b, FR, .005, L - .005, 3.70, H - .02, -D + .012, -t + .02, PLASTER, 6, r=0, grime=.6); bx(b, FR, .002, L - .002, H - .02, H - .004, -D + .002, -.30, COPPER, 7, r=0, grime=.4, uv_off=(0, 0))
     for k in range(nk + 1): a, c = L * (k - .5) / nk, L * (k + .5) / nk; bx(b, FR, a + .003, c - .003, H - .17, H, -.50, .09, LIME, key_seed(seed, "cope", k % nk), hewn=True, r=.016, grime=.5, moss=.12); bx(b, FR, a + .003, c - .003, H - .42, H - .30, -.08, .045, LIME, key_seed(seed, "band", k % nk), hewn=True, r=.012, grime=.45)
-    hk = FR[1] @ np.array([L / 2, 3.44, -1.6]); tube(b, [hk + (0, 0, 0), hk - (0, 0, .10)], .009, IRON, 6, 3); tube(b, [hk + (.035 * math.sin(a), 0, -.10 - .035 * (1 - math.cos(a))) for a in np.linspace(0, 4.6, 9)], .008, IRON, 6, 4)
+    hk = FR[1] @ np.array([L / 2, 3.44, -1.6]); tube(b, [hk + (0, 0, .23 if abs(L / 2 / (L / nj) % 1 - .5) < .3 else 0), hk - (0, 0, .10)], .009, IRON, 6, 3); tube(b, [hk + (.035 * math.sin(a), 0, -.10 - .035 * (1 - math.cos(a))) for a in np.linspace(0, 4.6, 9)], .008, IRON, 6, 4)
     for x0, x1 in ((0, pw), (L - pw, L)): ctx.hbox(x0, x1, 0, t, g - .3, H) if not column else (ctx.hbox(*((0, .2) if x0 == 0 else (L - .2, L)), .03, t - .03, g - .3, sp), ctx.hbox(x0, x1, 0, t, sp, H))
     sx = np.linspace(pw, L - pw, 9)
     for a, c in zip(sx[:-1], sx[1:]): za, zc = (max(sp, float(arch_z(np.array(q), o["x0"], o["x1"], sp, rise))) for q in (a, c)); ctx.hulls.append([(x, y, z) for x, zz in ((a, za), (c, zc)) for y in (0, t) for z in (zz, H)])

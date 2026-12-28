@@ -197,9 +197,9 @@ def jetty_strip(w, s, j): r0, r1 = rect_at(w, 0), rect_at(w, 1); return dict(S=(
 
 def stair_guard(ctx, f, z, up=False):
     """Rail along the open long side and the foot end of a stair opening. up: another flight climbs across the foot end, so no rail there."""
-    x0, x1, y0, y1 = f["hole"]; ax = f.get("dir", "+x")[1]; side = f.get("open", "+"); start = f.get("dir", "+x")[0] == "+"
-    if ax == "x": y = y1 + .06 if side == "+" else y0 - .06; xs = x0 if start else x1; railing(ctx, (x0, y, z), (x1, y, z), .95, "baluster"); up or railing(ctx, (xs, y0 + .02, z), (xs, y1, z), .95, "baluster", posts=False)
-    else: x = x1 + .06 if side == "+" else x0 - .06; ys = y0 if start else y1; railing(ctx, (x, y0, z), (x, y1, z), .95, "baluster"); up or railing(ctx, (x0 + .02, ys, z), (x1, ys, z), .95, "baluster", posts=False)
+    x0, x1, y0, y1 = f["hole"]; ax = f.get("dir", "+x")[1]; side = f.get("open", "+"); start = f.get("dir", "+x")[0] == "+"; rc = (0., .03) if side == "+" else (.05, 0.)      # the rail across the foot ends in the corner post
+    if ax == "x": y = y1 + .06 if side == "+" else y0 - .06; xs = x0 if start else x1; railing(ctx, (x0, y, z), (x1, y, z), .95, "baluster"); up or railing(ctx, (xs, y0 + .02, z), (xs, y1, z), .95, "baluster", posts=False, reach=rc)
+    else: x = x1 + .06 if side == "+" else x0 - .06; ys = y0 if start else y1; railing(ctx, (x, y0, z), (x, y1, z), .95, "baluster"); up or railing(ctx, (x0 + .02, ys, z), (x1, ys, z), .95, "baluster", posts=False, reach=rc)
 
 def blind_opening(ctx, sp, w, o, paint):
     """Loft hatch or round light mounted on the face of a gable (attic stays closed)."""
@@ -245,7 +245,7 @@ def feature(ctx, sp, info, f, gz, base, paint):
             q, l = side_frame(r, s); q = (q[0] + np.array([0, 0, .0015 * i_]), q[1]); zb = zr + .35; bx(b, q, -.018, l - .06, z0, zb, -.06, .02, COPPER, ctx.sd("tb"), r=.006); bx(b, q, -.058, l - .08, zb, zb + .09, -.08, .06, TIMBER, ctx.sd("ts"), r=.008); [bx(b, q, a, a + .11, zb + .08, z1 - .012, -.11, .0, TIMBER, ctx.sd("tp"), "v", r=.008) for a in (0,)]; bx(b, q, -.018, l - .10, z1 - .14, z1, -.10, .02, TIMBER, ctx.sd("tt"), r=.008)
             if f.get("louvers", True): n = int((z1 - zb - .24) / .11); [box(b, (l - .20, .13, .014), q[1] @ np.array([l / 2, zb + .15 + .11 * i, -.06]) + q[0], q[1] @ rot("x", math.radians(42)), pm, ctx.sd("tl"), r=0) for i in range(n)]
         roof(ctx, *r, z1, dict(style="hip", cover=f.get("cover", "copper"), pitch_deg=f.get("pitch_deg", 48), eave=.16, gutters=False)); ctx.hbox(*r, z0, z1)
-        if f.get("bell"): bell(ctx, x, y, z1 - .25, .30)
+        if f.get("bell"): bell(ctx, x, y, z1 - .25, .30, s_ / 2 - .04)          # the yoke lies between the head beams
     elif T == "partition":
         k, t = f.get("floor", 0), .12; ri = next(q for q in info["floors"] if q["wing"] == w["name"] and q["k"] == k)["inner"]; fp, Lp = (frame((f["at"] + t / 2, ri[2], 0), (1, 0, 0)), ri[3] - ri[2]) if f["axis"] == "y" else (frame((ri[0], f["at"] - t / 2, 0), (0, -1, 0)), ri[1] - ri[0]); o = dict(type="opening", x0=f["door_at"], x1=f["door_at"] + f.get("door_w", 1.05), z0=k * H, z1=k * H + 2.15); _need(f["door_at"] >= 0 and o["x1"] <= Lp, f"partition door at {f['door_at']} does not fit a {Lp:.2f} m partition")
         wall(ctx, fp, Lp, k * H, (k + 1) * H - .20, "partition", [o], t); [bx(b, fp, a, c, k * H, k * H + 2.14, -t - .02, .02, TIMBER, ctx.sd("pj"), "v", r=.005) for a, c in ((o["x0"] - .07, o["x0"] + .015), (o["x1"] - .015, o["x1"] + .07))]; bx(b, fp, o["x0"] - .09, o["x1"] + .09, k * H + 2.135, k * H + 2.22, -t - .026, .026, TIMBER, ctx.sd("pj"), r=.005); ctx.clear_box("partition", fp, o["x0"] + .02, o["x1"] - .02, k * H + .02, k * H + 2.12, -t - .1, .1)

@@ -20,6 +20,8 @@ def corner_large(seed):
     W = dict(S=([dict(type="shopfront", x0=.55, x1=3.25, z0=.55, z1=2.36)], [win(.55, 1.55, 3.85, 5.25), win(2.35, 3.35, 3.85, 5.25)]), C=([dict(type="double_door", x0=.46, x1=2.368, z0=0., z1=2.76, arch=.46)], [dict(type="door", x0=.86, x1=1.968, z0=3.02, z1=5.35, open=False, threshold=True)]), E=([dict(type="shopfront", x0=.75, x1=3.45, z0=.55, z1=2.36)], [win(.65, 1.65, 3.85, 5.25), win(2.45, 3.45, 3.85, 5.25)]))
     return chamfered_corner(seed, ((0, 0), (4., 0), (6., 2.), (6., 6.)), W, (("rubble", None), ("frame", PLASTER)), (.10, 2.728, 3.0, 1.05), P_RED, 2.80, notes="Two-storey corner on a 6 x 6 m footprint, the cut corner is 2.83 m wide, with shop windows on both streets and a balcony over the doors. Timber-framed upper floor. The double doors stand open, the balcony door is closed.")
 
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 B = Batch("Batch_019", CAT + ", narrow and wide", __file__)
 def close_view(fn):
     """Close-up picture at eye level: beside the first street door of a building, or on the face of a wall module."""

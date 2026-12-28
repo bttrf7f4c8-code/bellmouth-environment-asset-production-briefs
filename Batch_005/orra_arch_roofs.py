@@ -266,10 +266,11 @@ def stair(ctx, fr, w, n, rise, tread, kind="stone", solid=True, open_side=None, 
         for h in (.92, .50): strut(b, P(us[0], vv(us[0]) + h), P(us[-1], vv(us[-1]) + h), .055 if h > .9 else .04, .06 if h > .9 else .05, TIMBER, ctx.sd("hr"), r=.006)
         ctx.hulls.append([tuple(R @ np.array([u, v, zz]) + O) for u in (us[0], us[-1]) for v in (vv(u), vv(u) + .95) for zz in (z - .04, z + .04)])
 
-def railing(ctx, p0, p1, h=1.0, style="baluster", mat=TIMBER, posts=True, post_h=None, hull=True):
+def railing(ctx, p0, p1, h=1.0, style="baluster", mat=TIMBER, posts=True, post_h=None, hull=True, reach=(0., 0.)):
+    """reach = how far the two rails run on beyond p0 and p1, into the post of another railing."""
     b = ctx.b; p0, p1 = np.asarray(p0, float), np.asarray(p1, float); L = np.linalg.norm(p1 - p0); d = (p1 - p0) / L; f = frame(p0, np.cross(d, (0, 0, 1))); n = max(1, int(round(L / 1.6)))
     if posts: [bx(b, f, L * i / n - .045, L * i / n + .045, -.02, (post_h or h + .06), -.045, .045, mat, ctx.sd("rp"), "v", r=.008) for i in range(n + 1)]
-    bx(b, f, 0, L, h - .05, h, -.036, .036, mat, ctx.sd("rt"), r=.010); bx(b, f, 0, L, .08, .14, -.025, .025, mat, ctx.sd("rb"), r=.005)
+    e0, e1 = reach; bx(b, f, -e0, L + e1, h - .05, h, -.036, .036, mat, ctx.sd("rt"), r=.010); bx(b, f, -e0, L + e1, .08, .14, -.025, .025, mat, ctx.sd("rb"), r=.005)
     if style == "louver":
         for k in range(int((h - .22) / .085)): O, R = f; box(b, (L, .09, .014), R @ np.array([L / 2, .20 + .085 * k, 0]) + O, R @ rot("x", math.radians(48)), mat, ctx.sd("rl"), r=0)
     elif style == "cross":
