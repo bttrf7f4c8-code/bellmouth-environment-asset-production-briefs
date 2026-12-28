@@ -21,7 +21,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1081_WharfDeck_CargoBent | WARN | 31006 | 4 | 0.63 x 6.72 x 6.62 | WARN `pivot`: origin is 0.550 m outside the bounds |
 | ORRA-1082_QuayWall_DeepBattered6m | PASS | 61104 | 5 | 6.00 x 2.05 x 7.76 |  |
 | ORRA-1083_MooringPost_Dolphin | PASS | 46364 | 7 | 3.03 x 2.95 x 8.72 |  |
-| ORRA-1084_MooringRing_ChainPocket | WARN | 5054 | 2 | 1.50 x 0.77 x 1.91 | WARN `pivot`: origin is 0.500 m outside the bounds |
+| ORRA-1084_MooringRing_ChainPocket | WARN | 5054 | 2 | 1.50 x 0.57 x 1.91 | WARN `pivot`: origin is 0.500 m outside the bounds |
 | ORRA-1085_TimberBollard_TwinBitts | PASS | 4966 | 3 | 2.50 x 1.25 x 1.06 |  |
 | ORRA-1086_Gangway_CargoBridge12m | PASS | 34602 | 4 | 15.01 x 3.16 x 2.24 |  |
 | ORRA-1087_ServiceStair_GrandLanding6m | PASS | 54846 | 21 | 6.03 x 5.24 x 4.96 |  |
@@ -79,8 +79,3 @@ This covers the files only. Nothing here was tested in Unreal.
 - PASS `textures:M_BM_TimberEndGrain`: BC, N, ORM at 1024 px
 - PASS `textures:M_BM_TimberWeathered`: BC, N, ORM at 2048 px
 - PASS `reference_cube`: re-imports as [1.0, 1.0, 1.0] m; raw FBX is in centimetres (UnitScaleFactor 1): right size with or without unit conversion
-
-**Corrected on 2026-12-27, before this check:**
-
-- `ORRA-1098_BreakwaterSegment_Mole8m`: a plinth course closes the slit that could be seen under the crown wall. Size, joints and pivot are unchanged.
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step. The previews of pieces with rope still show the old picture.

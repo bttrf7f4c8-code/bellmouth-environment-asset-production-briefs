@@ -1,6 +1,6 @@
 # Validation: Batch_032
 
-40 assets re-imported in Blender 5.2.6 LTS: **32 pass, 8 pass with warnings, 0 fail**. Batch-level checks: PASS.
+40 assets re-imported in Blender 5.2.6 LTS: **33 pass, 7 pass with warnings, 0 fail**. Batch-level checks: PASS.
 
 This covers the files only. Nothing here was tested in Unreal.
 
@@ -33,7 +33,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1125_ScreeApron_8m_Path | WARN | 181006 | 2 | 8.00 x 6.85 x 4.13 | WARN `duplicate_faces`: 1 triangles duplicate another one in the same place |
 | ORRA-1126_RiverBluff_Bend45 | PASS | 100340 | 16 | 12.20 x 7.88 x 2.85 |  |
 | ORRA-1127_LongLedge_9m_Gallery | PASS | 131302 | 6 | 9.64 x 5.79 x 4.00 |  |
-| ORRA-1128_TwinCave_OneHall | WARN | 177186 | 12 | 8.00 x 7.37 x 6.49 | WARN `loose_geometry`: 2 loose vertices, 0 loose edges |
+| ORRA-1128_TwinCave_OneHall | PASS | 175856 | 12 | 8.00 x 7.37 x 6.49 |  |
 | ORRA-1129_LongShelter_NaturalPier | PASS | 177884 | 9 | 11.86 x 6.57 x 4.07 |  |
 | ORRA-1130_TerraceSlope_ZigzagPath | PASS | 99821 | 16 | 8.00 x 8.20 x 4.42 |  |
 | ORRA-1131_GrassRidge_14m | PASS | 67206 | 11 | 14.00 x 6.00 x 1.81 |  |

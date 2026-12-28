@@ -48,7 +48,7 @@ The dormant forms are meant as a minority: one in five to one in ten between liv
 | ORRA-1691_WaterDock_UprightLeaves | primary | 0.97 x 1.03 x 1.76 | one-off | 10,047 | 0 | middle of the plant at the water line; the stems go 0.22 m below it |
 | ORRA-1692_RedTrumpets_OneSided | primary | 0.52 x 0.6 x 0.88 | one-off | 4,899 | 0 | centre of the plant at ground level (z = 0) |
 | ORRA-1693_CreamBells_ArchedStems | primary | 0.79 x 0.82 x 0.78 | one-off | 6,316 | 0 | middle of the root line at ground level; the stems lean towards +X |
-| ORRA-1694_VioletCarpet_MossyRoot | primary | 1.15 x 0.97 x 0.23 | one-off | 12,493 | 0 | centre of the patch at ground level |
+| ORRA-1694_VioletCarpet_MossyRoot | primary | 1.15 x 0.97 x 0.23 | one-off | 12,523 | 0 | centre of the patch at ground level |
 | ORRA-1695_SpinyEvergreen_LeggyShrub | primary | 1.48 x 1.43 x 2.15 | one-off | 44,844 | 1 | centre of the plant at ground level (z = 0) |
 | ORRA-1696_IvyRootCurtain_2m | primary | 1.38 x 0.33 x 2.1 | one-off | 16,759 | 0 | edge it hangs from: wall or rock face is y = 0 facing -Y (Unreal: +Y), z = 0 the edge, x = 0 the middle; the longest roots end 2 m below |
 | ORRA-1697_MossRail_HangingLeaves_2m | primary | 2.01 x 0.31 x 0.35 | 2 x 0 x 0 | 19,097 | 0 | start of the rail at ground level; rail axis is y = 0, z = 0.95 |
@@ -62,7 +62,7 @@ The dormant forms are meant as a minority: one in five to one in ten between liv
 | ORRA-2185_CliffFern_CrackRow | primary | 1.04 x 0.33 x 0.27 | one-off | 15,167 | 0 | middle of the rock crack at the surface, crack along X |
 | ORRA-2186_LodgedReeds_AfterGale | primary | 3.24 x 2.15 x 2.22 | one-off | 15,008 | 0 | middle of the patch at the waterline; stems go 0.3 m below it, +X = downwind |
 | ORRA-2187_CandleSucculent_NineColumns | primary | 0.6 x 0.54 x 0.51 | one-off | 35,024 | 0 | centre of the plant at ground level (z = 0) |
-| ORRA-2188_CrescentMat_LeeFlowers | primary | 1.01 x 1.23 x 0.09 | one-off | 29,696 | 0 | middle of the mat at ground level; bare side to the wind (-X), flowers to the lee (+X) |
+| ORRA-2188_CrescentMat_LeeFlowers | primary | 1.01 x 1.23 x 0.09 | one-off | 30,524 | 0 | middle of the mat at ground level; bare side to the wind (-X), flowers to the lee (+X) |
 | ORRA-2189_CrackedMoss_27Plates | primary | 1.15 x 0.94 x 0.08 | one-off | 15,036 | 0 | centre of the patch at ground level; the plates go 1 cm below it |
 | ORRA-2190_BirdStone_OchreCrust | primary | 0.85 x 0.65 x 0.73 | one-off | 18,166 | 1 | centre of the stone at ground level; the shell goes about 0.13 m below it |
 | ORRA-2191_BowedDock_TornLeaves | primary | 0.68 x 0.53 x 0.81 | one-off | 4,675 | 0 | root at ground level, +X = downwind |
@@ -161,14 +161,16 @@ The dormant forms are meant as a minority: one in five to one in ten between liv
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BarkPale | 1.0 | 1024 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_Moss | 1.0 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BarkPale | 1.0 | 1024 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_Moss | 1.0 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
 
 ## What was checked
 
@@ -223,3 +225,9 @@ walls, rails and paving are stand-ins, and some of the plants between them are f
 * **`1698` fits a flat gutter floor about 0.46 m wide.** In a round channel its sides stand free.
 * **`1682` does not react to water.** Its floating leaves are fixed at 3 to 6 mm above z = 0; on waves they will dip under.
 * **The barks have no height map.** Close-ups rely on the normal map.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1694_VioletCarpet_MossyRoot` and `2188_CrescentMat_LeeFlowers`: the open root ends are closed. Origin, size, connection points, collision and material names are unchanged.

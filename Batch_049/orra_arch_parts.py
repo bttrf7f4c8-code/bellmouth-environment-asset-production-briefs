@@ -273,7 +273,7 @@ def surround(ctx, fr, o, kind, sill=True, w=.0, proud=.022):
         for k in range(n):
             ro = Rr + rw * (1.18 if k == n // 2 and st else 1); q = np.array([(c + q_ * math.sin(t), cz + q_ * math.cos(t)) for q_, t in ((Rr - .012, e[k]), (Rr - .012, e[k + 1]), (ro, e[k + 1]), (ro, e[k]))]); p = inset_poly(q[::-1] if poly_area(q) < 0 else q, .004)
             if st: wedge(b, p, ff, proud + r.uniform(-.004, .006), .16, LIME, ctx.sd("v"), r=.012, amp=.003, chips=.008, grime=.5)
-            else: prism(b, p, (ff[0] + ff[1][:, 2] * (.006 + r.uniform(-.002, .003)), ff[1]), .12, BRICKFACE, ctx.sd("v"), back=False, grime=.4)
+            else: prism(b, p, (ff[0] + ff[1][:, 2] * (.006 + r.uniform(-.002, .003)), ff[1]), .12, BRICKFACE, ctx.sd("v"), back=bool(o.get("seen_from_behind")), grime=.4)          # the ring stands 12 mm inside the opening
     elif not rise:
         if kind == "stone": bx(b, fr, x0 - .24, x1 + .24, z1 - .012, z1 + lh, w - .16, w + proud + .008, LIME, ctx.sd("lin"), hewn=True, step=.35, r=.014, grime=.45)
         elif kind == "timber": bx(b, fr, x0 - .22, x1 + .22, z1 - .010, z1 + .17, w - .17, w + .018, TIMBER, ctx.sd("lin"), r=.010, jit=.004, grime=.6)

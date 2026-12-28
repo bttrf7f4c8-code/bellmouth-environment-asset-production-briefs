@@ -11,7 +11,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0021_ClayGableRoof_AtticWall4x8 | PASS | 2232 | 4 | 4.01 x 8.09 x 0.76 |  |
 | ORRA-0022_SeamMetalRoof_LeanTo4m | PASS | 8674 | 1 | 4.00 x 3.37 x 1.17 |  |
 | ORRA-0022_SeamMetalRoof_EndInfill | WARN | 2128 | 1 | 0.07 x 2.80 x 0.70 | WARN `pivot`: origin is 0.190 m outside the bounds |
-| ORRA-0023_ShallowHipRoof_End | PASS | 15965 | 6 | 4.69 x 9.22 x 2.05 |  |
+| ORRA-0023_ShallowHipRoof_End | PASS | 16005 | 6 | 4.69 x 9.22 x 2.05 |  |
 | ORRA-0023_ShallowHipRoof_Mid4m | PASS | 12120 | 4 | 4.02 x 9.15 x 2.04 |  |
 | ORRA-0024_SawtoothRoof_Bay4m | PASS | 13920 | 5 | 4.09 x 8.22 x 2.64 |  |
 | ORRA-0024_SawtoothRoof_VentSash | PASS | 384 | 1 | 0.29 x 0.71 x 0.80 |  |
@@ -39,7 +39,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0034_RoofCowl_Hood | PASS | 1158 | 2 | 0.86 x 0.39 x 0.66 |  |
 | ORRA-0035_TimberBalcony_3m | PASS | 14043 | 8 | 3.00 x 1.48 x 2.37 |  |
 | ORRA-0036_StoneCorbelBalcony | PASS | 5072 | 8 | 2.53 x 1.03 x 1.86 |  |
-| ORRA-0037_TimberGallery_Bay4m | WARN | 21725 | 5 | 4.01 x 2.36 x 3.71 | WARN `seam_x`: all 648 open seam vertices lie within 1 mm of the opposite edge; 3 of 19 capped seam vertices are more than 1 mm from the opposite edge (worst 65.7 mm): ends are closed, so a visible step, not a hole |
+| ORRA-0037_TimberGallery_Bay4m | WARN | 21725 | 5 | 4.01 x 2.36 x 3.71 | WARN `seam_x`: all 142 open seam vertices lie within 1 mm of the opposite edge; 3 of 597 capped seam vertices are more than 1 mm from the opposite edge (worst 65.7 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0037_TimberGallery_End | PASS | 3778 | 4 | 0.82 x 2.37 x 3.71 |  |
 | ORRA-0038_GalleryScreen_Louvered | WARN | 4328 | 1 | 1.89 x 0.06 x 1.82 | WARN `pivot`: origin is 0.035 m outside the bounds |
 | ORRA-0039_TimberStair_QuarterTurn | PASS | 22349 | 17 | 4.99 x 3.59 x 4.37 |  |

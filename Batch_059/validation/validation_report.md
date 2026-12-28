@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1821_BenchInUse_PlaningStop | PASS | 36812 | 5 | 2.30 x 1.54 x 1.04 |  |
@@ -42,7 +36,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2328_KickWheel_MudSplashed | PASS | 24980 | 9 | 1.43 x 1.19 x 0.94 |  |
 | ORRA-2329_ClayCakedRack_BoardSlipped | PASS | 44744 | 2 | 1.84 x 1.14 x 1.88 |  |
 | ORRA-2330_NeedleTable_WaxAndCuts | WARN | 34962 | 4 | 2.50 x 1.59 x 0.89 | WARN `texel_density`: M_BM_OvenBrick_Sooted: 0.5x the density its 0.5 m tile implies; M_BM_DyedClothAtlas: 3.22x the density its 1.0 m tile implies<br>WARN `degenerate_triangles`: 52 of 34962 triangles have (near) zero area |
-| ORRA-2331_MuddyRoll_FourLashings | WARN | 29080 | 2 | 3.24 x 0.54 x 0.57 | WARN `texel_density`: M_BM_RopeFibre: 2.61x the density its 0.125 m tile implies |
+| ORRA-2331_MuddyRoll_FourLashings | WARN | 29304 | 2 | 3.24 x 0.54 x 0.57 | WARN `texel_density`: M_BM_RopeFibre: 2.61x the density its 0.125 m tile implies |
 | ORRA-2332_TornPanel_SaltLines | WARN | 59232 | 0 | 2.44 x 0.13 x 2.51 | WARN `uv_area`: 648 of 59232 triangles (1.09%) have no UV area<br>WARN `texel_density`: M_BM_RopeFibre: 3.35x the density its 0.125 m tile implies |
 | ORRA-2333_BurstForm_StrawOut | PASS | 17716 | 3 | 0.73 x 0.67 x 1.70 |  |
 | ORRA-2334_StoneLoom_WarpWeights | WARN | 28592 | 4 | 1.94 x 0.61 x 1.99 | WARN `texel_density`: M_BM_DyedClothAtlas: 2.15x the density its 1.0 m tile implies |
@@ -62,7 +56,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2828_TreadleWheel_NewFlywheel | PASS | 26514 | 8 | 1.14 x 1.54 x 0.95 |  |
 | ORRA-2829_PegLadderRack_NewPegs | PASS | 44322 | 4 | 1.85 x 0.59 x 1.92 |  |
 | ORRA-2830_TrestleTable_HingedLeaf | WARN | 53532 | 5 | 2.55 x 0.92 x 0.88 | WARN `texel_density`: M_BM_DyedClothAtlas: 2.56x the density its 1.0 m tile implies |
-| ORRA-2831_MendedBundle_SpareStrips | WARN | 29496 | 4 | 2.28 x 0.60 x 0.63 | WARN `texel_density`: M_BM_RopeFibre: 2.65x the density its 0.125 m tile implies |
+| ORRA-2831_MendedBundle_SpareStrips | WARN | 29720 | 4 | 2.28 x 0.60 x 0.63 | WARN `texel_density`: M_BM_RopeFibre: 2.65x the density its 0.125 m tile implies |
 | ORRA-2832_PatchworkPanel_Reefed | WARN | 64886 | 2 | 2.62 x 0.18 x 2.24 | WARN `texel_density`: M_BM_RopeFibre: 3.39x the density its 0.125 m tile implies |
 | ORRA-2833_RecoveredForm_CrateFoot | WARN | 61916 | 3 | 0.48 x 0.48 x 1.70 | WARN `texel_density`: M_BM_RopeFibre: 3.7x the density its 0.125 m tile implies |
 | ORRA-2834_RollerLoom_NewLowerBeam | WARN | 41900 | 4 | 1.82 x 1.27 x 1.86 | WARN `texel_density`: M_BM_RopeFibre: 3.86x the density its 0.125 m tile implies; M_BM_DyedClothAtlas: 2.56x the density its 1.0 m tile implies |

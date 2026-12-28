@@ -30,13 +30,17 @@ def clad(b, f, u0, u1, v0, v1, seed, mat=BLEACH, ex=.18, w=.0, holes=(), lo=.10,
                 V2, F2, U2 = [], [], []
                 for i_ in list(range(len(ar) - 1)) + [len(ar) - 1, m_ - 1]: j_ = (i_ + 1) % m_; n0 = len(V2); V2 += [Vb[i_], Vb[j_], Vt[j_], Vt[i_]]; F2.append((n0, n0 + 1, n0 + 2, n0 + 3)); d_ = np.abs(uv[j_] - uv[i_]); o_ = (.01, 0) if d_[0] < d_[1] else (0, .01); U2.append(np.array([uv[i_], uv[j_], uv[j_] + o_, uv[i_] + o_]))
                 b.add(np.array(V2), np.array(F2), np.array(U2), [0, 0, .8, .35], m); x += l_
+def lining(b, f, p, q, a, c, w=-.0120, mat=TIMBER, t=.0008):
+    """Thin sheet between the boards and the shingles: the shingles have no back, and the joints of the boards are open. It has two sides and a real thickness t."""
+    O, R = f; g = np.array([(p, a), (p, c), (q, c), (q, a)], float); e = np.array([(1, 1), (1, -1), (-1, -1), (-1, 1)]) * .0015; V = np.vstack([np.c_[g, np.full(4, w)], np.c_[g + e, np.full(4, w + t)]]); F = np.array([(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)])
+    U = np.vstack([g, g + e]); uv = U[F]; uv[2::2] += (V[F[2::2], 2] - w)[..., None] * [1., 0.]; uv[3::2] += (V[F[3::2], 2] - w)[..., None] * [0., 1.]; b.add(V @ R.T + O, F, uv / TILE_M[mat], [0, 0, 1., .5], mat)
 def under_boards(b, f, u0, u1, v0, v1, seed, holes=(), w0=-.036, w1=-.0125, mat=TIMBER):
     vs = sorted({v0, v1, *[q for h in holes for q in h[2:]]})
     for a, c in zip(vs[:-1], vs[1:]):
         us = [(u0, u1)]
         for h in holes:
             if h[2] < (a + c) / 2 < h[3]: us = [q for p in us for q in ((p[0], h[0]), (h[1], p[1])) if q[1] - q[0] > .01]
-        for p, q in us: boards(b, f, p, q, a, c, w0, w1, "u", key_seed(seed, a, p), .16, .22, cheap=True, mat=mat, gap=.0012)
+        for p, q in us: boards(b, f, p, q, a, c, w0, w1, "u", key_seed(seed, a, p), .16, .22, cheap=True, mat=mat, gap=.0012); lining(b, f, p, q, a, c, w1 + .0005, mat)
 def domes(b, f, u0, u1, v0, v1, seed, d=.135, mats=((LIME, .6), (BASALT, .4)), holes=(), h=.6, moss=.1, wet=0., ph=0):
     """Round sea cobbles bedded in mortar: one half ellipsoid per stone, laid in rows with half steps."""
     r = np.random.default_rng(seed); O, R = f; nv = max(1, int(round((v1 - v0) / (d * .88)))); ev = (v1 - v0) / nv; seg, rg = 11, 4
@@ -189,9 +193,10 @@ def flood_boards(seed):
 # ---------------------------------------------------------------- 2229 gable with a louvred eye
 def eye_gable(seed):
     ctx = Ctx(seed); b = ctx.b; s = lambda *k: key_seed(seed, *k); cx, cz, R = 2., .66, .36; top = lambda x: .75 * x; w = -.012
+    eye = lambda z: cx - max(.0006, math.sqrt(max((R + .02) ** 2 - (z - cz) ** 2, 0)))
     for k, (z0, z1) in enumerate(zip(np.linspace(0, 1.42, 8)[:-1], np.linspace(0, 1.42, 8)[1:])):                                            # boarding under the shingles, cut round the eye
-        x0 = z1 / .75 + .012; m = [q for q in (z0, z1) if abs(q - cz) < R]; h = 0. if (z1 < cz - R or z0 > cz + R) else math.sqrt(max(R * R - min((z0 - cz) ** 2, (z1 - cz) ** 2) * ((z0 - cz) * (z1 - cz) > 0), 0)); x1 = cx - h - (.0006 if h == 0 else .0)
-        x1 - x0 > .05 and prism(b, ccw([(z0 / .75 + .012, z0 + .001), (x1, z0 + .001), (x1, z1 - .001), (x0, z1 - .001)]), mv(FR, w=-.0125), .022, TIMBER, s("ub", k), grime=.8)
+        x0 = z1 / .75 + .012; zr = np.linspace(z0 + .001, z1 - .001, 9); xr = [eye(z) for z in zr]; x1 = min(xr); xr, zr = (xr, zr) if x1 < cx - .001 else (xr[::8], zr[::8])
+        x1 - x0 > .05 and prism(b, ccw([(z0 / .75 + .012, z0 + .001), *zip(xr, zr), (x0, z1 - .001)]), mv(FR, w=-.0125), .022, TIMBER, s("ub", k), grime=.8); eye(z1) - x0 > .05 and lining(b, FR, x0, eye(z1) + .01, z1 - .008, z1 + .008)
     n = 11; e = 1.50 / n
     for j in range(n):                                       # fish-scale shingles course by course
         z0 = -.055 + j * e; zm = z0 + e * .5; dz = abs(zm - cz); x1 = cx if dz > R + .045 else cx - math.sqrt((R + .045) ** 2 - dz ** 2); x0 = max(.0, (z0 + .055 + e * .9) / .75 - .02)

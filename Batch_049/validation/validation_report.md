@@ -10,7 +10,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1561_SailArcade_Glass | WARN | 436 | 0 | 2.63 x 0.01 x 1.45 | WARN `pivot`: origin is 0.887 m outside the bounds |
 | ORRA-1561_SailArcade_DoorLeaf | PASS | 2228 | 1 | 0.90 x 0.17 x 1.98 |  |
 | ORRA-1561_SailArcade_CeilingRolls | WARN | 2364 | 1 | 2.44 x 0.55 x 0.37 | WARN `texel_density`: M_BM_RopeFibre: 2.56x the density its 0.125 m tile implies |
-| ORRA-1561_ArcadeStone_4m | WARN | 8976 | 6 | 4.01 x 2.46 x 3.30 | WARN `seam_x`: all 494 open seam vertices lie within 1 mm of the opposite edge; 6 of 19 capped seam vertices are more than 1 mm from the opposite edge (worst 41.0 mm): ends are closed, so a visible step, not a hole |
+| ORRA-1561_ArcadeStone_4m | WARN | 8976 | 6 | 4.01 x 2.46 x 3.30 | WARN `seam_x`: all 326 open seam vertices lie within 1 mm of the opposite edge; 6 of 401 capped seam vertices are more than 1 mm from the opposite edge (worst 41.0 mm): ends are closed, so a visible step, not a hole |
 | ORRA-1562_PantryArcade_Front | WARN | 24262 | 9 | 4.00 x 0.62 x 3.30 | WARN `texel_density`: M_BM_RopeFibre: 3.44x the density its 0.125 m tile implies; M_BM_FoodSkins: 2.26x the density its 1.0 m tile implies; M_BM_FishSkins: 4.14x the density its 1.0 m tile implies |
 | ORRA-1562_PantryArcade_Wicket | WARN | 1254 | 1 | 0.80 x 0.09 x 0.88 | WARN `pivot`: origin is 0.060 m outside the bounds |
 | ORRA-1562_PantryArcade_NightBoard | PASS | 604 | 1 | 0.45 x 0.07 x 1.23 |  |
@@ -23,12 +23,12 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1564_HerbArcade_Front | PASS | 17960 | 8 | 4.00 x 0.63 x 3.30 |  |
 | ORRA-1564_HerbArcade_Glass | WARN | 460 | 0 | 3.06 x 0.01 x 1.80 | WARN `pivot`: origin is 0.650 m outside the bounds |
 | ORRA-1564_HerbArcade_DoorLeaf | PASS | 2560 | 1 | 0.90 x 0.17 x 2.04 |  |
-| ORRA-1564_ArcadeBrick_4m | WARN | 7722 | 9 | 4.01 x 2.45 x 3.30 | WARN `seam_x`: all 494 open seam vertices lie within 1 mm of the opposite edge; 3 of 3 capped seam vertices are more than 1 mm from the opposite edge (worst 38.0 mm): ends are closed, so a visible step, not a hole |
+| ORRA-1564_ArcadeBrick_4m | WARN | 7722 | 9 | 4.01 x 2.45 x 3.30 | WARN `seam_x`: all 307 open seam vertices lie within 1 mm of the opposite edge; 3 of 398 capped seam vertices are more than 1 mm from the opposite edge (worst 38.0 mm): ends are closed, so a visible step, not a hole |
 | ORRA-1565_TailorArcade_Front | PASS | 12830 | 10 | 4.00 x 1.13 x 3.30 |  |
 | ORRA-1565_TailorArcade_Glass | WARN | 264 | 0 | 3.16 x 0.86 x 1.92 | WARN `pivot`: origin is 0.450 m outside the bounds |
 | ORRA-1565_TailorArcade_DoorLeaf | PASS | 1836 | 1 | 0.88 x 0.17 x 2.06 |  |
 | ORRA-1565_ArcadeIron_4m | PASS | 14522 | 4 | 4.00 x 2.45 x 3.30 |  |
-| ORRA-1566_FishArcade_Front | WARN | 14522 | 12 | 4.00 x 1.14 x 3.30 | WARN `texel_density`: M_BM_FishSkins: 2.83x the density its 1.0 m tile implies |
+| ORRA-1566_FishArcade_Front | WARN | 14560 | 12 | 4.00 x 1.14 x 3.30 | WARN `texel_density`: M_BM_FishSkins: 2.83x the density its 1.0 m tile implies |
 | ORRA-1566_FishArcade_Catch | WARN | 19056 | 1 | 1.85 x 0.97 x 0.57 | WARN `pivot`: origin is 1.750 m outside the bounds<br>WARN `texel_density`: M_BM_FishSkins: 4.98x the density its 1.0 m tile implies |
 | ORRA-1567_TeaArcade_Front | PASS | 11344 | 10 | 4.00 x 0.90 x 3.30 |  |
 | ORRA-1567_TeaArcade_Glass | WARN | 96 | 0 | 3.00 x 0.02 x 0.59 | WARN `pivot`: origin is 1.817 m outside the bounds |

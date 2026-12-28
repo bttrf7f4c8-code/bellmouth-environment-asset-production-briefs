@@ -20,3 +20,9 @@ walls and paving are stand-ins, the grass and ferns between the trees are from B
 * **`2670`** can be entered; `2662` and `2669` have openings that only look deep.
 * **Fruit** on `1666`, `1675`, `2166`, `2175` and `2666` is the neutral red and yellow fruit of Batch_007. If Orra has a named fruit, only the atlas cell changes.
 * **Animals named in the notes** (goats at `2663`, birds, fish) are suggestions, no story facts.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2177_RootWeir`: the open root ends above the bank are closed. Origin, size, connection points, collision and material names are unchanged.

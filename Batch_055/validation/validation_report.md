@@ -12,10 +12,10 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1722_FoundationTile_HillVault_4m | PASS | 45264 | 9 | 4.05 x 4.05 x 2.51 |  |
 | ORRA-1723_FoundationRamp_Trestle_4m | PASS | 13986 | 7 | 1.98 x 4.07 x 2.35 |  |
 | ORRA-1724_HalfWall_SlopeBase_2m | PASS | 12763 | 2 | 2.00 x 0.35 x 2.46 |  |
-| ORRA-1725_FullWall_HillSide_2m | WARN | 17124 | 2 | 2.01 x 0.37 x 3.62 | WARN `seam_x`: 2 of 570 open seam vertices are more than 1 mm from the opposite edge (worst 3.4 mm) |
+| ORRA-1725_FullWall_HillSide_2m | WARN | 17124 | 2 | 2.01 x 0.37 x 3.62 | WARN `seam_x`: 2 of 296 open seam vertices are more than 1 mm from the opposite edge (worst 3.4 mm); all 482 capped seam vertices lie within 1 mm of the opposite edge |
 | ORRA-1726_StoneWall_Battered_2m | PASS | 22552 | 2 | 2.01 x 0.83 x 4.80 |  |
 | ORRA-1726_StoneWall_BatteredPier | PASS | 3588 | 2 | 0.91 x 0.91 x 4.80 |  |
-| ORRA-1727_WindowWall_HighBand_2m | PASS | 15722 | 2 | 2.01 x 0.50 x 3.62 |  |
+| ORRA-1727_WindowWall_HighBand_2m | PASS | 15718 | 2 | 2.01 x 0.50 x 3.62 |  |
 | ORRA-1728_DoorwayWall_HillSteps_2m | PASS | 12794 | 7 | 2.00 x 1.78 x 4.00 |  |
 | ORRA-1728_DoorwayWall_HillLeaf | PASS | 3148 | 1 | 1.10 x 0.12 x 2.21 |  |
 | ORRA-1729_GablePanel_RaisedHeel_2m | PASS | 2334 | 1 | 2.00 x 0.17 x 3.00 |  |
@@ -39,15 +39,15 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2223_FoundationRamp_BoatSkids_2m | PASS | 22344 | 3 | 2.08 x 2.01 x 0.70 |  |
 | ORRA-2223_FoundationRamp_SkidRoller | WARN | 576 | 1 | 1.60 x 0.10 x 0.10 | WARN `pivot`: origin is 0.030 m outside the bounds |
 | ORRA-2224_HalfWall_BoatPlank_2m | PASS | 5922 | 2 | 2.00 x 0.24 x 1.50 |  |
-| ORRA-2225_FullWall_SilverShingle_2m | PASS | 5470 | 1 | 2.00 x 0.21 x 3.00 |  |
+| ORRA-2225_FullWall_SilverShingle_2m | PASS | 5482 | 1 | 2.00 x 0.21 x 3.00 |  |
 | ORRA-2226_StoneWall_SeaCobble_2m | PASS | 45600 | 1 | 2.00 x 0.30 x 3.00 |  |
 | ORRA-2226_StoneWall_SeaCobblePier | PASS | 6876 | 1 | 0.35 x 0.35 x 2.99 |  |
 | ORRA-2227_WindowWall_StormShutter_2m | PASS | 9108 | 4 | 2.00 x 0.27 x 3.00 |  |
 | ORRA-2227_WindowWall_StormFlap | PASS | 2526 | 1 | 1.15 x 0.09 x 1.38 |  |
-| ORRA-2228_DoorwayWall_FloodBoard_2m | PASS | 5452 | 4 | 2.00 x 0.57 x 3.31 |  |
+| ORRA-2228_DoorwayWall_FloodBoard_2m | PASS | 5488 | 4 | 2.00 x 0.57 x 3.31 |  |
 | ORRA-2228_DoorwayWall_FloodBoards | WARN | 1288 | 1 | 1.18 x 0.09 x 0.87 | WARN `pivot`: origin is 0.016 m outside the bounds |
-| ORRA-2229_GablePanel_LouvreEye_2m | PASS | 3442 | 1 | 2.12 x 0.19 x 1.63 |  |
-| ORRA-2230_AngledCorner_WindFacets | PASS | 10088 | 8 | 2.16 x 2.16 x 3.00 |  |
+| ORRA-2229_GablePanel_LouvreEye_2m | PASS | 3666 | 1 | 2.12 x 0.19 x 1.63 |  |
+| ORRA-2230_AngledCorner_WindFacets | PASS | 10136 | 8 | 2.16 x 2.16 x 3.00 |  |
 | ORRA-2230_AngledCorner_WindFloor | PASS | 1254 | 1 | 2.00 x 2.00 x 0.19 |  |
 | ORRA-2231_EaveExtension_StoneWeights_2m | PASS | 8190 | 6 | 2.10 x 0.99 x 1.11 |  |
 | ORRA-2232_RidgeJoint_RopeNet_2m | PASS | 7574 | 1 | 2.00 x 1.14 x 0.54 |  |
@@ -58,7 +58,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2237_SettlementGate_ShipRibs_4m | PASS | 8292 | 19 | 4.30 x 1.38 x 4.61 |  |
 | ORRA-2238_WorkspaceBay_SailRoof_4m | WARN | 37968 | 10 | 4.45 x 4.03 x 3.81 | WARN `texel_density`: M_BM_RopeFibre: 2.05x the density its 0.125 m tile implies |
 | ORRA-2239_LeanToStore_HalfBoat_2m | WARN | 14402 | 5 | 1.60 x 0.80 x 2.76 | WARN `pivot`: origin is 0.200 m outside the bounds |
-| ORRA-2240_LookoutDeck_MastTop | PASS | 19242 | 12 | 3.47 x 3.29 x 6.05 |  |
+| ORRA-2240_LookoutDeck_MastTop | PASS | 19396 | 12 | 3.47 x 3.29 x 6.05 |  |
 | ORRA-2721_FloorPanel_Patched_2m | PASS | 10414 | 1 | 2.00 x 2.00 x 0.20 |  |
 | ORRA-2722_FoundationTile_Underpinned_4m | PASS | 27194 | 1 | 4.01 x 4.04 x 1.01 |  |
 | ORRA-2723_FoundationRamp_IronTracks_2m | WARN | 9944 | 3 | 1.97 x 2.01 x 0.73 | WARN `pivot`: origin is 0.013 m outside the bounds |
@@ -70,7 +70,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2728_DoorwayWall_PatchedLeaf | PASS | 3148 | 1 | 1.10 x 0.10 x 2.21 |  |
 | ORRA-2729_GablePanel_StrappedRafter_2m | WARN | 2439 | 1 | 2.03 x 0.26 x 1.57 | WARN `pivot`: origin is 0.040 m outside the bounds |
 | ORRA-2730_AngledCorner_GuardStone | PASS | 18700 | 2 | 2.23 x 2.23 x 3.36 |  |
-| ORRA-2731_EaveExtension_SplicedTails_2m | PASS | 5332 | 2 | 2.10 x 1.18 x 1.11 |  |
+| ORRA-2731_EaveExtension_SplicedTails_2m | PASS | 5374 | 2 | 2.10 x 1.18 x 1.11 |  |
 | ORRA-2732_RidgeJoint_CopperWrap_2m | PASS | 7478 | 1 | 2.00 x 0.70 x 0.55 |  |
 | ORRA-2733_StairModule_NewNosings | PASS | 3407 | 1 | 1.03 x 2.03 x 1.80 |  |
 | ORRA-2734_BalconyModule_IronBrackets_2m | PASS | 8748 | 4 | 2.00 x 1.67 x 2.15 |  |

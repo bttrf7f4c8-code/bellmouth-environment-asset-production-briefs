@@ -25,3 +25,9 @@ by their connection points; water, paving and the ground behind are stand-ins an
 * **1098:** stones stick out over the end of each piece by up to 0.9 m. The last piece of a run needs a head of rocks.
 * **1097 and thin lattice bars** may shimmer in the distance. Check them with temporal anti-aliasing and set a far proxy if needed.
 * No water, boats, fish or light sources are included.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1084_MooringRing_ChainPocket`: doubled faces in the pocket removed and its back closed. The back of the block now ends 20 cm nearer to the quay face (total depth 0.57 m instead of 0.77 m); this part lies inside the quay wall. Origin, front, connection points, collision and material names are unchanged.

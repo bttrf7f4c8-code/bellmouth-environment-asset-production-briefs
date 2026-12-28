@@ -26,3 +26,9 @@
 * Goods are always the same: jars, bread, fish, cloth. Leave out or mix the companion meshes on long streets. The ware in 2068 and the goods in the windows of 1564, 2064, 2065 and 2564 belong to the front and cannot be removed.
 * Cloths are stiff. There is no wind.
 * Two numbers (52, 9) have a blank version; for 48 there is a blank pair of tiles.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1566_FishArcade_Front`: the brick arch is closed at the back; seen from inside the passage it was open. Origin, size, connection points, collision and material names are unchanged.

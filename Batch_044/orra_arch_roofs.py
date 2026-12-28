@@ -11,13 +11,18 @@ def _tpl_slate(w=1., ln=.42, th=.011, lift=.013):
     V = np.array([(-w / 2, 0, lift + th), (w / 2, 0, lift + th), (w / 2, ln, th * .6), (-w / 2, ln, th * .6), (-w / 2, 0, lift), (w / 2, 0, lift), (w / 2, ln, 0), (-w / 2, ln, 0)]); F = np.array([(0, 1, 2, 3), (4, 5, 1, 0), (5, 6, 2, 1), (7, 4, 0, 3)])
     return V, F, np.c_[V[:, 0] + np.sign(V[:, 0]) * np.repeat([0, .012], 4), V[:, 1] + V[:, 2]], np.array([.15, .15, .6, .6, .9, .9, .9, .9])
 
-def stamp(b, tpl, fr, A, Cc, mat, seed, sx=None, jit=(.006, .010, .003), wet=0., moss=0., ang=.018, uvrot=False, sy=None):
+def stamp(b, tpl, fr, A, Cc, mat, seed, sx=None, jit=(.006, .010, .003), wet=0., moss=0., ang=.018, uvrot=False, sy=None, bed=()):
     """Vectorised instancing of one small template on a roof plane; every copy gets its own offset, tilt, UV shift and tint."""
     V, F, U, cav = tpl; n = len(A); r = np.random.default_rng(seed); m = len(V); P = np.repeat(V[None], n, 0)
     if sx is not None: P[:, :, 0] *= np.asarray(sx)[:, None]
     if sy is not None: P[:, :, 1] *= np.asarray(sy)[:, None]
     a = r.normal(0, ang, n); c, s = np.cos(a)[:, None], np.sin(a)[:, None]; P = np.stack([P[..., 0] * c - P[..., 1] * s, P[..., 0] * s + P[..., 1] * c, P[..., 2] + np.abs(r.normal(0, jit[2], n))[:, None]], -1)
     P += np.stack([A + r.normal(0, jit[0], n) * .5, Cc + r.normal(0, jit[1], n) * .6, 0 * A], 1)[:, None]; O, R = fr; W = P.reshape(-1, 3) @ R.T + O
+    for pick, e0, e1, sg in bed:                                       # mortar under the open side of the outermost pantiles, from the tile edge down to the deck; sg = side it looks to
+        if isinstance(sg, tuple):                                      # the same at the head of the slates; sg = direction in the roof plane
+            e = P[pick]; d = np.array([*sg, 0.]); a_, c_ = e[:, e0], e[:, e1]; lo_ = lambda p, k: p * (1, 1, 0) - (0, 0, .002) - d * k; q = np.concatenate([np.stack([a_, c_, lo_(c_, 0), lo_(a_, 0)], 1), np.stack([lo_(a_, 0), lo_(c_, 0), lo_(c_, .03), lo_(a_, .03)], 1)])
+            w = np.cross(q[0, 1] - q[0, 0], q[0, 2] - q[0, 0]); q = q if w @ d > 0 else q[:, ::-1]; f = np.arange(4 * len(q)).reshape(-1, 4); b.late = getattr(b, "late", []) + [(q.reshape(-1, 3) @ R.T + O, f, (np.stack([q[..., 0] * abs(d[1]) + q[..., 1] * abs(d[0]), q[..., 2] + q[..., 0] * abs(d[0]) + q[..., 1] * abs(d[1])], -1).reshape(-1, 2) / TILE_M[GRIT])[f], [0, .1, .6, .5], GRIT)]; continue
+        e = P[pick]; q = np.stack([e[:, e0], e[:, e1], e[:, e1] * (1, 1, 0) - (0, 0, .002), e[:, e0] * (1, 1, 0) - (0, 0, .002)], 1); lo_ = q[:, 2:] - (np.array([sg, 0, 0]) * .03); q = np.concatenate([q, np.stack([q[:, 3], q[:, 2], lo_[:, 0], lo_[:, 1]], 1)]); q = q[:, ::-1] if sg > 0 else q; f = np.arange(4 * len(q)).reshape(-1, 4); b.late = getattr(b, "late", []) + [(q.reshape(-1, 3) @ R.T + O, f, (np.stack([q[..., 1], q[..., 2] + q[..., 0]], -1).reshape(-1, 2) / TILE_M[GRIT])[f], [0, .1, .6, .5], GRIT)]          # laid at the end of build(), so that the material slots keep their order
     G = (F[None] + (np.arange(n) * m)[:, None, None]).reshape(-1, 4); uo = r.random((n, 2)); UU = np.repeat(U[None], n, 0)
     if sx is not None: UU[:, :, 0] = V[:, 0] * np.asarray(sx)[:, None] + (U[:, 0] - V[:, 0])
     if sy is not None: UU[:, :, 1] *= np.asarray(sy)[:, None]
@@ -41,7 +46,7 @@ def copper_tray(b, p, fr, a0, a1, c0, c1, seed, th=.012):
             k = np.arange(1, len(q) - 1); f = np.stack([0 * k, k, k + 1], 1); u = np.stack([-q[:, 1], q[:, 0]], 1) / T + o; b.add(np.c_[q, np.full(len(q), th)] @ R.T + O, f, u[f], col_(q), COPPER)
     n = len(p); i = np.arange(n); j = (i + 1) % n; s = np.r_[0, np.cumsum(np.linalg.norm(np.roll(p, -1, 0) - p, axis=1))]; V = np.stack([np.c_[p, np.full(n, th)][i], np.c_[p, np.zeros(n)][i], np.c_[p, np.zeros(n)][j], np.c_[p, np.full(n, th)][j]], 1).reshape(-1, 3); U = np.stack([np.c_[0 * i, s[i]], np.c_[0 * i + th, s[i]], np.c_[0 * i + th, s[i + 1]], np.c_[0 * i, s[i + 1]]], 1) / T + o; b.add(V @ R.T + O, np.arange(4 * n).reshape(-1, 4), U, [.05, 0, .55, rnd], COPPER)
 
-def cover(ctx, fr, poly, kind, seed):
+def cover(ctx, fr, poly, kind, seed, bed=()):
     """Lay tiles, slates, shingles or standing-seam copper over a convex roof polygon in plane coordinates (a along eave, c up-slope)."""
     b = ctx.b; r = np.random.default_rng(seed); lo, hi = poly.min(0), poly.max(0); sh = 1 - float(np.clip(fr[1][:, 2] @ ctx.sun * 1.2, 0, 1)); ms = .10 + .55 * sh
     if kind == "copper":
@@ -69,17 +74,17 @@ def cover(ctx, fr, poly, kind, seed):
     for q in getattr(ctx, "tile_patch", ()): new |= (Wp[:, 0] > q["x"][0]) & (Wp[:, 0] < q["x"][1]) & (Wp[:, 1] > q["y"][0]) & (Wp[:, 1] < q["y"][1]) & (np.random.default_rng(seed + 5).random(len(A)) < q.get("share", 1.))          # tiles replaced in a repair
     for i, old in ((~new, True), (new, False)):
         if not i.any(): continue
-        if kind == "clay": stamp(b, _tpl_pantile(cw, ln), fr, A[i], C[i], CLAY if old else CLAY_NEW, seed, moss=ms if old else ms * .15, sy=sy[i])
-        else: stamp(b, _tpl_slate(1., ln, .011 if kind == "slate" else .016, .013 if kind == "slate" else .018), fr, A[i], C[i], (SLATE if old else SLATE_NEW) if kind == "slate" else TIMBER if old else TIMBER_NEW, seed, S[i], jit=(.002, .009, .0025), moss=ms if old else ms * .15, ang=.010, uvrot=kind == "shingle", sy=sy[i])
+        if kind == "clay": stamp(b, _tpl_pantile(cw, ln), fr, A[i], C[i], CLAY if old else CLAY_NEW, seed, moss=ms if old else ms * .15, sy=sy[i], bed=[(np.abs(A[i] - (lo[0] + cw / 2 if s < 0 else hi[0] - cw / 2)) < cw * .4, 0 if s < 0 else 6, 7 if s < 0 else 13, s) for s in bed])
+        else: stamp(b, _tpl_slate(1., ln, .011 if kind == "slate" else .016, .013 if kind == "slate" else .018), fr, A[i], C[i], (SLATE if old else SLATE_NEW) if kind == "slate" else TIMBER if old else TIMBER_NEW, seed, S[i], jit=(.002, .009, .0025), moss=ms if old else ms * .15, ang=.010, uvrot=kind == "shingle", sy=sy[i], bed=[((C + ex > top - .01)[i], 3, 2, (0, 1))] if "head" in bed else [])
 
-def ridge(ctx, p0, p1, kind, fall=0.):
+def ridge(ctx, p0, p1, kind, fall=0., flush=(False, False)):
     """Overlapping half-round ridge or hip tiles (or a folded copper cap) along p0 -> p1. fall = slope of the roof on either side: the edges reach down to it."""
     b = ctx.b; p0, p1 = np.asarray(p0, float), np.asarray(p1, float); L = np.linalg.norm(p1 - p0); d = (p1 - p0) / L; y = np.cross((0, 0, 1), d); y /= np.linalg.norm(y); z = np.cross(d, y); mat = dict(clay=CLAY, slate=CLAY, shingle=COPPER, copper=COPPER)[kind]; ln = .40 if mat == CLAY else L; n = max(1, int(round(L / ln))); ln = L / n; rad = .115 if mat == CLAY else .075; th = np.linspace(-.15, math.pi + .15, 9); leg = max(0., rad * fall - .030)
     for k in range(n):
         o = p0 + d * ln * k + z * (.012 + .004 * (k % 2)); sg = np.random.default_rng(ctx.sd("rg")); R2 = np.stack([d, y, z], 1) @ rot("x", sg.normal(0, .02)); rr = np.array([[rad + .012, 0], [rad, ln + .03], [rad - .004, 0]])
         pr = lambda rq: ([(rq * 1.02, -leg - .01, th[0] - leg / rq)] if leg > .005 else []) + [(rq * math.cos(t), rq * math.sin(t) * .85, t) for t in th] + ([(-rq * 1.02, -leg - .01, th[-1] + leg / rq)] if leg > .005 else []); V = np.array([[x, y_, z_] for rq, x in rr for y_, z_, _ in pr(rq)]); m = len(pr(rad)); i = np.arange(m - 1); F = np.vstack([np.stack([i, i + 1, i + m + 1, i + m], 1), np.stack([i, i + 2 * m, i + 2 * m + 1, i + 1], 1)]); U = np.array([[x - (0 if g < 2 else .016), rq * t] for g, (rq, x) in enumerate(rr) for _, _, t in pr(rq)]) / TILE_M[mat] + sg.random(2)
         b.add(V @ R2.T + o, F, U[F], [.0, .25, .75, sg.random() * .6], mat)
-        for end, xe in ((k == 0, .018), (k == n - 1, ln + .012)):          # mortar plug: the first and last tile are not open tubes
+        for end, xe in ((k == 0, .001 if flush[0] else .018), (k == n - 1, ln + (.029 if flush[1] else .012))):          # mortar plug: the first and last tile are not open tubes
             if not end: continue
             q = np.array([[xe, y_, z_] for y_, z_, _ in pr(rad - .003)]); j = np.arange(1, len(q) - 1); f = np.stack([0 * j, j, j + 1], 1); sgn = np.cross(q[1] - q[0], q[len(q) // 2] - q[0])[0]; f = f if (sgn > 0) == (xe > .1) else f[:, ::-1]; b.add(q @ R2.T + o, f, (q[:, 1:] / TILE_M[GRIT])[f], [0, 0, .6, .5], GRIT if mat == CLAY else mat)
 
@@ -92,9 +97,9 @@ class Plane:
     def lin(s): g = s.u * s.t; return g, s.O[2] - s.O[:2] @ g          # z = g.xy + k
 
 DECK = .055
-def lay_plane(ctx, pl, plan_poly, kind, hull=True, tails=None, rafters=False):
+def lay_plane(ctx, pl, plan_poly, kind, hull=True, tails=None, rafters=False, bed=()):
     """Deck boards + covering for one plane given its plan outline (CCW or CW list of xy)."""
-    p = pl.local(plan_poly); p = p if poly_area(p) > 0 else p[::-1]; O, R = pl.O + pl.R[:, 2] * DECK, pl.R; prism(ctx.b, p, (O, R), DECK - .004, TIMBER, ctx.sd("deck"), 0, grime=.6); cover(ctx, (O, R), p, kind, ctx.sd("cover"))
+    p = pl.local(plan_poly); p = p if poly_area(p) > 0 else p[::-1]; O, R = pl.O + pl.R[:, 2] * DECK, pl.R; prism(ctx.b, p, (O, R), DECK - .004, TIMBER, ctx.sd("deck"), 0, grime=.6); cover(ctx, (O, R), p, kind, ctx.sd("cover"), bed)
     if hull: ctx.hulls.append([tuple(np.array([a, c, w]) @ R.T + O) for a, c in p for w in (-DECK, .05)])
     if tails:                                             # rafter feet carry the eaves, spaced like real rafters
         L = p[:, 0].max(); n = max(2, int(round(L / .6)))
@@ -154,7 +159,7 @@ def roof(ctx, x0, x1, y0, y1, ze, spec, abut=(), against=None, z_ground=0.):
             if against is not None: a0, a1 = a0 - (40. if prv[s] in abut else 0), a1 + (40. if nxt[s] in abut else 0)
             pl = Plane(np.r_[o - u * oe[s], ze - oe[s] * T], e, u, T); planes[s] = pl; pp = [o + e * a - u * oe[s] if k < 2 else o + e * a + u * run for k, a in enumerate((a0, a1, a1, a0))]; pp = clip_main(pl, pp)
             if pp is None: continue
-            lay_plane(ctx, pl, pp, kind, tails=oe[s] / math.cos(pitch) + .25 if oe[s] else None, rafters=raf); q = pl.local(pp); eave_line(s, max(q[:, 0].min(), -9) + (a0 * 0), min(q[:, 0].max(), 99)) if against is None else eave_line(s, -ov[prv[s]], L + ov[nxt[s]])
+            lay_plane(ctx, pl, pp, kind, tails=oe[s] / math.cos(pitch) + .25 if oe[s] else None, rafters=raf, bed=[g_ for g_, n_ in ((-1, prv[s]), (1, nxt[s])) if n_ in spec.get("bedded", ())]); q = pl.local(pp); eave_line(s, max(q[:, 0].min(), -9) + (a0 * 0), min(q[:, 0].max(), 99)) if against is None else eave_line(s, -ov[prv[s]], L + ov[nxt[s]])
         o, e, u, L, _ = side[sides[0]]; pr = lambda a: np.r_[o + e * a + u * run, zr + DECK / math.cos(pitch) + .01]; a0, a1 = -ov[prv[sides[0]]], L + ov[nxt[sides[0]]]
         if against is not None:
             for m in against:
@@ -163,7 +168,7 @@ def roof(ctx, x0, x1, y0, y1, ze, spec, abut=(), against=None, z_ground=0.):
                     t = (zr - k - g @ base) / ge
                     if prv[sides[0]] in abut and ge < 0: a0 = min(a0, t)
                     if nxt[sides[0]] in abut and ge > 0: a1 = max(a1, t)
-        ridge(ctx, pr(a0 - .01), pr(a1 + .01), kind, T)
+        ridge(ctx, pr(a0 - .01), pr(a1 + .01), kind, T, [q in spec.get("bedded", ()) for q in (prv[sides[0]], nxt[sides[0]])])
         for s in gb:
             o, e, u, L, _ = side[s]; tops[s] = ZTop([(0, ze), (L / 2, zr), (L, ze)])
             if s not in abut:
@@ -190,7 +195,7 @@ def roof(ctx, x0, x1, y0, y1, ze, spec, abut=(), against=None, z_ground=0.):
         return tops, zr, planes
     if st == "shed":                                      # low = side of the low eave
         s = spec.get("low", "S"); o, e, u, L, dp = side[s]; opp = dict(S="N", N="S", E="W", W="E")[s]; far = dp + (oe[opp] if opp not in abut else .03); pl = Plane(np.r_[o - u * oe[s], ze - oe[s] * T], e, u, T); a0, a1 = -ov[prv[s]], L + ov[nxt[s]]; pp = [o + e * a0 - u * oe[s], o + e * a1 - u * oe[s], o + e * a1 + u * far, o + e * a0 + u * far]
-        lay_plane(ctx, pl, pp, kind, tails=oe[s] / math.cos(pitch) + .25 if oe[s] else None, rafters=raf); eave_line(s, a0, a1); zh = ze + dp * T; tops[opp] = ZTop([(0, zh), (side[opp][3], zh)]); tops[prv[s]] = ZTop([(0, zh), (dp, ze)]) ; tops[nxt[s]] = ZTop([(0, ze), (dp, zh)])
+        lay_plane(ctx, pl, pp, kind, tails=oe[s] / math.cos(pitch) + .25 if oe[s] else None, rafters=raf, bed=["head"] if opp in spec.get("bedded", ()) else []); eave_line(s, a0, a1); zh = ze + dp * T; tops[opp] = ZTop([(0, zh), (side[opp][3], zh)]); tops[prv[s]] = ZTop([(0, zh), (dp, ze)]) ; tops[nxt[s]] = ZTop([(0, ze), (dp, zh)])
         for q in (prv[s], nxt[s]):
             if q in abut: continue
             a = a0 - .004 if q == prv[s] else a1 + .004; f = lambda t: np.r_[o + e * a + u * t, ze + t * T + .015]; bargeboard(ctx, f(-oe[s] - .03), f(far))

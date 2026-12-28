@@ -133,10 +133,15 @@ def brick_foundation(seed):
     return res(ctx, module=(L, 0, 0), tiles=("x",), clips=tile_clips(x0=0., x1=L, cap=True), pivot="start of the run (x = 0), brick face y = 0 facing -Y, z = 0 = TOP of the wall (floor level); wall reaches z = -1.0 and y = 0.34", connections=[("wall_start", (0, 0, 0), (-1, 0, 0)), ("wall_end", (L, 0, 0), (1, 0, 0))], notes="Foundation wall under 0001 to 0003: sink it into the ground so that about 0.15 to 0.6 m shows. English bond, every brick is geometry; two stepped footing courses, limestone capping with a drip, one cast-iron air vent per 4 m. Damp and moss are painted from the foot upwards.", view=dict(az=-66, eye=1.2))
 
 # ---------------------------------------------------------------- 0005 / 0006: corners
+def jamb_lip(b, o, back=.010, side=.012):
+    """Mortar between the edge of the window jamb and the rounded edge of the stones beside it (curved walls: the jamb is a sheet that stops at the wall line)."""
+    for x, s in ((o["x0"], -1), (o["x1"], 1)):
+        V = np.array([(x + s * side, o["z0"], -back), (x, o["z0"], 0.), (x, o["z1"], 0.), (x + s * side, o["z1"], -back)]); uv = np.array([(0, o["z0"]), (.016, o["z0"]), (.016, o["z1"]), (0, o["z1"])]) / TILE_M[LIME]; V, uv = (V, uv) if s < 0 else (V[::-1], uv[::-1]); b.add(V @ FR[1].T + FR[0], [[0, 1, 2, 3]], uv[None], [0, 0, .55, .52], LIME)
+
 def curved_corner(seed):
     ctx = Ctx(seed); b, R0, H, t = ctx.b, 2., 3., .30; L = R0 * math.pi / 2; r = np.random.default_rng(seed); hp, ht = .36, .18; nc = 8; h = (H - hp - ht) / nc; o = dict(type="window", x0=L / 2 - .36, x1=L / 2 + .36, z0=hp + 2 * h, z1=hp + 6 * h, leaves=2, rows=4, cols=1); hole = (o["x0"], o["x1"], o["z0"], o["z1"]); wf = lambda P: np.broadcast_to([.1, .1, .6, .5], (len(P), 4))
     surf(ctx, FR, 0, L, 0, H, [(hole[0] - .01, hole[1] + .01, hole[2] - .01, hole[3] + .01)], PLASTER, 0., .12, wf, -.020)
-    surf(ctx, (np.array([L, t, 0]), FR[1] @ np.diag([-1, 1, -1.])), 0, L, 0, H, [(L - hole[1], L - hole[0], hole[2], hole[3])], PLASTER, .003, .2, lambda P: np.broadcast_to([0, 0, .2, .5], (len(P), 4))); reveal(ctx, FR, o, t, LIME)
+    surf(ctx, (np.array([L, t, 0]), FR[1] @ np.diag([-1, 1, -1.])), 0, L, 0, H, [(L - hole[1], L - hole[0], hole[2], hole[3])], PLASTER, .003, .2, lambda P: np.broadcast_to([0, 0, .2, .5], (len(P), 4))); reveal(ctx, FR, o, t, LIME); jamb_lip(b, o)
     for x0, x1, z0, z1, sid in courses(L, [hp] + [h] * nc + [ht], .42, .78, seed, periodic=False):
         k = int(round((z0 - hp) / h)) if z0 > 0 else -1; base, top = z0 < .01, z1 > H - .01; pr = .045 if base else .030 if top else 0.
         parts = [(x0, x1)]

@@ -94,7 +94,7 @@ The master material in `shared/UNREAL_IMPORT.md` covers everything except these 
 | ORRA-0002_LimePlasterWall | primary | 4 x 0.38 x 3 | 4 x 0 x 3 | 12,720 | 2 | start of the run (x = 0), plaster face y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.30, plinth projects 45 mm |
 | ORRA-0003_TimberFrameWall | primary | 4 x 0.23 x 3 | 4 x 0 x 3 | 2,807 | 1 | start of the run (x = 0), face of the posts y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.20 |
 | ORRA-0004_BrickFoundationWall | primary | 4 x 0.4 x 1 | 4 x 0 x 0 | 15,476 | 1 | start of the run (x = 0), brick face y = 0 facing -Y, z = 0 = TOP of the wall (floor level); wall reaches z = -1.0 and y = 0.34 |
-| ORRA-0005_CurvedCorner | primary | 2.05 x 2.04 x 3.25 | 2 x 2 x 3 | 16,358 | 11 | where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 2 facing +X, starting at y = 2 |
+| ORRA-0005_CurvedCorner | primary | 2.05 x 2.04 x 3.25 | 2 x 2 x 3 | 16,362 | 11 | where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 2 facing +X, starting at y = 2 |
 | ORRA-0006_ChamferedCorner | primary | 4.61 x 4.61 x 6.51 | 4 x 4 x 6 | 23,472 | 18 | (0, 0, 0) = start of the street face (y = 0, facing -Y), z = 0 = ground-floor level, street grade z = -0.15; the side-street face is x = 4 facing +X and ends at y = 4 |
 | ORRA-0007_NarrowRowhouse | primary | 4.01 x 8.77 x 4.56 | 4 x 0 x 3 | 17,768 | 21 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0008_FishermansHouse | primary | 9.99 x 6.66 x 10.1 | one-off | 63,810 | 36 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
@@ -209,3 +209,9 @@ player can reach, at most 0.005 % of the rays meet the back of a surface.
 * **Interiors** are bare and need light in Unreal: with the low sun alone they are very dark. Doors do not move.
 * **Winding stair** in 0019: 1.05 m wide with triangular corner steps. Collision follows the steps; walking feel is untested.
 * **Collision** is a simple hull per wall section. Shutters, hoods, signs and railings' balusters are only roughly covered or not at all.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0005_CurvedCorner`: the open edge between the wall skin and the end jambs is closed, and faces that lay in one plane there are gone. Origin, size, connection points, collision and material names are unchanged.

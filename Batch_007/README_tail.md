@@ -7,3 +7,9 @@
 * The three barks have no height map. Close-ups rely on the normal map.
 * No autumn, bare or snow versions. Those are later catalog variants.
 * Wind values in the material recipe are a starting point from theory.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0176_FallenLog`: the hollow and broken ends are closed between bark and wood; before, one could look behind the bark. Origin, size, connection points, collision and material names are unchanged.

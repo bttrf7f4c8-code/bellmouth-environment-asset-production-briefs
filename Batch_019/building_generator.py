@@ -191,7 +191,7 @@ def build(spec):
     for o in sp["openings"]:
         if o["type"] in ("hatch", "oculus"): blind_opening(ctx, sp, info["wings"][o["wing"]], o, paint)
     for f in sp["features"]: feature(ctx, sp, info, f, gz, base, paint)
-    calm(ctx.b); ctx.hulls[:] = merge_boxes(ctx.hulls); info["gz"] = gz; info["base"] = base; info["openings"] = sp["openings"]; info["spec"] = sp; return ctx, info
+    [ctx.b.add(*q) for q in getattr(ctx.b, "late", ())]; calm(ctx.b); ctx.hulls[:] = merge_boxes(ctx.hulls); info["gz"] = gz; info["base"] = base; info["openings"] = sp["openings"]; info["spec"] = sp; return ctx, info
 
 def jetty_strip(w, s, j): r0, r1 = rect_at(w, 0), rect_at(w, 1); return dict(S=(r1[0], r1[1], r1[2], r0[2]), N=(r1[0], r1[1], r0[3], r1[3]), E=(r0[1], r1[1], r1[2], r1[3]), W=(r1[0], r0[0], r1[2], r1[3]))[s]
 

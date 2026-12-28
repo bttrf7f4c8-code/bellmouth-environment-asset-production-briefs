@@ -92,43 +92,45 @@ Y is given as in the FBX; in Unreal its sign is turned round.
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BasaltSett | 1.0 | 1024 px |
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_ClothStriped | 1.0 | 1024 px |
-| M_BM_CopperBrowned | 1.0 | 1024 px |
-| M_BM_DyedClothAtlas | 1.0 | 1024 px |
-| M_BM_GlazedCeramic | 0.5 | 1024 px |
-| M_BM_GlazedCream | 0.5 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_KitchenTimber | 1.0 | 1024 px |
-| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LeatherTan | 0.5 | 1024 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_LinenClay | 1.0 | 1024 px |
-| M_BM_NoticePaper | 0.6 | 1024 px |
-| M_BM_PaintBoneWhite | 1.0 | 1024 px |
-| M_BM_PaintRedClay | 1.0 | 1024 px |
-| M_BM_PaintSageGreen | 1.0 | 1024 px |
-| M_BM_PaintSlateBlue | 1.0 | 1024 px |
-| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_PineRaw | 1.0 | 1024 px |
-| M_BM_RailIron | 0.5 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_SackJute | 0.4 | 1024 px |
-| M_BM_SailCanvas | 1.0 | 1024 px |
-| M_BM_SoilTilled | 1.0 | 1024 px |
-| M_BM_SteelWorn | 0.25 | 512 px |
-| M_BM_StovePolish | 1.0 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_TrackBallast | 1.0 | 2048 px |
-| M_BM_WaxedCanvas | 1.0 | 1024 px |
-| M_BM_WillowRod | 0.25 | 512 px |
-| M_BM_WoolBlanket | 1.0 | 1024 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BasaltSett | 1.0 | 1024 px |  |
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_ClothStriped | 1.0 | 1024 px |  |
+| M_BM_CopperBrowned | 1.0 | 1024 px |  |
+| M_BM_DyedClothAtlas | 1.0 | 1024 px |  |
+| M_BM_GlazedCeramic | 0.5 | 1024 px |  |
+| M_BM_GlazedCream | 0.5 | 1024 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_KitchenTimber | 1.0 | 1024 px |  |
+| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LeatherTan | 0.5 | 1024 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_LinenClay | 1.0 | 1024 px |  |
+| M_BM_NoticePaper | 0.6 | 1024 px |  |
+| M_BM_PaintBoneWhite | 1.0 | 1024 px |  |
+| M_BM_PaintRedClay | 1.0 | 1024 px |  |
+| M_BM_PaintSageGreen | 1.0 | 1024 px |  |
+| M_BM_PaintSlateBlue | 1.0 | 1024 px |  |
+| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_PineRaw | 1.0 | 1024 px |  |
+| M_BM_RailIron | 0.5 | 1024 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_SackJute | 0.4 | 1024 px |  |
+| M_BM_SailCanvas | 1.0 | 1024 px |  |
+| M_BM_SoilTilled | 1.0 | 1024 px |  |
+| M_BM_SteelWorn | 0.25 | 512 px |  |
+| M_BM_StovePolish | 1.0 | 1024 px |  |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_TrackBallast | 1.0 | 2048 px |  |
+| M_BM_WaxedCanvas | 1.0 | 1024 px |  |
+| M_BM_WillowRod | 0.25 | 512 px |  |
+| M_BM_WoolBlanket | 1.0 | 1024 px |  |
 
 ## What was checked
 
@@ -167,3 +169,9 @@ Warnings:
 * The ballast of the track ends in a straight edge on both sides. On uneven ground cover that edge with grass or soil.
 * Thin ropes use a finer rope scale than the rest of the kit (the validator notes this as texel density). That is intended.
 * The figure and the cube in the previews are for scale only; they are not part of any file.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0413_RailStraight` (4 m and 2 m), `0414_RailCurve` and `0415_RailSwitch`: the sawn end of the rail is closed over its whole height; before, the web was open. In `0413` and `0414` the marks on the rail head lie 1 mm deeper, so they no longer share a plane with it. Origin, size, connection points, collision and material names are unchanged.

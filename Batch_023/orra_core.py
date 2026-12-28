@@ -703,7 +703,7 @@ def to_mesh(name, buf, texdir, clips=(), sharp=52.):
     for m in buf.mats: me.materials.append(get_material(m, texdir))
     me.polygons.foreach_set("material_index", M.astype(np.int32)); me.polygons.foreach_set("use_smooth", np.ones(len(M), bool))
     bm = bmesh.new(); bm.from_mesh(me); uvl, cl = bm.loops.layers.uv["UVMap"], bm.loops.layers.float_color["Col"]
-    for co, no, cap in clips:
+    for co, no, cap, *step in clips:                       # an optional 4th value: end faces that cover each other in the cut are set back by steps of this size
         no = Vector(no).normalized(); co = Vector(co)
         g = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=2e-6, plane_co=co, plane_no=no, clear_outer=True)
         if cap:
@@ -718,6 +718,7 @@ def to_mesh(name, buf, texdir, clips=(), sharp=52.):
                     for l in f.loops:
                         l[uvl].uv = (l.vert.co.dot(bx) / T, l.vert.co.dot(ax) / T); src = next((k for k in l.vert.link_loops if k.face is not f), None)
                         if src: l[cl] = src[cl]
+        if step: _set_back(bm, co, no, step[0], [m == GRIT for m in buf.mats])
     bmesh.ops.dissolve_degenerate(bm, dist=2e-5, edges=bm.edges[:]); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
     bad = [f for f in bm.faces if f.calc_area() < 1e-9]
     if bad: bmesh.ops.delete(bm, geom=bad, context="FACES")
@@ -736,6 +737,20 @@ def no_zero_normals(me, custom=None):
         if custom is not None: me.normals_split_custom_set(custom)
         me.update()
 
+def _set_back(bm, co, no, step, last):
+    """End faces that cover each other in the plane of a cut flicker: the largest stays, the others go back into the piece by whole steps; mortar goes last."""
+    ax = no.orthogonal().normalized() if abs(no.z) > .9 else Vector((0, 0, 1)); bx = no.cross(ax); flat = {f for f in bm.faces if abs(f.normal.dot(no)) > .999 and all(abs((v.co - co).dot(no)) < 2e-5 for v in f.verts)}; groups, done = [], []
+    while flat:                                                # faces that share an edge belong together
+        st = [flat.pop()]; g = list(st)
+        while st:
+            for e in st.pop().edges:
+                for o in e.link_faces:
+                    if o in flat: flat.discard(o); st.append(o); g.append(o)
+        groups.append(g)
+    for g in sorted(groups, key=lambda g: (bool(last[g[0].material_index]), -sum(f.calc_area() for f in g))):
+        vs = {v for f in g for v in f.verts}; u, w = [v.co.dot(bx) for v in vs], [v.co.dot(ax) for v in vs]; b = (min(u) + 1e-4, max(u) - 1e-4, min(w) + 1e-4, max(w) - 1e-4); used = {k for q, k in done if q[0] < b[1] and b[0] < q[1] and q[2] < b[3] and b[2] < q[3]}; k = next(i for i in range(999) if i not in used); done.append((b, k))
+        for v in vs: v.co -= no * (step * k)
+
 def _closed_loops(edges):
     """The edges that belong to closed outlines (every vertex joins exactly two of them)."""
     adj = {}
@@ -753,12 +768,12 @@ def _closed_loops(edges):
         if all(len(adj[v]) == 2 for v in comp): out += [e for v in comp for e in adj[v] if e.verts[0] is v]
     return out
 
-def tile_clips(x0=None, x1=None, y0=None, y1=None, cap=False):
+def tile_clips(x0=None, x1=None, y0=None, y1=None, cap=False, step=None):
     out = []
-    if x0 is not None: out.append(((x0, 0, 0), (-1, 0, 0), cap))
-    if x1 is not None: out.append(((x1, 0, 0), (1, 0, 0), cap))
-    if y0 is not None: out.append(((0, y0, 0), (0, -1, 0), cap))
-    if y1 is not None: out.append(((0, y1, 0), (0, 1, 0), cap))
+    if x0 is not None: out.append(((x0, 0, 0), (-1, 0, 0), cap) + (() if step is None else (step,)))
+    if x1 is not None: out.append(((x1, 0, 0), (1, 0, 0), cap) + (() if step is None else (step,)))
+    if y0 is not None: out.append(((0, y0, 0), (0, -1, 0), cap) + (() if step is None else (step,)))
+    if y1 is not None: out.append(((0, y1, 0), (0, 1, 0), cap) + (() if step is None else (step,)))
     return out
 
 def box_hull(x0, x1, y0, y1, z0, z1): return [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]

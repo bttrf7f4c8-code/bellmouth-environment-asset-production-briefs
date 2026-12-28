@@ -169,7 +169,8 @@ def smooth_labels(V, F, lab, N, it=2, mv=3):
     return V, K[lab]
 
 STRATA = {CLIFF}               # materials whose V coordinate follows the bedding
-def solid(b, fn, lo, hi, vox, mats=(CLIFF,), matfn=None, bedz=None, disp=None, colour=None, keep=None, seed=0, blur=0):
+FINS = True
+def solid(b, fn, lo, hi, vox, mats=(CLIFF,), matfn=None, bedz=None, disp=None, colour=None, keep=None, seed=0, blur=0, fins=False):
     """Mesh the implicit solid fn(X,Y,Z) (broadcastable grids) and add it with height-true strata UVs.
     disp(V,N)->offset along normals, bedz(V)->stratigraphic height for V coordinates, matfn(centroid,normal)->index into mats, keep(centroid,normal)->bool. blur > 0 for fields built from a height map with sheer steps: they alias into ribs on vertical walls otherwise."""
     vox = vox / DETAIL; lo, hi = np.asarray(lo, float), np.asarray(hi, float); n = [int(round((hi[a] - lo[a]) / vox)) + 1 for a in range(3)]; ax = [lo[a] + np.arange(n[a]) * vox for a in range(3)]
@@ -179,7 +180,11 @@ def solid(b, fn, lo, hi, vox, mats=(CLIFF,), matfn=None, bedz=None, disp=None, c
         for _ in range(blur):
             for q in (0, 1): P = np.pad(D, [(1, 1) if k == q else (0, 0) for k in range(3)], mode="edge"); D = (np.take(P, range(0, n[q]), q) + 2 * D + np.take(P, range(2, n[q] + 2), q)) / 4
     V, F = surface_nets(D, lo, vox); ok = main_parts(F, len(V)); used, inv = np.unique(F[ok], return_inverse=True); F, V = inv.reshape(-1, 4), V[used]; N, _ = vnormals(V, F)
-    if disp is not None: V = V + N * disp(V, N)[:, None]
+    if disp is not None:
+        dv = disp(V, N)
+        if fins and FINS:                                                       # ledges only a few centimetres thick: the roughness must not push one side through the other
+            from mathutils.bvhtree import BVHTree; tr = BVHTree.FromPolygons(V.tolist(), F.tolist()); hit = [tr.ray_cast((p - n * .002).tolist(), (-n).tolist(), .12)[3] for p, n in zip(V, N)]; t = np.array([9. if h is None else h + .002 for h in hit]); dv = np.maximum(dv, -.30 * t)
+        V = V + N * dv[:, None]
     N, fnm = vnormals(V, F); cen = V[F].mean(1)
     if keep is not None: k = keep(cen, fnm); F = F[k]; used, inv = np.unique(F, return_inverse=True); F = inv.reshape(-1, 4); V, N, fnm, cen = V[used], N[used], fnm[k], cen[k]
     mi = np.zeros(len(F), int) if matfn is None else np.asarray(matfn(cen, fnm), int); a = np.abs(fnm); top = a[:, 2] > np.where(np.array([m == CLIFF for m in mats])[mi], .80, .62); sidex = ~top & (a[:, 0] > a[:, 1] * 1.25); V, lab = smooth_labels(V, F, mi * 3 + top + 2 * sidex, N); mi, top, sidex = lab // 3, lab % 3 == 1, lab % 3 == 2; zb = V[:, 2] if bedz is None else bedz(V); r = np.random.default_rng(key_seed(seed, "uv")); o = r.random(2); T = np.array([TILE_M[m] for m in mats])[mi][:, None]; strat = np.array([m in STRATA for m in mats])[mi]

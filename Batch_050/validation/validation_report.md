@@ -40,7 +40,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2126_NestHoleBank_6m | PASS | 137730 | 44 | 6.00 x 4.00 x 2.84 |  |
 | ORRA-2127_TableRock_OnStem | PASS | 125520 | 4 | 4.61 x 3.66 x 3.55 |  |
 | ORRA-2128_WindowCave_RaisedChamber | PASS | 223070 | 79 | 8.00 x 6.04 x 6.46 |  |
-| ORRA-2129_ArchShelter_RockBench | PASS | 221620 | 67 | 9.03 x 5.68 x 4.16 |  |
+| ORRA-2129_ArchShelter_RockBench | PASS | 221044 | 67 | 9.03 x 5.68 x 4.16 |  |
 | ORRA-2130_TrackTerrace_Zigzag | WARN | 106086 | 53 | 8.00 x 4.53 x 2.44 | WARN `seam_x`: all 48 open seam vertices lie within 1 mm of the opposite edge; 1 of 595 capped seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm): ends are closed, so a visible step, not a hole |
 | ORRA-2131_BareMound_StoneStripes | PASS | 123436 | 56 | 8.00 x 6.96 x 1.38 |  |
 | ORRA-2132_SheetSlab_PeelingDome | WARN | 177058 | 45 | 6.60 x 5.19 x 1.27 | WARN `degenerate_triangles`: 3 of 177058 triangles have (near) zero area<br>WARN `loose_geometry`: 40 loose vertices, 0 loose edges<br>WARN `duplicate_faces`: 2 triangles duplicate another one in the same place |

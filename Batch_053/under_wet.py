@@ -127,6 +127,12 @@ def cream_arches(seed):
     q = path(seed, [(-.26, -.36, -.010), (-.24, 0, -.002), (-.27, .36, -.010)], .02, 14); limb(b, q, .0085, ATLAS, seed, seg=6, cell=CELL["fungus_under"], k_sp=2, sp=(.04, .08)); tuft(b, seed + 1, 40, .30, .22, "grass_river", .005, .6, 4)
     return res(b, pivot="middle of the root line at ground level; the stems lean towards +X", view=V_(az=-70, eye=.75, fill=.66), close=dict(at=(.15, 0, .32), dist=.7), notes=f"Cream meadow flower where it grows in shade: six stems arch over side by side towards the light (+X), two rows of dark leaves held flat above, {nb} cream bells in a row below. 0.76 m high, 1.0 m long. Wood edges, north side of garden walls. The flat meadow heads are ORRA-0193.")
 
+def stub(b, mat, bulge=.22):
+    """Closes the thick end of the limb that was added last, in its own bark."""
+    V, f = b.V[-1], b.F[-1][0]; m = int(f[3] - f[0]); ring = V[:m]; c = ring.mean(0); out = nrm(c - V[m:2 * m].mean(0)); r = np.linalg.norm(ring - c, axis=1).mean(); W = np.vstack([ring, c + (ring - c) * .72 + out * r * bulge * .73, c + out * r * bulge]); j = np.arange(m); k = (j + 1) % m
+    F = np.vstack([np.stack([j, m + j, m + k, k], 1), np.stack([m + j, np.full(m, 2 * m), m + k, np.full(m, -1)], 1)]); F = F if np.cross(W[m] - W[0], W[1] - W[0]) @ out > 0 else np.vstack([np.stack([j, k, m + k, m + j], 1), np.stack([m + j, m + k, np.full(m, 2 * m), np.full(m, -1)], 1)])
+    x = nrm(ring[0] - c); y = np.cross(out, x); uv = np.stack([(W - c) @ x, (W - c) @ y], 1) / TILE_M[mat]; return b.add(W, F, uv[np.where(F < 0, 0, F)], [0, .3, .7, .5], mat)
+
 def violet_carpet(seed):
     b = FBuf(); g = np.random.default_rng(seed); nf = 0; p, _ = disc(seed, 46, .52, .52); p[:, 1] *= .82
     for k in range(46):
@@ -135,7 +141,7 @@ def violet_carpet(seed):
         if k % 4 != 1:
             for j in range(1 + (k % 3 == 0)):
                 c = arc(p[k] + g.normal(0, .01, 3) * [1, 1, 0], g.uniform(0, 6.28), .08, .15, g.uniform(.11, .165), 6); c = np.vstack([c, c[-1] + SUN * .010 + UP * .002, c[-1] + SUN * .016 - UP * .006]); f = g.random(); limb(b, c, .0010, ATLAS, key_seed(seed, "s", k, j), seg=3, cell=CELL["stalk_green"], k_sp=99, sp=(.02, .05), sway=(0, .5), phase=f); u, x, y = frame_of(nrm(SUN + A([0, 0, -.15]) + g.normal(0, .18, 3))); y = nrm(UP - u * (UP @ u)); x = np.cross(y, u); an = A([.60, -.60, 1.75, -1.75, math.pi]); o = y * np.cos(an)[:, None] + x * np.sin(an)[:, None]; leaves(b, c[-1] + o * .001, nrm(o + u * .30), u, A([.0165, .0165, .015, .015, .018]) * 1.15, A([.0135, .0135, .0115, .0115, .0165]) * 1.15, CELL["petal_purple"], LEAF8, .15, u, .4, .04, .5, f); ball(b, c[-1] + u * .002, .0024, "flower_eye", nf, 1, 1., 0, f, .5); nf += 1
-    q = path(seed + 1, [(-.55, .10, -.02), (-.2, -.02, .015), (.2, .06, .018), (.56, -.06, -.02)], .05, 20); limb(b, q, np.linspace(.030, .017, 20), BARK_OAK, seed, rough=.18, seg=10, k_sp=3, sp=(.03, .08), moss=.7); [moss_ball(b, on_(q, t) + A([0, .02, -.01]), .06, .03, key_seed(seed, "m", t), stalk=False, sub=3) for t in (.2, .5, .8)]
+    q = path(seed + 1, [(-.55, .10, -.02), (-.2, -.02, .015), (.2, .06, .018), (.56, -.06, -.02)], .05, 20); limb(b, q, np.linspace(.030, .017, 20), BARK_OAK, seed, rough=.18, seg=10, k_sp=3, sp=(.03, .08), moss=.7); stub(b, BARK_OAK, .05); [moss_ball(b, on_(q, t) + A([0, .02, -.01]), .06, .03, key_seed(seed, "m", t), stalk=False, sub=3) for t in (.2, .5, .8)]
     return res(b, pivot="centre of the patch at ground level", view=V_(az=-60, eye=.6, fill=.60), close=dict(at=(.05, -.05, .10), dist=.55), notes=f"Hill flower gone low in the shade: a carpet of heart-shaped leaves 1.1 x 0.9 m, 8 to 17 cm high, with {nf} nodding purple flowers looking towards the light, grown over a mossy surface root. Under old trees, beside ravine steps. The upright spikes of the open slope are ORRA-0194.")
 
 def spiny_evergreen(seed):

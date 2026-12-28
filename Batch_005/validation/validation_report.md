@@ -4,19 +4,13 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0001_RoughLimestoneWall | PASS | 30121 | 1 | 4.00 x 0.34 x 3.00 |  |
 | ORRA-0002_LimePlasterWall | PASS | 12720 | 2 | 4.00 x 0.38 x 3.00 |  |
 | ORRA-0003_TimberFrameWall | PASS | 2807 | 1 | 4.00 x 0.23 x 3.00 |  |
 | ORRA-0004_BrickFoundationWall | PASS | 15476 | 1 | 4.00 x 0.40 x 1.00 |  |
-| ORRA-0005_CurvedCorner | PASS | 16358 | 11 | 2.05 x 2.04 x 3.25 |  |
+| ORRA-0005_CurvedCorner | PASS | 16362 | 11 | 2.05 x 2.04 x 3.25 |  |
 | ORRA-0006_ChamferedCorner | PASS | 23472 | 18 | 4.61 x 4.61 x 6.51 |  |
 | ORRA-0007_NarrowRowhouse | PASS | 17768 | 21 | 4.01 x 8.77 x 4.56 |  |
 | ORRA-0008_FishermansHouse | PASS | 63810 | 36 | 9.99 x 6.66 x 10.10 |  |

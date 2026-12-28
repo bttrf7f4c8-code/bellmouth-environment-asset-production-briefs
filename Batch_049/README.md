@@ -188,7 +188,7 @@ Mounting heights above the shop floor: 1574 spring line at 1.77 m, 1578 on the k
 | ORRA-1565_TailorArcade_Glass | companion | 3.16 x 0.86 x 1.92 | one-off | 264 | 0 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
 | ORRA-1565_TailorArcade_DoorLeaf | companion | 0.88 x 0.17 x 2.06 | one-off | 1,836 | 1 | hinge line at floor level, leaf runs along -X when closed |
 | ORRA-1565_ArcadeIron_4m | companion | 4 x 2.45 x 3.3 | 4 x 0 x 3 | 14,522 | 4 | start of the bay (x = 0) on the outer wall face of the shop behind the arcade, floor level; street 0.15 m lower |
-| ORRA-1566_FishArcade_Front | primary | 4 x 1.14 x 3.3 | 4 x 0 x 3 | 14,522 | 12 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
+| ORRA-1566_FishArcade_Front | primary | 4 x 1.14 x 3.3 | 4 x 0 x 3 | 14,560 | 12 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
 | ORRA-1566_FishArcade_Catch | companion | 1.85 x 0.97 x 0.57 | one-off | 19,056 | 1 | same origin as the front (x = 0 of the bay) |
 | ORRA-1567_TeaArcade_Front | primary | 4 x 0.9 x 3.3 | 4 x 0 x 3 | 11,344 | 10 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
 | ORRA-1567_TeaArcade_Glass | companion | 3 x 0.02 x 0.59 | one-off | 96 | 0 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
@@ -588,14 +588,14 @@ Warnings:
 * ORRA-1561_SailArcade_Front: texel_density: M_BM_RopeFibre: 2.74x the density its 0.125 m tile implies
 * ORRA-1561_SailArcade_Glass: pivot: origin is 0.887 m outside the bounds
 * ORRA-1561_SailArcade_CeilingRolls: texel_density: M_BM_RopeFibre: 2.56x the density its 0.125 m tile implies
-* ORRA-1561_ArcadeStone_4m: seam_x: all 494 open seam vertices lie within 1 mm of the opposite edge; 6 of 19 capped seam vertices are more than 1 mm from the opposite edge (worst 41.0 mm): ends are closed, so a visible step, not a hole
+* ORRA-1561_ArcadeStone_4m: seam_x: all 326 open seam vertices lie within 1 mm of the opposite edge; 6 of 401 capped seam vertices are more than 1 mm from the opposite edge (worst 41.0 mm): ends are closed, so a visible step, not a hole
 * ORRA-1562_PantryArcade_Front: texel_density: M_BM_RopeFibre: 3.44x the density its 0.125 m tile implies; M_BM_FoodSkins: 2.26x the density its 1.0 m tile implies; M_BM_FishSkins: 4.14x the density its 1.0 m tile implies
 * ORRA-1562_PantryArcade_Wicket: pivot: origin is 0.060 m outside the bounds
 * ORRA-1562_PantryArcade_GoodsWall: pivot: origin is 1.642 m outside the bounds
 * ORRA-1563_BreadCase_Glass: pivot: origin is 0.910 m outside the bounds
 * ORRA-1563_BreadCase_Bread: pivot: origin is 0.013 m outside the bounds
 * ORRA-1564_HerbArcade_Glass: pivot: origin is 0.650 m outside the bounds
-* ORRA-1564_ArcadeBrick_4m: seam_x: all 494 open seam vertices lie within 1 mm of the opposite edge; 3 of 3 capped seam vertices are more than 1 mm from the opposite edge (worst 38.0 mm): ends are closed, so a visible step, not a hole
+* ORRA-1564_ArcadeBrick_4m: seam_x: all 307 open seam vertices lie within 1 mm of the opposite edge; 3 of 398 capped seam vertices are more than 1 mm from the opposite edge (worst 38.0 mm): ends are closed, so a visible step, not a hole
 * ORRA-1565_TailorArcade_Glass: pivot: origin is 0.450 m outside the bounds
 * ORRA-1566_FishArcade_Front: texel_density: M_BM_FishSkins: 2.83x the density its 1.0 m tile implies
 * ORRA-1566_FishArcade_Catch: pivot: origin is 1.750 m outside the bounds
@@ -713,3 +713,9 @@ Warnings:
 * Goods are always the same: jars, bread, fish, cloth. Leave out or mix the companion meshes on long streets. The ware in 2068 and the goods in the windows of 1564, 2064, 2065 and 2564 belong to the front and cannot be removed.
 * Cloths are stiff. There is no wind.
 * Two numbers (52, 9) have a blank version; for 48 there is a blank pair of tiles.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1566_FishArcade_Front`: the brick arch is closed at the back; seen from inside the passage it was open. Origin, size, connection points, collision and material names are unchanged.

@@ -114,13 +114,13 @@ Rule of thumb: change the material at a corner (behind the post) or at a storey.
 | Joint | Tight | Named joint | With a cover | Only with a floor between | Meets on the grid | Does not fit |
 |---|---|---|---|---|---|---|
 | wall beside wall | 415 |  | 820 |  |  | 61 |
-| wall at a post or pier | 521 | 36 |  |  |  | 163 |
-| wall beside the straight side of a gable | 50 |  | 160 |  |  | 6 |
-| wall on a floor or foundation | 1,158 | 1,593 |  |  |  | 1 |
-| wall or gable on a wall | 417 | 352 |  | 777 |  | 2 |
+| wall at a post or pier | 523 | 36 |  |  |  | 161 |
+| wall beside the straight side of a gable | 57 |  | 153 |  |  | 6 |
+| wall on a floor or foundation | 1,159 | 1,592 |  |  |  | 1 |
+| wall or gable on a wall | 437 | 355 |  | 755 |  | 1 |
 | floor on a wall | 1,126 |  |  |  |  | 26 |
 | floor beside floor | 146 | 1,596 |  |  |  | 88 |
-| gable halves | 4 |  | 12 |  |  |  |
+| gable halves | 5 |  | 11 |  |  |  |
 | 1 m gable pieces | 1 |  |  |  |  |  |
 | roof panel beside roof panel | 12 |  |  |  |  |  |
 | roof panel and verge | 11 |  |  |  |  |  |
@@ -134,14 +134,14 @@ Rule of thumb: change the material at a corner (behind the post) or at a storey.
 | ramp at a floor | 76 | 284 |  |  |  |  |
 | stair arriving at a floor | 13 | 406 |  |  |  | 1 |
 | stair leaving a floor | 185 | 235 |  |  |  |  |
-| flight on flight | 20 | 28 |  |  |  | 1 |
+| flight on flight | 20 | 29 |  |  |  |  |
 | stair at a balcony |  | 56 |  |  |  |  |
-| stair at a lookout |  | 62 |  |  |  | 8 |
+| stair at a lookout |  | 70 |  |  |  |  |
 | balcony beside balcony |  | 16 |  |  |  |  |
-| lookout beside lookout |  | 27 |  |  |  | 28 |
+| lookout beside lookout |  | 36 |  |  |  | 19 |
 | bridge on its seat | 1 |  |  |  |  |  |
 | everything that only touches, hangs or stands beside: fences, rails, stores, work bays, balcony on a wall, roof on a wall |  |  |  |  | 1,511 | 41 |
-| **all** | **4,401** | **4,901** | **992** | **777** | **1,519** | **479** |
+| **all** | **4,432** | **4,921** | **984** | **755** | **1,519** | **458** |
 
 Also measured:
 - **Ridge**: 47,142 rays through the open upper edges of the roof panels; none passes a ridge piece.
@@ -149,26 +149,24 @@ Also measured:
 - **Heights**: the joints of stairs and ramps lie exactly on 0.50, 1.00, 1.50 or 3.00 m. The hulls end within 5 mm of it, the visible last step within 13 mm. Exception: `FoundationRamp_BoatSkids_2m`, whose skids end 22 mm lower; it is made for boats.
 
 ### Pairs that do not fit
-479 of the 13,069 pairs. They are in `kit_joins.csv` with `no:`, and the assembler refuses them. The sides of a floor are called x0 left, x1 right, y0 front, y1 back.
+458 of the 13,069 pairs. They are in `kit_joins.csv` with `no:`, and the assembler refuses them. The sides of a floor are called x0 left, x1 right, y0 front, y1 back.
 
 **Open joints and walls that do not match**
 - **Stone needs a stone pier.** The corner posts `CornerPost_3m` and `CornerPost_1m5` are 0.18 m deep. Stone walls, the hillside walls 1724, 1725 and 1727, the cart door 2728 and the cut corners stand out behind them and need the pier of 0226 or 2226. The battered wall 1726 and the bastion 1730 need the battered pier of 1726.
 - `HalfWall_Bench_4m` 1224 leaves 64 to 124 mm beside another wall, because its bench stops short. Put it between two stone piers that stand in its ends, or between two cut corners.
 - **Stone walls and half walls directly on top of a wall** leave the wall plate open; a floor has to lie between. With a floor between, the joint fits. (In the list: `only with a floor between`.)
 - **Yard walls at gates.** The ship-rib gate 2237 stands 17 cm away from a wall, and the lych gate 0737 is open at its side: both need `PerimeterWall_EndPier` at the joint. All other gates take a yard wall directly.
-- **Lookout 2240** ends 70 mm before the grid line: too wide a gap for a stair or a second deck. It has a rope ladder in front.
 - The stair landing of 0233 and the floors of the cut corners beside each other, or beside the hatch 0721 or the stairwell floor 1221: wider than a board joint. Beside the plain floors and foundations they fit.
 
 **Faces in one plane.** These would flicker. The cause lies in the shape of the pieces, so it can only be avoided here, not repaired:
 
 | Piece | What lies in one plane | Up to | Where it fits |
 |---|---|---|---|
-| Gable 1229 | its foot, on the cart door 2728 and on the cut corner 0730 | 52 cm² | on the other walls |
-| Hoop gate 1737 | its steps, with a second hoop gate right above it and with the lookout 0740 behind it | 813 cm² | every floor, foundation and yard wall |
+| Gable 1229 | its foot, on the cut corner 0730 | 42 cm² | on every wall |
 | Stairwell floor 1221 | its edge boards and the heads of the walls below, most of all 1227 and 1228 | 125 cm² | edge x0 fits on every wall |
 | Door 1728 with steps | its step and the floor of a balcony or lean-to in front of it, or of the cut corner 2230 | 866 cm² | without a balcony or lean-to in front; other doors fit |
 | Cut corners 1730 and 2230 | two of the same kind side by side | 502 cm² | beside another cut corner |
-| `StoneWall_CornerPier` 0226 | its front and 2224, one end of 0227, 1728 and 2230 | 134 cm² | the pier turned by 180 degrees, or the pier of 2226 |
+| `StoneWall_CornerPier` 0226 | its front and 2224 or 2230 | 134 cm² | the pier turned by 180 degrees, or the pier of 2226 |
 | Lookouts 0240, 0740, 1240, 2740 | floors, legs and braces of two decks side by side | 3,228 cm² | one lookout in one place |
 | Work bays 0238, 0738, 1738, 2738 | roofs and posts of two of the same kind side by side, and 0238 beside 2738 | 3,966 cm² | beside 1238 or 2238 |
 | Fences | two posts in one place: the start of a section has a post already | 594 cm² | end posts only at the end of a section |

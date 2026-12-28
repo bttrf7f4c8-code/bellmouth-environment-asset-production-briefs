@@ -91,6 +91,11 @@ def found_res(ctx, L, zb, **k):
     ctx.hbox(0, L, -.02, .34, zb, 0); ends(ctx.b, .04, x=((0, -1), (L, 1)))
     return res(ctx, module=(L, 0, 0), tiles=("x",), clips=tile_clips(x0=0., x1=L, cap=True), pivot=f"start of the run (x = 0), brick face y = 0 facing -Y, z = 0 = TOP of the wall (floor level); wall reaches z = {zb:.1f} and y = 0.34", connections=[("wall_start", (0, 0, 0), (-1, 0, 0)), ("wall_end", (L, 0, 0), (1, 0, 0))], **k)
 # ---------------------------------------------------------------- round corners
+def jamb_lip(b, o, back=.010, side=.012):
+    """Mortar between the edge of the window jamb and the rounded edge of the stones beside it (curved walls: the jamb is a sheet that stops at the wall line)."""
+    for x, s in ((o["x0"], -1), (o["x1"], 1)):
+        V = np.array([(x + s * side, o["z0"], -back), (x, o["z0"], 0.), (x, o["z1"], 0.), (x + s * side, o["z1"], -back)]); uv = np.array([(0, o["z0"]), (.016, o["z0"]), (.016, o["z1"]), (0, o["z1"])]) / TILE_M[LIME]; V, uv = (V, uv) if s < 0 else (V[::-1], uv[::-1]); b.add(V @ FR[1].T + FR[0], [[0, 1, 2, 3]], uv[None], [0, 0, .55, .52], LIME)
+
 def round_corner(seed, R0, wins, H=3., corbel=0., guard=True, notes="", hs=(.42, .78), mats=P_BLUE, pre=None, post=None, skip=(), blind=(), view=None, pivot_note="", conns=()):
     """Quarter-round corner of outer radius R0 in dressed stone. wins = window centres as fractions of the arc. corbel = height over which the top steps out to a square corner."""
     ctx = Ctx(seed); b, t = ctx.b, .30; Hc = H - corbel; L = R0 * math.pi / 2; r = np.random.default_rng(seed); hp, ht = .36, .18 if not corbel else 0.; nc = 8 if not corbel else 6; h = (Hc - hp - ht) / nc; W = [dict(type="window", x0=L * f - w / 2, x1=L * f + w / 2, z0=hp + 2 * h, z1=hp + 6 * h, leaves=2, rows=4, cols=1) for f, w in wins]; wf = lambda P: np.broadcast_to([.1, .1, .6, .5], (len(P), 4)); hole = [(o["x0"], o["x1"], o["z0"], o["z1"]) for o in W]
@@ -111,7 +116,7 @@ def round_corner(seed, R0, wins, H=3., corbel=0., guard=True, notes="", hs=(.42,
             q = None if q is None else inset_poly(q, .004)
             if q is not None and poly_area(q) > .004: stone(b, q, FR, pr + r.uniform(-.004, .004), .16, LIME, sid + int(a * 100), .075, rr=.014, dome=.005, amp=.004, tilt=.010, chips=.012, corner=.014, grime=.55, moss=.30 if base else .04, wet=.25 if base else .03)
     for o in W:
-        reveal(ctx, FR, o, t, LIME); e0, e1 = np.linspace(o["x0"] - .20, o["x1"] + .20, 6), np.linspace(o["x0"] - .04, o["x1"] + .04, 6); z0, z1 = o["z1"] - .008, o["z1"] + h
+        reveal(ctx, FR, o, t, LIME); jamb_lip(b, o); e0, e1 = np.linspace(o["x0"] - .20, o["x1"] + .20, 6), np.linspace(o["x0"] - .04, o["x1"] + .04, 6); z0, z1 = o["z1"] - .008, o["z1"] + h
         for k in range(5): q = np.array([(e1[k], z0), (e1[k + 1], z0), (e0[k + 1], z1 + (.03 if k == 2 else 0)), (e0[k], z1 + (.03 if k == 2 else 0))]); stone(b, inset_poly(q, .0035), FR, .014 + (.012 if k == 2 else 0), .17, LIME, ctx.sd("vs"), .07, rr=.012, dome=.004, amp=.003, corner=.012, grime=.5)
         stone(b, rect(o["x0"] - .14, o["x1"] + .14, o["z0"] - .12, o["z0"] + .012), FR, .075, .24, LIME, ctx.sd("sill"), .07, rr=.014, dome=.003, amp=.003, corner=.012, grime=.5, moss=.12); window(ctx, FR, o, mats, .15) if W.index(o) not in blind else (bx(b, FR, o["x0"] - .01, o["x1"] + .01, o["z0"] - .01, o["z1"] + .01, -.14, -.085, PLASTER, ctx.sd("bf"), r=0, grime=.6), blind[W.index(o)](ctx, o))
     if pre: pre(ctx, L, W)

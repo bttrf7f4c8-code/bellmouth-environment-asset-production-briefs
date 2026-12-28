@@ -89,10 +89,10 @@ def brass_tap(b, p, out, seed, s=1., handle="T", drop=.075):
     if handle == "T": tube(b, [h - sd * .034 * s, h - sd * .02 * s + UP * .003, h + sd * .02 * s + UP * .003, h + sd * .034 * s], .0058 * s, BRASS, 8, seed)
     else: ring(b, h, .030 * s, .0048 * s, UP, BRASS, seed, n=18, seg=6); [rod(b, h, h + (o * math.cos(q) + sd * math.sin(q)) * .030 * s, .004 * s, BRASS, seed, 6) for q in (.5, 2.6, 4.7)]
     q = np.linspace(0, math.pi / 2, 7); c = p + o * L_ * .80 - UP * .045 * s; P = [p + o * L_ * .74] + [c + o * .045 * s * math.sin(x) + UP * .045 * s * math.cos(x) for x in q] + [c + o * .045 * s - UP * (drop * s - .03 * s)]; tube(b, P, np.r_[np.full(len(P) - 1, .0125 * s), .0135 * s], BRASS, 12, seed + 2, grime=.35); return P[-1]
-def spindle(b, c, z0, z1, R, seed, rs=.030, wheel=IRON, spokes=5, pitch=.030):
+def spindle(b, c, z0, z1, R, seed, rs=.030, wheel=IRON, spokes=5, pitch=.030, shut=False):
     """Rising screw with a hand wheel on top: smooth core, thread as a helix."""
     x, y = c; rod(b, (x, y, z0), (x, y, z1), rs * .80, IRON, seed, 12); n = int((z1 - z0 - .10) / pitch * 14); t = np.linspace(0, (z1 - z0 - .10) / pitch, n); tube(b, np.stack([x + rs * .86 * np.cos(2 * np.pi * t), y + rs * .86 * np.sin(2 * np.pi * t), z0 + .02 + t * pitch], 1), rs * .22, IRON, 5, seed, grime=.7)
-    hand_wheel(b, (x, y, z1), R, (0, 0, 1), seed + 1, r=R * .075, n=spokes, mat=wheel, hub=R * .20); lathe(b, [(R * .12, 0), (R * .12, .03), (R * .06, .045), (0, .046)], (x, y, z1 + .03), UP, 8, BRASS, seed)
+    hand_wheel(b, (x, y, z1), R, (0, 0, 1), seed + 1, r=R * .075, n=spokes, mat=wheel, hub=R * .20); lathe(b, [(0, 0)] * shut + [(R * .12, 0), (R * .12, .03), (R * .06, .045), (0, .046)], (x, y, z1 + .03), UP, 8, BRASS, seed)
 def copper_run(b, P, r, seed, sockets=(), clips=(), wall=None, mat=COPPER, n=12):
     """Copper pipe through points P with soldered sockets at the given indices; clips = [(point, wall direction)]."""
     tube(b, P, r, mat, n, seed, grime=.4)

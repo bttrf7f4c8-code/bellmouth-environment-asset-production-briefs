@@ -71,7 +71,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1081_WharfDeck_CargoBent | companion | 0.63 x 6.72 x 6.62 | one-off | 31,006 | 4 | under the shore edge of the deck (y = 0), z = 0 at deck level; heads at -0.43 between the double cap beams, feet at -7 |
 | ORRA-1082_QuayWall_DeepBattered6m | primary | 6 x 2.05 x 7.76 | 6 x 0 x 0 | 61,104 | 5 | start of the run on the quay edge: y = 0 at the wall line, coping 0.05 m in front of it, z = 0 at the walking surface |
 | ORRA-1083_MooringPost_Dolphin | primary | 3.03 x 2.95 x 8.72 | one-off | 46,364 | 7 | axis of the middle pile at quay level; feet at -7, spread 1.35 m; middle pile ends at +1.6 |
-| ORRA-1084_MooringRing_ChainPocket | primary | 1.5 x 0.77 x 1.91 | one-off | 5,054 | 2 | on the quay face at the walking level; stone panel from -0.5 to -1.7 |
+| ORRA-1084_MooringRing_ChainPocket | primary | 1.5 x 0.57 x 1.91 | one-off | 5,054 | 2 | on the quay face at the walking level; stone panel from -0.5 to -1.7 |
 | ORRA-1085_TimberBollard_TwinBitts | primary | 2.5 x 1.25 x 1.06 | one-off | 4,966 | 3 | middle of the base on the deck |
 | ORRA-1086_Gangway_CargoBridge12m | primary | 15.01 x 3.16 x 2.24 | one-off | 34,602 | 4 | middle of the quay edge, z = 0 at the walking surface; the bridge falls along +X |
 | ORRA-1087_ServiceStair_GrandLanding6m | primary | 6.03 x 5.24 x 4.96 | 6 x 0 x 0 | 54,846 | 21 | start of the run on the quay edge: y = 0 water face, z = 0 at the walking surface; the stair is cut into the land side |
@@ -241,3 +241,9 @@ by their connection points; water, paving and the ground behind are stand-ins an
 * **1098:** stones stick out over the end of each piece by up to 0.9 m. The last piece of a run needs a head of rocks.
 * **1097 and thin lattice bars** may shimmer in the distance. Check them with temporal anti-aliasing and set a far proxy if needed.
 * No water, boats, fish or light sources are included.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1084_MooringRing_ChainPocket`: doubled faces in the pocket removed and its back closed. The back of the block now ends 20 cm nearer to the quay face (total depth 0.57 m instead of 0.77 m); this part lies inside the quay wall. Origin, front, connection points, collision and material names are unchanged.

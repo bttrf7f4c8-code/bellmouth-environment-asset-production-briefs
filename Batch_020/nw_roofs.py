@@ -5,16 +5,21 @@ from nw_base import *
 NL, ND, NT, NF, NZ = 2.375, 3.0, tand(52), .24, .13       # bay along x, span, slope, foot of the slope inside the wall face, height of the foot
 NC = 1 / math.sqrt(1 + NT * NT); NCL = (ND / 2 - NF) / NC; NZR = NZ + (ND / 2 - NF) * NT; NRIDGE = NZR + DECK / NC + .01
 nz = lambda y: NZ + (y - NF) * NT                          # underside of the boarding
-def steep_half(seed, x0, x1, raf, moss):
+def steep_half(seed, x0, x1, raf, moss, hair=0.):
     """Front slope with its half of the valley gutter behind a low stone kerb."""
     b = Buf(); W = x1 - x0; pl = Plane((x0, NF, NZ), (1, 0), (0, 1), NT); fr = cov(pl); boards(b, fr, 0, W, .0, NCL - .015, -.036, -.006, "u", key_seed(seed, "bd"), .15, .21, .0015, cheap=True, grime=.5); rafters(b, fr, [x - x0 for x in raf], .02, NCL - .05, seed, .035, .10)
     roofing(b, fr, rect(0, W, -.055, NCL - .03), "plain", key_seed(seed, "ti"), moss, .035)
     n = max(1, int(round(W / .60))); r = np.random.default_rng(seed); e = np.r_[0, W * np.arange(1, n) / n + r.uniform(-.05, .05, n - 1), W]
     for k in range(n): hew(b, (e[k + 1] - e[k] - .005, .105, .20), (x0 + (e[k] + e[k + 1]) / 2, .0545, .098 + r.uniform(-.002, .002)), I3, LIME, key_seed(seed, "kb", k), r=.014, amp=.003, chips=.012, grime=.6, moss=.35)
-    tb(b, FL, x0, x1, .108, .30, .0, .062, TIMBER, key_seed(seed, "pl"), step=1.2, checks=1); drape(b, FL, x0, x1, .100, NF + .075, .070, LEAD, key_seed(seed, "gu"), nu=max(3, int(W / .2)), nv=9, amp=.004, wet=.35, grime=.6, moss=.15, fn=lambda X, Y: .085 * np.clip((.125 - Y) / .025, 0, 1) + NT * np.clip(Y - NF + .015, 0, 1)); return b
+    tb(b, FL, x0, x1, .108, .30, .0, .062, TIMBER, key_seed(seed, "pl"), step=1.2, checks=1); drape(b, FL, x0, x1, .100, NF + .075, .070, LEAD, key_seed(seed, "gu"), nu=max(3, int(W / .2)), nv=9, amp=.004, wet=.35, grime=.6, moss=.15, fn=lambda X, Y: .085 * np.clip((.125 - Y) / .025, 0, 1) + NT * np.clip(Y - NF + .015, 0, 1))
+    if hair:                                                # meet_ends would pair a tile corner that lies on the bay line by chance with the corner of another tile: keep the tiles clear of it
+        V, F, _, _, M = b.arrays(); q = F[M == b.mats.index(CLAY)]; clay = np.zeros(len(V), bool); clay[q[q >= 0]] = True; n = 0
+        for k, v in enumerate(b.V):
+            c = clay[n:n + len(v)]; n += len(v); x = v[:, 0].copy(); x[c & (abs(x - x1) < hair)] = x1 - hair; x[c & (abs(x - x0) < hair)] = x0 + hair; b.V[k] = np.c_[x, v[:, 1:]]
+    return b
 def steep_bay(seed):
     ctx = Ctx(seed); b = ctx.b; raf = [NL / 12 + NL / 6 * k for k in range(6)]
-    for s in (0, 1): h = steep_half(key_seed(seed, s), 0, NL, raf, (.18, .50)[s]); b.merge(h if s == 0 else turned(h, NL, ND))
+    for s in (0, 1): h = steep_half(key_seed(seed, s), 0, NL, raf, (.18, .50)[s], .0025); b.merge(h if s == 0 else turned(h, NL, ND))
     for k, x in enumerate(raf):                             # collar on every pair: no purlins in a roof this narrow
         z = .98; y = NF + (z + .05 - NZ) / NT + .02; tb(b, FL, x + .037, x + .080, y - .03, ND - y + .03, z - .05, z + .05, TIMBER, key_seed(seed, "co", k), "v", checks=1, step=.4, fix=(y + .05, ND - y - .05)); [bolt(b, (x + .080, q, z), (1, 0, 0), .010, k) for q in (y + .05, ND - y - .05)]
     tb(b, FL, 0, NL, ND / 2 - .018, ND / 2 + .018, NZR - .24, NZR + .01, TIMBER, key_seed(seed, "rb"), step=1.); ridge(ctx, (0, ND / 2, NRIDGE), (NL, ND / 2, NRIDGE), "clay", NT)
@@ -161,9 +166,9 @@ def pavilion(seed):
         for k in range(n): c0, c1 = xs[k] + .001, xs[k + 1] - .001; g = lambda c: (c / ap) * W / 2; prism(b, np.array([(g(c0), c0), (W - g(c0), c0), (W - g(c1), c1), (g(c1), c1)])[: (4 if k < n - 1 else 4)] if k < n - 1 else np.array([(g(c0), c0), (W - g(c0), c0), (W / 2, ap)]), fr, .026, TIMBER, key_seed(seed, "bd", q, k), grime=.5)
         p = poly.copy(); p[:2, 1] -= .055; roofing(b, fr, p, "slate", key_seed(seed, "sl", q), (.18, .30, .55, .45)[q], .035, ex=.17, wid=(.16, .26)); slab_hull(ctx, pl, poly)
         for k in range(12): a = W * (k + .5) / 12; cm = min(a, W - a) / (W / 2) * ap - .05; tb(b, fr, a - .032, a + .032, .03, max(cm, .14), -DECK - .085, -.030, TIMBER, key_seed(seed, "rf", q, k), "v", checks=int(k % 3 == 0), step=.8, r=.008) if cm > .16 else None      # rafter feet show below the eaves, one every 0.42 m
-        fw = frame((*o, 0), (e[1], -e[0], 0)); tb(b, fw, .0 if q % 2 else .02, PV - (.0 if q % 2 else .02), -.02, .115, -.24, -.06, TIMBER, key_seed(seed, "pl", q), step=.8, checks=1); tb(b, (O, np.stack([np.r_[e, 0.], np.r_[u, 0.], (0, 0, 1.)], 1)), .012 * (q % 2), W - .012 * (q % 2), -.004, .020, -.035, .070, TIMBER, key_seed(seed, "fa", q), checks=0, step=1.)
+        fw = frame((*o, 0), (e[1], -e[0], 0)); k_ = .062 if q % 2 else .075; tb(b, fw, k_, PV - k_, -.02, .062 * PT + DECK - .036, -.24, -.062, TIMBER, key_seed(seed, "pl", q), step=.8, checks=1); tb(b, (O, np.stack([np.r_[e, 0.], np.r_[u, 0.], (0, 0, 1.)], 1)), .012 * (q % 2), W - .012 * (q % 2), -.004, .020, -.035, .070, TIMBER, key_seed(seed, "fa", q), checks=0, step=1.)
         bx(b, fw, 0, PV, -.16, -.03, -.01, .045, LIME, key_seed(seed, "co", q), r=.010, grime=.5)
-    for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)): e = np.array([h + sx * (h + PO + .02), h + sy * (h + PO + .02), -(PO + .02) * PT + DECK + .030]); t = np.array([h + sx * .05, h + sy * .05, zt - .05 * PT + DECK + .030]); roll_cap(b, e, t, PT * .7, LEAD, key_seed(seed, "h", sx, sy), rad=.030, wing=.10, ln=.8)
+    for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)): e = np.array([h + sx * (h + PO + .02), h + sy * (h + PO + .02), -(PO + .02) * PT + DECK + .030]); t = np.array([h + sx * .05, h + sy * .05, zt - .05 * PT + DECK + .030]); roll_cap(b, e, t, PT * .7, LEAD, key_seed(seed, "h", sx, sy), rad=.030, wing=.10, ln=.8); roll_end(b, e, t, PT * .7, rad=.030, wing=.10)
     lathe(b, [(.26, -.115), (.255, -.105), (.13, -.035), (.075, .02), (.060, .07), (.075, .085), (.075, .11), (.045, .135), (.036, .22), (.060, .27), (.105, .345), (.112, .40), (.088, .46), (.038, .50), (.020, .56), (.014, .72), (0, .74)], (h, h, zt + DECK + .055), n=20, mat=COPPER, seed=4, grime=.45, along=True); boards(b, FL, .06, PV - .06, .06, PV - .06, -.022, 0., "v", key_seed(seed, "ce"), .18, .26, cheap=True, grime=.35)
     return done(ctx, module=None, pivot="front left corner of the building: x = 0 and y = 0 on the wall faces, z = 0 wall head", connections=[("wall_head", (0, 0, 0), (0, 0, -1)), ("top", (h, h, zt), (0, 0, 1))], view=dict(az=-55, eye=3.0, ground_z=-1.4), close=dict(at=(.0, .0, -.05), az=-48, pitch=2, dist=2.4),
         notes="Complete hipped roof for a square building 4 x 4 m (two 2 m wall panels a side): 24 degrees, narrow slates, 0.55 m eaves on bare rafter feet every 0.42 m, copper finial. Stone band under the eaves and boarded ceiling at the wall head are included.")
@@ -173,10 +178,10 @@ GDP, GH2, GPT, GOV, GL_, GX = 10., 5., tand(20), .75, 5., 3.2      # depth, half
 def gab_slope(ctx, O, e, u, polys, seed, moss):
     pl = Plane(O, e, u, GPT); fr = cov(pl); b = ctx.b
     for k, poly in enumerate(polys): p = ccw(pl.local(poly)); prism(b, p, fr, DECK - .004, TIMBER, key_seed(seed, "dk", k), grime=.6); q = p.copy(); m = q[:, 1] < p[:, 1].min() + 1e-6; q[m, 1] -= .055; roofing(b, fr, q, "slate", key_seed(seed, "sl", k), moss, .035, ex=.23, wid=(.24, .38)); slab_hull(ctx, pl, p)
-def gab_eave(b, p0, p1, seed, ext=(0., 0.), n=3):
+def gab_eave(b, p0, p1, seed, ext=(0., 0.), n=3, up=0.):
     """Broad boxed eave carried by pairs of shaped brackets, 1.67 m apart."""
     p0, p1 = np.asarray(p0, float), np.asarray(p1, float); d = unit(p1 - p0); f = frame((*p0, 0), (d[1], -d[0], 0)); Lg = np.linalg.norm(p1 - p0); ze = -GOV * GPT; a0, a1 = -ext[0], Lg + ext[1]
-    tb(b, f, a0, a1, ze - .10, ze + .040, GOV - .030, GOV - .002, TIMBER, key_seed(seed, "f"), checks=0, step=1.2, r=.005); boards(b, (f[0] + (0, 0, ze - .062), np.stack([f[1][:, 0], f[1][:, 2], -f[1][:, 1]], 1)), a0 + .02 * (ext[0] > 0), a1 - .02 * (ext[1] > 0), .0, GOV - .03, .0, .022, "u", key_seed(seed, "s"), .16, .24, cheap=True)
+    tb(b, f, a0, a1, ze - .10, ze + .040, GOV - .030, GOV - .002, TIMBER, key_seed(seed, "f"), checks=0, step=1.2, r=.005); boards(b, (f[0] + (0, 0, ze - .062 + up), np.stack([f[1][:, 0], f[1][:, 2], -f[1][:, 1]], 1)), a0 + .02 * (ext[0] > 0), a1 - .02 * (ext[1] > 0), .0, GOV - .03, .0, .022, "u", key_seed(seed, "s"), .16, .24, cheap=True)
     for k in range(n):
         for s in (-.11, .11):
             x = Lg * (k + .5) / n + s; g = (f[0] + f[1] @ np.array([x + .045, 0, 0]), np.stack([f[1][:, 2], f[1][:, 1], -f[1][:, 0]], 1)); pr = [(0, ze - .085), (0, ze - .62), (.075, ze - .62), (.095, ze - .55)] + [(.095 + .42 * math.sin(t), ze - .55 + .33 * (1 - math.cos(t)) ** .9) for t in np.linspace(.2, 1.45, 7)] + [(.60, ze - .20), (.60, ze - .085)]; core_ = ccw(pr)
@@ -194,15 +199,15 @@ def gablet_end(seed):
     gab_slope(ctx, (-e, -e, z0), (1, 0), (0, 1), [[(-e, -e), (L_, -e), (L_, GX), (GX, GX)], [(xv, GX), (L_, GX), (L_, GH2), (xv, GH2)]], key_seed(seed, "S"), .22)
     gab_slope(ctx, (L_, D_ + e, z0), (-1, 0), (0, -1), [[(L_, D_ + e), (-e, D_ + e), (GX, D_ - GX), (L_, D_ - GX)], [(L_, D_ - GX), (xv, D_ - GX), (xv, GH2), (L_, GH2)]], key_seed(seed, "N"), .55)
     gab_slope(ctx, (-e, D_ + e, z0), (0, -1), (1, 0), [[(-e, D_ + e), (-e, -e), (GX, GX), (GX, D_ - GX)]], key_seed(seed, "W"), .40)
-    for s in (0, 1): c = lambda u: (u, u if s == 0 else D_ - u, u * GPT + h); roll_cap(b, c(-e - .02), c(GX - .02), GPT * .7, LEAD, key_seed(seed, "h", s), rad=.040, wing=.15)
-    zt = GH2 * GPT; roll_cap(b, (xv - .03, GH2, zt + h), (L_, GH2, zt + h), GPT, LEAD, key_seed(seed, "r"), rad=.040, wing=.16)
+    for s in (0, 1): c = lambda u: (u, u if s == 0 else D_ - u, u * GPT + h); roll_cap(b, c(-e - .02), c(GX - .02), GPT * .7, LEAD, key_seed(seed, "h", s), rad=.040, wing=.15); roll_end(b, c(-e - .02), c(GX - .02), GPT * .7, rad=.040, wing=.149, drop=.022)
+    zt = GH2 * GPT; roll_cap(b, (xv - .03, GH2, zt + h), (L_, GH2, zt + h), GPT, LEAD, key_seed(seed, "r"), rad=.040, wing=.16); roll_end(b, (xv - .03, GH2, zt + h), (L_, GH2, zt + h), GPT, rad=.040, wing=.159, drop=.020)
     g = frame((GX, 0, 0), (-1, 0, 0)); zb = GX * GPT + .05; hw = GH2 - GX; n = 7; ap = zt - .02      # the small triangular gable with louvres
     for k in range(n): z = zb + .055 + (ap - zb - .13) * k / n; w = max(.10, (ap - z) / GPT - .16); box(b, (2 * w, .10, .012), g[0] + g[1] @ np.array([-GH2, z + .02, -.045]), g[1] @ rot("x", math.radians(42)), TIMBER, key_seed(seed, "lv", k), r=.002, grime=.6, moss=.1)
     prism(b, ccw([(-GH2 - hw - .1, zb - .10), (-GH2 + hw + .1, zb - .10), (-GH2, ap + .02)]), (g[0] - g[1][:, 2] * .13, g[1]), .02, GRIT, 3, grime=1.); tb(b, g, -GH2 - hw + .02, -GH2 + hw - .02, zb - .04, zb + .045, -.10, .012, TIMBER, key_seed(seed, "gs"), checks=1, step=.5); drape(b, g, -GH2 - hw - .02, -GH2 + hw + .02, zb - .05, zb + .02, .018, LEAD, 5, nu=15, nv=3, amp=.004)
     fw = cov(Plane((-e, D_ + e, z0), (0, -1), (1, 0), GPT)); cg = (GX + e) * math.sqrt(1 + GPT ** 2); drape(b, fw, GX + e - .05, D_ + e - GX + .05, cg - .22, cg + .03, .050, LEAD, key_seed(seed, "ga"), nu=17, nv=4, amp=.008)
     for s in (0, 1): y = lambda v: v if s == 0 else D_ - v; P = lambda v: np.array([xv - .014, y(v), v * GPT + .012]); ts(b, P(GX - .10), P(GH2 - .005), .028, .19, TIMBER, key_seed(seed, "bg", s), step=.6, checks=1); tb(b, FL, xv, GX, *sorted((y(GX + .25), y(GX + .33))), (GX + .25) * GPT - .10, (GX + .25) * GPT - .002, TIMBER, key_seed(seed, "pu", s), checks=0)
     f = frame((xv - .030, GH2, 0), (-1, 0, 0)); tb(b, f, -.055, .055, zt - .34, zt + .10, -.03, .022, TIMBER, key_seed(seed, "pend"), "v", checks=0); tb(b, g, -GH2 - .045, -GH2 + .045, zb, ap - .02, -.09, .006, TIMBER, key_seed(seed, "mp"), "v", checks=0)
-    gab_eave(b, (0, 0), (L_, 0), key_seed(seed, "eS"), (e, 0)); gab_eave(b, (0, D_), (0, 0), key_seed(seed, "eW"), (e - .03, e - .03), 6); gab_eave(b, (L_, D_), (0, D_), key_seed(seed, "eN"), (0, e)); hip_ceiling10(b, .05, L_, key_seed(seed, "c"))
+    gab_eave(b, (0, 0), (L_, 0), key_seed(seed, "eS"), (e, 0)); gab_eave(b, (0, D_), (0, 0), key_seed(seed, "eW"), (e - .03, e - .03), 6, up=.008); gab_eave(b, (L_, D_), (0, D_), key_seed(seed, "eN"), (0, e)); hip_ceiling10(b, .05, L_, key_seed(seed, "c"))
     ctx.hulls.append([(GX - .05, GX, zb - .1), (GX - .05, D_ - GX, zb - .1), (GX - .05, GH2, zt), (GX + .1, GX, zb - .1), (GX + .1, D_ - GX, zb - .1), (GX + .1, GH2, zt)]); return done(ctx, module=None, pivot="front left corner of the building: x = 0 and y = 0 on the wall faces, z = 0 wall head", connections=[("ridge_joint", (L_, 0, 0), (1, 0, 0))], view=dict(az=-132, eye=4.6, ground_z=-1.4), close=dict(at=(GX - .3, 5., 1.45), az=-160, pitch=12, dist=4.2),
         notes="Half of a hipped roof for a building 10 m deep, 20 degrees, 0.75 m eaves on pairs of shaped brackets 1.67 m apart. A louvred gablet above the hip airs the loft. Two ends, the second turned by 180 degrees at (10, 10, 0), cover a 10 x 10 m building; put ORRA-1023 Mid5m between them for longer ones. Boarded ceiling at wall-head level.")
 def hip_ceiling10(b, x0, x1, seed): boards(b, FL, x0, x1, .05, GDP - .05, -.022, 0., "v", seed, .20, .28, cheap=True, grime=.35)

@@ -19,3 +19,9 @@ The `_assembly_*.png` pictures place the finished meshes together with modules o
 * **Collision on open ground, in caves and under ledges** is fitted to the visible surface (`ground_hulls.py`): the plan is cut into up to 60 sloping rectangles per piece, cave roofs into up to 44 more. Measured on the finished files, the middle of the difference lies between -1.2 and +1.4 cm for every piece; on open ground 90 % of the points lie within about 13 cm (gravel chute `2125`: 19 cm). At the edges of caves and ledges it is more. Single pebbles and stones under about 0.15 m have none. Hollows lower than 1.2 m are closed, because nobody can stand there.
 * **Thin parts have no collision:** roots (`1634`, `2134`, `2634`), weed (`1637`), hanging moss (`1621`).
 * **Leaning and fallen pieces are static.** The pillar of `2621` and the slab of `2629` do not fall.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2129_ArchShelter_RockBench` and `2629_HalfDownShelter_RoofSlab`: open edges between the rock skins closed. Origin, size, connection points, collision and material names are unchanged.

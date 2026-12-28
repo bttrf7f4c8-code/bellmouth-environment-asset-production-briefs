@@ -4,7 +4,7 @@ from kit_front import *
 # ---------------------------------------------------------------- 1566 fish stall: three stone terraces that step out into the walk, passage under a round arch
 F4 = dict(x0=1.70, x1=3.646, zt=2.30, st=((.44, .62), (.70, .30), (.96, -.02)))           # height and front edge (in front of the wall) of the terraces
 def afish_front(seed):
-    ctx = Ctx(seed); b = ctx.b; s = Sd(seed); oa = dict(type="arch_open", x0=.40, x1=1.32, z0=0., z1=2.36, arch=.46); x0, x1 = F4["x0"], F4["x1"]; shell(ctx, L4, "plaster", [oa, dict(type="opening", x0=x0, x1=x1, z0=0., z1=F4["zt"])], None, .40, [(.38, 1.34), (x0 - .02, x1 + .02)]); surround(ctx, FR, dict(oa, no_jambs=True), "brick"); kerb(ctx, .40, 1.32, s("k"), n=1)
+    ctx = Ctx(seed); b = ctx.b; s = Sd(seed); oa = dict(type="arch_open", x0=.40, x1=1.32, z0=0., z1=2.36, arch=.46, seen_from_behind=True); x0, x1 = F4["x0"], F4["x1"]; shell(ctx, L4, "plaster", [oa, dict(type="opening", x0=x0, x1=x1, z0=0., z1=F4["zt"])], None, .40, [(.38, 1.34), (x0 - .02, x1 + .02)]); surround(ctx, FR, dict(oa, no_jambs=True), "brick"); kerb(ctx, .40, 1.32, s("k"), n=1)
     for a, c in ((.18, .412), (1.308, 1.53)): [bx(b, FR, a, c, .004 + k * .316 + .003, .004 + (k + 1) * .316 - .003, -.16, .024, LIME, s("j", a, k), hewn=True, r=.012, amp=.003, chips=.009, moss=.12 if not k else 0, grime=.45) for k in range(6)]
     T(b, x0 - .16, x1 + .16, F4["zt"] - .008, F4["zt"] + .20, -.20, .035, TIMBER, s("li"), r=.012, checks=2)
     z_ = ZB

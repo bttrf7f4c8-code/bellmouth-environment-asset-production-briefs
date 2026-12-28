@@ -28,3 +28,9 @@ by their connection points; plain walls, paving, water in the basins, ground and
 * **Loads and flow are rules of thumb.** Proportions were checked for plausibility, nothing was calculated.
 * The symbols on switch house and bins are simple drawings of our own (zigzag, leaf, jar, bricks). Change them if the project has its own signs.
 * Ladders on `0746` and `1246` need a ladder volume or climbing logic.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1260_PumpHall_WeirBay`: the gate post with screw and hand wheel at the start of the bay was cut in half and had no other half in the bay before; the railing had a gap of 10 cm at every joint. Each bay now carries whole posts and the railing runs through. `1260_PumpHall_WalkBay`: the railing posts at both ends are whole. The gate posts end in the coping and no longer show through the wall below it. At the open ends of both bays the cut faces no longer cover each other in one plane, and all cut parts are closed. `1242_FlywheelPump_CastHouse`: gap behind the ring closed. Origin, size, connection points, collision and material names are unchanged.

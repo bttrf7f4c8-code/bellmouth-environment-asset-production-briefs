@@ -5,6 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import wall_sites as Q, wall_hill as H, wall_repair as R
 from town_parts import *
 import orra_core as core
+from orra_settle import settle
 
 CAT = "Modular town architecture"
 def shell(seed, spec="", notes="", view=None, module=None, pivot=None, connections=(), flat=None):
@@ -14,13 +15,14 @@ def shell(seed, spec="", notes="", view=None, module=None, pivot=None, connectio
     return heavy(d)
 
 B = Batch("Batch_044", CAT + ", quayside, hillside and repaired", __file__)
-def close_view(fn):
+SETTLED = ("ApartmentsHill_Lower", "ApartmentsHill_Middle", "ApartmentsHill_Upper", "StairTowerHill", "StairTowerRepaired")          # stones and beams that ended in one plane stand 2 mm apart
+def close_view(fn, name=""):
     """Close-up picture at eye level: beside the first street door of a building, or on the face of a wall module."""
     def f(seed, **kw):
-        extra = {k: kw.pop(k) for k in ("slope", "cross", "exposure") if k in kw}; d = fn(seed, **kw); d["view"] = {**(d.get("view") or {}), **extra}; V = d["buf"].arrays()[0]; lo, hi = V.min(0), V.max(0); s = hi - lo; P = [p for k, p, n in d.get("connections", ()) if n[1] == -1 and "floor" in k and abs(p[2]) < 1.6] if s.max() > 4 else []
+        extra = {k: kw.pop(k) for k in ("slope", "cross", "exposure") if k in kw}; d = fn(seed, **kw); d["buf"] = settle(d["buf"], step=.002, rounds=8) if name in SETTLED else d["buf"]; d["view"] = {**(d.get("view") or {}), **extra}; V = d["buf"].arrays()[0]; lo, hi = V.min(0), V.max(0); s = hi - lo; P = [p for k, p, n in d.get("connections", ()) if n[1] == -1 and "floor" in k and abs(p[2]) < 1.6] if s.max() > 4 else []
         d.setdefault("close", dict(at=(P[0][0] + .5, P[0][1], P[0][2] + 1.45), az=-62, pitch=5, dist=5.2) if P else dict(at=(lo[0] + s[0] * .5, lo[1] + .2 * (s[1] < 1.2), min(1.35, hi[2] * .55)), az=-60, pitch=9, dist=min(4.8, 1.3 + .55 * s[0]))); return d
     return f
-def add(n, name, desc, fn, **kw): B.add(n, name, desc, CAT, close_view(fn), priority="P2_Map_Variation", **kw)
+def add(n, name, desc, fn, **kw): B.add(n, name, desc, CAT, close_view(fn, name), priority="P2_Map_Variation", **kw)
 party = lambda w: dict(module=(w, 0., 3.), connections=[("party_left", (0, 0, 0), (-1, 0, 0)), ("party_right", (w, 0, 0), (1, 0, 0)), ("storey_above", (0, 0, 3), (0, 0, 1))], flat=w)
 TOWER = "front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level"
 N1, N2, N3, N4, N5, N6 = "Rough limestone wall panel", "Whitewashed lime-plaster wall panel", "Weathered timber-frame wall panel", "Dark fired-brick foundation wall", "Curved corner masonry module", "Chamfered street corner facade"

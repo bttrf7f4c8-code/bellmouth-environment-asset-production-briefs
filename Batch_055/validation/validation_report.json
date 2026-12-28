@@ -6,7 +6,7 @@
  "batch": "Batch_055",
  "blender": "5.2.6 LTS",
  "partial": false,
- "manifest_sha256": "c95162dd2dabab7ffa897f5087669162a57090cda08c4df7bb11b60b7f7923b4",
+ "manifest_sha256": "4ee11c1968f10361d91a1607e48a1fe82b26cf81ea59db3d1b99f2cce643d4e0",
  "thresholds": {
   "bounds_m": 0.002,
   "transform": 0.0001,
@@ -39,6 +39,7 @@
   "seam_m": 0.001,
   "seam_plane_m": 0.0005,
   "seam_warn_share": 0.01,
+  "seam_back_m": 0.006,
   "color_eps": 0.001
  },
  "scope": "File-level checks in Blender only. Not tested in Unreal.",
@@ -1101,7 +1102,7 @@
      46.7271
     ]
    },
-   "seconds": 0.11,
+   "seconds": 0.13,
    "result": "PASS"
   },
   {
@@ -1713,7 +1714,7 @@
      24.8224
     ]
    },
-   "seconds": 0.1,
+   "seconds": 0.06,
    "result": "PASS"
   },
   {
@@ -2026,7 +2027,7 @@
      89.5056
     ]
    },
-   "seconds": 0.54,
+   "seconds": 0.39,
    "result": "PASS"
   },
   {
@@ -2351,7 +2352,7 @@
      19.8003
     ]
    },
-   "seconds": 0.2,
+   "seconds": 0.21,
    "result": "PASS"
   },
   {
@@ -2619,16 +2620,16 @@
     {
      "check": "seam_x",
      "level": "PASS",
-     "reason": "all 144 open seam vertices lie within 1 mm of the opposite edge; all 6 capped seam vertices lie within 1 mm of the opposite edge",
+     "reason": "all 64 open seam vertices lie within 1 mm of the opposite edge; all 118 capped seam vertices lie within 1 mm of the opposite edge",
      "data": {
       "plane_m": 0.0,
       "rise_m": 0.0,
       "open": {
-       "vertices": 144,
+       "vertices": 64,
        "off": 0
       },
       "capped": {
-       "vertices": 6,
+       "vertices": 118,
        "off": 0
       }
      }
@@ -2692,7 +2693,7 @@
      48.1559
     ]
    },
-   "seconds": 0.2,
+   "seconds": 0.15,
    "result": "PASS"
   },
   {
@@ -2960,12 +2961,12 @@
     {
      "check": "seam_x",
      "level": "WARN",
-     "reason": "2 of 570 open seam vertices are more than 1 mm from the opposite edge (worst 3.4 mm)",
+     "reason": "2 of 296 open seam vertices are more than 1 mm from the opposite edge (worst 3.4 mm); all 482 capped seam vertices lie within 1 mm of the opposite edge",
      "data": {
       "plane_m": 0.0,
       "rise_m": 0.0,
       "open": {
-       "vertices": 570,
+       "vertices": 296,
        "off": 2,
        "max_gap_m": 0.0034,
        "median_bad_gap_m": 0.0034,
@@ -2983,15 +2984,19 @@
         ],
         [
          2.0,
-         0.024,
-         2.538
+         0.033,
+         2.694
         ],
         [
          2.0,
-         0.03,
-         2.538
+         0.056,
+         2.849
         ]
        ]
+      },
+      "capped": {
+       "vertices": 482,
+       "off": 0
       }
      }
     }
@@ -3054,7 +3059,7 @@
      40.0622
     ]
    },
-   "seconds": 0.28,
+   "seconds": 0.29,
    "result": "WARN"
   },
   {
@@ -3315,12 +3320,16 @@
     {
      "check": "seam_x",
      "level": "PASS",
-     "reason": "all 112 open seam vertices lie within 1 mm of the opposite edge",
+     "reason": "all 46 open seam vertices lie within 1 mm of the opposite edge; all 90 capped seam vertices lie within 1 mm of the opposite edge",
      "data": {
       "plane_m": 0.0,
       "rise_m": 0.0,
       "open": {
-       "vertices": 112,
+       "vertices": 46,
+       "off": 0
+      },
+      "capped": {
+       "vertices": 90,
        "off": 0
       }
      }
@@ -3383,7 +3392,7 @@
      50.2135
     ]
    },
-   "seconds": 0.28,
+   "seconds": 0.3,
    "result": "PASS"
   },
   {
@@ -3500,12 +3509,12 @@
      "reason": "['UVMap'] present and finite",
      "data": {
       "uv_min": [
-       -0.136,
+       -0.142,
        0.011
       ],
       "uv_max": [
-       3.408,
-       6.557
+       3.414,
+       6.581
       ]
      }
     },
@@ -3524,10 +3533,10 @@
      "data": {
       "per_material": {
        "M_BM_JointGrit": {
-        "uv_per_m": 0.9832,
+        "uv_per_m": 0.9862,
         "expected": 1.0,
-        "ratio": 0.983,
-        "texels_per_m": 1007.0
+        "ratio": 0.986,
+        "texels_per_m": 1010.0
        },
        "M_BM_LimestoneWeathered": {
         "uv_per_m": 0.4912,
@@ -3581,7 +3590,7 @@
      "level": "PASS",
      "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
      "data": {
-      "corners": 2933
+      "corners": 2928
      }
     },
     {
@@ -3633,8 +3642,8 @@
      "reason": "not declared as continuously tiling"
     }
    ],
-   "sha256": "aaa1a17c3df8bf1028d1aba831763aab5902df80f2039faee42cf117a88799f0",
-   "bytes": 182652,
+   "sha256": "5395682b659f9dc84ffc60794d1c9604d833854750f1e54fe530de40344d1287",
+   "bytes": 182620,
    "triangles": 3588,
    "vertices": 1896,
    "bounds_min_m": [
@@ -3652,43 +3661,43 @@
     0.90618,
     4.80026
    ],
-   "surface_area_m2": 30.671,
+   "surface_area_m2": 30.938,
    "material_slots": [
     "M_BM_JointGrit",
     "M_BM_LimestoneWeathered"
    ],
    "ucx_hulls": 2,
    "geometry_fingerprint": {
-    "hash": "58c61efbd76ef970f9c97366",
+    "hash": "100230079eb80814a24be2db",
     "triangles": 3588,
     "vertices": 1896,
-    "area_m2": 30.670636,
+    "area_m2": 30.938169,
     "dims_m": [
      0.9067,
      0.9062,
      4.8003
     ],
     "moments": [
-     0.0353187,
-     0.0349532,
-     1.88289,
-     0.00193799,
-     0.030828,
-     0.033661
+     0.0356777,
+     0.0353156,
+     1.88495,
+     0.0019305,
+     0.0308455,
+     0.0336607
     ],
     "third": [
-     -0.000997498,
-     -0.00088992,
-     1.58928
+     -0.000990691,
+     -0.000882294,
+     1.57406
     ],
     "shape": [
-     0.016986,
-     0.018415,
-     0.964599,
-     15.7031
+     0.0171502,
+     0.0185695,
+     0.96428,
+     15.8175
     ]
    },
-   "seconds": 0.13,
+   "seconds": 0.11,
    "result": "PASS"
   },
   {
@@ -3786,7 +3795,7 @@
     {
      "check": "counts",
      "level": "PASS",
-     "reason": "15722 triangles, 8927 vertices"
+     "reason": "15718 triangles, 8923 vertices"
     },
     {
      "check": "material_slots",
@@ -3796,8 +3805,8 @@
       "triangles_per_slot": {
        "M_BM_LimestoneWeathered": 12528,
        "M_BM_JointGrit": 84,
-       "M_BM_TimberWeathered": 1316,
-       "M_BM_TimberEndGrain": 234,
+       "M_BM_TimberWeathered": 1314,
+       "M_BM_TimberEndGrain": 232,
        "M_BM_PaintedTimber_SageGreen": 1344,
        "M_BM_HallGlass": 216
       }
@@ -3821,9 +3830,9 @@
     {
      "check": "uv_area",
      "level": "PASS",
-     "reason": "0 of 15722 triangles (0.00%) have no UV area",
+     "reason": "0 of 15718 triangles (0.00%) have no UV area",
      "data": {
-      "mirrored_uv_share": 0.1504
+      "mirrored_uv_share": 0.1503
      }
     },
     {
@@ -3914,7 +3923,7 @@
      "level": "PASS",
      "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
      "data": {
-      "corners": 13733
+      "corners": 13742
      }
     },
     {
@@ -3930,7 +3939,7 @@
      "level": "PASS",
      "reason": "informational: 149 open shell(s), 149 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
      "data": {
-      "open_edges": 1364
+      "open_edges": 1360
      }
     },
     {
@@ -3963,25 +3972,25 @@
     {
      "check": "seam_x",
      "level": "PASS",
-     "reason": "all 164 open seam vertices lie within 1 mm of the opposite edge; all 6 capped seam vertices lie within 1 mm of the opposite edge",
+     "reason": "all 94 open seam vertices lie within 1 mm of the opposite edge; all 116 capped seam vertices lie within 1 mm of the opposite edge",
      "data": {
       "plane_m": 0.0,
       "rise_m": 0.0,
       "open": {
-       "vertices": 164,
+       "vertices": 94,
        "off": 0
       },
       "capped": {
-       "vertices": 6,
+       "vertices": 116,
        "off": 0
       }
      }
     }
    ],
-   "sha256": "0d18bf6185f781e5ab25b6a43d7915f26738b93a8e8e19d7ce5bde0069d8aa6e",
-   "bytes": 745628,
-   "triangles": 15722,
-   "vertices": 8927,
+   "sha256": "0430f125e93678f3836e83d0e91267c4bcb9f1415c605f7b9457e9146a2981b0",
+   "bytes": 745708,
+   "triangles": 15718,
+   "vertices": 8923,
    "bounds_min_m": [
     -0.00445,
     -0.18086,
@@ -4008,33 +4017,33 @@
    ],
    "ucx_hulls": 2,
    "geometry_fingerprint": {
-    "hash": "757ae5443f605becebcca7c1",
-    "triangles": 15722,
-    "vertices": 8927,
-    "area_m2": 55.107862,
+    "hash": "8402fcc927cab983c0a029c0",
+    "triangles": 15718,
+    "vertices": 8923,
+    "area_m2": 55.107896,
     "dims_m": [
      2.0096,
      0.5002,
      3.6165
     ],
     "moments": [
-     0.289034,
-     0.00839786,
-     0.80595,
-     0.000192236,
-     0.00105701,
-     -0.0222742
+     0.289035,
+     0.00839785,
+     0.805952,
+     0.000191927,
+     0.00103194,
+     -0.0222743
     ],
     "third": [
-     -0.000387961,
-     7.16535e-06,
-     0.353374
+     -0.00036919,
+     7.17321e-06,
+     0.353375
     ],
     "shape": [
-     0.0070475,
+     0.00704748,
      0.261951,
      0.731001,
-     49.9445
+     49.9444
     ]
    },
    "seconds": 0.26,
@@ -4404,7 +4413,7 @@
      23.3057
     ]
    },
-   "seconds": 0.25,
+   "seconds": 0.21,
    "result": "PASS"
   },
   {
@@ -4724,7 +4733,7 @@
      14.5716
     ]
    },
-   "seconds": 0.08,
+   "seconds": 0.11,
    "result": "PASS"
   },
   {
@@ -5039,7 +5048,7 @@
      35.0272
     ]
    },
-   "seconds": 0.06,
+   "seconds": 0.1,
    "result": "PASS"
   },
   {
@@ -5384,7 +5393,7 @@
      48.8079
     ]
    },
-   "seconds": 0.32,
+   "seconds": 0.29,
    "result": "PASS"
   },
   {
@@ -5705,7 +5714,7 @@
      39.4811
     ]
    },
-   "seconds": 0.09,
+   "seconds": 0.07,
    "result": "PASS"
   },
   {
@@ -6020,7 +6029,7 @@
      6.85387
     ]
    },
-   "seconds": 0.05,
+   "seconds": 0.08,
    "result": "PASS"
   },
   {
@@ -6646,7 +6655,7 @@
      57.767
     ]
    },
-   "seconds": 0.18,
+   "seconds": 0.21,
    "result": "PASS"
   },
   {
@@ -6959,7 +6968,7 @@
      20.1273
     ]
    },
-   "seconds": 0.09,
+   "seconds": 0.14,
    "result": "WARN"
   },
   {
@@ -7264,7 +7273,7 @@
      51.1848
     ]
    },
-   "seconds": 0.07,
+   "seconds": 0.1,
    "result": "PASS"
   },
   {
@@ -7579,7 +7588,7 @@
      4.99607
     ]
    },
-   "seconds": 0.05,
+   "seconds": 0.08,
    "result": "PASS"
   },
   {
@@ -7886,7 +7895,7 @@
      4.25461
     ]
    },
-   "seconds": 0.05,
+   "seconds": 0.08,
    "result": "PASS"
   },
   {
@@ -8084,7 +8093,7 @@
      "level": "PASS",
      "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
      "data": {
-      "corners": 10660
+      "corners": 10659
      }
     },
     {
@@ -8136,8 +8145,8 @@
      "reason": "not declared as continuously tiling"
     }
    ],
-   "sha256": "e7e89e719422c832e04ae1cd22ca61c2306d369b79afcadc9bd709285eecbd97",
-   "bytes": 630012,
+   "sha256": "a9aa8807ef7aee46705658032c53e2170883a48a4fc4a2f8724b6944d412e501",
+   "bytes": 630060,
    "triangles": 13368,
    "vertices": 7216,
    "bounds_min_m": [
@@ -8162,7 +8171,7 @@
    ],
    "ucx_hulls": 2,
    "geometry_fingerprint": {
-    "hash": "d7f4303a5261e02c7689e6e3",
+    "hash": "e41a372d626ba4c48f4e188c",
     "triangles": 13368,
     "vertices": 7216,
     "area_m2": 55.858304,
@@ -8172,26 +8181,26 @@
      2.1659
     ],
     "moments": [
-     0.320115,
+     0.32014,
      0.015782,
      0.307912,
-     0.000552047,
-     -0.0633228,
-     0.000107495
+     0.000551986,
+     -0.0633428,
+     0.000107528
     ],
     "third": [
-     0.000294485,
-     -7.21102e-06,
-     -8.6122e-05
+     0.000296606,
+     -7.21192e-06,
+     -8.60783e-05
     ],
     "shape": [
-     0.0245117,
-     0.388933,
-     0.586556,
-     86.7622
+     0.0245108,
+     0.388904,
+     0.586585,
+     86.7589
     ]
    },
-   "seconds": 0.1,
+   "seconds": 0.2,
    "result": "PASS"
   },
   {
@@ -8254,12 +8263,12 @@
       "unit_scale_factor": 1.0,
       "raw_size_file_axes": [
        400.76,
-       456.917,
+       456.925,
        136.921
       ],
       "expected_cm_file_axes": [
        400.76,
-       456.92,
+       456.93,
        136.92
       ]
      }
@@ -8272,7 +8281,7 @@
       "min_m": [
        -0.0035,
        -0.68365,
-       -0.75357
+       -0.75365
       ],
       "max_m": [
        4.0041,
@@ -8366,7 +8375,7 @@
       ],
       "max": [
        0.12,
-       0.333,
+       0.338,
        1.0,
        0.65
       ],
@@ -8396,7 +8405,7 @@
      "level": "PASS",
      "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
      "data": {
-      "corners": 11340
+      "corners": 11338
      }
     },
     {
@@ -8448,14 +8457,14 @@
      "reason": "not declared as continuously tiling"
     }
    ],
-   "sha256": "01663bdee15787592a5a49c4a8e8e0253703992bff36dd96e7024b91b6dd400d",
-   "bytes": 581260,
+   "sha256": "aec8278527681fb9974e1402edf73f7d88abdcf4e2a6b69d9d31790c5185a5ba",
+   "bytes": 581132,
    "triangles": 12792,
    "vertices": 6686,
    "bounds_min_m": [
     -0.0035,
     -0.68365,
-    -0.75357
+    -0.75365
    ],
    "bounds_max_m": [
     4.0041,
@@ -8465,9 +8474,9 @@
    "dimensions_m": [
     4.0076,
     1.36921,
-    4.56917
+    4.56925
    ],
-   "surface_area_m2": 80.168,
+   "surface_area_m2": 79.683,
    "material_slots": [
     "M_BM_JointGrit",
     "M_BM_LimestoneWeathered",
@@ -8475,36 +8484,36 @@
    ],
    "ucx_hulls": 15,
    "geometry_fingerprint": {
-    "hash": "8d2bcf7993f29b6101c1eef1",
+    "hash": "ef3815fa5eed035598ede363",
     "triangles": 12792,
     "vertices": 6686,
-    "area_m2": 80.167983,
+    "area_m2": 79.683284,
     "dims_m": [
      4.0076,
      1.3692,
-     4.5692
+     4.5693
     ],
     "moments": [
-     2.49452,
-     0.106089,
-     0.519589,
-     8.93871e-05,
-     -0.00351006,
-     0.00600015
+     2.49312,
+     0.105975,
+     0.520225,
+     0.000267624,
+     -0.00345024,
+     0.0059162
     ],
     "third": [
-     -0.00274135,
-     0.000852579,
-     0.367134
+     -0.00248799,
+     0.000768294,
+     0.369484
     ],
     "shape": [
-     0.0339728,
-     0.16655,
-     0.799477,
-     25.6932
+     0.0339466,
+     0.1668,
+     0.799253,
+     25.5451
     ]
    },
-   "seconds": 0.1,
+   "seconds": 0.2,
    "result": "PASS"
   },
   {
@@ -8817,7 +8826,7 @@
      29.1034
     ]
    },
-   "seconds": 0.23,
+   "seconds": 0.43,
    "result": "PASS"
   },
   {
@@ -9146,7 +9155,7 @@
      36.1847
     ]
    },
-   "seconds": 0.12,
+   "seconds": 0.23,
    "result": "PASS"
   },
   {
@@ -9470,7 +9479,7 @@
      8.31294
     ]
    },
-   "seconds": 0.06,
+   "seconds": 0.11,
    "result": "PASS"
   },
   {
@@ -9791,7 +9800,7 @@
      34.0641
     ]
    },
-   "seconds": 0.17,
+   "seconds": 0.27,
    "result": "PASS"
   },
   {
@@ -10104,7 +10113,7 @@
      20.6917
     ]
    },
-   "seconds": 0.13,
+   "seconds": 0.22,
    "result": "PASS"
   },
   {
@@ -10457,7 +10466,7 @@
      40.9442
     ]
    },
-   "seconds": 0.76,
+   "seconds": 0.83,
    "result": "PASS"
   },
   {
@@ -10818,7 +10827,7 @@
      24.9552
     ]
    },
-   "seconds": 0.26,
+   "seconds": 0.32,
    "result": "PASS"
   },
   {
@@ -11119,7 +11128,7 @@
      2.26721
     ]
    },
-   "seconds": 0.08,
+   "seconds": 0.1,
    "result": "WARN"
   },
   {
@@ -11552,12 +11561,12 @@
      "data": {
       "unit_scale_factor": 1.0,
       "raw_size_file_axes": [
-       200.188,
+       200.12,
        300.067,
        21.19
       ],
       "expected_cm_file_axes": [
-       200.19,
+       200.12,
        300.07,
        21.19
       ]
@@ -11566,10 +11575,10 @@
     {
      "check": "bounds",
      "level": "PASS",
-     "reason": "within 2 mm; size [2.002, 0.212, 3.001] m",
+     "reason": "within 2 mm; size [2.001, 0.212, 3.001] m",
      "data": {
       "min_m": [
-       -0.00128,
+       -0.0006,
        -0.0399,
        -0.00449
       ],
@@ -11588,7 +11597,7 @@
     {
      "check": "counts",
      "level": "PASS",
-     "reason": "5470 triangles, 6248 vertices"
+     "reason": "5482 triangles, 6256 vertices"
     },
     {
      "check": "material_slots",
@@ -11596,7 +11605,7 @@
      "reason": "5 slot(s), all used",
      "data": {
       "triangles_per_slot": {
-       "M_BM_TimberWeathered": 1886,
+       "M_BM_TimberWeathered": 1898,
        "M_BM_TimberEndGrain": 198,
        "M_BM_TimberWeathered_Tarred": 602,
        "M_BM_HarborTimberBleached": 2490,
@@ -11611,7 +11620,7 @@
      "data": {
       "uv_min": [
        -0.68,
-       0.008
+       -0.002
       ],
       "uv_max": [
        2.567,
@@ -11622,9 +11631,9 @@
     {
      "check": "uv_area",
      "level": "PASS",
-     "reason": "0 of 5470 triangles (0.00%) have no UV area",
+     "reason": "0 of 5482 triangles (0.00%) have no UV area",
      "data": {
-      "mirrored_uv_share": 0.706
+      "mirrored_uv_share": 0.7049
      }
     },
     {
@@ -11711,15 +11720,15 @@
      "level": "PASS",
      "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
      "data": {
-      "corners": 4537
+      "corners": 4544
      }
     },
     {
      "check": "winding",
      "level": "PASS",
-     "reason": "0 closed shells face outward",
+     "reason": "1 closed shells face outward",
      "data": {
-      "closed_shells": 0
+      "closed_shells": 1
      }
     },
     {
@@ -11760,23 +11769,27 @@
     {
      "check": "seam_x",
      "level": "PASS",
-     "reason": "all 792 open seam vertices lie within 1 mm of the opposite edge",
+     "reason": "all 164 open seam vertices lie within 1 mm of the opposite edge; all 660 capped seam vertices lie within 1 mm of the opposite edge",
      "data": {
       "plane_m": 0.0,
       "rise_m": 0.0,
       "open": {
-       "vertices": 792,
+       "vertices": 164,
+       "off": 0
+      },
+      "capped": {
+       "vertices": 660,
        "off": 0
       }
      }
     }
    ],
-   "sha256": "156c19f9fb84f4c02a2af2e952444d9de2b81ba078841f25b829310ace3aa588",
-   "bytes": 288236,
-   "triangles": 5470,
-   "vertices": 6248,
+   "sha256": "20fda343f652875a67191453575c5a144a795589c45592054bd671e0ef30d94c",
+   "bytes": 288780,
+   "triangles": 5482,
+   "vertices": 6256,
    "bounds_min_m": [
-    -0.00128,
+    -0.0006,
     -0.0399,
     -0.00449
    ],
@@ -11786,11 +11799,11 @@
     2.99618
    ],
    "dimensions_m": [
-    2.00188,
+    2.0012,
     0.2119,
     3.00067
    ],
-   "surface_area_m2": 29.734,
+   "surface_area_m2": 41.732,
    "material_slots": [
     "M_BM_TimberWeathered",
     "M_BM_TimberEndGrain",
@@ -11800,36 +11813,36 @@
    ],
    "ucx_hulls": 1,
    "geometry_fingerprint": {
-    "hash": "093b0f6fcd26bafecd768e1a",
-    "triangles": 5470,
-    "vertices": 6248,
-    "area_m2": 29.734289,
+    "hash": "bbbebb2c7a6dda0e60dd25f2",
+    "triangles": 5482,
+    "vertices": 6256,
+    "area_m2": 41.731898,
     "dims_m": [
-     2.0019,
+     2.0012,
      0.2119,
      3.0007
     ],
     "moments": [
-     0.259102,
-     0.00183954,
-     0.809118,
-     -0.000153192,
-     0.00176207,
-     0.00181081
+     0.216791,
+     0.00142024,
+     0.648587,
+     -0.000105711,
+     0.00141452,
+     0.00133772
     ],
     "third": [
-     -0.000405311,
-     0.000116817,
-     -0.0182537
+     -0.00021667,
+     0.00010869,
+     -0.011101
     ],
     "shape": [
-     0.00171522,
-     0.242133,
-     0.756152,
-     27.7875
+     0.00163524,
+     0.2501,
+     0.748265,
+     48.1449
     ]
    },
-   "seconds": 0.18,
+   "seconds": 0.24,
    "result": "PASS"
   },
   {
@@ -12104,12 +12117,16 @@
     {
      "check": "seam_x",
      "level": "PASS",
-     "reason": "all 112 open seam vertices lie within 1 mm of the opposite edge",
+     "reason": "all 52 open seam vertices lie within 1 mm of the opposite edge; all 96 capped seam vertices lie within 1 mm of the opposite edge",
      "data": {
       "plane_m": 0.0,
       "rise_m": 0.0,
       "open": {
-       "vertices": 112,
+       "vertices": 52,
+       "off": 0
+      },
+      "capped": {
+       "vertices": 96,
        "off": 0
       }
      }
@@ -12174,7 +12191,7 @@
      38.3129
     ]
    },
-   "seconds": 0.33,
+   "seconds": 0.65,
    "result": "PASS"
   },
   {
@@ -12481,7 +12498,7 @@
      27.0172
     ]
    },
-   "seconds": 0.19,
+   "seconds": 0.15,
    "result": "PASS"
   },
   {
@@ -12763,12 +12780,16 @@
     {
      "check": "seam_x",
      "level": "PASS",
-     "reason": "all 616 open seam vertices lie within 1 mm of the opposite edge",
+     "reason": "all 274 open seam vertices lie within 1 mm of the opposite edge; all 570 capped seam vertices lie within 1 mm of the opposite edge",
      "data": {
       "plane_m": 0.0,
       "rise_m": 0.0,
       "open": {
-       "vertices": 616,
+       "vertices": 274,
+       "off": 0
+      },
+      "capped": {
+       "vertices": 570,
        "off": 0
       }
      }
@@ -12834,7 +12855,7 @@
      16.8198
     ]
    },
-   "seconds": 0.24,
+   "seconds": 0.25,
    "result": "PASS"
   },
   {
@@ -13154,7 +13175,7 @@
      20.5012
     ]
    },
-   "seconds": 0.12,
+   "seconds": 0.13,
    "result": "PASS"
   },
   {
@@ -13216,12 +13237,12 @@
      "data": {
       "unit_scale_factor": 1.0,
       "raw_size_file_axes": [
-       199.96,
+       199.968,
        331.485,
        57.008
       ],
       "expected_cm_file_axes": [
-       199.96,
+       199.97,
        331.49,
        57.01
       ]
@@ -13233,7 +13254,7 @@
      "reason": "within 2 mm; size [2.0, 0.57, 3.315] m",
      "data": {
       "min_m": [
-       0.0002,
+       0.00012,
        -0.39672,
        -0.31948
       ],
@@ -13252,7 +13273,7 @@
     {
      "check": "counts",
      "level": "PASS",
-     "reason": "5452 triangles, 4921 vertices"
+     "reason": "5488 triangles, 4945 vertices"
     },
     {
      "check": "material_slots",
@@ -13260,7 +13281,7 @@
      "reason": "8 slot(s), all used",
      "data": {
       "triangles_per_slot": {
-       "M_BM_TimberWeathered": 2066,
+       "M_BM_TimberWeathered": 2102,
        "M_BM_TimberEndGrain": 296,
        "M_BM_HarborTimberBleached": 688,
        "M_BM_TimberWeathered_Tarred": 1004,
@@ -13289,9 +13310,9 @@
     {
      "check": "uv_area",
      "level": "PASS",
-     "reason": "0 of 5452 triangles (0.00%) have no UV area",
+     "reason": "0 of 5488 triangles (0.00%) have no UV area",
      "data": {
-      "mirrored_uv_share": 0.7267
+      "mirrored_uv_share": 0.723
      }
     },
     {
@@ -13301,10 +13322,10 @@
      "data": {
       "per_material": {
        "M_BM_TimberWeathered": {
-        "uv_per_m": 0.502,
+        "uv_per_m": 0.5,
         "expected": 0.5,
-        "ratio": 1.004,
-        "texels_per_m": 1028.0
+        "ratio": 1.0,
+        "texels_per_m": 1024.0
        },
        "M_BM_TimberEndGrain": {
         "uv_per_m": 1.9997,
@@ -13394,15 +13415,15 @@
      "level": "PASS",
      "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
      "data": {
-      "corners": 5434
+      "corners": 5469
      }
     },
     {
      "check": "winding",
      "level": "PASS",
-     "reason": "1 closed shells face outward",
+     "reason": "4 closed shells face outward",
      "data": {
-      "closed_shells": 1
+      "closed_shells": 4
      }
     },
     {
@@ -13446,12 +13467,12 @@
      "reason": "not declared as continuously tiling"
     }
    ],
-   "sha256": "66b514f0914628da15c688d6a0a9756b3062a23e88b689779f657711fb7b7470",
-   "bytes": 302652,
-   "triangles": 5452,
-   "vertices": 4921,
+   "sha256": "d62c1a05eca061a86e4d8de43ee4fa71220d52c073f4cf76ca70e9c1cad9932e",
+   "bytes": 304396,
+   "triangles": 5488,
+   "vertices": 4945,
    "bounds_min_m": [
-    0.0002,
+    0.00012,
     -0.39672,
     -0.31948
    ],
@@ -13461,11 +13482,11 @@
     2.99538
    ],
    "dimensions_m": [
-    1.9996,
+    1.99968,
     0.57007,
     3.31485
    ],
-   "surface_area_m2": 26.932,
+   "surface_area_m2": 31.919,
    "material_slots": [
     "M_BM_TimberWeathered",
     "M_BM_TimberEndGrain",
@@ -13478,36 +13499,36 @@
    ],
    "ucx_hulls": 4,
    "geometry_fingerprint": {
-    "hash": "cc065a7c4b01ca41acfbda88",
-    "triangles": 5452,
-    "vertices": 4921,
-    "area_m2": 26.931945,
+    "hash": "8a95db89f52846d66e5ad9d4",
+    "triangles": 5488,
+    "vertices": 4945,
+    "area_m2": 31.91949,
     "dims_m": [
-     1.9996,
+     1.9997,
      0.5701,
      3.3149
     ],
     "moments": [
-     0.383729,
-     0.0113303,
-     1.00668,
-     1.94353e-05,
-     -0.000483416,
-     -0.00550305
+     0.372145,
+     0.00956247,
+     0.930821,
+     2.01196e-05,
+     -0.000450165,
+     -0.00429661
     ],
     "third": [
-     0.000289248,
-     -0.00175556,
-     -0.522955
+     0.000270474,
+     -0.00150139,
+     -0.610205
     ],
     "shape": [
-     0.00806134,
-     0.273752,
-     0.718187,
-     19.2133
+     0.00727027,
+     0.283532,
+     0.709197,
+     24.3191
     ]
    },
-   "seconds": 0.16,
+   "seconds": 0.13,
    "result": "PASS"
   },
   {
@@ -13853,7 +13874,7 @@
      13.8273
     ]
    },
-   "seconds": 0.11,
+   "seconds": 0.1,
    "result": "WARN"
   },
   {
@@ -13865,7 +13886,7 @@
     {
      "check": "file_present",
      "level": "PASS",
-     "reason": "0.19 MB"
+     "reason": "0.20 MB"
     },
     {
      "check": "finite_coords",
@@ -13951,7 +13972,7 @@
     {
      "check": "counts",
      "level": "PASS",
-     "reason": "3442 triangles, 3991 vertices"
+     "reason": "3666 triangles, 4257 vertices"
     },
     {
      "check": "material_slots",
@@ -13959,7 +13980,7 @@
      "reason": "4 slot(s), all used",
      "data": {
       "triangles_per_slot": {
-       "M_BM_TimberWeathered": 446,
+       "M_BM_TimberWeathered": 670,
        "M_BM_HarborTimberBleached": 2592,
        "M_BM_TimberEndGrain": 72,
        "M_BM_PaintedTimber_Cream": 332
@@ -13984,9 +14005,9 @@
     {
      "check": "uv_area",
      "level": "PASS",
-     "reason": "0 of 3442 triangles (0.00%) have no UV area",
+     "reason": "0 of 3666 triangles (0.00%) have no UV area",
      "data": {
-      "mirrored_uv_share": 0.7809
+      "mirrored_uv_share": 0.7466
      }
     },
     {
@@ -14067,23 +14088,23 @@
      "level": "PASS",
      "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
      "data": {
-      "corners": 3364
+      "corners": 3599
      }
     },
     {
      "check": "winding",
      "level": "PASS",
-     "reason": "0 closed shells face outward",
+     "reason": "7 closed shells face outward",
      "data": {
-      "closed_shells": 0
+      "closed_shells": 7
      }
     },
     {
      "check": "open_shells",
      "level": "PASS",
-     "reason": "informational: 653 open shell(s), 653 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "reason": "informational: 688 open shell(s), 688 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
      "data": {
-      "open_edges": 3264
+      "open_edges": 3474
      }
     },
     {
@@ -14119,10 +14140,10 @@
      "reason": "not declared as continuously tiling"
     }
    ],
-   "sha256": "0313d35824fb8bdc5a7cad7fce242baceab21fa296f229d7b80bf3dbab32c8b3",
-   "bytes": 191548,
-   "triangles": 3442,
-   "vertices": 3991,
+   "sha256": "a726a8dbe7582d8aa1a2cd26868ad72c29406f4fb47ad271df15241f6d1f4612",
+   "bytes": 201276,
+   "triangles": 3666,
+   "vertices": 4257,
    "bounds_min_m": [
     -0.03218,
     -0.03551,
@@ -14138,7 +14159,7 @@
     0.18951,
     1.63434
    ],
-   "surface_area_m2": 8.216,
+   "surface_area_m2": 8.506,
    "material_slots": [
     "M_BM_TimberWeathered",
     "M_BM_HarborTimberBleached",
@@ -14147,36 +14168,36 @@
    ],
    "ucx_hulls": 1,
    "geometry_fingerprint": {
-    "hash": "b9e4d1b2573953f95a26235b",
-    "triangles": 3442,
-    "vertices": 3991,
-    "area_m2": 8.216368,
+    "hash": "544cce934222325f3d0a80bd",
+    "triangles": 3666,
+    "vertices": 4257,
+    "area_m2": 8.506109,
     "dims_m": [
      2.1164,
      0.1895,
      1.6343
     ],
     "moments": [
-     0.20263,
-     0.00239583,
-     0.149553,
-     -0.000855833,
-     0.101684,
-     -0.00137036
+     0.202036,
+     0.00233325,
+     0.149411,
+     -0.000978615,
+     0.102626,
+     -0.0013809
     ],
     "third": [
-     -0.0313181,
-     0.000112637,
-     0.0337267
+     -0.0327598,
+     0.000113604,
+     0.0335329
     ],
     "shape": [
-     0.00672067,
-     0.200255,
-     0.793025,
-     23.1722
+     0.00655856,
+     0.197246,
+     0.796196,
+     24.0435
     ]
    },
-   "seconds": 0.1,
+   "seconds": 0.11,
    "result": "PASS"
   },
   {
@@ -14274,7 +14295,7 @@
     {
      "check": "counts",
      "level": "PASS",
-     "reason": "10088 triangles, 10996 vertices"
+     "reason": "10136 triangles, 11028 vertices"
     },
     {
      "check": "material_slots",
@@ -14284,7 +14305,7 @@
       "triangles_per_slot": {
        "M_BM_LimestoneWeathered": 3240,
        "M_BM_JointGrit": 48,
-       "M_BM_TimberWeathered": 3402,
+       "M_BM_TimberWeathered": 3450,
        "M_BM_TimberEndGrain": 526,
        "M_BM_TimberWeathered_Tarred": 576,
        "M_BM_HarborTimberBleached": 2296
@@ -14309,9 +14330,9 @@
     {
      "check": "uv_area",
      "level": "PASS",
-     "reason": "0 of 10088 triangles (0.00%) have no UV area",
+     "reason": "0 of 10136 triangles (0.00%) have no UV area",
      "data": {
-      "mirrored_uv_share": 0.5149
+      "mirrored_uv_share": 0.5132
      }
     },
     {
@@ -14402,15 +14423,15 @@
      "level": "PASS",
      "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
      "data": {
-      "corners": 12631
+      "corners": 12665
      }
     },
     {
      "check": "winding",
      "level": "PASS",
-     "reason": "30 closed shells face outward",
+     "reason": "34 closed shells face outward",
      "data": {
-      "closed_shells": 30
+      "closed_shells": 34
      }
     },
     {
@@ -14454,10 +14475,10 @@
      "reason": "not declared as continuously tiling"
     }
    ],
-   "sha256": "382f7beb00df1faa50095ea9556424b0d998a95ca96ab9fc1558b32060719bcb",
-   "bytes": 626700,
-   "triangles": 10088,
-   "vertices": 10996,
+   "sha256": "27d95d1904e545a24e403514fde0519f39572c4a6ec3e487b95533c554df00e4",
+   "bytes": 628940,
+   "triangles": 10136,
+   "vertices": 11028,
    "bounds_min_m": [
     -0.03356,
     -0.03347,
@@ -14473,7 +14494,7 @@
     2.16286,
     3.00277
    ],
-   "surface_area_m2": 60.231,
+   "surface_area_m2": 76.022,
    "material_slots": [
     "M_BM_LimestoneWeathered",
     "M_BM_JointGrit",
@@ -14484,36 +14505,36 @@
    ],
    "ucx_hulls": 8,
    "geometry_fingerprint": {
-    "hash": "7fd9dbf54a2f6f712f5f99c9",
-    "triangles": 10088,
-    "vertices": 10996,
-    "area_m2": 60.231368,
+    "hash": "415a1bb8ba360af59c70a7a0",
+    "triangles": 10136,
+    "vertices": 11028,
+    "area_m2": 76.021833,
     "dims_m": [
      2.1639,
      2.1629,
      3.0028
     ],
     "moments": [
-     0.387662,
-     0.388954,
-     0.855527,
-     -0.350563,
-     -0.0183527,
-     -0.0191927
+     0.380006,
+     0.381076,
+     0.737592,
+     -0.344738,
+     -0.0175384,
+     -0.0184973
     ],
     "third": [
-     0.117762,
-     0.116541,
-     0.152049
+     0.112912,
+     0.112047,
+     0.00180101
     ],
     "shape": [
-     0.0225983,
-     0.452698,
-     0.524704,
-     36.9032
+     0.0232731,
+     0.483923,
+     0.492804,
+     50.7261
     ]
    },
-   "seconds": 0.22,
+   "seconds": 0.2,
    "result": "PASS"
   },
   {
@@ -14828,7 +14849,7 @@
      40.3268
     ]
    },
-   "seconds": 0.09,
+   "seconds": 0.11,
    "result": "PASS"
   },
   {
@@ -15181,7 +15202,7 @@
      38.5369
     ]
    },
-   "seconds": 0.18,
+   "seconds": 0.16,
    "result": "PASS"
   },
   {
@@ -15538,7 +15559,7 @@
      26.2209
     ]
    },
-   "seconds": 0.15,
+   "seconds": 0.12,
    "result": "PASS"
   },
   {
@@ -15854,7 +15875,7 @@
      17.5723
     ]
    },
-   "seconds": 0.2,
+   "seconds": 0.16,
    "result": "PASS"
   },
   {
@@ -16186,7 +16207,7 @@
      10.9703
     ]
    },
-   "seconds": 0.21,
+   "seconds": 0.3,
    "result": "WARN"
   },
   {
@@ -16515,7 +16536,7 @@
      15.6344
     ]
    },
-   "seconds": 0.12,
+   "seconds": 0.2,
    "result": "WARN"
   },
   {
@@ -16876,7 +16897,7 @@
      59.5119
     ]
    },
-   "seconds": 0.23,
+   "seconds": 0.35,
    "result": "PASS"
   },
   {
@@ -17229,7 +17250,7 @@
      5.89887
     ]
    },
-   "seconds": 0.1,
+   "seconds": 0.17,
    "result": "PASS"
   },
   {
@@ -17577,7 +17598,7 @@
      12.9352
     ]
    },
-   "seconds": 0.34,
+   "seconds": 0.45,
    "result": "WARN"
   },
   {
@@ -17978,7 +17999,7 @@
      29.0594
     ]
    },
-   "seconds": 0.24,
+   "seconds": 0.23,
    "result": "WARN"
   },
   {
@@ -17990,7 +18011,7 @@
     {
      "check": "file_present",
      "level": "PASS",
-     "reason": "0.92 MB"
+     "reason": "0.93 MB"
     },
     {
      "check": "finite_coords",
@@ -18076,7 +18097,7 @@
     {
      "check": "counts",
      "level": "PASS",
-     "reason": "19242 triangles, 10751 vertices"
+     "reason": "19396 triangles, 10852 vertices"
     },
     {
      "check": "material_slots",
@@ -18084,7 +18105,7 @@
      "reason": "5 slot(s), all used",
      "data": {
       "triangles_per_slot": {
-       "M_BM_HarborTimberBleached": 8202,
+       "M_BM_HarborTimberBleached": 8356,
        "M_BM_LimestoneWeathered": 1216,
        "M_BM_CastIron": 1484,
        "M_BM_RopeFibre": 7168,
@@ -18098,7 +18119,7 @@
      "reason": "['UVMap'] present and finite",
      "data": {
       "uv_min": [
-       -0.411,
+       -0.423,
        -0.034
       ],
       "uv_max": [
@@ -18110,9 +18131,9 @@
     {
      "check": "uv_area",
      "level": "PASS",
-     "reason": "0 of 19242 triangles (0.00%) have no UV area",
+     "reason": "0 of 19396 triangles (0.00%) have no UV area",
      "data": {
-      "mirrored_uv_share": 0.7115
+      "mirrored_uv_share": 0.7132
      }
     },
     {
@@ -18197,7 +18218,7 @@
      "level": "PASS",
      "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
      "data": {
-      "corners": 17895
+      "corners": 18051
      }
     },
     {
@@ -18211,9 +18232,9 @@
     {
      "check": "open_shells",
      "level": "PASS",
-     "reason": "informational: 150 open shell(s), 150 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "reason": "informational: 153 open shell(s), 153 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
      "data": {
-      "open_edges": 1884
+      "open_edges": 1928
      }
     },
     {
@@ -18249,10 +18270,10 @@
      "reason": "not declared as continuously tiling"
     }
    ],
-   "sha256": "4fe5ea735891439f1a0ed164b419092d7e69633eb5a91a7b89ea28415736324d",
-   "bytes": 917276,
-   "triangles": 19242,
-   "vertices": 10751,
+   "sha256": "d10ef10a375b4d0166bb8639ea346a68a541add69e78e5ffffcb1a394b3eebe3",
+   "bytes": 925468,
+   "triangles": 19396,
+   "vertices": 10852,
    "bounds_min_m": [
     -0.72786,
     -0.61826,
@@ -18268,7 +18289,7 @@
     3.29133,
     6.05
    ],
-   "surface_area_m2": 40.395,
+   "surface_area_m2": 40.77,
    "material_slots": [
     "M_BM_HarborTimberBleached",
     "M_BM_LimestoneWeathered",
@@ -18278,36 +18299,36 @@
    ],
    "ucx_hulls": 12,
    "geometry_fingerprint": {
-    "hash": "ce9741555549dd4d6fb8e4aa",
-    "triangles": 19242,
-    "vertices": 10751,
-    "area_m2": 40.395331,
+    "hash": "ff3cf4913a9546af77af548a",
+    "triangles": 19396,
+    "vertices": 10852,
+    "area_m2": 40.76954,
     "dims_m": [
      3.472,
      3.2913,
      6.05
     ],
     "moments": [
-     0.46093,
-     0.401845,
-     2.00123,
-     -0.00188737,
-     -0.0110526,
-     0.0890261
+     0.459515,
+     0.407713,
+     1.98557,
+     -0.00188894,
+     -0.0109288,
+     0.0831238
     ],
     "third": [
-     0.00543137,
-     -0.025227,
-     -2.53001
+     0.00532893,
+     -0.0234049,
+     -2.53505
     ],
     "shape": [
-     0.138575,
-     0.16092,
-     0.700505,
-     14.1045
+     0.141375,
+     0.161058,
+     0.697566,
+     14.2911
     ]
    },
-   "seconds": 0.18,
+   "seconds": 0.27,
    "result": "PASS"
   },
   {
@@ -18674,7 +18695,7 @@
      40.6201
     ]
    },
-   "seconds": 0.11,
+   "seconds": 0.17,
    "result": "PASS"
   },
   {
@@ -19051,7 +19072,7 @@
      61.4467
     ]
    },
-   "seconds": 0.21,
+   "seconds": 0.38,
    "result": "PASS"
   },
   {
@@ -19420,7 +19441,7 @@
      28.2151
     ]
    },
-   "seconds": 0.18,
+   "seconds": 0.16,
    "result": "WARN"
   },
   {
@@ -19798,7 +19819,7 @@
      22.7013
     ]
    },
-   "seconds": 0.1,
+   "seconds": 0.08,
    "result": "PASS"
   },
   {
@@ -20100,12 +20121,16 @@
     {
      "check": "seam_x",
      "level": "PASS",
-     "reason": "all 316 open seam vertices lie within 1 mm of the opposite edge",
+     "reason": "all 168 open seam vertices lie within 1 mm of the opposite edge; all 244 capped seam vertices lie within 1 mm of the opposite edge",
      "data": {
       "plane_m": 0.0,
       "rise_m": 0.0,
       "open": {
-       "vertices": 316,
+       "vertices": 168,
+       "off": 0
+      },
+      "capped": {
+       "vertices": 244,
        "off": 0
       }
      }
@@ -20170,7 +20195,7 @@
      21.9859
     ]
    },
-   "seconds": 0.13,
+   "seconds": 0.2,
    "result": "PASS"
   },
   {
@@ -20498,16 +20523,16 @@
     {
      "check": "seam_x",
      "level": "PASS",
-     "reason": "all 100 open seam vertices lie within 1 mm of the opposite edge; all 8 capped seam vertices lie within 1 mm of the opposite edge",
+     "reason": "all 48 open seam vertices lie within 1 mm of the opposite edge; all 84 capped seam vertices lie within 1 mm of the opposite edge",
      "data": {
       "plane_m": 0.0,
       "rise_m": 0.0,
       "open": {
-       "vertices": 100,
+       "vertices": 48,
        "off": 0
       },
       "capped": {
-       "vertices": 8,
+       "vertices": 84,
        "off": 0
       }
      }
@@ -20575,7 +20600,7 @@
      69.6631
     ]
    },
-   "seconds": 0.23,
+   "seconds": 0.41,
    "result": "PASS"
   },
   {
@@ -20950,7 +20975,7 @@
      23.127
     ]
    },
-   "seconds": 0.14,
+   "seconds": 0.15,
    "result": "PASS"
   },
   {
@@ -21303,7 +21328,7 @@
      16.1304
     ]
    },
-   "seconds": 0.1,
+   "seconds": 0.14,
    "result": "PASS"
   },
   {
@@ -21662,7 +21687,7 @@
      13.0863
     ]
    },
-   "seconds": 0.07,
+   "seconds": 0.1,
    "result": "PASS"
   },
   {
@@ -22005,7 +22030,7 @@
      24.7451
     ]
    },
-   "seconds": 0.08,
+   "seconds": 0.1,
    "result": "WARN"
   },
   {
@@ -22366,7 +22391,7 @@
      30.0222
     ]
    },
-   "seconds": 0.3,
+   "seconds": 0.25,
    "result": "PASS"
   },
   {
@@ -22464,7 +22489,7 @@
     {
      "check": "counts",
      "level": "PASS",
-     "reason": "5332 triangles, 3912 vertices"
+     "reason": "5374 triangles, 3927 vertices"
     },
     {
      "check": "material_slots",
@@ -22477,7 +22502,7 @@
        "M_BM_JointGrit": 12,
        "M_BM_TimberWeathered_Replaced": 392,
        "M_BM_CastIron": 2628,
-       "M_BM_CopperPipe_SheetBrown": 234,
+       "M_BM_CopperPipe_SheetBrown": 276,
        "M_BM_CopperPatina_Downpipe": 192,
        "M_BM_LeadSheet": 60
       }
@@ -22494,16 +22519,16 @@
       ],
       "uv_max": [
        5.24,
-       1.349
+       1.729
       ]
      }
     },
     {
      "check": "uv_area",
      "level": "PASS",
-     "reason": "0 of 5332 triangles (0.00%) have no UV area",
+     "reason": "0 of 5374 triangles (0.00%) have no UV area",
      "data": {
-      "mirrored_uv_share": 0.5383
+      "mirrored_uv_share": 0.5341
      }
     },
     {
@@ -22606,7 +22631,7 @@
      "level": "PASS",
      "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
      "data": {
-      "corners": 6658
+      "corners": 6701
      }
     },
     {
@@ -22622,7 +22647,7 @@
      "level": "PASS",
      "reason": "informational: 227 open shell(s), 227 with a boundary, 0 with edges shared by 3+ faces; 11 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
      "data": {
-      "open_edges": 2112,
+      "open_edges": 2098,
       "look_at_m": [
        [
         1.24,
@@ -22690,10 +22715,10 @@
      "reason": "not declared as continuously tiling"
     }
    ],
-   "sha256": "daef035af113844ebe2237130918d9a3ae7ad2f27d30a341db120a46299ff003",
-   "bytes": 275692,
-   "triangles": 5332,
-   "vertices": 3912,
+   "sha256": "5387426329e8e94c1a4cf8be80a3fa897671a3c461c9289d1504196ebbdb659a",
+   "bytes": 277244,
+   "triangles": 5374,
+   "vertices": 3927,
    "bounds_min_m": [
     -0.05261,
     -0.89444,
@@ -22709,7 +22734,7 @@
     1.17883,
     1.10712
    ],
-   "surface_area_m2": 14.687,
+   "surface_area_m2": 14.715,
    "material_slots": [
     "M_BM_TimberWeathered",
     "M_BM_TimberEndGrain",
@@ -22722,36 +22747,36 @@
    ],
    "ucx_hulls": 2,
    "geometry_fingerprint": {
-    "hash": "8367a606aaabdefbbdc3502d",
-    "triangles": 5332,
-    "vertices": 3912,
-    "area_m2": 14.686726,
+    "hash": "0b9c99953058bc2f36419c7a",
+    "triangles": 5374,
+    "vertices": 3927,
+    "area_m2": 14.715347,
     "dims_m": [
      2.1045,
      1.1788,
      1.1071
     ],
     "moments": [
-     0.281444,
-     0.0370929,
-     0.0269502,
-     -0.00171212,
-     -0.00508223,
-     0.0212758
+     0.282291,
+     0.0374417,
+     0.0270488,
+     -0.000944763,
+     -0.00461498,
+     0.0214858
     ],
     "third": [
-     0.00164476,
-     0.00127514,
-     -0.00237525
+     0.00185277,
+     0.00117645,
+     -0.0023693
     ],
     "shape": [
-     0.0292863,
-     0.155736,
-     0.814978,
-     42.5102
+     0.029142,
+     0.156565,
+     0.814293,
+     42.4341
     ]
    },
-   "seconds": 0.14,
+   "seconds": 0.08,
    "result": "PASS"
   },
   {
@@ -23074,16 +23099,16 @@
     {
      "check": "seam_x",
      "level": "PASS",
-     "reason": "all 112 open seam vertices lie within 1 mm of the opposite edge; all 84 capped seam vertices lie within 1 mm of the opposite edge",
+     "reason": "all 32 open seam vertices lie within 1 mm of the opposite edge; all 196 capped seam vertices lie within 1 mm of the opposite edge",
      "data": {
       "plane_m": 0.0,
       "rise_m": 0.0,
       "open": {
-       "vertices": 112,
+       "vertices": 32,
        "off": 0
       },
       "capped": {
-       "vertices": 84,
+       "vertices": 196,
        "off": 0
       }
      }
@@ -23150,7 +23175,7 @@
      38.1065
     ]
    },
-   "seconds": 0.17,
+   "seconds": 0.13,
    "result": "PASS"
   },
   {
@@ -23849,7 +23874,7 @@
      19.8423
     ]
    },
-   "seconds": 0.1,
+   "seconds": 0.17,
    "result": "PASS"
   },
   {
@@ -24234,7 +24259,7 @@
      16.6566
     ]
    },
-   "seconds": 0.14,
+   "seconds": 0.22,
    "result": "WARN"
   },
   {
@@ -24453,7 +24478,7 @@
      "level": "PASS",
      "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
      "data": {
-      "corners": 11286
+      "corners": 11291
      }
     },
     {
@@ -24505,7 +24530,7 @@
      "reason": "no edges lie on the module faces: butt joint, nothing to match"
     }
    ],
-   "sha256": "7290b9046dd8c1263db23120c96b041da1476ea794a4d26d163c5191fed2b50e",
+   "sha256": "366ad32cb26eb776a95be49d5195ea905d0df5483bd7b2119ecf65a955991196",
    "bytes": 660332,
    "triangles": 14188,
    "vertices": 7800,
@@ -24534,7 +24559,7 @@
    ],
    "ucx_hulls": 1,
    "geometry_fingerprint": {
-    "hash": "790605e4525a62b5c0cd3be7",
+    "hash": "1e53ba2909f6fae49338bd60",
     "triangles": 14188,
     "vertices": 7800,
     "area_m2": 51.496293,
@@ -24544,26 +24569,26 @@
      1.8169
     ],
     "moments": [
-     0.317421,
-     0.0144504,
-     0.261206,
-     0.000821185,
-     0.00167948,
-     -0.000183722
+     0.317521,
+     0.0144505,
+     0.261208,
+     0.000830186,
+     0.00167682,
+     -0.000180154
     ],
     "third": [
-     -0.000900526,
-     4.58136e-06,
-     -0.00367374
+     -0.000888899,
+     4.41867e-06,
+     -0.00367635
     ],
     "shape": [
-     0.0243611,
-     0.440341,
-     0.535298,
-     86.829
+     0.0243571,
+     0.440268,
+     0.535375,
+     86.8141
     ]
    },
-   "seconds": 0.13,
+   "seconds": 0.2,
    "result": "PASS"
   },
   {
@@ -24924,7 +24949,7 @@
      16.9792
     ]
    },
-   "seconds": 0.15,
+   "seconds": 0.24,
    "result": "PASS"
   },
   {
@@ -25301,7 +25326,7 @@
      47.7508
     ]
    },
-   "seconds": 0.23,
+   "seconds": 0.36,
    "result": "PASS"
   },
   {
@@ -25718,7 +25743,7 @@
      22.9619
     ]
    },
-   "seconds": 0.14,
+   "seconds": 0.22,
    "result": "PASS"
   },
   {
@@ -26103,7 +26128,7 @@
      14.8169
     ]
    },
-   "seconds": 0.14,
+   "seconds": 0.24,
    "result": "PASS"
   }
  ]

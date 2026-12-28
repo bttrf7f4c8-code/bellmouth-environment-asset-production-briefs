@@ -160,7 +160,7 @@ def build(spec):
             sides_on = [s for s in SIDES if s not in w["attach"] and s not in w["omit"] and f"{s}{k}" not in w["omit"]]
             if w["quoins"] and st in ("rubble", "plaster", "brick"):
                 for s in SIDES:
-                    if s in sides_on and _N[s] in sides_on and s not in w["party"] and _N[s] not in w["party"]: fr, L = side_frame(r, s); f2, _ = side_frame(r, _N[s]); c = (fr[0] + fr[1] @ np.array([L, 0, 0]))[:2]; lo = z0 + (.30 if k == 0 and w.get("plinth", True) and not on_piles else 0); lo = max(lo, math.ceil((gz(*c) + .28) / .30) * .30) if k == 0 else lo; quoins(ctx, c, -fr[1][:2, 0], f2[1][:2, 0], lo, z1, LIME if st != "brick" or w.get("quoins") == "stone" else LIME, moss=.35 * (1 - max(sunlit(ctx, fr), sunlit(ctx, f2))) if k == 0 else 0)
+                    if s in sides_on and _N[s] in sides_on and s not in w["party"] and _N[s] not in w["party"]: fr, L = side_frame(r, s); f2, _ = side_frame(r, _N[s]); c = (fr[0] + fr[1] @ np.array([L, 0, 0]))[:2]; lo = z0 + (.30 if k == 0 and w.get("plinth", True) and not on_piles else 0); lo = max(lo, math.ceil((gz(*c) + .28) / .30) * .30) if k == 0 else lo; quoins(ctx, c, -fr[1][:2, 0], f2[1][:2, 0], lo, z1, LIME if st != "brick" or w.get("quoins") == "stone" else LIME, moss=.35 * (1 - max(sunlit(ctx, fr), sunlit(ctx, f2))) if k == 0 else 0) if z1 - lo > .12 else setattr(ctx, "k", ctx.k + 2)          # a storey that lies under the ground at this corner shows no corner stones; the count goes on, so that the stones above stay as they are
             if w.get("string") and k < nf - 1:
                 for s in sides_on:
                     fr, L = side_frame(r, s); n = max(1, int(round(L / 1.1))); dr = [(o["u"] - .12, o["u"] + o["w"] + .12) for o in sp["openings"] if (o["wing"], o["side"], o["floor"]) == (nm, s, k + 1) and o["sill"] < .1]      # under a door the course stays flush with its threshold
@@ -194,7 +194,7 @@ def build(spec):
         if o["type"] in ("hatch", "oculus"): blind_opening(ctx, sp, info["wings"][o["wing"]], o, paint)
     info["openings"] = sp["openings"]
     for f in sp["features"]: feature(ctx, sp, info, f, gz, base, paint)
-    calm(ctx.b); ctx.hulls[:] = merge_boxes(ctx.hulls); info["gz"] = gz; info["base"] = base; info["openings"] = sp["openings"]; info["spec"] = sp; return ctx, info
+    [ctx.b.add(*q) for q in getattr(ctx.b, "late", ())]; calm(ctx.b); ctx.hulls[:] = merge_boxes(ctx.hulls); info["gz"] = gz; info["base"] = base; info["openings"] = sp["openings"]; info["spec"] = sp; return ctx, info
 
 def blocked(ctx, fr, o, st, pm, trim):
     """Opening that was walled up long ago: the dressed frame stays, the filling sits back in it."""

@@ -22,3 +22,9 @@ walls, rails and paving are stand-ins, and some of the plants between them are f
 * **`1698` fits a flat gutter floor about 0.46 m wide.** In a round channel its sides stand free.
 * **`1682` does not react to water.** Its floating leaves are fixed at 3 to 6 mm above z = 0; on waves they will dip under.
 * **The barks have no height map.** Close-ups rely on the normal map.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1694_VioletCarpet_MossyRoot` and `2188_CrescentMat_LeeFlowers`: the open root ends are closed. Origin, size, connection points, collision and material names are unchanged.

@@ -19,3 +19,9 @@ The `_assembly_*.png` pictures place the finished meshes together with modules o
 * **`1140`** is a silhouette. Its slopes are coarse and show stretched texture from nearer than about 600 m.
 * **Collision on stones and shingle** is flat on purpose, so feet sink up to about 8 cm into the largest pebbles of `1133` and `0633`.
 * **Fill behind the gully:** where 1138 meets the older 0138, small slits of light can show between the two backs. Bring the landscape up behind the walls.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1128`: stones and ends that lay twice in one plane are separated, also where two modules stand in a row, and folds in the stone faces are removed. Origin, size, connection points, collision and material names are unchanged.

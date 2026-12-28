@@ -88,7 +88,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-2328_KickWheel_MudSplashed | primary | 1.43 x 1.19 x 0.94 | one-off | 24,980 | 9 | floor, middle of the frame; the potter sits on the board at -X and looks along +X |
 | ORRA-2329_ClayCakedRack_BoardSlipped | primary | 1.84 x 1.14 x 1.88 | one-off | 44,744 | 2 | floor, middle of the rack; back towards +Y |
 | ORRA-2330_NeedleTable_WaxAndCuts | primary | 2.5 x 1.59 x 0.89 | one-off | 34,962 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
-| ORRA-2331_MuddyRoll_FourLashings | primary | 3.24 x 0.54 x 0.57 | one-off | 29,080 | 2 | ground level, middle of the roll |
+| ORRA-2331_MuddyRoll_FourLashings | primary | 3.24 x 0.54 x 0.57 | one-off | 29,304 | 2 | ground level, middle of the roll |
 | ORRA-2332_TornPanel_SaltLines | primary | 2.44 x 0.13 x 2.51 | one-off | 59,232 | 0 | axis of the beam, middle; hang the beam 2.3 m above the floor |
 | ORRA-2333_BurstForm_StrawOut | primary | 0.73 x 0.67 x 1.7 | one-off | 17,716 | 3 | axis of the stand at floor level; the chest looks to -Y (Unreal: +Y) |
 | ORRA-2334_StoneLoom_WarpWeights | primary | 1.94 x 0.61 x 1.99 | one-off | 28,592 | 4 | floor, middle, against the wall: the tops of both posts touch the wall at y = +0.07 m |
@@ -108,7 +108,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-2828_TreadleWheel_NewFlywheel | primary | 1.14 x 1.54 x 0.95 | one-off | 26,514 | 8 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2829_PegLadderRack_NewPegs | primary | 1.85 x 0.59 x 1.92 | one-off | 44,322 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2830_TrestleTable_HingedLeaf | primary | 2.55 x 0.92 x 0.88 | one-off | 53,532 | 5 | centre at floor level; the front is on -Y (Unreal: +Y) |
-| ORRA-2831_MendedBundle_SpareStrips | primary | 2.28 x 0.6 x 0.63 | one-off | 29,496 | 4 | ground level, middle of the bundle |
+| ORRA-2831_MendedBundle_SpareStrips | primary | 2.28 x 0.6 x 0.63 | one-off | 29,720 | 4 | ground level, middle of the bundle |
 | ORRA-2832_PatchworkPanel_Reefed | primary | 2.62 x 0.18 x 2.24 | one-off | 64,886 | 2 | middle of the yard; the rings that hang on hooks are 0.66 m above it |
 | ORRA-2833_RecoveredForm_CrateFoot | primary | 0.48 x 0.48 x 1.7 | one-off | 61,916 | 3 | axis of the post at floor level; the chest looks to -Y (Unreal: +Y) |
 | ORRA-2834_RollerLoom_NewLowerBeam | primary | 1.82 x 1.27 x 1.86 | one-off | 41,900 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
@@ -333,3 +333,9 @@ pictures join the finished meshes; plain walls, floors and windows are stand-ins
 * **Hollows and dents are only in the visible mesh.** Bench tops collide as flat boxes, so a thing dropped into a hollow of `2321` floats up to 14 mm above it.
 * **Heavy pieces:** none; no mesh has more than 100,000 triangles.
 * Woven patterns and the picture labels of `1838` were drawn for this project. They stand for no group or belief in the story. If the project has its own signs, tell us and they change.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2331_MuddyRoll_FourLashings` and `2831_MendedBundle_SpareStrips`: the outer layer is closed at both ends of the roll; before, one could look in behind it. Origin, size, connection points, collision and material names are unchanged.

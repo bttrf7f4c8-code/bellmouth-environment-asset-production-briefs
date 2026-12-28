@@ -19,3 +19,11 @@
 * **`1238`:** the crane rail hangs from the trusses; hook and chain are one stiff mesh, they do not hang or turn by themselves.
 * Glass sits in separate meshes for `1227` and `1230`; sashes, the rooflight of `1231` and the lantern `1232` carry their panes in the same mesh, so switch Nanite off for those if the glass should be see-through.
 * Two equal panels side by side show the same boards and stones. Mix panel types on long walls.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* 22 pieces built again: `0724` lattice, `0726` lamp niche, `0728` doorway, `0729` gable tip and upper gable, `0731` eave and roof panel, `0732`, `0733` steep stair, `0734`, `0737`, `1227` wall, `1228` leaf, `1229`, `1231` eave and skylight panel, `1232`, `1233` wide base, `1237`, `1238` trolley, `1239`, `1240`. Sawn ends are closed, faces in one plane are separated, two `1239` in a row and `1229` on its neighbours no longer share faces.
+* `0737_SettlementGate_Lych_2m`: the four struts of the roof frame stopped 5 cm short of the rafters and now run into them. `1233_StairModule_WideBase`: source and mesh agree again.
+* The outline of the two `0729` gables moves by about 1 mm; all other sizes, and origin, connection points, collision and material names of all pieces, are unchanged.

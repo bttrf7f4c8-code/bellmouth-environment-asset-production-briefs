@@ -12,7 +12,7 @@ def fresh_paint(k=.35):
     def f(V, N, cav, C): C[:, 0] = 0; C[:, 1] = .22 * np.clip(N[:, 2], 0, 1) * sstep(.1, .5, pn(V, 1.6, 26201, 2)); C[:, 3] = np.clip(.45 + k * pn(V, .9, 26202, 2) + .12, 0, 1); return C
     return f
 
-def slab(b, dims, seed, bed0=1.0, R=np.eye(3), t=(0, 0, 0), vox=.04, broken=("x+", "x-"), relief=.22, wob=.10):
+def slab(b, dims, seed, bed0=1.0, R=np.eye(3), t=(0, 0, 0), vox=.04, broken=("x+", "x-"), relief=.22, wob=.10, fins=False):
     """Bedded plate, dims = (l, w, h), centred in x and y with its underside at z = 0; the faces named in `broken` are fresh breaks. Returns the moved vertices."""
     l, w, h = (np.asarray(dims, float) * (.5, .5, 1)); off = seed % 91; n0 = len(b.V); lo, hi = np.array([-l - .15, -w - .15, -.10]), np.array([l + .15, w + .15, h + .12])
     def edge(X, Y): return dict([("x+", X - l - wob * pn2(Y + off, 0 * Y, .9, 26211, 3)), ("x-", -X - l - wob * pn2(Y + off + 9, 0 * Y, .9, 26212, 3)), ("y+", Y - w - wob * pn2(X + off, 0 * X, .9, 26213, 3)), ("y-", -Y - w - wob * pn2(X + off + 5, 0 * X, .9, 26214, 3))])
@@ -20,7 +20,7 @@ def slab(b, dims, seed, bed0=1.0, R=np.eye(3), t=(0, 0, 0), vox=.04, broken=("x+
         X3, Y3, Z3 = np.broadcast_arrays(X, Y, Z); xx, yy = X3[:, :, 0], Y3[:, :, 0]; E = edge(xx, yy); d = np.maximum.reduce(list(E.values()))[:, :, None]; rel = bed_relief((X3 + Y3 * .3), Z3 + bed0, seed % 9973, None, Y3 - .3 * X3, amp=relief, fallen=.05, sp=(1.6, 3.5)); lum = .03 * pn2(xx, yy, .8, 26215, 3)[:, :, None]
         return np.maximum((d - .55 * rel) * .85, np.maximum(Z - h - lum, -Z + lum))
     def mf(c, n): E = edge(c[:, 0], c[:, 1]); k = np.argmax(np.stack([E[q] for q in ("x+", "x-", "y+", "y-")]), 0); br = np.isin(np.array(["x+", "x-", "y+", "y-"])[k], broken); return np.where((np.abs(n[:, 2]) < .62) & br, 1, 0)
-    solid(b, fld, lo, hi, vox, (CLIFF, SCAR), mf, lambda V: V[:, 2] + bed0, lambda V, N: rough(V, None, .6, 26216), fresh_paint(), seed=seed); return place(b, n0, R, t)
+    solid(b, fld, lo, hi, vox, (CLIFF, SCAR), mf, lambda V: V[:, 2] + bed0, lambda V, N: rough(V, None, .6, 26216), fresh_paint(), seed=seed, fins=fins); return place(b, n0, R, t)
 
 def turf_block(b, dims, seed, R=np.eye(3), t=(0, 0, 0), vox=.035, wet=.3):
     """Piece of bank with the grass still on it; dims = (l, w, h), base centre at the origin."""
@@ -155,8 +155,8 @@ def half_shelter(seed):
     b = Buf(); r = np.random.default_rng(seed); off = 2.0
     def fld(X, Y, Z):
         X3, Y3, Z3 = np.broadcast_arrays(X, Y, Z); rel = bed_relief(X3 * .98 - Y3 * .2, Z3 + off, 2629, None, X3 * .2 + Y3 * .98, amp=.32, fallen=.12, sp=(2.0, 4.4)); wall_ = superell(X3 + .1, Y3 - 3.05, 3.5, 1.10, 4.) - .5 * rel; pier = superell(X3 + 2.75, Y3 - 1.35, .72 - .05 * Z3, 1.25, 4.) - .45 * rel; top = np.where(X3 < 0, 2.55, 2.55 - .22 * np.floor(np.clip(X3 / .8, 0, 3))); return np.maximum(np.minimum(np.maximum(wall_, Z3 - top - .35 - .05 * np.sin(2 * X3)), np.maximum(pier, Z3 - 2.42)) * .85, -Z3 - .34)
-    solid(b, fld, (-4.0, -.35, -.36), (3.9, 4.5, 3.06), .046, (CLIFF, GRASS, SCAR), lambda c, n: np.where((n[:, 2] > .75) & (c[:, 2] > 1.9) & (pn(c, .8, 26311, 2) > -.05), 1, np.where((c[:, 1] < 2.5) & (c[:, 0] > -1.6) & (c[:, 2] > 1.55) & (np.abs(n[:, 2]) < .6), 2, 0)), lambda V: V[:, 2] + off, lambda V, N: rough(V, None, .8, 26312), lambda V, N, cav, C: np.stack([.25 * (V[:, 2] < .4), .5 * sstep(-.05, .4, pn(V, 1.1, 26313, 3)) * np.clip(N[:, 2], 0, 1), C[:, 2], .5 + .2 * pn(V, .8, 26314, 2)], 1), seed=seed); V = b.V[-1]
-    a = math.asin(2.20 / 6.1); R1 = rot("z", -.03) @ rot("y", a); c = np.array([-3.25, 1.0, 2.40]); S1 = slab(b, (6.35, 2.75, .58), seed + 11, 4.55, R1, c - R1 @ np.array([-3.1, 0, 0]), broken=("y+", "x-"), vox=.044, relief=.26, wob=.14); n0 = len(b.V)          # the roof: one end still up on the pier, the other on the ground
+    solid(b, fld, (-4.0, -.35, -.36), (3.9, 4.5, 3.06), .046, (CLIFF, GRASS, SCAR), lambda c, n: np.where((n[:, 2] > .75) & (c[:, 2] > 1.9) & (pn(c, .8, 26311, 2) > -.05), 1, np.where((c[:, 1] < 2.5) & (c[:, 0] > -1.6) & (c[:, 2] > 1.55) & (np.abs(n[:, 2]) < .6), 2, 0)), lambda V: V[:, 2] + off, lambda V, N: rough(V, None, .8, 26312), lambda V, N, cav, C: np.stack([.25 * (V[:, 2] < .4), .5 * sstep(-.05, .4, pn(V, 1.1, 26313, 3)) * np.clip(N[:, 2], 0, 1), C[:, 2], .5 + .2 * pn(V, .8, 26314, 2)], 1), seed=seed, fins=True); V = b.V[-1]
+    a = math.asin(2.20 / 6.1); R1 = rot("z", -.03) @ rot("y", a); c = np.array([-3.25, 1.0, 2.40]); S1 = slab(b, (6.35, 2.75, .58), seed + 11, 4.55, R1, c - R1 @ np.array([-3.1, 0, 0]), broken=("y+", "x-"), vox=.044, relief=.26, wob=.14, fins=True); n0 = len(b.V)          # the roof: one end still up on the pier, the other on the ground
     for q, (x, y, s) in enumerate(((3.05, -.05, .75), (3.25, 1.35, .62), (2.45, -.65, .48), (1.75, 2.0, .55), (3.6, .75, .40), (-1.1, -.65, .42), (.55, -.75, .30))): rock(b, (x, y, -.02), (s, s * .8, s * .55), key_seed(seed, "u", q), SCAR if q % 2 else CLIFF, planes=7, moss=.05, edge=.10, tilt=.25)
     fl_ = lambda X, Y: .035 * pnoise_xy(X, Y, 12., 22, 26315, 2) + .02 - .20 * sstep(.8, 1.15, np.hypot((X - .1) / 3.3, (Y - .9) / 1.75)); terrain(b, -3.4, 3.6, -.95, 2.7, .07, fl_, (EARTH, GRAVEL), lambda c, n: pn(c, 1.2, 26316, 2) > .08, lambda V, N, cav, C: np.stack([.2 + 0 * cav, 0 * cav, .3 + .3 * cav, .45 + 0 * cav], 1)); n = 160; x, y = r.uniform(-2.4, 3.2, n), r.uniform(-.7, 1.9, n); scree(b, seed + 3, np.c_[x, y], r.uniform(.014, .075, n), fl_)
     lo = V[V[:, 1] > 2.0]; H = [support(lo[(lo[:, 0] >= p) & (lo[:, 0] <= q)]) for p, q in ((-4, -1.2), (-1.2, 1.2), (1.2, 4))] + [support(V[(V[:, 0] < -2.0) & (V[:, 1] < 2.4)]), support(S1), box_hull(-3.2, 3.4, -.4, 2.5, -.25, .02)] + [support(b.V[k]) for k in range(n0, n0 + 4)]

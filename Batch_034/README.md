@@ -89,7 +89,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-0731_EaveExtension_Boxed_1m | primary | 1.1 x 0.89 x 1.24 | 1 x 0 x 0 | 1,714 | 1 | outer edge of the wall head, left end |
 | ORRA-0731_RoofPanel_1m | companion | 1.1 x 2.1 x 1.62 | 1 x 2 x 1.5 | 2,736 | 1 | outer edge of the wall head, left end |
 | ORRA-0732_RidgeJoint_SmokeVent_1m | primary | 1 x 0.68 x 0.9 | 1 x 0 x 0 | 2,788 | 2 | ridge line where the undersides of both roof planes meet |
-| ORRA-0733_StairModule_Steep_1m | primary | 0.84 x 2.03 x 3.98 | 1 x 2 x 3 | 3,994 | 14 | left end of the foot, lower floor |
+| ORRA-0733_StairModule_Steep_1m | primary | 0.84 x 2.03 x 3.98 | 1 x 2 x 3 | 4,194 | 14 | left end of the foot, lower floor |
 | ORRA-0734_BalconyModule_Iron_1m | primary | 1 x 0.9 x 1.98 | 1 x 0 x 3 | 9,510 | 6 | wall face at the grid point, walking surface level with the floor behind |
 | ORRA-0735_FenceSection_GardenGate_1m | primary | 1.17 x 0.35 x 2.7 | 1 x 0 x 0 | 2,108 | 3 | middle of the first post, ground level |
 | ORRA-0735_FenceSection_GardenGateLeaf | companion | 0.87 x 0.07 x 1.35 | one-off | 1,148 | 1 | hinge line on the left, at the lower hinge |
@@ -233,7 +233,7 @@ Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 49 pa
 Warnings:
 
 * ORRA-0723_BarrowRamp_1m: pivot: origin is 0.025 m outside the bounds
-* ORRA-0728_DoorwayWall_1m: seam_x: all 44 open seam vertices lie within 1 mm of the opposite edge; 3 of 3 capped seam vertices are more than 1 mm from the opposite edge (worst 2401.4 mm): ends are closed, so a visible step, not a hole
+* ORRA-0728_DoorwayWall_1m: seam_x: all 4 open seam vertices lie within 1 mm of the opposite edge; 3 of 47 capped seam vertices are more than 1 mm from the opposite edge (worst 2401.4 mm): ends are closed, so a visible step, not a hole
 * ORRA-0730_AngledCorner_SmallFloor: pivot: origin is 0.015 m outside the bounds
 * ORRA-0733_StairModule_Steep_1m: pivot: origin is 0.078 m outside the bounds
 * ORRA-1221_FloorPanel_StairWellGuard: pivot: origin is 1.919 m outside the bounds
@@ -272,3 +272,11 @@ Warnings:
 * **`1238`:** the crane rail hangs from the trusses; hook and chain are one stiff mesh, they do not hang or turn by themselves.
 * Glass sits in separate meshes for `1227` and `1230`; sashes, the rooflight of `1231` and the lantern `1232` carry their panes in the same mesh, so switch Nanite off for those if the glass should be see-through.
 * Two equal panels side by side show the same boards and stones. Mix panel types on long walls.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* 22 pieces built again: `0724` lattice, `0726` lamp niche, `0728` doorway, `0729` gable tip and upper gable, `0731` eave and roof panel, `0732`, `0733` steep stair, `0734`, `0737`, `1227` wall, `1228` leaf, `1229`, `1231` eave and skylight panel, `1232`, `1233` wide base, `1237`, `1238` trolley, `1239`, `1240`. Sawn ends are closed, faces in one plane are separated, two `1239` in a row and `1229` on its neighbours no longer share faces.
+* `0737_SettlementGate_Lych_2m`: the four struts of the roof frame stopped 5 cm short of the rafters and now run into them. `1233_StairModule_WideBase`: source and mesh agree again.
+* The outline of the two `0729` gables moves by about 1 mm; all other sizes, and origin, connection points, collision and material names of all pieces, are unchanged.

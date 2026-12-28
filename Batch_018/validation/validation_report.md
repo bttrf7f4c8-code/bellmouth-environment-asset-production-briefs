@@ -26,8 +26,8 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0066_FishStall_FlapStay | PASS | 212 | 0 | 0.01 x 0.03 x 1.02 |  |
 | ORRA-0067_TeaHouse_Front | WARN | 19474 | 17 | 4.01 x 1.43 x 3.31 | WARN `texel_density`: M_BM_RopeFibre: 3.23x the density its 0.125 m tile implies |
 | ORRA-0067_TeaHouse_Screen | WARN | 2340 | 1 | 0.72 x 0.04 x 2.18 | WARN `pivot`: origin is 0.012 m outside the bounds |
-| ORRA-0068_PotteryShop_Front | PASS | 25328 | 11 | 4.00 x 0.97 x 3.30 |  |
-| ORRA-0069_ToolKiosk_Body | PASS | 20852 | 8 | 2.69 x 2.00 x 3.31 |  |
+| ORRA-0068_PotteryShop_Front | PASS | 25378 | 11 | 4.00 x 0.97 x 3.30 |  |
+| ORRA-0069_ToolKiosk_Body | PASS | 21120 | 8 | 2.69 x 2.00 x 3.31 |  |
 | ORRA-0069_ToolKiosk_Flap | PASS | 2120 | 1 | 1.38 x 0.08 x 0.89 |  |
 | ORRA-0069_ToolKiosk_FlapStay | PASS | 212 | 0 | 0.01 x 0.03 x 0.89 |  |
 | ORRA-0070_CarpenterShop_Front | PASS | 6702 | 6 | 4.01 x 0.91 x 3.31 |  |
@@ -62,14 +62,14 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0222_FoundationTile_4m | PASS | 17508 | 1 | 4.00 x 4.00 x 1.01 |  |
 | ORRA-0223_FoundationRamp_2m | PASS | 8462 | 3 | 1.98 x 2.00 x 0.65 |  |
 | ORRA-0224_HalfWall_2m | PASS | 5459 | 1 | 2.00 x 0.21 x 1.51 |  |
-| ORRA-0225_FullWall_2m | WARN | 7982 | 1 | 2.00 x 0.18 x 3.00 | WARN `seam_x`: all 88 open seam vertices lie within 1 mm of the opposite edge; 3 of 3 capped seam vertices are more than 1 mm from the opposite edge (worst 1146.9 mm): ends are closed, so a visible step, not a hole |
+| ORRA-0225_FullWall_2m | WARN | 7982 | 1 | 2.00 x 0.18 x 3.00 | WARN `seam_x`: all 14 open seam vertices lie within 1 mm of the opposite edge; 3 of 85 capped seam vertices are more than 1 mm from the opposite edge (worst 1146.9 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0225_CornerPost_3m | PASS | 448 | 1 | 0.22 x 0.22 x 3.00 |  |
 | ORRA-0225_CornerPost_1m5 | PASS | 378 | 1 | 0.22 x 0.22 x 1.50 |  |
 | ORRA-0226_StoneWall_2m | PASS | 16486 | 1 | 2.01 x 0.31 x 3.00 |  |
 | ORRA-0226_StoneWall_CornerPier | PASS | 2172 | 1 | 0.36 x 0.36 x 3.00 |  |
 | ORRA-0227_WindowWall_2m | PASS | 8876 | 4 | 2.00 x 0.28 x 3.00 |  |
 | ORRA-0227_WindowWall_SlideShutter | PASS | 1132 | 1 | 0.51 x 0.09 x 1.39 |  |
-| ORRA-0228_DoorwayWall_2m | WARN | 8296 | 3 | 2.00 x 0.33 x 3.00 | WARN `seam_x`: all 76 open seam vertices lie within 1 mm of the opposite edge; 3 of 3 capped seam vertices are more than 1 mm from the opposite edge (worst 718.8 mm): ends are closed, so a visible step, not a hole |
+| ORRA-0228_DoorwayWall_2m | WARN | 8296 | 3 | 2.00 x 0.33 x 3.00 | WARN `seam_x`: all 8 open seam vertices lie within 1 mm of the opposite edge; 3 of 79 capped seam vertices are more than 1 mm from the opposite edge (worst 718.8 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0228_DoorwayWall_LowerLeaf | PASS | 1832 | 1 | 1.26 x 0.08 x 1.10 |  |
 | ORRA-0228_DoorwayWall_UpperLeaf | PASS | 2172 | 1 | 1.21 x 0.06 x 1.15 |  |
 | ORRA-0229_GablePanel_2m | PASS | 1250 | 1 | 2.07 x 0.19 x 1.58 |  |

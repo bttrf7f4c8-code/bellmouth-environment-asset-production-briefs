@@ -6,6 +6,7 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geo_kit import *
 import importlib
+import geo_base as GB
 from weld import ends
 from ground_hulls import ground_hulls
 
@@ -22,7 +23,9 @@ GROUND = {**{n: (0, 6, -1.4, 2.6, {}) for n in (1626, 2126, 2626)}, 2635: (-2, 2
 def grounded(n, f):
     if n not in GROUND: return f
     def g(seed):
-        d = f(seed); V = d["buf"].arrays()[0]; lo, hi = V.min(0), V.max(0); x0, x1, y0, y1, k = GROUND[n] or (lo[0], hi[0], lo[1], hi[1], {}); d["hulls"] = ground_hulls(d["buf"], x0, x1, y0, y1, **k); return d
+        d = f(seed); ref = d["buf"]
+        if n in (2129, 2629): GB.FINS = False; ref = f(seed)["buf"]; GB.FINS = True          # thin ledges were mended later; the collision stays as it was
+        V = ref.arrays()[0]; lo, hi = V.min(0), V.max(0); x0, x1, y0, y1, k = GROUND[n] or (lo[0], hi[0], lo[1], hi[1], {}); d["hulls"] = ground_hulls(ref, x0, x1, y0, y1, **k); return d
     return g
 def fitted(n, f): return (lambda seed: dict(f(seed), post=ends(*FIT[n]))) if n in FIT else f
 ITEMS = []

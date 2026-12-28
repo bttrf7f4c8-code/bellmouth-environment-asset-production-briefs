@@ -62,7 +62,7 @@ Everything else stands alone and needs no partner.
 | ORRA-1125_ScreeApron_8m_Path | primary | 8 x 6.85 x 4.13 | 8 x 0 x 0 | 181,006 | 2 | start of the run at the toe (x = 0, y = 0, z = 0); climbs towards +Y to z = 3.6 at y = 6.2 |
 | ORRA-1126_RiverBluff_Bend45 | primary | 12.2 x 7.88 x 2.85 | one-off | 100,340 | 16 | upstream end (x = 0) at the bank foot, z = 0; foot line near y = 0.62, bends towards -Y with a radius of 15.3 m |
 | ORRA-1127_LongLedge_9m_Gallery | primary | 9.64 x 5.79 x 4 | one-off | 131,302 | 6 | middle of the gallery at ground; the rock is on the +Y side, buried 0.36 m |
-| ORRA-1128_TwinCave_OneHall | primary | 8 x 7.37 x 6.49 | 8 x 0 x 0 | 177,186 | 12 | start of the run (x = 0), z = 0 at the foot; same line and end profiles as ORRA-0121, shell runs back to y = 6.4 |
+| ORRA-1128_TwinCave_OneHall | primary | 8 x 7.37 x 6.49 | 8 x 0 x 0 | 175,856 | 12 | start of the run (x = 0), z = 0 at the foot; same line and end profiles as ORRA-0121, shell runs back to y = 6.4 |
 | ORRA-1129_LongShelter_NaturalPier | primary | 11.86 x 6.57 x 4.07 | one-off | 177,884 | 9 | middle of the brow line (x = 0, y = 0) at ground, rock extends to +Y, buried 0.36 m |
 | ORRA-1130_TerraceSlope_ZigzagPath | primary | 8 x 8.2 x 4.42 | 8 x 0 x 0 | 99,821 | 16 | start of the run at the lower grade (x = 0, y = 0, z = 0); climbs 4 m over 8 m towards +Y |
 | ORRA-1131_GrassRidge_14m | primary | 14 x 6 x 1.81 | one-off | 67,206 | 11 | middle of the ridge at ground; all edges of the 14 x 6 m footprint lie at z = 0 with a 0.3 m skirt |
@@ -139,7 +139,7 @@ Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
 
 ## What was checked
 
-Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 32 passed clean, 8 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
+Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 33 passed clean, 7 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
 
 Warnings:
 
@@ -147,7 +147,6 @@ Warnings:
 * ORRA-0633_ShingleWedge_WallFoot: loose_geometry: 6 loose vertices, 0 loose edges
 * ORRA-0639_TurfSteps_SlopeEnd: loose_geometry: 1 loose vertices, 0 loose edges
 * ORRA-1125_ScreeApron_8m_Path: duplicate_faces: 1 triangles duplicate another one in the same place
-* ORRA-1128_TwinCave_OneHall: loose_geometry: 2 loose vertices, 0 loose edges
 * ORRA-1133_StormBeach_ThreeRidges: loose_geometry: 1 loose vertices, 0 loose edges
 * ORRA-1133_StormBeach_ThreeRidges: seam_x: all 42 open seam vertices lie within 1 mm of the opposite edge; 1 of 1623 capped seam vertices are more than 1 mm from the opposite edge (worst 1.3 mm): ends are closed, so a visible step, not a hole
 * ORRA-1135_MudFlat_8m_Channel: degenerate_triangles: 27 of 115231 triangles have (near) zero area
@@ -181,3 +180,9 @@ The `_assembly_*.png` pictures place the finished meshes together with modules o
 * **`1140`** is a silhouette. Its slopes are coarse and show stretched texture from nearer than about 600 m.
 * **Collision on stones and shingle** is flat on purpose, so feet sink up to about 8 cm into the largest pebbles of `1133` and `0633`.
 * **Fill behind the gully:** where 1138 meets the older 0138, small slits of light can show between the two backs. Bring the landscape up behind the walls.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1128`: stones and ends that lay twice in one plane are separated, also where two modules stand in a row, and folds in the stone faces are removed. Origin, size, connection points, collision and material names are unchanged.

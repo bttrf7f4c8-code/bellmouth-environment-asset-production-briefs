@@ -24,3 +24,9 @@ pictures join the finished meshes; plain walls, floors and windows are stand-ins
 * **Hollows and dents are only in the visible mesh.** Bench tops collide as flat boxes, so a thing dropped into a hollow of `2321` floats up to 14 mm above it.
 * **Heavy pieces:** none; no mesh has more than 100,000 triangles.
 * Woven patterns and the picture labels of `1838` were drawn for this project. They stand for no group or belief in the story. If the project has its own signs, tell us and they change.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2331_MuddyRoll_FourLashings` and `2831_MendedBundle_SpareStrips`: the outer layer is closed at both ends of the roll; before, one could look in behind it. Origin, size, connection points, collision and material names are unchanged.

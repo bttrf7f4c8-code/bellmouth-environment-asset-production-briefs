@@ -21,7 +21,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0173_PaleShadeTree | WARN | 63029 | 7 | 4.36 x 4.25 x 8.51 | WARN `normals`: 0 zero-length/non-finite, 1.10% of corners oppose their face |
 | ORRA-0174_SunwardTree | WARN | 97167 | 5 | 6.31 x 5.61 x 7.48 | WARN `normals`: 0 zero-length/non-finite, 1.52% of corners oppose their face |
 | ORRA-0175_FruitBranch | WARN | 9215 | 0 | 1.53 x 0.77 x 0.43 | WARN `uv_area`: 315 of 9215 triangles (3.42%) have no UV area |
-| ORRA-0176_FallenLog | PASS | 11776 | 4 | 5.97 x 1.02 x 1.09 |  |
+| ORRA-0176_FallenLog | PASS | 12160 | 4 | 5.97 x 1.02 x 1.09 |  |
 | ORRA-0177_RootNetwork | PASS | 14411 | 20 | 4.42 x 4.50 x 0.59 |  |
 | ORRA-0178_StumpFungi | PASS | 9370 | 1 | 1.73 x 1.86 x 0.89 |  |
 | ORRA-0179_ThinBirch | PASS | 29737 | 4 | 3.00 x 2.99 x 8.59 |  |

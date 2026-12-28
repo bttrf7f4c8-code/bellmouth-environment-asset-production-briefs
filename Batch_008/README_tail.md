@@ -42,3 +42,9 @@ The rays that pass go through plank joints and the 3 mm play of sashes, and thro
 * 0057 has a small fixed planting. Swap in plants of Batch_007 if they should move in the wind.
 * The leaves have simple box collision. A leaf that moves in the game needs its own movable actor.
 * Long rows of the same roof bay repeat the same tiles. Break them up with 0032, 0033 and 0034.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0023_ShallowHipRoof_End`: the feet of the metal hip rolls are closed. Origin, size, connection points, collision and material names are unchanged.

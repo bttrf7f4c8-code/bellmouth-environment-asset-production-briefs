@@ -80,7 +80,7 @@ In Unreal the y value changes its sign, and so does the direction of a turn abou
 | ORRA-1725_FullWall_HillSide_2m | primary | 2.01 x 0.37 x 3.62 | 2 x 0 x 3 | 17,124 | 2 | outer wall face on the grid line, left end, floor level |
 | ORRA-1726_StoneWall_Battered_2m | primary | 2.01 x 0.83 x 4.8 | 2 x 0 x 3 | 22,552 | 2 | outer wall face on the grid line, left end, floor level |
 | ORRA-1726_StoneWall_BatteredPier | companion | 0.91 x 0.91 x 4.8 | one-off | 3,588 | 2 | grid point, floor level |
-| ORRA-1727_WindowWall_HighBand_2m | primary | 2.01 x 0.5 x 3.62 | 2 x 0 x 3 | 15,722 | 2 | outer wall face on the grid line, left end, floor level |
+| ORRA-1727_WindowWall_HighBand_2m | primary | 2.01 x 0.5 x 3.62 | 2 x 0 x 3 | 15,718 | 2 | outer wall face on the grid line, left end, floor level |
 | ORRA-1728_DoorwayWall_HillSteps_2m | primary | 2 x 1.78 x 4 | 2 x 0 x 3 | 12,794 | 7 | outer wall face on the grid line, left end, floor level |
 | ORRA-1728_DoorwayWall_HillLeaf | companion | 1.1 x 0.12 x 2.21 | one-off | 3,148 | 1 | hinge line on the left, lower edge; the leaf runs along +X when closed |
 | ORRA-1729_GablePanel_RaisedHeel_2m | primary | 2 x 0.17 x 3 | 2 x 0 x 3 | 2,334 | 1 | outer wall face, lower left corner, on the wall head |
@@ -104,15 +104,15 @@ In Unreal the y value changes its sign, and so does the direction of a turn abou
 | ORRA-2223_FoundationRamp_BoatSkids_2m | primary | 2.08 x 2.01 x 0.7 | 2 x 2 x 0.5 | 22,344 | 3 | left end of the upper edge, level with the floor it leads to |
 | ORRA-2223_FoundationRamp_SkidRoller | companion | 1.6 x 0.1 x 0.1 | one-off | 576 | 1 | middle of the roller, on the line of the ramp (0.03 m below the top of the skids) |
 | ORRA-2224_HalfWall_BoatPlank_2m | primary | 2 x 0.24 x 1.5 | 2 x 0 x 1.5 | 5,922 | 2 | outer wall face on the grid line, left end, floor level |
-| ORRA-2225_FullWall_SilverShingle_2m | primary | 2 x 0.21 x 3 | 2 x 0 x 3 | 5,470 | 1 | outer wall face on the grid line, left end, floor level |
+| ORRA-2225_FullWall_SilverShingle_2m | primary | 2 x 0.21 x 3 | 2 x 0 x 3 | 5,482 | 1 | outer wall face on the grid line, left end, floor level |
 | ORRA-2226_StoneWall_SeaCobble_2m | primary | 2 x 0.3 x 3 | 2 x 0 x 3 | 45,600 | 1 | outer wall face on the grid line, left end, floor level |
 | ORRA-2226_StoneWall_SeaCobblePier | companion | 0.35 x 0.35 x 2.99 | one-off | 6,876 | 1 | grid point, floor level |
 | ORRA-2227_WindowWall_StormShutter_2m | primary | 2 x 0.27 x 3 | 2 x 0 x 3 | 9,108 | 4 | outer wall face on the grid line, left end, floor level |
 | ORRA-2227_WindowWall_StormFlap | companion | 1.15 x 0.09 x 1.38 | one-off | 2,526 | 1 | middle of the hinge line at the upper edge; the leaf hangs down |
-| ORRA-2228_DoorwayWall_FloodBoard_2m | primary | 2 x 0.57 x 3.31 | 2 x 0 x 3 | 5,452 | 4 | outer wall face on the grid line, left end, floor level |
+| ORRA-2228_DoorwayWall_FloodBoard_2m | primary | 2 x 0.57 x 3.31 | 2 x 0 x 3 | 5,488 | 4 | outer wall face on the grid line, left end, floor level |
 | ORRA-2228_DoorwayWall_FloodBoards | companion | 1.18 x 0.09 x 0.87 | one-off | 1,288 | 1 | middle of the doorway, floor level, outer wall face |
-| ORRA-2229_GablePanel_LouvreEye_2m | primary | 2.12 x 0.19 x 1.63 | 2 x 0 x 1.5 | 3,442 | 1 | outer wall face, lower left corner, on the wall head |
-| ORRA-2230_AngledCorner_WindFacets | primary | 2.16 x 2.16 x 3 | 2 x 2 x 3 | 10,088 | 8 | grid point of the outer corner that is cut off, floor level |
+| ORRA-2229_GablePanel_LouvreEye_2m | primary | 2.12 x 0.19 x 1.63 | 2 x 0 x 1.5 | 3,666 | 1 | outer wall face, lower left corner, on the wall head |
+| ORRA-2230_AngledCorner_WindFacets | primary | 2.16 x 2.16 x 3 | 2 x 2 x 3 | 10,136 | 8 | grid point of the outer corner that is cut off, floor level |
 | ORRA-2230_AngledCorner_WindFloor | companion | 2 x 2 x 0.19 | 2 x 2 x 3 | 1,254 | 1 | grid point of the cut-off corner, walking surface |
 | ORRA-2231_EaveExtension_StoneWeights_2m | primary | 2.1 x 0.99 x 1.11 | 2 x 0 x 0 | 8,190 | 6 | outer edge of the wall head, left end |
 | ORRA-2232_RidgeJoint_RopeNet_2m | primary | 2 x 1.14 x 0.54 | 2 x 0 x 0 | 7,574 | 1 | ridge line where the undersides of both roof planes meet |
@@ -123,7 +123,7 @@ In Unreal the y value changes its sign, and so does the direction of a turn abou
 | ORRA-2237_SettlementGate_ShipRibs_4m | primary | 4.3 x 1.38 x 4.61 | 4 x 0 x 0 | 8,292 | 19 | ground level, left grid point of the opening |
 | ORRA-2238_WorkspaceBay_SailRoof_4m | primary | 4.45 x 4.03 x 3.81 | 4 x 3 x 0 | 37,968 | 10 | front left corner of the plan, ground level |
 | ORRA-2239_LeanToStore_HalfBoat_2m | primary | 1.6 x 0.8 x 2.76 | 2 x 0 x 0 | 14,402 | 5 | wall face at the grid point, ground level |
-| ORRA-2240_LookoutDeck_MastTop | primary | 3.47 x 3.29 x 6.05 | 2 x 2 x 3 | 19,242 | 12 | front left corner of the grid square, ground level |
+| ORRA-2240_LookoutDeck_MastTop | primary | 3.47 x 3.29 x 6.05 | 2 x 2 x 3 | 19,396 | 12 | front left corner of the grid square, ground level |
 | ORRA-2721_FloorPanel_Patched_2m | primary | 2 x 2 x 0.2 | 2 x 2 x 3 | 10,414 | 1 | corner of the panel, walking surface |
 | ORRA-2722_FoundationTile_Underpinned_4m | primary | 4.01 x 4.04 x 1.01 | 4 x 4 x 3 | 27,194 | 1 | corner of the tile, walking surface |
 | ORRA-2723_FoundationRamp_IronTracks_2m | primary | 1.97 x 2.01 x 0.73 | 2 x 2 x 0.5 | 9,944 | 3 | left end of the upper edge, level with the floor it leads to |
@@ -135,7 +135,7 @@ In Unreal the y value changes its sign, and so does the direction of a turn abou
 | ORRA-2728_DoorwayWall_PatchedLeaf | companion | 1.1 x 0.1 x 2.21 | one-off | 3,148 | 1 | hinge line on the left, lower edge; the leaf runs along +X when closed |
 | ORRA-2729_GablePanel_StrappedRafter_2m | primary | 2.03 x 0.26 x 1.57 | 2 x 0 x 1.5 | 2,439 | 1 | outer wall face, lower left corner, on the wall head |
 | ORRA-2730_AngledCorner_GuardStone | primary | 2.23 x 2.23 x 3.36 | 2 x 2 x 3 | 18,700 | 2 | grid point of the outer corner that is cut off, floor level |
-| ORRA-2731_EaveExtension_SplicedTails_2m | primary | 2.1 x 1.18 x 1.11 | 2 x 0 x 0 | 5,332 | 2 | outer edge of the wall head, left end |
+| ORRA-2731_EaveExtension_SplicedTails_2m | primary | 2.1 x 1.18 x 1.11 | 2 x 0 x 0 | 5,374 | 2 | outer edge of the wall head, left end |
 | ORRA-2732_RidgeJoint_CopperWrap_2m | primary | 2 x 0.7 x 0.55 | 2 x 0 x 0 | 7,478 | 1 | ridge line where the undersides of both roof planes meet |
 | ORRA-2733_StairModule_NewNosings | primary | 1.03 x 2.03 x 1.8 | 1 x 2 x 1.5 | 3,407 | 1 | left end of the foot, lower floor |
 | ORRA-2734_BalconyModule_IronBrackets_2m | primary | 2 x 1.67 x 2.15 | 2 x 0 x 3 | 8,748 | 4 | wall face at the grid point, walking surface level with the floor behind |
@@ -271,7 +271,7 @@ Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 63 pa
 
 Warnings:
 
-* ORRA-1725_FullWall_HillSide_2m: seam_x: 2 of 570 open seam vertices are more than 1 mm from the opposite edge (worst 3.4 mm)
+* ORRA-1725_FullWall_HillSide_2m: seam_x: 2 of 296 open seam vertices are more than 1 mm from the opposite edge (worst 3.4 mm); all 482 capped seam vertices lie within 1 mm of the opposite edge
 * ORRA-1734_BalconyModule_HillBridge_2m: pivot: origin is 0.020 m outside the bounds
 * ORRA-2223_FoundationRamp_SkidRoller: pivot: origin is 0.030 m outside the bounds
 * ORRA-2228_DoorwayWall_FloodBoards: pivot: origin is 0.016 m outside the bounds
@@ -311,9 +311,15 @@ Batch_034; ground, water and lamp light are stand-ins and not part of the delive
 * **Hulls are simple.** The boat store `2239` is one solid block, the vault of `1722` and the hoop of `1737` are built from a few boxes. Use the mesh itself as collision where the player gets close.
 * **The slope is 1 : 4 or flat.** There are no pieces for other slopes; bury the feet, the stone bases reach 0.6 to 1.8 m down.
 * **No hip and no valley in this batch**, as in Batch_018: roofs end in gables. The panels for hips, valleys and cut corners are in Batch_075.
-* **Known joints that do not fit:** the steps of `1728` run into a balcony on the same wall, and the deck of `2240` ends 7 cm before the grid line. The list of all measured pairs is in `tools/J_construction_kit`.
+* **Rule for `1728_DoorwayWall_HillSteps_2m`:** the platform of its steps is the landing and takes up the full 2 m in front of the wall. Do not put a balcony, gallery or lean-to at the same wall foot and floor level (`0234`, `0734`, `1234`, `1734`, `1739`, `2234`, `2734`), and do not use it on the floor of `2230`: both would run into the steps. The list of all measured pairs is in `tools/J_construction_kit`.
 * **Climbing** needs the game's own code: rope ladder of `2240`, ladder of the lookouts.
 * **Two equal panels side by side show the same stones and boards.** Mix panel types; a repaired panel should stand alone.
 * **Heavy pieces:** no mesh has more than 100,000 triangles.
 * **Thin things** (net of `2234` and `2238`, ropes, wattle) may shimmer in the distance.
 * **Loads are rules of thumb.** Proportions were checked for plausibility, nothing was calculated.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* 11 pieces built again: `1726` pier core, `1727`, `1736`, `1737`, `2225`, `2228`, `2229`, `2230`, `2240`, `2731`, `2736`. Open ends closed, faces in one plane separated. Two `1737` in a row now fit, also `1737` with `0740` and with `2240`; the deck of `2240` reaches the grid line. The left edge of `2225` moves by less than 1 mm towards the grid line. Origin, size, connection points, collision and material names are unchanged.

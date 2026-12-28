@@ -135,7 +135,11 @@ def _with_parts():
             bpy.ops.object.select_all(action="DESELECT"); [o.select_set(True) for o in [q] + c]; bpy.context.view_layer.objects.active = q; bpy.ops.object.join(); q.data.update(); cu(q, path, **k); bpy.data.objects.remove(q)
         else: cu(obj, path, **k)
     core.frame_preview, core.closeup = preview, close
+# Delivered before orra_settle.py was used here. They have no faces in one plane that anybody sees, so they stay exactly as they are.
+AS_BUILT = ("BakerWindow_Hatch", "FishStall_Front", "TeaHouse_Screen", "CoopCounter_Body", "RetractAwning_Valance", "StonePilaster_Corner", "TileBorder_1m", "TileBorder_Corner", "TileBorder_End", "ShiftIndicator_Box", "FoundationTile_4m", "WindowWall_SlideShutter",
+            "DoorwayWall_LowerLeaf", "DoorwayWall_UpperLeaf", "AngledCorner_Floor", "EaveExtension_2m", "RoofVerge_Left", "SettlementGate_4m")
 def main():
+    for it in B.items: it["as_built"] = it["desc"] in AS_BUILT
     import cut_caps; cut_caps.wrap(B, ("ProvisionsStore_Front", "CarpenterShop_Front"))          # closed end faces at the two sides of the facade
     _with_parts(); _sr = core.setup_render; core.setup_render = lambda w=960, h=600, samples=24, threads=2: _sr(w, h, samples, threads); return B.run()
 if __name__ == "__main__": main()

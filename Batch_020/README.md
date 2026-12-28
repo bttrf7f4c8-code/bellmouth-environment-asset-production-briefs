@@ -54,7 +54,7 @@ All stairs and balconies are made for an upper floor 3.0 m above the ground floo
 | ORRA-0521_ClayGableRoof_SteepGable | companion | 1.48 x 3.11 x 2.18 | one-off | 5,680 | 7 | same corner as the bay it closes: x = 0 on the bay line, z = 0 wall head |
 | ORRA-0521_ClayGableRoof_KneeWall3x9 | companion | 3.01 x 9.65 x 1.51 | one-off | 4,410 | 4 | front left corner of the plan of ORRA-0507: x = 0, y = 0 front wall face, z = 0 on its wall head |
 | ORRA-0522_SeamMetalRoof_BracketCanopy | primary | 2 x 1.37 x 1.41 | 2 x 0 x 0 | 4,491 | 6 | wall face at the bay line, z = 0 at the eave |
-| ORRA-0523_ShallowHipRoof_Pavilion4x4 | primary | 5.27 x 5.27 x 2.05 | one-off | 19,976 | 4 | front left corner of the building: x = 0 and y = 0 on the wall faces, z = 0 wall head |
+| ORRA-0523_ShallowHipRoof_Pavilion4x4 | primary | 5.27 x 5.27 x 2.05 | one-off | 20,056 | 4 | front left corner of the building: x = 0 and y = 0 on the wall faces, z = 0 wall head |
 | ORRA-0524_SawtoothRoof_NarrowBay2m5 | primary | 2.65 x 6.26 x 1.81 | 2.5 x 0 x 0 | 22,302 | 5 | front left corner of the bay: x = 0 in the valley gutter, y = 0 front wall face, z = 0 wall head |
 | ORRA-0524_SawtoothRoof_NarrowEndEave | companion | 0.15 x 6.2 x 0.22 | one-off | 1,358 | 1 | same corner as the last bay, x = 0 in its valley gutter |
 | ORRA-0525_FlatParapetRoof_TerraceHood | primary | 3.1 x 9.76 x 2.58 | one-off | 30,114 | 15 | front left corner of the house: x = 0, y = 0 on the wall faces, z = 0 on the wall head (3.0 m above the floor of ORRA-0507) |
@@ -77,7 +77,7 @@ All stairs and balconies are made for an upper floor 3.0 m above the ground floo
 | ORRA-0534_RoofCowl_RoundNeck | primary | 0.64 x 0.65 x 1.28 | one-off | 2,012 | 2 | centre on the ridge line of a 52 degree roof (point `ridge` of ORRA-0521) |
 | ORRA-0534_RoofCowl_ElbowHood | companion | 0.73 x 0.34 x 0.53 | one-off | 2,804 | 2 | turning axis at the top of the neck |
 | ORRA-0535_TimberBalcony_NarrowBoarded | primary | 1.6 x 0.99 x 1.61 | one-off | 8,312 | 5 | middle of the balcony on the wall face, z = 0 finished floor |
-| ORRA-0536_StoneCorbelBalcony_BowFront | primary | 1.67 x 0.89 x 1.96 | one-off | 10,381 | 10 | middle of the balcony on the wall face, z = 0 finished floor |
+| ORRA-0536_StoneCorbelBalcony_BowFront | primary | 1.67 x 0.89 x 1.96 | one-off | 10,513 | 10 | middle of the balcony on the wall face, z = 0 finished floor |
 | ORRA-0537_TimberGallery_NarrowBay2m5 | primary | 2.5 x 1.67 x 3.36 | 2.5 x 0 x 0 | 10,695 | 5 | wall face at the bay line, z = 0 finished floor (street 0.15 m lower) |
 | ORRA-0537_TimberGallery_NarrowEnd | companion | 0.34 x 1.67 x 3.36 | one-off | 3,840 | 4 | same corner as the bay it closes |
 | ORRA-0538_GalleryScreen_FoldingLeaf | primary | 0.56 x 0.05 x 1.99 | one-off | 3,724 | 1 | hinge line at floor level; the leaf runs along +X, its outside looks to -Y |
@@ -88,7 +88,7 @@ All stairs and balconies are made for an upper floor 3.0 m above the ground floo
 | ORRA-1021_ClayGableRoof_KneeWall7x8 | companion | 7.01 x 8.15 x 1.11 | one-off | 7,510 | 4 | front left corner of the plan of ORRA-1007: x = 0, y = 0 front wall face, z = 0 on its wall head |
 | ORRA-1022_SeamMetalRoof_ClearSpan6m | primary | 6 x 5.44 x 1.79 | 6 x 0 x 0 | 11,270 | 4 | front left corner: x = 0 bay line, y = 0 outer face of the low front wall, z = 0 wall head |
 | ORRA-1022_SeamMetalRoof_ClearSpanEnd | companion | 0.45 x 5.46 x 1.03 | one-off | 3,282 | 2 | same corner as the bay it closes |
-| ORRA-1023_ShallowHipRoof_GabletEnd10m | primary | 5.91 x 11.74 x 2.86 | one-off | 18,808 | 6 | front left corner of the building: x = 0 and y = 0 on the wall faces, z = 0 wall head |
+| ORRA-1023_ShallowHipRoof_GabletEnd10m | primary | 5.91 x 11.74 x 2.86 | one-off | 18,868 | 6 | front left corner of the building: x = 0 and y = 0 on the wall faces, z = 0 wall head |
 | ORRA-1023_ShallowHipRoof_GabletMid5m | companion | 5.06 x 11.66 x 2.87 | 5 x 0 x 0 | 13,460 | 4 | front left corner of the bay, z = 0 wall head |
 | ORRA-1024_SawtoothRoof_WideBay6m | primary | 6.09 x 12.23 x 3.4 | 6 x 0 x 0 | 41,438 | 5 | front left corner of the bay: x = 0 in the valley gutter, y = 0 front wall face, z = 0 wall head |
 | ORRA-1024_SawtoothRoof_WideEndEave | companion | 0.15 x 12.2 x 0.22 | one-off | 2,010 | 1 | same corner as the last bay, x = 0 in its valley gutter |
@@ -220,9 +220,9 @@ Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 56 pa
 
 Warnings:
 
-* ORRA-0521_ClayGableRoof_SteepBay: seam_x: 8 of 872 open seam vertices are more than 1 mm from the opposite edge (worst 19.7 mm); 6 of 22 capped seam vertices are more than 1 mm from the opposite edge (worst 100.6 mm): ends are closed, so a visible step, not a hole
+* ORRA-0521_ClayGableRoof_SteepBay: seam_x: all 94 open seam vertices lie within 1 mm of the opposite edge; 3 of 833 capped seam vertices are more than 1 mm from the opposite edge (worst 100.6 mm): ends are closed, so a visible step, not a hole
 * ORRA-0524_SawtoothRoof_NarrowEndEave: pivot: origin is 2.384 m outside the bounds
-* ORRA-0530_Downspout_SquarePipe3m: seam_z: all 32 open seam vertices lie within 1 mm of the opposite edge; 4 of 4 capped seam vertices are more than 1 mm from the opposite edge (worst 6.5 mm): ends are closed, so a visible step, not a hole
+* ORRA-0530_Downspout_SquarePipe3m: seam_z: 4 of 36 capped seam vertices are more than 1 mm from the opposite edge (worst 6.5 mm): ends are closed, so a visible step, not a hole
 * ORRA-0531_TimberTruss_KingPost5m: pivot: origin is 0.047 m outside the bounds
 * ORRA-0532_RoofLantern_Hexagon: pivot: origin is 0.011 m outside the bounds
 * ORRA-0538_GalleryScreen_FoldingLeaf: pivot: origin is 0.035 m outside the bounds
@@ -260,3 +260,9 @@ moving parts in place. The `_assembly_*.png` pictures join the finished meshes b
 * **0541 onwards** (doors and windows, narrow and wide) are not made yet; the openings here take the windows of Batch_008.
 * Long rows of the same roof bay repeat the same tiles. Break them up with chimneys, vents and lanterns.
 * The leaves have simple box collision. A leaf that moves in the game needs its own movable actor.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0536_StoneCorbelBalcony_BowFront`: open undersides and ends closed. `0523_ShallowHipRoof_Pavilion4x4` and `1023_ShallowHipRoof_GabletEnd10m`: the feet of the metal hip rolls are closed. The wall plates of `0523` came through the slates beside the hips and now lie below them. On `1023` the ridge roll is closed at the small gable, and the soffit boards at the eave corners no longer lie in one plane. `0521_ClayGableRoof_SteepBay`: a tile bent at the joint of two bays lies flat again. Origin, size, connection points, collision and material names are unchanged.

@@ -15,7 +15,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0726_StoneWall_LampNiche_1m | PASS | 9064 | 5 | 1.01 x 0.34 x 3.00 |  |
 | ORRA-0727_SlitWindowWall_1m | PASS | 9332 | 4 | 1.00 x 0.30 x 3.00 |  |
 | ORRA-0727_SlitWindowWall_Leaf | PASS | 2508 | 1 | 0.47 x 0.07 x 1.29 |  |
-| ORRA-0728_DoorwayWall_1m | WARN | 1850 | 3 | 1.00 x 0.17 x 3.00 | WARN `seam_x`: all 44 open seam vertices lie within 1 mm of the opposite edge; 3 of 3 capped seam vertices are more than 1 mm from the opposite edge (worst 2401.4 mm): ends are closed, so a visible step, not a hole |
+| ORRA-0728_DoorwayWall_1m | WARN | 1850 | 3 | 1.00 x 0.17 x 3.00 | WARN `seam_x`: all 4 open seam vertices lie within 1 mm of the opposite edge; 3 of 47 capped seam vertices are more than 1 mm from the opposite edge (worst 2401.4 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0728_DoorwayWall_Leaf_1m | PASS | 2124 | 1 | 0.81 x 0.09 x 2.10 |  |
 | ORRA-0729_GableTip_1m | PASS | 356 | 1 | 1.00 x 0.15 x 0.80 |  |
 | ORRA-0729_GableUpper_1m | PASS | 1334 | 1 | 1.00 x 0.18 x 1.55 |  |
@@ -24,7 +24,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0731_EaveExtension_Boxed_1m | PASS | 1714 | 1 | 1.10 x 0.89 x 1.24 |  |
 | ORRA-0731_RoofPanel_1m | PASS | 2736 | 1 | 1.10 x 2.10 x 1.62 |  |
 | ORRA-0732_RidgeJoint_SmokeVent_1m | PASS | 2788 | 2 | 1.00 x 0.68 x 0.90 |  |
-| ORRA-0733_StairModule_Steep_1m | WARN | 3994 | 14 | 0.84 x 2.03 x 3.98 | WARN `pivot`: origin is 0.078 m outside the bounds |
+| ORRA-0733_StairModule_Steep_1m | WARN | 4194 | 14 | 0.84 x 2.03 x 3.98 | WARN `pivot`: origin is 0.078 m outside the bounds |
 | ORRA-0734_BalconyModule_Iron_1m | PASS | 9510 | 6 | 1.00 x 0.90 x 1.98 |  |
 | ORRA-0735_FenceSection_GardenGate_1m | PASS | 2108 | 3 | 1.17 x 0.35 x 2.70 |  |
 | ORRA-0735_FenceSection_GardenGateLeaf | PASS | 1148 | 1 | 0.87 x 0.07 x 1.35 |  |

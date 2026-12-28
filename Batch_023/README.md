@@ -65,7 +65,7 @@ Water in the basins at z = -0.45, basin floor at -1.37; both belong to the level
 | ORRA-1241_WashFountain_TwinBasin6m | primary | 6.04 x 2.14 x 2.34 | 6 x 0 x 0 | 39,626 | 7 | start of the run at the front face of the wall (y = 0), z = 0 at grade; washing side on -Y |
 | ORRA-1241_WashFountain_ArcadeBay | companion | 3.35 x 0.65 x 4.18 | 3 x 0 x 0 | 2,192 | 10 | centre line of the first pier (x = 0), front face at y = 0, z = 0 at grade; the arch springs to the next pier at x = 3 |
 | ORRA-1241_WashFountain_ArcadeEnd | companion | 0.71 x 0.65 x 4.18 | one-off | 1,296 | 2 | centre line of the pier (x = 0), front face at y = 0, z = 0 at grade |
-| ORRA-1242_FlywheelPump_CastHouse | primary | 1.69 x 1.46 x 2.3 | one-off | 4,694 | 5 | centre of the base, z = 0 at grade; wheel on +X, spouts on -Y and +Y |
+| ORRA-1242_FlywheelPump_CastHouse | primary | 1.69 x 1.46 x 2.3 | one-off | 4,774 | 5 | centre of the base, z = 0 at grade; wheel on +X, spouts on -Y and +Y |
 | ORRA-1242_FlywheelPump_Wheel | companion | 0.29 x 1.14 x 1.14 | one-off | 2,224 | 1 | centre of the hub, shaft along X, handle towards +X |
 | ORRA-0743_YardWell_CurbAndLid | primary | 2.12 x 2.13 x 2.34 | one-off | 8,626 | 9 | centre of the well, z = 0 on the paving round it |
 | ORRA-1243_WellHouse_Octagon | primary | 5.48 x 5.48 x 6.82 | one-off | 93,348 | 21 | centre of the well, z = 0 at grade; open bays on all eight sides, wheels on -X and +X |
@@ -107,8 +107,8 @@ Water in the basins at z = -0.45, basin floor at -1.37; both belong to the level
 | ORRA-1260_PumpHall_ArchedBay | primary | 4 x 13.22 x 9.06 | 4 x 0 x 0 | 44,262 | 14 | centre line of the hall at the rib that starts the bay, z = 0 on the floor |
 | ORRA-1260_PumpHall_EntranceGable | companion | 1.95 x 13.13 x 8.67 | one-off | 59,960 | 9 | centre line of the hall at the first rib, z = 0 on the floor; outside is -X |
 | ORRA-1260_PumpHall_EndWall | companion | 1.37 x 13.13 x 8.54 | one-off | 61,432 | 2 | centre line of the hall at the end of the last bay, z = 0 on the floor; outside is +X |
-| ORRA-1260_PumpHall_WalkBay | companion | 4 x 2.31 x 2.66 | 4 x 0 x 0 | 19,338 | 5 | centre line of the walk at the start of the bay, z = 0 on the grating |
-| ORRA-1260_PumpHall_WeirBay | companion | 4 x 2.89 x 3.05 | 4 x 0 x 0 | 15,667 | 7 | basin edge at the start of the bay (y = 0, basin towards -Y), z = 0 at the height of the grating walk |
+| ORRA-1260_PumpHall_WalkBay | companion | 4 x 2.31 x 2.66 | 4 x 0 x 0 | 20,334 | 5 | centre line of the walk at the start of the bay, z = 0 on the grating |
+| ORRA-1260_PumpHall_WeirBay | companion | 4 x 2.89 x 3.05 | 4 x 0 x 0 | 18,932 | 7 | basin edge at the start of the bay (y = 0, basin towards -Y), z = 0 at the height of the grating walk |
 | ORRA-1260_PumpHall_PumpSet | companion | 1.81 x 1.01 x 2.64 | one-off | 8,060 | 5 | centre of the plinth, z = 0 on the platform, dials towards -Y |
 | ORRA-1260_PumpHall_MainInlet | companion | 1.57 x 1.7 x 1.62 | one-off | 10,662 | 5 | centre of the foot flange on the platform, back of the stone frame at y = +0.975 |
 | ORRA-1260_PumpHall_FloorBay | companion | 4.04 x 12.16 x 2.71 | one-off | 18,916 | 11 | centre line of the hall at the gable (x = 0), z = 0 on the floor; basins begin at x = 4 |
@@ -286,3 +286,9 @@ by their connection points; plain walls, paving, water in the basins, ground and
 * **Loads and flow are rules of thumb.** Proportions were checked for plausibility, nothing was calculated.
 * The symbols on switch house and bins are simple drawings of our own (zigzag, leaf, jar, bricks). Change them if the project has its own signs.
 * Ladders on `0746` and `1246` need a ladder volume or climbing logic.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1260_PumpHall_WeirBay`: the gate post with screw and hand wheel at the start of the bay was cut in half and had no other half in the bay before; the railing had a gap of 10 cm at every joint. Each bay now carries whole posts and the railing runs through. `1260_PumpHall_WalkBay`: the railing posts at both ends are whole. The gate posts end in the coping and no longer show through the wall below it. At the open ends of both bays the cut faces no longer cover each other in one plane, and all cut parts are closed. `1242_FlywheelPump_CastHouse`: gap behind the ring closed. Origin, size, connection points, collision and material names are unchanged.

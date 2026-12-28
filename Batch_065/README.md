@@ -396,3 +396,9 @@ Warnings that remain on purpose:
 * **V6 pieces are recognisable.** Each repair is a single event (patched sail, short rails, odd wheel, door used as a board): at most one of a kind in a view, between plain pieces.
 * Hulls, davits, props, brackets, tie rods and chains were sized by eye. They are looks, not calculations. The boats show no engine and make no statement about one.
 * Thin parts (ropes, chains, louvres, spindles) may shimmer in the distance.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* Track pieces `1913`, `1914`, `1915`, `2413`, `2414`, `2415`, `2913`, `2914`, `2915`: the sawn end of the rail is closed over its whole height; before, the web was open. Origin, size, connection points, collision and material names are unchanged.

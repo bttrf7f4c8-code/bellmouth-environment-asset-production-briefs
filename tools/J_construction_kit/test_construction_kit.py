@@ -132,7 +132,9 @@ class Refuses(unittest.TestCase):
         for g, w in (("2237_SettlementGate_ShipRibs_4m", 2), ("0737_SettlementGate_Lych_2m", 1)): L = [q(g), row(["0236_PerimeterWall_2m"], w, 0, 0), q("0236_PerimeterWall_EndPier", w + 1, 0)]; s.bad(L, "joints", "EndPier at the joint"); s.assertFalse([t for c, t in make(L + [q("0236_PerimeterWall_EndPier", w, 0)]).bad if c == "joints"])
         b = make([q("1737_SettlementGate_HoopOnSteps_4m"), row(["0236_PerimeterWall_2m"], 2, 0, 0)]); s.assertEqual(b.covers, []); s.assertFalse([t for c, t in b.bad if c == "joints"])
     def test_two_posts_in_one_place(s): s.bad([q("0235_FenceSection_2m"), q("0235_FenceSection_EndPost", 0, 0)], "joints", "faces in one plane")
-    def test_gap_in_the_walking_surface(s): s.bad([q("2240_LookoutDeck_MastTop"), q("0233_StairModule_2m", 0, -1, .5)], "joints", "open joint")
+    def test_gap_in_the_walking_surface(s):
+        """The floor of a cut corner leaves 32 mm beside a landing. The mast top 2240 once stopped 70 mm before the grid line; since its repair a stair has to fit."""
+        s.bad([q("0230_AngledCorner_Floor"), q("0233_StairModule_Landing", 0, 1)], "joints", "open joint"); s.assertEqual([t for c, t in make([q("2240_LookoutDeck_MastTop"), q("0233_StairModule_2m", 0, -1, .5)]).bad if c == "joints"], [])
     def test_wall_on_wall_without_a_floor(s): s.bad([q(TILE)] + box(STONE, PIER) + box(level=1), "joints", "a floor has to lie between")
     def test_joints_that_were_measured_as_bad(s): s.bad([q("0738_WorkspaceBay_Stall_2m"), q("0738_WorkspaceBay_Stall_2m", 1)], "joints", "faces in one plane")
     def test_inner_wall(s): s.bad([q(TILE)] + box() + [row([WALL] * 2, 1, 0, 90), q(POST, 1, 0)], "one place", "from inside")

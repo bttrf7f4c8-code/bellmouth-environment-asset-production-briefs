@@ -76,7 +76,7 @@ Everything else stands alone and needs no partner.
 | ORRA-2126_NestHoleBank_6m | primary | 6 x 4 x 2.84 | 6 x 0 x 0 | 137,730 | 44 | start of the run (x = 0), z = 0 at the bank foot, face near y = 0.6, bank top z = 2.4 from about y = 1 to 2.6; foot strip reaches y = -1.4 at z = -0.3 |
 | ORRA-2127_TableRock_OnStem | primary | 4.61 x 3.66 x 3.55 | one-off | 125,520 | 4 | base centre of the stem at ground, buried 0.4 m |
 | ORRA-2128_WindowCave_RaisedChamber | primary | 8 x 6.04 x 6.46 | 8 x 0 x 0 | 223,070 | 79 | start of the run (x = 0), z = 0 at the foot; same line and ends as ORRA-0121, chamber to y = 4.5, shell to y = 5.0 |
-| ORRA-2129_ArchShelter_RockBench | primary | 9.03 x 5.68 x 4.16 | one-off | 221,620 | 67 | centre of the brow line (x = 0, y = 0) at ground, rock extends to +Y, buried 0.36 m |
+| ORRA-2129_ArchShelter_RockBench | primary | 9.03 x 5.68 x 4.16 | one-off | 221,044 | 67 | centre of the brow line (x = 0, y = 0) at ground, rock extends to +Y, buried 0.36 m |
 | ORRA-2130_TrackTerrace_Zigzag | primary | 8 x 4.53 x 2.44 | 8 x 0 x 0 | 106,086 | 53 | start of the run (x = 0) at the lower grade, y = 0 in front of the first riser |
 | ORRA-2131_BareMound_StoneStripes | primary | 8 x 6.96 x 1.38 | one-off | 123,436 | 56 | centre at ground; the rim of the 8 x 7 m footprint dips below z = 0 |
 | ORRA-2132_SheetSlab_PeelingDome | primary | 6.6 x 5.19 x 1.27 | one-off | 177,058 | 45 | middle of the slab at ground, buried 0.34 m |
@@ -265,3 +265,9 @@ The `_assembly_*.png` pictures place the finished meshes together with modules o
 * **Collision on open ground, in caves and under ledges** is fitted to the visible surface (`ground_hulls.py`): the plan is cut into up to 60 sloping rectangles per piece, cave roofs into up to 44 more. Measured on the finished files, the middle of the difference lies between -1.2 and +1.4 cm for every piece; on open ground 90 % of the points lie within about 13 cm (gravel chute `2125`: 19 cm). At the edges of caves and ledges it is more. Single pebbles and stones under about 0.15 m have none. Hollows lower than 1.2 m are closed, because nobody can stand there.
 * **Thin parts have no collision:** roots (`1634`, `2134`, `2634`), weed (`1637`), hanging moss (`1621`).
 * **Leaning and fallen pieces are static.** The pillar of `2621` and the slab of `2629` do not fall.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2129_ArchShelter_RockBench` and `2629_HalfDownShelter_RoofSlab`: open edges between the rock skins closed. Origin, size, connection points, collision and material names are unchanged.

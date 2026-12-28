@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1661_WaveOak_PathArch | PASS | 113207 | 6 | 8.86 x 5.71 x 5.27 |  |
@@ -48,7 +42,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2174_LevelTrunk_OverWater | PASS | 100958 | 17 | 6.39 x 9.98 x 6.03 |  |
 | ORRA-2175_DroopingFruitBough | WARN | 26924 | 0 | 1.96 x 1.66 x 1.38 | WARN `uv_area`: 380 of 26924 triangles (1.41%) have no UV area |
 | ORRA-2176_TrunkBridge | PASS | 25618 | 4 | 7.26 x 2.45 x 1.45 |  |
-| ORRA-2177_RootWeir | PASS | 18997 | 35 | 4.58 x 0.85 x 1.62 |  |
+| ORRA-2177_RootWeir | PASS | 19426 | 35 | 4.58 x 0.85 x 1.62 |  |
 | ORRA-2178_DrownedStump_SedgeIsland | PASS | 26272 | 1 | 3.38 x 2.87 x 2.12 |  |
 | ORRA-2179_HummockBirch | WARN | 38166 | 1 | 2.51 x 2.72 x 4.72 | WARN `normals`: 0 zero-length/non-finite, 1.03% of corners oppose their face |
 | ORRA-2180_LivingWillowSpiling_2m | PASS | 57389 | 1 | 2.38 x 0.82 x 2.99 |  |

@@ -45,7 +45,7 @@ because Nanite handles that better.
 | ORRA-0173_PaleShadeTree | primary | 4.36 x 4.25 x 8.51 | one-off | 63,029 | 7 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
 | ORRA-0174_SunwardTree | primary | 6.31 x 5.61 x 7.48 | one-off | 97,167 | 5 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
 | ORRA-0175_FruitBranch | primary | 1.53 x 0.77 x 0.43 | one-off | 9,215 | 0 | cut end of the branch, +X = growing direction |
-| ORRA-0176_FallenLog | primary | 5.97 x 1.02 x 1.09 | one-off | 11,776 | 4 | middle of the log at ground level, log lies along X |
+| ORRA-0176_FallenLog | primary | 5.97 x 1.02 x 1.09 | one-off | 12,160 | 4 | middle of the log at ground level, log lies along X |
 | ORRA-0177_RootNetwork | primary | 4.42 x 4.5 x 0.59 | one-off | 14,411 | 20 | centre of the root crown at ground level |
 | ORRA-0178_StumpFungi | primary | 1.73 x 1.86 x 0.89 | one-off | 9,370 | 1 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
 | ORRA-0179_ThinBirch | primary | 3 x 2.99 x 8.59 | one-off | 29,737 | 4 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
@@ -120,15 +120,17 @@ because Nanite handles that better.
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BarkPale | 1.0 | 1024 px |
-| M_BM_BarkPlated | 1.0 | 1024 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_Moss | 1.0 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BarkPale | 1.0 | 1024 px |  |
+| M_BM_BarkPlated | 1.0 | 1024 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_Moss | 1.0 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
 
 ## What was checked
 
@@ -161,3 +163,9 @@ Warnings:
 * The three barks have no height map. Close-ups rely on the normal map.
 * No autumn, bare or snow versions. Those are later catalog variants.
 * Wind values in the material recipe are a starting point from theory.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0176_FallenLog`: the hollow and broken ends are closed between bark and wood; before, one could look behind the bark. Origin, size, connection points, collision and material names are unchanged.

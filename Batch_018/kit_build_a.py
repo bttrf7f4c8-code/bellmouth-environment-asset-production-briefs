@@ -127,7 +127,7 @@ def stone_wall(seed):
     bx(b, FR, .02, 1.98, 2.82, 2.960, -.20, -.10, GRIT, 5, r=0, grime=1.); [T(b, x - .045, x + .045, 2.885, WH - .012, -.284, -.016, TIMBER, key_seed(seed, "tie", x), "w", r=.006, checks=0) for x in (.5, 1.5)]
     ctx.hbox(0, G2, 0, ST, 0, 3.); return done(ctx, module=(G2, 0, 3.), tiles=("x",), pivot=WPIV, connections=WC, view=dict(az=-60), close=dict(at=(.9, 0, 1.2), az=-58, pitch=8, dist=1.8), notes="Full storey of field stone, 0.30 m thick, both faces laid stone by stone, with two courses of bond stones that go right through and double timber plates on top. Takes the same floors, gables and roofs as the timber walls. Close corners and free ends with StoneWall_CornerPier.")
 def corner_pier(seed):
-    ctx = Ctx(seed); b = ctx.b; r = np.random.default_rng(seed); zs = np.r_[0, np.cumsum(split_len(WH, .24, .36, r))]; a, c = -.024, ST + .026; bx(b, FL, a + .04, c - .04, a + .04, c - .04, .01, WH - .02, GRIT, 3, r=0, grime=1.)
+    ctx = Ctx(seed); b = ctx.b; r = np.random.default_rng(seed); zs = np.r_[0, np.cumsum(split_len(WH, .24, .36, r))]; a, c = -.024, ST + .026; bx(b, FL, a + .034, c - .034, a + .034, c - .034, .01, WH - .02, GRIT, 3, r=0, grime=1.)
     for j, (z0, z1) in enumerate(zip(zs[:-1], zs[1:])):
         L_ = .215 if j % 3 else .35
         for i, (x0, x1, y0, y1) in enumerate(((a, c, a, a + .172), (a, c, a + .172, c)) if j % 2 else ((a, a + .172, a, c), (a + .172, c, a, c))): bx(b, FL, x0 + .0015, x1 - .0015, y0 + .0015, y1 - .0015, z0 + .002, z1 - .002, LIME, key_seed(seed, j, i), hewn=True, r=.016, amp=.005, chips=.014, moss=.12 * (z0 < .8), wet=.12 * (z0 < .3), grime=.45)

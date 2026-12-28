@@ -16,3 +16,10 @@
 * `QuayDrain_LayOn` is 8 mm high. Its slot is only 7 mm deep and works by its dark bottom.
 * The light versions leave out buried stone faces. If a wall is cut open in the level, the inside is empty.
 * A ramp of 1:12 needs 108 cm, so crossings need the 1.20 m pavement. There is none for 90 and 60 cm.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1101_RiseStreet` (10 meshes), `2110_RiseEdge` (3), `2111_RiseStreet_Grate1m` and `2109` (`CrossWalk1m`, `CrossEdge1m`): the end faces were there twice in one plane and are now single. Origin, size, connection points, collision and material names are unchanged.
+* `0602_RiseWalk`: the `end` connection of eight ready-made pieces stood 6.5 cm too low in the manifest and now lies on the walking surface. The meshes are unchanged.

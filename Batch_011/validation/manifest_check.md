@@ -1,6 +1,6 @@
 # Manifest check: Batch_011
 
-**WARN**: 0 fail, 6 warn, 4 info across 43 assets and 137 files. 43 meshes compared for repeated geometry.
+**PASS**: 0 fail, 0 warn, 10 info across 43 assets and 138 files. 43 meshes compared for repeated geometry.
 
 Catalog progress: **8 of 3000 rows completed**, 0 made but not validated, 478 P1 rows not started.
 
@@ -19,9 +19,4 @@ Next P1 rows in catalog order: ORRA-0001 Rough limestone wall panel, ORRA-0002 W
 
 ## Findings
 
-- WARN `primary_missing` * / ORRA-0112: only ['alternate'] delivered: the row itself is not covered
-- WARN `primary_missing` * / ORRA-0114: only ['alternate'] delivered: the row itself is not covered
-- WARN `primary_missing` * / ORRA-0119: only ['alternate'] delivered: the row itself is not covered
-- WARN `primary_missing` * / ORRA-1610: only ['companion'] delivered: the row itself is not covered
-- WARN `primary_missing` * / ORRA-2101: only ['companion'] delivered: the row itself is not covered
-- WARN `primary_missing` * / ORRA-2102: only ['companion'] delivered: the row itself is not covered
+- no FAIL or WARN

@@ -60,8 +60,11 @@ def refill(me, x, y, yaw):
         if not best or L > best[0]: best = (L, c)
     U = np.array([at(v) for q in sheet for v in q.verts]); lo, hi = U.min(0), U.max(0); C = [P[i] for i in best[1]]
     if C[0][1] > C[-1][1]: C = C[::-1]
-    back = lo[0] if abs(C[-1][0] - lo[0]) < abs(C[-1][0] - hi[0]) else hi[0]; loop = C + [(back, C[-1][1]), (back, lo[1]), (C[0][0], lo[1])]; loop = [p for p, q in zip(loop, loop[1:] + loop[:1]) if math.dist(p, q) > 1e-4]; n = len(loop)
-    co, _, fa, *_ = delaunay_2d_cdt([Vector(p) for p in loop], [(i, (i + 1) % n) for i in range(n)], [], 1, 1e-6); area = sum(abs((co[b] - co[a_]).cross(co[c] - co[a_])) / 2 for a_, b, c in fa)
+    side = lo[0] if abs(C[-1][0] - lo[0]) < abs(C[-1][0] - hi[0]) else hi[0]
+    for back in (side, lo[0] + hi[0] - side):                                                                                                                # the outline can end in the middle of a deep piece (ORRA-1128): then the other side is its back
+        loop = C + [(back, C[-1][1]), (back, lo[1]), (C[0][0], lo[1])]; loop = [p for p, q in zip(loop, loop[1:] + loop[:1]) if math.dist(p, q) > 1e-4]; n = len(loop)
+        co, _, fa, *_ = delaunay_2d_cdt([Vector(p) for p in loop], [(i, (i + 1) % n) for i in range(n)], [], 1, 1e-6); area = sum(abs((co[b] - co[a_]).cross(co[c] - co[a_])) / 2 for a_, b, c in fa)
+        if .9 < area / old < 1.12: break
     if not .9 < area / old < 1.12: bm.free(); print(f"  end at {x:g}, {y:g}: outline gives {area:.2f} m2, the old sheet has {old:.2f} m2, kept as it was"); return False
     m, cv = sheet[0].material_index, tuple(sheet[0].loops[0][col]); import orra_core; T = orra_core.TILE_M[me.materials[m].name]; bmesh.ops.delete(bm, geom=sheet, context="FACES"); vs = [bm.verts.new((x + e[0] * p.x, y + e[1] * p.x, p.y)) for p in co]
     for tri in fa:

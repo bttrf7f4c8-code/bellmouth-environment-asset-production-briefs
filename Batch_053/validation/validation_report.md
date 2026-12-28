@@ -19,7 +19,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1691_WaterDock_UprightLeaves | PASS | 10047 | 0 | 0.97 x 1.03 x 1.76 |  |
 | ORRA-1692_RedTrumpets_OneSided | PASS | 4899 | 0 | 0.52 x 0.60 x 0.88 |  |
 | ORRA-1693_CreamBells_ArchedStems | PASS | 6316 | 0 | 0.79 x 0.82 x 0.78 |  |
-| ORRA-1694_VioletCarpet_MossyRoot | PASS | 12493 | 0 | 1.15 x 0.97 x 0.23 |  |
+| ORRA-1694_VioletCarpet_MossyRoot | PASS | 12523 | 0 | 1.15 x 0.97 x 0.23 |  |
 | ORRA-1695_SpinyEvergreen_LeggyShrub | PASS | 44844 | 1 | 1.48 x 1.43 x 2.15 |  |
 | ORRA-1696_IvyRootCurtain_2m | PASS | 16759 | 0 | 1.38 x 0.33 x 2.10 |  |
 | ORRA-1697_MossRail_HangingLeaves_2m | WARN | 19097 | 0 | 2.01 x 0.31 x 0.35 | WARN `pivot`: origin is 0.757 m outside the bounds |
@@ -33,7 +33,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2185_CliffFern_CrackRow | PASS | 15167 | 0 | 1.04 x 0.33 x 0.27 |  |
 | ORRA-2186_LodgedReeds_AfterGale | PASS | 15008 | 0 | 3.24 x 2.15 x 2.22 |  |
 | ORRA-2187_CandleSucculent_NineColumns | PASS | 35024 | 0 | 0.60 x 0.54 x 0.51 |  |
-| ORRA-2188_CrescentMat_LeeFlowers | PASS | 29696 | 0 | 1.01 x 1.23 x 0.09 |  |
+| ORRA-2188_CrescentMat_LeeFlowers | PASS | 30524 | 0 | 1.01 x 1.23 x 0.09 |  |
 | ORRA-2189_CrackedMoss_27Plates | PASS | 15036 | 0 | 1.15 x 0.94 x 0.08 |  |
 | ORRA-2190_BirdStone_OchreCrust | WARN | 18166 | 1 | 0.85 x 0.65 x 0.73 | WARN `texel_density`: M_BM_LimestoneWeathered: 2.02x the density its 2.0 m tile implies |
 | ORRA-2191_BowedDock_TornLeaves | PASS | 4675 | 0 | 0.68 x 0.53 x 0.81 |  |

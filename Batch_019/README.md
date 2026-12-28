@@ -113,14 +113,14 @@ dark, glossy).
 | ORRA-0517_ArcadeBayColumns | primary | 2 x 3.1 x 4.51 | 2 x 0 x 0 | 10,208 | 15 | start of the run in the middle of the first pier (x = 0), arcade face y = 0 facing -Y, z = 0 = passage floor, street grade z = -0.15 |
 | ORRA-0517_ArcadeBayColumns_EndPier | companion | 0.6 x 0.67 x 4.51 | one-off | 1,524 | 1 | lower left corner of the face, y = 0 = arcade face, z = 0 = passage floor. Place it at x = the end of the last bay, or at x = -0.60 before the first |
 | ORRA-0518_FootGateway | primary | 2.18 x 0.79 x 3.87 | 2 x 0.6 x 0 | 15,580 | 13 | left end of the street face (x = 0, y = 0 facing -Y), z = 0 = street paving, foundations to z = -0.5 |
-| ORRA-0519_StairTowerStraight | primary | 2.99 x 7.83 x 7.58 | 2.5 x 7 x 3 | 30,716 | 25 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
+| ORRA-0519_StairTowerStraight | primary | 2.99 x 7.83 x 7.58 | 2.5 x 7 x 3 | 30,864 | 25 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
 | ORRA-0520_MarketHallNarrow | primary | 9.79 x 16.83 x 8.86 | one-off | 76,518 | 45 | front-left corner of the floor (x = 0, y = 0), z = 0 = paving, street grade z = -0.15 |
 | ORRA-1001_LimestoneWallWide | primary | 8 x 0.39 x 3 | 8 x 0 x 3 | 59,017 | 1 | start of the run (x = 0), outer face y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.30 |
 | ORRA-1002_PlasterWallBays | primary | 8 x 0.39 x 3 | 8 x 0 x 3 | 14,766 | 2 | start of the run (x = 0), plaster face y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.30 |
 | ORRA-1003_TimberFrameBand | primary | 8 x 0.28 x 3 | 8 x 0 x 3 | 5,198 | 1 | start of the run (x = 0), face of the posts y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.20 |
 | ORRA-1004_BrickFoundationArches | primary | 8 x 0.4 x 1 | 8 x 0 x 0 | 19,098 | 1 | start of the run (x = 0), brick face y = 0 facing -Y, z = 0 = TOP of the wall (floor level); wall reaches z = -1.0 and y = 0.34 |
 | ORRA-1004_BrickFoundationArches_Curve4m | companion | 4.05 x 4.06 x 1 | 4 x 4 x 0 | 25,416 | 8 | where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 4 facing +X, starting at y = 4; z = 0 = TOP of the wall (floor level), wall reaches z = -1.0 |
-| ORRA-1005_CurvedCornerBow | primary | 4.05 x 4.04 x 3 | 4 x 4 x 3 | 29,568 | 13 | where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 4 facing +X, starting at y = 4 |
+| ORRA-1005_CurvedCornerBow | primary | 4.05 x 4.04 x 3 | 4 x 4 x 3 | 29,580 | 13 | where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 4 facing +X, starting at y = 4 |
 | ORRA-1006_ChamferedCornerLarge | primary | 6.68 x 6.68 x 6.51 | 6 x 6 x 6 | 30,072 | 18 | (0, 0, 0) = start of the street face (y = 0, facing -Y), z = 0 = ground-floor level, street grade z = -0.15; the side-street face is x = 6 facing +X and ends at y = 6 |
 | ORRA-1007_RowhouseCartPassage | primary | 7.01 x 8.81 x 4.56 | 7 x 0 x 3 | 27,674 | 25 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1008_FishermansHouseBoatshed | primary | 14.36 x 7.96 x 9.81 | one-off | 118,510 | 54 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
@@ -134,7 +134,7 @@ dark, glossy).
 | ORRA-1016_ApartmentsCorner | primary | 18.88 x 12.91 x 12.2 | one-off | 263,104 | 97 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1017_ArcadeBayWide | primary | 6 x 3.1 x 4.51 | 6 x 0 x 0 | 22,850 | 14 | start of the run in the middle of the first pier (x = 0), arcade face y = 0 facing -Y, z = 0 = passage floor, street grade z = -0.15 |
 | ORRA-1018_GatehouseArch | primary | 6.55 x 3.42 x 6.33 | 6 x 2.4 x 0 | 56,204 | 17 | left end of the street face (x = 0, y = 0 facing -Y), z = 0 = street paving, foundations to z = -0.5 |
-| ORRA-1019_StairTowerLookout | primary | 5.72 x 6.39 x 12.86 | 5 x 5 x 3.2 | 63,026 | 48 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
+| ORRA-1019_StairTowerLookout | primary | 5.72 x 6.39 x 12.86 | 5 x 5 x 3.2 | 63,050 | 48 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
 | ORRA-1020_MarketHallWide | primary | 19.79 x 12.83 x 9.84 | one-off | 143,050 | 37 | front-left corner of the floor (x = 0, y = 0), z = 0 = paving, street grade z = -0.15 |
 
 ### Notes per asset
@@ -220,8 +220,8 @@ Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 41 pa
 Warnings:
 
 * ORRA-0511_ChapelOratory: pivot: origin is 0.258 m outside the bounds
-* ORRA-1002_PlasterWallBays: seam_x: all 66 open seam vertices lie within 1 mm of the opposite edge; 33 of 203 capped seam vertices are more than 1 mm from the opposite edge (worst 30.1 mm): ends are closed, so a visible step, not a hole
-* ORRA-1003_TimberFrameBand: seam_x: all 54 open seam vertices lie within 1 mm of the opposite edge; 8 of 16 capped seam vertices are more than 1 mm from the opposite edge (worst 47.0 mm): ends are closed, so a visible step, not a hole
+* ORRA-1002_PlasterWallBays: seam_x: 33 of 269 capped seam vertices are more than 1 mm from the opposite edge (worst 30.1 mm): ends are closed, so a visible step, not a hole
+* ORRA-1003_TimberFrameBand: seam_x: 8 of 70 capped seam vertices are more than 1 mm from the opposite edge (worst 47.0 mm): ends are closed, so a visible step, not a hole
 
 ## Not verified
 
@@ -260,3 +260,9 @@ a stair. After that the body reaches every floor of all twenty. It is a grid tes
 * **0508, 0510 and 0516** have steep inner stairs (rise about 0.19 m, tread 0.24 to 0.25 m), because the plots are so small.
 * **Interiors** are bare and need light in Unreal: with the low sun alone they are very dark. Doors do not move.
 * **Collision** is a simple hull per wall section. Shutters, hoods, signs and the balusters of railings are only roughly covered or not at all.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0519` and `1019`: open wall and roof ends closed, doubled faces removed. `1005_CurvedCornerBow`: open edge at the end jambs closed; its underside moved by 1 mm. `0505_CurvedCornerCorbelled` was built again with the same parts so that source and mesh agree (nothing visible changes). Origin, connection points, collision and material names are unchanged.

@@ -99,6 +99,7 @@ def raked_post(seed):
 
 # ---------------------------------------------------------------- 1736 stepped yard wall
 def stepped_wall(seed):
+    import orra_settle
     ctx = Ctx(seed); b = ctx.b; s = lambda *k: key_seed(seed, *k); r = np.random.default_rng(seed); t = .40
     for i in range(2):
         x0, dz = i * 1.0, -.25 * i; zs = zsplit(-.62, 1.10, .17, .27, s("h", i)); q = Buf(); stonewall(q, 1., zs, t, s("m", i), moss=.22, y0=-t / 2, lo=.20, hi=.42)
@@ -107,21 +108,22 @@ def stepped_wall(seed):
         x = x0
         for k, l_ in enumerate(split_len(1.0, .30, .40, np.random.default_rng(s("rl", i)))): hew(b, (l_ - .006, .215, .115), (x + l_ / 2, 0, 1.228 + dz), I3, LIME, s("rr", i, k), r=.045, amp=.006, chips=.016, moss=.35, grime=.5); x += l_
         ctx.hbox(x0, x0 + 1., -.27, .27, -.62 + dz, 1.27 + dz)
+    orra_settle.settle(b, rounds=12)          # mortar cores in one plane move apart
     return done(ctx, module=(2., 0, .5), pivot="middle of the wall on the ground line, left end", connections=[edge("start", (0, 0, 0)), edge("end", (2, 0, -.5))], view=dict(az=-60, ground_z=-.42), close=dict(at=(1., -.2, 1.0), az=-60, pitch=14, dist=1.7), notes="Yard wall for the site slope: two level lengths of 1.00 m, each 0.25 m lower than the one before, 1.29 m high above the upper ground line. Mortared field stone, coping of paired slabs under a round ridge stone. Goes 0.62 m into the ground, so the ground beside it may be sloped or stepped. Place each following module 0.50 m lower; mirror it for a slope that rises to the right. Piers: PerimeterWall_EndPier.")
 
 # ---------------------------------------------------------------- 1737 iron hoop gate on steps
 def hoop_gate(seed):
     ctx = Ctx(seed); b = ctx.b; s = lambda *k: key_seed(seed, *k); r = np.random.default_rng(seed); xa, xb = .32, 3.68; f = FR
-    for x, sx in ((xa, -1), (xb, 1)):                        # piers, their outer side on the grid line
+    for x, sx in ((xa, -1), (xb, 1)):                        # piers, their outer side on the grid line; the front stones are 5 mm narrower on each side, so that the pier of a second gate one step higher does not share their planes
         lo_, hi_ = (x - .3185, x + .27) if sx < 0 else (x - .27, x + .3185)
         zs = zsplit(-.75, 1.36, .24, .34, s("h", x)); bx(b, FL, lo_ + .07, hi_ - .07, -.55, .55, -.74, 1.33, GRIT, 3, r=0, grime=1.)
         for j, (a, c) in enumerate(zip(zs[:-1], zs[1:])):
             m = (.26, -.18, .10)[j % 3]
-            for i, (y0, y1) in enumerate(((-.62, m), (m, .62))): [bx(b, FL, p + .002, q - .002, y0 + .002, y1 - .002, a + .002, c - .002, LIME, s("q", x, j, i, p), hewn=True, r=.022, amp=.006, chips=.018, moss=.22 * (a < .4) + .06, wet=.12 * (a < 0), grime=.48) for p, q in (((lo_, hi_),) if (i + j) % 2 else ((lo_, x + .02), (x + .02, hi_)))]
+            for i, (y0, y1) in enumerate(((-.62, m), (m, .62))): [bx(b, FL, p + .002 + .005 * (i == 0), q - .002 - .005 * (i == 0), y0 + .002, y1 - .002, a + .002, c - .002, LIME, s("q", x, j, i, p), hewn=True, r=.022, amp=.006, chips=.018, moss=.22 * (a < .4) + .06, wet=.12 * (a < 0), grime=.48) for p, q in (((lo_, hi_),) if (i + j) % 2 else ((lo_, x + .02), (x + .02, hi_)))]
         hew(b, (.64, 1.36, .10), (x, 0, 1.41), I3, LIME, s("cp", x), r=.022, amp=.005, chips=.018, moss=.25); hew(b, (.46, .46, .10), (x, 0, 1.508), I3, LIME, s("cq", x), r=.024, amp=.005, chips=.016, moss=.2); lathe(b, [(0, 0), (.115, 0), (.115, .022), (.070, .040), (.062, .16), (.078, .175), (.078, .20), (0, .20)], (x, 0, 1.555), UP, 20, GIRON, s("sh", x)); [bolt(b, (x + dx, dy, 1.577), UP, .011, s("b", x, dx, dy), GIRON) for dx in (-.075, .075) for dy in (-.045, .045)]
     for i in range(3):                                       # three steps between the piers, 0.50 m of rise
         z = (i + 1) / 6.; y0 = -.4985 + i / 3.; x = xa + .27
-        for j, l_ in enumerate(split_len(xb - xa - .54, .62, 1.0, r)): bx(b, FL, x + .002, x + l_ - .002, y0, .4985 if i == 2 else y0 + .36, z - .34, z - .001 * j, LIME, s("st", i, j), hewn=True, r=.024, amp=.006, chips=.02, moss=.12, wet=.08, grime=.5); x += l_
+        for j, l_ in enumerate(split_len(xb - xa - .54, .62, 1.0, r)): bx(b, FL, x + .002, x + l_ - .002, y0, .4985 if i == 2 else y0 + .36, z - .34, z - .001 * j - .006 * (i == 2), LIME, s("st", i, j), hewn=True, r=.024, amp=.006, chips=.02, moss=.12, wet=.08, grime=.5); x += l_
     cx, R, zc = 2., (xb - xa) / 2, 1.74; K = [math.pi * (1 - t) for t in np.linspace(0, 1, 33)]        # double hoop of flat iron with rings between, in the green of the conservatories
     arc = lambda rr, dz=0.: [(cx + rr * math.cos(a), 0, zc + dz + (rr * .92) * math.sin(a)) for a in K]; [sweep(b, arc(rr), w, t, (0, 1, 0), GIRON, s("hp", rr), .45, bevel=.12) for rr, w, t in ((R, .070, .026), (R - .20, .055, .022))]
     n = 15

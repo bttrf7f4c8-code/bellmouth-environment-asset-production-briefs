@@ -12,7 +12,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1241_WashFountain_TwinBasin6m | PASS | 39626 | 7 | 6.04 x 2.14 x 2.34 |  |
 | ORRA-1241_WashFountain_ArcadeBay | PASS | 2192 | 10 | 3.35 x 0.65 x 4.18 |  |
 | ORRA-1241_WashFountain_ArcadeEnd | PASS | 1296 | 2 | 0.71 x 0.65 x 4.18 |  |
-| ORRA-1242_FlywheelPump_CastHouse | PASS | 4694 | 5 | 1.69 x 1.46 x 2.30 |  |
+| ORRA-1242_FlywheelPump_CastHouse | PASS | 4774 | 5 | 1.69 x 1.46 x 2.30 |  |
 | ORRA-1242_FlywheelPump_Wheel | PASS | 2224 | 1 | 0.29 x 1.14 x 1.14 |  |
 | ORRA-0743_YardWell_CurbAndLid | WARN | 8626 | 9 | 2.12 x 2.13 x 2.34 | WARN `texel_density`: M_BM_RopeFibre: 2.34x the density its 0.125 m tile implies |
 | ORRA-1243_WellHouse_Octagon | WARN | 93348 | 21 | 5.48 x 5.48 x 6.82 | WARN `texel_density`: M_BM_RopeFibre: 2.03x the density its 0.125 m tile implies |
@@ -54,8 +54,8 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1260_PumpHall_ArchedBay | PASS | 44262 | 14 | 4.00 x 13.22 x 9.06 |  |
 | ORRA-1260_PumpHall_EntranceGable | PASS | 59960 | 9 | 1.95 x 13.13 x 8.67 |  |
 | ORRA-1260_PumpHall_EndWall | PASS | 61432 | 2 | 1.37 x 13.13 x 8.54 |  |
-| ORRA-1260_PumpHall_WalkBay | PASS | 19338 | 5 | 4.00 x 2.31 x 2.66 |  |
-| ORRA-1260_PumpHall_WeirBay | PASS | 15667 | 7 | 4.00 x 2.89 x 3.05 |  |
+| ORRA-1260_PumpHall_WalkBay | PASS | 20334 | 5 | 4.00 x 2.31 x 2.66 |  |
+| ORRA-1260_PumpHall_WeirBay | PASS | 18932 | 7 | 4.00 x 2.89 x 3.05 |  |
 | ORRA-1260_PumpHall_PumpSet | PASS | 8060 | 5 | 1.81 x 1.01 x 2.64 |  |
 | ORRA-1260_PumpHall_MainInlet | PASS | 10662 | 5 | 1.57 x 1.70 x 1.62 |  |
 | ORRA-1260_PumpHall_FloorBay | PASS | 18916 | 11 | 4.04 x 12.16 x 2.71 |  |

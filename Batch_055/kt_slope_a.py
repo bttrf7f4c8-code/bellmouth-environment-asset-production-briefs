@@ -113,7 +113,7 @@ def battered_wall(seed):
 def battered_pier(seed):
     ctx = Ctx(seed); b = ctx.b; r = np.random.default_rng(seed); s = lambda *k: key_seed(seed, *k); a, c = -.024, ST + .026
     for zlo, zhi, bat, tag in ((.075, WH, 0., "u"), (-1.80, -.012, .20, "l")):
-        q = Buf(); c1 = c if bat == 0 else .50; bx(q, FL, a + .04, c1 - .04, a + .04, c1 - .04, zlo + .01, zhi - .02, GRIT, 3, r=0, grime=1.)
+        q = Buf(); c1 = c if bat == 0 else .50; bx(q, FL, a + .034, c1 - .034, a + .034, c1 - .034, zlo + .01, zhi - .02, GRIT, 3, r=0, grime=1.)
         for j, (z0, z1) in enumerate(zip(*(lambda z: (z[:-1], z[1:]))(zsplit(zlo, zhi, .24, .36, s("h", tag))))):
             m = (a + c1) / 2 - .03 * (j % 3)
             for i, (x0, x1, y0, y1) in enumerate(((a, c1, a, m), (a, c1, m, c1)) if j % 2 else ((a, m, a, c1), (m, c1, a, c1))): bx(q, FL, x0 + .0015, x1 - .0015, y0 + .0015, y1 - .0015, z0 + .002, z1 - .002, LIME, s(tag, j, i), hewn=True, r=.018, amp=.006, chips=.016, moss=.25 if bat else .06, wet=.1 if bat else 0, grime=.45)
@@ -132,6 +132,7 @@ def band_window(seed):
     for i, (a, c) in enumerate(mm): T(b, a, c, o["z0"] - .002, o["z1"] + .002, w0 + .004, -.0170, TIMBER, s("mu", i), "v", r=.008, wear=.005, checks=1); [peg(b, W((a + c) / 2, z, w), (0, -1, 0), s("mp", i, z), .011) for z, w in ((o["z0"] - .035, -.0055), (o["z1"] + .05, -.0160))]
     for i in range(3): wsash(b, FR, mm[i][1], mm[i + 1][0], o["z0"], o["z1"], 2, 3, s("ws", i), P_SAGE, w0=-.095, w1=-.050, sill=False)
     boards(b, (W(0, 2.70, 0), np.stack([(1., 0, 0), (0, math.cos(.5), math.sin(.5)), (0, -math.sin(.5), math.cos(.5))], 1)), .0008, 1.9992, -.20, .018, 0, .022, "u", s("db"), .09, .11, moss=.15); [T(b, x - .025, x + .025, 2.565, 2.695, -.018, .080, TIMBER, s("bk", x), "w", r=.005, checks=0) for x in (.09, .72, 1.28, 1.91)]                      # drip boards on brackets
+    import orra_settle; orra_settle.settle(b, rounds=12)          # the mortar cores of the courses end in planes of their own
     ctx.hbox(0, 2, 0, ST, -.62, 1.545); ctx.hbox(0, 2, 0, TW, 1.545, 3.); return done(ctx, module=(2., 0, 3.), tiles=("x",), pivot=WPIV, connections=WC + [("window", (1., 0, o["z0"]), (0, 1, 0))], view=dict(az=-60, ground_z=-.02), close=dict(at=(.75, 0, 1.75), az=-60, pitch=6, dist=2.0), notes="Window wall for a room that lies half in the ground: stone up to 1.55 m and, as a plinth 8 mm in front of the wall, 0.62 m below the floor, above it a band of three glazed lights, each 0.49 x 0.90 m, between oak posts. Placed next to each other the panels make one long band. The lights do not open; the glass is a slot of its own.")
 
 # ---------------------------------------------------------------- 1728 doorway with outside steps

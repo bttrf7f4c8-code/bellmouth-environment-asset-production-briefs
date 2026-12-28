@@ -86,7 +86,7 @@ No slot in this batch has to be two-sided.
 | ORRA-0021_ClayGableRoof_AtticWall4x8 | companion | 4.01 x 8.09 x 0.76 | one-off | 2,232 | 4 | front left corner of the plan: x = 0, y = 0 front wall face, z = 0 on the wall head of the house |
 | ORRA-0022_SeamMetalRoof_LeanTo4m | primary | 4 x 3.37 x 1.17 | 4 x 0 x 0 | 8,674 | 1 | front left corner: x = 0 bay line, y = 0 outer face of the low front wall, z = 0 wall head |
 | ORRA-0022_SeamMetalRoof_EndInfill | companion | 0.07 x 2.8 x 0.7 | one-off | 2,128 | 1 | same corner as the bay it closes: x = 0 on the bay line, y = 0 outer face of the low wall, z = 0 wall head |
-| ORRA-0023_ShallowHipRoof_End | primary | 4.69 x 9.22 x 2.05 | one-off | 15,965 | 6 | front left corner of the building: x = 0 and y = 0 on the wall faces, z = 0 wall head |
+| ORRA-0023_ShallowHipRoof_End | primary | 4.69 x 9.22 x 2.05 | one-off | 16,005 | 6 | front left corner of the building: x = 0 and y = 0 on the wall faces, z = 0 wall head |
 | ORRA-0023_ShallowHipRoof_Mid4m | companion | 4.02 x 9.15 x 2.04 | 4 x 0 x 0 | 12,120 | 4 | front left corner of the bay, z = 0 wall head |
 | ORRA-0024_SawtoothRoof_Bay4m | primary | 4.09 x 8.22 x 2.64 | 4 x 0 x 0 | 13,920 | 5 | front left corner of the bay: x = 0 in the valley gutter, y = 0 front wall face, z = 0 wall head |
 | ORRA-0024_SawtoothRoof_VentSash | companion | 0.29 x 0.71 x 0.8 | one-off | 384 | 1 | hinge line, middle of the top edge |
@@ -282,7 +282,7 @@ Warnings:
 * ORRA-0031_TimberTruss_QueenPost8m: pivot: origin is 0.050 m outside the bounds
 * ORRA-0032_RoofLantern: pivot: origin is 0.011 m outside the bounds
 * ORRA-0033_ChimneyStack_Ridge: texel_density: M_BM_LimePlaster: 4x the density its 4.0 m tile implies
-* ORRA-0037_TimberGallery_Bay4m: seam_x: all 648 open seam vertices lie within 1 mm of the opposite edge; 3 of 19 capped seam vertices are more than 1 mm from the opposite edge (worst 65.7 mm): ends are closed, so a visible step, not a hole
+* ORRA-0037_TimberGallery_Bay4m: seam_x: all 142 open seam vertices lie within 1 mm of the opposite edge; 3 of 597 capped seam vertices are more than 1 mm from the opposite edge (worst 65.7 mm): ends are closed, so a visible step, not a hole
 * ORRA-0038_GalleryScreen_Louvered: pivot: origin is 0.035 m outside the bounds
 * ORRA-0041_PlankDoor_Frame: pivot: origin is 0.050 m outside the bounds
 * ORRA-0041_PlankDoor_Leaf: pivot: origin is 0.021 m outside the bounds
@@ -346,3 +346,9 @@ The rays that pass go through plank joints and the 3 mm play of sashes, and thro
 * 0057 has a small fixed planting. Swap in plants of Batch_007 if they should move in the wind.
 * The leaves have simple box collision. A leaf that moves in the game needs its own movable actor.
 * Long rows of the same roof bay repeat the same tiles. Break them up with 0032, 0033 and 0034.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0023_ShallowHipRoof_End`: the feet of the metal hip rolls are closed. Origin, size, connection points, collision and material names are unchanged.

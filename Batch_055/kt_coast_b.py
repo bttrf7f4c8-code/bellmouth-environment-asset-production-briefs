@@ -200,10 +200,11 @@ def mast_top(seed):
     for i, a in enumerate((0, 1, 2, 3)): q = a * math.pi / 2 + .785; hew(b, (.42, .42, .50), (mx + .37 * math.cos(q), my + .37 * math.sin(q), -.13), rot("z", q), LIME, s("st", i), r=.05, amp=.014, chips=.022, moss=.3, wet=.2)
     for z in (.42, .62, 2.62): ring(b, (mx, my, z), .139 if z < 2 else .131, .011 if z < 2 else .012, (0, 0, 1), IRON, s("hp", z), 28, 6)
     for sg in (-1, 1): T(b, mx - .92, mx + .92, KZ - .300, KZ - .165, -my + sg * .165 - .045, -my + sg * .165 + .045, BLEACH, s("tr", sg), "u", r=.012, wear=.008, checks=3)      # trestle trees, cross trees on top of them
-    for x in (.12, .70, 1.30, 1.88): T(b, x - .045, x + .045, KZ - .166, KZ - .0435, -1.90, -.06, BLEACH, s("ct", x), "w", r=.010, wear=.006, checks=2)
+    for x in (.12, .70, 1.30, 1.88): T(b, x - .045, x + .045, KZ - .166, KZ - .0435, -1.90, -.012, BLEACH, s("ct", x), "w", r=.010, wear=.006, checks=2)
     for sx, sy in ((-1, 0), (1, 0), (0, -1), (0, 1)):         # raking struts from a collar on the mast
         e = V(mx + sx * .70, my + sy * .165 if sx else my + sy * .62, KZ - .30 if sx else KZ - .165); B_(b, (mx + sx * .115, my + sy * .115, 1.95), tuple(e) if sx else (mx, my + sy * .62, KZ - .32), .075, .085, s("sr", sx, sy), BLEACH, checks=2)
         if sy: T(b, mx - .34, mx + .34, KZ - .325, KZ - .166, -(my + sy * .62) - .04, -(my + sy * .62) + .04, BLEACH, s("sc", sy), "u", r=.008)
+    T(b, .06, 1.94, .003, .062, KZ - .044, KZ - .002, BLEACH, s("d", "edge"), "u", FL, r=.008, wear=.008, checks=1, grime=.55)          # narrow edge board: the deck reaches the grid line in front
     y = .06; k = 0                                            # deck boards, notched round the mast
     for d in split_len(1.84, .13, .18, r):
         a, c = y + .004, y + d - .004; hh = [(.06, 1.94)] if c < my - .15 or a > my + .15 else [(.06, mx - .150), (mx + .150, 1.94)]

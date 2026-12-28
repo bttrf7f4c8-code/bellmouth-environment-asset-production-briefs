@@ -11,13 +11,16 @@ def _tpl_slate(w=1., ln=.42, th=.011, lift=.013):
     V = np.array([(-w / 2, 0, lift + th), (w / 2, 0, lift + th), (w / 2, ln, th * .6), (-w / 2, ln, th * .6), (-w / 2, 0, lift), (w / 2, 0, lift), (w / 2, ln, 0), (-w / 2, ln, 0)]); F = np.array([(0, 1, 2, 3), (4, 5, 1, 0), (5, 6, 2, 1), (7, 4, 0, 3)])
     return V, F, np.c_[V[:, 0] + np.sign(V[:, 0]) * np.repeat([0, .012], 4), V[:, 1] + V[:, 2]], np.array([.15, .15, .6, .6, .9, .9, .9, .9])
 
-def stamp(b, tpl, fr, A, Cc, mat, seed, sx=None, jit=(.006, .010, .003), wet=0., moss=0., ang=.018, uvrot=False, sy=None):
+def stamp(b, tpl, fr, A, Cc, mat, seed, sx=None, jit=(.006, .010, .003), wet=0., moss=0., ang=.018, uvrot=False, sy=None, bed=()):
     """Vectorised instancing of one small template on a roof plane; every copy gets its own offset, tilt, UV shift and tint."""
     V, F, U, cav = tpl; n = len(A); r = np.random.default_rng(seed); m = len(V); P = np.repeat(V[None], n, 0)
     if sx is not None: P[:, :, 0] *= np.asarray(sx)[:, None]
     if sy is not None: P[:, :, 1] *= np.asarray(sy)[:, None]
     a = r.normal(0, ang, n); c, s = np.cos(a)[:, None], np.sin(a)[:, None]; P = np.stack([P[..., 0] * c - P[..., 1] * s, P[..., 0] * s + P[..., 1] * c, P[..., 2] + np.abs(r.normal(0, jit[2], n))[:, None]], -1)
     P += np.stack([A + r.normal(0, jit[0], n) * .5, Cc + r.normal(0, jit[1], n) * .6, 0 * A], 1)[:, None]; O, R = fr; W = P.reshape(-1, 3) @ R.T + O
+    for pick, e0, e1, d in bed:                                        # mortar under the open edge of the outermost tiles, from the tile down to the deck; d = direction in the roof plane that it looks to
+        e = P[pick]; d = np.array([*d, 0.]); a_, c_ = e[:, e0], e[:, e1]; lo_ = lambda p, k: p * (1, 1, 0) - (0, 0, .002) - d * k; q = np.concatenate([np.stack([a_, c_, lo_(c_, 0), lo_(a_, 0)], 1), np.stack([lo_(a_, 0), lo_(c_, 0), lo_(c_, .03), lo_(a_, .03)], 1)])
+        w = np.cross(q[0, 1] - q[0, 0], q[0, 2] - q[0, 0]); q = q if w @ d > 0 else q[:, ::-1]; f = np.arange(4 * len(q)).reshape(-1, 4); b.late = getattr(b, "late", []) + [(q.reshape(-1, 3) @ R.T + O, f, (np.stack([q[..., 0] * abs(d[1]) + q[..., 1] * abs(d[0]), q[..., 2] + q[..., 0] * abs(d[0]) + q[..., 1] * abs(d[1])], -1).reshape(-1, 2) / TILE_M[GRIT])[f], [0, .1, .6, .5], GRIT)]          # laid at the end of build(), so that the material slots keep their order
     G = (F[None] + (np.arange(n) * m)[:, None, None]).reshape(-1, 4); uo = r.random((n, 2)); UU = np.repeat(U[None], n, 0)
     if sx is not None: UU[:, :, 0] = V[:, 0] * np.asarray(sx)[:, None] + (U[:, 0] - V[:, 0])
     if sy is not None: UU[:, :, 1] *= np.asarray(sy)[:, None]
@@ -41,7 +44,7 @@ def copper_tray(b, p, fr, a0, a1, c0, c1, seed, th=.012):
             k = np.arange(1, len(q) - 1); f = np.stack([0 * k, k, k + 1], 1); u = np.stack([-q[:, 1], q[:, 0]], 1) / T + o; b.add(np.c_[q, np.full(len(q), th)] @ R.T + O, f, u[f], col_(q), COPPER)
     n = len(p); i = np.arange(n); j = (i + 1) % n; s = np.r_[0, np.cumsum(np.linalg.norm(np.roll(p, -1, 0) - p, axis=1))]; V = np.stack([np.c_[p, np.full(n, th)][i], np.c_[p, np.zeros(n)][i], np.c_[p, np.zeros(n)][j], np.c_[p, np.full(n, th)][j]], 1).reshape(-1, 3); U = np.stack([np.c_[0 * i, s[i]], np.c_[0 * i + th, s[i]], np.c_[0 * i + th, s[i + 1]], np.c_[0 * i, s[i + 1]]], 1) / T + o; b.add(V @ R.T + O, np.arange(4 * n).reshape(-1, 4), U, [.05, 0, .55, rnd], COPPER)
 
-def cover(ctx, fr, poly, kind, seed):
+def cover(ctx, fr, poly, kind, seed, bed=()):
     """Lay tiles, slates, shingles or standing-seam copper over a convex roof polygon in plane coordinates (a along eave, c up-slope)."""
     b = ctx.b; r = np.random.default_rng(seed); lo, hi = poly.min(0), poly.max(0); sh = 1 - float(np.clip(fr[1][:, 2] @ ctx.sun * 1.2, 0, 1)); ms = .10 + .55 * sh
     if kind == "copper":
@@ -65,8 +68,9 @@ def cover(ctx, fr, poly, kind, seed):
     for p, q in zip(poly, np.roll(poly, -1, 0)):                       # height of the roof edge above each tile: tiles end at the hip or ridge
         if p[0] - q[0] > 1e-6: top = np.minimum(top, p[1] + (A - p[0]) / (q[0] - p[0]) * (q[1] - p[1]))
     ln = ex + .07 if kind == "clay" else ex * 2.05; sy = np.clip((top + .015 - C) / ln, .12, 1)
-    if kind == "clay": stamp(b, _tpl_pantile(cw, ln), fr, A, C, CLAY, seed, moss=ms, sy=sy)
-    else: stamp(b, _tpl_slate(1., ln, .011 if kind == "slate" else .016, .013 if kind == "slate" else .018), fr, A, C, SLATE if kind == "slate" else TIMBER, seed, np.array(S), jit=(.002, .009, .0025), moss=ms, ang=.010, uvrot=kind == "shingle", sy=sy)
+    side = [(np.abs(A - (lo[0] + cw / 2 if s < 0 else hi[0] - cw / 2)) < cw * .4, 0 if s < 0 else 6, 7 if s < 0 else 13, (s, 0)) for s in bed if s in (-1, 1)]; head = [(C + ln * sy > top + .01, 3, 2, (0, 1))] if "head" in bed else []
+    if kind == "clay": stamp(b, _tpl_pantile(cw, ln), fr, A, C, CLAY, seed, moss=ms, sy=sy, bed=side)
+    else: stamp(b, _tpl_slate(1., ln, .011 if kind == "slate" else .016, .013 if kind == "slate" else .018), fr, A, C, SLATE if kind == "slate" else TIMBER, seed, np.array(S), jit=(.002, .009, .0025), moss=ms, ang=.010, uvrot=kind == "shingle", sy=sy, bed=head)
 
 def ridge(ctx, p0, p1, kind, fall=0.):
     """Overlapping half-round ridge or hip tiles (or a folded copper cap) along p0 -> p1. fall = slope of the roof on either side: the edges reach down to it."""
@@ -88,9 +92,9 @@ class Plane:
     def lin(s): g = s.u * s.t; return g, s.O[2] - s.O[:2] @ g          # z = g.xy + k
 
 DECK = .055
-def lay_plane(ctx, pl, plan_poly, kind, hull=True, tails=None, rafters=False):
+def lay_plane(ctx, pl, plan_poly, kind, hull=True, tails=None, rafters=False, bed=()):
     """Deck boards + covering for one plane given its plan outline (CCW or CW list of xy)."""
-    p = pl.local(plan_poly); p = p if poly_area(p) > 0 else p[::-1]; O, R = pl.O + pl.R[:, 2] * DECK, pl.R; prism(ctx.b, p, (O, R), DECK - .004, TIMBER, ctx.sd("deck"), 0, grime=.6); cover(ctx, (O, R), p, kind, ctx.sd("cover"))
+    p = pl.local(plan_poly); p = p if poly_area(p) > 0 else p[::-1]; O, R = pl.O + pl.R[:, 2] * DECK, pl.R; prism(ctx.b, p, (O, R), DECK - .004, TIMBER, ctx.sd("deck"), 0, grime=.6); cover(ctx, (O, R), p, kind, ctx.sd("cover"), bed)
     if hull: ctx.hulls.append([tuple(np.array([a, c, w]) @ R.T + O) for a, c in p for w in (-DECK, .05)])
     if tails:                                             # rafter feet carry the eaves, spaced like real rafters
         L = p[:, 0].max(); n = max(2, int(round(L / .6)))
@@ -174,7 +178,7 @@ def roof(ctx, x0, x1, y0, y1, ze, spec, abut=(), against=None, z_ground=0.):
             if oe[s] > oe[n_] + 1e-6: q.append(o + e * (L + oe[n_]) - u * oe[n_])
             P[s] = q + tops_[s] + ([o - e * oe[p_] - u * oe[p_]] if oe[s] > oe[p_] + 1e-6 else []); m_ = min(oe[s], oe[n_]); h0, h1 = o + e * (L + m_) - u * m_, tops_[s][0]; k_ = .16 / np.linalg.norm(h1 - h0) if abs(oe[s] - oe[n_]) > .01 and m_ < .01 else 0; hips.append((h0 + (h1 - h0) * k_, h1, ze - m_ * T + (zr - ze + m_ * T) * k_))          # at a party wall the first hip tile stays on this side of the joint
         for s in "SENW":
-            o, e, u, L, _ = side[s]; pl = Plane(np.r_[o - u * oe[s], ze - oe[s] * T], e, u, T); planes.append(pl); lay_plane(ctx, pl, P[s], kind, tails=oe[s] / math.cos(pitch) + .25 if oe[s] > 0 else None, rafters=raf); eave_line(s, -min(oe[prv[s]], oe[s]), L + min(oe[nxt[s]], oe[s]))
+            o, e, u, L, _ = side[s]; pl = Plane(np.r_[o - u * oe[s], ze - oe[s] * T], e, u, T); planes.append(pl); lay_plane(ctx, pl, P[s], kind, tails=oe[s] / math.cos(pitch) + .25 if oe[s] > 0 else None, rafters=raf, bed=[g_ for g_, n_ in ((-1, prv[s]), (1, nxt[s])) if n_ in spec.get("bedded", ())]); eave_line(s, -min(oe[prv[s]], oe[s]), L + min(oe[nxt[s]], oe[s]))
         for s in spec.get("party", ()):                   # the roof starts 75 mm inside a party line: a bedding course closes the wall head under it
             fp, L = (np.r_[side[s][0], 0.], np.stack([np.r_[side[s][1], 0], up, np.r_[-side[s][2], 0]], 1)), side[s][3]; bx(ctx.b, fp, .003, L - .003, ze - .03, ze + .075 * T + .012, -.30, -.003, LIME, ctx.sd("bed"), hewn=True, step=.5, r=.006, grime=.5)
         h = DECK / math.cos(pitch) + .012; cz = lambda q, z: np.r_[q, z + h]
@@ -186,7 +190,7 @@ def roof(ctx, x0, x1, y0, y1, ze, spec, abut=(), against=None, z_ground=0.):
         return tops, zr, planes
     if st == "shed":                                      # low = side of the low eave
         s = spec.get("low", "S"); o, e, u, L, dp = side[s]; opp = dict(S="N", N="S", E="W", W="E")[s]; far = dp + (oe[opp] if opp not in abut else .03); pl = Plane(np.r_[o - u * oe[s], ze - oe[s] * T], e, u, T); a0, a1 = -ov[prv[s]], L + ov[nxt[s]]; pp = [o + e * a0 - u * oe[s], o + e * a1 - u * oe[s], o + e * a1 + u * far, o + e * a0 + u * far]
-        lay_plane(ctx, pl, pp, kind, tails=oe[s] / math.cos(pitch) + .25 if oe[s] else None, rafters=raf); eave_line(s, a0, a1); zh = ze + dp * T; tops[opp] = ZTop([(0, zh), (side[opp][3], zh)]); tops[prv[s]] = ZTop([(0, zh), (dp, ze)]) ; tops[nxt[s]] = ZTop([(0, ze), (dp, zh)])
+        lay_plane(ctx, pl, pp, kind, tails=oe[s] / math.cos(pitch) + .25 if oe[s] else None, rafters=raf, bed=["head"] if opp in spec.get("bedded", ()) else []); eave_line(s, a0, a1); zh = ze + dp * T; tops[opp] = ZTop([(0, zh), (side[opp][3], zh)]); tops[prv[s]] = ZTop([(0, zh), (dp, ze)]) ; tops[nxt[s]] = ZTop([(0, ze), (dp, zh)])
         for q in (prv[s], nxt[s]):
             if q in abut: continue
             a = a0 - .004 if q == prv[s] else a1 + .004; f = lambda t: np.r_[o + e * a + u * t, ze + t * T + .015]; bargeboard(ctx, f(-oe[s] - .03), f(far))

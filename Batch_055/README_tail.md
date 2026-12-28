@@ -21,9 +21,15 @@ Batch_034; ground, water and lamp light are stand-ins and not part of the delive
 * **Hulls are simple.** The boat store `2239` is one solid block, the vault of `1722` and the hoop of `1737` are built from a few boxes. Use the mesh itself as collision where the player gets close.
 * **The slope is 1 : 4 or flat.** There are no pieces for other slopes; bury the feet, the stone bases reach 0.6 to 1.8 m down.
 * **No hip and no valley in this batch**, as in Batch_018: roofs end in gables. The panels for hips, valleys and cut corners are in Batch_075.
-* **Known joints that do not fit:** the steps of `1728` run into a balcony on the same wall, and the deck of `2240` ends 7 cm before the grid line. The list of all measured pairs is in `tools/J_construction_kit`.
+* **Rule for `1728_DoorwayWall_HillSteps_2m`:** the platform of its steps is the landing and takes up the full 2 m in front of the wall. Do not put a balcony, gallery or lean-to at the same wall foot and floor level (`0234`, `0734`, `1234`, `1734`, `1739`, `2234`, `2734`), and do not use it on the floor of `2230`: both would run into the steps. The list of all measured pairs is in `tools/J_construction_kit`.
 * **Climbing** needs the game's own code: rope ladder of `2240`, ladder of the lookouts.
 * **Two equal panels side by side show the same stones and boards.** Mix panel types; a repaired panel should stand alone.
 * **Heavy pieces:** no mesh has more than 100,000 triangles.
 * **Thin things** (net of `2234` and `2238`, ropes, wattle) may shimmer in the distance.
 * **Loads are rules of thumb.** Proportions were checked for plausibility, nothing was calculated.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* 11 pieces built again: `1726` pier core, `1727`, `1736`, `1737`, `2225`, `2228`, `2229`, `2230`, `2240`, `2731`, `2736`. Open ends closed, faces in one plane separated. Two `1737` in a row now fit, also `1737` with `0740` and with `2240`; the deck of `2240` reaches the grid line. The left edge of `2225` moves by less than 1 mm towards the grid line. Origin, size, connection points, collision and material names are unchanged.

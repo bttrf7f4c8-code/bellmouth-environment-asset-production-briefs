@@ -30,3 +30,9 @@ Wall ends meet their neighbours; where rubble or repaired stones end a wall, sin
 * **Council halls 1512, 2012 and 2512** can only be entered as far as the arcade; the windows show dark backing, not rooms.
 * **Interiors** are bare and need light in Unreal: with the low sun alone they are very dark. Doors do not move.
 * **Collision** is a simple hull per wall section. Shutters, hoods, signs and the balusters of railings are only roughly covered or not at all.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2016_ApartmentsHill` (Lower, Middle, Upper), `2019`, `2503` and `2519_StairTowerRepaired`: open wall and roof ends closed, the head of the slates is bedded, doubled faces removed. `2505_CurvedCornerRepaired`: open edge at the end jambs closed. `1505` and `2005` were built again with the same parts so that source and mesh agree (nothing visible changes). Origin, size, connection points, collision and material names are unchanged.

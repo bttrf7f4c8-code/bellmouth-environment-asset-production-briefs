@@ -76,7 +76,7 @@ All directions are Blender axes. The FBX import mirrors Y, so a yaw in Unreal ha
 | ORRA-2174_LevelTrunk_OverWater | primary | 6.39 x 9.98 x 6.03 | one-off | 100,958 | 17 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
 | ORRA-2175_DroopingFruitBough | primary | 1.96 x 1.66 x 1.38 | one-off | 26,924 | 0 | cut end of the bough, +X = growing direction; it hangs 1.3 m below that |
 | ORRA-2176_TrunkBridge | primary | 7.26 x 2.45 x 1.45 | one-off | 25,618 | 4 | middle of the span at bank level (z = 0); the trunk lies along X |
-| ORRA-2177_RootWeir | primary | 4.58 x 0.85 x 1.62 | one-off | 18,997 | 35 | middle of the stream at bank level (z = 0), flow to -Y, stream bed about z = -0.8 m |
+| ORRA-2177_RootWeir | primary | 4.58 x 0.85 x 1.62 | one-off | 19,426 | 35 | middle of the stream at bank level (z = 0), flow to -Y, stream bed about z = -0.8 m |
 | ORRA-2178_DrownedStump_SedgeIsland | primary | 3.38 x 2.87 x 2.12 | one-off | 26,272 | 1 | stump axis at the water surface (z = 0); the foot goes 0.6 m deeper |
 | ORRA-2179_HummockBirch | primary | 2.51 x 2.72 x 4.72 | one-off | 38,166 | 1 | middle of the hummock at the level of the wet ground |
 | ORRA-2180_LivingWillowSpiling_2m | primary | 2.38 x 0.82 x 2.99 | 2 x 0 x 0 | 57,389 | 1 | bank edge at the start of the 2 m module; bank top z = 0, bank face y = 0.04 m behind the weave |
@@ -166,18 +166,20 @@ All directions are Blender axes. The FBX import mirrors Y, so a yaw in Unreal ha
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BarkPale | 1.0 | 1024 px |
-| M_BM_BarkPlated | 1.0 | 1024 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_EarthPacked | 2.0 | 2048 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_Moss | 1.0 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BarkPale | 1.0 | 1024 px |  |
+| M_BM_BarkPlated | 1.0 | 1024 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_EarthPacked | 2.0 | 2048 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_Moss | 1.0 | 1024 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
 
 ## What was checked
 
@@ -230,3 +232,9 @@ walls and paving are stand-ins, the grass and ferns between the trees are from B
 * **`2670`** can be entered; `2662` and `2669` have openings that only look deep.
 * **Fruit** on `1666`, `1675`, `2166`, `2175` and `2666` is the neutral red and yellow fruit of Batch_007. If Orra has a named fruit, only the atlas cell changes.
 * **Animals named in the notes** (goats at `2663`, birds, fish) are suggestions, no story facts.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2177_RootWeir`: the open root ends above the bank are closed. Origin, size, connection points, collision and material names are unchanged.

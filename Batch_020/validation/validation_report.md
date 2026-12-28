@@ -6,11 +6,11 @@ This covers the files only. Nothing here was tested in Unreal.
 
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
-| ORRA-0521_ClayGableRoof_SteepBay | WARN | 16800 | 4 | 2.41 x 3.00 x 1.97 | WARN `seam_x`: 8 of 872 open seam vertices are more than 1 mm from the opposite edge (worst 19.7 mm); 6 of 22 capped seam vertices are more than 1 mm from the opposite edge (worst 100.6 mm): ends are closed, so a visible step, not a hole |
+| ORRA-0521_ClayGableRoof_SteepBay | WARN | 16800 | 4 | 2.41 x 3.00 x 1.97 | WARN `seam_x`: all 94 open seam vertices lie within 1 mm of the opposite edge; 3 of 833 capped seam vertices are more than 1 mm from the opposite edge (worst 100.6 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0521_ClayGableRoof_SteepGable | PASS | 5680 | 7 | 1.48 x 3.11 x 2.18 |  |
 | ORRA-0521_ClayGableRoof_KneeWall3x9 | PASS | 4410 | 4 | 3.01 x 9.65 x 1.51 |  |
 | ORRA-0522_SeamMetalRoof_BracketCanopy | PASS | 4491 | 6 | 2.00 x 1.37 x 1.41 |  |
-| ORRA-0523_ShallowHipRoof_Pavilion4x4 | PASS | 19976 | 4 | 5.27 x 5.27 x 2.05 |  |
+| ORRA-0523_ShallowHipRoof_Pavilion4x4 | PASS | 20056 | 4 | 5.27 x 5.27 x 2.05 |  |
 | ORRA-0524_SawtoothRoof_NarrowBay2m5 | PASS | 22302 | 5 | 2.65 x 6.26 x 1.81 |  |
 | ORRA-0524_SawtoothRoof_NarrowEndEave | WARN | 1358 | 1 | 0.15 x 6.20 x 0.22 | WARN `pivot`: origin is 2.384 m outside the bounds |
 | ORRA-0525_FlatParapetRoof_TerraceHood | PASS | 30114 | 15 | 3.10 x 9.76 x 2.58 |  |
@@ -26,14 +26,14 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0529_RainGutter_TroughInsideCorner | PASS | 568 | 2 | 0.57 x 0.57 x 0.17 |  |
 | ORRA-0530_Downspout_SquareLeadShoe | PASS | 610 | 2 | 0.23 x 0.80 x 1.68 |  |
 | ORRA-0530_Downspout_SquareNeck | PASS | 512 | 3 | 0.23 x 0.49 x 1.07 |  |
-| ORRA-0530_Downspout_SquarePipe3m | WARN | 760 | 1 | 0.22 x 0.11 x 3.00 | WARN `seam_z`: all 32 open seam vertices lie within 1 mm of the opposite edge; 4 of 4 capped seam vertices are more than 1 mm from the opposite edge (worst 6.5 mm): ends are closed, so a visible step, not a hole |
+| ORRA-0530_Downspout_SquarePipe3m | WARN | 760 | 1 | 0.22 x 0.11 x 3.00 | WARN `seam_z`: 4 of 36 capped seam vertices are more than 1 mm from the opposite edge (worst 6.5 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0531_TimberTruss_KingPost5m | WARN | 3488 | 4 | 0.29 x 4.91 x 1.77 | WARN `pivot`: origin is 0.047 m outside the bounds |
 | ORRA-0532_RoofLantern_Hexagon | WARN | 5010 | 2 | 1.45 x 1.26 x 2.01 | WARN `pivot`: origin is 0.011 m outside the bounds |
 | ORRA-0533_ChimneyStack_SlimBrick | PASS | 12066 | 3 | 0.69 x 0.75 x 3.06 |  |
 | ORRA-0534_RoofCowl_RoundNeck | PASS | 2012 | 2 | 0.64 x 0.65 x 1.28 |  |
 | ORRA-0534_RoofCowl_ElbowHood | PASS | 2804 | 2 | 0.73 x 0.34 x 0.53 |  |
 | ORRA-0535_TimberBalcony_NarrowBoarded | PASS | 8312 | 5 | 1.60 x 0.99 x 1.61 |  |
-| ORRA-0536_StoneCorbelBalcony_BowFront | PASS | 10381 | 10 | 1.67 x 0.89 x 1.96 |  |
+| ORRA-0536_StoneCorbelBalcony_BowFront | PASS | 10513 | 10 | 1.67 x 0.89 x 1.96 |  |
 | ORRA-0537_TimberGallery_NarrowBay2m5 | PASS | 10695 | 5 | 2.50 x 1.67 x 3.36 |  |
 | ORRA-0537_TimberGallery_NarrowEnd | PASS | 3840 | 4 | 0.34 x 1.67 x 3.36 |  |
 | ORRA-0538_GalleryScreen_FoldingLeaf | WARN | 3724 | 1 | 0.56 x 0.05 x 1.99 | WARN `pivot`: origin is 0.035 m outside the bounds |
@@ -44,7 +44,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1021_ClayGableRoof_KneeWall7x8 | PASS | 7510 | 4 | 7.01 x 8.15 x 1.11 |  |
 | ORRA-1022_SeamMetalRoof_ClearSpan6m | PASS | 11270 | 4 | 6.00 x 5.44 x 1.79 |  |
 | ORRA-1022_SeamMetalRoof_ClearSpanEnd | PASS | 3282 | 2 | 0.45 x 5.46 x 1.03 |  |
-| ORRA-1023_ShallowHipRoof_GabletEnd10m | PASS | 18808 | 6 | 5.91 x 11.74 x 2.86 |  |
+| ORRA-1023_ShallowHipRoof_GabletEnd10m | PASS | 18868 | 6 | 5.91 x 11.74 x 2.86 |  |
 | ORRA-1023_ShallowHipRoof_GabletMid5m | PASS | 13460 | 4 | 5.06 x 11.66 x 2.87 |  |
 | ORRA-1024_SawtoothRoof_WideBay6m | PASS | 41438 | 5 | 6.09 x 12.23 x 3.40 |  |
 | ORRA-1024_SawtoothRoof_WideEndEave | WARN | 2010 | 1 | 0.15 x 12.20 x 0.22 | WARN `pivot`: origin is 5.883 m outside the bounds |

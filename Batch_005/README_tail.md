@@ -34,3 +34,9 @@ player can reach, at most 0.005 % of the rays meet the back of a surface.
 * **Interiors** are bare and need light in Unreal: with the low sun alone they are very dark. Doors do not move.
 * **Winding stair** in 0019: 1.05 m wide with triangular corner steps. Collision follows the steps; walking feel is untested.
 * **Collision** is a simple hull per wall section. Shutters, hoods, signs and railings' balusters are only roughly covered or not at all.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0005_CurvedCorner`: the open edge between the wall skin and the end jambs is closed, and faces that lay in one plane there are gone. Origin, size, connection points, collision and material names are unchanged.

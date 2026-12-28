@@ -260,3 +260,9 @@ finished meshes; walls, floors, beams, paving, the two hearths under the hood an
 * **Cloth does not move.** The hanging sails are stiff meshes.
 * **Small hanging pieces have simple collision or none** on purpose; see the asset table.
 * **Heavy pieces:** the turning cabinet `1338`, the kiln `1327`, the creel `1335` and the tool store `1322` have many small parts. Use Nanite, or a reduced LOD for distance.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1327_CarKiln_ArchDoor`: the sawn end of the rail is closed over its whole height. Origin, size, connection points, collision and material names are unchanged.

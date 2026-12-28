@@ -46,3 +46,9 @@ The three buildings of the pictures `_assembly_kit_house`, `_assembly_kit_upper`
 * 0078 always shows 24. Use the blank form with loose numbers for other houses.
 * Goods in windows and on shelves are part of the front and always the same. Two shops of the same kind in one street will look alike.
 * The collision of the fronts is made of boxes. It does not follow mouldings, brackets or goods.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0061`, `0064`, `0065` (fronts), `0068_PotteryShop_Front` (back of the brick arch), `0069_ToolKiosk_Body` (feet and ends of the metal roof rolls, stove pipe) and `0226_StoneWall_CornerPier`: open ends closed, faces in one plane separated. Sizes of 0064 change by less than 1 mm; origin, connection points, collision and material names are unchanged.

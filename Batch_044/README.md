@@ -85,7 +85,7 @@ Painted timber (`M_BM_PaintedTimber_*`): ORM blue is a paint mask, Metallic 0. T
 | ORRA-1502_PlasterWallQuay | primary | 4 x 4.04 x 4.33 | 4 x 0 x 3 | 13,668 | 16 | start of the run (x = 0), plaster face y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.30 and down to z = -1.30 |
 | ORRA-1503_TimberFrameQuay | primary | 4 x 2.8 x 4.3 | 4 x 0 x 3 | 10,232 | 12 | start of the run (x = 0), face of the posts y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.20 and down to z = -1.30 |
 | ORRA-1504_BrickFoundationQuay | primary | 4 x 0.54 x 2.61 | 4 x 0 x 0 | 20,296 | 4 | start of the run (x = 0), brick face y = 0 facing -Y, z = 0 = TOP of the wall (floor level); quay at z = -2.20, wall reaches z = -2.60 and y = 0.34 |
-| ORRA-1505_CurvedCornerQuay | primary | 2.72 x 2.72 x 4.3 | 2 x 2 x 3 | 23,210 | 10 | where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 2 facing +X, starting at y = 2 |
+| ORRA-1505_CurvedCornerQuay | primary | 2.72 x 2.72 x 4.3 | 2 x 2 x 3 | 23,214 | 10 | where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 2 facing +X, starting at y = 2 |
 | ORRA-1506_ChamferedCornerQuay | primary | 5.53 x 5.53 x 7.31 | 4 x 4 x 6 | 28,158 | 21 | (0, 0, 0) = start of the street face (y = 0, facing -Y), z = 0 = ground-floor level, street grade z = -0.90 / -0.90 / -0.90 (street / cut corner / side street); the side-street face is x = 4 facing +X and ends at y = 4 |
 | ORRA-1507_RowhouseQuay | primary | 4.62 x 10.92 x 5.31 | 4.5 x 0 x 3 | 28,706 | 31 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1508_FishermansHouseQuay | primary | 10.89 x 10.07 x 10.87 | one-off | 114,976 | 60 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
@@ -105,7 +105,7 @@ Painted timber (`M_BM_PaintedTimber_*`): ORM blue is a paint mask, Metallic 0. T
 | ORRA-2002_PlasterWallHill | primary | 4 x 3.41 x 5.65 | 4 x 0 x 3 | 14,236 | 10 | start of the run (x = 0), plaster face y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.30 and down to z = -2.65 |
 | ORRA-2003_TimberFrameHill | primary | 4 x 3.06 x 3.55 | 4 x 0 x 3 | 8,176 | 8 | start of the run (x = 0), face of the posts y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.20 and down to z = -0.55 |
 | ORRA-2004_BrickFoundationHill | primary | 6.21 x 2.39 x 2.9 | 4 x 0 x 0 | 27,155 | 9 | start of the run (x = 0), brick face y = 0 facing -Y, z = 0 = TOP of the wall (floor level); footing reaches z = -2.90 at the deep end, body runs back to y = 0.34 |
-| ORRA-2005_CurvedCornerHill | primary | 2.4 x 4.39 x 4.95 | 2 x 2 x 3 | 26,210 | 12 | where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 2 facing +X, starting at y = 2 |
+| ORRA-2005_CurvedCornerHill | primary | 2.4 x 4.39 x 4.95 | 2 x 2 x 3 | 26,214 | 12 | where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 2 facing +X, starting at y = 2 |
 | ORRA-2006_ChamferedCornerHill | primary | 4.71 x 6.61 x 7.96 | 4 x 4 x 6 | 27,348 | 19 | (0, 0, 0) = start of the street face (y = 0, facing -Y), z = 0 = ground-floor level, street grade z = -0.20 / -0.51 / -1.55 (street / cut corner / side street); the side-street face is x = 4 facing +X and ends at y = 4 |
 | ORRA-2007_RowhouseHill | primary | 4.01 x 11.54 x 5.46 | 4 x 0 x 3 | 23,568 | 26 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-2008_FishermansHouseHill | primary | 13.5 x 7.79 x 10.32 | one-off | 76,674 | 34 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
@@ -116,18 +116,18 @@ Painted timber (`M_BM_PaintedTimber_*`): ORM blue is a paint mask, Metallic 0. T
 | ORRA-2013_WarehouseHill | primary | 17.5 x 14.5 x 11.32 | one-off | 159,420 | 38 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-2014_GranaryHill | primary | 6.2 x 11.45 x 7.99 | one-off | 41,180 | 31 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-2015_PierDwellingHill | primary | 12.17 x 8.92 x 9.05 | one-off | 63,480 | 38 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
-| ORRA-2016_ApartmentsHill_Lower | primary | 5.73 x 7.69 x 12.97 | 5.4 x 0 x 0.95 | 87,300 | 52 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
-| ORRA-2016_ApartmentsHill_Middle | companion | 5.47 x 7.69 x 12.97 | 5.4 x 0 x 0.95 | 64,182 | 38 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
-| ORRA-2016_ApartmentsHill_Upper | companion | 6.06 x 7.69 x 10.07 | 5.4 x 0 x 0.95 | 66,628 | 32 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
+| ORRA-2016_ApartmentsHill_Lower | primary | 5.73 x 7.69 x 12.97 | 5.4 x 0 x 0.95 | 87,404 | 52 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
+| ORRA-2016_ApartmentsHill_Middle | companion | 5.47 x 7.69 x 12.97 | 5.4 x 0 x 0.95 | 64,390 | 38 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
+| ORRA-2016_ApartmentsHill_Upper | companion | 6.06 x 7.69 x 10.07 | 5.4 x 0 x 0.95 | 66,732 | 32 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-2017_ArcadeBayHill | primary | 4 x 3.11 x 4.51 | 4 x 0 x 0.64 | 18,994 | 18 | start of the run in the middle of the first pier (x = 0), arcade face y = 0 facing -Y, z = 0 = passage floor, street grade z = -0.15 |
 | ORRA-2018_StairArchHill | primary | 7.7 x 2.78 x 5.78 | 4 x 1.5 x 0 | 30,352 | 23 | left end of the street face (x = 0, y = 0 facing -Y), z = 0 = street paving, foundations to z = -0.5 |
-| ORRA-2019_StairTowerHill | primary | 7.28 x 4.83 x 12.17 | 3.6 x 3.6 x 3.1 | 43,814 | 50 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
+| ORRA-2019_StairTowerHill | primary | 7.28 x 4.83 x 12.17 | 3.6 x 3.6 x 3.1 | 43,818 | 50 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
 | ORRA-2020_MarketHallHill | primary | 14.9 x 17.17 x 9.92 | one-off | 93,938 | 58 | front-left corner of the floor (x = 0, y = 0), z = 0 = paving, street grade z = -1.60 at the front and -0.15 at the back |
 | ORRA-2501_LimestoneWallRepaired | primary | 4 x 1.28 x 3.55 | 4 x 0 x 3 | 25,076 | 4 | start of the run (x = 0), outer face y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.30 and down to z = -0.55 |
 | ORRA-2502_PlasterWallRepaired | primary | 4 x 0.47 x 3.55 | 4 x 0 x 3 | 10,454 | 2 | start of the run (x = 0), plaster face y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.30 and down to z = -0.55 |
 | ORRA-2503_TimberFrameRepaired | primary | 4 x 1.17 x 3.55 | 4 x 0 x 3 | 10,450 | 4 | start of the run (x = 0), face of the posts y = 0 facing -Y, z = 0 = floor level; body runs back to y = 0.20 and down to z = -0.55 |
 | ORRA-2504_BrickFoundationRepaired | primary | 4 x 0.77 x 1.29 | 4 x 0 x 0 | 19,038 | 2 | start of the run (x = 0), brick face y = 0 facing -Y, z = 0 = TOP of the wall (floor level); wall reaches z = -1.3 and y = 0.34 |
-| ORRA-2505_CurvedCornerRepaired | primary | 2.06 x 2.06 x 3.25 | 2 x 2 x 3 | 24,562 | 9 | where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 2 facing +X, starting at y = 2 |
+| ORRA-2505_CurvedCornerRepaired | primary | 2.06 x 2.06 x 3.25 | 2 x 2 x 3 | 24,570 | 9 | where the street face of the incoming wall ends: (0, 0, 0), incoming face y = 0 facing -Y; the outgoing face is x = 2 facing +X, starting at y = 2 |
 | ORRA-2506_ChamferedCornerRepaired | primary | 6.32 x 4.27 x 6.51 | 4 x 4 x 6 | 26,236 | 12 | (0, 0, 0) = start of the street face (y = 0, facing -Y), z = 0 = ground-floor level, street grade z = -0.15; the side-street face is x = 4 facing +X and ends at y = 4 |
 | ORRA-2507_RowhouseRepaired | primary | 4.01 x 8.16 x 4.56 | 4 x 0 x 3 | 23,868 | 18 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-2508_FishermansHouseRepaired | primary | 11.65 x 6.76 x 9.94 | one-off | 78,818 | 34 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
@@ -141,7 +141,7 @@ Painted timber (`M_BM_PaintedTimber_*`): ORM blue is a paint mask, Metallic 0. T
 | ORRA-2516_ApartmentsRepaired | primary | 15.57 x 8.15 x 11.41 | one-off | 191,468 | 65 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-2517_ArcadeBayRepaired | primary | 4 x 3.1 x 4.51 | 4 x 0 x 0 | 39,330 | 40 | start of the run in the middle of the first pier (x = 0), arcade face y = 0 facing -Y, z = 0 = passage floor, street grade z = -0.15 |
 | ORRA-2518_ArchwayRepaired | primary | 4.18 x 1.19 x 5.02 | 4 x 1 x 0 | 47,796 | 13 | left end of the street face (x = 0, y = 0 facing -Y), z = 0 = street paving, foundations to z = -0.5 |
-| ORRA-2519_StairTowerRepaired | primary | 4.23 x 4.35 x 11.23 | 3.5 x 3.5 x 3 | 46,376 | 38 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
+| ORRA-2519_StairTowerRepaired | primary | 4.23 x 4.35 x 11.23 | 3.5 x 3.5 x 3 | 46,432 | 38 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
 | ORRA-2520_MarketHallRepaired | primary | 14.47 x 14.83 x 9 | one-off | 149,306 | 49 | front-left corner of the floor (x = 0, y = 0), z = 0 = paving, street grade z = -0.15 at the front and -0.15 at the back |
 
 ### Notes per asset
@@ -252,17 +252,17 @@ Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 52 pa
 
 Warnings:
 
-* ORRA-1501_LimestoneWallQuay: seam_x: all 34 open seam vertices lie within 1 mm of the opposite edge; 49 of 626 capped seam vertices are more than 1 mm from the opposite edge (worst 334.3 mm): ends are closed, so a visible step, not a hole
-* ORRA-1502_PlasterWallQuay: seam_x: all 60 open seam vertices lie within 1 mm of the opposite edge; 43 of 56 capped seam vertices are more than 1 mm from the opposite edge (worst 227.0 mm): ends are closed, so a visible step, not a hole
-* ORRA-1503_TimberFrameQuay: seam_x: all 64 open seam vertices lie within 1 mm of the opposite edge; 18 of 50 capped seam vertices are more than 1 mm from the opposite edge (worst 227.1 mm): ends are closed, so a visible step, not a hole
-* ORRA-1504_BrickFoundationQuay: seam_x: all 12 open seam vertices lie within 1 mm of the opposite edge; 15 of 317 capped seam vertices are more than 1 mm from the opposite edge (worst 184.9 mm): ends are closed, so a visible step, not a hole
+* ORRA-1501_LimestoneWallQuay: seam_x: 49 of 656 capped seam vertices are more than 1 mm from the opposite edge (worst 334.3 mm): ends are closed, so a visible step, not a hole
+* ORRA-1502_PlasterWallQuay: seam_x: 43 of 116 capped seam vertices are more than 1 mm from the opposite edge (worst 227.0 mm): ends are closed, so a visible step, not a hole
+* ORRA-1503_TimberFrameQuay: seam_x: 18 of 114 capped seam vertices are more than 1 mm from the opposite edge (worst 227.1 mm): ends are closed, so a visible step, not a hole
+* ORRA-1504_BrickFoundationQuay: seam_x: 15 of 329 capped seam vertices are more than 1 mm from the opposite edge (worst 184.9 mm): ends are closed, so a visible step, not a hole
 * ORRA-1507_RowhouseQuay: duplicate_faces: 8 triangles duplicate another one in the same place
-* ORRA-2002_PlasterWallHill: seam_x: all 66 open seam vertices lie within 1 mm of the opposite edge; 125 of 135 capped seam vertices are more than 1 mm from the opposite edge (worst 2447.1 mm): ends are closed, so a visible step, not a hole
-* ORRA-2003_TimberFrameHill: seam_x: all 60 open seam vertices lie within 1 mm of the opposite edge; 30 of 46 capped seam vertices are more than 1 mm from the opposite edge (worst 101.3 mm): ends are closed, so a visible step, not a hole
-* ORRA-2501_LimestoneWallRepaired: seam_x: all 44 open seam vertices lie within 1 mm of the opposite edge; 136 of 646 capped seam vertices are more than 1 mm from the opposite edge (worst 333.8 mm): ends are closed, so a visible step, not a hole
+* ORRA-2002_PlasterWallHill: seam_x: 125 of 201 capped seam vertices are more than 1 mm from the opposite edge (worst 2447.1 mm): ends are closed, so a visible step, not a hole
+* ORRA-2003_TimberFrameHill: seam_x: 30 of 106 capped seam vertices are more than 1 mm from the opposite edge (worst 101.3 mm): ends are closed, so a visible step, not a hole
+* ORRA-2501_LimestoneWallRepaired: seam_x: 136 of 687 capped seam vertices are more than 1 mm from the opposite edge (worst 333.8 mm): ends are closed, so a visible step, not a hole
 * ORRA-2502_PlasterWallRepaired: uv_area: 224 of 10454 triangles (2.14%) have no UV area
-* ORRA-2502_PlasterWallRepaired: seam_x: all 60 open seam vertices lie within 1 mm of the opposite edge; 6 of 6 capped seam vertices are more than 1 mm from the opposite edge (worst 150.2 mm): ends are closed, so a visible step, not a hole
-* ORRA-2503_TimberFrameRepaired: seam_x: all 62 open seam vertices lie within 1 mm of the opposite edge; 16 of 45 capped seam vertices are more than 1 mm from the opposite edge (worst 229.9 mm): ends are closed, so a visible step, not a hole
+* ORRA-2502_PlasterWallRepaired: seam_x: 6 of 66 capped seam vertices are more than 1 mm from the opposite edge (worst 150.2 mm): ends are closed, so a visible step, not a hole
+* ORRA-2503_TimberFrameRepaired: seam_x: 16 of 107 capped seam vertices are more than 1 mm from the opposite edge (worst 229.9 mm): ends are closed, so a visible step, not a hole
 
 ## Not verified
 
@@ -301,3 +301,9 @@ Wall ends meet their neighbours; where rubble or repaired stones end a wall, sin
 * **Council halls 1512, 2012 and 2512** can only be entered as far as the arcade; the windows show dark backing, not rooms.
 * **Interiors** are bare and need light in Unreal: with the low sun alone they are very dark. Doors do not move.
 * **Collision** is a simple hull per wall section. Shutters, hoods, signs and the balusters of railings are only roughly covered or not at all.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2016_ApartmentsHill` (Lower, Middle, Upper), `2019`, `2503` and `2519_StairTowerRepaired`: open wall and roof ends closed, the head of the slates is bedded, doubled faces removed. `2505_CurvedCornerRepaired`: open edge at the end jambs closed. `1505` and `2005` were built again with the same parts so that source and mesh agree (nothing visible changes). Origin, size, connection points, collision and material names are unchanged.

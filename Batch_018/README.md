@@ -171,8 +171,8 @@ The doorway of 0228 is made for its own two half leaves. Without them it takes a
 | ORRA-0066_FishStall_FlapStay | companion | 0.01 x 0.03 x 1.02 | one-off | 212 | 0 | eye at the lower end |
 | ORRA-0067_TeaHouse_Front | primary | 4.01 x 1.43 x 3.31 | 4 x 0 x 3 | 19,474 | 17 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
 | ORRA-0067_TeaHouse_Screen | companion | 0.72 x 0.04 x 2.18 | one-off | 2,340 | 1 | middle of the screen, floor level, on the line of the track |
-| ORRA-0068_PotteryShop_Front | primary | 4 x 0.97 x 3.3 | 4 x 0 x 3 | 25,328 | 11 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
-| ORRA-0069_ToolKiosk_Body | primary | 2.69 x 2 x 3.31 | one-off | 20,852 | 8 | middle of the front, ground level (z = 0 is the street here) |
+| ORRA-0068_PotteryShop_Front | primary | 4 x 0.97 x 3.3 | 4 x 0 x 3 | 25,378 | 11 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
+| ORRA-0069_ToolKiosk_Body | primary | 2.69 x 2 x 3.31 | one-off | 21,120 | 8 | middle of the front, ground level (z = 0 is the street here) |
 | ORRA-0069_ToolKiosk_Flap | companion | 1.38 x 0.08 x 0.89 | one-off | 2,120 | 1 | hinge line, middle of the upper edge, modelled hanging shut |
 | ORRA-0069_ToolKiosk_FlapStay | companion | 0.01 x 0.03 x 0.89 | one-off | 212 | 0 | eye at the lower end |
 | ORRA-0070_CarpenterShop_Front | primary | 4 x 0.91 x 3.31 | 4 x 0 x 3 | 6,702 | 6 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
@@ -407,8 +407,8 @@ Warnings:
 * ORRA-0074_StripedAwning_Dome: texel_density: M_BM_RopeFibre: 3.42x the density its 0.125 m tile implies
 * ORRA-0079_DisplayShelf_Goods: pivot: origin is 0.142 m outside the bounds
 * ORRA-0221_FloorPanel_Footing: pivot: origin is 0.187 m outside the bounds
-* ORRA-0225_FullWall_2m: seam_x: all 88 open seam vertices lie within 1 mm of the opposite edge; 3 of 3 capped seam vertices are more than 1 mm from the opposite edge (worst 1146.9 mm): ends are closed, so a visible step, not a hole
-* ORRA-0228_DoorwayWall_2m: seam_x: all 76 open seam vertices lie within 1 mm of the opposite edge; 3 of 3 capped seam vertices are more than 1 mm from the opposite edge (worst 718.8 mm): ends are closed, so a visible step, not a hole
+* ORRA-0225_FullWall_2m: seam_x: all 14 open seam vertices lie within 1 mm of the opposite edge; 3 of 85 capped seam vertices are more than 1 mm from the opposite edge (worst 1146.9 mm): ends are closed, so a visible step, not a hole
+* ORRA-0228_DoorwayWall_2m: seam_x: all 8 open seam vertices lie within 1 mm of the opposite edge; 3 of 79 capped seam vertices are more than 1 mm from the opposite edge (worst 718.8 mm): ends are closed, so a visible step, not a hole
 * ORRA-0230_AngledCorner_Floor: pivot: origin is 0.015 m outside the bounds
 * ORRA-0231_RoofPanel_2m: pivot: origin is 0.010 m outside the bounds
 * ORRA-0233_StairModule_Rail: pivot: origin is 0.076 m outside the bounds
@@ -467,3 +467,9 @@ The three buildings of the pictures `_assembly_kit_house`, `_assembly_kit_upper`
 * 0078 always shows 24. Use the blank form with loose numbers for other houses.
 * Goods in windows and on shelves are part of the front and always the same. Two shops of the same kind in one street will look alike.
 * The collision of the fronts is made of boxes. It does not follow mouldings, brackets or goods.
+
+## Corrections to joints and ends
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0061`, `0064`, `0065` (fronts), `0068_PotteryShop_Front` (back of the brick arch), `0069_ToolKiosk_Body` (feet and ends of the metal roof rolls, stove pipe) and `0226_StoneWall_CornerPier`: open ends closed, faces in one plane separated. Sizes of 0064 change by less than 1 mm; origin, connection points, collision and material names are unchanged.

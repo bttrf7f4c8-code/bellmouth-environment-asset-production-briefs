@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0501_LimestoneWallSlit | PASS | 16058 | 1 | 2.00 x 0.38 x 3.00 |  |
@@ -33,14 +27,14 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0517_ArcadeBayColumns | PASS | 10208 | 15 | 2.00 x 3.10 x 4.51 |  |
 | ORRA-0517_ArcadeBayColumns_EndPier | PASS | 1524 | 1 | 0.60 x 0.67 x 4.51 |  |
 | ORRA-0518_FootGateway | PASS | 15580 | 13 | 2.18 x 0.79 x 3.87 |  |
-| ORRA-0519_StairTowerStraight | PASS | 30716 | 25 | 2.99 x 7.83 x 7.58 |  |
+| ORRA-0519_StairTowerStraight | PASS | 30864 | 25 | 2.99 x 7.83 x 7.58 |  |
 | ORRA-0520_MarketHallNarrow | PASS | 76518 | 45 | 9.79 x 16.83 x 8.86 |  |
 | ORRA-1001_LimestoneWallWide | PASS | 59017 | 1 | 8.00 x 0.39 x 3.00 |  |
-| ORRA-1002_PlasterWallBays | WARN | 14766 | 2 | 8.00 x 0.39 x 3.00 | WARN `seam_x`: all 66 open seam vertices lie within 1 mm of the opposite edge; 33 of 203 capped seam vertices are more than 1 mm from the opposite edge (worst 30.1 mm): ends are closed, so a visible step, not a hole |
-| ORRA-1003_TimberFrameBand | WARN | 5198 | 1 | 8.00 x 0.28 x 3.00 | WARN `seam_x`: all 54 open seam vertices lie within 1 mm of the opposite edge; 8 of 16 capped seam vertices are more than 1 mm from the opposite edge (worst 47.0 mm): ends are closed, so a visible step, not a hole |
+| ORRA-1002_PlasterWallBays | WARN | 14766 | 2 | 8.00 x 0.39 x 3.00 | WARN `seam_x`: 33 of 269 capped seam vertices are more than 1 mm from the opposite edge (worst 30.1 mm): ends are closed, so a visible step, not a hole |
+| ORRA-1003_TimberFrameBand | WARN | 5198 | 1 | 8.00 x 0.28 x 3.00 | WARN `seam_x`: 8 of 70 capped seam vertices are more than 1 mm from the opposite edge (worst 47.0 mm): ends are closed, so a visible step, not a hole |
 | ORRA-1004_BrickFoundationArches | PASS | 19098 | 1 | 8.00 x 0.40 x 1.00 |  |
 | ORRA-1004_BrickFoundationArches_Curve4m | PASS | 25416 | 8 | 4.05 x 4.06 x 1.00 |  |
-| ORRA-1005_CurvedCornerBow | PASS | 29568 | 13 | 4.05 x 4.04 x 3.00 |  |
+| ORRA-1005_CurvedCornerBow | PASS | 29580 | 13 | 4.05 x 4.04 x 3.00 |  |
 | ORRA-1006_ChamferedCornerLarge | PASS | 30072 | 18 | 6.68 x 6.68 x 6.51 |  |
 | ORRA-1007_RowhouseCartPassage | PASS | 27674 | 25 | 7.01 x 8.81 x 4.56 |  |
 | ORRA-1008_FishermansHouseBoatshed | PASS | 118510 | 54 | 14.36 x 7.96 x 9.81 |  |
@@ -54,7 +48,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-1016_ApartmentsCorner | PASS | 263104 | 97 | 18.88 x 12.91 x 12.20 |  |
 | ORRA-1017_ArcadeBayWide | PASS | 22850 | 14 | 6.00 x 3.10 x 4.51 |  |
 | ORRA-1018_GatehouseArch | PASS | 56204 | 17 | 6.55 x 3.42 x 6.33 |  |
-| ORRA-1019_StairTowerLookout | PASS | 63026 | 48 | 5.72 x 6.39 x 12.86 |  |
+| ORRA-1019_StairTowerLookout | PASS | 63050 | 48 | 5.72 x 6.39 x 12.86 |  |
 | ORRA-1020_MarketHallWide | PASS | 143050 | 37 | 19.79 x 12.83 x 9.84 |  |
 
 ## Batch-level
