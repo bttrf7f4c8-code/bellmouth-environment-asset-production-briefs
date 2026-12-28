@@ -96,6 +96,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_076` | The town in the distance: hill town, harbour works, ships, cranes, landmarks, bridges, farm land, woods and smoke as light far views for the backgrounds, 29 meshes | companion pieces of the numbers they carry (no new catalogue rows) |
 | `Batch_077` | Near pieces of the concept pictures: walkable trawler with its gear, wide balcony door, boiler range with copper tank, copper wall pipes, ship's lamp, cypresses, plane bough, wisteria, baskets and fenders, 38 meshes | companion pieces of the numbers they carry (no new catalogue rows) |
 | `Batch_078` | The gorge of the concept picture: crag walls with bends and ends, hillsides with a ledge for path and pipe, white-water river reach, fallen blocks and scree, riveted town main, landings for the long pipe bridge, 28 meshes | companion pieces of the numbers they carry (no new catalogue rows) |
+| `Batch_079` | The twelve concept pictures as complete layouts (harbour, garden, kitchen, street, river, spring, pump hall, market, engine, farm, airfield, gorge) with a twilight sky, and the pieces they still lacked: spring rock with moss curtains, torrent and pool, louvred screens, mooring lines, turf and flower verges, walled field channel, chard, pear bough, fish boxes, bell headland, shore rocks, 30 meshes | companion pieces of the numbers they carry (no new catalogue rows) |
 
 ## Where to start
 

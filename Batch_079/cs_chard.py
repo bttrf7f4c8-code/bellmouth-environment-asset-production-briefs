@@ -1,0 +1,22 @@
+"""Rows of full-grown chard for the farm picture: big blistered leaves as curved surfaces on thick pale or red stalks."""
+from under_base import *
+from geo_kit import EARTH
+def chard_leaf(b, q, a, L, W, seed, cell, bend, na=9, nl=17, phase=0.):
+    """Broad leaf from the point q outwards in direction a: midrib in an arc, blade blistered between the veins, edge frilled."""
+    g = np.random.default_rng(seed); h = unit(a); s = A([-math.sin(a), math.cos(a), 0.]); t = np.linspace(0, 1, nl); th = bend[0] + (bend[1] - bend[0]) * t ** 1.25; d = np.sin(th)[:, None] * h + np.cos(th)[:, None] * UP; c = A(q) + np.vstack([[0, 0, 0], np.cumsum((d[1:] + d[:-1]) / 2, 0) * L / (nl - 1)]); N = np.cos(th)[:, None] * -h + np.sin(th)[:, None] * UP
+    w = W * np.interp(t, [0, .05, .12, .22, .36, .52, .66, .78, .88, .95, 1.], [.08, .22, .34, .44, .50, .50, .45, .37, .26, .15, .04]); u = np.linspace(-1, 1, na); f1, f2 = g.uniform(0, 6.28, 2); T, U = np.meshgrid(t, u, indexing="ij"); au = np.abs(U)
+    ruff = .075 * au ** 2.2 * np.sin(T * 17 + np.sign(U) * 1.1 + f1) * W * np.interp(t, [0, .2, .8, 1], [.3, 1., .8, .2])[:, None]; blis = .022 * W * np.sin(T * 17 - 5 * au + f2) * np.sin(au * np.pi) + .10 * W * au ** 1.4 - .05 * W * (1 - au) ** 6
+    P = c[:, None] + s[None, None] * (U * w[:, None] * (1 - .10 * au ** 3))[..., None] + N[:, None] * (ruff + blis - .16 * W * au ** 3 * T)[..., None] - UP * (.10 * W * au ** 2 * T)[..., None]
+    V = P.reshape(-1, 3); I = np.arange(na * nl).reshape(nl, na); F = np.stack([I[:-1, :-1], I[:-1, 1:], I[1:, 1:], I[1:, :-1]], -1).reshape(-1, 4); k = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 3]] - V[F[:, 0]]); NN = np.zeros_like(V); [np.add.at(NN, F[:, j], k) for j in range(4)]; NN = nrm(NN); NN = NN if (NN @ UP).sum() > 0 or bend[1] < 1. else NN; NN = nrm(NN * .8 + UP * .2)
+    b.add(V, F, cell_uv(CELL[cell], np.repeat(.05 + .90 * t, na), np.tile(.46 * u, nl))[F], np.stack([0 * V[:, 0], 0 * V[:, 0], (.30 * (1 - au) * (1 - T)).ravel(), np.full(len(V), g.random())], 1), ATLAS, n=NN, w=np.stack([.15 + .45 * T.ravel(), np.full(len(V), phase)], 1)); return c
+def plant(b, x, y, z, seed, size, red):
+    g = np.random.default_rng(seed); n = 11; f = g.random(); st = "stalk_red" if red else "petal_cream"
+    for k in range(n):
+        o = k / (n - 1); a = k * GOLD + g.normal(0, .18); S = size * g.uniform(.86, 1.12); r0 = .022 + .018 * o; tl = np.interp(o, [0, 1], [.10, .62]) + g.normal(0, .05); Ls = S * np.interp(o, [0, .4, 1], [.13, .19, .15]); q = arc(A([x, y, z]) + unit(a) * r0, a, tl, .30, Ls, 5); limb(b, q, np.linspace(.0100, .0062, 5) * S * 1.5, ATLAS, key_seed(seed, "s", k), seg=5, cell=CELL[st], k_sp=99, sp=(.10, .2), sway=(0, .3), phase=f)
+        L = S * np.interp(o, [0, .35, 1], [.22, .33, .30]); c = chard_leaf(b, q[-1], a, L, L * g.uniform(.80, .96), key_seed(seed, "l", k), g.choice(["creeper", "fern", "ivy", "shade"], p=[.46, .22, .20, .12]) if not red else g.choice(["dock", "ivy", "creeper"], p=[.5, .3, .2]), (tl + .22, tl + np.interp(o, [0, 1], [.75, 1.35])), phase=f)
+        limb(b, on_(c, np.linspace(0, .80, 6)) - UP * .002, np.linspace(.0060, .0014, 6) * S * 1.5, ATLAS, key_seed(seed, "r", k), seg=4, cell=CELL[st], k_sp=99, sp=(.10, .2), sway=(.2, .55), phase=f)
+def row(seed):
+    b = FBuf(); g = np.random.default_rng(seed); xs = np.linspace(0, 2., 41); ys = np.linspace(-.36, .36, 19); X, Y = np.meshgrid(xs, ys, indexing="ij"); e = np.clip(np.minimum(X, 2 - X) / .10, 0, 1)
+    Z = .125 * np.exp(-(np.abs(Y) / .235) ** 3.2) + (.016 * noise3(np.stack([X.ravel() * 7, Y.ravel() * 7, 0 * X.ravel()], 1), 611) + .010 * noise3(np.stack([X.ravel() * 19, Y.ravel() * 19, 0 * X.ravel()], 1), 612)).reshape(X.shape) * e - .05 * np.clip((np.abs(Y) - .30) / .06, 0, 1); surf_sheet(b, X, Y, Z, EARTH, 1.6, (.30, .02, .35, .5))
+    for i in range(6): plant(b, 1 / 6 + i / 3 + g.normal(0, .018), g.normal(0, .020), .115, key_seed(seed, "p", i), g.uniform(.92, 1.14), i in (2,))
+    return res(b, pivot="start of the row at ground level, row along +X; the next row piece follows at x = 2.0", view=V_(az=-58, eye=1.15, fill=.86), close=dict(at=(.85, 0, .28), dist=1.05, az=-70, pitch=20), notes="Row of six full-grown chard plants on an earth ridge, 2.0 m long and about 0.45 m high: 66 blistered, frilled leaves as curved surfaces on thick pale stalks, one plant in six with red stalks. Rows stand 0.72 m apart; turn every other piece by 180 degrees so that the pattern does not repeat. Earth ridge open below, no collision.")
