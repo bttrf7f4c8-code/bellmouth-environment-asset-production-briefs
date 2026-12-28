@@ -1,6 +1,6 @@
 # Production tracker
 
-Updated 2026-12-28 00:44 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-28 02:42 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
@@ -93,6 +93,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_073 | companion pieces, no catalog rows of their own | [commit a25cdeb](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/a25cdeb1d1d8dd329fb7d2551136cc898d5d277b/Batch_073) | 108 MB | 2026-12-27 22:01 |
 | Batch_074 | companion pieces, no catalog rows of their own | [commit 0340eab](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/0340eab7e8f70f819427faf7c8f1641b5cf2b47b/Batch_074) | 222 MB | 2026-12-27 23:48 |
 | Batch_075 | companion pieces, no catalog rows of their own | [commit 49d6432](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/49d6432d6bf6b2f5b565384d4b5a4d39eae13de6/Batch_075) | 57 MB | 2026-12-28 00:44 |
+| Batch_076 | companion pieces, no catalog rows of their own | [commit 6a8041e](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/6a8041e942b100f381bc90652069feb4481125a5/Batch_076) | 37 MB | 2026-12-28 02:42 |
 
 ## By category
 
@@ -130,7 +131,9 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 * Unreal feedback 2 of 2026-12-25 (map Reach123): 36 of 36 targets walked over 171.88 m of Batch_006 pieces, static rigid pieces. Families: reuse Bellmouth's own 0103, 0104, 0113; adapt 0101, 0102, 0106, 0107, 0110, 0111, 0114, 0120; missing in Bellmouth 0108, 0109, 0112, 0116, 0118; uncertain 0105, 0115, 0117, 0119.
 * Measured: uphill street road span 4.166 m, gutter 0.152 m, kerb face at 2.235 m, kerb 0.206 m, total 4.882 m, kerb top 0.065 m above the crown; pitch down to -19.7151 degrees, break of 5.2101 degrees at the foot; quay roadbed 4.00 m including drainage, module 6 m. Batch_011 answers this.
 * State on 2026-12-27: all 3,000 catalog rows are made, pass the file checks and are uploaded (Batch_001 to Batch_068; Batch_011 is the extra street fit set). Corrections of 58 meshes in 18 batches are published as Corrections_008-062. Textures corrected on 2026-12-27: RopeFibre in 54 batches; ClamShell, Anemone and DragonflyWing in Batches 017, 040 and 068 (Corrections_Textures_001-068).
-* Tools of the second brief that are finished: A, B, C, D, E, F, G, H, I, K, L, M, N, O, P, Q and the design papers R, S, T. In work: J (construction kit).
-* Batch_069 (joining pieces for harbour and quay streets, 23 companion meshes, no new catalog rows) is uploaded. Next: J (construction kit), Batch_070 (landmarks of the concept art that have no catalog row: tall horned clock tower, iron arch bridge, shipyard hall, airfield; 25 meshes, being checked), then Batch_071 (cargo steamer, timber hull on the stocks with scaffolding, high-wing aeroplane; started).
+* Tools of the second brief: A to Q and the design papers R, S, T are all in the repository (J, the construction kit assembler, does not know the pieces of Batch_075 yet).
+* Companion batches after the concept pictures, no new catalog rows, uploaded: Batch_069 (harbour joints), 070 (horned clock tower, iron arch bridge, shipyard hall, airfield), 071 (cargo steamer, hull on the stocks, aeroplane), 072 (tram overhead line, bicycles, salt works, conservatory), 073 (pump hall sea base, long pipe bridge, spring platform), 074 (kitchen window, fish market, laundry steps), 075 (construction kit completions).
+* In work on 2026-12-28: Batch_076 (the town in the distance: far houses, harbour, landmarks, hills, smoke; ready to upload), Batch_078 (the gorge: crag walls, white water, main pipe along the hillside, cliff path) and Batch_077 (near pieces: trawler, French doors, stove, copper wall pipes, cypress, wisteria, creels, punt).
+* Correction round on 2026-12-28: stones, kerbs and rock pieces that were cut at the end of a module had no closing face there (found with tools/hollow_check/end_rays.py and open_ends.py). cut_caps.py in the batch folders closes them. Done: Batches 001, 002, 003, 006, 018, 027, 032, 033, 048, 049, 050, 051, 069. Still open: joints 1101 and 0602 in Batch_011, tile ends of 2016 and 1239 (hidden once the next piece is joined).
 * To resume: read this file, tracker/tracker.csv and tools/placement. New pieces: copy shared/orra_core.py into a new batch, write its generator.py, validate (tools/orient_check.py, tools/M_fbx_validator, tools/L_manifest_checker, tools/view_check.py, tools/A_building_generator/facecheck.py, tools/hollow_check), look at every preview, finalize, then deliver_batch.py check, pack, push, record.
 * Open: apart from scale and the road pieces nothing has been tried in Unreal: spline deformation, bridge swap, Nanite, materials, collision in play and frame cost. GitHub Releases cannot be created by the production session (HTTP 403).
