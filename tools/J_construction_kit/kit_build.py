@@ -13,7 +13,7 @@ import argparse, collections, csv, json, math, os, shutil, subprocess, sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); PLACE = os.path.join(ROOT, "tools", "placement"); sys.path[:0] = [HERE, PLACE]
 import kit_rules as K, orra_place as O, orra_ground as OG
-BATCHES = ["Batch_018", "Batch_034", "Batch_055"]; NEW = os.path.join(HERE, "new_pieces"); EPS = 1e-3
+BATCHES = ["Batch_018", "Batch_034", "Batch_055", "Batch_075", "Batch_080"]; NEW = os.path.join(HERE, "new_pieces"); EPS = 1e-3
 GROUPS = {"floor": "floors", "foundation": "floors", "ramp": "stairs", "stair": "stairs", "gable": "roof", "roof": "roof", "ridge": "roof", "fence": "yard", "yard wall": "yard", "gate": "yard", "work bay": "yard", "store": "yard", "lookout": "yard", "balcony": "balcony"}
 OWN_STEPS = {"DoorwayWall_HillSteps_2m": 1.}          # door pieces that bring their own steps down to the ground
 ROOFS = ("gable", "roof", "ridge")
@@ -127,14 +127,15 @@ class Building:
             if p.yaw % K.YAW_STEP: s.fault("grid", "%s: yaw %g is not a multiple of %d" % (p, p.yaw, K.YAW_STEP)); continue
             if not K.on_grid(p.pos) and not p.q.get("free"): s.fault("grid", "%s: pivot at %s is off the %g m grid" % (p, [round(v, 3) for v in p.pos], K.STEP))
             for j in p.J:
-                if not j.get("free_end") and not p.q.get("free") and not (K.on_grid(j["A"]) and K.on_grid(j["B"])): s.fault("grid", "%s: joint %s is off the grid" % (p, j["name"]))
+                if not j.get("free_end") and not j.get("thickness") and not p.q.get("free") and not (K.on_grid(j["A"]) and K.on_grid(j["B"])): s.fault("grid", "%s: joint %s is off the grid" % (p, j["name"]))
     def places(s):
         """Two floors, two roofs or two walls in the same place."""
+        def halves(p, q): return any(a["kind"] == b["kind"] and a["kind"] in ("hip_side", "valley_side") and dot(a["D"], b["D"]) < -.99 and meet(a, b) for a in p.J for b in q.J)          # the two panels of one hip or valley share their cell
         def cross(a, b): return min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])
         F = [(p, "roof" if p.family == "roof" else "floor") for p in s.items if p.flat or p.family == "roof" and p.rect and p.rect[2] > p.rect[0] and p.rect[3] > p.rect[1]]
         for i, (p, k) in enumerate(F):
             for q, m in F[i + 1:]:
-                if k == m and abs(p.pos[2] - q.pos[2]) < .4 and min(cross(p.rect, q.rect)) > .01: s.fault("one place", "%s and %s cover the same cells" % (p, q))
+                if k == m and abs(p.pos[2] - q.pos[2]) < .4 and min(cross(p.rect, q.rect)) > .01 and not halves(p, q): s.fault("one place", "%s and %s cover the same cells" % (p, q))
         W = [(p, j, j["A"][2] + (max(q["B"][2] for q in p.J) - j["A"][2])) for p in s.items for j in p.J if j["kind"] == "wall_foot"]; Y = [(p, p.rect, p.pos[2]) for p in s.items if p.family in ("fence", "yard wall", "gate", "balcony", "store", "work bay") and p.rect]
         for i, (p, a, za) in enumerate(W):
             for q, b, zb in W[i + 1:]:
@@ -148,7 +149,7 @@ class Building:
                     f = next((g for g in q.J if g["kind"] == "wall_foot"), None)
                     if q is p or f is None or q.family == "gable" or abs(q.pos[2] - p.pos[2]) > .1 or dot(f["D"], (0, 0, -1)) < .9 or not any(g["body_w"] and dot(g["body_w"], j["D"]) < -.99 for g in q.J if g["kind"] == "wall_side"): continue
                     m = meet(dict(f, A=(*f["A"][:2], 0.), B=(*f["B"][:2], 0.)), dict(A=(*j["A"][:2], 0.), B=(*j["A"][:2], 0.), D=j["D"], kind="point"))
-                    if m and (EPS < m[0][0] < length(sub(f["B"], f["A"])) - EPS or any(g["kind"] == "wall_side" and dot(g["D"], h["D"]) < -.99 for h in q.J if h["kind"] == "wall_side" and length(sub(h["A"][:2], j["A"][:2])) < EPS for g, _, _ in h["met"])): s.fault("one place", "%s runs from inside into %s: the kit has no inner wall that stops behind the outer wall" % (p, q)); break
+                    if m and (EPS < m[0][0] < length(sub(f["B"], f["A"])) - EPS or any(g["kind"] == "wall_side" and dot(g["D"], h["D"]) < -.99 for h in q.J if h["kind"] == "wall_side" and length(sub(h["A"][:2], j["A"][:2])) < EPS for g, _, _ in h["met"] if g is not j)): s.fault("one place", "%s runs from inside into %s: behind a timber wall use InnerWall_184, behind a stone wall InnerWall_170" % (p, q)); break
         for i, (p, r, z) in enumerate(Y):
             for q, t, u in Y[i + 1:]:
                 if p.family == q.family and abs(z - u) < .3 and p.rect[2] - p.rect[0] + p.rect[3] - p.rect[1] > 0:
@@ -182,7 +183,7 @@ class Building:
             q = (x, y, z)
             for p in s.items:
                 for j in p.J:
-                    if j["kind"] in ("wall_head", "footing_top", "post_head") and meet(j, dict(A=q, B=q)): return True
+                    if j["kind"] in ("wall_head", "inner_head", "footing_top", "post_head") and meet(j, dict(A=q, B=q)): return True
             return False
         for p in s.items:
             n, r, lo = p.name, p.rect, p.e["bounds"][0][2]; short = n[5:]
@@ -211,8 +212,11 @@ class Building:
                 for j in p.J:
                     if j["kind"] == "wall_foot":
                         f = bare(j, ("floor_seat", "wall_head"))
+                        if f and p.family == "cut corner" and on_floor(p, j["A"], j["B"], j["A"][2]): continue          # the slanting wall crosses the floor of its cell
                         if f and s.land and p.family != "gable": u = [j["A"][i] + (j["B"][i] - j["A"][i]) * t for t in (.02, .5, .98) for i in (0, 1)]; grounded(p, min(lo, -.03), .30 if "Hill" not in n and "Battered" not in n and "Slope" not in n else 2.5, list(zip(u[::2], u[1::2])))
                         elif f: s.fault("support", "%s: %.2f m of its foot stand on nothing" % (p, f))
+                    elif j["kind"] == "inner_foot" and not on_floor(p, j["A"], j["B"], j["A"][2]): s.fault("support", "%s: there is no floor under all of its foot" % p)
+                    elif j["kind"] == "roof_bear" and bare(j, ("wall_head",)): s.fault("support", "%s: its lower edge does not lie on walls everywhere (%s)" % (p, j["name"]))
                     elif j["kind"] == "post_foot" and not j["met"]:
                         if s.land: grounded(p, min(lo, -.05), .3, [p.pos[:2]])
                         else: s.fault("support", "%s stands on nothing" % p)
@@ -236,6 +240,8 @@ class Building:
                     if j["name"] == "side_x" and not any(k["met"] for k in p.J): s.fault("open ends", "%s stands alone: it needs %s" % (p, K.MUST_CLOSE[j["kind"]]))
                     continue
                 f = bare(j)
+                if f and j["kind"] == "ridge_end" and any(o["kind"] in ("ridge_end", "hip_end", "valley_end") and length(sub(o["A"], j["A"])) < EPS for q in s.items if q is not p for o in q.J): continue          # the ridge ends where hips, valleys or another ridge arrive
+                if f and j["kind"] == "balcony_side" and any(o["kind"] == "wall_face" and (m := meet(j, o)) and m[0][1] - m[0][0] > length(sub(j["B"], j["A"])) - .02 for q in s.items if q is not p for o in q.J): continue          # the balcony ends at the face of another wall
                 if not f or j["kind"] == "stair_top" and s.land and all(abs(s.land.z(*[j["A"][i] + (j["B"][i] - j["A"][i]) * t for i in (0, 1)]) - j["A"][2]) < .12 for t in (.1, .5, .9)): continue
                 if j["name"] in left: s.notes.append("%s: %s left open: %s" % (p, j["name"], left[j["name"]])); continue
                 L = length(sub(j["B"], j["A"])); s.fault("open ends", "%s: %s at (%g, %g, %g) is open%s; it needs %s" % (p, j["name"], *[round(v, 2) for v in j["A"]], " over %.2f of %.2f m" % (f, L) if L > EPS else "", K.MUST_CLOSE[j["kind"]]))
@@ -284,7 +290,7 @@ class Building:
     def layout(s):
         L = O.Layout(s.kit.meshes, s.spec["name"]); own = {}; J = collections.defaultdict(set); [(J[a["piece"].n].add(b["piece"].n), J[b["piece"].n].add(a["piece"].n)) for a, b in s.joins]; parts = collections.defaultdict(list)
         for p in s.items:
-            g = p.q.get("group") or GROUPS.get(p.family, "posts" if p.rect and p.rect[0] == p.rect[2] and p.rect[1] == p.rect[3] else "walls"); own[p.n] = L.put("ORRA-" + p.name, p.pos, p.yaw, g, p.q.get("note", ""), roll=180. if p.mirror else 0., scale=-1. if p.mirror else 1.); how = p.q.get("open", True if p.family == "door wall" else False); k = float(how)
+            g = p.q.get("group") or ("roof" if "RoofCorner" in p.name else None) or GROUPS.get(p.family, "posts" if p.rect and p.rect[0] == p.rect[2] and p.rect[1] == p.rect[3] else "walls"); own[p.n] = L.put("ORRA-" + p.name, p.pos, p.yaw, g, p.q.get("note", ""), roll=180. if p.mirror else 0., scale=-1. if p.mirror else 1.); how = p.q.get("open", True if p.family == "door wall" else False); k = float(how)
             if p.q.get("parts") == "none": continue
             for short, at, pose in K.SEATS.get(p.name[5:], []):
                 if pose.get("leave_out") and k > .5: continue
@@ -295,6 +301,7 @@ class Building:
             for q in s.items[i + 1:]:                     # roof on gables, posts and walls; pieces that meet in one grid point at a corner
                 if {p.family, q.family} & set(ROOFS) and s.near(p, q): L.allow(own[p.n], own[q.n])
                 elif s.corner(p, q) or {p.name[5:], q.name[5:]} & K.PARTS and s.near(p, q): L.allow(own[p.n], own[q.n])
+                elif "stair" in (p.family, q.family) and {p.family, q.family} & {"foundation", "floor"} and abs(p.pos[2] - q.pos[2]) < EPS and s.near(p, q): L.allow(own[p.n], own[q.n])          # a stair that begins in the middle of a room stands on the floor
         return L, own
     def near(s, p, q):
         """Closer than half a metre in plan. A loose part counts by its own size."""

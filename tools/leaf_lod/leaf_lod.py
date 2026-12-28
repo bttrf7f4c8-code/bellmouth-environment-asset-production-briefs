@@ -29,8 +29,8 @@ def read(me, slots):
 
 
 def load(path):
-    """The mesh of an FBX file in metres, without its collision bodies."""
-    old, mats, imgs = set(bpy.data.objects), set(bpy.data.materials), set(bpy.data.images); bpy.ops.import_scene.fbx(filepath=path); new = [o for o in bpy.data.objects if o not in old]; o = next(o for o in new if o.type == "MESH" and not o.name.startswith("UCX")); me = o.data; R = np.array(o.matrix_world); a = read(me, [s.name.split(".")[0] for s in o.material_slots]); a["V"] = a["V"] @ R[:3, :3].T + R[:3, 3]; r = R[:3, :3] / np.cbrt(np.linalg.det(R[:3, :3])); a["N"] = a["N"] @ r.T; a["name"] = o.name
+    """The mesh of an FBX file in metres, without its collision bodies. The files of this library hold their vertex colours as plain numbers (wetness, moss, grime): read as sRGB, which is Blender's default, they would come out far too low."""
+    old, mats, imgs = set(bpy.data.objects), set(bpy.data.materials), set(bpy.data.images); bpy.ops.import_scene.fbx(filepath=path, colors_type="LINEAR"); new = [o for o in bpy.data.objects if o not in old]; o = next(o for o in new if o.type == "MESH" and not o.name.startswith("UCX")); me = o.data; R = np.array(o.matrix_world); a = read(me, [s.name.split(".")[0] for s in o.material_slots]); a["V"] = a["V"] @ R[:3, :3].T + R[:3, 3]; r = R[:3, :3] / np.cbrt(np.linalg.det(R[:3, :3])); a["N"] = a["N"] @ r.T; a["name"] = o.name
     for q in new: bpy.data.objects.remove(q, do_unlink=True)
     bpy.data.meshes.remove(me) if me.users == 0 else None
     for k, o_ in ((bpy.data.materials, mats), (bpy.data.images, imgs)): [k.remove(m) for m in list(k) if m not in o_]          # the importer makes bare materials with the names of the real ones
@@ -132,19 +132,63 @@ def branches(a, s, ratio, p, both=False):
     g = ~bad[r["M"]]; return [dict(r, T=r["T"][g], M=real[r["M"][g]], slots=a["slots"])] + out
 
 
+def lumps(a, s, p):
+    """Stones, short knee roots and other compact closed bodies among the solid triangles s, as marks per part. They are small like twigs, but one sees at once when they are missing."""
+    n = p.max() + 1; nt = np.bincount(p[s], minlength=n); ar = np.bincount(p[s], _area(a, s), n); out = np.zeros(n, bool); s = s[np.argsort(p[s], kind="stable")]; at = np.searchsorted(p[s], np.arange(n + 1))
+    for k in np.nonzero((nt >= 40) & (nt <= 700) & (ar > .015))[0]:
+        q = s[at[k]:at[k + 1]]; F = a["L"][a["T"][q]]; X = a["V"][np.unique(F)]; c = X.mean(0); e = np.ptp((X - c) @ np.linalg.eigh(np.cov((X - c).T))[1], axis=0); f, v = _round(a["V"], F); out[k] = e.min() > .28 * e.max() and e.max() < .9 and f < .30 and v > 0          # up to .30: open at the foot, where it stands in the ground
+    return out
+
+
+def stones(a, s, ratio, p, least=26):
+    """collapse() for lumps: each keeps at least `least` triangles and gets its old size back (edge collapse makes round bodies smaller, and gaps open in a wall of stones)."""
+    ns = len(a["slots"]); u, i = np.unique(p[s] * ns + a["M"][s], return_inverse=True); i = i.reshape(-1); M = np.zeros_like(a["M"]); M[s] = i; med = np.median(np.bincount(p[s])[np.unique(p[s])])
+    r = collapse(dict(a, M=M, slots=[None] * len(u)), s, min(1., max(ratio, least / med))); q = (u // ns)[r["M"]]; F = r["L"][r["T"]]
+    for k in np.unique(q):
+        v = np.unique(F[q == k]); w = np.unique(a["L"][a["T"][s[p[s] == k]]]); lo, hi, l, h = a["V"][w].min(0), a["V"][w].max(0), r["V"][v].min(0), r["V"][v].max(0); r["V"][v] = (r["V"][v] - (l + h) / 2) * np.clip((hi - lo) / np.maximum(h - l, 1e-6), 1, 1.4) + (lo + hi) / 2
+    return dict(r, M=(u % ns).astype(np.int32)[r["M"]], slots=a["slots"])
+
+
+def bearers(a, s, s1, p):
+    """Marks per part: small solid parts s that touch a lump s1 and are larger than it. They carry it (a short root under its cap) and stay with it."""
+    n = p.max() + 1; out = np.zeros(n, bool)
+    if not len(s) or not len(s1): return out
+    ar = np.bincount(p[s], _area(a, s), n); a1 = np.bincount(p[s1], _area(a, s1), n); tree = BVHTree.FromPolygons(a["V"].tolist(), a["L"][a["T"][s1]].tolist())
+    for q in s:
+        if not out[p[q]]:
+            c = tree.find_nearest(a["V"][a["L"][a["T"][q][0]]].tolist(), .015)
+            if c[2] is not None and ar[p[q]] > a1[p[s1[c[2]]]]: out[p[q]] = True
+    return out
+
+
+def cut_faces(a, l, p, tree):
+    """Numbers of the parts among the leaf triangles l that are cut faces of wood painted in the leaf material: flat and round, at least eight triangles (four when larger than 20 cm2), lying against the trunk or a branch."""
+    nt = np.bincount(p[l], minlength=p.max() + 1); ar = np.bincount(p[l], _area(a, l), p.max() + 1); out = []
+    for k in np.nonzero((nt >= 8) | (nt >= 4) & (ar > .002))[0]:
+        X = a["V"][np.unique(a["L"][a["T"][l[p[l] == k]]])]; c = X.mean(0); e = np.ptp((X - c) @ np.linalg.eigh(np.cov((X - c).T))[1], axis=0)
+        if e[0] <= .35 * e[2] and e[2] <= 1.9 * e[1] and np.quantile([tree.find_nearest(q)[3] or 0. for q in X.tolist()], .9) < max(.004, (.16 if e[0] < .01 * e[2] else .10) * e[2]): out.append(k)          # perfectly flat ones may lie a little further off: ends with a rounded edge
+    return np.array(out, int)
+
+
 def reduce(a, leaf, keep, solid, twigs=0., grow=1., seed=0, shoots=True, fine=None, least=0, both=False):
-    """keep = share of the leaves that stay, solid = share of the triangles of trunk and branches, twigs = solid parts below this size in metres go,
+    """keep = share of the leaves that stay, solid = share of the triangles of trunk and branches, twigs = solid parts below this size in metres go (stones and other lumps stay),
     fine = leaves of more than six triangles are simplified to this share as well, least = number of shoots that stay at any rate, both = no branch may lose one of its sides (more triangles on thin twigs). Returns a list of soups: dict(V, F, U, C, W, N, M) with vertices per corner group."""
     p = parts(a); lf = np.array([leaf(s) for s in a["slots"]], bool)[a["M"]]; t = np.arange(len(p)); out = []
     big = np.bincount(p)[p] > 260                                                        # a large part in the leaf material is a trunk or a lump: treat it as solid
-    s = t[~lf | big]
+    s = s0 = t[~lf | big]
     if len(s):
-        if twigs:
-            P = a["V"][a["L"][a["T"][s]]]; n = p.max() + 1; hi, lo = np.full((n, 3), -1e9), np.full((n, 3), 1e9); np.maximum.at(hi, p[s], P.max(1)); np.minimum.at(lo, p[s], P.min(1)); s = s[(np.linalg.norm(hi - lo, axis=1) >= twigs)[p[s]]]
+        lump = lumps(a, s, p); s1, s = s[lump[p[s]]], s[~lump[p[s]]]
+        if len(s1): out.append(stones(a, s1, solid, p) if solid < 1 else dict(a, T=a["T"][s1], M=a["M"][s1]))
+        if twigs and len(s):
+            P = a["V"][a["L"][a["T"][s]]]; n = p.max() + 1; hi, lo = np.full((n, 3), -1e9), np.full((n, 3), 1e9); np.maximum.at(hi, p[s], P.max(1)); np.minimum.at(lo, p[s], P.min(1)); stay = np.linalg.norm(hi - lo, axis=1) >= twigs; stay |= bearers(a, s[~stay[p[s]]], s1, p); s = s[stay[p[s]]]
         if len(s): out += branches(a, s, solid, p, both) if solid < 1 else [dict(a, T=a["T"][s], M=a["M"][s])]
     l = t[lf & ~big]
-    if len(l):                                                                           # a few dark boards inside a hedge keep the light out: they stay as they are, only the leaves in front of them are thinned and grow
-        ar = np.bincount(p[l], _area(a, l), p.max() + 1); nt = np.bincount(p[l], minlength=p.max() + 1); board = (ar > .12) & (nt < 60) & (ar > .02 * nt); board &= board.sum() <= 8; b = l[board[p[l]]]; l = l[~board[p[l]]]
+    if len(l):                                                                           # what is no leaf although it has the leaf material stays as it is, only the leaves are thinned and grow: dark boards inside a hedge that keep the light out, cut faces of wood
+        n = p.max() + 1; ar = np.bincount(p[l], _area(a, l), n); nt = np.bincount(p[l], minlength=n); board = (ar > .12) & (nt < 60) & (ar > .02 * nt); board &= board.sum() <= 8; w = (ar > .01) & (ar > 20 * np.median(ar[ar > 0])); board |= w & (w.sum() <= 8); cut = np.zeros(n, bool)
+        if len(s0): wood = lambda q: BVHTree.FromPolygons(a["V"].tolist(), a["L"][a["T"][q]].tolist()); cut[cut_faces(a, l, p, wood(s0))] = True
+        s = np.concatenate([s, s1]) if len(s0) else s
+        if len(s) < len(s0) and cut.any(): here = np.zeros(n, bool); here[cut_faces(a, l[cut[p[l]]], p, wood(s))] = True if len(s) else False; gone = cut & ~here; l = l[~gone[p[l]]]          # the cut face of a twig that is left out goes with it
+        board |= cut; b = l[board[p[l]]]; l = l[~board[p[l]]]
         if len(b): out.append(dict(a, T=a["T"][b], M=a["M"][b]))
         if len(l):                                                                       # with only a few leaves all of them count as boards and stay
             T, q, k = thin(a, l, p[l], keep, grow, seed, shoots, least); X = enlarge(a, T, q, k); K = a["T"][T]; _, v = np.unique(a["L"][K], return_inverse=True); v = v.reshape(-1); V = np.zeros((v.max() + 1, 3)); V[v] = X.reshape(-1, 3); r = dict(a, V=V, L=np.zeros(len(a["L"]), np.int32), T=K, M=a["M"][T]); r["L"][K.ravel()] = v

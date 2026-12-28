@@ -1,12 +1,12 @@
 """python -m unittest tools/J_construction_kit/test_construction_kit.py
 
-Works, Refuses and Lists need only Python 3. Meshes, OnePlane and Hulls need numpy and Blender's Python module (bpy) and load the FBX files of the 179 pieces; without bpy they are skipped. About one minute."""
+Works, Refuses and Lists need only Python 3. Meshes, OnePlane and Hulls need numpy and Blender's Python module (bpy) and load the FBX files of the 218 pieces; without bpy they are skipped. One to two minutes."""
 import collections, csv, glob, json, os, re, subprocess, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 import kit_build as B, kit_rules as K
 try: import bpy, numpy as np, kit_measure as M
 except ImportError: bpy = None
-KIT = B.Kit(); PIECES = KIT.data["pieces"]; NAMES = ("small_house", "slope_gateway", "workshop"); FILES = ("placements.csv", "layout.json", "plan.svg", "joints.csv", "ground.json")
+KIT = B.Kit(); PIECES = KIT.data["pieces"]; NAMES = ("small_house", "slope_gateway", "workshop", "hipped_house", "l_house", "corner_house"); FILES = ("placements.csv", "layout.json", "plan.svg", "joints.csv", "ground.json")
 
 
 def text(*p):
@@ -34,12 +34,14 @@ def roof(level=1):
 class Lists(unittest.TestCase):
     """The machine-readable lists."""
     def test_all_pieces_of_the_kit_are_there(s):
-        s.assertEqual(len(PIECES), 179); s.assertEqual({K.family(int(e["asset"][5:9])) for e in PIECES}, set(range(221, 241))); s.assertEqual({e["asset"] for e in PIECES}, {n for n, p in KIT.meshes.items() if K.in_kit(p.number)})
+        s.assertEqual(len(PIECES), 218); s.assertEqual({K.family(int(e["asset"][5:9])) for e in PIECES}, set(range(221, 241))); s.assertEqual({e["asset"] for e in PIECES}, {n for n, p in KIT.meshes.items() if K.in_kit(p.number)})
     def test_every_joint_lies_on_the_grid(s):
+        """But for inner walls: they start behind the outer wall, so exactly its thickness beside the grid, along one axis."""
+        def fine(v, j): return K.on_grid(v) or j.get("thickness") and any(K.on_grid([c - d * (i == k) for i, c in enumerate(v)]) for k in (0, 1) for d in (K.WALL["timber"], K.WALL["stone"]))
         for e in PIECES:
             for j in e["joints"]:
                 with s.subTest(e["piece"] + " " + j["name"]):
-                    s.assertTrue(K.on_grid(j["at"])); s.assertTrue(j.get("free_end") or K.on_grid(j["to"])); s.assertAlmostEqual(B.length(j["dir"]), 1, 3); s.assertIn(j["kind"], K.KINDS)
+                    s.assertTrue(fine(j["at"], j)); s.assertTrue(j.get("free_end") or fine(j["to"], j)); s.assertAlmostEqual(B.length(j["dir"]), 1, 3); s.assertIn(j["kind"], K.KINDS)
                     if "ridge" not in j["kind"] and B.length(B.sub(j["to"], j["at"])) > .01: s.assertAlmostEqual(B.dot(B.sub(j["to"], j["at"]), j["dir"]), 0, 3)          # the direction stands square on the joint
     def test_manifest_points_agree_with_the_joints(s):
         """The connection points of the manifests are the measured joints, but for the footing of the floors (README, "What the list corrects")."""
@@ -79,7 +81,7 @@ class Lists(unittest.TestCase):
 
 
 class Works(unittest.TestCase):
-    def test_the_three_examples(s):
+    def test_the_examples(s):
         for n in NAMES:
             with s.subTest(n):
                 b = B.Building(spec(n), KIT); s.assertEqual(b.bad, []); s.assertTrue(b.joins)
@@ -137,7 +139,20 @@ class Refuses(unittest.TestCase):
         s.bad([q("0230_AngledCorner_Floor"), q("0233_StairModule_Landing", 0, 1)], "joints", "open joint"); s.assertEqual([t for c, t in make([q("2240_LookoutDeck_MastTop"), q("0233_StairModule_2m", 0, -1, .5)]).bad if c == "joints"], [])
     def test_wall_on_wall_without_a_floor(s): s.bad([q(TILE)] + box(STONE, PIER) + box(level=1), "joints", "a floor has to lie between")
     def test_joints_that_were_measured_as_bad(s): s.bad([q("0738_WorkspaceBay_Stall_2m"), q("0738_WorkspaceBay_Stall_2m", 1)], "joints", "faces in one plane")
-    def test_inner_wall(s): s.bad([q(TILE)] + box() + [row([WALL] * 2, 1, 0, 90), q(POST, 1, 0)], "one place", "from inside")
+    def test_outer_wall_as_an_inner_wall(s): s.bad([q(TILE)] + box() + [row([WALL] * 2, 1, 0, 90), q(POST, 1, 0)], "one place", "from inside")
+    def without(s, example, part, check, word, change=None):
+        """An example with one piece taken out, or changed: the assembler has to notice."""
+        D = spec(example); i = next(i for i, p in enumerate(D["pieces"]) if part in p.get("piece", "")); p = D["pieces"].pop(i)
+        if change: D["pieces"].insert(i, dict(p, **change(p)))
+        t = [x for c, x in B.Building(D, KIT).bad if c == check]; s.assertTrue(any(word in x for x in t), (example, part, check, word, t))
+    def test_holes_in_a_hipped_roof(s):
+        for part, word in (("RoofPanel_HipLeft", "hip panel"), ("RoofPanel_HipRight", "hip panel"), ("RidgeJoint_Hip", "RidgeJoint_Hip"), ("EaveExtension_HipCorner", "eave")): s.without("hipped_house", part, "open ends", word)
+        s.without("hipped_house", "RoofPanel_HipLeft", "one place", "cover the same cells", lambda p: dict(yaw=p.get("yaw", 0) + 90))
+    def test_holes_in_a_valley(s):
+        for part, word in (("ValleyGutter", "ValleyGutter"), ("RoofPanel_ValleyLeft", "valley panel"), ("RoofPanel_ValleyRight", "valley panel"), ("ValleyCorner", "eave piece")): s.without("l_house", part, "open ends", word)
+    def test_cut_corner_without_wall_or_roof(s): s.without("corner_house", "RoofCorner_Cut2m", "open ends", "roof panel"); s.without("corner_house", "0230_AngledCorner_Wall", "support", "does not lie on walls")
+    def test_inner_walls(s): s.without("hipped_house", "InnerWall_170", "open ends", "another inner wall"); s.without("hipped_house", "InnerWall_170", "open ends", "another inner wall", lambda p: dict(cell=[p["cell"][0], p["cell"][1] + .25]))
+    def test_open_end_of_a_gallery(s): s.without("l_house", "GalleryEndOpen", "open ends", "balcony")
     def test_what_is_accepted_is_written_down(s):
         b = make([q("0235_FenceSection_2m", open_ends={"start": "ends at the rock", "end": "ends at the rock"})]); s.assertEqual(b.bad, []); s.assertEqual(sum("ends at the rock" in n for n in b.notes), 2)
     def test_unknown_piece(s): s.assertRaises(KeyError, make, [q("0225_NoSuchWall")]); s.assertRaises(KeyError, make, [q("0999")])
@@ -152,7 +167,7 @@ class Meshes(unittest.TestCase):
         for e in s.E:
             with s.subTest(e["piece"]): s.assertEqual(json.loads(json.dumps(e)), KIT.of[e["piece"]], "run kit_measure.py again")
     def test_joints_of_the_examples(s):
-        """Every joint of the three examples, and every tight joint between simple pieces of Batch_018, measured again."""
+        """Every joint of the examples, and every tight joint between simple pieces of Batch_018, measured again."""
         want = {frozenset([(r["a_piece"], r["a_joint"]), (r["b_piece"], r["b_joint"])]) for n in NAMES for r in B.Building(spec(n), KIT).rows}; first = lambda e: e["batch"] == "Batch_018" and int(e["asset"][5:9]) in (221, 222, 224, 225, 229, 231, 232)
         used = lambda ea, ja, eb, jb: frozenset([(ea["piece"], ja["name"]), (eb["piece"], jb["name"])]) in want
         J = M.pairs(s.E, s.X, s.T, only=lambda ea, ja, eb, jb: used(ea, ja, eb, jb) or first(ea) and first(eb)); s.assertGreater(len(J), 200); t = M.touching(s.E, s.X, s.T, used); s.assertGreater(len(t), 20)

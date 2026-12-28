@@ -12,7 +12,7 @@ try: import bpy                                    # brings mathutils
 except ImportError: bpy = None
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path[:0] = [HERE, os.path.join(ROOT, "tools", "placement")]
 import kit_rules as K, kit_mesh as M, orra_place as O
-BATCHES = ["Batch_018", "Batch_034", "Batch_055"]; NEW = os.path.join(HERE, "new_pieces")
+BATCHES = ["Batch_018", "Batch_034", "Batch_055", "Batch_075", "Batch_080"]; NEW = os.path.join(HERE, "new_pieces")
 r3 = lambda v: [round(float(q), 3) + 0. for q in v]
 
 
@@ -41,15 +41,15 @@ def frame(kind, a, b, d, facts):
     if kind in POINTS: e, L = np.array(K.Z), 1.1
     if L < 1e-9: return None
     e = e / np.linalg.norm(e)
-    if kind in ("wall_side", "gable_ridge", "gable_mid"): w = np.array(facts.get("body", K.Y), float)
+    if kind in ("wall_side", "gable_ridge", "gable_mid", "wall_inside", "inner_end", "inner_butt"): w = np.array(facts.get("body", K.Y), float)
     elif kind == "post_side": q = np.array(facts["body"]); w = q - n * (q @ n); w /= np.linalg.norm(w)
     elif kind == "floor_edge" or kind == "ridge_end": w = np.array(K.Z)
     elif kind in POINTS: w = np.cross(K.Z, n)
     elif kind in K.WALKED or kind in ("hang", "wall_face", "bay_side", "store_side", "store_end", "balcony_end", "stair_base"): w = np.array(K.Z)
     elif kind in ("stair_side", "rail_side"): w = np.cross(e, n); w = w if w[2] > 0 else -w
     elif kind == "roof_bear": w = np.array([-e[1], e[0], 0.])
-    elif kind in ("wall_foot", "wall_head", "floor_seat", "floor_bear"): w = np.array([-e[1], e[0], 0.]); w = w if kind in ("wall_foot", "wall_head") else facts["inward"]
-    else: w = np.array([0, -.6, .8])
+    elif kind in ("wall_foot", "wall_head", "floor_seat", "floor_bear", "inner_foot", "inner_head"): w = np.array([-e[1], e[0], 0.]); w = facts["inward"] if kind in ("floor_seat", "floor_bear") else w
+    else: w = np.cross(n, e); w = w if w[2] > 0 else -w          # everything on a roof: off the roof
     return np.stack([n, e, w]), L
 def slices(kind, L):
     if kind in ("eave_side", "verge_eave_side"): return np.arange(-.5, .62, .02) + .0103
@@ -122,7 +122,7 @@ def measure(name, p, m):
             if off > .5: q["manifest_off_mm"] = round(float(off), 1)
             if abs(np.dot(e, o) / (np.linalg.norm(e) or 1)) < .98 and "verge" not in k: q["manifest_dir"] = r3(e)
         if "body" in facts: q["body"] = r3(facts["body"])
-        for k_ in ("free_end", "inner", "one_of_four"):
+        for k_ in ("free_end", "inner", "one_of_four", "thickness"):
             if facts.get(k_): q[k_] = True
         if fr is not None:
             R, L = fr; P = (T - np.array(a)) @ R.T; s = look(P, m.V, m.T, m.M, a, L)
@@ -271,7 +271,7 @@ def pairs(E, X, T, planes=True, only=None):
 
 COVERED = ("wall_side", "gable_ridge")
 EITHER = {("stair_side", "rail_side"), ("balcony_side", "balcony_end"), ("store_side", "store_end")}          # one piece for both sides, mirrored on the other
-SKIP = ("post_foot", "floor_foot", "verge_low", "roof_high")          # stands on something in one point, or is looked at in ridges()
+SKIP = ("post_foot", "floor_foot", "verge_low", "roof_high", "inner_foot", "inner_head", "hip_end", "hip_eave", "valley_end", "valley_eave")          # stands on something in one point, or is looked at in ridges()
 
 
 def touching(E, X, T, only=None):
@@ -342,7 +342,8 @@ def verdict(q, look, gable=False):
 def ridges(E, T):
     """Looks straight down on two roof panels with a ridge piece between them: share of the rays within 0.32 m of the ridge line that fall through."""
     from mathutils import Vector as Q
-    P = [e for e in E if any(j["kind"] == "roof_low" for j in e["joints"])]; R = [e for e in E if any(j["kind"] == "ridge_side" for j in e["joints"])]; out = []
+    P = [e for e in E if {"roof_low", "roof_high"} <= {j["kind"] for j in e["joints"]}]          # whole panels; the triangles of a hip or valley have no full upper edge
+    R = [e for e in E if any(j["kind"] == "ridge_side" for j in e["joints"])]; out = []
     for p in P:
         for r in R:
             L = min(p["length_m"], r["length_m"]); A = T[p["asset"]] - np.array([0, 2., 1.5]); B = A * np.array([-1., -1, 1]) + np.array([p["length_m"], 0, 0]); B = B - np.array([p["length_m"] - L, 0, 0]) if p["length_m"] > L else B; W = np.concatenate([A, B, T[r["asset"]]]); t = tree(W.reshape(-1, 3), np.arange(3 * len(W)).reshape(-1, 3)); n = bad = 0
