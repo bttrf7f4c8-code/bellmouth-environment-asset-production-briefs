@@ -34,6 +34,8 @@ L.write("out", {}, {})
 
 `python pair_meshes.py <layout folder> [--all]` takes the pairs that `layout_check.py` reported and tests the visible meshes themselves: "INSIDE" with the depth, or "apart" when only the coarse collision bodies touch. **Do not allow all pieces at once** (`L.allow(*L.items)`): then the check can no longer find anything. That happened in Batch_079 and Batch_080; Batch_082 names each kind of pair that may overlap, with the reason.
 
+`python ground_check.py <layout folders> [--above .35] [--below 1.6] [--list 20]` compares plants, trees and stones with the ground grid of the layout (`ground.json`) and lists those that hang free or are buried. The overlap checks do not notice such pieces. Pieces that stand on another piece are left out; climbers, boughs and reeds in water are listed although they are right, so look at each line.
+
 
 ## Placing a layout in Unreal
 

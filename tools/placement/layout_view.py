@@ -13,7 +13,7 @@ import bpy
 from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path[:0] = [HERE, os.path.join(ROOT, "shared")]; sys.dont_write_bytecode = True
 import orra_core as core, orra_place as O
-KIND = dict(paving=((.20, .18, .15), (.30, .27, .22), 1.4), earth=((.055, .045, .030), (.115, .090, .060), 1.1), grass=((.040, .052, .020), (.095, .100, .045), 1.5), floor=((.17, .11, .065), (.23, .155, .095), .8), bed=((.030, .035, .028), (.06, .065, .05), .7), mud=((.028, .024, .017), (.060, .050, .036), .8), forest=((.026, .022, .013), (.072, .058, .034), 1.3), turf=((.034, .046, .016), (.098, .098, .040), .16), meadow=((.040, .072, .018), (.125, .155, .042), .35), field=((.004, .017, .005), (.012, .038, .012), .55))
+KIND = dict(paving=((.20, .18, .15), (.30, .27, .22), 1.4), earth=((.055, .045, .030), (.115, .090, .060), 1.1), grass=((.040, .052, .020), (.095, .100, .045), 1.5), floor=((.17, .11, .065), (.23, .155, .095), .8), bed=((.030, .035, .028), (.06, .065, .05), .7), mud=((.028, .024, .017), (.060, .050, .036), .8), forest=((.026, .022, .013), (.072, .058, .034), 1.3), turf=((.034, .046, .016), (.098, .098, .040), .16), meadow=((.040, .072, .018), (.125, .155, .042), .35), field=((.024, .040, .011), (.066, .084, .026), .55))
 
 REAL = dict(paving=("M_BM_FlagstonePathLarge", 4.), grass=("M_BM_GrassSoil", 2.), earth=("M_BM_EarthPacked", 2.), mud=("M_BM_SiltDark", 1.), M_BM_SiltDark=("M_BM_SiltDark", 1.))          # surfaces of the batches for the stand-in ground: name, metres per tile
 
@@ -38,7 +38,11 @@ def water(swell=0., colour=None):
 
 def ground(kind):
     """Material of a kind of ground and the metres of one tile."""
-    n, tile = REAL.get(kind, (kind, 2.)); return (textured(n) if n.startswith("M_BM_") else None) or mat("View_" + kind, *KIND.get(kind, KIND["earth"])), tile
+    n, tile = REAL.get(kind, (kind, 2.)); m = textured(n) if n.startswith("M_BM_") else None
+    if m is None:
+        m = mat("View_" + kind, *KIND.get(kind, KIND["earth"]))
+        if kind in ("meadow", "field", "turf", "forest"): next(x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED").inputs["Specular IOR Level"].default_value = 0.          # blades shade each other: a meadow has no gloss, not even against a low sun
+    return m, tile
 
 
 def flat(points, z, m, tile=2.):
@@ -182,7 +186,7 @@ def main():
         cam.location = q["eye"]; cam.data.lens = q.get("lens", 28); cam.rotation_euler = (Vector(q["look"]) - Vector(q["eye"])).to_track_quat("-Z", "Y").to_euler(); f.hide_render = "figure" not in q; s.view_settings.exposure = a.exposure + q.get("exposure", 0.)
         if "figure" in q: f.location = q["figure"]
         gone = set(q.get("hide_ids", []))
-        for g, o in G: o.hide_render = (o.type == "MESH" and int(o.name[1:]) in gone) or any(g == h or g.startswith(h + " ") for h in q.get("hide", []))
+        for g, o in G: o.hide_render = (o.type == "MESH" and int(o.name[1:].split('.')[0]) in gone) or any(g == h or g.startswith(h + " ") for h in q.get("hide", []))
         s.render.filepath = os.path.join(os.path.abspath(a.folder), "view_%s.png" % q["name"]); bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); print("picture", q["name"], flush=True)
 
 

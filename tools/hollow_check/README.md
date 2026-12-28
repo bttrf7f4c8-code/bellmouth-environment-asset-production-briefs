@@ -12,6 +12,12 @@ Reads the finished FBX files and looks at each piece from 48 directions above th
 
 Look at the picture of `--view` (back faces in red) before changing anything. Under 0.1 % is rounding at edges.
 
+## Spots where one sees the back of a face
+
+`python tools/hollow_check/back_spots.py Batch_0NN [name part ...] [--least 20] [--csv out.csv]`
+
+The share of all views hides a small fault on a large piece: the joints of the pails on a well house were 0.17 %. This check starts from the faces instead and adds up, per 25 cm cell and material, how many cm2 a player could see from behind. `--view out.png --at x y z --from distance azimuth elevation` draws one spot with the back faces in red. It is a list of places to look at, not of faults: it found the pails and the cracks of `0135_CrackedClayTile`, but most entries are harmless. Slits a few millimetres wide between two pieces of one mesh, and two walls that lie exactly in each other, show up as well.
+
 ## Open ends
 
 `python tools/hollow_check/open_ends.py Batch_0NN [name part ...] [--area 30]`

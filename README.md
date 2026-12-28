@@ -98,6 +98,7 @@ Everything else is untested in Unreal: spline deformation, bridge swap, Nanite, 
 | `Batch_078` | The gorge of the concept picture: crag walls with bends and ends, hillsides with a ledge for path and pipe, white-water river reach, fallen blocks and scree, riveted town main, landings for the long pipe bridge, 28 meshes | companion pieces of the numbers they carry (no new catalogue rows) |
 | `Batch_079` | The twelve concept pictures as complete layouts (harbour, garden, kitchen, street, river, spring, pump hall, market, engine, farm, airfield, gorge) with a twilight sky, and the pieces they still lacked: spring rock with moss curtains, torrent and pool, louvred screens, mooring lines, turf and flower verges, walled field channel, chard, pear bough, fish boxes, bell headland, shore rocks, 30 meshes | companion pieces of the numbers they carry (no new catalogue rows) |
 | `Batch_080` | What the layouts of Batch_079 still lacked beside the concept pictures: clay-tiled roofs, brick storeys and gables for the construction kit, braced garden gate, lavender in bloom, curved flag path, running taps and full weirs, surf round the shore rocks, gulls, leafy far woods, mended runway slabs, bridge lodge, still-life pieces; eleven layouts once more with them, 41 meshes | companion pieces of the numbers they carry (no new catalogue rows) |
+| `Batch_082` | Second pass on the concept pictures: woods, single trees and hills made of pictures of the library's own trees, free-standing far towns, cream awning over the whole bakery front, running water in the street channel, white outfall cascade, net gallery, torn market cloth, mackerel in lump ice, wide pump-hall basins, garden stream, caged green lamp; ten layouts corrected and checked anew, 39 meshes | companion pieces of the numbers they carry (no new catalogue rows) |
 
 ## Where to start
 
@@ -141,6 +142,7 @@ Each folder has a `README.md` with commands, example and known limits. All of th
 | S | `design/S_progression_schemas` | resources and progression as data, proposal |
 | T | `design/T_milestone_plan` | steps from the map to the later game, proposal |
 | | `tools/placement`, `*_check` | shared placement library and the single checks |
+| | `tools/leaf_lod` | lighter meshes (LOD 1 and 2) of plants made of many leaves, measured against level 0 |
 
 ## Not in the repository
 

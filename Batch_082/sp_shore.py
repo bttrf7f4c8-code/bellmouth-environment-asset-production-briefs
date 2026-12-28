@@ -1,0 +1,90 @@
+"""Quay of the concept pictures: white cascade from the open outfall pipe, net gallery in front of the houses, torn cream cloth over the market."""
+from go_base import *
+from orra_props import *
+from orra_fittings import res
+from water_base import WSURF, WFALL, pfield, n2, wres
+import orra_core as core
+from kit_tint import tint_instance
+REDTW = tint_instance("M_BM_RopeFibre", "Tanned", (.5, .235, .15))
+A = np.array; Z3 = A([0, 0, 1.]); CREAMC = "M_BM_SailCanvas"; sk = lambda seed: (lambda *k: key_seed(seed, *k))
+
+# ---------------------------------------------------------------- outfall
+R0, WZ = .42, -.86                                                     # inner radius of the mouth; water surface at mean tide, measured from the mouth
+def cascade(seed):
+    """Full pipe: the jet comes out round and heavy, tears into strands and throws up a white mound with a ring of foam."""
+    b = PBuf(); g = np.random.default_rng(seed); n, m = 72, 40; a = np.linspace(0, 2 * math.pi, n + 1); t = np.linspace(0, 1, m)[:, None]; H = -WZ + .10
+    for k, (s, e, f0) in enumerate(((1., 1., .34), (.80, 1.5, .62))):
+        w = .060 * t ** .8 * n2(np.cos(a)[None] * 1.5 + 3 * k, np.sin(a)[None] * 1.5 + t * .9, 1., seed + k, 3) + .055 * t ** .6 * n2(np.cos(a)[None] * 5.5, np.sin(a)[None] * 5.5 + t * .5, 1., seed + 5 + k, 2); w[:, -1] = w[:, 0]; rr = R0 * s * (1 - .10 * np.sqrt(t) + .34 * t ** 2.2) + e * w; st = n2(np.cos(a)[None] * 7, np.sin(a)[None] * 7 + t * 1.1, 1., seed + 9 + k, 3); st[:, -1] = st[:, 0]
+        C = np.stack([0 * rr + .2, np.clip(f0 + .50 * t ** .7 + .62 * st, 0, 1), 0 * rr + 1., 0 * rr + .5], -1); L = 2 * math.pi * R0; pfield(b, rr * np.cos(a)[None], rr * np.sin(a)[None], np.broadcast_to(-H * t, rr.shape), C, [WFALL], UV=np.stack([np.broadcast_to(H * t, rr.shape), np.broadcast_to(np.linspace(0, round(L / core.TILE_M[WFALL]) * core.TILE_M[WFALL], n + 1)[None], rr.shape)], -1))
+    for i in range(26):                                                 # torn strands that leave the jet
+        q = 2 * math.pi * i / 26 + g.uniform(-.1, .1); t0 = g.uniform(.10, .60); t1 = min(1., t0 + g.uniform(.25, .5)); T = np.linspace(t0, t1, 11)[:, None]; w = g.uniform(.020, .060); u = np.linspace(-1, 1, 5)[None]; f = (T - t0) / (t1 - t0); r = R0 * (1 - .10 * np.sqrt(T) + .34 * T ** 2.2) + .040 + .13 * f ** 1.4 * g.uniform(.5, 1.3); h = w * np.sin(np.pi * np.clip(.06 + .9 * f, 0, 1)) ** .7 * u; X = r * math.cos(q) - h * math.sin(q); Y = r * math.sin(q) + h * math.cos(q); C = np.stack([0 * X + .1, np.clip(.62 + .3 * f + 0 * X, 0, 1), 0 * X + 1., 0 * X + .5], -1); pfield(b, X, Y, np.broadcast_to(-H * T, X.shape), C, [WFALL], UV=np.stack([np.broadcast_to(H * T, X.shape), X * 0 + h + q], -1))
+    n, m = 96, 46; a = np.linspace(0, 2 * math.pi, n + 1); r = np.r_[.02, np.geomspace(.10, 2.6, m - 1)][:, None]; X, Y = r * np.cos(a)[None], r * np.sin(a)[None]; wob = lambda f, sd: (lambda q: np.c_[q[:, :-1], q[:, :1]])(n2(X, Y, f, seed + sd, 3)); w1, w2 = wob(3.2, 21), wob(8.5, 22); e = r / 2.6
+    Z = .012 + .20 * np.exp(-((r - .50) / .17) ** 2) * (1 + 1.1 * w1 + .5 * w2) + .035 * np.exp(-((r - 1.05) / .22) ** 2) * (1 + w1) + .020 * w1 * np.exp(-r * .9) - .07 * sstep(.88, 1., e); f = np.clip(1.25 * np.exp(-((r / .95) ** 2)) + 1.1 * np.exp(-r / 1.0) * np.clip(.42 + 1.5 * w1 + .6 * w2, 0, 1.4), 0, 1) * sstep(1., .72, e); C = np.stack([0 * Z + .8, f, 0 * Z + .4, 0 * Z + .5], -1); pfield(b, X, Y, Z + WZ, C, [WSURF], UV=np.stack([X, Y], -1))
+    for i in range(150):                                                # thrown drops
+        q, r_ = g.uniform(0, 6.283), abs(g.normal(.46, .20)) + .08; h = abs(g.normal(.10, .12)) * math.exp(-max(0, r_ - .5) * 2) + .03; p = A([r_ * math.cos(q), r_ * math.sin(q), WZ + h + .06 * (r_ < .7)]); k = g.uniform(.004, .011); d = A([math.cos(q) * .5, math.sin(q) * .5, 1.]); d /= np.linalg.norm(d); tube(b, [p - d * k * 1.8, p - d * k * .5, p + d * k * .6, p + d * k * 1.5], [k * .12, k * .9, k, k * .15], WFALL, 5, key_seed(seed, i), caps=True)
+    return wres(b, "centre of the pipe mouth; the water falls along -Z", WZ, [("mouth", (0, 0, 0), (0, 0, 1))], "Strong cascade from ORRA-1260_PumpHall_OutfallPipe_Open: torn jet, strands, white mound and a ring of foam 5 m across on the water 0.86 m below the mouth (z = -1.60 in the layouts of the harbour). Takes the place of the plain jet ORRA-1260_PumpHall_OutfallWater. For other water levels move only the lower part in Unreal or bury the foam ring. Set the ring 5 mm above the harbour water. Add spray with Niagara at the foot.", bed_z=WZ - .3, stage=[("ORRA-1260_PumpHall_OutfallPipe_Open", (0, 1.28, .74)), ("ORRA-1260_PumpHall_SeaBase_Bay4m", (-3, 7.83, .74))], view=dict(az=-62, eye=.9, lens=38, ring=False, refs=False), close=dict(at=(0, -.3, WZ + .35), dist=2.4, pitch=14, az=-62))
+
+# ---------------------------------------------------------------- net gallery
+PD, PH = 2.30, 3.25                                                     # distance of the posts from the wall, height of the front beam
+def _wrap(b, c, axis, r, seed, n=5, d=.0085):
+    B = basis(unit(A(axis, float))); a = np.linspace(0, n * 2 * math.pi, n * 14 + 1); tube(b, A(c, float) + (r + d * .75) * (np.cos(a)[:, None] * B[:, 0] + np.sin(a)[:, None] * B[:, 1]) + ((a / (2 * math.pi) - n / 2) * d * 2.02)[:, None] * B[:, 2], d, ROPE, 6, seed)
+def _post(b, x, seed, r=.082):
+    s = sk(seed); g = np.random.default_rng(seed); lx, ly = g.normal(0, .035), g.normal(0, .03); bar(b, (x, -PD, .10), (x + lx, -PD + ly, PH + .34), r, s("p"), TIMBER, 14, .018, .16, 26); block(b, (.46, .46, .26), (x, -PD, -.02), np.eye(3), LIME, s("st"), r=.02, chips=.014, amp=.005, moss=.3, wet=.2); lathe(b, [(r * 1.10, .0), (r * 1.24, .004), (r * 1.24, .05), (r * 1.10, .055)], (x, -PD, .115), Z3, 16, IRON, s("i"), grime=.8); return lx, ly
+def _bay_frame(b, x0, L, seed, last=False):
+    s = sk(seed); g = np.random.default_rng(seed); lx, ly = _post(b, x0, s("post")); x = x0 + lx * .9
+    bar(b, (x0 + .11, -.055, PH + .52), (x0 - .04, -PD - .62, PH - .10), .052, s("raf"), TIMBER, 11, .02, .12, 22)                                                   # rafter from the wall pole over the front beam
+    _wrap(b, (x, -PD + .02, PH + .075), (0, 1, .27), .098, s("w2"), 5); k = .62; bar(b, (x + .01, -PD, PH - k), (x + .03, -PD + k * .95, PH + .06 + .235 * k * .95), .034, s("br"), TIMBER, 9, .008, .1, 9)
+    if last: return
+    x1 = x0 + L; bar(b, (x0 - .16, -PD - .118, PH + .002), (x1 - .165, -PD - .118, PH - .004), .050, s("beam"), TIMBER, 11, .020, .10, 26); _wrap(b, (x, -PD - .055, PH), (0, 0, 1), .118, s("w1"), 5); bar(b, (x0 - .14, -.060, PH + .455), (x1 - .145, -.060, PH + .455), .044, s("wall"), TIMBER, 10, .010, .08, 20); bar(b, (x0 - .12, -PD + .120, 1.02), (x1 - .125, -PD + .118, 1.00), .040, s("rail"), TIMBER, 10, .014, .1, 22); _wrap(b, (x0, -PD + .050, 1.02), (0, 0, 1), .108, s("w3"), 4)
+    for q in (.7, 2.2): X_ = x0 + q * L / 3; tube(b, [(X_, .03, PH + .40), (X_, -.055, PH + .397), (X_, -.108, PH + .42), (X_, -.112, PH + .47)], .0095, IRON, 7, s("hk", q), grime=.8); lathe(b, [(0, 0), (.030, 0), (.030, .006), (0, .008)], (X_, -.001, PH + .40), (0, -1, 0), 12, IRON, 4, grime=.8)
+    for q in (.30, .62): bar(b, (x0 + q * L + .03, -.11, PH + .535), (x0 + q * L - .03, -PD - .50, PH - .035), .030, s("purl", q), TIMBER, 9, .022, .12, 20)                       # thin poles that carry the cloth
+GV = dict(az=-58, eye=1.6, fill=.92, ring=False)
+def gallery_bay(seed):
+    b = PBuf(); _bay_frame(b, 0, 3., seed); weather(b, .35, .35, .5, seed % 99); return res(b, [box_hull(-.09, .09, -PD - .09, -PD + .09, .10, PH), box_hull(-.23, .23, -PD - .23, -PD + .23, -.15, .11), box_hull(-.15, 3., -PD - .17, -PD - .07, PH - .06, PH + .06), box_hull(-.12, 2.9, -PD + .08, -PD + .16, .96, 1.06)], pivot="wall face at the start of the bay, z = 0 on the quay; the gallery stands towards -Y", module=(3, 0, 0), connections=[("start", (0, 0, 0), (-1, 0, 0)), ("end", (3, 0, 0), (1, 0, 0)), ("net_beam", (1.5, -PD - .118, PH), (0, 0, -1)), ("cloth", (0, 0, 0), (0, 0, 1))], view=GV, close=dict(at=(.1, -PD, PH - .1), dist=2.0, az=-50, pitch=-4),
+        notes="Net gallery in front of a house wall, bay of 3 m: round post on a stone, beam for the nets 3.25 m up, hand rail, rafter and two thin poles for the cloth, all tied with rope. The wall pole hangs on iron hooks. Clear depth 2.2 m, clear height below the brace 2.6 m. Close the row with ORRA-0091_NetGallery_EndPost at x = 3 m times the number of bays.")
+def gallery_end(seed):
+    b = PBuf(); _bay_frame(b, 0, 3., seed, True); weather(b, .35, .35, .5, seed % 99); return res(b, [box_hull(-.09, .09, -PD - .09, -PD + .09, .10, PH), box_hull(-.23, .23, -PD - .23, -PD + .23, -.15, .11)], pivot="wall face at the end of the last bay, z = 0 on the quay", connections=[("start", (0, 0, 0), (-1, 0, 0))], view=GV, close=dict(at=(0, -PD, PH - .3), dist=1.8, az=-50, pitch=-4), notes="Last post of the net gallery with its rafter and brace.")
+def gallery_cloth(seed):
+    """Lies on the rafters and poles of a bay, tied at the front; the free edge hangs in uneven bows."""
+    b = PBuf(); s = sk(seed); g = np.random.default_rng(seed); nu, nv = 91, 45; u = np.linspace(-.12, 2.90, nu); v = np.linspace(0, 1, nv); y0, y1 = -.16, -PD - .66; zl = lambda y: PH + .52 + .062 - (.62) * (-y - .055) / (PD + .565); sup = A([-.02, .90, 1.86, 2.96]); ph = g.uniform(0, 6.28, 5); G = np.zeros((nu, nv, 3))
+    for i, x in enumerate(u):
+        d = np.min(np.abs(sup - x)); j = np.searchsorted(sup, x).clip(1, 3); w = sup[j] - sup[j - 1]; bow = math.sin(math.pi * np.clip((x - sup[j - 1]) / w, 0, 1)) ** .9; y = y0 + (y1 - y0) * v; hang = sstep(.86, 1., v); front = .10 + .09 * bow + .02 * math.sin(x * 5 + ph[0])
+        z = zl(y) - bow * (.075 + .035 * np.sin(v * 3 + ph[1])) * np.minimum(1, v * 6) - front * hang ** 1.4 + .010 * np.sin(v * 13 + x * 3 + ph[2]) * bow; G[i] = np.stack([x + .012 * np.sin(v * 7 + ph[3]) * bow, y + .03 * hang * (1 - bow), z], 1)
+    sheet(b, G[:, ::-1], CREAMC, s("c"), .0032, grime=.42); tube(b, G[:, -1] + (0, 0, .001), .0050, CREAMC, 6, 3, grime=.7)
+    for x in sup[:3]: i = int(np.argmin(np.abs(u - x - .03))); p = G[i, 38]; tube(b, core_path([p + (0, 0, .012), p + (.02, -.03, -.05), p + (.0, -.02, -.13), p + (-.03, .01, -.10), p + (-.01, .0, .010)]), .0045, ROPE, 6, s("t", x))
+    return res(b, [[tuple(p) for x in (-.12, 2.90) for p in ((x, y0, zl(y0) + .03), (x, y0, zl(y0) - .08), (x, y1, zl(y1) + .03), (x, y1, zl(y1) - .22))]], pivot="same origin as the bay of the net gallery", module=(3, 0, 0), connections=[("bay", (0, 0, 0), (0, 0, -1))], view=dict(az=-58, eye=1.6, ground_z=0., fill=1.05, ring=False), close=dict(at=(1.4, -PD - .4, PH), dist=1.9, az=-60, pitch=10), notes="Cream cloth over one bay of the net gallery. It lies on the rafter and the poles, sags between them and hangs over the front in uneven bows. Leave it out where the gallery should stay open.")
+def core_path(P, n=18): P = A(P, float); t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; q = np.linspace(0, t[-1], n); return np.stack([np.interp(q, t, P[:, k]) for k in range(3)], 1)
+def _net(b, W, H, nu, nv, seed, pins, dips, mat, r=.0021, back=.05, floats=0):
+    """Net with real meshes, tied to a beam above at pins (0..1); between them it hangs in bows, the lower edge swings free."""
+    g = np.random.default_rng(seed); ph = g.uniform(0, 6.28, 6)
+    def fn(u, v):
+        k = max(j for j in range(len(pins) - 1) if u >= pins[j] - 1e-9); f = (u - pins[k]) / (pins[k + 1] - pins[k]); s_ = 4 * f * (1 - f); draw = .10 * v * math.sin(u * 9 + ph[0]) + .16 * v * (.5 - u); x = W * (u + draw * .5); y = (.055 * math.sin(u * 23 + ph[1]) + .035 * math.sin(u * 41 + ph[2])) * (.25 + .75 * v) - back * v
+        return A([x, y, -(.03 + .26 * dips[k] * s_ * (1 - .75 * v) + v * H * (1 + .10 * math.sin(u * 7 + ph[3]) + .05 * math.sin(u * 17 + ph[4])))])
+    lines = [[(i, j0 + k * s) for k, i in enumerate(range(nu + 1)) if 0 <= j0 + k * s <= nv] for s in (1, -1) for j0 in range(-nu if s > 0 else 0, nv + 1 if s > 0 else nv + nu + 1) if j0 % 2 == 0]
+    for n, L in enumerate(lines):
+        if len(L) < 2: continue
+        t = np.linspace(0, len(L) - 1, (len(L) - 1) * 2 + 1); L = A(L, float); q = np.stack([np.interp(t, np.arange(len(L)), L[:, k]) for k in (0, 1)], 1); tube(b, A([fn(x / nu, y / nv) for x, y in q]), np.where(np.abs(t - np.round(t)) < 1e-6, r * 1.9, r), mat, 3, key_seed(seed, n))
+    for e in (lambda t: (t, 0.), lambda t: (t, 1.)): tube(b, A([fn(*e(t)) for t in np.linspace(0, 1, 110)]), r * 2.6, mat, 6, key_seed(seed, "h", str(e(0))))
+    for i, p in enumerate(pins): q = fn(p, 0.); a = np.linspace(0, 2 * math.pi, 26); tube(b, np.stack([q[0] + .006 * np.sin(a * 2), .058 * np.cos(a), .058 * np.sin(a) + (.058 - .030) - .002], 1) + (0, 0, .0), .0052, ROPE, 7, key_seed(seed, "tie", i), closed=True)
+    for i in range(floats):
+        u = (i + .5) / floats + g.uniform(-.03, .03); q = fn(u, 1.); R = g.uniform(.038, .050); lathe(b, [(0, -R * .8)] + [(R * math.sin(t), -R * .8 * math.cos(t)) for t in np.linspace(.35, math.pi - .35, 9)] + [(0, R * .8)], q - (0, 0, R + .004), unit(A([1., g.normal(0, .3), g.normal(0, .3)])), 16, "M_BM_CorkFloat" if "M_BM_CorkFloat" in core.TILE_M else TIMBER, key_seed(seed, "f", i), closed=False, grime=.6)
+def _netres(b, W, H, what): return res(b, [box_hull(0, W, -.16, .06, -H * 1.1, -.02)], pivot="start of the net, on the axis of the beam it hangs from; it hangs along +X", connections=[("beam", (0, 0, 0), (0, 0, 1))], view=dict(az=-68, ground_z=-H - 1.25, fill=1.05, eye=1.5, ring=False), close=dict(at=(W * .4, 0, -H * .45), dist=1.5, az=-64, pitch=2), notes=what)
+def net_cream(seed): b = PBuf(); _net(b, 2.55, 1.75, 46, 30, seed, (0., .30, .56, .82, 1.), (.95, .60, .80, .55), ROPE, floats=7); return _netres(b, 2.55, 1.75, "Pale trawl net tied to a beam to dry, 2.55 m wide and about 1.75 m long, with real meshes of 8 cm and seven cork floats. Hang it on the front beam of the net gallery: x = 0.25, y = -2.418, z = 3.25 of a bay.")
+def net_red(seed): b = PBuf(); _net(b, 1.35, 1.20, 30, 26, seed, (0., .45, 1.), (.8, .5), REDTW, .0019, .03); return _netres(b, 1.35, 1.20, "Short net tanned red-brown, 1.35 m wide and 1.2 m long, meshes of 6 cm. For the gallery, a railing or a wall hook.")
+
+# ---------------------------------------------------------------- torn cloth of the market
+def torn_cloth(seed):
+    """Old cloth tied at three corners; the wind lifts the fourth, its edge is torn and frayed."""
+    b = PBuf(); s = sk(seed); g = np.random.default_rng(seed); W, D = 3.4, 2.5; nu, nv = 105, 79; u, v = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv), indexing="ij"); ph = g.uniform(0, 6.28, 8)
+    tear = lambda t, k: .035 * np.abs(noise3(np.c_[t * 9, 0 * t + k, 0 * t], 91)) + .022 * np.abs(noise3(np.c_[t * 31, 0 * t + k, 0 * t], 92))                      # torn edge at u = 1 and v = 1
+    e1 = 1 - tear(v[0], 1.3) - .13 * np.exp(-((v[0] - .62) / .035) ** 2); e2 = 1 - tear(u[:, 0], 5.1) - .09 * np.exp(-((u[:, 0] - .41) / .022) ** 2) - .06 * np.exp(-((u[:, 0] - .83) / .03) ** 2); a = u - (1 - np.interp(v, v[0], e1)) * u ** 4; c = v - (1 - np.interp(u, u[:, 0], e2)) * v ** 4          # the tears stay at the edge, or the cloth would fold over itself
+    X_, Y_ = a * W, c * D; sag = .30 * np.sin(np.pi * np.clip(a, 0, 1)) ** .9 * np.sin(np.pi * np.clip(c * .92, 0, 1)) ** .8; free = sstep(.45, 1.35, a + c - .25); wind = free ** 1.5 * (.34 + .16 * np.sin(5.2 * a + 2.3 * c + ph[0]) + .09 * np.sin(11 * a - 6 * c + ph[1])); pull = lambda p, q, k: k * np.exp(-((a - p) ** 2 + (c - q) ** 2) / .02)
+    Z_ = 2.62 + .18 * c + .10 * a - sag + wind + .016 * np.sin(17 * c + 4 * a + ph[2]) * (1 - free) * np.sin(np.pi * a) + .012 * np.sin(23 * a + 9 * c + ph[3]) + pull(0, 0, .08) + pull(1, 0, .10) + pull(0, 1, .08); X_ = X_ - .22 * free * c - .03 * np.sin(6 * c + ph[4]) * a; Y_ = Y_ - .16 * free * a + .02 * np.sin(7 * a + ph[5]); G = np.stack([X_, Y_, Z_], -1)
+    sheet(b, G, CREAMC, s("c"), .0030, grime=.5); tube(b, G[0] , .0055, CREAMC, 6, 4, grime=.7); tube(b, G[:, 0], .0055, CREAMC, 6, 5, grime=.7)
+    for i in range(46):                                                   # threads at the torn edges
+        if g.random() < .5: j = int(g.integers(4, nv - 2)); p = G[-1, j]; d = unit(G[-1, j] - G[-4, j])
+        else: j = int(g.integers(4, nu - 2)); p = G[j, -1]; d = unit(G[j, -1] - G[j, -4])
+        l = g.uniform(.02, .075); q = p - d * .004; tube(b, [q, q + d * l * .5 + g.normal(0, .004, 3), q + d * l * .85 + (0, 0, -l * .35) + g.normal(0, .006, 3)], [.0014, .0011, .0006], CREAMC, 3, s("th", i))
+    for k, (i, j, w) in enumerate(((0, 0, (-.42, -.30, .16)), (nu - 1, 0, (.40, -.30, .18)), (0, nv - 1, (-.40, .28, .14)))):
+        p = G[i, j]; o = p + unit(A([1. if i == 0 else -1., 1. if j == 0 else -1., 0])) * .055; o[2] = G[min(max(i, 2), nu - 3), min(max(j, 2), nv - 3)][2]; ring_ = np.linspace(0, 2 * math.pi, 15); lathe(b, [(.010, -.0035), (.018, -.003), (.018, .003), (.010, .0035)], o, Z3, 16, BRASS, 7, grime=.5); e = p + w; tube(b, core_path([o + (0, 0, .010), p + (0, 0, .014), p + A(w) * .5 + (0, 0, .01), e], 12), .0062, ROPE, 7, s("r", k)); tube(b, core_path([o - (0, 0, .010), p - (0, 0, .012), p + A(w) * .30 - (0, 0, .004)], 8), .0060, ROPE, 7, s("r2", k)); _wrap(b, p + A(w) * .27, w, .0095, s("k", k), 4, .0052)
+    return res(b, (), pivot="on the ground below the first tied corner; the cloth hangs 2.3 to 3.2 m up", connections=[("tie_1", tuple(G[0, 0] + (-.42, -.30, .16)), (0, 0, 1)), ("tie_2", tuple(G[-1, 0] + (.40, -.30, .18)), (0, 0, 1)), ("tie_3", tuple(G[0, -1] + (-.40, .28, .14)), (0, 0, 1))], view=dict(az=-62, eye=1.6, fill=1.0, ring=False), close=dict(at=(W * .75, D * .75, 2.85), dist=1.8, az=-40, pitch=-6), notes="Old cream sailcloth stretched over a market lane, 3.4 x 2.5 m, tied at three corners with rope; the wind lifts the fourth. Torn and frayed along two edges. The ropes end in the air: set posts, wall rings or beams at the three tie points. No collision.")

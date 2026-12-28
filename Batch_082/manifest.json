@@ -1,0 +1,3820 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_082",
+ "title": "Second pass on the concept pictures: far woods made of tree pictures, wide awning, running water, cascade, net gallery",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BasaltSett",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BasaltSett_BC.png",
+    "N": "textures/T_BM_BasaltSett_N.png",
+    "ORM": "textures/T_BM_BasaltSett_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BladderWeed",
+   "kind": "surface",
+   "tile_size_m": 0.2,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BladderWeed_BC.png",
+    "N": "textures/T_BM_BladderWeed_N.png",
+    "ORM": "textures/T_BM_BladderWeed_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrassAged",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BrassAged_BC.png",
+    "N": "textures/T_BM_BrassAged_N.png",
+    "ORM": "textures/T_BM_BrassAged_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClearIce",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_EarthPacked",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_EarthPacked_BC.png",
+    "N": "textures/T_BM_EarthPacked_N.png",
+    "ORM": "textures/T_BM_EarthPacked_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FarPaint",
+   "kind": "surface",
+   "tile_size_m": null,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_FarPaint_BC.png",
+    "N": "textures/T_BM_FarPaint_N.png",
+    "ORM": "textures/T_BM_FarPaint_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "atlas": "holds pictures or a colour chart, no repeating tile"
+  },
+  {
+   "name": "M_BM_FarSlope",
+   "kind": "surface",
+   "tile_size_m": 32.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_FarSlope_BC.png",
+    "N": "textures/T_BM_FarSlope_N.png",
+    "ORM": "textures/T_BM_FarSlope_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FarTown",
+   "kind": "surface",
+   "tile_size_m": 24.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FarTown_BC.png",
+    "N": "textures/T_BM_FarTown_N.png",
+    "ORM": "textures/T_BM_FarTown_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCream",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCream_BC.png",
+    "N": "textures/T_BM_GlazedCream_N.png",
+    "ORM": "textures/T_BM_GlazedCream_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IceSlush",
+   "kind": "surface",
+   "tile_size_m": 0.3,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IceSlush_BC.png",
+    "N": "textures/T_BM_IceSlush_N.png",
+    "ORM": "textures/T_BM_IceSlush_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen_MainPipe",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_IronPaintGreen",
+    "multiply_linear_rgb": [
+     0.96,
+     1.27,
+     1.48
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LampGlow",
+   "kind": "emissive",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LimePlaster",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimePlaster_BC.png",
+    "N": "textures/T_BM_LimePlaster_N.png",
+    "ORM": "textures/T_BM_LimePlaster_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Moss",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Moss_BC.png",
+    "N": "textures/T_BM_Moss_N.png",
+    "ORM": "textures/T_BM_Moss_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_BlueGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/paint mask, NOT metallic: set Metallic 0 (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PaintedTimber",
+    "multiply_linear_rgb": [
+     0.07,
+     0.145,
+     0.15
+    ],
+    "only_painted_area": true
+   }
+  },
+  {
+   "name": "M_BM_PaintedTimber_SignalRed",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/paint mask, NOT metallic: set Metallic 0 (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PaintedTimber",
+    "multiply_linear_rgb": [
+     0.36,
+     0.055,
+     0.04
+    ],
+    "only_painted_area": true
+   }
+  },
+  {
+   "name": "M_BM_RiverPebbles",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_RiverPebbles_BC.png",
+    "N": "textures/T_BM_RiverPebbles_N.png",
+    "ORM": "textures/T_BM_RiverPebbles_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RiverStone",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RiverStone_BC.png",
+    "N": "textures/T_BM_RiverStone_N.png",
+    "ORM": "textures/T_BM_RiverStone_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre_Tanned",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_RopeFibre",
+    "multiply_linear_rgb": [
+     0.5,
+     0.235,
+     0.15
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_SailCanvas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailCanvas_StripeBlue",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_SailCanvas",
+    "multiply_linear_rgb": [
+     0.2,
+     0.33,
+     0.56
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_SkinMackerelSilver",
+   "kind": "surface",
+   "tile_size_m": null,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SkinMackerelSilver_BC.png",
+    "N": "textures/T_BM_SkinMackerelSilver_N.png",
+    "ORM": "textures/T_BM_SkinMackerelSilver_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "atlas": "holds pictures or a colour chart, no repeating tile"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered_MarketBrown",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_TimberWeathered",
+    "multiply_linear_rgb": [
+     0.7,
+     0.54,
+     0.41
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_TreeCards",
+   "kind": "masked",
+   "tile_size_m": null,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TreeCards_BC.png",
+    "N": "textures/T_BM_TreeCards_N.png",
+    "ORM": "textures/T_BM_TreeCards_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "atlas": "holds pictures or a colour chart, no repeating tile"
+  },
+  {
+   "name": "M_BM_WaterSurface",
+   "kind": "water",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {},
+   "notes": "Water shader, see README. N = DirectX ripple normal (1 m tile), FOAM = linear foam height, 2 m tile, sample at UV0 x 0.5, threshold at 1 - G, EDGE = harbour edge mask for ORRA-0146 (8 m, UV0 / 8). No base colour map.",
+   "shader_maps": {
+    "N": "textures/T_BM_WaterRipple_N.png",
+    "FOAM": "textures/T_BM_WaterFoam_M.png",
+    "EDGE": "textures/T_BM_HarborEdgeMask_M.png"
+   }
+  },
+  {
+   "name": "M_BM_WaterfallSheet",
+   "kind": "water",
+   "tile_size_m": 2.0,
+   "texture_px": 1024,
+   "textures": {},
+   "notes": "Falling water: streak height, U runs down the fall (2 m tile), threshold at 1 - G. Pan along +U. Ripple normal at UV0 x 2.",
+   "shader_maps": {
+    "N": "textures/T_BM_WaterRipple_N.png",
+    "FOAM": "textures/T_BM_WaterfallStreaks_M.png"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-0162",
+   "family_id": "F162",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0162_TreePicture_BroadOak",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0162_TreePicture_BroadOak.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0162_TreePicture_BroadOak.png"
+   },
+   "dimensions_m": [
+    12.8112,
+    12.3604,
+    11.594
+   ],
+   "bounds_min_m": [
+    -6.1796,
+    -6.2892,
+    -0.2612
+   ],
+   "bounds_max_m": [
+    6.6316,
+    6.0712,
+    11.3328
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the trunk at ground level, same place and size as the tree it shows",
+   "material_slots": [
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8,
+   "vertices": 16,
+   "geometry_sha256": "4e4767706ae4342a60cf4cd5ec4ff6cf4228005e64c8ef5754edd8de7ee4add8",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1526373433,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two crossed cards with pictures of ORRA-0162_MatureBroadOak from two sides, 11.1 m high, 8 triangles. For distances beyond about 80 m, as the last level of detail of that tree. From straight above it is only a cross.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0168",
+   "family_id": "F168",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0168_TreePicture_LowSpreading",
+   "asset_name": "Low spreading deciduous tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0168_TreePicture_LowSpreading.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0168_TreePicture_LowSpreading.png"
+   },
+   "dimensions_m": [
+    9.5146,
+    8.517,
+    4.6867
+   ],
+   "bounds_min_m": [
+    -4.4823,
+    -4.2455,
+    -0.194
+   ],
+   "bounds_max_m": [
+    5.0323,
+    4.2715,
+    4.4926
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the trunk at ground level, same place and size as the tree it shows",
+   "material_slots": [
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8,
+   "vertices": 16,
+   "geometry_sha256": "43df633457b46fc9a617a4638fb038bfe99fcf77e37cd924efc61f5052d3342c",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 322670026,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two crossed cards with pictures of ORRA-0168_LowSpreadingTree from two sides, 4.4 m high, 8 triangles. For distances beyond about 80 m, as the last level of detail of that tree. From straight above it is only a cross.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0173",
+   "family_id": "F173",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0173_TreePicture_PaleShadeTree",
+   "asset_name": "Shade-side pale-bark tree",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0173_TreePicture_PaleShadeTree.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0173_TreePicture_PaleShadeTree.png"
+   },
+   "dimensions_m": [
+    4.4492,
+    4.3309,
+    8.5139
+   ],
+   "bounds_min_m": [
+    -2.3506,
+    -2.1745,
+    -0.164
+   ],
+   "bounds_max_m": [
+    2.0986,
+    2.1565,
+    8.3499
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the trunk at ground level, same place and size as the tree it shows",
+   "material_slots": [
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8,
+   "vertices": 16,
+   "geometry_sha256": "6f5a204251832b39afa406504f4388748453d13debbb61a98785cd9960976d64",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 566429341,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two crossed cards with pictures of ORRA-0173_PaleShadeTree from two sides, 8.2 m high, 8 triangles. For distances beyond about 80 m, as the last level of detail of that tree. From straight above it is only a cross.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0662",
+   "family_id": "F162",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0662_TreePicture_SlimYoungOak",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0662_TreePicture_SlimYoungOak.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0662_TreePicture_SlimYoungOak.png"
+   },
+   "dimensions_m": [
+    3.6863,
+    3.5639,
+    6.7315
+   ],
+   "bounds_min_m": [
+    -1.7461,
+    -1.8429,
+    -0.13
+   ],
+   "bounds_max_m": [
+    1.9401,
+    1.7209,
+    6.6015
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the trunk at ground level, same place and size as the tree it shows",
+   "material_slots": [
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8,
+   "vertices": 16,
+   "geometry_sha256": "65731cfcee4cdadc2e8d2618d4cced991fe0d05e0cbd8bcc5cecc9b6074841fd",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 776368828,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two crossed cards with pictures of ORRA-0662_SlimYoungOak from two sides, 6.5 m high, 8 triangles. For distances beyond about 80 m, as the last level of detail of that tree. From straight above it is only a cross.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1164",
+   "family_id": "F164",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1164_TreePicture_RockPine",
+   "asset_name": "Twisted salt-tolerant pine",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1164_TreePicture_RockPine.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1164_TreePicture_RockPine.png"
+   },
+   "dimensions_m": [
+    11.0609,
+    7.854,
+    10.779
+   ],
+   "bounds_min_m": [
+    -4.2474,
+    -4.086,
+    -0.2255
+   ],
+   "bounds_max_m": [
+    6.8134,
+    3.768,
+    10.5534
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the trunk at ground level, same place and size as the tree it shows",
+   "material_slots": [
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8,
+   "vertices": 16,
+   "geometry_sha256": "a54e1e246f885914faabc6ca6f8fe6b7ba694cfe780d79fed376cf02d607f10b",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1776887332,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two crossed cards with pictures of ORRA-1164_RockPine_EightPads from two sides, 10.4 m high, 8 triangles. For distances beyond about 80 m, as the last level of detail of that tree. From straight above it is only a cross.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0164",
+   "family_id": "F164",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0164_TreePicture_SaltPine",
+   "asset_name": "Twisted salt-tolerant pine",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0164_TreePicture_SaltPine.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0164_TreePicture_SaltPine.png"
+   },
+   "dimensions_m": [
+    5.3978,
+    4.6859,
+    6.0918
+   ],
+   "bounds_min_m": [
+    -1.7129,
+    -2.6109,
+    -0.117
+   ],
+   "bounds_max_m": [
+    3.6849,
+    2.0749,
+    5.9748
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the trunk at ground level, same place and size as the tree it shows",
+   "material_slots": [
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8,
+   "vertices": 16,
+   "geometry_sha256": "4088181597bd38f7cd890f0df187250091ff8a7332367c953f9462254e6d41c3",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1125220207,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two crossed cards with pictures of ORRA-0164_TwistedSaltPine from two sides, 5.9 m high, 8 triangles. For distances beyond about 80 m, as the last level of detail of that tree. From straight above it is only a cross.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0165",
+   "family_id": "F165",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0165_TreePicture_Cypress",
+   "asset_name": "Tall narrow spruce analogue",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0165_TreePicture_Cypress.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0165_TreePicture_Cypress.png"
+   },
+   "dimensions_m": [
+    1.9849,
+    1.9523,
+    10.2395
+   ],
+   "bounds_min_m": [
+    -0.9905,
+    -0.9281,
+    -0.197
+   ],
+   "bounds_max_m": [
+    0.9945,
+    1.0241,
+    10.0425
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the trunk at ground level, same place and size as the tree it shows",
+   "material_slots": [
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8,
+   "vertices": 16,
+   "geometry_sha256": "e311a882b11df2988a58dd8589ec2d3b512aa6295562fd7bf4f8e1baa907e0e0",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 294485675,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two crossed cards with pictures of ORRA-0165_Cypress_SlimColumn from two sides, 9.9 m high, 8 triangles. For distances beyond about 80 m, as the last level of detail of that tree. From straight above it is only a cross.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0171",
+   "family_id": "F171",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0171_TreePicture_WetlandShrub",
+   "asset_name": "Multi-stem wetland shrub",
+   "category": "Trees and woody vegetation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0171_TreePicture_WetlandShrub.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0171_TreePicture_WetlandShrub.png"
+   },
+   "dimensions_m": [
+    2.1848,
+    2.4174,
+    2.1868
+   ],
+   "bounds_min_m": [
+    -1.2174,
+    -1.1147,
+    -0.0493
+   ],
+   "bounds_max_m": [
+    0.9674,
+    1.3027,
+    2.1375
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the trunk at ground level, same place and size as the tree it shows",
+   "material_slots": [
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8,
+   "vertices": 16,
+   "geometry_sha256": "96da742676579a096e7fb7570dbab18ea8c83ed89fcf6887b2cd4a369039d9c5",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1228049318,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two crossed cards with pictures of ORRA-0171_WetlandShrub from two sides, 2.1 m high, 8 triangles. For distances beyond about 80 m, as the last level of detail of that tree. From straight above it is only a cross.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1162",
+   "family_id": "F162",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1162_FarWood_Patch44m",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1162_FarWood_Patch44m.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1162_FarWood_Patch44m.png"
+   },
+   "dimensions_m": [
+    46.1857,
+    33.9674,
+    14.0567
+   ],
+   "bounds_min_m": [
+    -22.5677,
+    -17.4008,
+    -0.3404
+   ],
+   "bounds_max_m": [
+    23.6181,
+    16.5666,
+    13.7163
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the wood at ground level",
+   "material_slots": [
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 344,
+   "vertices": 688,
+   "geometry_sha256": "e51655833543fc8e2c012f733c70a0419ebe835f301284d22d5caf245c717da2",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1946976758,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Mixed wood of 21 trees and 22 bushes, 44 x 30 m, for level ground 80 m away or more. The trees stand on z = 0. Turn it by any angle for the next one.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1162",
+   "family_id": "F162",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1162_FarWood_Edge60m",
+   "asset_name": "Mature broad-canopy oak",
+   "category": "Trees and woody vegetation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1162_FarWood_Edge60m.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1162_FarWood_Edge60m.png"
+   },
+   "dimensions_m": [
+    66.8339,
+    20.3817,
+    12.4946
+   ],
+   "bounds_min_m": [
+    -32.0529,
+    -6.9628,
+    -0.3961
+   ],
+   "bounds_max_m": [
+    34.781,
+    13.4188,
+    12.0985
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the strip at ground level, open side towards -Y",
+   "material_slots": [
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 248,
+   "vertices": 496,
+   "geometry_sha256": "bf633fc154bbe20bfc29a5dfc9c5115a28a9ba49b5f4a48414bc23a73e6c6a86",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1170252658,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Edge of a wood, 60 m long and 15 m deep: 18 trees with 13 bushes in front. Put several in a row to close the view behind fields.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1140",
+   "family_id": "F140",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1140_FarHill_WoodedTrees300m",
+   "asset_name": "Far-distance coastal ridge silhouette",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1140_FarHill_WoodedTrees300m.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1140_FarHill_WoodedTrees300m.png"
+   },
+   "dimensions_m": [
+    300.0,
+    130.0,
+    75.8003
+   ],
+   "bounds_min_m": [
+    -150.0,
+    0.0,
+    -3.0
+   ],
+   "bounds_max_m": [
+    150.0,
+    130.0,
+    72.8003
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the hill, middle of the front edge at ground level; the hill rises towards +Y",
+   "material_slots": [
+    "M_BM_FarSlope",
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5290,
+   "vertices": 7812,
+   "geometry_sha256": "ba3e506928634713ec82939b8a9573b4156c43283e5521622687ecd3faa5e85c",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 259907470,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The hill of ORRA-1140_FarHill_Wooded300m (same ground, same pivot, same size) with 425 trees made of crossed cards in place of the round crowns. For 150 m and more.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1140",
+   "family_id": "F140",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1140_FarHill_WoodedRidge420m",
+   "asset_name": "Far-distance coastal ridge silhouette",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1140_FarHill_WoodedRidge420m.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1140_FarHill_WoodedRidge420m.png"
+   },
+   "dimensions_m": [
+    420.0,
+    170.0,
+    95.8503
+   ],
+   "bounds_min_m": [
+    -210.0,
+    0.0,
+    -3.0
+   ],
+   "bounds_max_m": [
+    210.0,
+    170.0,
+    92.8503
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the ridge, middle of the front edge at ground level; rises towards +Y",
+   "material_slots": [
+    "M_BM_FarSlope",
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11026,
+   "vertices": 15552,
+   "geometry_sha256": "fa09e1023423c7908d76cfa020cb3100daaf9928e7b6b64c9eb2b4f2d9c4584a",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1207611187,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Long wooded ridge, 420 x 170 m, about 85 m high, with spurs and open meadows between 828 trees. For 200 m and more: behind the gorge, the farm and the airfield.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1140",
+   "family_id": "F140",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1140_FarHill_ValleySide160m",
+   "asset_name": "Far-distance coastal ridge silhouette",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1140_FarHill_ValleySide160m.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1140_FarHill_ValleySide160m.png"
+   },
+   "dimensions_m": [
+    171.1871,
+    100.4776,
+    62.4453
+   ],
+   "bounds_min_m": [
+    -85.973,
+    -3.7516,
+    -2.0
+   ],
+   "bounds_max_m": [
+    85.2141,
+    96.726,
+    60.4453
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the slope, middle of the front edge at the level of the valley floor; rises towards +Y",
+   "material_slots": [
+    "M_BM_FarSlope",
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7746,
+   "vertices": 6828,
+   "geometry_sha256": "f01b6e821633e0de416c188e30902c45b557dcd5712a029d4a34d5f32eee710c",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 54254795,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wooded side of a valley, 160 m long, rises about 46 m over a depth of 90 m, with steps of bare rock between 237 trees. Rows of it, turned and overlapped, close the view along a gorge. For 100 m and more.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1010",
+   "family_id": "F010",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1010_FarTown_LooseHillside176m",
+   "asset_name": "Terraced hillside cottage shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1010_FarTown_LooseHillside176m.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1010_FarTown_LooseHillside176m.png"
+   },
+   "dimensions_m": [
+    176.0,
+    138.7449,
+    59.9784
+   ],
+   "bounds_min_m": [
+    -88.0,
+    -9.0,
+    -6.0
+   ],
+   "bounds_max_m": [
+    88.0,
+    129.7449,
+    53.9784
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "lane",
+      "pos_m": [
+       0,
+       3.5999999999999996,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the front, on the lowest lane (z = 0); the hill rises towards +Y",
+   "material_slots": [
+    "M_BM_FarSlope",
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow",
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 20436,
+   "vertices": 33832,
+   "geometry_sha256": "a375ea58a8344b483d728b9c2ef517d3a2b9b7ae35b2b0a41afbd12c78c37f86",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1003959430,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Loose hillside town, 176 x 124 m, 43 m high: single houses and short rows along four winding lanes, terrace walls, stairs, vegetable beds and 230 trees made of crossed cards, wood and meadow above. The ends run out into the slope, so it can stand between wooded hills (ORRA-1140). For a closed town front use the ORRA-1010 hillside blocks. Backdrop only, not enterable: keep it at least 80 m from the player. ",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1010",
+   "family_id": "F010",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1010_FarTown_LowShore200m",
+   "asset_name": "Terraced hillside cottage shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1010_FarTown_LowShore200m.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1010_FarTown_LowShore200m.png"
+   },
+   "dimensions_m": [
+    200.4836,
+    77.3728,
+    35.3289
+   ],
+   "bounds_min_m": [
+    -100.0,
+    1.8,
+    -6.9402
+   ],
+   "bounds_max_m": [
+    100.4836,
+    79.1728,
+    28.3887
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "quay",
+      "pos_m": [
+       0,
+       1.7999999999999998,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the front lane at quay level (z = 0); the quay wall goes down 4.4 m; the ground rises towards +Y",
+   "material_slots": [
+    "M_BM_FarSlope",
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow",
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18470,
+   "vertices": 30674,
+   "geometry_sha256": "27b136a5c7e64fb7a37ad3bf14198f4b1c42a5c9d08292bf997d446c9e5f7a71",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 237300444,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low town along the water, 200 x 74 m, 17 m high, three lanes behind a quay wall with 137 trees between the houses. For the coast behind the farm and the airfield; wooded hills (ORRA-1140) close it at the back and at both ends. Backdrop only, not enterable: keep it at least 80 m from the player. ",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 1.800 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1010",
+   "family_id": "F010",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1010_FarTown_FlatQuarter190m",
+   "asset_name": "Terraced hillside cottage shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1010_FarTown_FlatQuarter190m.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1010_FarTown_FlatQuarter190m.png"
+   },
+   "dimensions_m": [
+    190.0,
+    104.1904,
+    24.1874
+   ],
+   "bounds_min_m": [
+    -95.0,
+    -9.0,
+    -6.0
+   ],
+   "bounds_max_m": [
+    95.0,
+    95.1904,
+    18.1874
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "lane",
+      "pos_m": [
+       0,
+       3.5999999999999996,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the front, on the first lane (z = 0)",
+   "material_slots": [
+    "M_BM_FarSlope",
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow",
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 23763,
+   "vertices": 38177,
+   "geometry_sha256": "42b15b939e6d6d2db86971ab8523257fb3f4f5164b8a5db376850e01d8a26b30",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 527584449,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Flat quarter of the town, 190 x 92 m, five lanes on almost level ground with 103 trees between the houses; roofs stay below 16 m. For views from above, with the sea behind it: airfield, bell tower, hilltops. Backdrop only, not enterable: keep it at least 80 m from the player. ",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1063",
+   "family_id": "F063",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1063_BakeryFront_AwningFullWidth",
+   "asset_name": "Baker's serving window",
+   "category": "Commerce and facade detail",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1063_BakeryFront_AwningFullWidth.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1063_BakeryFront_AwningFullWidth.png"
+   },
+   "dimensions_m": [
+    6.8153,
+    1.615,
+    1.01
+   ],
+   "bounds_min_m": [
+    -3.388,
+    -1.575,
+    -0.95
+   ],
+   "bounds_max_m": [
+    3.4273,
+    0.04,
+    0.06
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "crank",
+      "pos_m": [
+       3.405,
+       -0.15,
+       -0.018
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the 7 m shop front on the wall face, z = 0 at the roller axis (2.42 m above the floor)",
+   "material_slots": [
+    "M_BM_PaintedTimber_BlueGreen",
+    "M_BM_CastIron",
+    "M_BM_SailCanvas",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 23840,
+   "vertices": 13668,
+   "geometry_sha256": "7022d6eef73bb8ae5dd6c44c61337be5f18d68b0f9322324ee47ce879ac7fd6e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 859014890,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cream awning over the whole front of ORRA-1063_BakeryFront_Front, 6.72 m wide, reach 1.50 m, on four drop arms: the outer two sit on the brick piers, the inner two on the posts beside the counter. Takes the place of ORRA-1063_BakeryFront_Awning. Place it at x = 3.50, z = 2.42 of the front. Lower edge of the cloth 1.83 m above the floor, 1.98 m above the street; the door opens below it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0110",
+   "family_id": "F110",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0110_DrainageChannel_RunningWater2m",
+   "asset_name": "Roadside drainage channel",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0110_DrainageChannel_RunningWater2m.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0110_DrainageChannel_RunningWater2m.png"
+   },
+   "dimensions_m": [
+    2.0,
+    0.2702,
+    0.0073
+   ],
+   "bounds_min_m": [
+    0.0,
+    0.0349,
+    -0.0334
+   ],
+   "bounds_max_m": [
+    2.0,
+    0.3051,
+    -0.0261
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as ORRA-0110_DrainageChannel (start of the run on the road edge)",
+   "material_slots": [
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 8880,
+   "vertices": 4619,
+   "geometry_sha256": "2a2001e2779702825e3dbf03df5a2b99d5d78926f46065a6a66c38f6fe1e9b91",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1850840834,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Water running in the stone channel ORRA-0110: ripples and foam lines, 30 mm below the road. Repeats every 2 m; move the normal map along +X in the material (0.6 m a second).",
+   "water_level_m": -0.03,
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.035 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0110",
+   "family_id": "F110",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0110_DrainageChannel_RunningWater_IntoGrate",
+   "asset_name": "Roadside drainage channel",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0110_DrainageChannel_RunningWater_IntoGrate.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0110_DrainageChannel_RunningWater_IntoGrate.png"
+   },
+   "dimensions_m": [
+    0.6037,
+    0.2702,
+    0.1169
+   ],
+   "bounds_min_m": [
+    0.0,
+    0.0349,
+    -0.1441
+   ],
+   "bounds_max_m": [
+    0.6037,
+    0.3051,
+    -0.0272
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0.5,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as the last channel piece before a grate; the grate ORRA-0111 starts at x = 0.50",
+   "material_slots": [
+    "M_BM_WaterSurface",
+    "M_BM_WaterfallSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 5100,
+   "vertices": 2754,
+   "geometry_sha256": "0244697775cb42f5f0f9fd824e7a95077ed111f30a14d56fdf99c98fb28f0b3d",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 656622069,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "End of the running water: over half a metre of channel the surface drops and falls as a torn sheet through the first bars of the grate ORRA-0111_DrainGrate, which stands at x = 0.50.",
+   "water_level_m": -0.03,
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.035 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0101",
+   "family_id": "F101",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0101_PaleSettRoad_4m_A",
+   "asset_name": "Uneven cobblestone road tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0101_PaleSettRoad_4m_A.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0101_PaleSettRoad_4m_A.png"
+   },
+   "dimensions_m": [
+    4.1441,
+    4.0,
+    0.0628
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -2.0,
+    -0.0557
+   ],
+   "bounds_max_m": [
+    2.1441,
+    2.0,
+    0.0071
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     4,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "left",
+      "pos_m": [
+       0,
+       2,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "right",
+      "pos_m": [
+       0,
+       -2,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the plate at road level, rows along X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 39048,
+   "vertices": 21813,
+   "geometry_sha256": "df8ef3807a83ab9443942f003deeb06b200e5452bfe90b94f7752613e3e08ce2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 81694509,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Street plate 4 x 4 m of 171 pale worn setts, 0.24 to 0.44 m long, joints 10 mm. Every other row is moved by 0.15 m along X, so neighbouring plates interlock: place them exactly 4.00 m apart and never turn one by 90 degrees next to another. The last stones stand 0.15 m past the end; close the end of a street with a kerb or a building. The top lies within 8 mm of z = 0. Versions A and B have different stones and the same rows.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0101",
+   "family_id": "F101",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0101_PaleSettRoad_4m_B",
+   "asset_name": "Uneven cobblestone road tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0101_PaleSettRoad_4m_B.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0101_PaleSettRoad_4m_B.png"
+   },
+   "dimensions_m": [
+    4.145,
+    4.0,
+    0.0653
+   ],
+   "bounds_min_m": [
+    -2.0,
+    -2.0,
+    -0.0568
+   ],
+   "bounds_max_m": [
+    2.145,
+    2.0,
+    0.0085
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4,
+     4,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       -2,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "left",
+      "pos_m": [
+       0,
+       2,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "right",
+      "pos_m": [
+       0,
+       -2,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the plate at road level, rows along X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 40344,
+   "vertices": 22539,
+   "geometry_sha256": "33c3994a617a41864e4e809155eb3dee01aeafb958b2e31805013783baa82710",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 500686487,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Street plate 4 x 4 m of 177 pale worn setts, 0.24 to 0.44 m long, joints 10 mm. Every other row is moved by 0.15 m along X, so neighbouring plates interlock: place them exactly 4.00 m apart and never turn one by 90 degrees next to another. The last stones stand 0.15 m past the end; close the end of a street with a kerb or a building. The top lies within 8 mm of z = 0. Versions A and B have different stones and the same rows.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0641",
+   "family_id": "F141",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0641_GardenStream_StoneKerb_Straight2m",
+   "asset_name": "Shallow stream bed mesh",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0641_GardenStream_StoneKerb_Straight2m.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0641_GardenStream_StoneKerb_Straight2m.png"
+   },
+   "dimensions_m": [
+    2.0012,
+    1.5419,
+    0.7183
+   ],
+   "bounds_min_m": [
+    -0.0006,
+    1.0081,
+    -0.4049
+   ],
+   "bounds_max_m": [
+    2.0005,
+    2.55,
+    0.3133
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2.0,
+       0.0,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle line of the path beside it: start edge of the flag path, z = 0 at its walking surface; water flows from the end to the start (-X)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_RiverPebbles",
+    "M_BM_EarthPacked",
+    "M_BM_RiverStone",
+    "M_BM_BasaltSett",
+    "M_BM_Moss",
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 38890,
+   "vertices": 20245,
+   "geometry_sha256": "fb783d88da76f5c5a63e163edcd641ec89e3fc512bd4ea475e2380b3c45f3e3d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1571435605,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two metres of garden stream for the left side of a straight 2 m flag path. Kerb of rough stones 0.27 m wide and 0.12 m above the path, shallow quick water with stones, bank of mossy boulders. Straight and curved pieces join in any order; the bed and the water are equal at every end. The water comes towards you when you walk out along the path.",
+   "water_level_m": -0.115,
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 1.008 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0641",
+   "family_id": "F141",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0641_GardenStream_StoneKerb_CurveR4_22",
+   "asset_name": "Shallow stream bed mesh",
+   "category": "Water, shore and wet ground",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0641_GardenStream_StoneKerb_CurveR4_22.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0641_GardenStream_StoneKerb_CurveR4_22.png"
+   },
+   "dimensions_m": [
+    1.1469,
+    1.6493,
+    0.6811
+   ],
+   "bounds_min_m": [
+    -0.0096,
+    1.0111,
+    -0.4053
+   ],
+   "bounds_max_m": [
+    1.1373,
+    2.6604,
+    0.2758
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       1.5307,
+       0.3045,
+       0.0
+      ],
+      "dir": [
+       0.92388,
+       0.38268,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle line of the path beside it: start edge of the flag path, z = 0 at its walking surface; water flows from the end to the start (-X)",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_RiverPebbles",
+    "M_BM_EarthPacked",
+    "M_BM_RiverStone",
+    "M_BM_BasaltSett",
+    "M_BM_Moss",
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 27823,
+   "vertices": 14527,
+   "geometry_sha256": "707858cff8bad22e029f93ce6e9ff0f11526c59c60954e013de2ef1c9fd36ec3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 521314637,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Inside of the path bend ORRA-0102_FlagPath_CurveR4_22: put it at the same place with the same yaw. Kerb of rough stones 0.27 m wide and 0.12 m above the path, shallow quick water with stones, bank of mossy boulders. Straight and curved pieces join in any order; the bed and the water are equal at every end. The water comes towards you when you walk out along the path.",
+   "water_level_m": -0.115,
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 1.011 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1260",
+   "family_id": "F260",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1260_PumpHall_OutfallCascade",
+   "asset_name": "Water treatment shed exterior",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1260_PumpHall_OutfallCascade.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1260_PumpHall_OutfallCascade.png"
+   },
+   "dimensions_m": [
+    5.2,
+    5.2,
+    0.96
+   ],
+   "bounds_min_m": [
+    -2.6,
+    -2.6,
+    -0.96
+   ],
+   "bounds_max_m": [
+    2.6,
+    2.6,
+    -0.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "mouth",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the pipe mouth; the water falls along -Z",
+   "material_slots": [
+    "M_BM_WaterfallSheet",
+    "M_BM_WaterSurface"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 27952,
+   "vertices": 16532,
+   "geometry_sha256": "7142e5795f35d6ec809643dd1f5239f8c1aed594967bc7cba14eafbfa79712a6",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Not Nanite (translucent / Single Layer Water). Leave as is or let Unreal build LOD1 at 50 %; cull with the bed.",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1216187523,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Strong cascade from ORRA-1260_PumpHall_OutfallPipe_Open: torn jet, strands, white mound and a ring of foam 5 m across on the water 0.86 m below the mouth (z = -1.60 in the layouts of the harbour). Takes the place of the plain jet ORRA-1260_PumpHall_OutfallWater. For other water levels move only the lower part in Unreal or bury the foam ring. Set the ring 5 mm above the harbour water. Add spray with Niagara at the foot.",
+   "water_level_m": -0.86,
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0091",
+   "family_id": "F091",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0091_NetGallery_Bay3m",
+   "asset_name": "Covered net-drying rack",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0091_NetGallery_Bay3m.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0091_NetGallery_Bay3m.png"
+   },
+   "dimensions_m": [
+    3.1114,
+    2.9593,
+    3.9741
+   ],
+   "bounds_min_m": [
+    -0.2326,
+    -2.929,
+    -0.1537
+   ],
+   "bounds_max_m": [
+    2.8788,
+    0.0303,
+    3.8204
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     3,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       3,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "net_beam",
+      "pos_m": [
+       1.5,
+       -2.4179999999999997,
+       3.25
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "cloth",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face at the start of the bay, z = 0 on the quay; the gallery stands towards -Y",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7770,
+   "vertices": 4147,
+   "geometry_sha256": "6fdca9bbe03f3364659cc3aa42aa78399bafffdc18cf51b632894830d9a525fb",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2126141816,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Net gallery in front of a house wall, bay of 3 m: round post on a stone, beam for the nets 3.25 m up, hand rail, rafter and two thin poles for the cloth, all tied with rope. The wall pole hangs on iron hooks. Clear depth 2.2 m, clear height below the brace 2.6 m. Close the row with ORRA-0091_NetGallery_EndPost at x = 3 m times the number of bays.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.42x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0091",
+   "family_id": "F091",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0091_NetGallery_EndPost",
+   "asset_name": "Covered net-drying rack",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0091_NetGallery_EndPost.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0091_NetGallery_EndPost.png"
+   },
+   "dimensions_m": [
+    0.4669,
+    2.8867,
+    3.9732
+   ],
+   "bounds_min_m": [
+    -0.2345,
+    -2.9302,
+    -0.1526
+   ],
+   "bounds_max_m": [
+    0.2324,
+    -0.0435,
+    3.8206
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face at the end of the last bay, z = 0 on the quay",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3734,
+   "vertices": 1957,
+   "geometry_sha256": "e95d93d9365f34feb9a78a8bdc64a6685e25129c39cd6b5f26c69b469ab263de",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1633991184,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Last post of the net gallery with its rafter and brace.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.043 m outside the bounds",
+     "texel_density: M_BM_RopeFibre: 2.42x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0091",
+   "family_id": "F091",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0091_NetGallery_Cloth3m",
+   "asset_name": "Covered net-drying rack",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0091_NetGallery_Cloth3m.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0091_NetGallery_Cloth3m.png"
+   },
+   "dimensions_m": [
+    3.023,
+    2.8056,
+    0.8711
+   ],
+   "bounds_min_m": [
+    -0.1204,
+    -2.965,
+    2.9488
+   ],
+   "bounds_max_m": [
+    2.9026,
+    -0.1594,
+    3.8199
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     3,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "same origin as the bay of the net gallery",
+   "material_slots": [
+    "M_BM_SailCanvas",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18116,
+   "vertices": 9116,
+   "geometry_sha256": "cbc65c04e513a70c0b7e90b1309eb42f101d339c75dbfd2baa89db11e5587bd0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 111269401,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cream cloth over one bay of the net gallery. It lies on the rafter and the poles, sags between them and hangs over the front in uneven bows. Leave it out where the gallery should stay open.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 2.949 m outside the bounds",
+     "texel_density: M_BM_RopeFibre: 3.4x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0091",
+   "family_id": "F091",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0091_NetGallery_HangingNetPale",
+   "asset_name": "Covered net-drying rack",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0091_NetGallery_HangingNetPale.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0091_NetGallery_HangingNetPale.png"
+   },
+   "dimensions_m": [
+    2.5723,
+    0.2335,
+    2.251
+   ],
+   "bounds_min_m": [
+    -0.0112,
+    -0.1577,
+    -2.1623
+   ],
+   "bounds_max_m": [
+    2.5611,
+    0.0758,
+    0.0887
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "beam",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the net, on the axis of the beam it hangs from; it hangs along +X",
+   "material_slots": [
+    "M_BM_RopeFibre",
+    "M_BM_TimberWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 34816,
+   "vertices": 18338,
+   "geometry_sha256": "b4d57bff4cf44763f25bc3d8d1e633e9bf91fbf71a8447df1949fb4a6485dfbb",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1096092538,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pale trawl net tied to a beam to dry, 2.55 m wide and about 1.75 m long, with real meshes of 8 cm and seven cork floats. Hang it on the front beam of the net gallery: x = 0.25, y = -2.418, z = 3.25 of a bay.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.65x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0091",
+   "family_id": "F091",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0091_NetGallery_HangingNetRed",
+   "asset_name": "Covered net-drying rack",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0091_NetGallery_HangingNetRed.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0091_NetGallery_HangingNetRed.png"
+   },
+   "dimensions_m": [
+    1.3723,
+    0.1887,
+    1.4774
+   ],
+   "bounds_min_m": [
+    -0.0112,
+    -0.1244,
+    -1.3887
+   ],
+   "bounds_max_m": [
+    1.3611,
+    0.0643,
+    0.0887
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "beam",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the net, on the axis of the beam it hangs from; it hangs along +X",
+   "material_slots": [
+    "M_BM_RopeFibre_Tanned",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 19872,
+   "vertices": 10612,
+   "geometry_sha256": "9091ea3e77d65873b44f13edb70b8a19e97c95c70bd7ab51988d8dea76bab8b3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 925430704,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Short net tanned red-brown, 1.35 m wide and 1.2 m long, meshes of 6 cm. For the gallery, a railing or a wall hook.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.14x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0379",
+   "family_id": "F379",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0379_MarketCloth_TornCream",
+   "asset_name": "Closed stall canvas cover",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0379_MarketCloth_TornCream.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0379_MarketCloth_TornCream.png"
+   },
+   "dimensions_m": [
+    4.2636,
+    3.1115,
+    0.762
+   ],
+   "bounds_min_m": [
+    -0.4594,
+    -0.3517,
+    2.4506
+   ],
+   "bounds_max_m": [
+    3.8042,
+    2.7598,
+    3.2126
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "tie_1",
+      "pos_m": [
+       -0.42,
+       -0.31711513341059105,
+       2.8694121639676062
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "tie_2",
+      "pos_m": [
+       3.8003929237838916,
+       -0.346678185066872,
+       3.032728509109646
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "tie_3",
+      "pos_m": [
+       -0.4558088863562517,
+       2.754826845035157,
+       3.0558281991508194
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "on the ground below the first tied corner; the cloth hangs 2.3 to 3.2 m up",
+   "material_slots": [
+    "M_BM_SailCanvas",
+    "M_BM_BrassAged",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 40040,
+   "vertices": 20740,
+   "geometry_sha256": "9b162866936186954ed32fdf4702bcd44111978e604acedeb76a3e80bf7bd8cd",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 832612681,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Old cream sailcloth stretched over a market lane, 3.4 x 2.5 m, tied at three corners with rope; the wind lifts the fourth. Torn and frayed along two edges. The ropes end in the air: set posts, wall rings or beams at the three tie points. No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 2.451 m outside the bounds",
+     "texel_density: M_BM_RopeFibre: 2.88x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1260",
+   "family_id": "F260",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1260_PumpHall_WideBasin_CurtainBay",
+   "asset_name": "Water treatment shed exterior",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1260_PumpHall_WideBasin_CurtainBay.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1260_PumpHall_WideBasin_CurtainBay.png"
+   },
+   "dimensions_m": [
+    4.0168,
+    2.8836,
+    2.7741
+   ],
+   "bounds_min_m": [
+    -0.0158,
+    -1.05,
+    -1.5011
+   ],
+   "bounds_max_m": [
+    4.001,
+    1.8336,
+    1.273
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "pump",
+      "pos_m": [
+       2.1,
+       1.24,
+       0.35
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "basin edge at the start of the bay (y = 0, basin towards -Y), z = 0 at the height of the grating walk",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_IronPaintGreen",
+    "M_BM_WaterSurface",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_WaterfallSheet"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 34656,
+   "vertices": 19224,
+   "geometry_sha256": "cd918dc05543a4c3754ad1ba2efdfcd57c77d1d4dbc74769d9c4b1a8905e8b12",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 590465514,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Side of the wide basin, 4 m: stone pier with gate post and black hand wheel, crest over which the water falls in one straight curtain, supply channel, platform at 0.35 m with a pipe railing. The pier closes the joint with the bay before. Set it at y = +4.25 in the pump hall (ORRA-1260), on the other side at y = -4.25 turned by 180 degrees; the basin is then 3.1 m wide instead of 2.2 m. The water is modelled (slots `M_BM_WaterfallSheet` and `M_BM_WaterSurface`); add spray with Niagara along the foot. ",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1260",
+   "family_id": "F260",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1260_PumpHall_WideBasin_MainBay",
+   "asset_name": "Water treatment shed exterior",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1260_PumpHall_WideBasin_MainBay.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1260_PumpHall_WideBasin_MainBay.png"
+   },
+   "dimensions_m": [
+    4.0168,
+    3.925,
+    3.6116
+   ],
+   "bounds_min_m": [
+    -0.0152,
+    -2.08,
+    -1.5016
+   ],
+   "bounds_max_m": [
+    4.0016,
+    1.845,
+    2.11
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "main",
+      "pos_m": [
+       2.21,
+       1.83,
+       1.42
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "basin edge at the start of the bay (y = 0, basin towards -Y), z = 0 at the height of the grating walk",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_IronPaintGreen",
+    "M_BM_WaterSurface",
+    "M_BM_CastIron",
+    "M_BM_BrassAged",
+    "M_BM_WaterfallSheet",
+    "M_BM_IronPaintGreen_MainPipe",
+    "M_BM_LimePlaster",
+    "M_BM_PaintedTimber_SignalRed"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 41558,
+   "vertices": 23052,
+   "geometry_sha256": "449586f651bcc10739ce18ad3be6c14c32c42d6316c5546238452b442ee967c7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1070584268,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bay of the wide basin with the big water main: a blue-green pipe of 1 m comes out of the wall, bends down over the crest and runs into the basin below the water; stone saddle, flanges with bolts, dial, red bleed wheel, two short curtains beside it. Set it at y = +4.25 in the pump hall (ORRA-1260), on the other side at y = -4.25 turned by 180 degrees; the basin is then 3.1 m wide instead of 2.2 m. The water is modelled (slots `M_BM_WaterfallSheet` and `M_BM_WaterSurface`); add spray with Niagara along the foot. ",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1260",
+   "family_id": "F260",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1260_PumpHall_WalkBay_OpenStart",
+   "asset_name": "Water treatment shed exterior",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1260_PumpHall_WalkBay_OpenStart.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1260_PumpHall_WalkBay_OpenStart.png"
+   },
+   "dimensions_m": [
+    4.0058,
+    3.1789,
+    2.6641
+   ],
+   "bounds_min_m": [
+    -0.0032,
+    -1.155,
+    -1.4611
+   ],
+   "bounds_max_m": [
+    4.0026,
+    2.024,
+    1.203
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "pedestal",
+      "pos_m": [
+       3.3499999999999996,
+       1.56,
+       0.34
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line of the walk at the start of the bay, z = 0 on the grating",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_CastIron",
+    "M_BM_IronPaintGreen"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18892,
+   "vertices": 12538,
+   "geometry_sha256": "c3351b4baed03a6d8270452928714c7f8edf8c507f149efa6fca56dd11f46327",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 104107009,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "First bay of the middle walk of the pump hall with an open start: same grating and kerbs as ORRA-1260_PumpHall_WalkBay, but the left side stays open for work at the basin: no railing there, only the kerb and a stone pedestal in the water for tools or clothes. The railing begins with the next bay. Continue with ORRA-1260_PumpHall_WalkBay.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1260",
+   "family_id": "F260",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1260_PumpHall_WideBasin_EndWall",
+   "asset_name": "Water treatment shed exterior",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1260_PumpHall_WideBasin_EndWall.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1260_PumpHall_WideBasin_EndWall.png"
+   },
+   "dimensions_m": [
+    2.914,
+    0.3401,
+    1.8438
+   ],
+   "bounds_min_m": [
+    -1.4571,
+    -0.0348,
+    -1.5
+   ],
+   "bounds_max_m": [
+    1.4569,
+    0.3053,
+    0.3438
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "walk",
+      "pos_m": [
+       -1.455,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "ledge",
+      "pos_m": [
+       1.455,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the wall face, z = 0 at the height of the grating walk; the basin lies towards -Y",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4648,
+   "vertices": 2380,
+   "geometry_sha256": "be6b05c27976e4cf3420fc9a923e5da9f0333077b0ab08ca6742a9746f3d4098",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1790786811,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "End wall of the wide basin between the walk and the ledge, 2.91 m. It stands in front of the end wall of ORRA-1260_PumpHall_FloorBay: middle at y = 2.61 (and -2.61), face 0.30 m inside the basin.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1260",
+   "family_id": "F260",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1260_PumpHall_BellLamp_GreenCage",
+   "asset_name": "Water treatment shed exterior",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1260_PumpHall_BellLamp_GreenCage.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1260_PumpHall_BellLamp_GreenCage.png"
+   },
+   "dimensions_m": [
+    0.6074,
+    0.6074,
+    1.829
+   ],
+   "bounds_min_m": [
+    -0.3037,
+    -0.3037,
+    -1.829
+   ],
+   "bounds_max_m": [
+    0.3037,
+    0.3037,
+    0.0
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "ceiling",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "light",
+      "pos_m": [
+       0,
+       0,
+       -1.72
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "top of the rod at the ceiling",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_BrassAged",
+    "M_BM_GlazedCream",
+    "M_BM_LampGlow",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6780,
+   "vertices": 3654,
+   "geometry_sha256": "108a05ef3f9cbebf6c1eb91d76f413720b8cf153681cb92b3a62e52bf70df042",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2141881310,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hall lamp with a green enamelled bell shade 0.61 m wide, cream inside, brass cap and rim, and a wire cage. Same pivot and length as ORRA-1260_PumpHall_PendantLamp, so it can take its place. Put a warm point light (about 2500 K) at the connection point `light`.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0271",
+   "family_id": "F271",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0271_TableCloth_BlueStripes_OverTheEdge",
+   "asset_name": "Courtyard picnic table",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0271_TableCloth_BlueStripes_OverTheEdge.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0271_TableCloth_BlueStripes_OverTheEdge.png"
+   },
+   "dimensions_m": [
+    0.6033,
+    0.4072,
+    0.3796
+   ],
+   "bounds_min_m": [
+    -0.3124,
+    -0.0466,
+    -0.3631
+   ],
+   "bounds_max_m": [
+    0.2909,
+    0.3606,
+    0.0165
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "edge",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the edge of a table top: y = 0 the edge, z = 0 the top; the cloth hangs down on -Y",
+   "material_slots": [
+    "M_BM_SailCanvas",
+    "M_BM_SailCanvas_StripeBlue"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 23000,
+   "vertices": 12102,
+   "geometry_sha256": "225ea7f1c4f0bba0d5d0e60c01973dc5b92c4a73538caca120fd64ac033d9507",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1702295698,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Linen cloth with two pairs of blue stripes, thrown over the edge of a table; it hangs 0.25 m down in front. For ORRA-0271_GardenTable_Planks1m8 put it at y = -0.418, z = 0.748.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0362",
+   "family_id": "F362",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0362_FishCounter_SilverMackerelInLumpIce",
+   "asset_name": "Stack of fish baskets",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0362_FishCounter_SilverMackerelInLumpIce.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0362_FishCounter_SilverMackerelInLumpIce.png"
+   },
+   "dimensions_m": [
+    1.5359,
+    1.0515,
+    0.9337
+   ],
+   "bounds_min_m": [
+    -0.7681,
+    -0.5339,
+    -0.001
+   ],
+   "bounds_max_m": [
+    0.7678,
+    0.5175,
+    0.9327
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the counter on the ground",
+   "material_slots": [
+    "M_BM_TimberWeathered_MarketBrown",
+    "M_BM_CastIron",
+    "M_BM_IceSlush",
+    "M_BM_SkinMackerelSilver",
+    "M_BM_ClearIce",
+    "M_BM_BladderWeed"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 132344,
+   "vertices": 68048,
+   "geometry_sha256": "7e4bade56317a4d8334008a2bab1037b81d8b18cc9bf071b9a639de7eb0e3ad1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2084443712,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Counter-high timber bin, 1.50 x 0.92 m, with fifteen slim silver mackerel in clear lump ice and bladder weed over the edges. Same place and size as ORRA-0362_FishCounter_MackerelOnIce of Batch_074, whose ice looks like paper scraps: use this one instead. M_BM_ClearIce is a see-through material (Translucent, Surface ForwardShading); where that costs too much, give the slot an opaque pale blue material with roughness 0.1. Customers stand at -Y (Unreal: +Y).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0362",
+   "family_id": "F362",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0362_LumpIce_Heap",
+   "asset_name": "Stack of fish baskets",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0362_LumpIce_Heap.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-0362_LumpIce_Heap.png"
+   },
+   "dimensions_m": [
+    0.618,
+    0.6311,
+    0.1489
+   ],
+   "bounds_min_m": [
+    -0.3132,
+    -0.3095,
+    -0.002
+   ],
+   "bounds_max_m": [
+    0.3047,
+    0.3216,
+    0.1468
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the heap, z = 0 on what it lies on",
+   "material_slots": [
+    "M_BM_IceSlush",
+    "M_BM_ClearIce"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 23760,
+   "vertices": 12142,
+   "geometry_sha256": "005a0995cf797d0a3fad6c388a09ea71efffe95fa6e2265b86708e88aa961206",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 390957979,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Heap of clear lump ice, 0.5 m across and 0.13 m high, for the ground, a basket or on top of the old ice in ORRA-0362_IceTub_Zinc (scale 1, z = 0.225 in the tub).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1241",
+   "family_id": "F241",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1241_WashFountain_ArcadeStart",
+   "asset_name": "Stone public drinking fountain",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1241_WashFountain_ArcadeStart.fbx",
+    "blend": "source/Batch_082.blend",
+    "preview": "previews/ORRA-1241_WashFountain_ArcadeStart.png"
+   },
+   "dimensions_m": [
+    0.3276,
+    0.6292,
+    1.9949
+   ],
+   "bounds_min_m": [
+    -0.3247,
+    -0.0835,
+    2.1801
+   ],
+   "bounds_max_m": [
+    0.0029,
+    0.5456,
+    4.175
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "as ORRA-1241_WashFountain_ArcadeBay: centre line of its first pier (x = 0), front face at y = 0, z = 0 at grade",
+   "material_slots": [
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 540,
+   "vertices": 280,
+   "geometry_sha256": "aab2ca66d2ce796d3610d180ab9f59fdd0f56916d2fc1dddb183088390e30a0c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 36685209,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closes the left-hand end of a row of ORRA-1241_WashFountain_ArcadeBay, as ORRA-1241_WashFountain_ArcadeEnd closes the right-hand end. Place it at the same point and the same yaw as the first bay; it stands on the capital of that bay's pier and has no foot of its own.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 2.180 m outside the bounds"
+    ],
+    "failures": []
+   }
+  }
+ ],
+ "water_vertex_color": {
+  "name": "Col",
+  "applies_to": [
+   "M_BM_WaterSurface",
+   "M_BM_WaterfallSheet",
+   "M_BM_PuddleFilm"
+  ],
+  "R": "depth, 0 = shoreline, 1 = about 0.45 m or more",
+  "G": "foam / edge mask",
+  "B": "flow speed 0..1",
+  "A": "unused (0.5)"
+ }
+}
