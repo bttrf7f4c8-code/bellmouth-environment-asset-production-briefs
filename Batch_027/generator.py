@@ -67,5 +67,7 @@ add(1118, "CoveredCartBridge_StoneGate", "cart_portal")
 add(1118, "CoveredCartBridge_LatticeBay3m", "cart_bay", C)
 add(1119, "HairpinLanding_CartTurn", "cart_hairpin")
 add(1120, "StairLanding_LampPillars", "lamp_landing")
-def main(): return B.run()
+def main():
+    import cut_caps; cut_caps.wrap(B, ("LaneCobble_CentreGutter", "FlagRoad_CartTracks", "DeepChannel_Open", "DeepChannel_StoneCovers",))
+    return B.run()
 if __name__ == "__main__": main()

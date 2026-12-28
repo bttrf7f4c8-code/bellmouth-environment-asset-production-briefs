@@ -612,6 +612,7 @@ def main():
     B.add(115, "TimberBoardwalk", "Timber boardwalk section", CAT, boardwalk); B.add(116, "StoneFootbridge", "Stone footbridge span", CAT, footbridge)
     B.add(117, "RopeDeck_Bay2m", "Suspended footbridge deck", CAT, rope_deck); B.add(117, "RopeDeck_Span8m", "Suspended footbridge deck", CAT, rope_deck, role=A, span=8., sag=.45, posts=True)
     B.add(118, "CoveredBridgePortal", "Covered bridge entrance", CAT, bridge_portal); B.add(119, "SwitchbackLanding", "Switchback trail landing", CAT, switchback); B.add(120, "StairRestLanding", "Public stair rest landing", CAT, stair_landing)
+    import cut_caps; cut_caps.wrap(B, ("CobbleRoad_A", "CobbleRoad_B", "FlagPath_A", "FlagPath_B", "FlagPath_QuarterR2", "WetSettsCrossing", "StoneFootbridge",))
     objs = B.run(); nm = "ORRA-0117_RopeDeck_Span8m"
     if B.a.previews and nm in objs:                                        # stand-in river banks, preview only (not exported, not in the .blend)
         o = objs[nm]; ex = []

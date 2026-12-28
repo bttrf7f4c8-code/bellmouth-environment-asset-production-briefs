@@ -43,6 +43,7 @@ add(1602, "QuayStreet_BendRight90", "Flat stone pedestrian path tile", "bend", R
 add(1602, "QuayStreet_BendLeft45", "Flat stone pedestrian path tile", "bend", ROAD, deg=45)
 add(1602, "QuayStreet_BendRight45", "Flat stone pedestrian path tile", "bend", ROAD, deg=-45)
 add(102, "FlagPath_Wedge45", "Flat stone pedestrian path tile", "flag_wedge", ROAD)
-def main(): return B.run()
+def main():
+    import cut_caps; cut_caps.wrap(B, ("FlagPath_Wedge45",)); return B.run()
 if __name__ == "__main__":
     _sr = core.setup_render; core.setup_render = lambda w=960, h=600, samples=24, threads=2: _sr(w, h, samples, threads); objs = main()

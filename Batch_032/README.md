@@ -35,43 +35,43 @@ Everything else stands alone and needs no partner.
 
 | Name | Role | Size x/y/z (m) | Snap module (m) | Triangles | Hulls | Pivot |
 |---|---|---|---|---|---|---|
-| ORRA-0621_LowCliff_4m | primary | 4 x 2.23 x 3.45 | 4 x 0 x 0 | 61,132 | 6 | start of the run (x = 0), z = 0 at the foot; face at about y = 0.3, rock runs back to y = 2 and 0.4 m below grade |
+| ORRA-0621_LowCliff_4m | primary | 4 x 2.22 x 3.45 | 4 x 0 x 0 | 60,306 | 6 | start of the run (x = 0), z = 0 at the foot; face at about y = 0.3, rock runs back to y = 2 and 0.4 m below grade |
 | ORRA-0622_BasaltSteps_ThreeRises | primary | 3.18 x 2.17 x 1.42 | one-off | 13,513 | 5 | centre of the flight at the lower path (z = 0); climbs towards +Y to z = 0.66 at y = 0.85 |
 | ORRA-0623_SeatStone_FlatTop | primary | 1.49 x 0.7 x 0.68 | one-off | 35,344 | 1 | base centre at ground, buried 0.2 m; front faces -Y |
 | ORRA-0624_EdgeStones_2mRow | primary | 2.02 x 0.78 x 0.36 | one-off | 17,574 | 6 | middle of the row at ground; the path lies on the -Y side |
 | ORRA-0625_ScreeTongue_NarrowFan | primary | 3.4 x 2.42 x 1.63 | one-off | 62,344 | 6 | centre of the toe at ground (x = 0, y = 0); the tongue climbs towards +Y to z = 1.15 at y = 1.9 |
 | ORRA-0626_TurfBank_3m | primary | 3 x 1.52 x 1.4 | 3 x 0 x 0 | 38,542 | 2 | start of the run (x = 0), z = 0 at the foot; face near y = 0.4, turf top z = 1.0 from about y = 0.5 to 1.4 |
 | ORRA-0627_DripLedge_OverPath | primary | 4 x 2.85 x 3.46 | 4 x 0 x 0 | 74,422 | 10 | start of the run (x = 0), z = 0 at the foot; same line and end profile as ORRA-0621, roof blocks reach out to about y = -0.9 |
-| ORRA-0628_CaveCell_LowCliff | primary | 4 x 3.57 x 3.45 | 4 x 0 x 0 | 104,888 | 11 | start of the run (x = 0), z = 0 at the foot; same line and end profile as ORRA-0621, shell runs back to y = 3.3 |
+| ORRA-0628_CaveCell_LowCliff | primary | 4 x 3.57 x 3.45 | 4 x 0 x 0 | 103,974 | 11 | start of the run (x = 0), z = 0 at the foot; same line and end profile as ORRA-0621, shell runs back to y = 3.3 |
 | ORRA-0629_LeaningSlab_ForOne | primary | 3.02 x 2.26 x 2.2 | one-off | 34,796 | 8 | middle of the shelter opening at ground; opening faces -Y |
-| ORRA-0630_TurfSteps_ThreeLedges | primary | 4 x 1.92 x 1.4 | 4 x 0 x 0 | 41,630 | 3 | start of the run at the lower grade (x = 0, y = 0, z = 0); climbs 1.05 m over 2 m towards +Y |
+| ORRA-0630_TurfSteps_ThreeLedges | primary | 4 x 1.91 x 1.4 | 4 x 0 x 0 | 41,256 | 3 | start of the run at the lower grade (x = 0, y = 0, z = 0); climbs 1.05 m over 2 m towards +Y |
 | ORRA-0631_Hummocks_WithTrack | primary | 3.8 x 3 x 0.72 | one-off | 27,604 | 4 | centre at ground; the edges of the 3.8 x 3 m footprint lie at z = 0 with a 0.25 m skirt |
 | ORRA-0632_PathSlab_Polished | primary | 2.77 x 2.04 x 0.29 | one-off | 46,132 | 1 | centre at path level (z = 0); the slab stands 5 to 9 cm proud, skirt buried 0.2 m |
-| ORRA-0633_ShingleWedge_WallFoot | primary | 2 x 1.16 x 0.64 | 2 x 0 x 0 | 48,548 | 1 | start of the run at the toe (x = 0, y = 0, z = 0); lies against a wall at y = 1.15, 0.4 m high there |
+| ORRA-0633_ShingleWedge_WallFoot | primary | 2 x 1.16 x 0.64 | 2 x 0 x 0 | 49,046 | 1 | start of the run at the toe (x = 0, y = 0, z = 0); lies against a wall at y = 1.15, 0.4 m high there |
 | ORRA-0634_RootSteps_SmallBank | primary | 2.3 x 2.1 x 1 | one-off | 26,818 | 5 | middle of the lower edge at path level (z = 0); climbs 0.66 m to y = 2.1 |
 | ORRA-0635_ClayPan_DriedPuddle | primary | 2.5 x 2.5 x 0.24 | one-off | 39,702 | 1 | centre at ground; the edges of the 2.5 m square lie at z = 0 |
 | ORRA-0636_RutHollow_CartTrack | primary | 2.6 x 3.2 x 0.28 | one-off | 34,856 | 1 | centre at ground; the edges of the 2.6 x 3.2 m footprint lie at z = 0; cut the landscape or lower it 0.2 m under the piece |
-| ORRA-0637_ShelfSteps_Landing | primary | 4 x 2.82 x 0.91 | 4 x 0 x 0 | 41,104 | 3 | start of the run at the water side (x = 0, y = 0); z = 0 at the landward edge y = 2.8, foot at z = -0.86 |
+| ORRA-0637_ShelfSteps_Landing | primary | 4 x 2.81 x 0.91 | 4 x 0 x 0 | 40,752 | 3 | start of the run at the water side (x = 0, y = 0); z = 0 at the landward edge y = 2.8, foot at z = -0.86 |
 | ORRA-0638_CutBank_SunkenPath | primary | 3 x 1.86 x 1.72 | 3 x 0 x 0 | 34,255 | 3 | low end (x = 0) at path level; face leans back from y = 0.2, land behind to y = 1.8 |
-| ORRA-0639_TurfSteps_SlopeEnd | primary | 2 x 2.07 x 1.4 | 2 x 0 x 0 | 26,324 | 4 | step side at the lower grade (x = 0, y = 0, z = 0) |
+| ORRA-0639_TurfSteps_SlopeEnd | primary | 2 x 2.07 x 1.4 | 2 x 0 x 0 | 25,969 | 4 | step side at the lower grade (x = 0, y = 0, z = 0) |
 | ORRA-0640_ArchHeadland_120m | primary | 124.51 x 33.56 x 28.73 | one-off | 33,722 | 0 | middle of the headland at the waterline (z = 0); the sea side faces -Y, the arch is at x = +31 |
 | ORRA-1121_LongCliff_16m_Buttress | primary | 16 x 5.71 x 7.33 | 16 x 0 x 0 | 202,734 | 16 | start of the run (x = 0), z = 0 at the foot; same line and end profiles as ORRA-0121, buttress reaches y = -1.6 |
 | ORRA-1122_BasaltCauseway_Broad | primary | 8.9 x 10.03 x 2.7 | one-off | 133,468 | 41 | middle of the causeway at beach level (z = 0); climbs from the water side (y = -4.7) to the land (y = 4.7) |
 | ORRA-1123_SplitGiant_WalkThrough | primary | 5.89 x 3.93 x 3.2 | one-off | 99,490 | 2 | middle of the gap at ground, buried 0.35 m |
 | ORRA-1124_BoulderField_WithTrack | primary | 9.07 x 6.29 x 1.17 | one-off | 104,074 | 15 | middle of the field at ground, stones sunk about a quarter |
-| ORRA-1125_ScreeApron_8m_Path | primary | 8 x 6.85 x 4.13 | 8 x 0 x 0 | 180,876 | 2 | start of the run at the toe (x = 0, y = 0, z = 0); climbs towards +Y to z = 3.6 at y = 6.2 |
+| ORRA-1125_ScreeApron_8m_Path | primary | 8 x 6.85 x 4.13 | 8 x 0 x 0 | 181,006 | 2 | start of the run at the toe (x = 0, y = 0, z = 0); climbs towards +Y to z = 3.6 at y = 6.2 |
 | ORRA-1126_RiverBluff_Bend45 | primary | 12.2 x 7.88 x 2.85 | one-off | 100,340 | 16 | upstream end (x = 0) at the bank foot, z = 0; foot line near y = 0.62, bends towards -Y with a radius of 15.3 m |
 | ORRA-1127_LongLedge_9m_Gallery | primary | 9.64 x 5.79 x 4 | one-off | 131,302 | 6 | middle of the gallery at ground; the rock is on the +Y side, buried 0.36 m |
-| ORRA-1128_TwinCave_OneHall | primary | 8 x 7.37 x 6.49 | 8 x 0 x 0 | 177,534 | 12 | start of the run (x = 0), z = 0 at the foot; same line and end profiles as ORRA-0121, shell runs back to y = 6.4 |
+| ORRA-1128_TwinCave_OneHall | primary | 8 x 7.37 x 6.49 | 8 x 0 x 0 | 177,186 | 12 | start of the run (x = 0), z = 0 at the foot; same line and end profiles as ORRA-0121, shell runs back to y = 6.4 |
 | ORRA-1129_LongShelter_NaturalPier | primary | 11.86 x 6.57 x 4.07 | one-off | 177,884 | 9 | middle of the brow line (x = 0, y = 0) at ground, rock extends to +Y, buried 0.36 m |
 | ORRA-1130_TerraceSlope_ZigzagPath | primary | 8 x 8.2 x 4.42 | 8 x 0 x 0 | 99,821 | 16 | start of the run at the lower grade (x = 0, y = 0, z = 0); climbs 4 m over 8 m towards +Y |
 | ORRA-1131_GrassRidge_14m | primary | 14 x 6 x 1.81 | one-off | 67,206 | 11 | middle of the ridge at ground; all edges of the 14 x 6 m footprint lie at z = 0 with a 0.3 m skirt |
 | ORRA-1132_PavementField_ThreeSteps | primary | 9.19 x 6.89 x 1.1 | one-off | 137,956 | 9 | middle of the field at ground; three levels at about 0.2, 0.46 and 0.73 m climb towards +Y, skirt buried 0.3 m |
-| ORRA-1133_StormBeach_ThreeRidges | primary | 8 x 9 x 2.57 | 8 x 0 x 0 | 166,935 | 16 | start of the run at the seaward toe (x = 0, y = 0, z = 0); landward edge at y = 9, z = 0.95 |
+| ORRA-1133_StormBeach_ThreeRidges | primary | 8 x 9 x 2.57 | 8 x 0 x 0 | 167,809 | 16 | start of the run at the seaward toe (x = 0, y = 0, z = 0); landward edge at y = 9, z = 0.95 |
 | ORRA-1134_RootBank_10m_TwoTrees | primary | 9.99 x 3.36 x 2.2 | one-off | 91,144 | 5 | middle of the bank lip at the foot (x = 0, y = 0, z = 0), bank body to +Y, buried 0.36 m |
-| ORRA-1135_MudFlat_8m_Channel | primary | 8 x 8 x 0.7 | 8 x 8 x 0 | 113,801 | 17 | middle of the 8 x 8 m tile, z = 0 at the mean plate surface |
+| ORRA-1135_MudFlat_8m_Channel | primary | 8 x 8 x 0.7 | 8 x 8 x 0 | 115,231 | 17 | middle of the 8 x 8 m tile, z = 0 at the mean plate surface |
 | ORRA-1136_WetHollow_TwoIslands | primary | 10 x 7.5 x 1.06 | one-off | 57,210 | 15 | middle at ground; all edges of the 10 x 7.5 m footprint lie at z = 0; cut the landscape or lower it by 0.75 m under the piece |
-| ORRA-1137_TidalPlatform_SurgeGullies | primary | 8 x 11 x 2.15 | 8 x 0 x 0 | 75,114 | 14 | start of the run at the seaward edge (x = 0, y = 0); z = 0 at the landward edge y = 11, seaward foot at z = -2.1 |
+| ORRA-1137_TidalPlatform_SurgeGullies | primary | 8 x 10.98 x 2.15 | 8 x 0 x 0 | 74,430 | 14 | start of the run at the seaward edge (x = 0, y = 0); z = 0 at the landward edge y = 11, seaward foot at z = -2.1 |
 | ORRA-1138_GullyHead_WithChute | primary | 5.68 x 11.42 x 3.86 | one-off | 90,316 | 7 | where the +Y wall begins (x = 0, y = 0) at the gully floor; the opposite wall begins at y = -3.4 |
 | ORRA-1139_TerraceNose_90deg | primary | 3.91 x 3.92 x 2.41 | one-off | 45,735 | 2 | terrace side at the lower grade (x = 0, y = 0, z = 0); turns round the point (0, 4) |
 | ORRA-1140_CoastRange_900m | primary | 900 x 461.62 x 107.67 | one-off | 25,908 | 0 | middle of the coast at the waterline (z = 0); the sea side faces -Y |
@@ -121,30 +121,37 @@ Everything else stands alone and needs no partner.
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BasaltRock | 2.0 | 2048 px |
-| M_BM_ClayCrust | 2.0 | 1024 px |
-| M_BM_CliffStrata | 4.0 | 2048 px |
-| M_BM_CoastalShingle | 2.0 | 2048 px |
-| M_BM_DistantRidge | 64.0 | 1024 px |
-| M_BM_EarthPacked | 2.0 | 2048 px |
-| M_BM_GrassSoil | 2.0 | 2048 px |
-| M_BM_GravelCompacted | 2.0 | 2048 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_WetSilt | 2.0 | 1024 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BasaltRock | 2.0 | 2048 px |  |
+| M_BM_ClayCrust | 2.0 | 1024 px |  |
+| M_BM_CliffStrata | 4.0 | 2048 px |  |
+| M_BM_CoastalShingle | 2.0 | 2048 px |  |
+| M_BM_DistantRidge | 64.0 | 1024 px |  |
+| M_BM_EarthPacked | 2.0 | 2048 px |  |
+| M_BM_GrassSoil | 2.0 | 2048 px |  |
+| M_BM_GravelCompacted | 2.0 | 2048 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_WetSilt | 2.0 | 1024 px |  |
 
 ## What was checked
 
-Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 35 passed clean, 5 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
+Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 32 passed clean, 8 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
 
 Warnings:
 
 * ORRA-0630_TurfSteps_ThreeLedges: pivot: origin is 0.065 m outside the bounds
+* ORRA-0633_ShingleWedge_WallFoot: loose_geometry: 6 loose vertices, 0 loose edges
+* ORRA-0639_TurfSteps_SlopeEnd: loose_geometry: 1 loose vertices, 0 loose edges
 * ORRA-1125_ScreeApron_8m_Path: duplicate_faces: 1 triangles duplicate another one in the same place
-* ORRA-1133_StormBeach_ThreeRidges: seam_x: all 1620 open seam vertices lie within 1 mm of the opposite edge; 1 of 24 capped seam vertices are more than 1 mm from the opposite edge (worst 1.3 mm): ends are closed, so a visible step, not a hole
-* ORRA-1135_MudFlat_8m_Channel: seam_y: 1 of 1332 open seam vertices are more than 1 mm from the opposite edge (worst 2.6 mm); 1 of 32 capped seam vertices are more than 1 mm from the opposite edge (worst 2.6 mm): ends are closed, so a visible step, not a hole
+* ORRA-1128_TwinCave_OneHall: loose_geometry: 2 loose vertices, 0 loose edges
+* ORRA-1133_StormBeach_ThreeRidges: loose_geometry: 1 loose vertices, 0 loose edges
+* ORRA-1133_StormBeach_ThreeRidges: seam_x: all 42 open seam vertices lie within 1 mm of the opposite edge; 1 of 1623 capped seam vertices are more than 1 mm from the opposite edge (worst 1.3 mm): ends are closed, so a visible step, not a hole
+* ORRA-1135_MudFlat_8m_Channel: degenerate_triangles: 27 of 115231 triangles have (near) zero area
+* ORRA-1135_MudFlat_8m_Channel: loose_geometry: 13 loose vertices, 0 loose edges
 * ORRA-1139_TerraceNose_90deg: pivot: origin is 0.080 m outside the bounds
 * ORRA-1139_TerraceNose_90deg: degenerate_triangles: 1 of 45735 triangles have (near) zero area
 
@@ -168,7 +175,7 @@ The `_assembly_*.png` pictures place the finished meshes together with modules o
 ## Known weak points
 * **Nothing has been seen in Unreal.** The large pieces have 100,000 to 210,000 triangles and are meant for Nanite; without Nanite they need LODs.
 * **Backs are open.** Cliffs, banks and terraces have no rear face; they must be pushed into the landscape or against each other.
-* **Ends:** each module end is closed with a plain sheet of earth about 1.5 cm inside the rock. It is there so that nobody looks into a hollow shell, not to be looked at. Hide free ends with rocks or `0639` and `1139`.
+* **Ends:** each module end is closed with a plain face, flush with the end or up to about 1.5 cm behind it. It is there so that nobody looks into a hollow shell, not to be looked at. Land sides that go into the ground stay open. Hide free ends with rocks or `0639` and `1139`.
 * **`1135`** repeats visibly if more than about three tiles lie side by side in one row. Turn nothing: the channel only continues along Y.
 * **`1138`** has a chute that looks climbable; the collision closes it.
 * **`1140`** is a silhouette. Its slopes are coarse and show stretched texture from nearer than about 600 m.

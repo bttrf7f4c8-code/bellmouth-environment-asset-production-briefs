@@ -2,7 +2,7 @@
 
 **SYNTHETIC TEST DATA - not Bellmouth assets**
 
-29 assets re-imported in Blender 5.2.6 LTS: **0 pass, 6 pass with warnings, 23 fail**. Batch-level checks: FAIL.
+31 assets re-imported in Blender 5.2.6 LTS: **0 pass, 7 pass with warnings, 24 fail**. Batch-level checks: FAIL.
 
 This covers the files only. Nothing here was tested in Unreal.
 
@@ -32,11 +32,13 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0022_LooseVertex | WARN | 524 | 1 | 2.00 x 2.00 x 0.30 | WARN `loose_geometry`: 1 loose vertices, 0 loose edges |
 | ORRA-0023_BrokenSeam | FAIL | 524 | 1 | 2.00 x 2.00 x 0.30 | FAIL `seam_x`: 34 of 34 open seam vertices are more than 1 mm from the opposite edge (worst 15.0 mm) |
 | ORRA-0024_SteppedCappedEnds | WARN | 12 | 1 | 2.00 x 0.30 x 0.43 | WARN `seam_x`: 2 of 8 capped seam vertices are more than 1 mm from the opposite edge (worst 30.0 mm): ends are closed, so a visible step, not a hole |
-| ORRA-0025_NaNVertex | FAIL |  |  |  | FAIL `finite_coords`: NaN/Inf vertex positions in ['ORRA-0025_NaNVertex']; geometry checks skipped |
-| ORRA-0026_OffsetNode | FAIL | 524 | 1 | 2.00 x 2.00 x 0.30 | FAIL `transforms`: ORRA-0026_OffsetNode: object is offset by [0.5, 0.0, 0.0] m; the offset belongs in the mesh or the level, not in the node<br>FAIL `bounds`: bounds_min_m manifest [-1.0, -1.0, -0.05] vs measured [-0.5, -1.0, -0.05] (off by 0.5000 m); bounds_max_m manifest [1.0, 1.0, 0.25] vs measured [1.5, 1.0, 0.25] (off by 0.5000 m)<br>WARN `ucx_size`: UCX_ORRA-0026_OffsetNode_00 sticks out 0.500 m past the render mesh |
-| ORRA-0027_FarPivot | WARN | 524 | 1 | 2.00 x 2.00 x 0.30 | WARN `pivot`: origin is 29.000 m outside the bounds |
-| ORRA-0028_MissingFile | FAIL |  |  |  | FAIL `file_present`: missing: meshes/ORRA-0028_MissingFile.fbx |
-| ORRA-0029_ZeroNormals | FAIL | 524 | 1 | 2.00 x 2.00 x 0.30 | FAIL `normals`: 30 zero-length/non-finite, 0.00% of corners oppose their face |
+| ORRA-0025_SteppedRecessedCaps | WARN | 12 | 1 | 2.00 x 0.30 x 0.43 | WARN `seam_x`: 2 of 8 capped seam vertices are more than 1 mm from the opposite edge (worst 30.0 mm): ends are closed, so a visible step, not a hole |
+| ORRA-0026_DeepRecessedCaps | FAIL | 12 | 1 | 2.00 x 0.30 x 0.43 | FAIL `seam_x`: 2 of 8 open seam vertices are more than 1 mm from the opposite edge (worst 30.0 mm) |
+| ORRA-0027_NaNVertex | FAIL |  |  |  | FAIL `finite_coords`: NaN/Inf vertex positions in ['ORRA-0027_NaNVertex']; geometry checks skipped |
+| ORRA-0028_OffsetNode | FAIL | 524 | 1 | 2.00 x 2.00 x 0.30 | FAIL `transforms`: ORRA-0028_OffsetNode: object is offset by [0.5, 0.0, 0.0] m; the offset belongs in the mesh or the level, not in the node<br>FAIL `bounds`: bounds_min_m manifest [-1.0, -1.0, -0.05] vs measured [-0.5, -1.0, -0.05] (off by 0.5000 m); bounds_max_m manifest [1.0, 1.0, 0.25] vs measured [1.5, 1.0, 0.25] (off by 0.5000 m)<br>WARN `ucx_size`: UCX_ORRA-0028_OffsetNode_00 sticks out 0.500 m past the render mesh |
+| ORRA-0029_FarPivot | WARN | 524 | 1 | 2.00 x 2.00 x 0.30 | WARN `pivot`: origin is 29.000 m outside the bounds |
+| ORRA-0030_MissingFile | FAIL |  |  |  | FAIL `file_present`: missing: meshes/ORRA-0030_MissingFile.fbx |
+| ORRA-0031_ZeroNormals | FAIL | 524 | 1 | 2.00 x 2.00 x 0.30 | FAIL `normals`: 30 zero-length/non-finite, 0.00% of corners oppose their face |
 
 ## Batch-level
 

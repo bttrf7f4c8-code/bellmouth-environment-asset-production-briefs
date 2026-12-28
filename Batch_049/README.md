@@ -231,7 +231,7 @@ Mounting heights above the shop floor: 1574 spring line at 1.77 m, 1578 on the k
 | ORRA-1579_PierCase_Goods | companion | 0.87 x 0.87 x 0.93 | one-off | 18,740 | 2 | middle of the pier, z = 0 on the lowest shelf (0.73 m above the floor) |
 | ORRA-1580_BellLamp_Lantern | primary | 0.3 x 0.27 x 0.84 | one-off | 2,725 | 1 | ceiling fixing, underside of the beams (2.72 m) |
 | ORRA-1580_BellLamp_CopperBell | companion | 0.24 x 0.25 x 0.3 | one-off | 1,892 | 1 | same origin as the lamp |
-| ORRA-2061_SailQuay_Front | primary | 5.01 x 1.91 x 3.3 | 5 x 0 x 3 | 23,178 | 11 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
+| ORRA-2061_SailQuay_Front | primary | 5.01 x 1.91 x 3.3 | 5 x 0 x 3 | 23,206 | 11 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
 | ORRA-2061_SailQuay_Glass | companion | 2.59 x 1.11 x 1.04 | one-off | 168 | 0 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
 | ORRA-2061_SailQuay_DoorLeaf | companion | 0.9 x 0.17 x 1.97 | one-off | 2,012 | 1 | hinge line at floor level, leaf runs along +X when closed |
 | ORRA-2061_SailQuay_StormBoard | companion | 1.18 x 0.08 x 1.08 | one-off | 924 | 1 | middle of the lower edge, back face |
@@ -261,7 +261,7 @@ Mounting heights above the shop floor: 1574 spring line at 1.77 m, 1578 on the k
 | ORRA-2069_RepairDeckhouse_Body | primary | 2.54 x 1.87 x 2.63 | one-off | 22,432 | 7 | middle of the plan, on the paving |
 | ORRA-2069_RepairDeckhouse_Glass | companion | 2.1 x 0.38 x 0.38 | one-off | 184 | 0 | middle of the plan, on the paving |
 | ORRA-2069_RepairDeckhouse_Flap | companion | 1.61 x 0.06 x 0.98 | one-off | 1,792 | 1 | hinge axis: middle of the upper edge |
-| ORRA-2070_JoinerQuay_Front | primary | 5.01 x 1.56 x 3.31 | 5 x 0 x 3 | 14,640 | 9 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
+| ORRA-2070_JoinerQuay_Front | primary | 5.01 x 1.56 x 3.31 | 5 x 0 x 3 | 14,668 | 9 | start of the bay (x = 0) on the outer wall face, floor level; street 0.15 m lower |
 | ORRA-2070_JoinerQuay_GateLeft | companion | 0.81 x 0.1 x 2.23 | one-off | 2,074 | 1 | hinge line at floor level, leaf runs along +X when closed |
 | ORRA-2070_JoinerQuay_GateRight | companion | 0.81 x 0.07 x 2.23 | one-off | 1,750 | 1 | hinge line at floor level, leaf runs along -X when closed |
 | ORRA-2071_CoopQuay_Counter | primary | 2.87 x 0.82 x 1.47 | one-off | 14,563 | 2 | middle of the customers' side, on the paving |
@@ -620,7 +620,7 @@ Warnings:
 * ORRA-1580_BellLamp_Lantern: texel_density: M_BM_RopeFibre: 4.31x the density its 0.125 m tile implies
 * ORRA-1580_BellLamp_CopperBell: pivot: origin is 0.088 m outside the bounds
 * ORRA-1580_BellLamp_CopperBell: texel_density: M_BM_RopeFibre: 4.31x the density its 0.125 m tile implies
-* ORRA-2061_SailQuay_Front: uv_area: 306 of 23178 triangles (1.32%) have no UV area
+* ORRA-2061_SailQuay_Front: uv_area: 306 of 23206 triangles (1.32%) have no UV area
 * ORRA-2061_SailQuay_Glass: pivot: origin is 1.927 m outside the bounds
 * ORRA-2061_SailQuay_StormBoard: texel_density: M_BM_RopeFibre: 2.27x the density its 0.125 m tile implies
 * ORRA-2062_StoreQuay_Front: texel_density: M_BM_FoodSkins: 2.15x the density its 1.0 m tile implies
@@ -636,7 +636,7 @@ Warnings:
 * ORRA-2068_PotteryQuay_Glass: pivot: origin is 2.083 m outside the bounds
 * ORRA-2068_PotteryQuay_DoorLeaf: pivot: origin is 0.010 m outside the bounds
 * ORRA-2069_RepairDeckhouse_Glass: pivot: origin is 1.270 m outside the bounds
-* ORRA-2070_JoinerQuay_Front: uv_area: 216 of 14640 triangles (1.48%) have no UV area
+* ORRA-2070_JoinerQuay_Front: uv_area: 216 of 14668 triangles (1.47%) have no UV area
 * ORRA-2070_JoinerQuay_GateLeft: pivot: origin is 0.015 m outside the bounds
 * ORRA-2070_JoinerQuay_GateRight: pivot: origin is 0.015 m outside the bounds
 * ORRA-2071_CoopQuay_Counter: texel_density: M_BM_FoodSkins: 2.68x the density its 1.0 m tile implies

@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-2101_PitchRoad_1m_A | PASS | 16548 | 1 | 1.00 x 4.00 x 0.24 |  |
@@ -35,10 +29,10 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2115_Boardwalk_PileBent3m | WARN | 1684 | 3 | 0.27 x 2.04 x 2.79 | WARN `pivot`: origin is 0.216 m outside the bounds |
 | ORRA-2115_Boardwalk_PileBent6m | WARN | 3956 | 3 | 0.35 x 2.04 x 5.79 | WARN `pivot`: origin is 0.216 m outside the bounds |
 | ORRA-2115_Boardwalk_Pile6m | PASS | 480 | 1 | 0.27 x 0.26 x 6.00 |  |
-| ORRA-0101_CobbleRoad_Calm_A | WARN | 65824 | 1 | 4.00 x 4.00 x 0.12 | WARN `seam_y`: 2 of 810 open seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm); 3 of 45 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole |
-| ORRA-0101_CobbleRoad_Calm_B | WARN | 65824 | 1 | 4.00 x 4.00 x 0.12 | WARN `seam_y`: 2 of 810 open seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm); 3 of 45 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole |
+| ORRA-0101_CobbleRoad_Calm_A | WARN | 66712 | 1 | 4.00 x 4.00 x 0.12 | WARN `loose_geometry`: 21 loose vertices, 0 loose edges<br>WARN `seam_y`: 2 of 1074 open seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm); 3 of 49 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole |
+| ORRA-0101_CobbleRoad_Calm_B | WARN | 66712 | 1 | 4.00 x 4.00 x 0.12 | WARN `loose_geometry`: 21 loose vertices, 0 loose edges<br>WARN `seam_y`: 2 of 1074 open seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm); 3 of 49 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0106_MossySteps_Light | PASS | 21068 | 1 | 2.36 x 2.51 x 1.23 |  |
-| ORRA-0116_StoneFootbridge_Light | PASS | 77246 | 26 | 6.00 x 2.78 x 3.03 |  |
+| ORRA-0116_StoneFootbridge_Light | PASS | 77447 | 26 | 6.00 x 2.78 x 3.03 |  |
 | ORRA-0117_RopeDeck_Span8m_Light | PASS | 54922 | 30 | 10.80 x 2.13 x 2.12 |  |
 | ORRA-0118_CoveredBridgePortal_Light | PASS | 56940 | 10 | 2.48 x 4.79 x 5.37 |  |
 | ORRA-0120_StairRestLanding_Light | PASS | 57306 | 12 | 4.43 x 3.18 x 2.34 |  |

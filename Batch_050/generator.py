@@ -34,6 +34,7 @@ for mod in ("geo_wet", "geo_dry", "geo_broken"):
     for n, d, f in M.PIECES: ITEMS.append((n, d, NM[(n - 1) % 500 - 120], fitted(n, grounded(n, f)) if "_Block" not in d else f, "companion" if "_Block" in d else "primary"))
 def main():
     for n, d, nm, f, role in ITEMS: B.add(n, d, nm, CAT, f, role=role, lod="No Nanite needed, single LOD" if (n - 1) % 500 == 139 else LOD, priority="P2_Map_Variation")
-    return B.run()
+    ends_, faces_ = ("SeepShingle_8m", "HighShingle_SandFan", "WashoverShingle_Breach", "PushedClay_Ridges_4m", "UndercutShelf_PoolRow", "SaltPanShelf_8m", "FaultShelf_8m", "SheetSlab_PeelingDome", "ArchShelter_RockBench"), ("SeepShingle_8m", "HighShingle_SandFan", "WashoverShingle_Breach", "UndercutShelf_PoolRow", "SaltPanShelf_8m", "FaultShelf_8m", "SeepGully_SteppedNotch", "CapStoneGully_FourPillars", "SlipGully_Tongue")
+    import cut_caps; have = {it["desc"] for it in B.items}; cut_caps.wrap(B, tuple(n for n in ends_ if n in have), sections=tuple(n for n in faces_ if n in have)); return B.run()
 
 if __name__ == "__main__": main()

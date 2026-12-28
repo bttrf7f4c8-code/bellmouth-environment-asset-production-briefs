@@ -72,10 +72,10 @@ which reads as a normal joint. Spline meshes should also work, because every pie
 | ORRA-2115_Boardwalk_PileBent3m | companion | 0.27 x 2.04 x 2.79 | one-off | 1,684 | 3 | deck centre line, z = 0 at the deck surface (same height as the deck pieces) |
 | ORRA-2115_Boardwalk_PileBent6m | companion | 0.35 x 2.04 x 5.79 | one-off | 3,956 | 3 | deck centre line, z = 0 at the deck surface (same height as the deck pieces) |
 | ORRA-2115_Boardwalk_Pile6m | companion | 0.27 x 0.26 x 6 | one-off | 480 | 1 | centre of the pile head, z = 0 at its top |
-| ORRA-0101_CobbleRoad_Calm_A | alternate | 4 x 4 x 0.12 | 4 x 4 x 0 | 65,824 | 1 | centre of the 4 x 4 m tile, z = 0 at the mean walking surface |
-| ORRA-0101_CobbleRoad_Calm_B | alternate | 4 x 4 x 0.12 | 4 x 4 x 0 | 65,824 | 1 | centre of the 4 x 4 m tile, z = 0 at the mean walking surface |
+| ORRA-0101_CobbleRoad_Calm_A | alternate | 4 x 4 x 0.12 | 4 x 4 x 0 | 66,712 | 1 | centre of the 4 x 4 m tile, z = 0 at the mean walking surface |
+| ORRA-0101_CobbleRoad_Calm_B | alternate | 4 x 4 x 0.12 | 4 x 4 x 0 | 66,712 | 1 | centre of the 4 x 4 m tile, z = 0 at the mean walking surface |
 | ORRA-0106_MossySteps_Light | alternate | 2.36 x 2.51 x 1.23 | 2 x 0 x 0.8 | 21,068 | 1 | foot of the flight on the centre line: x = 0 is the first riser, z = 0 lower grade |
-| ORRA-0116_StoneFootbridge_Light | alternate | 6 x 2.78 x 3.03 | 6 x 0 x 0 | 77,246 | 26 | start of the span on the centre line, z = 0 path level at both ends |
+| ORRA-0116_StoneFootbridge_Light | alternate | 6 x 2.78 x 3.03 | 6 x 0 x 0 | 77,447 | 26 | start of the span on the centre line, z = 0 path level at both ends |
 | ORRA-0117_RopeDeck_Span8m_Light | alternate | 10.8 x 2.13 x 2.12 | one-off | 54,922 | 30 | start of the span on the centre line, z = 0 at the plank tops |
 | ORRA-0118_CoveredBridgePortal_Light | alternate | 2.48 x 4.79 x 5.37 | 2 x 0 x 0 | 56,940 | 10 | front of the deck on the centre line, z = 0 road level; the bridge continues along +X |
 | ORRA-0120_StairRestLanding_Light | alternate | 4.43 x 3.18 x 2.34 | 4 x 0 x 1.2 | 57,306 | 12 | foot of the flight on the centre line: x = 0 first riser, z = 0 lower grade |
@@ -115,17 +115,19 @@ which reads as a normal joint. Spline meshes should also work, because every pie
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_EarthPacked | 2.0 | 2048 px |
-| M_BM_JointCalm | 1.0 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_Moss | 1.0 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_SettCalm | 1.0 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_EarthPacked | 2.0 | 2048 px |  |
+| M_BM_JointCalm | 1.0 | 1024 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_Moss | 1.0 | 1024 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_SettCalm | 1.0 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
 
 ## What was checked
 
@@ -137,8 +139,10 @@ Warnings:
 * ORRA-2115_Boardwalk_Deck2m: seam_x: 6 of 6 capped seam vertices are more than 1 mm from the opposite edge (worst inf mm): ends are closed, so a visible step, not a hole
 * ORRA-2115_Boardwalk_PileBent3m: pivot: origin is 0.216 m outside the bounds
 * ORRA-2115_Boardwalk_PileBent6m: pivot: origin is 0.216 m outside the bounds
-* ORRA-0101_CobbleRoad_Calm_A: seam_y: 2 of 810 open seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm); 3 of 45 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole
-* ORRA-0101_CobbleRoad_Calm_B: seam_y: 2 of 810 open seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm); 3 of 45 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole
+* ORRA-0101_CobbleRoad_Calm_A: loose_geometry: 21 loose vertices, 0 loose edges
+* ORRA-0101_CobbleRoad_Calm_A: seam_y: 2 of 1074 open seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm); 3 of 49 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole
+* ORRA-0101_CobbleRoad_Calm_B: loose_geometry: 21 loose vertices, 0 loose edges
+* ORRA-0101_CobbleRoad_Calm_B: seam_y: 2 of 1074 open seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm); 3 of 49 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole
 
 ## Not verified
 

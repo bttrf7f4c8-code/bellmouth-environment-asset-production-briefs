@@ -13,7 +13,7 @@ The `_assembly_*.png` pictures place the finished meshes together with modules o
 ## Known weak points
 * **Nothing has been seen in Unreal.** The large pieces have 100,000 to 210,000 triangles and are meant for Nanite; without Nanite they need LODs.
 * **Backs are open.** Cliffs, banks and terraces have no rear face; they must be pushed into the landscape or against each other.
-* **Ends:** each module end is closed with a plain sheet of earth about 1.5 cm inside the rock. It is there so that nobody looks into a hollow shell, not to be looked at. Hide free ends with rocks or `0639` and `1139`.
+* **Ends:** each module end is closed with a plain face, flush with the end or up to about 1.5 cm behind it. It is there so that nobody looks into a hollow shell, not to be looked at. Land sides that go into the ground stay open. Hide free ends with rocks or `0639` and `1139`.
 * **`1135`** repeats visibly if more than about three tiles lie side by side in one row. Turn nothing: the channel only continues along Y.
 * **`1138`** has a chute that looks climbable; the collision closes it.
 * **`1140`** is a silhouette. Its slopes are coarse and show stretched texture from nearer than about 600 m.

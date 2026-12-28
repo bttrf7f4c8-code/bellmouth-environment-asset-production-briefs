@@ -57,7 +57,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 
 | Name | Role | Size x/y/z (m) | Snap module (m) | Triangles | Hulls | Pivot |
 |---|---|---|---|---|---|---|
-| ORRA-0601_LaneCobble_CentreGutter | primary | 2 x 1.6 x 0.22 | 2 x 0 x 0 | 13,488 | 3 | start of the run on the centre line, z = 0 at both side edges |
+| ORRA-0601_LaneCobble_CentreGutter | primary | 2 x 1.6 x 0.22 | 2 x 0 x 0 | 13,698 | 3 | start of the run on the centre line, z = 0 at both side edges |
 | ORRA-0603_SteppingStones_LaneCrossing | primary | 2 x 2.4 x 0.35 | 2 x 0 x 0 | 15,788 | 4 | start of the run on the centre line of the lane, z = 0 at the lane edges |
 | ORRA-0604_GravelWalk_BoardEdge | primary | 2.04 x 1.63 x 0.41 | 2 x 0 x 0 | 14,269 | 1 | start of the run on the centre line, z = 0 at the walking surface |
 | ORRA-0605_GrassPath_TroddenLine | primary | 2.12 x 1.94 x 0.32 | 2 x 0 x 0 | 12,803 | 1 | start of the run on the centre line, z = 0 at both side edges |
@@ -77,7 +77,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-0618_CoveredWalk_Bay2m | companion | 2 x 2.76 x 3.38 | 2 x 0 x 0 | 19,180 | 6 | start of the bay on the centre line, z = 0 at the deck |
 | ORRA-0619_PathHairpin_LogSteps | primary | 3.03 x 3.82 x 2.11 | one-off | 25,031 | 15 | turning post on the ground, z = 0 at the lower path; the hillside lies towards -X |
 | ORRA-0620_LaneStair_SeatNiche | primary | 4.17 x 1.94 x 2.5 | 4.1 x 0 x 1.32 | 51,228 | 10 | foot of the lower flight on the centre line: x = 0 is the first riser, z = 0 lower grade; house wall side on +Y |
-| ORRA-1102_FlagRoad_CartTracks | primary | 4 x 4 x 0.24 | 4 x 4 x 0 | 31,034 | 1 | start of the run on the centre line, z = 0 at the walking surface |
+| ORRA-1102_FlagRoad_CartTracks | primary | 4 x 4 x 0.24 | 4 x 4 x 0 | 31,546 | 1 | start of the run on the centre line, z = 0 at the walking surface |
 | ORRA-1103_TramCrossing_FlaggedWalk | primary | 4 x 4 x 0.18 | 4 x 4 x 0 | 32,784 | 1 | start of the run on the centre line of street and track, z = 0 at the street surface and the rail head |
 | ORRA-1104_GravelRoad_GrassCentre | primary | 4.09 x 4.57 x 0.63 | 4 x 0 x 0 | 41,446 | 2 | start of the run on the centre line, z = 0 at the road edges |
 | ORRA-1105_EarthTrack_LogGutters | primary | 4.15 x 3.19 x 0.57 | 4 x 0 x 0 | 21,018 | 1 | start of the run on the centre line, z = 0 at both side edges |
@@ -86,8 +86,8 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1107_HeavyKerb_Straight2m | companion | 2 x 0.31 x 0.36 | 2 x 0 x 0 | 1,888 | 4 | start of the run, back edge on y = 0, tangent along +X, z = 0 at the road |
 | ORRA-1108_CornerKerb_ThreeBollards | primary | 2.31 x 2.31 x 1.21 | one-off | 15,168 | 9 | start of the arc, back edge of the kerb on y = 0, tangent along +X, z = 0 at the road |
 | ORRA-1109_CurbCut_CartEntry | primary | 4.4 x 1.26 x 0.94 | 4.4 x 0 x 0 | 20,022 | 7 | kerb line: back edge of the kerb on y = 0, start of the piece at x = 0, z = 0 at the road |
-| ORRA-1110_DeepChannel_StoneCovers | primary | 2 x 0.81 x 0.68 | 2 x 0 x 0 | 12,378 | 4 | start of the run on the centre line, z = 0 at the street |
-| ORRA-1110_DeepChannel_Open | companion | 2 x 0.81 x 0.56 | 2 x 0 x 0 | 9,976 | 3 | start of the run on the centre line, z = 0 at the street |
+| ORRA-1110_DeepChannel_StoneCovers | primary | 2 x 0.81 x 0.68 | 2 x 0 x 0 | 12,450 | 4 | start of the run on the centre line, z = 0 at the street |
+| ORRA-1110_DeepChannel_Open | companion | 2 x 0.81 x 0.56 | 2 x 0 x 0 | 10,046 | 3 | start of the run on the centre line, z = 0 at the street |
 | ORRA-1111_DrainGrate_TwinFrame | primary | 1.64 x 0.94 x 0.62 | one-off | 8,584 | 1 | centre of the frame, z = 0 at the street |
 | ORRA-1112_Culvert_TwinArch | primary | 8.4 x 4.13 x 3.25 | one-off | 87,482 | 9 | middle of the head wall on its front face (y = 0), z = 0 at the channel bed; water comes from -Y |
 | ORRA-1113_PromenadeWall_PierAndRails | primary | 3.1 x 0.6 x 1.5 | 3 x 0 x 0 | 16,392 | 3 | start of the run on the middle line of the wall, z = 0 at grade; the pier stands at the start |
@@ -192,10 +192,11 @@ Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
 
 ## What was checked
 
-Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 33 passed clean, 16 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
+Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 31 passed clean, 18 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
 
 Warnings:
 
+* ORRA-0601_LaneCobble_CentreGutter: loose_geometry: 5 loose vertices, 0 loose edges
 * ORRA-0605_GrassPath_TroddenLine: texel_density: M_BM_BarkFissured: 4.74x the density its 1.0 m tile implies
 * ORRA-0606_GardenSteps_SingleSlabs: texel_density: M_BM_BarkFissured: 2.63x the density its 1.0 m tile implies
 * ORRA-0612_Culvert_SlabCrossing: texel_density: M_BM_BarkFissured: 2.77x the density its 1.0 m tile implies
@@ -206,9 +207,12 @@ Warnings:
 * ORRA-0618_CoveredWalk_Bay2m: seam_x: 21 of 21 capped seam vertices are more than 1 mm from the opposite edge (worst 1380.5 mm): ends are closed, so a visible step, not a hole
 * ORRA-0619_PathHairpin_LogSteps: texel_density: M_BM_BarkFissured: 2.64x the density its 1.0 m tile implies
 * ORRA-0620_LaneStair_SeatNiche: texel_density: M_BM_BarkFissured: 3.57x the density its 1.0 m tile implies
+* ORRA-1102_FlagRoad_CartTracks: degenerate_triangles: 2 of 31546 triangles have (near) zero area
+* ORRA-1102_FlagRoad_CartTracks: loose_geometry: 2 loose vertices, 0 loose edges
 * ORRA-1104_GravelRoad_GrassCentre: seam_x: 1 of 169 open seam vertices are more than 1 mm from the opposite edge (worst 2.8 mm); all 9 capped seam vertices lie within 1 mm of the opposite edge
-* ORRA-1110_DeepChannel_StoneCovers: seam_x: all 86 open seam vertices lie within 1 mm of the opposite edge; 11 of 389 capped seam vertices are more than 1 mm from the opposite edge (worst 101.9 mm): ends are closed, so a visible step, not a hole
-* ORRA-1110_DeepChannel_Open: seam_x: all 84 open seam vertices lie within 1 mm of the opposite edge; 12 of 381 capped seam vertices are more than 1 mm from the opposite edge (worst 101.0 mm): ends are closed, so a visible step, not a hole
+* ORRA-1110_DeepChannel_StoneCovers: loose_geometry: 2 loose vertices, 0 loose edges
+* ORRA-1110_DeepChannel_StoneCovers: seam_x: 11 of 475 capped seam vertices are more than 1 mm from the opposite edge (worst 101.9 mm): ends are closed, so a visible step, not a hole
+* ORRA-1110_DeepChannel_Open: seam_x: 12 of 465 capped seam vertices are more than 1 mm from the opposite edge (worst 101.0 mm): ends are closed, so a visible step, not a hole
 * ORRA-1116_StoneBridge_ClampedPipe: pivot: origin is 2.520 m outside the bounds
 * ORRA-1117_PipeBridge_Approach_Anchors: normals: 0 zero-length/non-finite, 1.46% of corners oppose their face
 * ORRA-1118_CoveredCartBridge_LatticeBay3m: seam_x: all 112 open seam vertices lie within 1 mm of the opposite edge; 240 of 240 capped seam vertices are more than 1 mm from the opposite edge (worst 61.5 mm): ends are closed, so a visible step, not a hole

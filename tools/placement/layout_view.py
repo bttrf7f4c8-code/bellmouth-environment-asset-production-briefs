@@ -35,11 +35,23 @@ def flat(points, z, m, tile=2.):
 
 
 def haze(s, q):
-    """Air between the camera and far things: mixes the picture with one colour by distance, 1 - e^-3d at the given depth; the sky keeps its own colour."""
-    v = s.view_layers[0]; v.use_pass_mist = True; w = s.world.mist_settings; w.start, w.depth, w.falloff = q.get("start", 0), q["depth"], "LINEAR"
-    t = bpy.data.node_groups.new("Haze", "CompositorNodeTree"); t.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor"); s.compositing_node_group = t; s.render.use_compositing = True; s.render.compositor_device = "CPU"; N, K = t.nodes, t.links; r, o, m = N.new("CompositorNodeRLayers"), N.new("NodeGroupOutput"), N.new("ShaderNodeMix"); m.data_type = "RGBA"
-    def f(op, a, b): n = N.new("ShaderNodeMath"); n.operation = op; [K.new(x, n.inputs[i]) if hasattr(x, "links") else setattr(n.inputs[i], "default_value", x) for i, x in enumerate((a, b))]; return n.outputs[0]
-    d = r.outputs["Mist"]; g = f("MULTIPLY", f("SUBTRACT", 1., f("POWER", .0498, d)), f("LESS_THAN", d, .995)); K.new(g, m.inputs[0]); c = [i for i in m.inputs if i.type == "RGBA"]; K.new(r.outputs["Image"], c[0]); c[1].default_value = (*q["colour"], 1); K.new([i for i in m.outputs if i.type == "RGBA"][0], o.inputs[0])
+    """Air between the camera and far things: every surface turns towards one colour by distance, 1 - e^-3d at the given depth, also in the mirror image on water; the sky keeps its own colour.
+    It sits in the materials, so that glass, leaves and smoke with a soft edge keep their edge."""
+    s.cycles.transparent_max_bounces = 24
+    for m in [m for m in bpy.data.materials if m.node_tree]:
+        N, K = m.node_tree.nodes, m.node_tree.links; out = next((n for n in N if n.type == "OUTPUT_MATERIAL" and n.is_active_output), None)
+        if out is None or not out.inputs[0].links: continue
+        def f(op, a, b=None, clamp=False):
+            n = N.new("ShaderNodeMath"); n.operation = op; n.use_clamp = clamp
+            for i, x in enumerate((a, b)):
+                if x is not None: K.new(x, n.inputs[i]) if hasattr(x, "links") else setattr(n.inputs[i], "default_value", x)
+            return n.outputs[0]
+        src, cam, ray = out.inputs[0].links[0].from_socket, N.new("ShaderNodeCameraData"), N.new("ShaderNodeLightPath"); far = f("MAXIMUM", f("SUBTRACT", cam.outputs["View Distance"], float(q.get("start", 0))), 0.)
+        k = f("MULTIPLY", f("SUBTRACT", 1., f("EXPONENT", f("MULTIPLY", far, -3. / q["depth"]))), f("ADD", ray.outputs["Is Camera Ray"], ray.outputs["Is Glossy Ray"], True)); air = N.new("ShaderNodeEmission"); air.inputs[0].default_value = (*q["colour"], 1); mix = N.new("ShaderNodeMixShader"); K.new(k, mix.inputs[0]); K.new(src, mix.inputs[1]); K.new(air.outputs[0], mix.inputs[2]); top = mix.outputs[0]
+        b = src.node; a = b.inputs.get("Alpha") if b.type == "BSDF_PRINCIPLED" else None
+        if a is not None and a.links:          # cut-outs and smoke: the air belongs to the visible part only
+            w, t, c = a.links[0].from_socket, N.new("ShaderNodeBsdfTransparent"), N.new("ShaderNodeMixShader"); K.remove(a.links[0]); a.default_value = 1.; K.new(w, c.inputs[0]); K.new(t.outputs[0], c.inputs[1]); K.new(top, c.inputs[2]); top = c.outputs[0]
+        K.new(top, out.inputs[0])
 
 def around(box, far):
     """The stand-in sea: everything, or everything round a box that has its own water."""

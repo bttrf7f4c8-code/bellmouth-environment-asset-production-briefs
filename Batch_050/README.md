@@ -57,12 +57,12 @@ Everything else stands alone and needs no partner.
 | ORRA-1630_SoakedTerrace_8m | primary | 8 x 4.56 x 2.47 | 8 x 0 x 0 | 152,761 | 52 | start of the run (x = 0) at the lower grade, y = 0 in front of the first riser |
 | ORRA-1631_BogMound_PeatHags | primary | 7.98 x 6.95 x 1.3 | one-off | 153,298 | 56 | centre at ground; the rim of the 8 x 7 m footprint dips below z = 0 |
 | ORRA-1632_WetSlab_Runnels | primary | 5.51 x 4.79 x 1.48 | one-off | 88,514 | 45 | middle of the slab at ground, buried 0.3 m; low side towards -Y |
-| ORRA-1633_SeepShingle_8m | primary | 8 x 4 x 0.89 | 8 x 0 x 0 | 191,770 | 56 | start of the run (x = 0), water side at y = 0, land side at y = 4, both at z = 0 |
+| ORRA-1633_SeepShingle_8m | primary | 8 x 4 x 0.89 | 8 x 0 x 0 | 192,690 | 56 | start of the run (x = 0), water side at y = 0, land side at y = 4, both at z = 0 |
 | ORRA-1634_PipedBank_RootCurtain | primary | 6 x 3.91 x 1.88 | one-off | 122,898 | 4 | centre of the bank lip at the foot (x = 0, y = 0, z = 0), bank body to +Y, buried 0.36 m |
 | ORRA-1635_PittedClay_4m | primary | 4 x 4 x 0.15 | 4 x 4 x 0 | 137,952 | 1 | centre of the 4 x 4 m tile, z = 0 at the mean plate surface |
 | ORRA-1636_SpringMarsh_SedgeHumps | primary | 6.95 x 6.96 x 0.73 | 7 x 7 x 0 | 204,402 | 56 | centre of the 7 x 7 m footprint; edges at z = 0 except the outflow, hollow 0.4 m deep |
-| ORRA-1637_UndercutShelf_PoolRow | primary | 8 x 5.04 x 1.37 | 8 x 0 x 0 | 116,374 | 56 | start of the run (x = 0), seaward side y = 0, land side y = 5 at z = 0; lowest bench z = -0.98 |
-| ORRA-1638_SeepGully_SteppedNotch | primary | 6 x 4.79 x 3.85 | 6 x 0 x 0 | 147,280 | 56 | low end at x = 0, z = 0 at the foot, wall grows towards +X; foot strip reaches y = -0.8 |
+| ORRA-1637_UndercutShelf_PoolRow | primary | 8 x 5.04 x 1.37 | 8 x 0 x 0 | 119,120 | 56 | start of the run (x = 0), seaward side y = 0, land side y = 5 at z = 0; lowest bench z = -0.98 |
+| ORRA-1638_SeepGully_SteppedNotch | primary | 6 x 4.79 x 3.85 | 6 x 0 x 0 | 147,009 | 56 | low end at x = 0, z = 0 at the foot, wall grows towards +X; foot strip reaches y = -0.8 |
 | ORRA-1639_TerraceStream_FiveSills | primary | 6 x 4.13 x 2.42 | 6 x 0 x 0 | 105,658 | 75 | terrace side at the lower grade (x = 0, y = 0, z = 0) |
 | ORRA-1640_HangingValley_600m | primary | 600 x 409.03 x 121.73 | one-off | 24,736 | 0 | middle of the coast at the waterline (z = 0); the sea side faces -Y |
 | ORRA-2121_HoneycombCliff_8m | primary | 8 x 4.16 x 6.46 | 8 x 0 x 0 | 200,272 | 16 | start of the run (x = 0), z = 0 at the foot; cliff line at about y = 0.3, rock runs back to y = 3 |
@@ -76,16 +76,16 @@ Everything else stands alone and needs no partner.
 | ORRA-2126_NestHoleBank_6m | primary | 6 x 4 x 2.84 | 6 x 0 x 0 | 137,730 | 44 | start of the run (x = 0), z = 0 at the bank foot, face near y = 0.6, bank top z = 2.4 from about y = 1 to 2.6; foot strip reaches y = -1.4 at z = -0.3 |
 | ORRA-2127_TableRock_OnStem | primary | 4.61 x 3.66 x 3.55 | one-off | 125,520 | 4 | base centre of the stem at ground, buried 0.4 m |
 | ORRA-2128_WindowCave_RaisedChamber | primary | 8 x 6.04 x 6.46 | 8 x 0 x 0 | 223,070 | 79 | start of the run (x = 0), z = 0 at the foot; same line and ends as ORRA-0121, chamber to y = 4.5, shell to y = 5.0 |
-| ORRA-2129_ArchShelter_RockBench | primary | 8.61 x 5.8 x 4.16 | one-off | 213,358 | 61 | centre of the brow line (x = 0, y = 0) at ground, rock extends to +Y, buried 0.36 m |
+| ORRA-2129_ArchShelter_RockBench | primary | 9.03 x 5.68 x 4.16 | one-off | 221,620 | 67 | centre of the brow line (x = 0, y = 0) at ground, rock extends to +Y, buried 0.36 m |
 | ORRA-2130_TrackTerrace_Zigzag | primary | 8 x 4.53 x 2.44 | 8 x 0 x 0 | 106,086 | 53 | start of the run (x = 0) at the lower grade, y = 0 in front of the first riser |
 | ORRA-2131_BareMound_StoneStripes | primary | 8 x 6.96 x 1.38 | one-off | 123,436 | 56 | centre at ground; the rim of the 8 x 7 m footprint dips below z = 0 |
-| ORRA-2132_SheetSlab_PeelingDome | primary | 6.6 x 5.19 x 1.27 | one-off | 177,032 | 45 | middle of the slab at ground, buried 0.34 m |
-| ORRA-2133_HighShingle_SandFan | primary | 8 x 4 x 1.32 | 8 x 0 x 0 | 139,829 | 56 | start of the run (x = 0), water side at y = 0, land side at y = 4, both at z = 0 |
+| ORRA-2132_SheetSlab_PeelingDome | primary | 6.6 x 5.19 x 1.27 | one-off | 177,058 | 45 | middle of the slab at ground, buried 0.34 m |
+| ORRA-2133_HighShingle_SandFan | primary | 8 x 4 x 1.32 | 8 x 0 x 0 | 140,627 | 56 | start of the run (x = 0), water side at y = 0, land side at y = 4, both at z = 0 |
 | ORRA-2134_CrustedBank_RootArches | primary | 6.01 x 3.9 x 2.41 | one-off | 103,166 | 4 | centre of the bank lip at the foot (x = 0, y = 0, z = 0), bank body to +Y, buried 0.36 m |
 | ORRA-2135_CurledClay_4m | primary | 4 x 4 x 0.31 | 4 x 4 x 0 | 83,615 | 1 | centre of the 4 x 4 m tile, z = 0 at the mean plate middle |
 | ORRA-2136_DriedHollow_FiveRings | primary | 7 x 7 x 1.01 | 7 x 7 x 0 | 122,392 | 56 | centre of the 7 x 7 m footprint; edges at z = 0, floor about z = -0.48 |
-| ORRA-2137_SaltPanShelf_8m | primary | 8 x 5.03 x 1.34 | 8 x 0 x 0 | 97,336 | 56 | start of the run (x = 0), seaward side y = 0, land side y = 5 at z = 0; lowest bench z = -0.98 |
-| ORRA-2138_CapStoneGully_FourPillars | primary | 6 x 4.79 x 3.83 | 6 x 0 x 0 | 127,895 | 12 | low end at x = 0, z = 0 at the foot, wall grows towards +X; foot strip reaches y = -0.8 |
+| ORRA-2137_SaltPanShelf_8m | primary | 8 x 5.03 x 1.35 | 8 x 0 x 0 | 100,936 | 56 | start of the run (x = 0), seaward side y = 0, land side y = 5 at z = 0; lowest bench z = -0.98 |
+| ORRA-2138_CapStoneGully_FourPillars | primary | 6 x 4.79 x 3.83 | 6 x 0 x 0 | 127,624 | 12 | low end at x = 0, z = 0 at the foot, wall grows towards +X; foot strip reaches y = -0.8 |
 | ORRA-2139_RockRibTerrace_End | primary | 6 x 4.12 x 3.42 | 6 x 0 x 0 | 76,884 | 69 | terrace side at the lower grade (x = 0, y = 0, z = 0) |
 | ORRA-2140_SunlitRidge_FourStacks | primary | 600 x 453.75 x 127.32 | one-off | 24,960 | 0 | middle of the coast at the waterline (z = 0); the sea side faces -Y |
 | ORRA-2621_ScarCliff_LeaningPillar | primary | 8 x 4.6 x 6.46 | 8 x 0 x 0 | 235,516 | 18 | start of the run (x = 0), z = 0 at the foot; cliff line at about y = 0.3, rock runs back to y = 3 |
@@ -103,12 +103,12 @@ Everything else stands alone and needs no partner.
 | ORRA-2630_BreachedTerrace_StoneRamp | primary | 8 x 4.36 x 2.42 | 8 x 0 x 0 | 124,422 | 73 | start of the run (x = 0) at the lower grade, y = 0 in front of the first riser |
 | ORRA-2631_SlippedMound_TurfRafts | primary | 7.96 x 6.98 x 1.55 | one-off | 140,958 | 56 | centre at ground; the rim of the 8 x 7 m footprint dips below z = 0 |
 | ORRA-2632_TiltedPlates_BrokenSlab | primary | 7.2 x 5.8 x 1.05 | one-off | 169,378 | 8 | middle of the group at ground |
-| ORRA-2633_WashoverShingle_Breach | primary | 8 x 4 x 0.89 | 8 x 0 x 0 | 159,184 | 56 | start of the run (x = 0), water side at y = 0, land side at y = 4, both at z = 0 |
+| ORRA-2633_WashoverShingle_Breach | primary | 8 x 4 x 0.89 | 8 x 0 x 0 | 159,859 | 56 | start of the run (x = 0), water side at y = 0, land side at y = 4, both at z = 0 |
 | ORRA-2634_UpturnedRootPlate_Crater | primary | 6.29 x 4.8 x 3.56 | one-off | 123,456 | 7 | centre of the bank lip at the foot (x = 0, y = 0, z = 0), bank body to +Y, buried 0.36 m |
-| ORRA-2635_PushedClay_Ridges_4m | primary | 4 x 4 x 0.5 | 4 x 4 x 0 | 110,492 | 56 | centre of the 4 x 4 m tile, z = 0 at the level of the flat plates |
+| ORRA-2635_PushedClay_Ridges_4m | primary | 4 x 4 x 0.5 | 4 x 4 x 0 | 112,114 | 56 | centre of the 4 x 4 m tile, z = 0 at the level of the flat plates |
 | ORRA-2636_CollapseHole_TurfRim | primary | 6.96 x 6.96 x 1.9 | 7 x 7 x 0 | 150,254 | 56 | centre of the 7 x 7 m footprint; edges at z = 0, floor about z = -1.5 |
-| ORRA-2637_FaultShelf_8m | primary | 8 x 5.02 x 1.41 | 8 x 0 x 0 | 120,992 | 56 | start of the run (x = 0), seaward side y = 0, land side y = 5 at z = 0; lowest bench z = -0.98 |
-| ORRA-2638_SlipGully_Tongue | primary | 6 x 4.89 x 3.83 | 6 x 0 x 0 | 136,971 | 56 | low end at x = 0, z = 0 at the foot, wall grows towards +X; foot strip reaches y = -0.8 |
+| ORRA-2637_FaultShelf_8m | primary | 8 x 5.02 x 1.41 | 8 x 0 x 0 | 122,838 | 56 | start of the run (x = 0), seaward side y = 0, land side y = 5 at z = 0; lowest bench z = -0.98 |
+| ORRA-2638_SlipGully_Tongue | primary | 6 x 4.89 x 3.83 | 6 x 0 x 0 | 136,700 | 56 | low end at x = 0, z = 0 at the foot, wall grows towards +X; foot strip reaches y = -0.8 |
 | ORRA-2639_NaturalStair_TerraceEnd | primary | 6 x 4.12 x 2.41 | 6 x 0 x 0 | 95,130 | 3 | terrace side at the lower grade (x = 0, y = 0, z = 0) |
 | ORRA-2640_BrokenHeadland_FallenArch | primary | 600 x 321.42 x 79.94 | one-off | 26,106 | 0 | middle of the coast at the waterline (z = 0); the sea side faces -Y |
 
@@ -219,19 +219,24 @@ Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
 
 ## What was checked
 
-Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 62 passed clean, 7 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
+Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 58 passed clean, 11 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
 
 Warnings:
 
-* ORRA-1630_SoakedTerrace_8m: seam_x: 1 of 640 open seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm); all 3 capped seam vertices lie within 1 mm of the opposite edge
-* ORRA-2130_TrackTerrace_Zigzag: seam_x: 1 of 640 open seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm); all 3 capped seam vertices lie within 1 mm of the opposite edge
-* ORRA-2132_SheetSlab_PeelingDome: degenerate_triangles: 3 of 177032 triangles have (near) zero area
+* ORRA-1630_SoakedTerrace_8m: seam_x: all 48 open seam vertices lie within 1 mm of the opposite edge; 1 of 595 capped seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm): ends are closed, so a visible step, not a hole
+* ORRA-1633_SeepShingle_8m: loose_geometry: 6 loose vertices, 0 loose edges
+* ORRA-2130_TrackTerrace_Zigzag: seam_x: all 48 open seam vertices lie within 1 mm of the opposite edge; 1 of 595 capped seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm): ends are closed, so a visible step, not a hole
+* ORRA-2132_SheetSlab_PeelingDome: degenerate_triangles: 3 of 177058 triangles have (near) zero area
+* ORRA-2132_SheetSlab_PeelingDome: loose_geometry: 40 loose vertices, 0 loose edges
 * ORRA-2132_SheetSlab_PeelingDome: duplicate_faces: 2 triangles duplicate another one in the same place
-* ORRA-2135_CurledClay_4m: seam_x: all 1148 open seam vertices lie within 1 mm of the opposite edge; 1 of 40 capped seam vertices are more than 1 mm from the opposite edge (worst 1.5 mm): ends are closed, so a visible step, not a hole
-* ORRA-2135_CurledClay_4m: seam_y: 1 of 1122 open seam vertices are more than 1 mm from the opposite edge (worst 4.2 mm); all 39 capped seam vertices lie within 1 mm of the opposite edge
-* ORRA-2630_BreachedTerrace_StoneRamp: seam_x: 1 of 640 open seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm); all 3 capped seam vertices lie within 1 mm of the opposite edge
-* ORRA-2635_PushedClay_Ridges_4m: seam_x: all 1328 open seam vertices lie within 1 mm of the opposite edge; 1 of 36 capped seam vertices are more than 1 mm from the opposite edge (worst 19.1 mm): ends are closed, so a visible step, not a hole
-* ORRA-2635_PushedClay_Ridges_4m: seam_y: all 1384 open seam vertices lie within 1 mm of the opposite edge; 2 of 50 capped seam vertices are more than 1 mm from the opposite edge (worst 1.7 mm): ends are closed, so a visible step, not a hole
+* ORRA-2133_HighShingle_SandFan: loose_geometry: 6 loose vertices, 0 loose edges
+* ORRA-2135_CurledClay_4m: seam_x: all 625 open seam vertices lie within 1 mm of the opposite edge; 1 of 581 capped seam vertices are more than 1 mm from the opposite edge (worst 1.5 mm): ends are closed, so a visible step, not a hole
+* ORRA-2135_CurledClay_4m: seam_y: all 592 open seam vertices lie within 1 mm of the opposite edge; 1 of 579 capped seam vertices are more than 1 mm from the opposite edge (worst 4.2 mm): ends are closed, so a visible step, not a hole
+* ORRA-2137_SaltPanShelf_8m: loose_geometry: 2 loose vertices, 0 loose edges
+* ORRA-2630_BreachedTerrace_StoneRamp: seam_x: all 48 open seam vertices lie within 1 mm of the opposite edge; 1 of 595 capped seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm): ends are closed, so a visible step, not a hole
+* ORRA-2633_WashoverShingle_Breach: loose_geometry: 9 loose vertices, 0 loose edges
+* ORRA-2635_PushedClay_Ridges_4m: seam_x: 1 of 1788 capped seam vertices are more than 1 mm from the opposite edge (worst 19.1 mm): ends are closed, so a visible step, not a hole
+* ORRA-2635_PushedClay_Ridges_4m: seam_y: 2 of 1735 capped seam vertices are more than 1 mm from the opposite edge (worst 1.7 mm): ends are closed, so a visible step, not a hole
 * ORRA-2639_NaturalStair_TerraceEnd: degenerate_triangles: 1 of 95130 triangles have (near) zero area
 
 ## Not verified
@@ -255,7 +260,7 @@ The `_assembly_*.png` pictures place the finished meshes together with modules o
 ## Known weak points
 * **Nothing has been seen in Unreal.** The large pieces have up to 325,877 triangles and are meant for Nanite; without Nanite they need LODs.
 * **Backs are open.** Cliffs, banks and terraces have no rear face; they must be pushed into the landscape or against each other.
-* **Ends:** each module end is closed with a plain sheet of earth about 1.5 cm inside the rock. It is there so that nobody looks into a hollow shell, not to be looked at.
+* **Ends:** each module end is closed with a plain face, flush with the end or up to about 1.5 cm behind it. It is there so that nobody looks into a hollow shell, not to be looked at. Land sides that go into the ground stay open.
 * **Backdrops** use the coarse rock of the older coast silhouettes. From close by it looks like bark, not like rock.
 * **Collision on open ground, in caves and under ledges** is fitted to the visible surface (`ground_hulls.py`): the plan is cut into up to 60 sloping rectangles per piece, cave roofs into up to 44 more. Measured on the finished files, the middle of the difference lies between -1.2 and +1.4 cm for every piece; on open ground 90 % of the points lie within about 13 cm (gravel chute `2125`: 19 cm). At the edges of caves and ledges it is more. Single pebbles and stones under about 0.15 m have none. Hollows lower than 1.2 m are closed, because nobody can stand there.
 * **Thin parts have no collision:** roots (`1634`, `2134`, `2634`), weed (`1637`), hanging moss (`1621`).

@@ -136,5 +136,6 @@ def _with_parts():
         else: cu(obj, path, **k)
     core.frame_preview, core.closeup = preview, close
 def main():
+    import cut_caps; cut_caps.wrap(B, ("ProvisionsStore_Front", "CarpenterShop_Front"))          # closed end faces at the two sides of the facade
     _with_parts(); _sr = core.setup_render; core.setup_render = lambda w=960, h=600, samples=24, threads=2: _sr(w, h, samples, threads); return B.run()
 if __name__ == "__main__": main()

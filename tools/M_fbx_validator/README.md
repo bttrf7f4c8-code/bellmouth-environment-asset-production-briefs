@@ -25,7 +25,7 @@ It needs `bpy` and was built and tested with the `bpy` 5.2.6 module. The second 
 | `normals` | zero-length, or over 20% oppose their face | over 1% |
 | `winding` | a closed shell is inside out, or neighbours disagree | |
 | `ucx_*` | wrong count or name, not convex, open, inside out, far too big | sticks out noticeably |
-| `seam_x`, `seam_y` | open edges on opposite module faces differ by over 1 mm | up to 1% of them, or closed ends that differ (a step, not a hole) |
+| `seam_x`, `seam_y` | open edges on opposite module faces differ by over 1 mm | up to 1% of them, or closed ends that differ (a step, not a hole); a closing face up to 6 mm behind the end counts as closed |
 | `pivot`, `loose_geometry` | | origin outside the bounds; loose vertices |
 
 At batch level it checks that textures exist with power-of-two sizes, the 1 m reference cube, and FBX files nobody listed. All thresholds are in the `T` table at the top of the script and are copied into each report.

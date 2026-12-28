@@ -1,6 +1,6 @@
 # Validation: Batch_050
 
-69 assets re-imported in Blender 5.2.6 LTS: **62 pass, 7 pass with warnings, 0 fail**. Batch-level checks: PASS.
+69 assets re-imported in Blender 5.2.6 LTS: **58 pass, 11 pass with warnings, 0 fail**. Batch-level checks: PASS.
 
 This covers the files only. Nothing here was tested in Unreal.
 
@@ -18,15 +18,15 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1627_TufaLedge_CurtainAndPillar | PASS | 317012 | 80 | 6.59 x 5.44 x 3.97 |  |
 | ORRA-1628_SpringCave_DryStep | PASS | 283902 | 85 | 8.00 x 7.49 x 6.46 |  |
 | ORRA-1629_WeepShelter_FourBasins | PASS | 210503 | 70 | 7.62 x 5.46 x 3.89 |  |
-| ORRA-1630_SoakedTerrace_8m | WARN | 152761 | 52 | 8.00 x 4.56 x 2.47 | WARN `seam_x`: 1 of 640 open seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm); all 3 capped seam vertices lie within 1 mm of the opposite edge |
+| ORRA-1630_SoakedTerrace_8m | WARN | 152761 | 52 | 8.00 x 4.56 x 2.47 | WARN `seam_x`: all 48 open seam vertices lie within 1 mm of the opposite edge; 1 of 595 capped seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm): ends are closed, so a visible step, not a hole |
 | ORRA-1631_BogMound_PeatHags | PASS | 153298 | 56 | 7.98 x 6.95 x 1.30 |  |
 | ORRA-1632_WetSlab_Runnels | PASS | 88514 | 45 | 5.51 x 4.79 x 1.48 |  |
-| ORRA-1633_SeepShingle_8m | PASS | 191770 | 56 | 8.00 x 4.00 x 0.89 |  |
+| ORRA-1633_SeepShingle_8m | WARN | 192690 | 56 | 8.00 x 4.00 x 0.89 | WARN `loose_geometry`: 6 loose vertices, 0 loose edges |
 | ORRA-1634_PipedBank_RootCurtain | PASS | 122898 | 4 | 6.00 x 3.91 x 1.88 |  |
 | ORRA-1635_PittedClay_4m | PASS | 137952 | 1 | 4.00 x 4.00 x 0.15 |  |
 | ORRA-1636_SpringMarsh_SedgeHumps | PASS | 204402 | 56 | 6.95 x 6.96 x 0.73 |  |
-| ORRA-1637_UndercutShelf_PoolRow | PASS | 116374 | 56 | 8.00 x 5.04 x 1.37 |  |
-| ORRA-1638_SeepGully_SteppedNotch | PASS | 147280 | 56 | 6.00 x 4.79 x 3.85 |  |
+| ORRA-1637_UndercutShelf_PoolRow | PASS | 119120 | 56 | 8.00 x 5.04 x 1.37 |  |
+| ORRA-1638_SeepGully_SteppedNotch | PASS | 147009 | 56 | 6.00 x 4.79 x 3.85 |  |
 | ORRA-1639_TerraceStream_FiveSills | PASS | 105658 | 75 | 6.00 x 4.13 x 2.42 |  |
 | ORRA-1640_HangingValley_600m | PASS | 24736 | 0 | 600.00 x 409.03 x 121.73 |  |
 | ORRA-2121_HoneycombCliff_8m | PASS | 200272 | 16 | 8.00 x 4.16 x 6.46 |  |
@@ -40,16 +40,16 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2126_NestHoleBank_6m | PASS | 137730 | 44 | 6.00 x 4.00 x 2.84 |  |
 | ORRA-2127_TableRock_OnStem | PASS | 125520 | 4 | 4.61 x 3.66 x 3.55 |  |
 | ORRA-2128_WindowCave_RaisedChamber | PASS | 223070 | 79 | 8.00 x 6.04 x 6.46 |  |
-| ORRA-2129_ArchShelter_RockBench | PASS | 213358 | 61 | 8.61 x 5.80 x 4.16 |  |
-| ORRA-2130_TrackTerrace_Zigzag | WARN | 106086 | 53 | 8.00 x 4.53 x 2.44 | WARN `seam_x`: 1 of 640 open seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm); all 3 capped seam vertices lie within 1 mm of the opposite edge |
+| ORRA-2129_ArchShelter_RockBench | PASS | 221620 | 67 | 9.03 x 5.68 x 4.16 |  |
+| ORRA-2130_TrackTerrace_Zigzag | WARN | 106086 | 53 | 8.00 x 4.53 x 2.44 | WARN `seam_x`: all 48 open seam vertices lie within 1 mm of the opposite edge; 1 of 595 capped seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm): ends are closed, so a visible step, not a hole |
 | ORRA-2131_BareMound_StoneStripes | PASS | 123436 | 56 | 8.00 x 6.96 x 1.38 |  |
-| ORRA-2132_SheetSlab_PeelingDome | WARN | 177032 | 45 | 6.60 x 5.19 x 1.27 | WARN `degenerate_triangles`: 3 of 177032 triangles have (near) zero area<br>WARN `duplicate_faces`: 2 triangles duplicate another one in the same place |
-| ORRA-2133_HighShingle_SandFan | PASS | 139829 | 56 | 8.00 x 4.00 x 1.32 |  |
+| ORRA-2132_SheetSlab_PeelingDome | WARN | 177058 | 45 | 6.60 x 5.19 x 1.27 | WARN `degenerate_triangles`: 3 of 177058 triangles have (near) zero area<br>WARN `loose_geometry`: 40 loose vertices, 0 loose edges<br>WARN `duplicate_faces`: 2 triangles duplicate another one in the same place |
+| ORRA-2133_HighShingle_SandFan | WARN | 140627 | 56 | 8.00 x 4.00 x 1.32 | WARN `loose_geometry`: 6 loose vertices, 0 loose edges |
 | ORRA-2134_CrustedBank_RootArches | PASS | 103166 | 4 | 6.01 x 3.90 x 2.41 |  |
-| ORRA-2135_CurledClay_4m | WARN | 83615 | 1 | 4.00 x 4.00 x 0.31 | WARN `seam_x`: all 1148 open seam vertices lie within 1 mm of the opposite edge; 1 of 40 capped seam vertices are more than 1 mm from the opposite edge (worst 1.5 mm): ends are closed, so a visible step, not a hole<br>WARN `seam_y`: 1 of 1122 open seam vertices are more than 1 mm from the opposite edge (worst 4.2 mm); all 39 capped seam vertices lie within 1 mm of the opposite edge |
+| ORRA-2135_CurledClay_4m | WARN | 83615 | 1 | 4.00 x 4.00 x 0.31 | WARN `seam_x`: all 625 open seam vertices lie within 1 mm of the opposite edge; 1 of 581 capped seam vertices are more than 1 mm from the opposite edge (worst 1.5 mm): ends are closed, so a visible step, not a hole<br>WARN `seam_y`: all 592 open seam vertices lie within 1 mm of the opposite edge; 1 of 579 capped seam vertices are more than 1 mm from the opposite edge (worst 4.2 mm): ends are closed, so a visible step, not a hole |
 | ORRA-2136_DriedHollow_FiveRings | PASS | 122392 | 56 | 7.00 x 7.00 x 1.01 |  |
-| ORRA-2137_SaltPanShelf_8m | PASS | 97336 | 56 | 8.00 x 5.03 x 1.34 |  |
-| ORRA-2138_CapStoneGully_FourPillars | PASS | 127895 | 12 | 6.00 x 4.79 x 3.83 |  |
+| ORRA-2137_SaltPanShelf_8m | WARN | 100936 | 56 | 8.00 x 5.03 x 1.35 | WARN `loose_geometry`: 2 loose vertices, 0 loose edges |
+| ORRA-2138_CapStoneGully_FourPillars | PASS | 127624 | 12 | 6.00 x 4.79 x 3.83 |  |
 | ORRA-2139_RockRibTerrace_End | PASS | 76884 | 69 | 6.00 x 4.12 x 3.42 |  |
 | ORRA-2140_SunlitRidge_FourStacks | PASS | 24960 | 0 | 600.00 x 453.75 x 127.32 |  |
 | ORRA-2621_ScarCliff_LeaningPillar | PASS | 235516 | 18 | 8.00 x 4.60 x 6.46 |  |
@@ -64,15 +64,15 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2627_FallenLedge_Ramp | PASS | 195316 | 70 | 8.03 x 6.13 x 2.36 |  |
 | ORRA-2628_RoofFallCave_Skylight | PASS | 299903 | 80 | 8.00 x 5.93 x 6.47 |  |
 | ORRA-2629_HalfDownShelter_RoofSlab | PASS | 217810 | 71 | 7.91 x 5.28 x 3.33 |  |
-| ORRA-2630_BreachedTerrace_StoneRamp | WARN | 124422 | 73 | 8.00 x 4.36 x 2.42 | WARN `seam_x`: 1 of 640 open seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm); all 3 capped seam vertices lie within 1 mm of the opposite edge |
+| ORRA-2630_BreachedTerrace_StoneRamp | WARN | 124422 | 73 | 8.00 x 4.36 x 2.42 | WARN `seam_x`: all 48 open seam vertices lie within 1 mm of the opposite edge; 1 of 595 capped seam vertices are more than 1 mm from the opposite edge (worst 10.0 mm): ends are closed, so a visible step, not a hole |
 | ORRA-2631_SlippedMound_TurfRafts | PASS | 140958 | 56 | 7.96 x 6.98 x 1.55 |  |
 | ORRA-2632_TiltedPlates_BrokenSlab | PASS | 169378 | 8 | 7.20 x 5.80 x 1.05 |  |
-| ORRA-2633_WashoverShingle_Breach | PASS | 159184 | 56 | 8.00 x 4.00 x 0.89 |  |
+| ORRA-2633_WashoverShingle_Breach | WARN | 159859 | 56 | 8.00 x 4.00 x 0.89 | WARN `loose_geometry`: 9 loose vertices, 0 loose edges |
 | ORRA-2634_UpturnedRootPlate_Crater | PASS | 123456 | 7 | 6.29 x 4.80 x 3.56 |  |
-| ORRA-2635_PushedClay_Ridges_4m | WARN | 110492 | 56 | 4.00 x 4.00 x 0.50 | WARN `seam_x`: all 1328 open seam vertices lie within 1 mm of the opposite edge; 1 of 36 capped seam vertices are more than 1 mm from the opposite edge (worst 19.1 mm): ends are closed, so a visible step, not a hole<br>WARN `seam_y`: all 1384 open seam vertices lie within 1 mm of the opposite edge; 2 of 50 capped seam vertices are more than 1 mm from the opposite edge (worst 1.7 mm): ends are closed, so a visible step, not a hole |
+| ORRA-2635_PushedClay_Ridges_4m | WARN | 112114 | 56 | 4.00 x 4.00 x 0.50 | WARN `seam_x`: 1 of 1788 capped seam vertices are more than 1 mm from the opposite edge (worst 19.1 mm): ends are closed, so a visible step, not a hole<br>WARN `seam_y`: 2 of 1735 capped seam vertices are more than 1 mm from the opposite edge (worst 1.7 mm): ends are closed, so a visible step, not a hole |
 | ORRA-2636_CollapseHole_TurfRim | PASS | 150254 | 56 | 6.96 x 6.96 x 1.90 |  |
-| ORRA-2637_FaultShelf_8m | PASS | 120992 | 56 | 8.00 x 5.02 x 1.41 |  |
-| ORRA-2638_SlipGully_Tongue | PASS | 136971 | 56 | 6.00 x 4.89 x 3.83 |  |
+| ORRA-2637_FaultShelf_8m | PASS | 122838 | 56 | 8.00 x 5.02 x 1.41 |  |
+| ORRA-2638_SlipGully_Tongue | PASS | 136700 | 56 | 6.00 x 4.89 x 3.83 |  |
 | ORRA-2639_NaturalStair_TerraceEnd | WARN | 95130 | 3 | 6.00 x 4.12 x 2.41 | WARN `degenerate_triangles`: 1 of 95130 triangles have (near) zero area |
 | ORRA-2640_BrokenHeadland_FallenArch | PASS | 26106 | 0 | 600.00 x 321.42 x 79.94 |  |
 

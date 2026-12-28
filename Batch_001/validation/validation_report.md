@@ -1,23 +1,17 @@
 # Validation: Batch_001
 
-29 assets re-imported in Blender 5.2.6 LTS: **19 pass, 10 pass with warnings, 0 fail**. Batch-level checks: PASS.
+29 assets re-imported in Blender 5.2.6 LTS: **17 pass, 12 pass with warnings, 0 fail**. Batch-level checks: PASS.
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
-| ORRA-0101_CobbleRoad_A | WARN | 164012 | 1 | 4.00 x 4.00 x 0.14 | WARN `seam_x`: 2 of 1372 open seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm); 1 of 35 capped seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm): ends are closed, so a visible step, not a hole<br>WARN `seam_y`: 7 of 1294 open seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm); 7 of 73 capped seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm): ends are closed, so a visible step, not a hole |
-| ORRA-0101_CobbleRoad_B | WARN | 167204 | 1 | 4.00 x 4.00 x 0.14 | WARN `seam_x`: 2 of 1372 open seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm); 1 of 35 capped seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm): ends are closed, so a visible step, not a hole<br>WARN `seam_y`: 7 of 1294 open seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm); 7 of 73 capped seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm): ends are closed, so a visible step, not a hole |
-| ORRA-0102_FlagPath_A | PASS | 17172 | 1 | 2.00 x 2.00 x 0.11 |  |
-| ORRA-0102_FlagPath_B | PASS | 17148 | 1 | 2.00 x 2.00 x 0.11 |  |
-| ORRA-0102_FlagPath_QuarterR2 | PASS | 12545 | 1 | 2.00 x 2.00 x 0.08 |  |
-| ORRA-0103_WetSettsCrossing | PASS | 129019 | 1 | 4.00 x 4.00 x 0.12 |  |
+| ORRA-0101_CobbleRoad_A | WARN | 165407 | 1 | 4.00 x 4.00 x 0.14 | WARN `loose_geometry`: 67 loose vertices, 0 loose edges<br>WARN `seam_x`: 2 of 1848 open seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm); 1 of 41 capped seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm): ends are closed, so a visible step, not a hole<br>WARN `seam_y`: 6 of 1598 open seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm); 6 of 77 capped seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm): ends are closed, so a visible step, not a hole |
+| ORRA-0101_CobbleRoad_B | WARN | 168599 | 1 | 4.00 x 4.00 x 0.14 | WARN `loose_geometry`: 67 loose vertices, 0 loose edges<br>WARN `seam_x`: 2 of 1848 open seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm); 1 of 41 capped seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm): ends are closed, so a visible step, not a hole<br>WARN `seam_y`: 6 of 1598 open seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm); 6 of 77 capped seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm): ends are closed, so a visible step, not a hole |
+| ORRA-0102_FlagPath_A | PASS | 17674 | 1 | 2.00 x 2.00 x 0.11 |  |
+| ORRA-0102_FlagPath_B | PASS | 17650 | 1 | 2.00 x 2.00 x 0.11 |  |
+| ORRA-0102_FlagPath_QuarterR2 | PASS | 12813 | 1 | 2.00 x 2.00 x 0.08 |  |
+| ORRA-0103_WetSettsCrossing | WARN | 130041 | 1 | 4.00 x 4.00 x 0.12 | WARN `loose_geometry`: 16 loose vertices, 0 loose edges |
 | ORRA-0103_WetSettsCrossing_Puddles | PASS | 1290 | 0 | 3.29 x 2.71 x 0.00 |  |
 | ORRA-0104_GravelLane | PASS | 65716 | 1 | 4.00 x 4.00 x 0.17 |  |
 | ORRA-0105_EarthPath_A | WARN | 23991 | 1 | 2.00 x 2.00 x 0.19 | WARN `seam_x`: 1 of 563 open seam vertices are more than 1 mm from the opposite edge (worst 2.0 mm); all 9 capped seam vertices lie within 1 mm of the opposite edge |
@@ -35,7 +29,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0113_LowRetainingWall_B | WARN | 16620 | 1 | 2.00 x 0.46 x 1.09 | WARN `seam_x`: 6 of 514 capped seam vertices are more than 1 mm from the opposite edge (worst 110.8 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0114_TerracedWall | PASS | 81362 | 3 | 4.00 x 1.66 x 2.66 |  |
 | ORRA-0115_TimberBoardwalk | WARN | 32988 | 3 | 2.00 x 2.03 x 1.67 | WARN `seam_x`: 18 of 42 capped seam vertices are more than 1 mm from the opposite edge (worst 94.0 mm): ends are closed, so a visible step, not a hole |
-| ORRA-0116_StoneFootbridge | PASS | 269946 | 26 | 6.00 x 2.79 x 3.03 |  |
+| ORRA-0116_StoneFootbridge | WARN | 270302 | 26 | 6.00 x 2.79 x 3.03 | WARN `loose_geometry`: 6 loose vertices, 0 loose edges |
 | ORRA-0117_RopeDeck_Bay2m | WARN | 19808 | 6 | 2.00 x 1.42 x 1.14 | WARN `texel_density`: M_BM_RopeFibre: 2.03x the density its 0.125 m tile implies |
 | ORRA-0117_RopeDeck_Span8m | PASS | 93090 | 30 | 10.81 x 2.13 x 2.12 |  |
 | ORRA-0118_CoveredBridgePortal | PASS | 126570 | 10 | 2.48 x 4.79 x 5.37 |  |

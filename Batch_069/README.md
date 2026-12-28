@@ -67,7 +67,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1602_QuayStreet_BendRight90 | companion | 4 x 4 x 0.17 | one-off | 28,428 | 5 | start joint on the centre line, z = 0 at the walking surface; the open channel lies on the left (+Y) |
 | ORRA-1602_QuayStreet_BendLeft45 | companion | 2.83 x 4 x 0.18 | one-off | 10,700 | 1 | start joint on the centre line, z = 0 at the walking surface; the open channel lies on the left (+Y) |
 | ORRA-1602_QuayStreet_BendRight45 | companion | 2.83 x 4 x 0.17 | one-off | 11,992 | 5 | start joint on the centre line, z = 0 at the walking surface; the open channel lies on the left (+Y) |
-| ORRA-0102_FlagPath_Wedge45 | companion | 1.41 x 2 x 0.11 | one-off | 7,167 | 1 | start joint on the centre line, z = 0 at the walking surface |
+| ORRA-0102_FlagPath_Wedge45 | companion | 1.41 x 2 x 0.11 | one-off | 7,371 | 1 | start joint on the centre line, z = 0 at the walking surface |
 
 ### Notes per asset
 
@@ -114,8 +114,11 @@ Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
 
 ## What was checked
 
-Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 23 passed clean, 0 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
+Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 22 passed clean, 1 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
 
+Warnings:
+
+* ORRA-0102_FlagPath_Wedge45: loose_geometry: 1 loose vertices, 0 loose edges
 
 ## Not verified
 

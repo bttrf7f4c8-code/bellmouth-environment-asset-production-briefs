@@ -745,4 +745,5 @@ if __name__ == "__main__":
     B.add(138, "GullyWall", "Gully wall transition module", CAT, gully)
     B.add(139, "TerraceEndTransition", "Terraced slope edge transition", CAT, terrace_end)
     B.add(140, "FarCoastalRidge", "Far-distance coastal ridge silhouette", CAT, far_ridge, lod="No Nanite needed, single LOD")
+    import cut_caps; cut_caps.wrap(B, ("ShingleBank", "TidalRockShelf", "CrackedClayTile"), sections=("SandstoneCliff", "CliffCaveMouth", "TidalRockShelf", "GullyWall", "HillsideTerrace", "TerraceEndTransition"), settle=("SandstoneCliff", "CliffCaveMouth", "TidalRockShelf", "GullyWall"))
     B.run()

@@ -253,6 +253,7 @@ def main():
     old = {106: "MossySteps", 116: "StoneFootbridge", 117: "RopeDeck_Span8m", 118: "CoveredBridgePortal", 120: "StairRestLanding"}
     for i in B.items:
         if i["num"] in old and i["desc"].endswith("_Light"): f0 = i["fn"]; s0 = key_seed(catalog_ids(i["num"])[0], old[i["num"]]); i["fn"] = lambda seed, f0=f0, s0=s0, o=old[i["num"]], **k: (lambda d: {**d, "notes": f"Light version of {o}: same stones, same size, pivot, joints and collision, so it swaps one to one. " + d.get("notes", "")})(f0(s0, **k))
+    import cut_caps; cut_caps.wrap(B, ("CobbleRoad_Calm_A", "CobbleRoad_Calm_B", "StoneFootbridge_Light",))
     return B.run()
 
 if __name__ == "__main__": main()

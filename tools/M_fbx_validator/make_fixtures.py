@@ -179,6 +179,10 @@ def build(root):
     v, q = tile(); o, a, h = std("LooseVertex", [(v + [(0, 0, .2)], q, 1), (*box((0, 0, .1), (.5, .3, .3)), 0)]); f.save(entry(o, a, h), "loose_geometry", "WARN")
     o, a, h = std("BrokenSeam", good_parts(phase_break=True)); f.save(entry(o, a, h, "xy"), "seam_x")
     v, q = box((1, 0, .2), (2, .3, .4)); v = [(x, y, z + .03 * (x > 1 and z > .2)) for x, y, z in v]; n = nm("SteppedCappedEnds"); o = make(n, [(v, q, 0)], slots=["M_BM_TestStone"]); hull(n, 0, box((1, 0, .2), (2, .3, .4))[0]); f.save(entry(o, n[:9], 1, "x", (2, 1, 0)), "seam_x", "WARN")
+    # tube whose two ends differ: closed 4 mm behind the end (a step), and closed only 20 mm behind it (you look into the rim)
+    for name, back, lv in (("SteppedRecessedCaps", .004, "WARN"), ("DeepRecessedCaps", .02, "FAIL")):
+        v, q = box((1, 0, .2), (2, .3, .4)); v = [(x, y, z + .03 * (x > 1 and z > .2)) for x, y, z in v]; sides = [c for c in q if len({round(v[a][0], 6) for a in c}) > 1]; caps = [c for c in q if c not in sides]
+        P = [(v, sides, 0)] + [([(abs(v[a][0] - back), v[a][1], v[a][2]) for a in c], [(0, 1, 2, 3)], 0) for c in caps]; n = nm(name); o = make(n, P, slots=["M_BM_TestStone"]); hull(n, 0, box((1, 0, .2), (2, .3, .4))[0]); f.save(entry(o, n[:9], 1, "x", (2, 1, 0)), "seam_x", lv)
     v, q = tile(); v[40] = (float("nan"), v[40][1], v[40][2]); o, a, h = std("NaNVertex", [(v, q, 1), (*box((0, 0, .1), (.5, .3, .3)), 0)]); f.save(entry(o, a, h), "finite_coords")
     o, a, h = std("OffsetNode"); e = entry(o, a, h); o.location = (.5, 0, 0); f.save(e, "transforms")
     P = [([(x + 30, y, z) for x, y, z in v], q, s) for v, q, s in good_parts()]; o, a, h = std("FarPivot", P, ucx=False); hull(o.name, 0, box((30, 0, -.1), (2, 2, .2))[0]); f.save(entry(o, a, 1), "pivot", "WARN")

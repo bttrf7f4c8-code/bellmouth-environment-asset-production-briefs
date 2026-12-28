@@ -1,6 +1,6 @@
 # Validation: Batch_069
 
-23 assets re-imported in Blender 5.2.6 LTS: **23 pass, 0 pass with warnings, 0 fail**. Batch-level checks: PASS.
+23 assets re-imported in Blender 5.2.6 LTS: **22 pass, 1 pass with warnings, 0 fail**. Batch-level checks: PASS.
 
 This covers the files only. Nothing here was tested in Unreal.
 
@@ -28,7 +28,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1602_QuayStreet_BendRight90 | PASS | 28428 | 5 | 4.00 x 4.00 x 0.17 |  |
 | ORRA-1602_QuayStreet_BendLeft45 | PASS | 10700 | 1 | 2.83 x 4.00 x 0.18 |  |
 | ORRA-1602_QuayStreet_BendRight45 | PASS | 11992 | 5 | 2.83 x 4.00 x 0.17 |  |
-| ORRA-0102_FlagPath_Wedge45 | PASS | 7167 | 1 | 1.41 x 2.00 x 0.11 |  |
+| ORRA-0102_FlagPath_Wedge45 | WARN | 7371 | 1 | 1.41 x 2.00 x 0.11 | WARN `loose_geometry`: 1 loose vertices, 0 loose edges |
 
 ## Batch-level
 

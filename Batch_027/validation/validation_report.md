@@ -1,18 +1,12 @@
 # Validation: Batch_027
 
-49 assets re-imported in Blender 5.2.6 LTS: **33 pass, 16 pass with warnings, 0 fail**. Batch-level checks: PASS.
+49 assets re-imported in Blender 5.2.6 LTS: **31 pass, 18 pass with warnings, 0 fail**. Batch-level checks: PASS.
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
-| ORRA-0601_LaneCobble_CentreGutter | PASS | 13488 | 3 | 2.00 x 1.60 x 0.22 |  |
+| ORRA-0601_LaneCobble_CentreGutter | WARN | 13698 | 3 | 2.00 x 1.60 x 0.22 | WARN `loose_geometry`: 5 loose vertices, 0 loose edges |
 | ORRA-0603_SteppingStones_LaneCrossing | PASS | 15788 | 4 | 2.00 x 2.40 x 0.35 |  |
 | ORRA-0604_GravelWalk_BoardEdge | PASS | 14269 | 1 | 2.04 x 1.63 x 0.41 |  |
 | ORRA-0605_GrassPath_TroddenLine | WARN | 12803 | 1 | 2.12 x 1.94 x 0.32 | WARN `texel_density`: M_BM_BarkFissured: 4.74x the density its 1.0 m tile implies |
@@ -32,7 +26,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0618_CoveredWalk_Bay2m | WARN | 19180 | 6 | 2.00 x 2.76 x 3.38 | WARN `seam_x`: 21 of 21 capped seam vertices are more than 1 mm from the opposite edge (worst 1380.5 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0619_PathHairpin_LogSteps | WARN | 25031 | 15 | 3.03 x 3.82 x 2.11 | WARN `texel_density`: M_BM_BarkFissured: 2.64x the density its 1.0 m tile implies |
 | ORRA-0620_LaneStair_SeatNiche | WARN | 51228 | 10 | 4.17 x 1.94 x 2.50 | WARN `texel_density`: M_BM_BarkFissured: 3.57x the density its 1.0 m tile implies |
-| ORRA-1102_FlagRoad_CartTracks | PASS | 31034 | 1 | 4.00 x 4.00 x 0.24 |  |
+| ORRA-1102_FlagRoad_CartTracks | WARN | 31546 | 1 | 4.00 x 4.00 x 0.24 | WARN `degenerate_triangles`: 2 of 31546 triangles have (near) zero area<br>WARN `loose_geometry`: 2 loose vertices, 0 loose edges |
 | ORRA-1103_TramCrossing_FlaggedWalk | PASS | 32784 | 1 | 4.00 x 4.00 x 0.18 |  |
 | ORRA-1104_GravelRoad_GrassCentre | WARN | 41446 | 2 | 4.09 x 4.57 x 0.63 | WARN `seam_x`: 1 of 169 open seam vertices are more than 1 mm from the opposite edge (worst 2.8 mm); all 9 capped seam vertices lie within 1 mm of the opposite edge |
 | ORRA-1105_EarthTrack_LogGutters | PASS | 21018 | 1 | 4.15 x 3.19 x 0.57 |  |
@@ -41,8 +35,8 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-1107_HeavyKerb_Straight2m | PASS | 1888 | 4 | 2.00 x 0.31 x 0.36 |  |
 | ORRA-1108_CornerKerb_ThreeBollards | PASS | 15168 | 9 | 2.31 x 2.31 x 1.21 |  |
 | ORRA-1109_CurbCut_CartEntry | PASS | 20022 | 7 | 4.40 x 1.26 x 0.94 |  |
-| ORRA-1110_DeepChannel_StoneCovers | WARN | 12378 | 4 | 2.00 x 0.81 x 0.68 | WARN `seam_x`: all 86 open seam vertices lie within 1 mm of the opposite edge; 11 of 389 capped seam vertices are more than 1 mm from the opposite edge (worst 101.9 mm): ends are closed, so a visible step, not a hole |
-| ORRA-1110_DeepChannel_Open | WARN | 9976 | 3 | 2.00 x 0.81 x 0.56 | WARN `seam_x`: all 84 open seam vertices lie within 1 mm of the opposite edge; 12 of 381 capped seam vertices are more than 1 mm from the opposite edge (worst 101.0 mm): ends are closed, so a visible step, not a hole |
+| ORRA-1110_DeepChannel_StoneCovers | WARN | 12450 | 4 | 2.00 x 0.81 x 0.68 | WARN `loose_geometry`: 2 loose vertices, 0 loose edges<br>WARN `seam_x`: 11 of 475 capped seam vertices are more than 1 mm from the opposite edge (worst 101.9 mm): ends are closed, so a visible step, not a hole |
+| ORRA-1110_DeepChannel_Open | WARN | 10046 | 3 | 2.00 x 0.81 x 0.56 | WARN `seam_x`: 12 of 465 capped seam vertices are more than 1 mm from the opposite edge (worst 101.0 mm): ends are closed, so a visible step, not a hole |
 | ORRA-1111_DrainGrate_TwinFrame | PASS | 8584 | 1 | 1.64 x 0.94 x 0.62 |  |
 | ORRA-1112_Culvert_TwinArch | PASS | 87482 | 9 | 8.40 x 4.13 x 3.25 |  |
 | ORRA-1113_PromenadeWall_PierAndRails | PASS | 16392 | 3 | 3.10 x 0.60 x 1.50 |  |

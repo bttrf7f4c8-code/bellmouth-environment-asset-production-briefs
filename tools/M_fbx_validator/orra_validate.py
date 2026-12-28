@@ -41,7 +41,7 @@ T = dict(
     convex_abs_m=0.001, convex_rel=0.005,
     ucx_over_warn=0.15, ucx_over_fail=0.50,          # hull overshoot, metres or share of diagonal
     pivot_m=0.01,
-    seam_m=0.001, seam_plane_m=0.0005, seam_warn_share=0.01,
+    seam_m=0.001, seam_plane_m=0.0005, seam_warn_share=0.01, seam_back_m=0.006,
     color_eps=1e-3,
 )
 ORDER = {"SKIP": 0, "PASS": 1, "WARN": 2, "FAIL": 3}
@@ -421,12 +421,14 @@ def check_seams(ck, m, a):
         i = "xyz".index(ax); L = float(mod[i]); X = m.v[:, i]; best = None
         for x0 in dict.fromkeys(round(x, 6) for x in (-L / 2, 0.0, float(lo[i]))):
             # section = edges lying on the module face that also belong to a face that leaves it
-            def section(x):
+            def section(x, x0=x0):
                 on = np.abs(X - x) < pe; k = on[E].all(1); flat = on[m.t].all(1); cap = np.zeros(len(E), int)
                 if flat.any():
                     t = m.t[flat].astype(np.int64); u = t[:, [0, 1, 2]].ravel(); w = t[:, [1, 2, 0]].ravel()
                     np.add.at(cap, np.searchsorted(key, np.minimum(u, w) * n + np.maximum(u, w)), 1)
-                return E[k & (m.e_cnt == 1)], E[k & (m.e_cnt > cap) & (cap > 0)]
+                o, c = E[k & (m.e_cnt == 1)], E[k & (m.e_cnt > cap) & (cap > 0)]
+                if len(o): q = backed(m, o, i, x, 1 if x > x0 else -1); o, c = o[~q], np.concatenate([c, o[q]])
+                return o, c
             (o0, c0), (o1, c1) = section(x0), section(x0 + L); cnt = len(o0) + len(c0) + len(o1) + len(c1)
             if cnt and (best is None or cnt > best[0]): best = (cnt, x0, (o0, c0), (o1, c1))
         if not best: ck.add(f"seam_{ax}", "SKIP", "no edges lie on the module faces: butt joint, nothing to match"); continue
@@ -449,6 +451,17 @@ def check_seams(ck, m, a):
             data[kind].update(max_gap_m=rnd(gap.max(), 4), median_bad_gap_m=rnd(np.median(gap[bad]), 4), over_3mm=int((gap > .003).sum()), where_m=rnd(pts[np.argsort(-np.nan_to_num(gap, posinf=9e9))][:4], 3))
             txt.append(f"{k} of {len(gap)} {kind} seam vertices are more than {e * 1000:.0f} mm from the opposite edge (worst {gap.max() * 1000:.1f} mm)" + (": ends are closed, so a visible step, not a hole" if kind == "capped" else ""))
         ck.add(f"seam_{ax}", level, "; ".join(txt), **data)
+
+
+def backed(m, E, i, x, side):
+    """Edges on the module face that have a closing face right behind them: parallel to the module face, looking outwards, at most seam_back_m further in. The closing face need not share its corners with the edge."""
+    X = (x - m.v[:, i]) * side; t = m.t[((X[m.t] > -T["seam_plane_m"]) & (X[m.t] < T["seam_back_m"])).all(1)]; j = [q for q in range(3) if q != i]; out = np.zeros(len(E), bool)
+    if not len(t): return out
+    n = np.cross(m.v[t[:, 1]] - m.v[t[:, 0]], m.v[t[:, 2]] - m.v[t[:, 0]]); L = np.linalg.norm(n, axis=1); t = t[(L > 1e-10) & (n[:, i] * side > .999 * L)]
+    if not len(t): return out
+    A = m.v[t][:, :, j]; d = np.roll(A, -1, 1) - A; s = np.sign(d[:, 0, 0] * d[:, 1, 1] - d[:, 0, 1] * d[:, 1, 0]); nrm = np.stack([-d[..., 1], d[..., 0]], -1) / np.maximum(np.linalg.norm(d, axis=2), 1e-9)[..., None] * s[:, None, None]; P = m.v[E].mean(1)[:, j]
+    for k in range(0, len(P), 128): out[k:k + 128] = (((P[k:k + 128, None, None] - A[None]) * nrm[None]).sum(-1).min(2) > -5e-4).any(1)
+    return out
 
 
 def curve_dist(P, A, B):

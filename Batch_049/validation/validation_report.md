@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1561_SailArcade_Front | WARN | 12186 | 8 | 4.00 x 0.92 x 3.30 | WARN `texel_density`: M_BM_RopeFibre: 2.74x the density its 0.125 m tile implies |
@@ -77,7 +71,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-1579_PierCase_Goods | PASS | 18740 | 2 | 0.87 x 0.87 x 0.93 |  |
 | ORRA-1580_BellLamp_Lantern | WARN | 2725 | 1 | 0.30 x 0.27 x 0.84 | WARN `texel_density`: M_BM_RopeFibre: 4.31x the density its 0.125 m tile implies |
 | ORRA-1580_BellLamp_CopperBell | WARN | 1892 | 1 | 0.24 x 0.25 x 0.30 | WARN `pivot`: origin is 0.088 m outside the bounds<br>WARN `texel_density`: M_BM_RopeFibre: 4.31x the density its 0.125 m tile implies |
-| ORRA-2061_SailQuay_Front | WARN | 23178 | 11 | 5.01 x 1.91 x 3.30 | WARN `uv_area`: 306 of 23178 triangles (1.32%) have no UV area |
+| ORRA-2061_SailQuay_Front | WARN | 23206 | 11 | 5.01 x 1.91 x 3.30 | WARN `uv_area`: 306 of 23206 triangles (1.32%) have no UV area |
 | ORRA-2061_SailQuay_Glass | WARN | 168 | 0 | 2.59 x 1.11 x 1.04 | WARN `pivot`: origin is 1.927 m outside the bounds |
 | ORRA-2061_SailQuay_DoorLeaf | PASS | 2012 | 1 | 0.90 x 0.17 x 1.97 |  |
 | ORRA-2061_SailQuay_StormBoard | WARN | 924 | 1 | 1.18 x 0.08 x 1.08 | WARN `texel_density`: M_BM_RopeFibre: 2.27x the density its 0.125 m tile implies |
@@ -107,7 +101,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2069_RepairDeckhouse_Body | PASS | 22432 | 7 | 2.54 x 1.87 x 2.63 |  |
 | ORRA-2069_RepairDeckhouse_Glass | WARN | 184 | 0 | 2.10 x 0.38 x 0.38 | WARN `pivot`: origin is 1.270 m outside the bounds |
 | ORRA-2069_RepairDeckhouse_Flap | PASS | 1792 | 1 | 1.61 x 0.06 x 0.98 |  |
-| ORRA-2070_JoinerQuay_Front | WARN | 14640 | 9 | 5.01 x 1.56 x 3.31 | WARN `uv_area`: 216 of 14640 triangles (1.48%) have no UV area |
+| ORRA-2070_JoinerQuay_Front | WARN | 14668 | 9 | 5.01 x 1.56 x 3.31 | WARN `uv_area`: 216 of 14668 triangles (1.47%) have no UV area |
 | ORRA-2070_JoinerQuay_GateLeft | WARN | 2074 | 1 | 0.81 x 0.10 x 2.23 | WARN `pivot`: origin is 0.015 m outside the bounds |
 | ORRA-2070_JoinerQuay_GateRight | WARN | 1750 | 1 | 0.81 x 0.07 x 2.22 | WARN `pivot`: origin is 0.015 m outside the bounds |
 | ORRA-2071_CoopQuay_Counter | WARN | 14563 | 2 | 2.87 x 0.82 x 1.47 | WARN `texel_density`: M_BM_FoodSkins: 2.68x the density its 1.0 m tile implies |
