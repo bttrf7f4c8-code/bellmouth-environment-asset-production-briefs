@@ -1,6 +1,6 @@
 # Production tracker
 
-Updated 2026-12-28 03:39 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-28 06:57 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
@@ -96,6 +96,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_076 | companion pieces, no catalog rows of their own | [commit 6a8041e](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/6a8041e942b100f381bc90652069feb4481125a5/Batch_076) | 37 MB | 2026-12-28 02:42 |
 | Batch_077 | companion pieces, no catalog rows of their own | [commit 8338904](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/8338904e5494fc3e4973a70004328581be304909/Batch_077) | 205 MB | 2026-12-28 03:12 |
 | Batch_078 | companion pieces, no catalog rows of their own | [commit 698c88c](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/698c88c33e0c850bf0bcd7fe6f3e7a5ee9c9a1b1/Batch_078) | 286 MB | 2026-12-28 03:39 |
+| Batch_079 | companion pieces, no catalog rows of their own | [commit 1b02987](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/1b029879b2bd460697a37fb01ed1502a7dcad66b/Batch_079) | 292 MB | 2026-12-28 06:57 |
 
 ## By category
 
@@ -135,8 +136,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 * State on 2026-12-27: all 3,000 catalog rows are made, pass the file checks and are uploaded (Batch_001 to Batch_068; Batch_011 is the extra street fit set). Corrections of 58 meshes in 18 batches are published as Corrections_008-062. Textures corrected on 2026-12-27: RopeFibre in 54 batches; ClamShell, Anemone and DragonflyWing in Batches 017, 040 and 068 (Corrections_Textures_001-068).
 * Tools of the second brief: A to Q and the design papers R, S, T are all in the repository (J, the construction kit assembler, does not know the pieces of Batch_075 yet).
 * Companion batches after the concept pictures, no new catalog rows, uploaded: Batch_069 (harbour joints), 070 (horned clock tower, iron arch bridge, shipyard hall, airfield), 071 (cargo steamer, hull on the stocks, aeroplane), 072 (tram overhead line, bicycles, salt works, conservatory), 073 (pump hall sea base, long pipe bridge, spring platform), 074 (kitchen window, fish market, laundry steps), 075 (construction kit completions).
-* Uploaded on 2026-12-28: Batch_076 (the town in the distance), Batch_077 (near pieces: trawler, French doors, stove, copper wall pipes, cypress, wisteria, creels, punt) and Batch_078 (the gorge). In work: Batch_079 (complete layouts of the twelve concept pictures with a twilight sky, plus the pieces that were missing) and Batch_080 (details: gulls, garden gate, curved path, leafy far woods, water streams).
-* Correction round on 2026-12-28: stones, kerbs and rock pieces that were cut at the end of a module had no closing face there (found with tools/hollow_check/end_rays.py and open_ends.py). cut_caps.py in the batch folders closes them. Done: Batches 001, 002, 003, 006, 018, 027, 032, 033, 048, 049, 050, 051, 069. The joints that were still open then (1101 and 0602 in Batch_011, 2016, 1239) are closed in the next round.
-* Correction round 3 on 2026-12-28, joints and ends: 102 meshes in Batches 005, 007, 008, 011, 015, 018, 019, 020, 021, 023, 032, 034, 036, 044, 049, 050, 052, 053, 055, 059, 065. Origins, material names and collision unchanged; ORRA-1084 is 0.57 m deep instead of 0.77 m. The connection point `end` of eight pieces of ORRA-0602 was 6.5 cm too low and is corrected. The README of each batch says what is still open. In work: round 4 (stones under the bridge arches, then visible faults left in older batches).
+* In work on 2026-12-28: Batch_076 (the town in the distance: far houses, harbour, landmarks, hills, smoke; ready to upload), Batch_078 (the gorge: crag walls, white water, main pipe along the hillside, cliff path) and Batch_077 (near pieces: trawler, French doors, stove, copper wall pipes, cypress, wisteria, creels, punt).
+* Correction round on 2026-12-28: stones, kerbs and rock pieces that were cut at the end of a module had no closing face there (found with tools/hollow_check/end_rays.py and open_ends.py). cut_caps.py in the batch folders closes them. Done: Batches 001, 002, 003, 006, 018, 027, 032, 033, 048, 049, 050, 051, 069. Still open: joints 1101 and 0602 in Batch_011, tile ends of 2016 and 1239 (hidden once the next piece is joined).
 * To resume: read this file, tracker/tracker.csv and tools/placement. New pieces: copy shared/orra_core.py into a new batch, write its generator.py, validate (tools/orient_check.py, tools/M_fbx_validator, tools/L_manifest_checker, tools/view_check.py, tools/A_building_generator/facecheck.py, tools/hollow_check), look at every preview, finalize, then deliver_batch.py check, pack, push, record.
 * Open: apart from scale and the road pieces nothing has been tried in Unreal: spline deformation, bridge swap, Nanite, materials, collision in play and frame cost. GitHub Releases cannot be created by the production session (HTTP 403).
