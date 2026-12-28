@@ -136,6 +136,10 @@ def tint(ME, t):
                 if not t.get("scatter"): continue
                 tr = next(l.to_node for l in x.outputs[0].links if l.to_node.type == "BSDF_TRANSPARENT"); to = [l.to_socket for l in tr.outputs[0].links]; d, x2, f = N.new("ShaderNodeBsdfDiffuse"), N.new("ShaderNodeMixShader"), N.new("ShaderNodeMath"); f.operation = "MULTIPLY"; f.inputs[1].default_value = t.get("amount", .5); L.new(x.inputs[0].links[0].from_socket, f.inputs[0]); d.inputs[0].default_value = (*t["scatter"], 1.)
                 L.new(f.outputs[0], x2.inputs[0]); L.new(tr.outputs[0], x2.inputs[1]); L.new(d.outputs[0], x2.inputs[2]); [L.new(x2.outputs[0], q) for q in to]
+            if "shine" in t:                                                             # share of the gloss that stays: dark paint in a low sun shows little else
+                for x in [x for x in N if x.type == "BSDF_PRINCIPLED"]: x.inputs["Specular IOR Level"].default_value *= t["shine"]
+            if t.get("clear"):                                                           # glass with less haze in it: share of the light that goes straight through
+                o_ = next(x for x in N if x.type == "OUTPUT_MATERIAL"); tr, x2 = N.new("ShaderNodeBsdfTransparent"), N.new("ShaderNodeMixShader"); tr.inputs[0].default_value = (.93, .96, .94, 1); x2.inputs[0].default_value = t["clear"]; L.new(o_.inputs["Surface"].links[0].from_socket, x2.inputs[1]); L.new(tr.outputs[0], x2.inputs[2]); L.new(x2.outputs[0], o_.inputs["Surface"])
             for x in [x for x in N if x.type == "TEX_IMAGE" and x.image and "_BC" in x.image.name]:
                 to = [l.to_socket for l in x.outputs[0].links]; q = N.new("ShaderNodeMix"); q.data_type = "RGBA"; q.blend_type = "MULTIPLY"; q.inputs[0].default_value = 1.; q.inputs[7].default_value = (*t["rgb"], 1)
                 for d in to: L.new(q.outputs[2], d)
