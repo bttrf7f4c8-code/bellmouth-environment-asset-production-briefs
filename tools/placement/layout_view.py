@@ -4,8 +4,8 @@
 Cameras, water and stand-in ground come from "view" in layout.json:
   {"water": -1.6, "ground": [{"points": [[x, y], ...], "z": 0, "kind": "paving"}], "cameras": [{"name": "quay", "eye": [..], "look": [..], "lens": 28, "figure": [..], "hide": ["ceiling"], "hide_ids": [12, 13], "exposure": 0}],
 "lamps": [{"at": [x, y, z], "watt": 35}], "haze": {"start": 30, "depth": 1500, "colour": [.62, .53, .47]},
-"sky": {"image": "../../textures/T_BM_SkyTwilight_BC.png", "sun": [azimuth, elevation]}, "swell": .25, "water_colour": [r, g, b], "tint": [{"asset": "0301_Name", "material": "M_BM_X", "rgb": [1.2, 1, .8]}]}
-sky: equirectangular panorama with the sun in the middle, turned so that it stands at the azimuth (degrees, 0 = +X, 90 = +Y); the sun lamp goes to the same place. swell: long waves in metres. water_colour, tint: linear colours; tint multiplies the base colour of one material on one piece, a stand-in for a material instance in Unreal.
+"sky": {"image": "../../textures/T_BM_SkyTwilight_BC.png", "sun": [azimuth, elevation]}, "swell": .25, "water_colour": [r, g, b], "water_clear": {"ripple": [1.2, 5, .012], "tint": [.42, .40, .22], "depth": 1}, "tint": [{"asset": "0301_Name", "material": "M_BM_X", "rgb": [1.2, 1, .8]}]}
+sky: equirectangular panorama with the sun in the middle, turned so that it stands at the azimuth (degrees, 0 = +X, 90 = +Y); the sun lamp goes to the same place. swell: long waves in metres. water_clear: shallow water through which the bed shows, see through(). water_colour, tint: linear colours; tint multiplies the base colour of one material on one piece, a stand-in for a material instance in Unreal.
 kind: paving, earth, grass, meadow, field (darker long grass), turf, forest, mud, floor, bed, or the name of a batch material such as M_BM_GrassSoil. Pieces of the batch "generated" come from the folder of the layout. hide: groups that are left out of this picture (cutaways). Meshes come from the .blend of their batch if it is there, else from the FBX (then without textures). Water, ground, haze (distance at which everything has turned into the colour; the sky stays) and sky are stand-ins for the picture only.
 Rendered in Blender, not in Unreal. Needs bpy."""
 import argparse, glob, json, math, os, sys
@@ -23,8 +23,8 @@ def mat(name, c0, c1, scale, rough=.92, bump=.25):
     L.new(g.outputs["Position"], t.inputs["Vector"]); L.new(t.outputs["Fac"], r.inputs["Fac"]); L.new(r.outputs["Color"], b.inputs["Base Color"]); L.new(t.outputs["Fac"], u.inputs["Height"]); L.new(u.outputs["Normal"], b.inputs["Normal"]); return m
 
 
-def water(swell=0., colour=None):
-    """Stand-in water; swell = height of long waves in metres (open sea), colour = its own colour (R, G, B, linear)."""
+def water(swell=0., colour=None, clear=None):
+    """Stand-in water; swell = height of long waves in metres (open sea), colour = its own colour (R, G, B, linear), clear = see through() for shallow clear water."""
     c = colour or (.013, .027, .029); m = mat("ViewWater", tuple(.8 * x for x in c), tuple(1.2 * x for x in c), .9, .09, .35)
     if swell:
         N, L = m.node_tree.nodes, m.node_tree.links; g = N.new("ShaderNodeNewGeometry"); u = next(n for n in N if n.type == "BUMP"); last = None
@@ -33,7 +33,21 @@ def water(swell=0., colour=None):
             if last: L.new(last.outputs["Normal"], b.inputs["Normal"])
             last = b
         L.new(last.outputs["Normal"], u.inputs["Normal"])
-    return m
+    return through(m, clear) if clear else m
+
+
+def through(m, q):
+    """Makes the water clear: a mirror by the angle, below it the bed, darker and more coloured with depth. q: ripple = [waves per metre along X, along Y, height in metres], tint = colour that is left after one metre, depth = metres after which a third of the light is left."""
+    N, L = m.node_tree.nodes, m.node_tree.links; out = next(n for n in N if n.type == "OUTPUT_MATERIAL"); u = next(n for n in N if n.type == "BUMP" and n.outputs[0].links and n.outputs[0].links[0].to_node.type == "BSDF_PRINCIPLED"); nrm = u.outputs["Normal"]
+    if q.get("ripple"):
+        a, b, h = q["ripple"]; g = N.new("ShaderNodeNewGeometry"); prev = u.inputs["Normal"].links[0].from_socket if u.inputs["Normal"].links else None
+        for k, s in ((1., 1.), (2.7, .35)):
+            v, t, e = N.new("ShaderNodeVectorMath"), N.new("ShaderNodeTexNoise"), N.new("ShaderNodeBump"); v.operation = "MULTIPLY"; v.inputs[1].default_value = (a * k, b * k, 1.); t.inputs["Scale"].default_value = 1.; t.inputs["Detail"].default_value = 2.; t.inputs["Distortion"].default_value = .6; e.inputs["Strength"].default_value = 1.; e.inputs["Distance"].default_value = h * s; L.new(g.outputs["Position"], v.inputs[0]); L.new(v.outputs[0], t.inputs["Vector"]); L.new(t.outputs["Fac"], e.inputs["Height"])
+            if prev: L.new(prev, e.inputs["Normal"])
+            prev = e.outputs["Normal"]
+        nrm = prev
+    f, g, c, x, v = N.new("ShaderNodeFresnel"), N.new("ShaderNodeBsdfGlossy"), N.new("ShaderNodeBsdfTransparent"), N.new("ShaderNodeMixShader"), N.new("ShaderNodeVolumeAbsorption"); f.inputs["IOR"].default_value = 1.33; g.inputs["Roughness"].default_value = .03; v.inputs["Color"].default_value = (*q.get("tint", (.42, .40, .22)), 1); v.inputs["Density"].default_value = 1. / q.get("depth", 1.)
+    L.new(nrm, f.inputs["Normal"]); L.new(nrm, g.inputs["Normal"]); L.new(f.outputs[0], x.inputs[0]); L.new(c.outputs[0], x.inputs[1]); L.new(g.outputs[0], x.inputs[2]); L.new(x.outputs[0], out.inputs[0]); L.new(v.outputs[0], out.inputs[1]); return m
 
 
 def ground(kind):
@@ -173,7 +187,7 @@ def main():
     if GV:
         me = bpy.data.meshes.new("ViewLand"); me.from_pydata(GV, [], GF); names = sorted(set(GK)); [K.setdefault(k, ground(k)) for k in names if k not in K]; [me.materials.append(K[k][0]) for k in names]; me.polygons.foreach_set("material_index", [names.index(k) for k in GK]); uv = me.uv_layers.new(name="UVMap"); co = [GV[i][:2] for f in GF for i in f]; uv.data.foreach_set("uv", [c / K[k][1] for f, k in zip(GF, GK) for i in f for c in GV[i][:2]]); vc = me.color_attributes.new("Col", "FLOAT_COLOR", "CORNER"); vc.data.foreach_set("color", [0., .12, .3, .5] * len(co)); me.polygons.foreach_set("use_smooth", [True] * len(GF)); s.collection.objects.link(bpy.data.objects.new("ViewLand", me))
     if len(ME) > 60: s.render.use_simplify = True; s.cycles.texture_limit_render = "512"          # many different pieces: smaller textures, or the memory runs out
-    if V.get("water") is not None: sea = water(V.get("swell", 0.), V.get("water_colour")); [flat(q, V["water"], sea) for q in around(V.get("water_box"), far)]; flat([(-far, -far), (far, -far), (far, far), (-far, far)], V["water"] - 2.4 if V.get("bed") is None else V["bed"], mat("View_bed", *KIND["bed"]))
+    if V.get("water") is not None: sea = water(V.get("swell", 0.), V.get("water_colour"), V.get("water_clear")); [flat(q, V["water"], sea) for q in around(V.get("water_box"), far)]; flat([(-far, -far), (far, -far), (far, far), (-far, far)], V["water"] - 2.4 if V.get("bed") is None else V["bed"], mat("View_bed", *KIND["bed"]))
     elif V.get("land", True): flat([(-far, -far), (far, -far), (far, far), (-far, far)], V["land_z"] if V.get("land_z") is not None else min([g.get("z", 0.) for g in V.get("ground", [])] or [0.]) - .02, mat("View_land", *KIND["grass"]))
     for i, q in enumerate(V.get("paint", [])): paint(q, a.folder, i)
     daylight_glass()

@@ -1,0 +1,3128 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_084",
+ "title": "Third pass on the concept pictures: cabin boat and further pieces that were still missing",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BasaltSett",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BasaltSett_BC.png",
+    "N": "textures/T_BM_BasaltSett_N.png",
+    "ORM": "textures/T_BM_BasaltSett_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrassAged",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BrassAged_BC.png",
+    "N": "textures/T_BM_BrassAged_N.png",
+    "ORM": "textures/T_BM_BrassAged_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BronzeVerdigris",
+   "kind": "surface",
+   "tile_size_m": 1.2,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BronzeVerdigris_BC.png",
+    "N": "textures/T_BM_BronzeVerdigris_N.png",
+    "ORM": "textures/T_BM_BronzeVerdigris_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClothStriped",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ClothStriped_BC.png",
+    "N": "textures/T_BM_ClothStriped_N.png",
+    "ORM": "textures/T_BM_ClothStriped_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPipe",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_CopperPipe_BC.png",
+    "N": "textures/T_BM_CopperPipe_N.png",
+    "ORM": "textures/T_BM_CopperPipe_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPipe_SheetBrown",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_CopperPipe_BC.png",
+    "N": "textures/T_BM_CopperPipe_N.png",
+    "ORM": "textures/T_BM_CopperPipe_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_CopperPipe",
+    "multiply_linear_rgb": [
+     0.8,
+     0.68,
+     0.62
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_DyedClothAtlas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_DyedClothAtlas_BC.png",
+    "N": "textures/T_BM_DyedClothAtlas_N.png",
+    "ORM": "textures/T_BM_DyedClothAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FarRock",
+   "kind": "surface",
+   "tile_size_m": 40.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_FarRock_BC.png",
+    "N": "textures/T_BM_FarRock_N.png",
+    "ORM": "textures/T_BM_FarRock_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FarSlope",
+   "kind": "surface",
+   "tile_size_m": 32.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_FarSlope_BC.png",
+    "N": "textures/T_BM_FarSlope_N.png",
+    "ORM": "textures/T_BM_FarSlope_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FoliageAtlas",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoliageAtlas_BC.png",
+    "N": "textures/T_BM_FoliageAtlas_N.png",
+    "ORM": "textures/T_BM_FoliageAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HarborCopperPatina",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_HarborCopperPatina_BC.png",
+    "N": "textures/T_BM_HarborCopperPatina_N.png",
+    "ORM": "textures/T_BM_HarborCopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen_MainPipe",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_IronPaintGreen",
+    "multiply_linear_rgb": [
+     0.96,
+     1.27,
+     1.48
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_KitchenTimber",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_KitchenTimber_BC.png",
+    "N": "textures/T_BM_KitchenTimber_N.png",
+    "ORM": "textures/T_BM_KitchenTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LampGlow",
+   "kind": "emissive",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LeatherTan",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LeatherTan_BC.png",
+    "N": "textures/T_BM_LeatherTan_N.png",
+    "ORM": "textures/T_BM_LeatherTan_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Moss",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Moss_BC.png",
+    "N": "textures/T_BM_Moss_N.png",
+    "ORM": "textures/T_BM_Moss_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintBoneWhite",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintBoneWhite_BC.png",
+    "N": "textures/T_BM_PaintBoneWhite_N.png",
+    "ORM": "textures/T_BM_PaintBoneWhite_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintBoneWhite_BoatGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintBoneWhite_BC.png",
+    "N": "textures/T_BM_PaintBoneWhite_N.png",
+    "ORM": "textures/T_BM_PaintBoneWhite_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PaintBoneWhite",
+    "multiply_linear_rgb": [
+     0.065,
+     0.187,
+     0.167
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_PaintRedClay",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintRedClay_BC.png",
+    "N": "textures/T_BM_PaintRedClay_N.png",
+    "ORM": "textures/T_BM_PaintRedClay_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaneGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_RiverStone",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RiverStone_BC.png",
+    "N": "textures/T_BM_RiverStone_N.png",
+    "ORM": "textures/T_BM_RiverStone_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SackJute_BathBrown",
+   "kind": "surface",
+   "tile_size_m": 0.4,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SackJute_BC.png",
+    "N": "textures/T_BM_SackJute_N.png",
+    "ORM": "textures/T_BM_SackJute_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_SackJute",
+    "multiply_linear_rgb": [
+     0.86,
+     0.74,
+     0.66
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_SailCanvas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailTanned",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailTanned_BC.png",
+    "N": "textures/T_BM_SailTanned_N.png",
+    "ORM": "textures/T_BM_SailTanned_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SteelWorn",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_SteelWorn_BC.png",
+    "N": "textures/T_BM_SteelWorn_N.png",
+    "ORM": "textures/T_BM_SteelWorn_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_StovePolish",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_StovePolish_BC.png",
+    "N": "textures/T_BM_StovePolish_N.png",
+    "ORM": "textures/T_BM_StovePolish_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberVarnished",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_TimberVarnished_BC.png",
+    "N": "textures/T_BM_TimberVarnished_N.png",
+    "ORM": "textures/T_BM_TimberVarnished_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TreeCards",
+   "kind": "masked",
+   "tile_size_m": null,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TreeCards_BC.png",
+    "N": "textures/T_BM_TreeCards_N.png",
+    "ORM": "textures/T_BM_TreeCards_ORM.png"
+   },
+   "notes": "One sheet per field (UV 0 to 1), does not tile. BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WaxedCanvas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_WaxedCanvas_BC.png",
+    "N": "textures/T_BM_WaxedCanvas_N.png",
+    "ORM": "textures/T_BM_WaxedCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WoolBlanket",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_WoolBlanket_BC.png",
+    "N": "textures/T_BM_WoolBlanket_N.png",
+    "ORM": "textures/T_BM_WoolBlanket_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-1406",
+   "family_id": "F406",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1406_CabinBoat11m_GreenHull",
+   "asset_name": "Open fishing skiff exterior",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1406_CabinBoat11m_GreenHull.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1406_CabinBoat11m_GreenHull.png"
+   },
+   "dimensions_m": [
+    11.774,
+    3.95,
+    9.1394
+   ],
+   "bounds_min_m": [
+    -5.806,
+    -1.975,
+    -1.1814
+   ],
+   "bounds_max_m": [
+    5.968,
+    1.975,
+    7.958
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "boarding starboard",
+      "pos_m": [
+       -0.1,
+       -1.8986292265446931,
+       1.0389641055184073
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "boarding port",
+      "pos_m": [
+       -0.1,
+       1.8986292265446931,
+       1.0389641055184073
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "crane hook",
+      "pos_m": [
+       5.352732867346861,
+       1.1479666780705595,
+       1.51
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "mooring line bow starboard",
+      "pos_m": [
+       2.8181689760917226,
+       -1.7834862242199188,
+       1.0788201644449762
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "mooring line bow port",
+      "pos_m": [
+       2.8181689760917226,
+       1.7834862242199188,
+       1.0788201644449762
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "mooring line stern starboard",
+      "pos_m": [
+       -4.250016269586588,
+       -1.445372169027524,
+       0.9667267206863579
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "mooring line stern port",
+      "pos_m": [
+       -4.250016269586588,
+       1.445372169027524,
+       0.9667267206863579
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "lamp cabin",
+      "pos_m": [
+       -0.62,
+       0.3,
+       2.21
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "lamp helm",
+      "pos_m": [
+       1.02,
+       0.6,
+       2.1799999999999997
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "fender starboard 1",
+      "pos_m": [
+       -3.3018181818181818,
+       -1.8428893105345627,
+       1.100850340136054
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "fender starboard 2",
+      "pos_m": [
+       -1.54,
+       -2.056324248147879,
+       1.0398979591836728
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "fender starboard 3",
+      "pos_m": [
+       0.7699999999999995,
+       -2.0486007606893186,
+       1.0782339162830392
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "fender starboard 4",
+      "pos_m": [
+       2.1999999999999993,
+       -1.9590854112039742,
+       1.195348462135342
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "fender port 1",
+      "pos_m": [
+       -3.3018181818181818,
+       1.8428893105345627,
+       1.100850340136054
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "fender port 2",
+      "pos_m": [
+       -1.54,
+       2.056324248147879,
+       1.0398979591836728
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "fender port 3",
+      "pos_m": [
+       0.7699999999999995,
+       2.0486007606893186,
+       1.0782339162830392
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "fender port 4",
+      "pos_m": [
+       2.1999999999999993,
+       1.9590854112039742,
+       1.195348462135342
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the waterline amidships; the bow points to +X",
+   "material_slots": [
+    "M_BM_PaintRedClay",
+    "M_BM_PaintBoneWhite_BoatGreen",
+    "M_BM_PaintBoneWhite",
+    "M_BM_KitchenTimber",
+    "M_BM_BrassAged",
+    "M_BM_SteelWorn",
+    "M_BM_StovePolish",
+    "M_BM_RopeFibre",
+    "M_BM_TimberWeathered",
+    "M_BM_TimberVarnished",
+    "M_BM_PaneGlass",
+    "M_BM_SailCanvas",
+    "M_BM_LeatherTan",
+    "M_BM_WaxedCanvas",
+    "M_BM_LampGlow",
+    "M_BM_ClothStriped",
+    "M_BM_WoolBlanket",
+    "M_BM_DyedClothAtlas",
+    "M_BM_FoliageAtlas",
+    "M_BM_SailTanned",
+    "M_BM_IronPaintGreen"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 192305,
+   "vertices": 105590,
+   "geometry_sha256": "e75991b14cf45d0aa9606a5cdb78e4b47f34e37e00ace1641bc3f637b006e279",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 62
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1296335104,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cabin boat after the harbour pictures: 11 x 3.8 m, pointed at both ends, dark green carvel hull with a cream stripe, steel-capped rail, thick rope round the bow, varnished cabin with sloping front windows and an opening of 1.6 m on both sides, pole mast through the roof with a furled tanned sail on its boom, green crane arm on the foredeck. 7.9 m high above the water, draught 1.2 m with the keel. The main deck lies 0.46 m above the water, the foredeck 0.58 m higher (one step on each side). There is no gate: one climbs over the rail, 0.55 m above the deck, with a step inside it on both sides (connection points 'boarding'). In the cabin 0.95 m are free between bunk and mast, headroom 1.95 m under the lintels. Chart table, cases, kit bag and books are part of the mesh. Fenders and mooring lines are separate pieces of the library, for the 'fender' and 'mooring line' points.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "degenerate_triangles: 248 of 192305 triangles have (near) zero area"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0085",
+   "family_id": "F085",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0085_MooringLine_Slack4m4",
+   "asset_name": "Timber bollard",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0085_MooringLine_Slack4m4.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-0085_MooringLine_Slack4m4.png"
+   },
+   "dimensions_m": [
+    4.7999,
+    0.3177,
+    0.5493
+   ],
+   "bounds_min_m": [
+    -0.1593,
+    -0.1598,
+    -0.301
+   ],
+   "bounds_max_m": [
+    4.6407,
+    0.1579,
+    0.2483
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bollard",
+      "pos_m": [
+       0,
+       0,
+       0.195
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "boat",
+      "pos_m": [
+       4.509,
+       0.0,
+       0.165
+      ],
+      "dir": [
+       0.9515,
+       0.0,
+       0.3078
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the bollard at the quay surface, line towards +X",
+   "material_slots": [
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 27212,
+   "vertices": 13792,
+   "geometry_sha256": "4b83a8c27bd4e78eb0cb482f00e4e1d818eaeed57164f6cea10c81149d05bb94",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 83249384,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Slack mooring line, 4.4 m from the bollard to the boat: it clears the edge of the quay up to 0.95 m from the bollard and hangs in a shallow bow. Rope 48 mm, three strands; the eye fits the neck of ORRA-0085_TimberBollard_IronMushroom. Turn it about its origin and stretch it along X by up to 10 % to reach the cleat. No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0085",
+   "family_id": "F085",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0085_MooringLine_FallingAway4m",
+   "asset_name": "Timber bollard",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0085_MooringLine_FallingAway4m.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-0085_MooringLine_FallingAway4m.png"
+   },
+   "dimensions_m": [
+    4.359,
+    0.3177,
+    0.991
+   ],
+   "bounds_min_m": [
+    -0.1593,
+    -0.1598,
+    -0.7427
+   ],
+   "bounds_max_m": [
+    4.1997,
+    0.1579,
+    0.2483
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bollard",
+      "pos_m": [
+       0,
+       0,
+       0.195
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "boat",
+      "pos_m": [
+       4.064,
+       0.0,
+       -0.655
+      ],
+      "dir": [
+       0.9918,
+       0.0,
+       0.1281
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the bollard at the quay surface, line towards +X",
+   "material_slots": [
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 25724,
+   "vertices": 13048,
+   "geometry_sha256": "bf3c0e94490b4e9056a979d798fbe296513d9db03140d3e593b30b7af86fc6c7",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1458951898,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Slack mooring line, 4 m from the bollard on a high quay down to a boat whose hawse lies 0.65 m lower: it clears the edge of the quay up to 0.85 m from the bollard. Rope 48 mm, three strands; the eye fits the neck of ORRA-0085_TimberBollard_IronMushroom. Turn it about its origin and stretch it along X by up to 10 % to reach the cleat. No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1216",
+   "family_id": "F216",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1216_LongGlasshouse_Bay3m",
+   "asset_name": "Small seedling greenhouse",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1216_LongGlasshouse_Bay3m.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1216_LongGlasshouse_Bay3m.png"
+   },
+   "dimensions_m": [
+    3.0439,
+    5.828,
+    4.9093
+   ],
+   "bounds_min_m": [
+    -0.0427,
+    -0.214,
+    -0.1816
+   ],
+   "bounds_max_m": [
+    3.0012,
+    5.614,
+    4.7277
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "next bay",
+      "pos_m": [
+       3.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "previous bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "down pipe front",
+      "pos_m": [
+       0,
+       -0.128,
+       2.54
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the bay on the outer face line of the front wall, on the ground; the bay runs to x = +3",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_PaneGlass",
+    "M_BM_CastIron",
+    "M_BM_SteelWorn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 73608,
+   "vertices": 37312,
+   "geometry_sha256": "b5f386a3f57dcedb1b59177e751a7acafe09f43e20f74db1f2a005f35f8d54c8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1978060893,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Long glasshouse after the farm picture, 5.4 m wide, 2.56 m to the eaves, 4.65 m to the ridge, bays of 3 m. Rows start with a gable at x = 0; the last gable is turned by 180 degrees around the middle of the house (x = end, y = 5.4). Plain bay: foot wall of squared stones, sash walls on both sides, curved roof with ribs, gutters, tie rod.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1216",
+   "family_id": "F216",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1216_LongGlasshouse_VentBay3m",
+   "asset_name": "Small seedling greenhouse",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1216_LongGlasshouse_VentBay3m.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1216_LongGlasshouse_VentBay3m.png"
+   },
+   "dimensions_m": [
+    3.0438,
+    5.828,
+    5.3491
+   ],
+   "bounds_min_m": [
+    -0.0428,
+    -0.214,
+    -0.1813
+   ],
+   "bounds_max_m": [
+    3.001,
+    5.614,
+    5.1678
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "next bay",
+      "pos_m": [
+       3.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "previous bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "down pipe front",
+      "pos_m": [
+       0,
+       -0.128,
+       2.54
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the bay on the outer face line of the front wall, on the ground; the bay runs to x = +3",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_PaneGlass",
+    "M_BM_CastIron",
+    "M_BM_SteelWorn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 89928,
+   "vertices": 45614,
+   "geometry_sha256": "103387f636680b67f3294591577cf15190f7a085906b8bb9a3d5a58b311e28f2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 14
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 618687008,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Long glasshouse after the farm picture, 5.4 m wide, 2.56 m to the eaves, 4.65 m to the ridge, bays of 3 m. Rows start with a gable at x = 0; the last gable is turned by 180 degrees around the middle of the house (x = end, y = 5.4). Bay with an open strip along the ridge and a raised glazed vent on struts over it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1216",
+   "family_id": "F216",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1216_LongGlasshouse_DoorBay3m",
+   "asset_name": "Small seedling greenhouse",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1216_LongGlasshouse_DoorBay3m.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1216_LongGlasshouse_DoorBay3m.png"
+   },
+   "dimensions_m": [
+    3.044,
+    5.8567,
+    4.9093
+   ],
+   "bounds_min_m": [
+    -0.0428,
+    -0.2427,
+    -0.1815
+   ],
+   "bounds_max_m": [
+    3.0012,
+    5.614,
+    4.7277
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "next bay",
+      "pos_m": [
+       3.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "previous bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "down pipe front",
+      "pos_m": [
+       0,
+       -0.128,
+       2.54
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "door leaf shut",
+      "pos_m": [
+       0.095,
+       -0.165,
+       0.05
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "door leaf open",
+      "pos_m": [
+       1.52,
+       -0.165,
+       0.05
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the bay on the outer face line of the front wall, on the ground; the bay runs to x = +3",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_PaneGlass",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_SteelWorn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 70800,
+   "vertices": 35908,
+   "geometry_sha256": "49e217944d5c80d4372b47567bd70cd73ba2efb20755e2a331931564f4d6e6f1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 16
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1194914998,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Long glasshouse after the farm picture, 5.4 m wide, 2.56 m to the eaves, 4.65 m to the ridge, bays of 3 m. Rows start with a gable at x = 0; the last gable is turned by 180 degrees around the middle of the house (x = end, y = 5.4). Bay with a doorway 1.37 m wide and 1.96 m high, threshold 4.5 cm. The sliding leaf is a separate mesh: hang it at 'door leaf open' or 'door leaf shut'.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1216",
+   "family_id": "F216",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1216_LongGlasshouse_DoorLeaf",
+   "asset_name": "Small seedling greenhouse",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1216_LongGlasshouse_DoorLeaf.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1216_LongGlasshouse_DoorLeaf.png"
+   },
+   "dimensions_m": [
+    1.4414,
+    0.1657,
+    2.1863
+   ],
+   "bounds_min_m": [
+    -0.0002,
+    -0.0913,
+    -0.0013
+   ],
+   "bounds_max_m": [
+    1.4412,
+    0.0745,
+    2.185
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hang",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "lower front corner (start of the leaf), middle of its thickness",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_PaneGlass",
+    "M_BM_SteelWorn",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11988,
+   "vertices": 6092,
+   "geometry_sha256": "97b2b218515c635216582d0cf94f49e7ff9a4628e1139a6d7bf78d116d85f523",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2073910120,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Sliding door of the long glasshouse, 1.44 x 2.02 m, boarded panel below, six lights above, two rollers for the rail over the doorway.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1216",
+   "family_id": "F216",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1216_LongGlasshouse_Gable",
+   "asset_name": "Small seedling greenhouse",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1216_LongGlasshouse_Gable.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1216_LongGlasshouse_Gable.png"
+   },
+   "dimensions_m": [
+    0.4005,
+    5.6074,
+    5.1909
+   ],
+   "bounds_min_m": [
+    -0.1203,
+    -0.1037,
+    -0.1811
+   ],
+   "bounds_max_m": [
+    0.2803,
+    5.5037,
+    5.0099
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "corner of the house at the start of the row, on the ground; the gable looks to -X and lies at x = 0",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_PaneGlass"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 51168,
+   "vertices": 25936,
+   "geometry_sha256": "d58e1f5c3d6548cdd5f36805f215c704b98e505c1812aba7409666e9408daa78",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 512612885,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Long glasshouse after the farm picture, 5.4 m wide, 2.56 m to the eaves, 4.65 m to the ridge, bays of 3 m. Rows start with a gable at x = 0; the last gable is turned by 180 degrees around the middle of the house (x = end, y = 5.4). End wall: foot wall, sash bars up to the roof line, closing rib and finial. At the far end of the row place it at (end, 5.4) and turn it by 180 degrees.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1216",
+   "family_id": "F216",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1216_LongGlasshouse_DownPipe",
+   "asset_name": "Small seedling greenhouse",
+   "category": "Farms, orchards and gardens",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1216_LongGlasshouse_DownPipe.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1216_LongGlasshouse_DownPipe.png"
+   },
+   "dimensions_m": [
+    0.25,
+    0.3041,
+    2.262
+   ],
+   "bounds_min_m": [
+    -0.125,
+    -0.18,
+    -2.25
+   ],
+   "bounds_max_m": [
+    0.125,
+    0.1241,
+    0.012
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "gutter",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0.128,
+       -1.0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the outlet under the gutter",
+   "material_slots": [
+    "M_BM_CopperPipe",
+    "M_BM_HarborCopperPatina",
+    "M_BM_IronPaintGreen",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6536,
+   "vertices": 3408,
+   "geometry_sha256": "b528e3d0e9e5f83da406895e6c10af95c934867ee87effb76d14d613b250d5d9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1745732340,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Copper down pipe of the long glasshouse: funnel, swan neck, collars, a sleeve gone green at the foot. Place it at 'down pipe front' of a bay; it ends 2.22 m lower, 0.30 m above the ground.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1260",
+   "family_id": "F260",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1260_PumpHall_RibCoverPlates",
+   "asset_name": "Water treatment shed exterior",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1260_PumpHall_RibCoverPlates.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1260_PumpHall_RibCoverPlates.png"
+   },
+   "dimensions_m": [
+    0.3604,
+    13.1003,
+    7.4809
+   ],
+   "bounds_min_m": [
+    -0.1802,
+    -6.5501,
+    0.9942
+   ],
+   "bounds_max_m": [
+    0.1802,
+    6.5502,
+    8.4752
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "rib",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line of the hall at the rib, z = 0 on the floor; same place as the joint between two bays",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_SteelWorn"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 46276,
+   "vertices": 24948,
+   "geometry_sha256": "9d437e8360d2acbcd7c981fa5115d3181c09d44ea1ac1e38189bcc0666e6ec9b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1705443542,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cover plates for one rib of ORRA-1260_PumpHall_ArchedBay (Batch_023): closes the two channels of the rib to a box, with rows of rivet heads 4 cm across, butt plates over the joints and shoes on the plinth. Place it at x = 0, 4, 8 ... m, wherever two bays meet. It lies round the old rib and does not replace it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.994 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1249",
+   "family_id": "F249",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1249_SluiceStand_BigScrew",
+   "asset_name": "Decorative shutoff valve housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1249_SluiceStand_BigScrew.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1249_SluiceStand_BigScrew.png"
+   },
+   "dimensions_m": [
+    0.503,
+    0.5616,
+    2.4352
+   ],
+   "bounds_min_m": [
+    -0.2515,
+    -0.4015,
+    -1.3002
+   ],
+   "bounds_max_m": [
+    0.2515,
+    0.1601,
+    1.135
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "platform",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "gate",
+      "pos_m": [
+       0,
+       -0.15,
+       -1.3
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "on the platform behind the lip of the weir; the guides hang down in front of it (-Y)",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_SteelWorn",
+    "M_BM_StovePolish"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15148,
+   "vertices": 7780,
+   "geometry_sha256": "1616b24e3e4df6552d69c648b6eee370fac7a6094361945254925857cbd61df3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1990443918,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Sluice stand between two weirs of the pump hall: green cast housing with round openings, coarse screw, hand wheel 0.47 m across at 1.09 m, plank gate in iron guides that reach 1.3 m down. The face of the weir lies at y = -0.10.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1249",
+   "family_id": "F249",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1249_CopperMain_Bay4m",
+   "asset_name": "Decorative shutoff valve housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1249_CopperMain_Bay4m.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1249_CopperMain_Bay4m.png"
+   },
+   "dimensions_m": [
+    4.0,
+    0.5245,
+    0.8042
+   ],
+   "bounds_min_m": [
+    0.0,
+    -0.1585,
+    -0.6742
+   ],
+   "bounds_max_m": [
+    4.0,
+    0.366,
+    0.13
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "next bay",
+      "pos_m": [
+       4.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "previous bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "wall",
+      "pos_m": [
+       0,
+       0.36,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the pipe at the start of the bay; the wall is 0.36 m behind it (+Y)",
+   "material_slots": [
+    "M_BM_CopperPipe_SheetBrown",
+    "M_BM_BrassAged",
+    "M_BM_IronPaintGreen",
+    "M_BM_SteelWorn",
+    "M_BM_StovePolish"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6664,
+   "vertices": 3524,
+   "geometry_sha256": "04235ff9260645d1e5a0e5ea641f15be2a84b1aa59891ec8d2a984b2e5e56b46",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1210793424,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Copper main of the pump hall, 17 cm thick, one bay of 4 m, flanges at both ends, two brackets and a short branch with a valve that goes into the wall. The pipe itself has no end caps: it always joins the next bay; close a free end with ORRA-1249_CopperMain_EndCap.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1249",
+   "family_id": "F249",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1249_CopperMain_EndCap",
+   "asset_name": "Decorative shutoff valve housing",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1249_CopperMain_EndCap.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1249_CopperMain_EndCap.png"
+   },
+   "dimensions_m": [
+    0.102,
+    0.26,
+    0.2586
+   ],
+   "bounds_min_m": [
+    -0.012,
+    -0.13,
+    -0.1293
+   ],
+   "bounds_max_m": [
+    0.09,
+    0.13,
+    0.1293
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pipe",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the pipe at its end; the cap looks to +X",
+   "material_slots": [
+    "M_BM_CopperPipe_SheetBrown",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 708,
+   "vertices": 374,
+   "geometry_sha256": "4655d89241beeba4bb3d8e785d233f79d874afaf48bf4c17b97d35f3bda17858",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1144094378,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Blind flange for a free end of ORRA-1249_CopperMain_Bay4m. Turn it by 180 degrees for the other end.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1260",
+   "family_id": "F260",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1260_PumpHall_KerbStone_Towel",
+   "asset_name": "Water treatment shed exterior",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1260_PumpHall_KerbStone_Towel.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1260_PumpHall_KerbStone_Towel.png"
+   },
+   "dimensions_m": [
+    0.787,
+    0.8331,
+    0.6992
+   ],
+   "bounds_min_m": [
+    -0.3884,
+    -0.412,
+    -0.003
+   ],
+   "bounds_max_m": [
+    0.3986,
+    0.421,
+    0.6962
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "ground",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre of the base at ground level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_SackJute_BathBrown"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 36380,
+   "vertices": 18196,
+   "geometry_sha256": "b29bfad4f7b3efba62b98ad771c6d3d23371199225fad172a97da3d416c7d5b8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1540114196,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Kerb stone at the start of the walk, 0.58 m square and 0.62 m high, with a coarse brown bath towel thrown over it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1248",
+   "family_id": "F248",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1248_MainPipe_CopperBendsOverFlange",
+   "asset_name": "Water pipe elbow section",
+   "category": "Water, energy and town utilities",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1248_MainPipe_CopperBendsOverFlange.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1248_MainPipe_CopperBendsOverFlange.png"
+   },
+   "dimensions_m": [
+    0.4802,
+    1.6145,
+    1.618
+   ],
+   "bounds_min_m": [
+    -0.2402,
+    -0.7386,
+    -0.8557
+   ],
+   "bounds_max_m": [
+    0.24,
+    0.8759,
+    0.7623
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "main pipe",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "axis of the main pipe (+X along the pipe); the front legs hang down on -Y",
+   "material_slots": [
+    "M_BM_CopperPipe_SheetBrown",
+    "M_BM_IronPaintGreen",
+    "M_BM_SteelWorn",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15388,
+   "vertices": 7868,
+   "geometry_sha256": "c869b704606968d66f975029a6240de7e43bd8ac112df86542c6dd23210e59a0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1148955753,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Four copper pipes, 6.8 cm thick, that climb over a flange of the big main (pipe 0.8 m, flange up to 1.30 m across, e.g. Batch_073 pipe bridge or Batch_078 main pipe). Put the pivot on the axis of the main at the flange.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1140",
+   "family_id": "F140",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1140_FarHill_RockyScrub260m",
+   "asset_name": "Far-distance coastal ridge silhouette",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1140_FarHill_RockyScrub260m.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1140_FarHill_RockyScrub260m.png"
+   },
+   "dimensions_m": [
+    260.0,
+    150.0,
+    63.6944
+   ],
+   "bounds_min_m": [
+    -130.0,
+    0.0,
+    -3.0
+   ],
+   "bounds_max_m": [
+    130.0,
+    150.0,
+    60.6944
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the hill, middle of the front edge at ground level; the hill rises towards +Y",
+   "material_slots": [
+    "M_BM_FarRock",
+    "M_BM_FarSlope",
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 31532,
+   "vertices": 39153,
+   "geometry_sha256": "b5ce5c0bfa5be687a07a4a1ce705c5028d10b5d5185290978b249691506e8efb",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 429425984,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hill with pale crags, 260 x 150 m, about 50 m high: broken rock steps near the top (6 % of the ground faces), 46 loose outcrops, 1164 low trees and bushes made of crossed cards. For 120 m and more: behind the river, the gorge and the farm.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1140",
+   "family_id": "F140",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1140_FarHill_RockyRidge380m",
+   "asset_name": "Far-distance coastal ridge silhouette",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1140_FarHill_RockyRidge380m.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1140_FarHill_RockyRidge380m.png"
+   },
+   "dimensions_m": [
+    380.0,
+    200.0,
+    83.7187
+   ],
+   "bounds_min_m": [
+    -190.0,
+    0.0,
+    -3.0
+   ],
+   "bounds_max_m": [
+    190.0,
+    200.0,
+    80.7187
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the ridge, middle of the front edge at ground level; rises towards +Y",
+   "material_slots": [
+    "M_BM_FarRock",
+    "M_BM_FarSlope",
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 35297,
+   "vertices": 42636,
+   "geometry_sha256": "65c9c6f130460efccb70d28d8b04f5694820096232f60a2047be8a8fca75a4ae",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1429279184,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Long wooded ridge with crags that come through the woods, 380 x 200 m, about 75 m high. 5 % of the ground faces are rock, 45 outcrops, 1324 trees and bushes. For 200 m and more.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1116",
+   "family_id": "F116",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1116_StoneBridge_RiverPier_LowPyramid",
+   "asset_name": "Stone footbridge span",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1116_StoneBridge_RiverPier_LowPyramid.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1116_StoneBridge_RiverPier_LowPyramid.png"
+   },
+   "dimensions_m": [
+    2.6265,
+    9.3185,
+    6.8868
+   ],
+   "bounds_min_m": [
+    -0.3123,
+    -4.6584,
+    -6.0383
+   ],
+   "bounds_max_m": [
+    2.3142,
+    4.6601,
+    0.8486
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     2,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       2.0,
+       0,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "pyramid top",
+      "pos_m": [
+       1.0,
+       -2.82,
+       -1.885
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece on the centre line, z = 0 at the road",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 49124,
+   "vertices": 27225,
+   "geometry_sha256": "4198d0bd718d8e0f169cc6e988420cf5de8edb87a5bb79df8dcb2b5745e1cbe0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 8
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 609945985,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low pier of the stone bridge as in the river picture: six-sided nose with battered faces, 1.4 m above the water, under a hollow-sided pyramid of wedge stones. Takes the place of ORRA-1116_StoneBridge_RiverPier; same length, same joints.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1116",
+   "family_id": "F116",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1116_StoneBridge_FloodArch_Wide",
+   "asset_name": "Stone footbridge span",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1116_StoneBridge_FloodArch_Wide.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1116_StoneBridge_FloodArch_Wide.png"
+   },
+   "dimensions_m": [
+    4.6016,
+    5.3051,
+    6.8489
+   ],
+   "bounds_min_m": [
+    0.0,
+    -2.6531,
+    -6.0
+   ],
+   "bounds_max_m": [
+    4.6016,
+    2.652,
+    0.8489
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.6,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       4.6,
+       0,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "start of the piece on the centre line, z = 0 at the road",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 100750,
+   "vertices": 53385,
+   "geometry_sha256": "138ea3a5d5196654e80e5c2835b4a1a95bd480ed468fd1d15e1105d0c432d5ef",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 13
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 82858550,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Second arch of the stone bridge, half round, opening 3.6 m wide and 3.4 m high above the water, for the gravel bank beside the river. Goes between ORRA-1116_StoneBridge_RiverPier_LowPyramid and ORRA-1116_StoneBridge_BatteredAbutment.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1116",
+   "family_id": "F116",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1116_StoneBridge_BatteredAbutment_BronzeDoor",
+   "asset_name": "Stone footbridge span",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1116_StoneBridge_BatteredAbutment_BronzeDoor.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1116_StoneBridge_BatteredAbutment_BronzeDoor.png"
+   },
+   "dimensions_m": [
+    6.0,
+    7.3258,
+    6.8483
+   ],
+   "bounds_min_m": [
+    0.0,
+    -3.6642,
+    -6.0
+   ],
+   "bounds_max_m": [
+    6.0,
+    3.6616,
+    0.8483
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     6.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       6.0,
+       0,
+       0.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "door",
+      "pos_m": [
+       3.55,
+       -2.92,
+       -4.76
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "river end of the piece on the centre line, z = 0 at the road; the bank lies towards +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_BronzeVerdigris",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 122112,
+   "vertices": 64497,
+   "geometry_sha256": "6ba96c8b2e0c3aaf611543f345924262e94bb308d8ce0aff3a11f815d4f432ad",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1451182776,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bank end of the stone bridge as in the river picture: the lower 4 m of the wall lean out by 1.1 m, a sloping coping covers the step, and a round-headed bronze door (1.77 x 1.9 m, closed, part of the mesh) stands in a niche on the -Y side with its sill at z = -4.76. Takes the place of ORRA-1116_StoneBridge_FloodArch_RoundDoor together with ORRA-1116_StoneBridge_FloodArch_Wide.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1116",
+   "family_id": "F116",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1116_StoneBridge_PierPipe_OverParapet",
+   "asset_name": "Stone footbridge span",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1116_StoneBridge_PierPipe_OverParapet.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1116_StoneBridge_PierPipe_OverParapet.png"
+   },
+   "dimensions_m": [
+    4.035,
+    0.5552,
+    2.925
+   ],
+   "bounds_min_m": [
+    -0.255,
+    -3.075,
+    -1.905
+   ],
+   "bounds_max_m": [
+    3.78,
+    -2.5198,
+    1.02
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pier",
+      "pos_m": [
+       0,
+       -2.82,
+       -1.905
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "next pipe",
+      "pos_m": [
+       3.52,
+       -2.79,
+       1.02
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "above the tip of the pier's pyramid (x = 1.0 m of the pier), z = 0 at the road; same Y and Z as the bridge",
+   "material_slots": [
+    "M_BM_IronPaintGreen_MainPipe",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7304,
+   "vertices": 3977,
+   "geometry_sha256": "df7a28d380abc9c6ed6e11db36fd307fb6d1c04d1b1c9d2f53482ffa7af821a4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1070815142,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Green pipe, 34 cm thick, that leaves the pyramid of the low pier, climbs along the face of the bridge and rises past the parapet. Three rusty clamps on wall plates.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 2.520 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1120",
+   "family_id": "F120",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1120_LaneSteps_IronRails_2m45",
+   "asset_name": "Public stair rest landing",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1120_LaneSteps_IronRails_2m45.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1120_LaneSteps_IronRails_2m45.png"
+   },
+   "dimensions_m": [
+    5.4803,
+    2.466,
+    3.474
+   ],
+   "bounds_min_m": [
+    -0.0222,
+    -1.3128,
+    -0.004
+   ],
+   "bounds_max_m": [
+    5.4581,
+    1.1531,
+    3.47
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     5.44,
+     0,
+     2.45
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "street",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "upper lane",
+      "pos_m": [
+       5.44,
+       0,
+       2.45
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the lowest step's front edge on the street; the flight climbs towards +X",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_JointGrit",
+    "M_BM_IronPaintGreen"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 121796,
+   "vertices": 61814,
+   "geometry_sha256": "c86036d8968b88d60e5797c154ebf4c54fc57bfb2039584724b824846abd25ae",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 20
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1760845382,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Lane steps between two houses, 14 rises of 17.5 cm, 2.45 m up, 1.7 m clear width, with side walls, sloping copings and green iron rails whose ends are rolled over. The two lowest steps reach out on the open side. For the lane beside the bakery front (ORRA-1063).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1156",
+   "family_id": "F156",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1156_RiverStones_LooseSpread4m",
+   "asset_name": "Stream gravel sediment bed",
+   "category": "Water, shore and wet ground",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1156_RiverStones_LooseSpread4m.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1156_RiverStones_LooseSpread4m.png"
+   },
+   "dimensions_m": [
+    4.1711,
+    2.8963,
+    0.344
+   ],
+   "bounds_min_m": [
+    -2.1196,
+    -1.3862,
+    -0.0951
+   ],
+   "bounds_max_m": [
+    2.0515,
+    1.5101,
+    0.2489
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the spread at ground level; the stones are sunk by a third",
+   "material_slots": [
+    "M_BM_RiverStone",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 32970,
+   "vertices": 17583,
+   "geometry_sha256": "db10ccbe0999f7bfe202ffb67043251601dc095bb491c79029136402e15c4b9f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 9
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1691770380,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "228 loose round river stones, 6 to 58 cm long, on 4 x 3 m, without a ground sheet: lay it on any shingle, bank or river bed, turn it with the slope. Several of them, turned by odd angles and overlapping, make a shingle bank. Only the nine largest stones have collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1156",
+   "family_id": "F156",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1156_RiverBoulder_WaterWorn",
+   "asset_name": "Stream gravel sediment bed",
+   "category": "Water, shore and wet ground",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1156_RiverBoulder_WaterWorn.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1156_RiverBoulder_WaterWorn.png"
+   },
+   "dimensions_m": [
+    1.8954,
+    1.517,
+    0.8909
+   ],
+   "bounds_min_m": [
+    -0.9641,
+    -0.7615,
+    -0.1775
+   ],
+   "bounds_max_m": [
+    0.9313,
+    0.7554,
+    0.7134
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the boulder at ground or bed level; it is sunk by a quarter",
+   "material_slots": [
+    "M_BM_RiverStone",
+    "M_BM_LimestoneWeathered",
+    "M_BM_BasaltSett",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22598,
+   "vertices": 11765,
+   "geometry_sha256": "aa39d98172934b67b1d5d8ba0f5be3b787193cdcd0c496f12a7549f2cba66cc0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 763663092,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "River boulder that the water has worn round, 1.5 m long, 0.70 m high, dark wet band at its foot, moss on the back of its head, five small stones caught beside it. Turn and scale it (0.6 to 1.4) for more of them.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1156",
+   "family_id": "F156",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1156_RiverStones_WaterWornGroup",
+   "asset_name": "Stream gravel sediment bed",
+   "category": "Water, shore and wet ground",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1156_RiverStones_WaterWornGroup.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1156_RiverStones_WaterWornGroup.png"
+   },
+   "dimensions_m": [
+    1.5996,
+    1.1633,
+    0.5228
+   ],
+   "bounds_min_m": [
+    -0.8018,
+    -0.4942,
+    -0.1163
+   ],
+   "bounds_max_m": [
+    0.7979,
+    0.669,
+    0.4065
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the group at ground or bed level",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_RiverStone",
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11269,
+   "vertices": 5974,
+   "geometry_sha256": "0cfb34cdf55b175570fecad8e246e4218ddcbce538becc3565f2f610f33a2ac6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1832115129,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Three water-worn stones of 0.5 to 0.9 m with four small ones, lying close together as a river leaves them; wet band at the foot, a little moss. For the edge of the shingle and shallow water.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1116",
+   "family_id": "F116",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1116_StoneBridge_RiverMoss_PierLowPyramid",
+   "asset_name": "Stone footbridge span",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1116_StoneBridge_RiverMoss_PierLowPyramid.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1116_StoneBridge_RiverMoss_PierLowPyramid.png"
+   },
+   "dimensions_m": [
+    2.626,
+    9.2423,
+    3.0873
+   ],
+   "bounds_min_m": [
+    -0.3119,
+    -4.6169,
+    -5.3189
+   ],
+   "bounds_max_m": [
+    2.3141,
+    4.6255,
+    -2.2316
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "same as the bridge piece it belongs to: start of that piece on the centre line, z = 0 at the road",
+   "material_slots": [
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 26978,
+   "vertices": 15057,
+   "geometry_sha256": "b4f636a8c78c0a798c9384b12c5989bca4ded83c463fd5ffd5aabc5858390b86",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 157484889,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Thick moss for the low pyramid pier of the stone bridge (ORRA-1116_StoneBridge_RiverPier_LowPyramid): one closed mat on the courses that the river keeps wet, about 70 cm above the water with a ragged edge, small mats on the pyramid. Put it at the same place, with the same turn and the same scale as the pier. Water line at z = -5.0. Without it the pier is clean.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 2.232 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1116",
+   "family_id": "F116",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1116_StoneBridge_RiverMoss_AbutmentBronzeDoor",
+   "asset_name": "Stone footbridge span",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1116_StoneBridge_RiverMoss_AbutmentBronzeDoor.fbx",
+    "blend": "source/Batch_084.blend",
+    "preview": "previews/ORRA-1116_StoneBridge_RiverMoss_AbutmentBronzeDoor.png"
+   },
+   "dimensions_m": [
+    5.9883,
+    7.1731,
+    3.9069
+   ],
+   "bounds_min_m": [
+    -0.0087,
+    -3.5854,
+    -5.3307
+   ],
+   "bounds_max_m": [
+    5.9796,
+    3.5877,
+    -1.4238
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "same as the bridge piece it belongs to: start of that piece on the centre line, z = 0 at the road",
+   "material_slots": [
+    "M_BM_Moss"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18563,
+   "vertices": 10421,
+   "geometry_sha256": "b93b2108084234c0dbbc7b326d4526692ce617bdb00b1d653265b641cfea67c1",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 840713860,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Moss for the battered abutment with the bronze door (ORRA-1116_StoneBridge_BatteredAbutment_BronzeDoor): mat along the foot with a ragged edge, small mats on the wall and on the sloping coping. The door and its niche stay free. Put it at the same place, with the same turn and the same scale as the abutment.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 1.424 m outside the bounds"
+    ],
+    "failures": []
+   }
+  }
+ ]
+}
