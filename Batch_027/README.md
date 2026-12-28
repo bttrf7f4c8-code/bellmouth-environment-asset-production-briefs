@@ -89,13 +89,13 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1110_DeepChannel_StoneCovers | primary | 2 x 0.81 x 0.68 | 2 x 0 x 0 | 12,450 | 4 | start of the run on the centre line, z = 0 at the street |
 | ORRA-1110_DeepChannel_Open | companion | 2 x 0.81 x 0.56 | 2 x 0 x 0 | 10,046 | 3 | start of the run on the centre line, z = 0 at the street |
 | ORRA-1111_DrainGrate_TwinFrame | primary | 1.64 x 0.94 x 0.62 | one-off | 8,584 | 1 | centre of the frame, z = 0 at the street |
-| ORRA-1112_Culvert_TwinArch | primary | 8.4 x 4.13 x 3.25 | one-off | 87,482 | 9 | middle of the head wall on its front face (y = 0), z = 0 at the channel bed; water comes from -Y |
+| ORRA-1112_Culvert_TwinArch | primary | 8.4 x 4.13 x 3.25 | one-off | 88,418 | 9 | middle of the head wall on its front face (y = 0), z = 0 at the channel bed; water comes from -Y |
 | ORRA-1113_PromenadeWall_PierAndRails | primary | 3.1 x 0.6 x 1.5 | 3 x 0 x 0 | 16,392 | 3 | start of the run on the middle line of the wall, z = 0 at grade; the pier stands at the start |
-| ORRA-1114_TerraceWall_BlindArch | primary | 4.03 x 1.24 x 4.77 | 4 x 0 x 0 | 80,721 | 7 | start of the run, front face on y = 0, z = 0 at the lower terrace; upper terrace on +Y at z = 4.34 |
+| ORRA-1114_TerraceWall_BlindArch | primary | 4.03 x 1.24 x 4.77 | 4 x 0 x 0 | 78,191 | 7 | start of the run, front face on y = 0, z = 0 at the lower terrace; upper terrace on +Y at z = 4.34 |
 | ORRA-1115_CargoBoardwalk_IronFrame | primary | 3 x 4.02 x 4.4 | 3 x 0 x 0 | 21,252 | 6 | start of the run on the centre line, z = 0 at the deck |
-| ORRA-1116_StoneBridge_RiverSpan9m | primary | 9 x 5.31 x 6.85 | 9 x 0 x 0 | 155,590 | 13 | start of the span on the centre line, z = 0 at the road |
-| ORRA-1116_StoneBridge_RiverPier | companion | 3 x 7.86 x 6.85 | 2 x 0 x 0 | 72,158 | 8 | start of the piece on the centre line, z = 0 at the road |
-| ORRA-1116_StoneBridge_FloodArch_RoundDoor | companion | 6.5 x 6.47 x 7.12 | 6.2 x 0 x 0 | 165,112 | 8 | river end of the piece on the centre line, z = 0 at the road; the bank lies towards +X |
+| ORRA-1116_StoneBridge_RiverSpan9m | primary | 9 x 5.31 x 6.85 | 9 x 0 x 0 | 152,404 | 13 | start of the span on the centre line, z = 0 at the road |
+| ORRA-1116_StoneBridge_RiverPier | companion | 3 x 7.86 x 6.85 | 2 x 0 x 0 | 72,006 | 8 | start of the piece on the centre line, z = 0 at the road |
+| ORRA-1116_StoneBridge_FloodArch_RoundDoor | companion | 6.5 x 6.47 x 7.12 | 6.2 x 0 x 0 | 165,846 | 8 | river end of the piece on the centre line, z = 0 at the road; the bank lies towards +X |
 | ORRA-1116_StoneBridge_ClampedPipe | companion | 3.62 x 0.53 x 2.51 | one-off | 7,254 | 3 | the same pivot as the bridge pieces: centre line of the road, z = 0 at the road; the pipe hangs on the -Y face |
 | ORRA-1117_PipeBridge_Span_1of3 | primary | 8.03 x 3.89 x 5.82 | 8 x 0 x 0 | 46,700 | 4 | start of the piece on the centre line, z = 0 at the deck |
 | ORRA-1117_PipeBridge_Span_2of3 | companion | 8.02 x 3.8 x 2.6 | 8 x 0 x 0 | 46,772 | 4 | start of the piece on the centre line, z = 0 at the deck |
@@ -226,7 +226,7 @@ Warnings:
 * **Tinted instance:** `M_BM_IronPaintGreen_MainPipe` uses the textures of `M_BM_IronPaintGreen` with the colour multiplied by 0.96 / 1.27 / 1.48 (linear). Make it a Material Instance with one colour parameter, the same as in Batch_023.
 * **Glass and flame:** lamp panes (`M_BM_LampGlass`) have no texture and need a translucent material; Nanite does not render translucent sections. `M_BM_LampGlow` is emissive. Every lamp has a `light` point for a warm point light.
 * **Water** is not part of the meshes. The points `water` in the manifest give the level.
-* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage. The vertex colours carry the wind data as in Batch_009: see `UNREAL_IMPORT.md`.
+* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed). The vertex colours carry the wind data as in Batch_009: see `UNREAL_IMPORT.md`.
 
 ## Pictures
 `previews/<name>.png` shows each piece from its better side, `<name>_detail.png` a close view. The grey figure is 1.75 m tall, the cube 1 m. The `_assembly_*.png` pictures join the finished meshes
@@ -251,3 +251,13 @@ on their connection points; ground, water and banks are stand-ins and not part o
 * **Joints between different pieces** are straight vertical joints. Between the parts of the stone bridge a fine line can be seen in the parapet when the light is low.
 * **Stepped streets and stairs** have a ramp as collision, so feet do not follow the single steps unless foot IK is on.
 * Thin parts (hangers, hand wires, chains, rack bars) may shimmer in the distance.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1116_StoneBridge_RiverSpan9m`, `1116_StoneBridge_FloodArch_RoundDoor` and `1112_Culvert_TwinArch`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. In both bridge pieces mortar faces that shared a plane with stones are gone. Origin, size, connection points, collision and material names are unchanged.
+* `1116_StoneBridge_RiverSpan9m`, `1116_StoneBridge_RiverPier` and `1116_StoneBridge_FloodArch_RoundDoor`: the mortar behind the stones of both parapets now reaches the end of the piece; before, it stopped 3 to 5 cm short and one could see through the joint between two pieces. Origin, size, connection points, collision and material names are unchanged.
+* `1116_StoneBridge_RiverPier`: on one of the two round noses the stones of the ledge were turned the wrong way and stood out like teeth; they now form an even ring, and mortar lies close behind the stones of the cone, so no light comes through. The outer size changes by 1 mm.
+* `1114_TerraceWall_BlindArch`: the stones on the underside of the small arch lie on the curve as well, the open joint of 8 cm where the arch starts is closed by a full course, and the string course no longer shares a plane with the wall. Origin, size, connection points, collision and material names are unchanged.
+* `1119_HairpinLanding_CartTurn`: the planted middle had two earth surfaces in the same plane, which showed as a black patch; one now lies 4 mm lower. Origin, size, connection points, collision and material names are unchanged.

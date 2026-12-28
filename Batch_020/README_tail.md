@@ -27,3 +27,9 @@ moving parts in place. The `_assembly_*.png` pictures join the finished meshes b
 The pieces named here were built again; import them again if you already have them.
 
 * `0536_StoneCorbelBalcony_BowFront`: open undersides and ends closed. `0523_ShallowHipRoof_Pavilion4x4` and `1023_ShallowHipRoof_GabletEnd10m`: the feet of the metal hip rolls are closed. The wall plates of `0523` came through the slates beside the hips and now lie below them. On `1023` the ridge roll is closed at the small gable, and the soffit boards at the eave corners no longer lie in one plane. `0521_ClayGableRoof_SteepBay`: a tile bent at the joint of two bays lies flat again. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0535_TimberBalcony_NarrowBoarded`, `0537_TimberGallery_NarrowBay2m5`, `0537_TimberGallery_NarrowEnd`, `1025_FlatParapetRoof_TerracePergola`, `1035_TimberBalcony_Wide5m` and `1038_GalleryScreen_SlidingLeaf`: on brackets, arch boards, pergola beams and slats, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.

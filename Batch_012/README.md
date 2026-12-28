@@ -34,13 +34,13 @@ and a tanner. Two companion meshes come with them: the mattresses of the two bed
 | ORRA-0303_RolledSleepingMat | primary | 0.79 x 0.26 x 0.31 | one-off | 14,604 | 1 | centre of the resting line; the roll lies along X |
 | ORRA-0304_LayeredBlanket | primary | 0.57 x 0.44 x 0.15 | one-off | 6,952 | 1 | centre of the underside; the folded edge faces -Y (Unreal: +Y) |
 | ORRA-0305_Pillow | primary | 0.62 x 0.49 x 0.14 | one-off | 5,140 | 1 | centre of the underside |
-| ORRA-0306_Wardrobe | primary | 1.35 x 0.64 x 2.02 | one-off | 10,288 | 1 | centre at floor level; the doors are on -Y (Unreal: +Y) |
-| ORRA-0307_DrawerChest | primary | 1.01 x 0.53 x 0.92 | one-off | 8,508 | 1 | centre at floor level; the drawers are on -Y (Unreal: +Y) |
+| ORRA-0306_Wardrobe | primary | 1.35 x 0.64 x 2.02 | one-off | 10,360 | 1 | centre at floor level; the doors are on -Y (Unreal: +Y) |
+| ORRA-0307_DrawerChest | primary | 1.01 x 0.53 x 0.92 | one-off | 8,628 | 1 | centre at floor level; the drawers are on -Y (Unreal: +Y) |
 | ORRA-0308_SideTable | primary | 0.47 x 0.48 x 0.57 | one-off | 3,276 | 3 | centre of the base at ground level |
 | ORRA-0309_WovenStool | primary | 0.38 x 0.38 x 0.42 | one-off | 7,464 | 1 | centre of the base at ground level |
 | ORRA-0310_DiningChair | primary | 0.45 x 0.53 x 0.95 | one-off | 3,968 | 2 | centre of the seat at floor level; it faces -Y (Unreal: +Y) |
 | ORRA-0311_BenchCushion | primary | 1.2 x 0.49 x 0.09 | one-off | 12,180 | 1 | centre of the underside; the ties are on +Y |
-| ORRA-0312_Bookshelf | primary | 1.02 x 0.35 x 1.88 | one-off | 15,796 | 1 | centre at floor level; the books face -Y (Unreal: +Y) |
+| ORRA-0312_Bookshelf | primary | 1.02 x 0.35 x 1.88 | one-off | 15,836 | 1 | centre at floor level; the books face -Y (Unreal: +Y) |
 | ORRA-0313_FoldingScreen | primary | 1.59 x 0.25 x 1.62 | one-off | 9,708 | 3 | centre of the floor line; the middle panel stands diagonally |
 | ORRA-0314_CurtainRail | primary | 1.97 x 0.16 x 2.21 | one-off | 25,856 | 0 | wall plane at floor level under the middle of the rail (the rail is at z = 2.18) |
 | ORRA-0315_DoorHanging | primary | 1.29 x 0.09 x 1.97 | one-off | 8,224 | 0 | wall plane at floor level, middle of the doorway (the pole is at z = 2.12) |
@@ -68,7 +68,7 @@ and a tanner. Two companion meshes come with them: the mattresses of the two bed
 | ORRA-0335_ThreadSpools | primary | 0.46 x 0.42 x 0.24 | one-off | 22,372 | 1 | centre of the tray, standing surface |
 | ORRA-0336_TannerWorktable | primary | 1.86 x 0.92 x 1.05 | one-off | 26,808 | 4 | centre at floor level |
 | ORRA-0337_ClampBench | primary | 1.4 x 0.77 x 1.11 | one-off | 12,518 | 8 | centre at floor level; the vise is on -Y (Unreal: +Y) |
-| ORRA-0338_SmallPartsCabinet | primary | 1 x 0.41 x 1.18 | one-off | 22,800 | 2 | centre at floor level; the drawers are on -Y (Unreal: +Y) |
+| ORRA-0338_SmallPartsCabinet | primary | 1 x 0.41 x 1.18 | one-off | 22,848 | 2 | centre at floor level; the drawers are on -Y (Unreal: +Y) |
 | ORRA-0339_TaskLamp | primary | 0.59 x 0.21 x 0.65 | one-off | 5,596 | 4 | centre of the foot, standing surface; the light falls towards +X |
 | ORRA-0340_VentHood | primary | 1.52 x 0.85 x 1.63 | one-off | 11,342 | 5 | wall plane at the lower edge of the hood, in the middle; mount it at 1.9 to 2.0 m |
 
@@ -119,39 +119,41 @@ and a tanner. Two companion meshes come with them: the mattresses of the two bed
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_CandleWax | 0.25 | 256 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_ClothStriped | 1.0 | 1024 px |
-| M_BM_CopperBrowned | 1.0 | 1024 px |
-| M_BM_DyedClothAtlas | 1.0 | 1024 px |
-| M_BM_GlazedCeramic | 0.5 | 1024 px |
-| M_BM_GlazedCream | 0.5 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_KitchenCopper | 0.5 | 1024 px |
-| M_BM_KitchenTimber | 1.0 | 1024 px |
-| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LeatherTan | 0.5 | 1024 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_LinenClay | 1.0 | 1024 px |
-| M_BM_NoticePaper | 0.6 | 1024 px |
-| M_BM_OvenBrick | 0.5 | 1024 px |
-| M_BM_PaintSageGreen | 1.0 | 1024 px |
-| M_BM_PaintSlateBlue | 1.0 | 1024 px |
-| M_BM_PaintedCoast | 0.6 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_RugTideLines | 1.65 | 2048 px |
-| M_BM_RushCord | 0.25 | 512 px |
-| M_BM_SailCanvas | 1.0 | 1024 px |
-| M_BM_StrawPacked | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_WetClay | 0.5 | 1024 px |
-| M_BM_WillowRod | 0.25 | 512 px |
-| M_BM_WoolBlanket | 1.0 | 1024 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_CandleWax | 0.25 | 256 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_ClothStriped | 1.0 | 1024 px |  |
+| M_BM_CopperBrowned | 1.0 | 1024 px |  |
+| M_BM_DyedClothAtlas | 1.0 | 1024 px |  |
+| M_BM_GlazedCeramic | 0.5 | 1024 px |  |
+| M_BM_GlazedCream | 0.5 | 1024 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_KitchenCopper | 0.5 | 1024 px |  |
+| M_BM_KitchenTimber | 1.0 | 1024 px |  |
+| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LeatherTan | 0.5 | 1024 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_LinenClay | 1.0 | 1024 px |  |
+| M_BM_NoticePaper | 0.6 | 1024 px |  |
+| M_BM_OvenBrick | 0.5 | 1024 px |  |
+| M_BM_PaintSageGreen | 1.0 | 1024 px |  |
+| M_BM_PaintSlateBlue | 1.0 | 1024 px |  |
+| M_BM_PaintedCoast | 0.6 | 1024 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_RugTideLines | 1.65 | 2048 px |  |
+| M_BM_RushCord | 0.25 | 512 px |  |
+| M_BM_SailCanvas | 1.0 | 1024 px |  |
+| M_BM_StrawPacked | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_WetClay | 0.5 | 1024 px |  |
+| M_BM_WillowRod | 0.25 | 512 px |  |
+| M_BM_WoolBlanket | 1.0 | 1024 px |  |
 
 ## What was checked
 
@@ -189,3 +191,10 @@ Warnings:
 * `ORRA-0329` has 36,500 triangles because every pot is modelled. `ORRA-0320` has 38,300 because the wicker is woven rods, not a picture. Fine with Nanite, heavy without it.
 * Thin cords use a finer rope scale than the rest of the kit (the validator notes this as texel density). That is intended: a 5 mm cord has thinner strands than a mooring line.
 * The figure and the cube in the previews are for scale only; they are not part of any file.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0306_Wardrobe`, `0307_DrawerChest` and `0338_SmallPartsCabinet`: a thin loose tongue inside the boards closes the open joints of 4 mm, so no light comes through. `0307` and `0312_Bookshelf`: sides and back now reach the underside of the top; `0307` also has a bottom board. Origin, size, connection points, collision and material names are unchanged.
+* `0310_DiningChair`: in the two bent rails of the back, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.

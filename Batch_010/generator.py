@@ -236,8 +236,8 @@ def hooded_lantern(seed):
 @lean(.65)
 def utility_cabinet(seed):
     b = PBuf(); W, D, H = 1.10, .46, 1.42; block(b, (W + .16, D + .14, .22), (0, 0, .08), mat=LIME, seed=seed, **{**ST, "moss": .25}); z0 = .19
-    for s in (-1, 1): boards(b, (s * (W / 2 - .012), -D / 2, z0), (s * (W / 2 - .012), D / 2, z0), Z, H, key_seed(seed, s), BLUE, (.10, .15), .024); [beam(b, (s * (W / 2 - .03), y, z0), (s * (W / 2 - .03), y, z0 + H + .02), .06, .05, TIMBER, key_seed(seed, s, y), up=X, **KIT) for y in (-D / 2 + .012, D / 2 - .012)]
-    boards(b, (-W / 2, D / 2 - .012, z0), (W / 2, D / 2 - .012, z0), Z, H, seed + 3, BLUE, (.10, .15), .024); [beam(b, (-W / 2 + .05, -D / 2 + .03, z), (W / 2 - .05, -D / 2 + .03, z), .05, .06, TIMBER, key_seed(seed, "r", z), **KIT) for z in (z0 + .03, z0 + H - .01)]; prism(b, [(-W / 2 + .02, -D / 2 + .05), (W / 2 - .02, -D / 2 + .05), (W / 2 - .02, D / 2 - .02), (-W / 2 + .02, D / 2 - .02)], (A([0, 0, z0 + .04]), X3), .03, TIMBER, seed, grime=1.)
+    for s in (-1, 1): boards(b, (s * (W / 2 - .012), -D / 2, z0), (s * (W / 2 - .012), D / 2, z0), Z, H + .008, key_seed(seed, s), BLUE, (.10, .15), .024, tongue=True); [beam(b, (s * (W / 2 - .03), y, z0), (s * (W / 2 - .03), y, z0 + H + .02), .06, .05, TIMBER, key_seed(seed, s, y), up=X, **KIT) for y in (-D / 2 + .012, D / 2 - .012)]
+    boards(b, (-W / 2, D / 2 - .012, z0), (W / 2, D / 2 - .012, z0), Z, H + .008, seed + 3, BLUE, (.10, .15), .024, tongue=True); [beam(b, (-W / 2 + .05, -D / 2 + .03, z), (W / 2 - .05, -D / 2 + .03, z), .05, .06, TIMBER, key_seed(seed, "r", z), **KIT) for z in (z0 + .03, z0 + H - .01)]; prism(b, [(-W / 2 + .02, -D / 2 + .05), (W / 2 - .02, -D / 2 + .05), (W / 2 - .02, D / 2 - .02), (-W / 2 + .02, D / 2 - .02)], (A([0, 0, z0 + .04]), X3), .03, TIMBER, seed, grime=1.)
     for s in (-1, 1):
         w = W / 2 - .060; O = A([-W / 2 + .057 if s < 0 else .003, -D / 2 - .004, z0 + .065]); panel_door(b, O, w, H - .115, key_seed(seed, "d", s), BLUE, .070, .028, knob=0); [strap_hinge(b, (s * (W / 2 - .052), -D / 2 - .004, z0 + z), (-s, 0, 0), -Y, .26, key_seed(seed, s, z), .024) for z in (.18, H - .22)]
         for k in range(6): z = z0 + H - .56 + k * .042; beam(b, O + X * .085 + Z * (z - O[2]) - Y * .004, O + X * (w - .085) + Z * (z - O[2]) - Y * .004, .008, .034, BLUE, key_seed(seed, s, k), up=unit([0, -.5, 1]), **{**KIT, "r": .003})
@@ -515,9 +515,9 @@ def cutting_board(seed):
 @lean(.6)
 def pantry(seed):
     b = PBuf(); W, D, H = 1.20, .52, 2.02; hx, hy = W / 2, D / 2; zf = .11; zm = .98                         # solid doors below, slatted doors above
-    for x in (-hx + .035, hx - .035): [beam(b, (x, y, 0), (x, y, H - .06), .07, .06, BLUE, key_seed(seed, x, y), up=Y, **OK) for y in (-hy + .035, hy - .035)]; [beam(b, (x, -hy + .06, z), (x, hy - .06, z), .032, .07, BLUE, key_seed(seed, x, z), **OK) for z in (zf + .035, zm, H - .10)]; [boards(b, (x, -hy + .06, z0), (x, hy - .06, z0), Z, z1 - z0, key_seed(seed, "p", x, z0), BLUE, (.10, .15), .014) for z0, z1 in ((zf + .06, zm - .03), (zm + .03, H - .13))]
-    [beam(b, (-hx + .07, -hy + .035, z), (hx - .07, -hy + .035, z), .05, .07, BLUE, key_seed(seed, "r", z), **OK) for z in (zf + .035, zm, H - .10)]; boards(b, (hx - .05, hy - .014, zf), (-hx + .05, hy - .014, zf), Z, H - .16, seed + 1, OILED, (.12, .18), .014)
-    [beam(b, (-hx + .05, 0, z), (hx - .05, 0, z), D - .09, .022, OILED, key_seed(seed, "sh", z), **OK) for z in (zf + .05, zm + .02, 1.33, 1.64)]; prism(b, [(-hx + .03, -hy + .02), (hx - .03, -hy + .02), (hx - .03, hy - .02), (-hx + .03, hy - .02)], (A([0, 0, H - .062]), X3), .02, OILED, seed)
+    for x in (-hx + .035, hx - .035): [beam(b, (x, y, 0), (x, y, H - .06), .07, .06, BLUE, key_seed(seed, x, y), up=Y, **OK) for y in (-hy + .035, hy - .035)]; [beam(b, (x, -hy + .06, z), (x, hy - .06, z), .032, .07, BLUE, key_seed(seed, x, z), **OK) for z in (zf + .035, zm, H - .10)]; [boards(b, (x, -hy + .06, z0), (x, hy - .06, z0), Z, z1 - z0, key_seed(seed, "p", x, z0), BLUE, (.10, .15), .014, tongue=True) for z0, z1 in ((zf + .06, zm - .03), (zm + .03, H - .13))]
+    [beam(b, (-hx + .07, -hy + .035, z), (hx - .07, -hy + .035, z), .05, .07, BLUE, key_seed(seed, "r", z), **OK) for z in (zf + .035, zm, H - .10)]; boards(b, (hx - .05, hy - .014, zf), (-hx + .05, hy - .014, zf), Z, H - .16, seed + 1, OILED, (.12, .18), .014, tongue=True)
+    [beam(b, (-hx + .05, 0, z), (hx - .05, 0, z), D - .09, .022, OILED, key_seed(seed, "sh", z), **OK) for z in (zf + .05, zm + .02, 1.33, 1.64)]; prism(b, [(-hx + .03, -hy + .02), (hx - .03, -hy + .02), (hx - .03, hy - .02), (-hx + .03, hy - .02)], (A([0, 0, H - .0594]), X3), .0226, OILED, seed)
     z = H - .06
     for e, h in ((.012, .022), (.030, .026), (.048, .020)): beam(b, (-hx - e, -e / 2, z + h / 2), (hx + e, -e / 2, z + h / 2), D + e, h, BLUE, key_seed(seed, "co", e), **{**OK, "r": .006}); z += h - .001
     w = hx - .072
@@ -542,7 +542,7 @@ def spice_rack(seed):
     for s in (-1, 1): q = [(0, 0), (D * .72, 0), (D, .035), (D, .10), (D * .80, .15), (D, .20), (D, .30), (D * .76, .35), (D, .40), (D * .9, H - .04), (D * .35, H + .02), (0, H + .02)]; [prism(b, [(0, q[i][1]), q[i], q[i + 1], (0, q[i + 1][1])], (A([s * hx - .007, 0, 0]), np.stack([-Y, Z, -X], 1)), .014, OILED, seed, uvang=np.pi / 2) for i in range(1, len(q) - 2)]
     ZS = (.028, .215, .400)
     for i, z in enumerate(ZS): beam(b, (-hx + .007, -D * .46, z), (hx - .007, -D * .46, z), D * .90, .013, OILED, key_seed(seed, i), **{**OK, "r": .002}); rod(b, (-hx + .006, -D * .88, z + .052), (hx - .006, -D * .88, z + .052), .0042, BRASS, seed, 9)
-    boards(b, (hx - .005, -.006, .0), (-hx + .005, -.006, .0), Z, H + .01, seed + 1, OILED, (.10, .14), .010); beam(b, (-hx - .012, -D * .30, H + .026), (hx + .012, -D * .30, H + .026), D * .68, .012, OILED, seed + 2, **{**OK, "r": .004}); beam(b, (-.20, -.006, H + .062), (.20, -.006, H + .062), .010, .062, OILED, seed + 3, **OK); [bolt(b, (s * .14, -.012, H + .066), -Y, .007, seed) for s in (-1, 1)]
+    boards(b, (hx - .001, -.006, .0), (-hx + .001, -.006, .0), Z, H + .026, seed + 1, OILED, (.10, .14), .010, tongue=True); beam(b, (-hx - .012, -D * .30, H + .026), (hx + .012, -D * .30, H + .026), D * .68, .012, OILED, seed + 2, **{**OK, "r": .004}); beam(b, (-.20, -.006, H + .062), (.20, -.006, H + .062), .010, .062, OILED, seed + 3, **OK); [bolt(b, (s * .14, -.012, H + .066), -Y, .007, seed) for s in (-1, 1)]
     for i, z in enumerate(ZS):
         n = (7, 6, 7)[i]
         for k in range(n):

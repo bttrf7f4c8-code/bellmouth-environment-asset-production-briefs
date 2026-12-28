@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0461_LimestoneMasonry | PASS | 12 | 1 | 2.00 x 0.04 x 2.00 |  |
@@ -77,10 +71,10 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0487_LaneNumberSign_Tile3 | PASS | 932 | 1 | 0.09 x 0.02 x 0.15 |  |
 | ORRA-0487_LaneNumberSign_Tile4 | PASS | 800 | 1 | 0.09 x 0.02 x 0.15 |  |
 | ORRA-0487_LaneNumberSign_Tile5 | PASS | 944 | 1 | 0.09 x 0.02 x 0.15 |  |
-| ORRA-0487_LaneNumberSign_Tile6 | PASS | 936 | 1 | 0.09 x 0.02 x 0.15 |  |
+| ORRA-0487_LaneNumberSign_Tile6 | PASS | 1060 | 1 | 0.09 x 0.02 x 0.15 |  |
 | ORRA-0487_LaneNumberSign_Tile7 | PASS | 708 | 1 | 0.09 x 0.02 x 0.15 |  |
 | ORRA-0487_LaneNumberSign_Tile8 | PASS | 1188 | 1 | 0.09 x 0.02 x 0.15 |  |
-| ORRA-0487_LaneNumberSign_Tile9 | PASS | 936 | 1 | 0.09 x 0.02 x 0.15 |  |
+| ORRA-0487_LaneNumberSign_Tile9 | PASS | 1076 | 1 | 0.09 x 0.02 x 0.15 |  |
 
 ## Batch-level
 

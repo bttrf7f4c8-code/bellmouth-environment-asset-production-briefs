@@ -9,7 +9,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1721_FloorPanel_PoleFoot_2m | PASS | 7454 | 3 | 2.00 x 2.00 x 1.50 |  |
 | ORRA-1721_FloorPanel_PoleExtension | PASS | 1744 | 1 | 0.44 x 0.44 x 1.50 |  |
 | ORRA-1721_FloorPanel_PoleStone | PASS | 3116 | 2 | 1.04 x 1.00 x 0.72 |  |
-| ORRA-1722_FoundationTile_HillVault_4m | PASS | 45264 | 9 | 4.05 x 4.05 x 2.51 |  |
+| ORRA-1722_FoundationTile_HillVault_4m | PASS | 49330 | 9 | 4.05 x 4.05 x 2.51 |  |
 | ORRA-1723_FoundationRamp_Trestle_4m | PASS | 13986 | 7 | 1.98 x 4.07 x 2.35 |  |
 | ORRA-1724_HalfWall_SlopeBase_2m | PASS | 12763 | 2 | 2.00 x 0.35 x 2.46 |  |
 | ORRA-1725_FullWall_HillSide_2m | WARN | 17124 | 2 | 2.01 x 0.37 x 3.62 | WARN `seam_x`: 2 of 296 open seam vertices are more than 1 mm from the opposite edge (worst 3.4 mm); all 482 capped seam vertices lie within 1 mm of the opposite edge |

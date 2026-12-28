@@ -62,9 +62,9 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 
 | Name | Role | Size x/y/z (m) | Snap module (m) | Triangles | Hulls | Pivot |
 |---|---|---|---|---|---|---|
-| ORRA-0821_BenchCupboard_FrontVise | primary | 1.19 x 1 x 0.95 | one-off | 15,124 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
+| ORRA-0821_BenchCupboard_FrontVise | primary | 1.19 x 1 x 0.95 | one-off | 15,028 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-0822_ToolChest_OpenLid | primary | 1.03 x 0.66 x 0.99 | one-off | 15,714 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
-| ORRA-0823_NarrowToolRack_DoorSide | primary | 0.42 x 0.21 x 1.36 | one-off | 10,194 | 1 | on the wall face (y = 0), room side to -Y (Unreal: +Y); lower edge of the board, mount it at 0.45 m |
+| ORRA-0823_NarrowToolRack_DoorSide | primary | 0.42 x 0.21 x 1.36 | one-off | 10,170 | 1 | on the wall face (y = 0), room side to -Y (Unreal: +Y); lower edge of the board, mount it at 0.45 m |
 | ORRA-0824_FoldingSawbuck_ThinLogs | primary | 1.44 x 1.15 x 1.03 | one-off | 8,381 | 3 | centre at ground level; the logs lie along X |
 | ORRA-0825_BoardRack_Upright | primary | 0.92 x 0.48 x 2.59 | one-off | 5,648 | 3 | wall plane at floor level, middle of the rack; it opens to -Y (Unreal: +Y) |
 | ORRA-0826_OffcutTub_Staves | primary | 0.66 x 0.61 x 0.95 | one-off | 7,090 | 2 | centre at floor level |
@@ -82,13 +82,13 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-0838_TiltBins_WallRack | primary | 0.68 x 0.29 x 0.72 | one-off | 20,860 | 2 | on the wall face (y = 0), room side to -Y (Unreal: +Y); lower edge of the rack, mount it at about 1.0 m |
 | ORRA-0839_ClampLamp_BendableNeck | primary | 0.14 x 0.43 x 0.66 | one-off | 14,152 | 3 | front edge of the table top: z = 0 is the top surface, the edge is at y = -0.008, the table lies towards +Y (Unreal: -Y) |
 | ORRA-0840_FumeArm_SwingFunnel | primary | 0.97 x 1.33 x 1.07 | one-off | 11,856 | 4 | wall plane (y = 0) at the middle of the wall pipe, room side to -Y (Unreal: +Y); mount it at about 2.1 m |
-| ORRA-1321_JoinersIsland_FourVises | primary | 2.6 x 1.79 x 1.11 | one-off | 62,936 | 5 | centre at floor level; vises stand on both long sides; the shutter side is on -Y (Unreal: +Y) |
-| ORRA-1322_ToolStore_GlazedDoors | primary | 2.43 x 0.77 x 2.21 | one-off | 63,800 | 2 | centre at floor level; the front is on -Y (Unreal: +Y); the back stands on the wall, 0.26 m behind the pivot |
+| ORRA-1321_JoinersIsland_FourVises | primary | 2.6 x 1.79 x 1.11 | one-off | 62,824 | 5 | centre at floor level; vises stand on both long sides; the shutter side is on -Y (Unreal: +Y) |
+| ORRA-1322_ToolStore_GlazedDoors | primary | 2.43 x 0.77 x 2.21 | one-off | 63,752 | 2 | centre at floor level; the front is on -Y (Unreal: +Y); the back stands on the wall, 0.26 m behind the pivot |
 | ORRA-1323_ToolWall_LongSaws | primary | 3.33 x 0.21 x 1.56 | one-off | 44,016 | 2 | on the wall face (y = 0), room side to -Y (Unreal: +Y); lower edge in the middle, mount it at about 0.75 m |
 | ORRA-1324_LogCradle_ChainDogs | primary | 3.84 x 1.74 x 1.31 | one-off | 27,033 | 3 | centre at ground level; the log lies along X |
 | ORRA-1325_TimberRack_ThreeTiers | primary | 3.74 x 1.21 x 2.32 | one-off | 21,656 | 9 | post line at ground level, middle of the rack; the timber lies on -Y (Unreal: +Y) |
 | ORRA-1326_OffcutBay_FourStalls | primary | 2.18 x 0.83 x 1.69 | one-off | 34,350 | 11 | wall plane at ground level, middle of the bay; it opens to -Y (Unreal: +Y) |
-| ORRA-1327_CarKiln_ArchDoor | primary | 2.96 x 5.68 x 4.79 | one-off | 69,408 | 10 | middle of the kiln at floor level; the mouth and the rails face -Y (Unreal: +Y) |
+| ORRA-1327_CarKiln_ArchDoor | primary | 2.96 x 5.68 x 4.79 | one-off | 69,728 | 10 | middle of the kiln at floor level; the mouth and the rails face -Y (Unreal: +Y) |
 | ORRA-1327_CarKiln_WareCar | companion | 1.2 x 2.08 x 1.5 | one-off | 54,890 | 3 | middle of the car at floor level (rail foot); it runs along Y |
 | ORRA-1327_CarKiln_HingedDoor | companion | 1.57 x 0.18 x 1.66 | one-off | 5,934 | 2 | hinge axis at floor level; shut at yaw 0, it opens outwards to the left (Unreal: +100 degrees) |
 | ORRA-1328_TwinWheels_BeltDrive | primary | 2.3 x 1.38 x 2.68 | one-off | 32,686 | 4 | centre at floor level; the front is on -Y (Unreal: +Y); the potters sit on -Y |
@@ -101,7 +101,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1335_SpoolCreel_FortyEight | primary | 1.94 x 1.75 x 1.88 | one-off | 63,008 | 4 | floor point below the middle of the spool frame; the threads run to -Y (Unreal: +Y) |
 | ORRA-1336_TannersTable_StoneTrough | primary | 3.53 x 1.1 x 1.98 | one-off | 39,282 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-1337_MachineBench_PillarDrill | primary | 2.6 x 0.98 x 1.82 | one-off | 29,878 | 5 | centre at floor level; the front is on -Y (Unreal: +Y) |
-| ORRA-1338_RevolvingPartsCabinet_EightSides | primary | 0.97 x 1.08 x 1.81 | one-off | 92,704 | 2 | turning axis at floor level |
+| ORRA-1338_RevolvingPartsCabinet_EightSides | primary | 0.97 x 1.08 x 1.81 | one-off | 91,648 | 2 | turning axis at floor level |
 | ORRA-1339_RiseFallLamp_ThreeShades | primary | 1.77 x 0.35 x 1.58 | one-off | 28,260 | 6 | ceiling plane in the middle of the lamp; it hangs down 1.6 m |
 | ORRA-1340_ForgeHood_FanDrum | primary | 2.57 x 1.23 x 1.9 | one-off | 18,236 | 8 | middle of the lower rim; mount the rim at 1.9 to 2.0 m, the ceiling plates are then at 3.8 to 3.9 m |
 
@@ -266,3 +266,10 @@ finished meshes; walls, floors, beams, paving, the two hearths under the hood an
 The pieces named here were built again; import them again if you already have them.
 
 * `1327_CarKiln_ArchDoor`: the sawn end of the rail is closed over its whole height. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1327_CarKiln_ArchDoor`: 107 places where brick or mortar faces shared a plane are gone (3 small ones on hidden undersides are left), and mortar fills the black gaps between the door arch and the front wall. The outer size changes by up to 2.6 mm. Origin, connection points, collision and material names are unchanged.
+* `0821`, `0822`, `0823`, `1321`, `1322`, `1323` and `1338`: on the drawer bottoms and, in `1338`, the upright partitions, the grain of the wood now runs along the board, before it ran across it. Origin, connection points, collision and material names are unchanged.

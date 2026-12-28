@@ -7,7 +7,7 @@ Forty families: twenty animals and traces of animals (rows 0421 to 0440) and twe
 * **They are still models.** One neutral pose, closed mesh, no bones, no weights, no animation. `rig_joints.json` holds suggested joint positions for the fourteen that would move (left side, metres); it is a help for a rigger, not a rig.
 * **They look along +X** (Unreal: +X). The pivot is between the feet, or as noted in the manifest: the fish swim round their own centre, the songbird sits on z = 0.
 * **They are our own animals.** Built up from simple bodies in `orra_creatures.py`, `orra_animals.py`, `orra_birds.py` and `orra_small.py`. They stay close to real anatomy, but none is a copy of a certain species, scan or bought model.
-* **Fur and feathers are thin spikes of real geometry over a painted coat.** Only grass and leaves are masked cards.
+* **Fur and feathers are thin spikes of real geometry over a painted coat.** Grass and leaves are flat shapes cut out as geometry; only the wings of the dragonflies use an opacity mask.
 * The pack animal comes without gear; its saddle (`ORRA-0436_PackAnimal_Saddle`) is cut to its back and shares its pivot.
 
 ### LOD advice for the animals

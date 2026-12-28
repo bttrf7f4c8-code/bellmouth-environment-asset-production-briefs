@@ -14,8 +14,8 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1241_WashFountain_ArcadeEnd | PASS | 1296 | 2 | 0.71 x 0.65 x 4.18 |  |
 | ORRA-1242_FlywheelPump_CastHouse | PASS | 4774 | 5 | 1.69 x 1.46 x 2.30 |  |
 | ORRA-1242_FlywheelPump_Wheel | PASS | 2224 | 1 | 0.29 x 1.14 x 1.14 |  |
-| ORRA-0743_YardWell_CurbAndLid | WARN | 8626 | 9 | 2.12 x 2.13 x 2.34 | WARN `texel_density`: M_BM_RopeFibre: 2.34x the density its 0.125 m tile implies |
-| ORRA-1243_WellHouse_Octagon | WARN | 93348 | 21 | 5.48 x 5.48 x 6.82 | WARN `texel_density`: M_BM_RopeFibre: 2.03x the density its 0.125 m tile implies |
+| ORRA-0743_YardWell_CurbAndLid | WARN | 8680 | 9 | 2.12 x 2.13 x 2.34 | WARN `texel_density`: M_BM_RopeFibre: 2.34x the density its 0.125 m tile implies |
+| ORRA-1243_WellHouse_Octagon | WARN | 93446 | 21 | 5.48 x 5.48 x 6.82 | WARN `texel_density`: M_BM_RopeFibre: 2.03x the density its 0.125 m tile implies |
 | ORRA-0744_FilterJar_TwoStage | PASS | 11330 | 2 | 0.47 x 0.59 x 1.47 |  |
 | ORRA-1244_JarBench_FourTaps | PASS | 34434 | 7 | 3.64 x 1.55 x 2.74 |  |
 | ORRA-0745_CisternVault_Yard | PASS | 18618 | 2 | 2.58 x 2.04 x 1.74 |  |
@@ -23,8 +23,8 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0746_HeaderTank_FourPost | PASS | 9046 | 6 | 1.87 x 1.36 x 3.66 |  |
 | ORRA-1246_WaterTower_RivetedIron | PASS | 54300 | 44 | 5.90 x 5.15 x 13.07 |  |
 | ORRA-0750_RainKeg_WallBracket | WARN | 7412 | 3 | 0.85 x 0.78 x 1.51 | WARN `pivot`: origin is 0.040 m outside the bounds |
-| ORRA-1250_RainVats_TwinTrough | PASS | 15322 | 4 | 3.60 x 1.88 x 2.79 |  |
-| ORRA-0751_CatchTrough_ForkedPosts | WARN | 12788 | 4 | 2.89 x 0.62 x 2.13 | WARN `texel_density`: M_BM_RopeFibre: 2.55x the density its 0.125 m tile implies |
+| ORRA-1250_RainVats_TwinTrough | PASS | 15242 | 4 | 3.60 x 1.88 x 2.79 |  |
+| ORRA-0751_CatchTrough_ForkedPosts | WARN | 12804 | 4 | 2.89 x 0.62 x 2.13 | WARN `texel_density`: M_BM_RopeFibre: 2.55x the density its 0.125 m tile implies |
 | ORRA-1251_Flume_TrestleBay3m | PASS | 3728 | 3 | 3.00 x 1.43 x 3.13 |  |
 | ORRA-1251_Flume_SpoutEnd | PASS | 1690 | 3 | 1.00 x 0.99 x 3.11 |  |
 | ORRA-0759_WallScupper_ClayPipe | PASS | 2608 | 2 | 0.63 x 0.85 x 0.94 |  |
@@ -57,7 +57,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1260_PumpHall_WalkBay | PASS | 20334 | 5 | 4.00 x 2.31 x 2.66 |  |
 | ORRA-1260_PumpHall_WeirBay | PASS | 18932 | 7 | 4.00 x 2.89 x 3.05 |  |
 | ORRA-1260_PumpHall_PumpSet | PASS | 8060 | 5 | 1.81 x 1.01 x 2.64 |  |
-| ORRA-1260_PumpHall_MainInlet | PASS | 10662 | 5 | 1.57 x 1.70 x 1.62 |  |
+| ORRA-1260_PumpHall_MainInlet | PASS | 11062 | 5 | 1.57 x 1.70 x 1.62 |  |
 | ORRA-1260_PumpHall_FloorBay | PASS | 18916 | 11 | 4.04 x 12.16 x 2.71 |  |
 | ORRA-1260_PumpHall_PendantLamp | PASS | 3412 | 1 | 0.61 x 0.61 x 1.92 |  |
 | ORRA-0747_HousePipe_Straight1m | PASS | 2920 | 1 | 1.00 x 0.07 x 0.17 |  |

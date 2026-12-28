@@ -36,3 +36,10 @@ a stair. After that the body reaches every floor of all twenty. It is a grid tes
 The pieces named here were built again; import them again if you already have them.
 
 * `0519` and `1019`: open wall and roof ends closed, doubled faces removed. `1005_CurvedCornerBow`: open edge at the end jambs closed; its underside moved by 1 mm. `0505_CurvedCornerCorbelled` was built again with the same parts so that source and mesh agree (nothing visible changes). Origin, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1012_CouncilHallPavilions`: the two chimneys now stand on the roofs of the side pavilions; before, they hung about 0.3 m above them. `0512_CouncilHouseNarrow`: the base of the roof lantern now goes down into the front slope; before, it stuck out over it and was open below. Origin, size, connection points and material names are unchanged; the collision of the chimneys and of the lantern base goes down as far as the parts themselves.
+* `0512_CouncilHouseNarrow`, `1009_MerchantHouseArcade`, `1012_CouncilHallPavilions` (all three on the roof lantern) and `1019_StairTowerLookout`: the spike on the top of the roof now stands on a small metal boot that covers the ends of the four hip rolls; before, there were black gaps around its foot. Origin, size, connection points, collision and material names are unchanged.

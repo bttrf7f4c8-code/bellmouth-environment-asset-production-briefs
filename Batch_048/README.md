@@ -108,7 +108,7 @@ Kerbs of the left bend: `KerbCurve_RisingInner` at (0, 2, 0) of the bend, `KerbC
 | ORRA-1614_HarbourWall_WaterStair | primary | 4.05 x 2.69 x 3.51 | 4 x 0 x 0 | 53,960 | 12 | start of the run, lower face on y = 0, z = 0 lower grade; upper street at z = 3.2 beyond y = 1.4 |
 | ORRA-1614_HarbourWall_Plain2m | companion | 2.04 x 1.62 x 3.51 | 2 x 0 x 0 | 22,152 | 3 | start of the run, lower face on y = 0, z = 0 lower grade; upper street at z = 3.2 beyond y = 1.4 |
 | ORRA-1615_SplashWalk_LongSlats | primary | 2 x 2.34 x 3.15 | 2 x 0 x 0 | 19,916 | 3 | start of the run on the centre line, z = 0 at the deck surface; sea side on -Y; piles reach 2.0 m below |
-| ORRA-1616_TideCauseway_ThreeMouths | primary | 6.04 x 3.49 x 3.4 | 6 x 0 x 0 | 85,306 | 19 | start of the span on the centre line, z = 0 walking level; foot at z = -1.75 |
+| ORRA-1616_TideCauseway_ThreeMouths | primary | 6.04 x 3.49 x 3.4 | 6 x 0 x 0 | 87,718 | 19 | start of the span on the centre line, z = 0 walking level; foot at z = -1.75 |
 | ORRA-1617_ChainBridge_GratingDeck | primary | 12.9 x 2.69 x 3.83 | 9 x 0 x 0 | 56,368 | 33 | start of the span on the centre line, z = 0 path level at both ends |
 | ORRA-1618_StormPorch_BarrelRoof | primary | 2.42 x 3.49 x 3.81 | 2.4 x 0 x 0 | 48,118 | 6 | front of the sill on the centre line, z = 0 deck; the bridge goes on along +X |
 | ORRA-1618_StormPorch_BarrelBay2m | companion | 2 x 3.39 x 3.52 | 2 x 0 x 0 | 20,392 | 4 | start of the bay on the centre line, z = 0 deck |
@@ -137,7 +137,7 @@ Kerbs of the left bend: `KerbCurve_RisingInner` at (0, 2, 0) of the bend, `KerbC
 | ORRA-2114_TerraceWall_ThreeBeds | primary | 4 x 2.67 x 3.49 | 4 x 0 x 0.5 | 60,276 | 15 | start of the run, lowest face on y = 0, z = 0 ground at the lower end; upper ground beyond y = 2.16 |
 | ORRA-2115_TrestleRamp_Cleated | alternate | 3 x 2.6 x 1.74 | 3 x 0 x 0.36 | 17,916 | 3 | start of the ramp on the centre line, z = 0 at the deck surface |
 | ORRA-2115_TrestleRamp_Bent | companion | 0.47 x 2.89 x 2.52 | one-off | 4,976 | 1 | deck centre line, z = 0 at the deck surface (same height as the ramp and deck pieces) |
-| ORRA-2116_RampantBridge_Steps | primary | 6.05 x 2.94 x 4.07 | one-off | 94,751 | 21 | lower end of the bridge on the centre line, z = 0 walking level there; foot of the walls at z = -2.1 |
+| ORRA-2116_RampantBridge_Steps | primary | 6.05 x 2.94 x 4.06 | one-off | 96,027 | 21 | lower end of the bridge on the centre line, z = 0 walking level there; foot of the walls at z = -2.1 |
 | ORRA-2117_SlopeBridge_RungDeck | primary | 13.07 x 2.71 x 4.97 | one-off | 46,236 | 37 | lower end of the deck on the centre line, z = 0 path level there |
 | ORRA-2118_HillGate_SteppedRoofs | primary | 3.15 x 3.44 x 4.27 | one-off | 77,490 | 14 | front of the gate on the centre line, z = 0 street level |
 | ORRA-2118_HillGate_Bay | companion | 1.39 x 3.04 x 3.67 | 1.08 x 0 x 0.48 | 25,312 | 5 | foot of the first riser on the centre line, z = 0 level before it |
@@ -157,13 +157,13 @@ Kerbs of the left bend: `KerbCurve_RisingInner` at (0, 2, 0) of the bend, `KerbC
 | ORRA-2609_CurbCut_PlatedRamp | primary | 2.4 x 1.94 x 0.32 | 2.4 x 0 x 0 | 22,188 | 2 | start of the run on the road edge: kerb front on y = 0, z = 0 road level; pavement on +Y at z = 0.12 |
 | ORRA-2610_Channel_PipeSplice | primary | 2 x 0.51 x 0.19 | 2 x 0 x 0 | 11,851 | 6 | start of the run on the road edge (y = 0), z = 0 road level |
 | ORRA-2611_DrainGrate_RivetedHalf | primary | 0.82 x 0.5 x 0.35 | 0.82 x 0 x 0 | 8,624 | 1 | start corner on the road edge (y = 0), z = 0 road level |
-| ORRA-2612_Culvert_ProppedArch | primary | 4.22 x 3.55 x 2.66 | one-off | 70,363 | 8 | centre of the opening at the face of the headwall, z = 0 water bed; water leaves along -Y |
+| ORRA-2612_Culvert_ProppedArch | primary | 4.22 x 3.55 x 2.66 | one-off | 75,037 | 8 | centre of the opening at the face of the headwall, z = 0 water bed; water leaves along -Y |
 | ORRA-2613_LowWall_BrickBreach | primary | 2 x 0.53 x 1.09 | 2 x 0 x 0 | 15,784 | 1 | start of the run (x = 0), front face line y = 0, z = 0 at the lower grade; retained earth on +Y at z = 0.8 |
 | ORRA-2614_TerraceWall_TiePlates | primary | 4 x 1.44 x 3.53 | 4 x 0 x 0 | 36,099 | 3 | start of the run, lower face on y = 0, z = 0 lower grade; retained earth beyond y = 1.4 |
 | ORRA-2614_TerraceWall_RakingShore | companion | 0.53 x 2.13 x 2.95 | one-off | 5,532 | 1 | foot of the wall face behind it: y = 0 wall face, z = 0 ground |
 | ORRA-2615_Boardwalk_OddBoards | primary | 2 x 2.1 x 2.8 | 2 x 0 x 0 | 19,978 | 5 | start of the run on the centre line, z = 0 at the deck surface; piles reach 2.6 m below |
 | ORRA-2615_Boardwalk_BoardStack | companion | 2.15 x 0.94 x 0.35 | one-off | 6,576 | 2 | centre of the stack on the ground |
-| ORRA-2616_Footbridge_IronMiddle | primary | 6.05 x 3.06 x 3.03 | 6 x 0 x 0 | 93,965 | 13 | start of the span on the centre line, z = 0 path level at both ends; foot of the walls at z = -2.0 |
+| ORRA-2616_Footbridge_IronMiddle | primary | 6.05 x 3.06 x 3.03 | 6 x 0 x 0 | 93,827 | 13 | start of the span on the centre line, z = 0 path level at both ends; foot of the walls at z = -2.0 |
 | ORRA-2617_RopeDeck_ProppedSpan | primary | 11.63 x 3.01 x 4.25 | one-off | 77,100 | 27 | start of the deck on the centre line, z = 0 path level at both ends |
 | ORRA-2618_CoveredBridge_HalfReroofed | primary | 2.88 x 5.73 x 5.38 | 2 x 0 x 0 | 63,294 | 11 | front of the deck on the centre line, z = 0 road level; the bridge continues along +X |
 | ORRA-2618_CoveredBridge_ReroofedBay2m | companion | 2 x 4.75 x 5.37 | 2 x 0 x 0 | 52,064 | 9 | front of the deck on the centre line, z = 0 road level; the bridge continues along +X |
@@ -297,9 +297,9 @@ Warnings:
 * ORRA-1614_HarbourWall_WaterStair: texel_density: M_BM_BarkFissured: 2.97x the density its 1.0 m tile implies
 * ORRA-1614_HarbourWall_WaterStair: seam_x: 4 of 673 capped seam vertices are more than 1 mm from the opposite edge (worst 141.7 mm): ends are closed, so a visible step, not a hole
 * ORRA-1614_HarbourWall_Plain2m: texel_density: M_BM_BarkFissured: 2.8x the density its 1.0 m tile implies
-* ORRA-1614_HarbourWall_Plain2m: seam_x: all 3 open seam vertices lie within 1 mm of the opposite edge; 4 of 821 capped seam vertices are more than 1 mm from the opposite edge (worst 97.1 mm): ends are closed, so a visible step, not a hole
+* ORRA-1614_HarbourWall_Plain2m: seam_x: 4 of 822 capped seam vertices are more than 1 mm from the opposite edge (worst 97.1 mm): ends are closed, so a visible step, not a hole
 * ORRA-1615_SplashWalk_LongSlats: seam_x: all 30 open seam vertices lie within 1 mm of the opposite edge; 13 of 31 capped seam vertices are more than 1 mm from the opposite edge (worst 145.6 mm): ends are closed, so a visible step, not a hole
-* ORRA-1618_StormPorch_BarrelBay2m: seam_x: all 24 open seam vertices lie within 1 mm of the opposite edge; 73 of 335 capped seam vertices are more than 1 mm from the opposite edge (worst 442.6 mm): ends are closed, so a visible step, not a hole
+* ORRA-1618_StormPorch_BarrelBay2m: seam_x: all 24 open seam vertices lie within 1 mm of the opposite edge; 73 of 343 capped seam vertices are more than 1 mm from the opposite edge (worst 442.6 mm): ends are closed, so a visible step, not a hole
 * ORRA-1619_Hairpin_RockGutter: texel_density: M_BM_BarkFissured: 2.96x the density its 1.0 m tile implies
 * ORRA-2102_LapFlags_Grade10: loose_geometry: 8 loose vertices, 0 loose edges
 * ORRA-2104_SidehillLane_CutAndFill: texel_density: M_BM_BarkFissured: 2.71x the density its 1.0 m tile implies
@@ -309,7 +309,7 @@ Warnings:
 * ORRA-2115_TrestleRamp_Bent: pivot: origin is 0.215 m outside the bounds
 * ORRA-2116_RampantBridge_Steps: texel_density: M_BM_BarkFissured: 3.26x the density its 1.0 m tile implies
 * ORRA-2120_ForkStair_TwinFlights: texel_density: M_BM_BarkFissured: 2.55x the density its 1.0 m tile implies
-* ORRA-2601_CobbleRoad_TrenchAndPatch: seam_y: 2 of 584 open seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm); 1 of 19 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole
+* ORRA-2601_CobbleRoad_TrenchAndPatch: seam_y: 2 of 584 open seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm); 1 of 21 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole
 * ORRA-2605_EarthPath_BoardedMud: seam_x: 1 of 163 open seam vertices are more than 1 mm from the opposite edge (worst 2.0 mm); all 9 capped seam vertices lie within 1 mm of the opposite edge
 * ORRA-2612_Culvert_ProppedArch: texel_density: M_BM_BarkFissured: 3.22x the density its 1.0 m tile implies
 * ORRA-2613_LowWall_BrickBreach: texel_density: M_BM_BarkFissured: 3.65x the density its 1.0 m tile implies
@@ -348,7 +348,7 @@ Nothing else moves. The winch, the hinged plate of 2609, the hanging bridges and
 
 * **Wet places** are painted in the red channel of the vertex colour (green moss, blue grime, alpha random). Without the wetness function of `UNREAL_IMPORT.md` the V4 pieces look dry.
 * **Water** is not part of any mesh. The notes in the manifest say where it runs in 1606, 1614, 2110 and 2112.
-* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage. The second UV set `Wind` carries the wind data as in the earlier batches: see `UNREAL_IMPORT.md`.
+* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed). The second UV set `Wind` carries the wind data as in the earlier batches: see `UNREAL_IMPORT.md`.
 
 ## Pictures
 
@@ -390,3 +390,9 @@ Warnings that remain on purpose:
 * Thin parts (chains, net cords, grating bars, rail wires) may shimmer in the distance.
 * Terrain pieces (1605, 1619, 2104, 2105, 2114, 2119, 2619) have open backs that belong into the ground. Sink them in or the rear shows.
 * Pieces with plants always carry the same plants. Turn or mix them.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1616_TideCauseway_ThreeMouths`, `2116_RampantBridge_Steps`, `2612_Culvert_ProppedArch` and `2616_Footbridge_IronMiddle`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. The bottom of `2116`, which lies in the ground, ends 8 mm higher. Origin, connection points, collision and material names are unchanged.

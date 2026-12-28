@@ -46,7 +46,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2102_PitchPave_EntryTaper | PASS | 7582 | 1 | 1.50 x 2.00 x 0.29 |  |
 | ORRA-1610_KerbDrain_EntryTaperL | PASS | 3088 | 2 | 1.50 x 0.50 x 0.34 |  |
 | ORRA-1610_KerbDrain_EntryTaperR | PASS | 3076 | 2 | 1.50 x 0.50 x 0.34 |  |
-| ORRA-0112_CulvertEntrance_Light | PASS | 52991 | 11 | 5.80 x 4.24 x 2.55 |  |
+| ORRA-0112_CulvertEntrance_Light | PASS | 51630 | 11 | 5.80 x 4.24 x 2.55 |  |
 | ORRA-0114_TerracedWall_Light | PASS | 32763 | 3 | 4.00 x 1.66 x 2.66 |  |
 | ORRA-0119_SwitchbackLanding_Light | PASS | 30722 | 11 | 4.00 x 4.00 x 2.21 |  |
 

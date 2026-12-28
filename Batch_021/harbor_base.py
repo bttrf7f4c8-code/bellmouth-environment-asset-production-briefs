@@ -9,13 +9,16 @@ from concept_iron import *
 HRED, HGLASS, logwood, hplate = hk.PAINT, hk.GLASS, hk.turned, hk.plate
 V = lambda *a: np.array(a, float)
 
-def bracket(b, fr, out, t, seed, mat=TIMBER):
-    """Shaped board with any outline: both faces cut into triangles, edge band round it."""
+def bracket(b, fr, out, t, seed, mat=TIMBER, ang=None):
+    """Shaped board with any outline: both faces cut into triangles, edge band round it. ang = direction of the grain in the outline (None: upright on the faces only)."""
     from mathutils.geometry import tessellate_polygon
     from mathutils import Vector
-    Q = ccw(out); n = len(Q); O, R = fr; T = TILE_M[mat]; r = np.random.default_rng(seed); o = r.random(2); c = [0, .05, .5 * r.uniform(.7, 1.3), r.random()]; f = np.array([w for w in tessellate_polygon([[Vector((*q, 0)) for q in Q]])]); e = Q[f]; k = (e[:, 1, 0] - e[:, 0, 0]) * (e[:, 2, 1] - e[:, 0, 1]) - (e[:, 1, 1] - e[:, 0, 1]) * (e[:, 2, 0] - e[:, 0, 0]); f[k < 0] = f[k < 0][:, ::-1]; f = f[np.abs(k) > 1e-9]; u = Q[:, ::-1] / T + o
+    Q = ccw(out); n = len(Q); O, R = fr; T = TILE_M[mat]; r = np.random.default_rng(seed); o = r.random(2); c = [0, .05, .5 * r.uniform(.7, 1.3), r.random()]; f = np.array([w for w in tessellate_polygon([[Vector((*q, 0)) for q in Q]])]); e = Q[f]; k = (e[:, 1, 0] - e[:, 0, 0]) * (e[:, 2, 1] - e[:, 0, 1]) - (e[:, 1, 1] - e[:, 0, 1]) * (e[:, 2, 0] - e[:, 0, 0]); f[k < 0] = f[k < 0][:, ::-1]; f = f[np.abs(k) > 1e-9]; u = (Q[:, ::-1] if ang is None else np.stack([Q @ (math.cos(ang), math.sin(ang)), Q @ (-math.sin(ang), math.cos(ang))], 1)) / T + o
     for w, g in ((0., f), (-t, f[:, ::-1])): b.add(np.c_[Q, np.full(n, w)] @ R.T + O, g, u[g], c, mat)
-    i = np.arange(n); j = (i + 1) % n; s = np.r_[0, np.cumsum(np.linalg.norm(np.roll(Q, -1, 0) - Q, axis=1))]; V = np.stack([np.c_[Q, 0 * i][i], np.c_[Q, 0 * i - t][i], np.c_[Q, 0 * i - t][j], np.c_[Q, 0 * i][j]], 1).reshape(-1, 3); U = np.stack([np.c_[0 * i, s[i]], np.c_[0 * i - t, s[i]], np.c_[0 * i - t, s[i + 1]], np.c_[0 * i, s[i + 1]]], 1) / T + o; b.add(V @ R.T + O, np.arange(4 * n).reshape(-1, 4), U, c, mat)
+    i = np.arange(n); j = (i + 1) % n; s = np.r_[0, np.cumsum(np.linalg.norm(np.roll(Q, -1, 0) - Q, axis=1))]; V = np.stack([np.c_[Q, 0 * i][i], np.c_[Q, 0 * i - t][i], np.c_[Q, 0 * i - t][j], np.c_[Q, 0 * i][j]], 1).reshape(-1, 3); U = np.stack([np.c_[0 * i, s[i]], np.c_[0 * i - t, s[i]], np.c_[0 * i - t, s[i + 1]], np.c_[0 * i, s[i + 1]]], 1) / T + o
+    if ang is not None:                                    # along the long edges the grain runs with the edge, only the two ends keep it across
+        q = (Q[j] - Q[i]) @ (math.cos(ang), math.sin(ang)); l = np.abs(q) > .5 * np.linalg.norm(Q[j] - Q[i], axis=1); U[l] = U[l][..., ::-1]
+    b.add(V @ R.T + O, np.arange(4 * n).reshape(-1, 4), U, c, mat)
 
 def turned_prof(P, n=2):
     P = np.asarray(P, float)

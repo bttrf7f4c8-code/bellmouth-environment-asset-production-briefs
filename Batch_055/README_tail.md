@@ -33,3 +33,9 @@ Batch_034; ground, water and lamp light are stand-ins and not part of the delive
 The pieces named here were built again; import them again if you already have them.
 
 * 11 pieces built again: `1726` pier core, `1727`, `1736`, `1737`, `2225`, `2228`, `2229`, `2230`, `2240`, `2731`, `2736`. Open ends closed, faces in one plane separated. Two `1737` in a row now fit, also `1737` with `0740` and with `2240`; the deck of `2240` reaches the grid line. The left edge of `2225` moves by less than 1 mm towards the grid line. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1722_FoundationTile_HillVault_4m`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. Origin, size, connection points, collision and material names are unchanged.

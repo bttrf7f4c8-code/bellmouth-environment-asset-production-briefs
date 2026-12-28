@@ -83,8 +83,8 @@ def water_disc(b, c, r, seed, n=32, mat=WATER): return lathe(b, [(0, -.002), (r,
 
 # --- kitchen and furniture
 OK = dict(step=(.14, .05, .05), r=.004, amp=.0008, chips=.002, grime=.35)                # clean kitchen timber
-def bricks(b, O, eu, ev, L, H, seed, keep=None, size=(.215, .062), depth=.10, joint=.009, back=True, mat=None, k0=0, gap=None):
-    """Running bond of single bricks on the plane O + eu u + ev v. keep(u0, u1, v0, v1) leaves openings free."""
+def bricks(b, O, eu, ev, L, H, seed, keep=None, size=(.215, .062), depth=.10, joint=.009, back=True, mat=None, k0=0, gap=None, off=0.):
+    """Running bond of single bricks on the plane O + eu u + ev v. keep(u0, u1, v0, v1) leaves openings free. off = the mortar lies that much deeper (walls that meet need different values)."""
     O, eu, ev = A(O, float), unit(eu), unit(ev); n = np.cross(eu, ev); g = np.random.default_rng(seed); w, h = size[0] + joint, size[1] + joint; rows = max(1, int(round(H / h))); h = H / rows; S, P = [], []
     for k in range(rows):
         x = -((k + k0) % 2) * w / 2; run = []
@@ -98,7 +98,7 @@ def bricks(b, O, eu, ev, L, H, seed, keep=None, size=(.215, .062), depth=.10, jo
                 if run and abs(run[-1][1] - a) < 1e-6: run[-1][1] = c
                 else: run.append([a, c])
         if back:                                                                         # mortar behind the joints, 10 mm back from the face
-            for a, c in run: u0, u1 = a + (.010 if a < 1e-6 else 0), c - (.010 if c > L - 1e-6 else 0); prism(b, [(u0, k * h), (u1, k * h), (u1, (k + 1) * h), (u0, (k + 1) * h)], (O - n * .010, np.stack([eu, ev, n], 1)), depth - .020, GRIT, key_seed(seed, "mortar", k, a), grime=.5)
+            for a, c in run: e_ = .010 + (off and off + .00225); u0, u1 = a + (e_ if a < 1e-6 else 0), c - (e_ if c > L - 1e-6 else 0); v0, v1 = k * h + (off if k == 0 else 0), (k + 1) * h - (off if k == rows - 1 else 0); prism(b, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], (O - n * (.010 + off), np.stack([eu, ev, n], 1)), depth - .020, GRIT, key_seed(seed, "mortar", k, a), grime=.5)
     return lobox(b, A(S), A(P), np.stack([eu, ev, n], 1), mat or BRICK, seed, .0022, .5)
 def top_boards(b, x0, x1, y0, y1, z, t, n, seed, mat=None, bow=.0015, ends=True):
     """Table or counter top from n boards along X, with breadboard ends."""

@@ -96,7 +96,7 @@ def dragonfly_mesh(seed, reed=True):
     B = dragonfly(); b = PBuf(); B.add(b, B.mat, seed, 0.); R = Rooms(WINGS, fore=(1., .5, -1., .5), hind=(1., 0., -1., .5))
     for e in (-1, 1):
         wing(b, R, "hind", (.0040, e * .0020, .0104), .0430, [.0022, .0034, .0040, .0042, .0010], [-.0060, -.0120, -.0098, -.0072, -.0022], ((-.16, e * .985, .10), (.985, e * .16, 0), Z), .00016, 15, 7, .03, seed, WINGS, .00025); wing(b, R, "fore", (.0092, e * .0020, .0106), .0460, [.0018, .0028, .0036, .0040, .0010], [-.0030, -.0072, -.0076, -.0062, -.0020], ((.10, e * .99, .14), (.99, -e * .10, 0), Z), .00016, 15, 7, .03, seed + 1, WINGS, .00025)
-        eye(b, (.0172, e * .0022, .0050), .0026, (.45, e * .80, .35), "dark", seed, 14, .8); [bugleg(b, B, [(x, e * .0030, .0014), (x + dx * .4, e * .0068, -.0010), (x + dx, e * .0024, -.0046)], .00038) for x, dx in ((.0118, .0052), (.0078, .0010), (.0040, -.0035))]
+        eye(b, (.0172, e * .0022, .0050), .0026, (.45, e * .80, .35), "dark", seed, 14, .8, 3); [bugleg(b, B, [(x, e * .0030, .0014), (x + dx * .4, e * .0068, -.0010), (x + dx, e * .0024, -.0046)], .00038) for x, dx in ((.0118, .0052), (.0078, .0010), (.0040, -.0035))]
     if reed: P = path(seed, [(-.150, 0, -.0070), (-.05, 0, -.0066), (.03, 0, -.0068), (.095, .002, -.0075)], 0, 24); tube(b, P, np.linspace(.0030, .0019, 24), WILLOW, 8, seed)
     return dict(buf=b, joints=B.sc.joints)
 
@@ -106,7 +106,7 @@ def dragonfly_mesh(seed, reed=True):
 @animal("Crab", .0026)
 def crab():
     s = Sculpt(); s.ball((0, 0, .0375), (.0440, .0560, .0195), .01); s.ball((.0130, 0, .0400), (.0340, .0470, .0170), .012); s.ball((-.004, 0, .0290), (.0360, .0440, .0140), .01); [s.ball((.0390 - .0035 * abs(k), k * .0092, .0385), (.0060, .0044, .0036), .004) for k in (-2, -1, 0, 1, 2)]
-    [s.ball((.024 - .0092 * k, e * (.0495 + .0035 * math.sin(k * .8)), .0400), (.0050, .0052, .0030), .003) for k in range(4) for e in (-1, 1)]; s.both(lambda e: s.ball((-.012, e * .016, .0520), (.018, .0135, .0050), .010)); s.both(lambda e: s.ball((.016, e * .021, .0520), (.013, .0125, .0045), .008)); s.both(lambda e: s.ball((.0405, e * .0150, .0420), (.0048, .0042, .0042), .002, neg=True))
+    [s.ball((.024 - .0092 * k, e * (.0495 + .0035 * math.sin(k * .8)), .0400), (.0050, .0052, .0030), .003) for k in range(4) for e in (-1, 1)]; s.both(lambda e: s.ball((-.012, e * .016, .0520), (.018, .0135, .0050), .010)); s.both(lambda e: s.ball((.016, e * .021, .0520), (.013, .0125, .0045), .008)); s.both(lambda e: s.ball((.0475, e * .0185, .0500), (.0066, .0070, .0062), .004, neg=True))          # shallow hollow in the front edge of the shell, wide enough for the grid of the mesh
     s.joint(body=(0, 0, .036))
     for e in (-1, 1):
         big = 1.12 if e > 0 else .92
@@ -121,8 +121,13 @@ def crab():
         x, y, z = P.T; n1 = fbm3(P * 34, 8, 3); n2 = fbm3(P * 230, 7, 2); bd = near(P, (0, 0, .037), (.048, .060, .024), .12); c = shades(.5 + .5 * n1 + .2 * n2, (.150, .185, .175), (.255, .305, .275), (.375, .405, .345)); c = over(c, (.545, .400, .270), sstep(.15, .55, n2 + .5 * n1) * .6); lg = shades(.5 + .4 * n1 + .3 * n2, (.330, .185, .130), (.480, .290, .200), (.585, .400, .285)); c = lerp(lg, c, bd); c = over(c, (.64, .575, .465), sstep(-.1, -.6, N[:, 2]) * .9); c = over(c, (.225, .245, .225), (1 - bd) * sstep(.45, .75, np.sin((np.abs(y) + .4 * z) * 210)) * .55 * (N[:, 2] > -.3)); c = over(c, (.12, .10, .092), sstep(.0145, .004, z) * (1 - bd) * .9)
         cl_ = near(P, (.118, .020, .029), (.020, .022, .016), .35) + near(P, (.112, -.024, .029), (.020, .022, .016), .35); c = over(c, (.70, .60, .47), np.clip(cl_, 0, 1) * .8); return c, n2 * .16 + .05 * st, .42 + .20 * np.clip(n2 + .3, 0, 1)
     return s, paint, None, dict(L=2, disp=disp)
+def crabeye(b, T, M, k, seed, e, up=1.):
+    """Eye on its stalk: the stalk is rooted in the shell, its end is a cup turned to where the eye looks, and the eyeball sits in the cup. T = map of points, M = turn, k = size."""
+    c = T((.0452, e * .0182, .0412 + .0160 * up)); n = unit(M @ A([.60, e * .45, .66])); o = T((.0385, e * .0150, .0420)); f = c - .0022 * k * n; d = unit(f - o); L = np.linalg.norm(f - o); eye(b, c, .0034 * k, n, "dark", seed, 16, .95)
+    lathe(b, [(0, 0), (.0036 * k, 0), (.0031 * k, .30 * L), (.0026 * k, .62 * L), (.0026 * k, .85 * L), (.0022 * k, L), (0, L)], o, d, 14, HORN, seed, closed=False)
+    lathe(b, [(0, -.0040 * k), (.0020 * k, -.0036 * k), (.0033 * k, -.0022 * k), (.0038 * k, -.0004 * k), (.0037 * k, .0005 * k), (.0033 * k, .0008 * k), (.0030 * k, .0002 * k)], c, n, 16, HORN, seed + 1, closed=False)
 def crab_mesh(seed):
-    B = crab(); b = PBuf(); B.add(b, B.mat, seed, .1); [(eye(b, (.0452, e * .0182, .0572), .0034, (.60, e * .45, .66), "dark", seed, 16, .95), lathe(b, [(0, 0), (.0034, 0), (.0025, .0050), (.0026, .0120), (.0034, .0150), (.0033, .0165), (0, .0168)], (.0385, e * .0150, .0420), (.38, e * .18, .90), 14, HORN, seed, closed=False)) for e in (-1, 1)]; return dict(buf=b, joints=B.sc.joints)
+    B = crab(); b = PBuf(); B.add(b, B.mat, seed, .1); [crabeye(b, lambda p: A(p, float), np.eye(3), 1., seed, e) for e in (-1, 1)]; return dict(buf=b, joints=B.sc.joints)
 
 # =====================================================================================
 # 0429 FRESHWATER FISH   0430 SCHOOL OF SMALL FISH

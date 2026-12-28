@@ -39,14 +39,14 @@ Everything else stands alone and needs no partner.
 | ORRA-0622_BasaltSteps_ThreeRises | primary | 3.18 x 2.17 x 1.42 | one-off | 13,513 | 5 | centre of the flight at the lower path (z = 0); climbs towards +Y to z = 0.66 at y = 0.85 |
 | ORRA-0623_SeatStone_FlatTop | primary | 1.49 x 0.7 x 0.68 | one-off | 35,344 | 1 | base centre at ground, buried 0.2 m; front faces -Y |
 | ORRA-0624_EdgeStones_2mRow | primary | 2.02 x 0.78 x 0.36 | one-off | 17,574 | 6 | middle of the row at ground; the path lies on the -Y side |
-| ORRA-0625_ScreeTongue_NarrowFan | primary | 3.4 x 2.42 x 1.63 | one-off | 62,344 | 6 | centre of the toe at ground (x = 0, y = 0); the tongue climbs towards +Y to z = 1.15 at y = 1.9 |
+| ORRA-0625_ScreeTongue_NarrowFan | primary | 3.4 x 2.42 x 1.63 | one-off | 62,344 | 28 | centre of the toe at ground (x = 0, y = 0); the tongue climbs towards +Y to z = 1.15 at y = 1.9 |
 | ORRA-0626_TurfBank_3m | primary | 3 x 1.52 x 1.4 | 3 x 0 x 0 | 38,542 | 2 | start of the run (x = 0), z = 0 at the foot; face near y = 0.4, turf top z = 1.0 from about y = 0.5 to 1.4 |
 | ORRA-0627_DripLedge_OverPath | primary | 4 x 2.85 x 3.46 | 4 x 0 x 0 | 74,422 | 10 | start of the run (x = 0), z = 0 at the foot; same line and end profile as ORRA-0621, roof blocks reach out to about y = -0.9 |
 | ORRA-0628_CaveCell_LowCliff | primary | 4 x 3.57 x 3.45 | 4 x 0 x 0 | 103,974 | 11 | start of the run (x = 0), z = 0 at the foot; same line and end profile as ORRA-0621, shell runs back to y = 3.3 |
 | ORRA-0629_LeaningSlab_ForOne | primary | 3.02 x 2.26 x 2.2 | one-off | 34,796 | 8 | middle of the shelter opening at ground; opening faces -Y |
 | ORRA-0630_TurfSteps_ThreeLedges | primary | 4 x 1.91 x 1.4 | 4 x 0 x 0 | 41,256 | 3 | start of the run at the lower grade (x = 0, y = 0, z = 0); climbs 1.05 m over 2 m towards +Y |
 | ORRA-0631_Hummocks_WithTrack | primary | 3.8 x 3 x 0.72 | one-off | 27,604 | 4 | centre at ground; the edges of the 3.8 x 3 m footprint lie at z = 0 with a 0.25 m skirt |
-| ORRA-0632_PathSlab_Polished | primary | 2.77 x 2.04 x 0.29 | one-off | 46,132 | 1 | centre at path level (z = 0); the slab stands 5 to 9 cm proud, skirt buried 0.2 m |
+| ORRA-0632_PathSlab_Polished | primary | 2.77 x 2.04 x 0.29 | one-off | 46,132 | 6 | centre at path level (z = 0); the slab stands 5 to 9 cm proud, skirt buried 0.2 m |
 | ORRA-0633_ShingleWedge_WallFoot | primary | 2 x 1.16 x 0.64 | 2 x 0 x 0 | 49,046 | 1 | start of the run at the toe (x = 0, y = 0, z = 0); lies against a wall at y = 1.15, 0.4 m high there |
 | ORRA-0634_RootSteps_SmallBank | primary | 2.3 x 2.1 x 1 | one-off | 26,818 | 5 | middle of the lower edge at path level (z = 0); climbs 0.66 m to y = 2.1 |
 | ORRA-0635_ClayPan_DriedPuddle | primary | 2.5 x 2.5 x 0.24 | one-off | 39,702 | 1 | centre at ground; the edges of the 2.5 m square lie at z = 0 |
@@ -58,22 +58,22 @@ Everything else stands alone and needs no partner.
 | ORRA-1121_LongCliff_16m_Buttress | primary | 16 x 5.71 x 7.33 | 16 x 0 x 0 | 202,734 | 16 | start of the run (x = 0), z = 0 at the foot; same line and end profiles as ORRA-0121, buttress reaches y = -1.6 |
 | ORRA-1122_BasaltCauseway_Broad | primary | 8.9 x 10.03 x 2.7 | one-off | 133,468 | 41 | middle of the causeway at beach level (z = 0); climbs from the water side (y = -4.7) to the land (y = 4.7) |
 | ORRA-1123_SplitGiant_WalkThrough | primary | 5.89 x 3.93 x 3.2 | one-off | 99,490 | 2 | middle of the gap at ground, buried 0.35 m |
-| ORRA-1124_BoulderField_WithTrack | primary | 9.07 x 6.29 x 1.17 | one-off | 104,074 | 15 | middle of the field at ground, stones sunk about a quarter |
-| ORRA-1125_ScreeApron_8m_Path | primary | 8 x 6.85 x 4.13 | 8 x 0 x 0 | 181,006 | 2 | start of the run at the toe (x = 0, y = 0, z = 0); climbs towards +Y to z = 3.6 at y = 6.2 |
-| ORRA-1126_RiverBluff_Bend45 | primary | 12.2 x 7.88 x 2.85 | one-off | 100,340 | 16 | upstream end (x = 0) at the bank foot, z = 0; foot line near y = 0.62, bends towards -Y with a radius of 15.3 m |
+| ORRA-1124_BoulderField_WithTrack | primary | 9.07 x 6.29 x 1.17 | one-off | 104,074 | 31 | middle of the field at ground, stones sunk about a quarter |
+| ORRA-1125_ScreeApron_8m_Path | primary | 8 x 6.85 x 4.13 | 8 x 0 x 0 | 181,310 | 28 | start of the run at the toe (x = 0, y = 0, z = 0); climbs towards +Y to z = 3.6 at y = 6.2 |
+| ORRA-1126_RiverBluff_Bend45 | primary | 12.2 x 7.88 x 2.85 | one-off | 100,340 | 48 | upstream end (x = 0) at the bank foot, z = 0; foot line near y = 0.62, bends towards -Y with a radius of 15.3 m |
 | ORRA-1127_LongLedge_9m_Gallery | primary | 9.64 x 5.79 x 4 | one-off | 131,302 | 6 | middle of the gallery at ground; the rock is on the +Y side, buried 0.36 m |
 | ORRA-1128_TwinCave_OneHall | primary | 8 x 7.37 x 6.49 | 8 x 0 x 0 | 175,856 | 12 | start of the run (x = 0), z = 0 at the foot; same line and end profiles as ORRA-0121, shell runs back to y = 6.4 |
 | ORRA-1129_LongShelter_NaturalPier | primary | 11.86 x 6.57 x 4.07 | one-off | 177,884 | 9 | middle of the brow line (x = 0, y = 0) at ground, rock extends to +Y, buried 0.36 m |
 | ORRA-1130_TerraceSlope_ZigzagPath | primary | 8 x 8.2 x 4.42 | 8 x 0 x 0 | 99,821 | 16 | start of the run at the lower grade (x = 0, y = 0, z = 0); climbs 4 m over 8 m towards +Y |
-| ORRA-1131_GrassRidge_14m | primary | 14 x 6 x 1.81 | one-off | 67,206 | 11 | middle of the ridge at ground; all edges of the 14 x 6 m footprint lie at z = 0 with a 0.3 m skirt |
+| ORRA-1131_GrassRidge_14m | primary | 14 x 6 x 1.81 | one-off | 67,206 | 28 | middle of the ridge at ground; all edges of the 14 x 6 m footprint lie at z = 0 with a 0.3 m skirt |
 | ORRA-1132_PavementField_ThreeSteps | primary | 9.19 x 6.89 x 1.1 | one-off | 137,956 | 9 | middle of the field at ground; three levels at about 0.2, 0.46 and 0.73 m climb towards +Y, skirt buried 0.3 m |
 | ORRA-1133_StormBeach_ThreeRidges | primary | 8 x 9 x 2.57 | 8 x 0 x 0 | 167,809 | 16 | start of the run at the seaward toe (x = 0, y = 0, z = 0); landward edge at y = 9, z = 0.95 |
 | ORRA-1134_RootBank_10m_TwoTrees | primary | 9.99 x 3.36 x 2.2 | one-off | 91,144 | 5 | middle of the bank lip at the foot (x = 0, y = 0, z = 0), bank body to +Y, buried 0.36 m |
 | ORRA-1135_MudFlat_8m_Channel | primary | 8 x 8 x 0.7 | 8 x 8 x 0 | 115,231 | 17 | middle of the 8 x 8 m tile, z = 0 at the mean plate surface |
 | ORRA-1136_WetHollow_TwoIslands | primary | 10 x 7.5 x 1.06 | one-off | 57,210 | 15 | middle at ground; all edges of the 10 x 7.5 m footprint lie at z = 0; cut the landscape or lower it by 0.75 m under the piece |
-| ORRA-1137_TidalPlatform_SurgeGullies | primary | 8 x 10.98 x 2.15 | 8 x 0 x 0 | 74,430 | 14 | start of the run at the seaward edge (x = 0, y = 0); z = 0 at the landward edge y = 11, seaward foot at z = -2.1 |
+| ORRA-1137_TidalPlatform_SurgeGullies | primary | 8 x 10.98 x 2.15 | 8 x 0 x 0 | 74,430 | 24 | start of the run at the seaward edge (x = 0, y = 0); z = 0 at the landward edge y = 11, seaward foot at z = -2.1 |
 | ORRA-1138_GullyHead_WithChute | primary | 5.68 x 11.42 x 3.86 | one-off | 90,316 | 7 | where the +Y wall begins (x = 0, y = 0) at the gully floor; the opposite wall begins at y = -3.4 |
-| ORRA-1139_TerraceNose_90deg | primary | 3.91 x 3.92 x 2.41 | one-off | 45,735 | 2 | terrace side at the lower grade (x = 0, y = 0, z = 0); turns round the point (0, 4) |
+| ORRA-1139_TerraceNose_90deg | primary | 3.91 x 3.92 x 2.41 | one-off | 45,735 | 24 | terrace side at the lower grade (x = 0, y = 0, z = 0); turns round the point (0, 4) |
 | ORRA-1140_CoastRange_900m | primary | 900 x 461.62 x 107.67 | one-off | 25,908 | 0 | middle of the coast at the waterline (z = 0); the sea side faces -Y |
 
 ### Notes per asset
@@ -186,3 +186,10 @@ The `_assembly_*.png` pictures place the finished meshes together with modules o
 The pieces named here were built again; import them again if you already have them.
 
 * `1128`: stones and ends that lay twice in one plane are separated, also where two modules stand in a row, and folds in the stone faces are removed. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* Collision of `0625`, `0632`, `1124`, `1125`, `1126`, `1131`, `1133`, `1137` and `1139`: the hulls are now fitted to the finished surface (6 to 48 convex hulls per piece). Where a person can stand, 82 to 100 % of the area now holds the feet within 10 cm of what you see; before it was 41 to 78 %. The walk check was run again for `1125`. The visible meshes are unchanged, except that `1125_ScreeApron_8m_Path` has two closed cut ends.
+* `1121_LongCliff_16m_Buttress`, `1123_SplitGiant_WalkThrough` and `1129_LongShelter_NaturalPier` keep their old, coarser collision: hulls that fit the top better would have closed the split in `1123` and parts of the walking area at the foot of the two cliffs. `1138_GullyHead_WithChute` keeps its collision too, because it closes the chute on purpose.

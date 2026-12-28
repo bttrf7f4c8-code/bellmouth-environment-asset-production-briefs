@@ -1,5 +1,6 @@
 """ORRA-1751 to 1760: gutters, wind and sun collectors, lamps, cabinets, bins, drains and the filter shed, all with a cover of their own."""
 from uc_base import *
+from orra_vault import arch_block
 
 # ---------------------------------------------------------------- 1751 covered gutter
 def leaf_gutter(seed):
@@ -145,10 +146,10 @@ def culvert_mouth(seed):
     for l in split_len(2 * W + .12, .55, .95, r): hew(b, (l - .008, .56, .16), (x + l / 2, .20, 2.042), I3, LIME, key_seed(seed, "cp", x), r=.028, amp=.006, chips=.03, moss=.6); x += l
     for s in (-1, 1): ashlar(b, *sorted((s * R, s * r0)), yv, -.005, [0, .28, zs], key_seed(seed, "sw", s), .4, .75, sides="flr", spacing=.07, moss=.4, depth=.10)
     e = np.linspace(0, math.pi, 10)
-    for k in range(9):                                                                   # barrel of long stones along Y
-        am = (e[k] + e[k + 1]) / 2; ch = 2 * (R - t / 2) * math.sin((e[1] - e[0]) / 2) + .02; o = V(math.cos(am), 0, math.sin(am)); Q = np.stack([V(0, 1, 0), np.cross(o, V(0, 1, 0)), o], 1); y = yv + (.03 if k % 2 else 0.)
-        for l in split_len(-.005 - y, .42, .72, r): hew(b, (l - .010, ch, t), (o[0] * (R - t / 2), y + l / 2, zs + o[2] * (R - t / 2)), Q, LIME, key_seed(seed, "v", k, y), r=.020, amp=.005, chips=.02, moss=.6 * math.sin(am), grime=.6); y += l
-    a = np.linspace(0, math.pi, 15); slab_grid(b, np.array([[((R - .05) * math.cos(q), y, zs + (R - .05) * math.sin(q)) for q in a] for y in (yv + .09, 0)]), .06, GRIT, 3, grime=.9); masonry_box(b, -r0 - .03, r0 + .03, .30, .40, 0, zs + r0, 4)
+    for k in range(9):                                                                   # barrel of long stones along Y, inner faces on the curve
+        am = (e[k] + e[k + 1]) / 2; y = yv + (.03 if k % 2 else 0.)
+        for l in split_len(-.005 - y, .42, .72, r): arch_block(b, 0, zs, r0, R, am, e[1] - e[0], y, y + l, key_seed(seed, "v", k, y), rough=.006, chips=.018, moss=.6 * math.sin(am), grime=.6); y += l
+    a = np.linspace(-.07, math.pi + .07, 15); slab_grid(b, np.array([[((R - .05) * math.cos(q), y, zs + (R - .05) * math.sin(q)) for q in a] for y in (yv + .09, 0)]), .06, GRIT, 3, grime=.9); masonry_box(b, -r0 - .03, r0 + .03, .30, .40, 0, zs + r0, 4); [hew(b, (.24, .28, .30), (s * .585, .165, 1.10), I3, LIME, key_seed(seed, "cr", s), r=.02, amp=.004, chips=.015, moss=.4) for s in (-1, 1)]      # corner stones over the shoulders of the vault
     for q in np.linspace(0, math.pi, 9)[1:-1]: x = r0 * math.cos(q) * .995; rod(b, (x, -.42, .02), (x, -.42, zs + math.sqrt(max(r0 ** 2 - x ** 2, 0)) - .004), .014, IRON, key_seed(seed, "b", q), 8, grime=.8)
     [ts(b, (-r0 + .002, -.42, z), (r0 - .002, -.42, z), .012, .05, IRON, 5, up=UP, checks=0, r=.002, grime=.8) for z in (.30, .62)]
     y0 = -2.75; [hew(b, (.24, .60 - .008, .42 - .10 * k), (s * (R - .12), yv - .30 - .60 * k, (.42 - .10 * k) / 2 - .03), I3, LIME, key_seed(seed, "wk", s, k), r=.030, amp=.007, chips=.03, moss=.5) for s in (-1, 1) for k in (0, 1)]

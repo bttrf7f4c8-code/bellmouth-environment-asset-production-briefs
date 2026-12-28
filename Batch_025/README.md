@@ -76,9 +76,9 @@ The door bay keeps its path side free for walking. Glass has the slot `M_BM_Pane
 | ORRA-0714_ReedScreen_Movable | primary | 1.42 x 0.68 x 1.64 | one-off | 26,776 | 3 | centre between the feet on the ground |
 | ORRA-0715_GardenGateway_StonePiers | primary | 2.25 x 0.64 x 1.59 | one-off | 9,824 | 2 | middle of the opening on the ground |
 | ORRA-0715_GardenGateway_GreenLeaf | companion | 1.01 x 0.08 x 1.31 | one-off | 3,560 | 1 | hinge axis at ground level; the leaf points to +X |
-| ORRA-0716_LeanToFrame_WallGlass | primary | 2.13 x 1.32 x 1.58 | one-off | 23,390 | 2 | on the ground at the wall, middle; the back stands against a wall at y = 0 |
+| ORRA-0716_LeanToFrame_WallGlass | primary | 2.13 x 1.32 x 1.58 | one-off | 23,186 | 2 | on the ground at the wall, middle; the back stands against a wall at y = 0 |
 | ORRA-0717_CompostBasket_Wattle | primary | 1.08 x 1.08 x 1.88 | one-off | 41,038 | 1 | centre on the ground |
-| ORRA-0718_ToolCupboard_TwoDoors | primary | 1.31 x 0.96 x 2.1 | one-off | 13,080 | 1 | on the ground at the back, middle; the back stands against a wall at y = 0 |
+| ORRA-0718_ToolCupboard_TwoDoors | primary | 1.31 x 0.96 x 2.1 | one-off | 13,200 | 1 | on the ground at the back, middle; the back stands against a wall at y = 0 |
 | ORRA-0719_GatheringTrug_Vegetables | primary | 0.58 x 0.38 x 0.41 | one-off | 10,912 | 1 | centre of the underside |
 | ORRA-0720_HayCock_ThreePoles | primary | 1.94 x 1.95 x 1.76 | one-off | 22,280 | 1 | centre on the ground |
 | ORRA-1201_TierBed_LongTwoLevel | primary | 4.85 x 1.95 x 1.72 | one-off | 56,540 | 6 | centre on the ground, steps at the front |
@@ -169,35 +169,37 @@ The door bay keeps its path side free for walking. Glass has the slot `M_BM_Pane
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BasaltSett | 1.0 | 1024 px |
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_CopperBrowned | 1.0 | 1024 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_GlazedCream | 0.5 | 1024 px |
-| M_BM_HarborCopperPatina | 1.0 | 1024 px |
-| M_BM_IronPaintGreen | 1.0 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_KitchenTimber | 1.0 | 1024 px |
-| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LeatherTan | 0.5 | 1024 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_LinenClay | 1.0 | 1024 px |
-| M_BM_PaintHullGreen | 1.0 | 1024 px |
-| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_PineRaw | 1.0 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_SailCanvas | 1.0 | 1024 px |
-| M_BM_SoilTilled | 1.0 | 1024 px |
-| M_BM_StrawPacked | 0.5 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_WillowRod | 0.25 | 512 px |
-| M_BM_WoolBlanket | 1.0 | 1024 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BasaltSett | 1.0 | 1024 px |  |
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_CopperBrowned | 1.0 | 1024 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_GlazedCream | 0.5 | 1024 px |  |
+| M_BM_HarborCopperPatina | 1.0 | 1024 px |  |
+| M_BM_IronPaintGreen | 1.0 | 1024 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_KitchenTimber | 1.0 | 1024 px |  |
+| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LeatherTan | 0.5 | 1024 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_LinenClay | 1.0 | 1024 px |  |
+| M_BM_PaintHullGreen | 1.0 | 1024 px |  |
+| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_PineRaw | 1.0 | 1024 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_SailCanvas | 1.0 | 1024 px |  |
+| M_BM_SoilTilled | 1.0 | 1024 px |  |
+| M_BM_StrawPacked | 0.5 | 1024 px |  |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_WillowRod | 0.25 | 512 px |  |
+| M_BM_WoolBlanket | 1.0 | 1024 px |  |
 
 ## What was checked
 
@@ -247,7 +249,7 @@ Warnings:
 ## Materials to set up by hand
 * `M_BM_PaneGlass` (greenhouse, lean-to frame, glass bells): no texture, needs a translucent material. Nanite does not render translucent sections: switch it off for these meshes or split the glass off.
 * **Water** slots: `M_BM_WaterFilm` has no texture. Use the water material of the project.
-* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage. The vertex colours carry the wind data as in Batch_009: see `UNREAL_IMPORT.md`.
+* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed). The vertex colours carry the wind data as in Batch_009: see `UNREAL_IMPORT.md`.
 
 ## Pictures
 `previews/<name>.png` shows each piece from its better side, `<name>_detail.png` a close view. The grey figure is 1.75 m tall, the cube 1 m. The `_assembly_*.png` pictures join the finished meshes
@@ -277,3 +279,10 @@ by their connection points; the ground, paths, plain walls and water outside the
 * **Greenhouse:** ridge vents and roof vents are fixed. The glass has no thickness effect and no condensation. The path and the beds are part of each bay, so the house needs a level site.
 * **Triangle counts** above 90,000: see the table below. They count on Nanite; pieces with glass need the split described above, plants may be cheaper as normal meshes with LODs.
 * Thin parts (strings, wires, glazing bars, grain stems) may shimmer in the distance.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0718_ToolCupboard_TwoDoors`: loose tongues close the open joints in the back and the sides. Origin, size, connection points, collision and material names are unchanged.
+* `0716_LeanToFrame_WallGlass`: the bottom rail of the front was there twice in one place and is now single. Origin, size, connection points, collision and material names are unchanged.

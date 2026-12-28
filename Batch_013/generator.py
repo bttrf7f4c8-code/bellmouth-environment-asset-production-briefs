@@ -257,7 +257,7 @@ def privacy_curtain(seed):
 def clinic_cabinet(seed):
     b = PBuf(); W, D, H = .84, .23, .86; hx = W / 2; K = {**OK, "r": .005}; f = -D; g = np.random.default_rng(seed)
     for s in (-1, 1): beam(b, (s * (hx - .011), f / 2, 0), (s * (hx - .011), f / 2, H), D, .022, WHITE, key_seed(seed, s), up=X, **K)
-    boards(b, (hx - .02, -.009, .01), (-hx + .02, -.009, .01), Z, H - .02, seed, WHITE, (.16, .20), .012, gap=.0005); zs = (.012, .29, .56, H - .011); [beam(b, (-hx + .020, f / 2 - .004, z), (hx - .020, f / 2 - .004, z), D - .034, .020, WHITE, key_seed(seed, "s", z), **K) for z in zs]; [beam(b, (-hx - e, f / 2 - e / 2, H + z), (hx + e, f / 2 - e / 2, H + z), D + e, h, WHITE, key_seed(seed, "co", z), **{**K, "r": .006}) for e, h, z in ((.012, .020, .010), (.030, .024, .031))]
+    boards(b, (hx - .02, -.009, .01), (-hx + .02, -.009, .01), Z, H - .02, seed, WHITE, (.16, .20), .012, gap=.0005, tongue=True); zs = (.012, .29, .56, H - .0094); [beam(b, (-hx + .020, f / 2 - .004, z), (hx - .020, f / 2 - .004, z), D - .034, .020, WHITE, key_seed(seed, "s", z), **K) for z in zs]; [beam(b, (-hx - e, f / 2 - e / 2, H + z), (hx + e, f / 2 - e / 2, H + z), D + e, h, WHITE, key_seed(seed, "co", z), **{**K, "r": .006}) for e, h, z in ((.012, .020, .010), (.030, .024, .031))]
     prism(b, [(-.16, H + .042), (.16, H + .042), (.105, H + .110), (0, H + .135), (-.105, H + .110)], (A([0, f - .010, 0]), XZY), .018, WHITE, seed); glyph(b, "leaf", (0, f - .0095, H + .080), .050, seed, BRASS)
     dw = hx - .003; dh = H - .006
     for s in (-1, 1):                                                                       # left door shut, right door open
@@ -568,7 +568,7 @@ def bread_crate(seed):
     for s in (-1, 1): slats(b, (-hx, s * (hy + .005), .030), (hx, s * (hy + .005), .030), Z, 2, .076, .010, key_seed(seed, "s", s), TIMBER, .016)
     for s in (-1, 1):                                                                        # ends with a hand hole
         x = s * (hx - .008); beam(b, (x, -hy, .068), (x, hy, .068), .016, .076, TIMBER, key_seed(seed, "e", s), **K); beam(b, (x, -hy, .137), (x, hy, .137), .016, .026, TIMBER, key_seed(seed, "e1", s), **K); beam(b, (x, -hy, .190), (x, hy, .190), .016, .024, TIMBER, key_seed(seed, "e2", s), **K); [beam(b, (x, t * hy, .164), (x, t * .055, .164), .016, .030, TIMBER, key_seed(seed, "e3", s, t), **K) for t in (-1, 1)]
-        [block(b, (.024, .024, .165), (s * (hx - .029), t * (hy - .013), .112), mat=TIMBER, seed=key_seed(seed, s, t), r=.003, step=.05, amp=.0004) for t in (-1, 1)]; [bolt(b, (s * (hx - .029), t * (hy + .010), z), Y * t, .0045, seed) for t in (-1, 1) for z in (.05, .09, .14, .18)]
+        [block(b, (.165, .024, .024), (s * (hx - .029), t * (hy - .013), .112), rot("y", -np.pi / 2), mat=TIMBER, seed=key_seed(seed, s, t), r=.003, step=.05, amp=.0004) for t in (-1, 1)]; [bolt(b, (s * (hx - .029), t * (hy + .010), z), Y * t, .0045, seed) for t in (-1, 1) for z in (.05, .09, .14, .18)]
     nx, ny = 23, 15; G = A([[(x * (hx - .022), y * (hy - .006), .030 + .010 * abs(math.sin(x * 7)) * abs(math.cos(y * 5)) + .165 * max(0, abs(y) - .80) / .20 * (1 if abs(y) > .8 else 0)) for y in np.r_[np.linspace(-1, -.8, 4), np.linspace(-.66, .66, ny - 8), np.linspace(.8, 1, 4)]] for x in np.linspace(-1, 1, nx)]); sheet(b, G, LINEN, seed, .0030)
     z = .042
     for i, x in enumerate((-.255, -.150, -.045)): loaf(b, (x, .0 + .01 * i, z), .385, .098, .085, key_seed(seed, "a", i), np.pi / 2 + .03 * (i - 1), 4)

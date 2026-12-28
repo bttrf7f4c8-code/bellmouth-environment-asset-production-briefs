@@ -98,17 +98,17 @@ The master material in `shared/UNREAL_IMPORT.md` covers everything except these 
 | ORRA-0006_ChamferedCorner | primary | 4.61 x 4.61 x 6.51 | 4 x 4 x 6 | 23,472 | 18 | (0, 0, 0) = start of the street face (y = 0, facing -Y), z = 0 = ground-floor level, street grade z = -0.15; the side-street face is x = 4 facing +X and ends at y = 4 |
 | ORRA-0007_NarrowRowhouse | primary | 4.01 x 8.77 x 4.56 | 4 x 0 x 3 | 17,768 | 21 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0008_FishermansHouse | primary | 9.99 x 6.66 x 10.1 | one-off | 63,810 | 36 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
-| ORRA-0009_MerchantHouse | primary | 10.01 x 10.74 x 15.09 | one-off | 156,380 | 56 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
+| ORRA-0009_MerchantHouse | primary | 10.01 x 10.74 x 15.09 | one-off | 156,532 | 56 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0010_HillsideCottage | primary | 10.93 x 7.72 x 7.88 | one-off | 80,714 | 31 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0011_StoneChapel | primary | 7.37 x 12.28 x 10.82 | one-off | 91,901 | 36 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
-| ORRA-0012_CouncilHall | primary | 13.59 x 10.59 x 14.38 | one-off | 120,481 | 47 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
+| ORRA-0012_CouncilHall | primary | 13.59 x 10.59 x 14.38 | one-off | 120,619 | 47 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0013_HarborWarehouse | primary | 10.99 x 16.5 x 11.2 | one-off | 128,564 | 37 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0014_RaisedGranary | primary | 6.45 x 9.15 x 7.01 | one-off | 40,236 | 25 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0015_PierDwelling | primary | 8.22 x 11.3 x 8 | one-off | 35,116 | 39 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0016_CourtyardApartments | primary | 14.88 x 8.33 x 12.05 | one-off | 178,584 | 83 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0017_ArcadeBay | primary | 4 x 3.1 x 4.51 | 4 x 0 x 0 | 16,678 | 14 | start of the run in the middle of the first pier (x = 0), arcade face y = 0 facing -Y, z = 0 = passage floor, street grade z = -0.15 |
 | ORRA-0018_MasonryArchway | primary | 4.18 x 1.39 x 5.02 | 4 x 1 x 0 | 32,468 | 15 | left end of the street face (x = 0, y = 0 facing -Y), z = 0 = street paving, foundations to z = -0.5 |
-| ORRA-0019_StairTower | primary | 4.14 x 4.7 x 11.82 | 3.5 x 3.5 x 3 | 39,494 | 42 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
+| ORRA-0019_StairTower | primary | 4.14 x 4.7 x 11.82 | 3.5 x 3.5 x 3 | 39,646 | 42 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
 | ORRA-0020_MarketHall | primary | 13.79 x 16.83 x 9 | one-off | 142,214 | 45 | front-left corner of the floor (x = 0, y = 0), z = 0 = paving, street grade z = -0.15 |
 
 ### Notes per asset
@@ -121,10 +121,10 @@ The master material in `shared/UNREAL_IMPORT.md` covers everything except these 
 * **ORRA-0006_ChamferedCorner**: Two-storey corner facade, NOT a closed building: the back is open, both wall ends are finished as butt joints, and there is no floor slab or roof. The ground-floor corner doors stand open (1.30 x 2.17 m clear, plus the arched light above); the balcony door above is closed.
 * **ORRA-0007_NarrowRowhouse**: Enterable. Ground floor only, as the catalog row asks: one storey of a terrace, 4 x 8 m, with an open stair. The top at z = 3.0 is a board floor with levelled wall heads: wall panels for an upper floor or a 4 m roof bay stand on it. Do not stack a second copy, it has foundations and a street door. Side walls are blind party walls: rows repeat every 4 m. No roof of its own.
 * **ORRA-0008_FishermansHouse**: Enterable. Two floors, inner timber stair, net store with double doors on the side, hoist beam on the west gable. Attic closed.
-* **ORRA-0009_MerchantHouse**: Enterable. Shop floor, two upper floors, inner stair through all levels, louvred loggia on the sun side. Attic closed; the balcony door is closed. About 156k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.
+* **ORRA-0009_MerchantHouse**: Enterable. Shop floor, two upper floors, inner stair through all levels, louvred loggia on the sun side. Attic closed; the balcony door is closed. About 157k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.
 * **ORRA-0010_HillsideCottage**: Enterable. For a slope: ground 1.15 m below the floor at the front (y = 0) and 0.75 m above it at the back (y = 5). The plinth steps with the slope and reaches 0.4 m below grade. One room plus a lean-to store that has no door to the house. Attic closed.
 * **ORRA-0011_StoneChapel**: Enterable. Nave with open roof trusses and a chancel behind a stone arch, no furniture. The half-sun emblem is an original motif and stands for no real faith.
-* **ORRA-0012_CouncilHall**: Closed shell, NOT enterable. Only the arcade on the street side can be walked through (2.4 m deep). Windows have dark backing right behind the glass. About 120k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.
+* **ORRA-0012_CouncilHall**: Closed shell, NOT enterable. Only the arcade on the street side can be walked through (2.4 m deep). Windows have dark backing right behind the glass. About 121k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.
 * **ORRA-0013_HarborWarehouse**: Enterable. Two floors on timber posts, stair at the back left, double doors front and back. Loft hatches and hoists are fixed. About 129k triangles, above the 100k guide value because every roof tile, corner stone and jamb stone is a separate modelled piece: use it with Nanite only.
 * **ORRA-0014_RaisedGranary**: Enterable. One room on twelve staddle stones, 0.95 m above ground. The steps stop 0.38 m short of the wall on purpose (keeps rats out): check that the character step-over works, or close the gap with a plank.
 * **ORRA-0015_PierDwelling**: Enterable. Floor 2.7 m above the sea bed or beach (piles go to z = -3.4; water line painted at z = -1.7). Deck on two sides, timber flight down to z = -2.7. Copper drip edge without downpipes.
@@ -215,3 +215,10 @@ player can reach, at most 0.005 % of the rays meet the back of a surface.
 The pieces named here were built again; import them again if you already have them.
 
 * `0005_CurvedCorner`: the open edge between the wall skin and the end jambs is closed, and faces that lay in one plane there are gone. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0012_CouncilHall`: in the open arches of the ground floor a strip of stone lay in the same plane as the paving and showed through it. The strip is gone. Origin, size, connection points, collision and material names are unchanged.
+* `0009_MerchantHouse`, `0012_CouncilHall` (both on the roof lantern) and `0019_StairTower`: the spike on the top of the roof now stands on a small metal boot that covers the ends of the four hip rolls; before, there were black gaps around its foot. Origin, size, connection points, collision and material names are unchanged.

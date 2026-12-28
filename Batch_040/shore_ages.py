@@ -12,7 +12,7 @@ def crab_form(K, C, legs, claws, plump=1., tilt=0.):
     """K = size, C = lift of the shell, legs[(k, e)] = (end of the first joint, second joint, foot), claws[e] = (elbow, wrist, direction, side, size, opening), all in units of the neutral crab."""
     s = Sculpt(); m = Repose(); Rt = pitch(tilt); T = Place_(C, K, Rt); BB = lambda c, r, k, neg=False: s.ball(T(c), A(r) * K, k * K, R=Rt, neg=neg)
     BB((0, 0, .0375), (.0440, .0560 * plump ** .3, .0195 * plump), .01); BB((.0130, 0, .0400), (.0340, .0470, .0170 * plump), .012); BB((-.004, 0, .0290), (.0360, .0440, .0140), .01); [BB((.0390 - .0035 * abs(k), k * .0092, .0385), (.0060, .0044, .0036), .004) for k in (-2, -1, 0, 1, 2)]; [BB((.024 - .0092 * k, e * (.0495 + .0035 * math.sin(k * .8)), .0400), (.0050, .0052, .0030), .003) for k in range(4) for e in (-1, 1)]
-    s.both(lambda e: BB((-.012, e * .016, .0520), (.018, .0135, .0050 * plump), .010)); s.both(lambda e: BB((.016, e * .021, .0520), (.013, .0125, .0045 * plump), .008)); s.both(lambda e: BB((.0405, e * .0150, .0420), (.0048, .0042, .0042), .002, True)); m.q.append(("head", Head(T((0, 0, .037)), Rt, K, O0=(0, 0, .037)), A((-.004, -.014, 0)), A((.004, .014, 0)), .040, 1.35)); s.joint(body=T((0, 0, .036)))
+    s.both(lambda e: BB((-.012, e * .016, .0520), (.018, .0135, .0050 * plump), .010)); s.both(lambda e: BB((.016, e * .021, .0520), (.013, .0125, .0045 * plump), .008)); s.both(lambda e: BB((.0475, e * .0185, .0500), (.0066, .0070, .0062), .004, True)); m.q.append(("head", Head(T((0, 0, .037)), Rt, K, O0=(0, 0, .037)), A((-.004, -.014, 0)), A((.004, .014, 0)), .040, 1.35)); s.joint(body=T((0, 0, .036)))
     for (k, e), P in legs.items():
         old, r = crab_leg0(k, e); new = [T(old[0])] + [A(p) * K for p in P]; r1 = C_LEG[k][2]; s.bone(new[0], new[1], .0068 * r1 * K, .0062 * r1 * K, .006 * K, .72, X); s.bone(new[1], new[2], .0055 * r1 * K, .0044 * r1 * K, .003 * K, .75, X); s.bone(new[2], new[3], .0040 * r1 * K, .0011 * K, .003 * K, .75, X); m.chain(new, old, r * K, r, ref=X, ref0=X)
         if e > 0: s.joint(**{f"leg{k + 1}_root_l": new[0], f"leg{k + 1}_knee_l": new[1], f"leg{k + 1}_foot_l": new[2]})
@@ -25,7 +25,7 @@ def crab_form(K, C, legs, claws, plump=1., tilt=0.):
 class Place_:
     def __init__(s, C, k, M): s.C, s.k, s.M = A(C, float), k, M
     def __call__(s, p): return s.C + s.k * (A(p, float) - (0, 0, .037)) @ s.M.T + A([0, 0, .037 * s.k])
-def crabeyes(b, T, seed, up=1.): [(eye(b, T((.0452, e * .0182, .0412 + .0160 * up)), .0034 * T.k, T.M @ A([.60, e * .45, .66]), "dark", seed, 16, .95), lathe(b, [(0, 0), (.0034 * T.k, 0), (.0025 * T.k, .0050 * T.k), (.0026 * T.k, .0120 * T.k * up), (.0034 * T.k, .0150 * T.k * up), (.0033 * T.k, .0165 * T.k * up), (0, .0168 * T.k * up)], T((.0385, e * .0150, .0420)), T.M @ A([.38, e * .18, .90]), 14, HORN, seed, closed=False)) for e in (-1, 1)]
+def crabeyes(b, T, seed, up=1.): [crabeye(b, T, T.M, T.k, seed, e, up) for e in (-1, 1)]
 YK = .34; YL = {}
 for _k, (_x, _y, _r) in enumerate(((.034, .066, 1.), (.010, .078, 1.), (-.018, .074, 1.), (-.042, .058, .9))):
     for _e in (-1, 1): _o = A([.018 - .0135 * _k, _e * .040, .025]); _t = A([_x, _e * _y, .0010]); YL[_k, _e] = (_o * .30 + _t * .70 + A([-.004, _e * .012, .026 * _r]), _o * .02 + _t * .98 + A([0, _e * .010, .016 * _r]), _t)

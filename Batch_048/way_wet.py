@@ -1,5 +1,6 @@
 """Wet coastal versions, ORRA-1601 to 1620: water is led off, caught or held back on purpose."""
 from way_more import *
+from orra_vault import lining
 
 @lean(.7)
 def sea_road(seed):
@@ -320,7 +321,7 @@ def splash_walk(seed):
 def causeway(seed):
     b = PBuf(); L, W, Zb = 6., 1.40, -1.75; Rr, sp = .56, -1.02; cx = (1.2, 3., 4.8); hs = fit([.25, .24, .26, .23, .25, .24, .20], -.16 - Zb); ar = [(c, sp, Rr, Rr, sp, .20) for c in cx]; g = np.random.default_rng(seed)
     for s in (-1, 1): arched_face(b, W, s, L, ar, hs, Zb, -.16, key_seed(seed, "f", s), depth=.22, moss=.45, wet=.4)
-    for c in cx: soffit(b, c, sp, Rr, 0, math.pi, -W + .215, W - .215, key_seed(seed, "so", c), ring=.18, w=.40, wet=.5, moss=.4)
+    for c in cx: lining(b, c, sp, Rr, 0, math.pi, -W + .31, W - .31, key_seed(seed, "so", c), w=.40, under=(-W + .03, W - .03), wet=.5, moss=.4)
     for x0, x1 in ((0, cx[0] - Rr), (cx[0] + Rr, cx[1] - Rr), (cx[1] + Rr, cx[2] - Rr), (cx[2] + Rr, L)):
         prism(b, rect(x0 + .06, x1 - .06, -W + .10, W - .10), ((0, 0, sp + .02), np.eye(3)), sp + .02 - Zb, GRIT, 3, wet=.7, grime=.9)
         for x, o in ((x0, "-x"), (x1, "+x")):

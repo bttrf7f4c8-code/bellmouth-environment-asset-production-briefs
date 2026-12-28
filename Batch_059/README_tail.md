@@ -30,3 +30,9 @@ pictures join the finished meshes; plain walls, floors and windows are stand-ins
 The pieces named here were built again; import them again if you already have them.
 
 * `2331_MuddyRoll_FourLashings` and `2831_MendedBundle_SpareStrips`: the outer layer is closed at both ends of the roll; before, one could look in behind it. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2826_WiredFaggots_OnCradle`, `2827_BandedKiln_PatchedVault` and `2327_BottleKiln_GlazeRuns`: the sawn ends of the logs show end grain and rings; before, they carried the bark texture. `2327` and `2827` have one more material slot at the end of the list for these ends. In `2827` the mortar of the four chimney walls no longer shares a visible plane at the corners. Origin, size, connection points and collision are unchanged.

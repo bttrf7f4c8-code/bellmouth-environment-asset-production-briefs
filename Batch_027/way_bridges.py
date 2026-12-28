@@ -1,5 +1,6 @@
 """Wide service-route bridges and the twin culvert, ORRA-1112 and ORRA-1116 to 1118. The stone bridge and the pipe bridge follow the concept pictures of the Orra team."""
 from way_base import *
+from orra_vault import lining
 
 from way_tint import MAIN                                                                   # the big pipes are bluer and paler than the iron frames, as in Batch_023
 FE = dict(r=.002, step=.14, amp=.0004, grime=.6)                                           # wrought flat iron
@@ -33,22 +34,17 @@ def arched_face(b, y, s, L, arches, hs, bot, top, seed, lo=.46, hi=.86, depth=.2
         return p
     wall_face(b, fr, st, depth=depth, clip=clip, moss=moss, wet=wet, rr=.020, dome=.014, min_area=.012, spacing=spacing)
     for k, (cx, cz, R, h, sp, ring) in enumerate(arches): ha = math.asin(min(1., h / R)) if cz < sp - .01 else math.pi / 2; arch_ring(b, fr, us * cx, cz, R, R + ring, math.pi / 2 - ha, math.pi / 2 + ha, max(9, int(2 * ha * R / .46) | 1), .34, key_seed(seed, "r", k), proud=.035, moss=moss * .8, wet=wet)
-def soffit(b, cx, cz, R, ha, y0, y1, seed, ring=.26, w=.52, **k):
-    """Lining stones under an arch, laid along Y."""
-    n = max(7, int(2 * ha * R / w) | 1)
-    for i in range(n):
-        t = math.pi / 2 - ha + 2 * ha * (i + .5) / n; wd = 2 * ha * R / n; y = y0 - (.25 if i % 2 else 0)
-        for j, l in enumerate(split_len(y1 - y0 + .25, .60, 1.05, np.random.default_rng(key_seed(seed, i)))):
-            ya, yb = max(y, y0), min(y + l, y1); y += l
-            if yb - ya > .08: R_ = np.stack([(0, 1, 0), (math.sin(t), 0, -math.cos(t)), (-math.cos(t), 0, -math.sin(t))], 1); R_[:, 1] *= np.sign(np.linalg.det(R_)); block(b, (yb - ya - .010, wd + .010, ring), (cx + (R + ring / 2) * math.cos(t), (ya + yb) / 2, cz + (R + ring / 2) * math.sin(t)), R_, LIME, key_seed(seed, i, j), **{**SK, "r": .012, "step": (.30, .20, .30)}, **k)
+def soffit(b, cx, cz, R, ha, y0, y1, seed, w=.52, **k):
+    """Lining stones under an arch, laid along Y; their faces lie on the curve."""
+    lining(b, cx, cz, R, math.pi / 2 - ha, math.pi / 2 + ha, y0, y1, seed, max(7, int(2 * ha * R / w) | 1), **k)
 def core_fill(b, L, arches, bot, top, y0, y1, seed, topf=None):
     """Solid inside: columns that follow the arches, so that no joint looks through."""
     tf = topf or (lambda x: top); e = {.002, L - .002}
-    for cx, cz, R, h, sp, ring in arches: e |= {cx - h - .10, cx + h + .10} | set(np.linspace(cx - h, cx + h, 13))
+    for cx, cz, R, h, sp, ring in arches: e |= {cx - h - .10, cx + h + .10, cx - h - .022, cx + h + .022} | set(cx + R * np.sin(np.linspace(-1, 1, 13)[1:-1] * math.asin(min(1., h / R))))          # 22 mm behind the jambs: a joint, not a flush coat
     e = sorted(q for q in e if .001 < q < L - .001)
     def low(x):
         for cx, cz, R, h, sp, ring in arches:
-            if abs(x - cx) < h + .001: return cz + math.sqrt(max(0., (R + .12) ** 2 - (x - cx) ** 2))
+            if abs(x - cx) < h + .023: return cz + math.sqrt(max(0., (R + .045) ** 2 - (x - cx) ** 2))
         return None
     for a, c in zip(e[:-1], e[1:]):
         m = low((a + c) / 2)
@@ -72,7 +68,7 @@ def _riverdeck(b, L, seed):
         yc = s * (HB + PTB / 2); [block(b, (c - a - .008, PTB + .16, .17), ((a + c) / 2, yc + s * .05, -.09), mat=LIME, seed=sid, **SK, moss=.4) for a, c, _, _, sid in courses(L, [1.], .70, 1.15, key_seed(seed, "b", s), 0, 0, False)]
         z = -.005
         for j, h in enumerate((.38, .34)): [block(b, (c - a - .010, PTB - .02, h - .008), ((a + c) / 2, yc, z + h / 2), mat=LIME, seed=sid, **SK, moss=.3) for a, c, _, _, sid in courses(L, [1.], .60, 1.05, key_seed(seed, "p", s, j), 0, 0, False)]; z += h
-        block(b, (L - .06, PTB - .12, z - .04), (L / 2, yc, z / 2), mat=GRIT, seed=4, r=.004, step=.6, amp=0., grime=.9); [block(b, (c - a - .008, PTB + .10, .13), ((a + c) / 2, yc, z + .065), mat=LIME, seed=sid, **SK, moss=.5) for a, c, _, _, sid in courses(L, [1.], .70, 1.10, key_seed(seed, "c", s), 0, 0, False)]
+        prism(b, rect(0, L, yc - PTB / 2 + .06, yc + PTB / 2 - .06), ((0, 0, z + .10), np.eye(3)), z + .12, GRIT, 4, grime=.9); [block(b, (c - a - .008, PTB + .10, .13), ((a + c) / 2, yc, z + .065), mat=LIME, seed=sid, **SK, moss=.5) for a, c, _, _, sid in courses(L, [1.], .70, 1.10, key_seed(seed, "c", s), 0, 0, False)]
 def _riverwet(b, seed):
     weather(b, .3, .4, .3, seed); return b.paint(lambda V, C: C + np.stack([.75 * sstep(WL + .7, WL - .1, V[:, 2]), .75 * sstep(WL + 1.2, WL + .1, V[:, 2]) * (.6 + .4 * np.sin(V[:, 0] * 2.1 + V[:, 1])), .35 * sstep(WL + .8, WL - .2, V[:, 2]), 0 * V[:, 0]], 1))
 def _deckhulls(L): return [box_hull(0, L, -YB, YB, -.40, 0)] + [box_hull(0, L, *sorted((s * HB, s * YB)), 0, .85) for s in (-1, 1)]
@@ -97,9 +93,11 @@ def river_pier(seed):
         wall_face(c, frame((0, 0, 0), (0, -1, 0)), courses(W_, hc, .60, 1.0, key_seed(seed, "c", s), 0, 0, False), depth=.10, rr=.020, dome=.012, spacing=.06, moss=.55)
         def cone(V, s=s): a = V[:, 0] / r; q = np.clip(V[:, 2] / H_, 0, 1); ro = (r + .10) * (1 - q) + r1 * q - V[:, 1]; return np.stack([1. + s * ro * np.cos(a), s * (YB - .06) + s * ro * np.sin(a), zt + .12 + V[:, 2]], 1)
         b.merge(c.deform(cone)); c = PBuf(); m = 7
-        for i in range(m): a = math.pi * (i + .5) / m; block(c, (math.pi * (r + .12) / m - .010, .34, .16), (1. + s * (r - .02) * math.cos(a), s * (YB - .06) + s * (r - .02) * math.sin(a), zt + .06), rot("z", s * a + math.pi / 2), LIME, key_seed(seed, "l", s, i), **SK, moss=.5)
+        for i in range(m): a = math.pi * (i + .5) / m; block(c, (math.pi * (r + .12) / m - .010, .34, .16), (1. + s * (r - .02) * math.cos(a), s * (YB - .06) + s * (r - .02) * math.sin(a), zt + .06), rot("z", a + math.pi / 2), LIME, key_seed(seed, "l", s, i), **SK, moss=.5)
         b.merge(c); lathe(b, [(0, 0), (.36, 0), (.36, .10), (.26, .16), (.20, .30), (.10, .38), (0, .40)], (1., s * (YB - .02), zt + .10 + H_), Z, 18, LIME, key_seed(seed, "t", s), closed=False, moss=.4)
-        lathe(b, [(0, BB), (r - .16, BB), (r - .22, zt), (r1 - .06, zt + H_), (0, zt + H_)], (1., s * (YB - .06), 0), Z, 22, GRIT, 3, closed=False, grime=.9)
+        c = PBuf(); lathe(c, [(0, BB), (r - .16, BB), (r - .22, zt), (r + .02, zt + .12), (r1 - .08, zt + .11 + H_), (0, zt + .11 + H_)], (1., s * (YB - .06), 0), Z, 22, GRIT, 3, closed=False, grime=.9)
+        def flat(V, s=s): d = V[:, 1] * s - (YB - .06); return np.stack([V[:, 0], s * (YB - .06 + np.where(d < 0, d * .03, d)), V[:, 2]], 1)          # the rear half of the mortar core stays inside the bridge
+        b.merge(c.deform(flat))
     core_fill(b, L, [], BB, -.12, -YB + .12, YB - .12, 5); _riverdeck(b, L, seed); _riverwet(b, seed)
     return res(b, _deckhulls(L) + [box_hull(0, L, -YB, YB, BB, -.4)] + [disc_hull(r + .08, BB, zt + .14, 10, (1., s * (YB - .06))) for s in (-1, 1)] + [[(1. + q * math.cos(a), s * (YB - .06) + q * math.sin(a), z) for q, z in ((r + .1, zt + .14), (.3, zt + 1.7)) for a in np.arange(8) * math.pi / 4] for s in (-1, 1)], module=(2, 0, 0), connections=run_con(L, 0., ("cone top", (1., -YB - .02, round(zt + .50 + H_, 3)), (0, 0, 1))), pivot="start of the piece on the centre line, z = 0 at the road", view={**RV, "fill": 1.0}, close=dict(at=(1., -YB - .8, -2.4), dist=3.6, az=-125, pitch=6), notes="Pier of the wide stone bridge, 2.0 m long, with round cutwaters on both sides under cones of wedge stones. Goes between two spans, or between a span and the flood arch.")
 @lean(.7)
@@ -107,7 +105,7 @@ def flood_abutment(seed):
     b = PBuf(); L = 6.2; ar = [(1.7, -3.1, 1.2, 1.2, -3.1, .34)]; dc = (4.55, -3.75, .80); rec = .34
     for s in (-1, 1): arched_face(b, YB, s, L, ar, HC, BB, -.17, key_seed(seed, "f", s), holes=[(dc[0], dc[1], dc[2] + .12)] if s < 0 else (), depth=.24)
     arch_ring(b, frame((0, -YB, 0), (0, -1, 0)), dc[0], dc[1], dc[2], dc[2] + .26, -math.pi / 2, 1.5 * math.pi, 17, .42, key_seed(seed, "dr"), proud=.05, moss=.3)
-    soffit(b, 1.7, -3.1, 1.2, math.pi / 2, -YB + .24, YB - .24, key_seed(seed, "s"), ring=.22, w=.42, moss=.2, wet=.35, grime=.9)
+    soffit(b, 1.7, -3.1, 1.2, math.pi / 2, -YB + .24, YB - .24, key_seed(seed, "s"), w=.42, moss=.2, wet=.35, grime=.9)
     core_fill(b, 3.36, ar, BB, -.12, -YB + .12, YB - .12, 5)
     prism(b, rect(3.355, L - .002, BB, -.12), frame((0, -YB + rec, 0), (0, -1, 0)), 2 * YB - rec - .12, GRIT, 6, grime=.9); q = dc[2] + .14
     for x0, x1, z0, z1 in ((3.355, dc[0] - q, BB, -.12), (dc[0] + q, L - .002, BB, -.12), (dc[0] - q, dc[0] + q, BB, dc[1] - q), (dc[0] - q, dc[0] + q, dc[1] + q, -.12)): prism(b, rect(x0, x1, z0, z1), frame((0, -YB + .12, 0), (0, -1, 0)), rec - .10, GRIT, 7, grime=.9)
@@ -138,7 +136,7 @@ def bridge_pipe(seed):
 @lean(.75)
 def twin_culvert(seed):
     b = PBuf(); L, D, top = 5.2, 2.4, 2.02; hx = L / 2; ar = [(hx + s * .98, .62, .72, .72, .62, .25) for s in (-1, 1)]; hs = [.27, .26, .25, .26, .25, .24, .24, .25]; bot = -.02; q = PBuf(); arched_face(q, 0., -1, L, ar, hs, bot, top, key_seed(seed, "f"), .32, .62, .20, spacing=.045, moss=.35)
-    for a in ar: soffit(q, a[0], a[1], a[2], math.pi / 2, .20, D, key_seed(seed, "s", a[0]), ring=.18, w=.34, moss=.25, wet=.3, grime=.9)
+    for a in ar: soffit(q, a[0], a[1], a[2], math.pi / 2, .20, D, key_seed(seed, "s", a[0]), w=.34, moss=.25, wet=.3, grime=.9)
     core_fill(q, L, ar, bot, top - .02, .10, D, 5); jambs(q, ar, bot, .10, D, hs[:3], key_seed(seed, "j"), moss=.4, wet=.6); b.merge(q.xform(np.eye(3), (-hx, 0, 0)))
     P = [(p, i) for p, i in [(rect(a, c, y, y + .46), sid) for k, y in enumerate(np.arange(-1.62, D - .1, .46)) for a, c, _, _, sid in courses(3.7 + (1.1 if y < -.4 else 0), [1.], .42, .78, key_seed(seed, "ap", k), 0, 0, False, -(3.7 + (1.1 if y < -.4 else 0)) / 2)]]; lay_slabs(b, P, z=0., thick=.06, joint=.014, moss=.45, wet=.9, chips=.01, amp=.004); prism(b, rect(-hx + .05, hx - .05, -1.60, D), ((0, 0, -.045), np.eye(3)), .16, GRIT, 4, wet=.9, grime=.9)
     block(b, (.44, .60, .72), (0, -.20, .33), mat=LIME, seed=key_seed(seed, "n"), **SK, moss=.5, wet=.4); lathe(b, [(0, -.03), (.222, -.03), (.222, .69), (0, .69)], (0, -.46, 0), Z, 16, LIME, key_seed(seed, "nn"), closed=False, moss=.5, wet=.4); lathe(b, [(.25, .69), (.25, .75), (.0, .92), (0, .92)], (0, -.44, 0), Z, 16, LIME, key_seed(seed, "nc"), closed=False, moss=.5)

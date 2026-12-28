@@ -133,8 +133,8 @@ def shakes(b, O, along, down, width, length, seed, mat=TIMBER, expo=.17, w=(.09,
         for wd in split_len(width, *w, rg): S.append((ln, wd - .005, .014)); c = np.asarray(O, float) + a * (x + wd / 2) + d * (top + ln / 2 + rg.uniform(-.012, .012)) + n * (.020 + rg.uniform(0, .004)); t = rg.uniform(-.02, .02) + .072; dx = d * math.cos(t) + n * math.sin(t); nz = n * math.cos(t) - d * math.sin(t); P.append(c); R.append(np.stack([dx, np.cross(nz, dx), nz], 1)); x += wd
     return lobox(b, S, P, np.array(R), mat, seed, .003, .55, moss=moss * .8)
 
-def boards(b, p0, p1, up, h, seed, mat=BLEACH, w=(.14, .19), t=.024, zlo=None, zhi=None, skip=None, grime=.45, gap=.004, moss=.0, rake=None):
-    """Vertical boarding from p0 to p1 (bottom line). rake(s) = slope of the top edge. zlo/zhi(s) give each board's ends in metres above the line; skip(s0, s1) -> list of (z0, z1) pieces."""
+def boards(b, p0, p1, up, h, seed, mat=BLEACH, w=(.14, .19), t=.024, zlo=None, zhi=None, skip=None, grime=.45, gap=.004, moss=.0, rake=None, tongue=False):
+    """Vertical boarding from p0 to p1 (bottom line). rake(s) = slope of the top edge. zlo/zhi(s) give each board's ends in metres above the line; skip(s0, s1) -> list of (z0, z1) pieces. tongue = a loose tongue closes each joint inside the boards, so no light comes through."""
     p0, p1 = np.asarray(p0, float), np.asarray(p1, float); L = np.linalg.norm(p1 - p0); e = (p1 - p0) / L; rg = np.random.default_rng(seed); s = 0.
     for i, wd in enumerate(split_len(L, *w, rg)):
         a, c = s, s + wd; m = (a + c) / 2; z0, z1 = (0 if zlo is None else zlo(m)), (h if zhi is None else zhi(m))
@@ -143,6 +143,7 @@ def boards(b, p0, p1, up, h, seed, mat=BLEACH, w=(.14, .19), t=.024, zlo=None, z
             g = Buf(); beam(g, p0 + e * m + (0, 0, u), p0 + e * m + (0, 0, v - rg.uniform(0, .006)), t, wd - gap, mat, key_seed(seed, i, k), up=e, step=(.55, .03, .12), r=.004, amp=.0016, chips=.004, bow=.003, grime=grime * rg.uniform(.5, 1.5), moss=moss)
             if rake and v > z1 - .01: sl = rake(m); g.deform(lambda V: V + np.array([0, 0, 1.]) * (sl * ((V - p0) @ e - m) * np.clip((V[:, 2] - p0[2] - u) / (v - u), 0, 1))[:, None])
             b.merge(g)
+        if tongue and c < L - .01: zu = np.array([0, 0, 1.]); lobox(b, [(z1 - z0 - .010, gap + .018, t * .34)], [p0 + e * c + zu * ((z0 + z1) / 2 - .002)], [np.stack([zu, e, np.cross(zu, e)], 1)], mat, key_seed(seed, i, "tg"), 0., grime)
         s = c
     return b
 

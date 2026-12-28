@@ -25,3 +25,10 @@ The `_assembly_*.png` pictures place the finished meshes together with modules o
 The pieces named here were built again; import them again if you already have them.
 
 * `1128`: stones and ends that lay twice in one plane are separated, also where two modules stand in a row, and folds in the stone faces are removed. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* Collision of `0625`, `0632`, `1124`, `1125`, `1126`, `1131`, `1133`, `1137` and `1139`: the hulls are now fitted to the finished surface (6 to 48 convex hulls per piece). Where a person can stand, 82 to 100 % of the area now holds the feet within 10 cm of what you see; before it was 41 to 78 %. The walk check was run again for `1125`. The visible meshes are unchanged, except that `1125_ScreeApron_8m_Path` has two closed cut ends.
+* `1121_LongCliff_16m_Buttress`, `1123_SplitGiant_WalkThrough` and `1129_LongShelter_NaturalPier` keep their old, coarser collision: hulls that fit the top better would have closed the split in `1123` and parts of the walking area at the foot of the two cliffs. `1138_GullyHead_WithChute` keeps its collision too, because it closes the chute on purpose.

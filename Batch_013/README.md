@@ -45,7 +45,7 @@ One companion mesh comes with them: the hall bench folded flat.
 | ORRA-0351_ClinicCounter | primary | 2.12 x 0.68 x 1.63 | one-off | 29,686 | 4 | centre at floor level; visitors stand on -Y (Unreal: +Y), staff on +Y |
 | ORRA-0352_ExaminationCot | primary | 1.99 x 1.04 x 1.01 | one-off | 44,256 | 4 | centre at floor level; the head end is on -X, the step on -Y (Unreal: +Y) |
 | ORRA-0353_PrivacyCurtain | primary | 2 x 1.07 x 1.84 | one-off | 21,776 | 4 | centre at floor level; the screen stands along X |
-| ORRA-0354_ClinicWallCabinet | primary | 0.98 x 0.64 x 1.35 | one-off | 20,480 | 1 | wall plane at the lower edge, middle; the doors face -Y (Unreal: +Y); hang it at 1.0 to 1.1 m |
+| ORRA-0354_ClinicWallCabinet | primary | 0.98 x 0.64 x 1.35 | one-off | 20,516 | 1 | wall plane at the lower edge, middle; the doors face -Y (Unreal: +Y); hang it at 1.0 to 1.1 m |
 | ORRA-0355_MedicineBottles | primary | 0.53 x 0.39 x 0.26 | one-off | 10,636 | 3 | centre of the underside |
 | ORRA-0356_ClinicWashbasin | primary | 0.81 x 0.49 x 1.26 | one-off | 7,168 | 3 | wall plane at floor level, middle; it faces -Y (Unreal: +Y) |
 | ORRA-0357_AssemblyLectern | primary | 0.8 x 0.96 x 1.44 | one-off | 9,668 | 3 | centre of the body at floor level; the front faces -Y (Unreal: +Y), the speaker stands on the step behind |
@@ -207,3 +207,9 @@ Warnings:
 * The stand inside the closed stall 0379 is a plain frame, because nobody can see it. Do not cut the cover open.
 * Thin cords use a finer rope scale than the rest of the kit (the validator notes this as texel density). That is intended: a 5 mm cord has thinner strands than a mooring line.
 * The figure and the cube in the previews are for scale only; they are not part of any file.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0354_ClinicWallCabinet`: the joints in the back are closed. `0374_BreadCrate`: on the corner posts, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.

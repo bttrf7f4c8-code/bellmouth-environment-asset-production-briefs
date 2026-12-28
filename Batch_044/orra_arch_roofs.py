@@ -191,7 +191,8 @@ def roof(ctx, x0, x1, y0, y1, ze, spec, abut=(), against=None, z_ground=0.):
         if abs(W - D) > .05:
             ridge(ctx, cz(r0, zr), cz(r1, zr), kind, T)
             if kind in ("shingle", "copper"): [tube(ctx.b, [(*q, zr + h + z) for z in (-.10, -.02, .06, .105, .125)], np.array([.150, .140, .118, .070, .012]), COPPER, 14, ctx.sd("boss"), grime=.3) for q in (r0, r1)]          # beaten copper cap over the point where the hips meet the ridge
-        elif spec.get("finial", True): tube(ctx.b, [(*r0, zr + z) for z in (.02, .10, .14, .30, .46)], np.array([.10, .07, .03, .035, .008]), COPPER, 10, ctx.sd("fin"), grime=.3)
+        elif spec.get("finial", True):                    # the foot is a metal boot over the ends of the four hip rolls
+            fz, fr_ = ((-.10, -.02, .05, .10, .145, .175, .195, .30, .46), (.10, .140, .140, .125, .090, .050, .032, .035, .008)) if kind == "copper" else ((-.12, .00, .08, .13, .175, .205, .225, .30, .46), (.15, .20, .185, .155, .110, .060, .034, .035, .008)); tube(ctx.b, [(*r0, zr + z) for z in fz], np.array(fr_), COPPER, 14, ctx.sd("fin"), grime=.3)
         return tops, zr, planes
     if st == "shed":                                      # low = side of the low eave
         s = spec.get("low", "S"); o, e, u, L, dp = side[s]; opp = dict(S="N", N="S", E="W", W="E")[s]; far = dp + (oe[opp] if opp not in abut else .03); pl = Plane(np.r_[o - u * oe[s], ze - oe[s] * T], e, u, T); a0, a1 = -ov[prv[s]], L + ov[nxt[s]]; pp = [o + e * a0 - u * oe[s], o + e * a1 - u * oe[s], o + e * a1 + u * far, o + e * a0 + u * far]

@@ -41,7 +41,10 @@ def quadwall(b, P0, P1, Q1, Q0, seed, vs=(.45, .90), n=1, mat=None, post=.060, t
     """Joinery wall over four corners (P bottom, Q top; P0 to P1 runs to the right seen from outside), may lean and taper: panel below vs[0], lights up to vs[1], head board above."""
     mat = mat or VARN; pmat = pmat or mat; P0, P1, Q0, Q1 = (A(q, float) for q in (P0, P1, Q0, Q1)); f = lambda a, v: (P0 * (1 - a) + P1 * a) * (1 - v) + (Q0 * (1 - a) + Q1 * a) * v; e = unit(P1 - P0); w_ = unit(np.cross(P1 - P0, (Q0 + Q1) / 2 - (P0 + P1) / 2)); K = {**KV, "r": .006}; L = np.linalg.norm(P1 - P0); H = np.linalg.norm(f(.5, 1) - f(.5, 0)); k = post / 2 / L
     for i in range(n + 1): a = np.clip(i / n, k, 1 - k); beam(b, f(a, 0), f(a, 1), t, post, mat, key_seed(seed, "p", i), up=e, **K)
-    for j, v in enumerate((.0, vs[0], vs[1], 1.) if vs[1] < .97 else (0., vs[0], 1.)): v_ = np.clip(v, .032 / H, 1 - .032 / H); beam(b, f(0, v_), f(1, v_), t + .008, .064, mat, key_seed(seed, "r", j), up=unit(f(.5, 1) - f(.5, 0)), **K)
+    for j, v in enumerate((.0, vs[0], vs[1], 1.) if vs[1] < .97 else (0., vs[0], 1.)):
+        v_ = np.clip(v, .032 / H, 1 - .032 / H)
+        if j == 1 and v * H < .064: continue                          # the rail would lie in the bottom rail
+        beam(b, f(0, v_), f(1, v_), t + .008, .064, mat, key_seed(seed, "r", j), up=unit(f(.5, 1) - f(.5, 0)), **K)
     def quad(a0, a1, v0, v1, off, th, m, key): c = A([f(a0, v0), f(a1, v0), f(a1, v1), f(a0, v1)]); u = np.cross(w_, e); p = np.stack([(c - c[0]) @ e, (c - c[0]) @ u], 1); prism(b, p, (c[0] + w_ * off, np.stack([e, u, w_], 1)), th, m, key_seed(seed, key, a0))
     for i in range(n):
         a0, a1 = i / n, (i + 1) / n; quad(a0, a1, 0, vs[0], .010, .022, pmat, "lo")

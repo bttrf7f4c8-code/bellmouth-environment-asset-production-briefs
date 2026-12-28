@@ -2,6 +2,7 @@
 from water_base import *
 import water_base as WB
 from water_narrow import fern, grass_rng, lip_run, turf_lip, RL_OL, pad
+from orra_vault import lining
 RV_OL = rect_outline(0, 8, -4.98, 4.98)
 def big(b, items, zfn, seed, ob=None, mp=None, **k):
     """Single boulders at (x, y, r)."""
@@ -65,7 +66,7 @@ def flood_drain(seed):
             yi = (2.55, 1.90, 1.25, .62)[k]; ns = split_len(L, .85, 1.35, np.random.default_rng(key_seed(11431, sd, k))); x = -.42 * ((k + (sd > 0)) % 2)
             for a, c, _, _, sid in courses(L, [.36], .85, 1.35, key_seed(11432, sd, k), 0, z - .36, True): r = np.random.default_rng(sid); y0, y1 = sorted((sd * (yi - .02), sd * (yo + .10))); stone_box(b, a, c, y0, y1, z - .37, z + r.uniform(-.004, .004), sid, mat=LIME if r.random() < .8 else SHORE, r=.026, step=.075, chips=.018, amp=.006, moss=.25 + .1 * k, wet=.1 * k, grime=.5, gap=.010)
             H.append(box_hull(0, L, *sorted((sd * yi, sd * (yo + .1))), -1.75, z))
-        wall_face(b, frame((0, sd * .62, 0), (0, -sd, 0)), courses(L, [.26, .30], .5, .9, key_seed(11433, sd), 0, -1.68, False, 0. if sd > 0 else -L), depth=.16, joint=.012, rr=.020, dome=.010, amp=.007, chips=.014, spacing=.055, moss=.5, wet=1., back=False)
+        wall_face(b, frame((0, sd * .62, 0), (0, -sd, 0)), courses(L, [.26, .30], .5, .9, key_seed(11433, sd), 0, -1.68, False, 0. if sd > 0 else -L), depth=.16, joint=.012 if sd < 0 else .015, rr=.020, dome=.010, amp=.007, chips=.014, spacing=.055, moss=.5, wet=1., back=False)
         prism(b, rect(0, L, -1.72, -.03), (A([0, sd * 3.24, 0]) if sd > 0 else A([L, sd * 3.24, 0]), frame((0, 0, 0), (0, -sd, 0))[1]), .05, GRIT, 3, grime=.9)
         pfield(b, *(lambda X, Y: (X, Y, -.004 + 0 * X, vcol(X, .1, .3, .5)))(*np.meshgrid(np.linspace(0, L, 9), np.linspace(3.10, 3.6, 4) * sd if sd > 0 else np.linspace(-3.6, -3.10, 4), indexing="ij")), [GRIT])
     wall_face(b, (A([0, -.66, -1.62]), np.eye(3)), courses(L, [.42, .46, .44], .6, 1.0, 11434, 0, 0.), depth=.08, joint=.018, rr=.016, dome=.008, amp=.008, chips=.012, spacing=.07, wet=1., moss=.35, back=False); prism(b, rect(0, L, -.7, .7), (A([0, 0, -1.655]), np.eye(3)), .05, GRIT, 4, wet=1., grime=1.)
@@ -157,7 +158,7 @@ def hall_basin(seed):
         for i, x in enumerate((-3.9, -1.3, 1.3, 3.9)):
             z = -2.42 if abs(x) < 2 else 0.; hh = split_len(ZS - .16 - z, .36, .46, np.random.default_rng(key_seed(11460, i, yy > 0)))
             for j, h in enumerate(hh): block(b, (.50, .50, h - .008), (x, yy, z + h / 2), np.eye(3), LIME, key_seed(11461, i, yy > 0, j), r=.020, step=.15, amp=.006, chips=.016, moss=.30 if z < 0 else .12, grime=.5); z += h
-            block(b, (.62, .62, .15), (x, yy, ZS - .08), np.eye(3), LIME, key_seed(11462, i, yy > 0), r=.024, step=.13, amp=.004, chips=.012, moss=.1); H.append(box_hull(x - .25, x + .25, yy - .25, yy + .25, -2.45 if abs(x) < 2 else 0, ZS)); xp = [(x - .22, ZS - .02), (x + .22, ZS - .02), (x + (.72 if x < 3.8 else .22), ZS + .98), (x - (.72 if x > -3.8 else .22), ZS + .98)]; prism(b, A(xp), frame((0, yy - .20, 0), (0, -1, 0)), .40, GRIT, 5, grime=.8)
+            block(b, (.62, .62, .15), (x, yy, ZS - .08), np.eye(3), LIME, key_seed(11462, i, yy > 0), r=.024, step=.13, amp=.004, chips=.012, moss=.1); H.append(box_hull(x - .25, x + .25, yy - .25, yy + .25, -2.45 if abs(x) < 2 else 0, ZS)); [prism(b, A([(x - (.22 if x < -3.8 else w0), z0), (x + (.22 if x > 3.8 else w0), z0), (x + (.22 if x > 3.8 else w1), z1), (x - (.22 if x < -3.8 else w1), z1)]), frame((0, yy - .20, 0), (0, -1, 0)), .40, GRIT, 5, grime=.8) for z0, z1, w0, w1 in [(ZS + p, ZS + q, 1.3 - math.sqrt((R_ + .05) ** 2 - p * p), 1.3 - math.sqrt((R_ + .05) ** 2 - q * q)) for p, q in ((-.02, .22), (.22, .44), (.44, .64), (.64, .80), (.80, .92), (.92, 1.0))]]
         prism(b, rect(-4.10, 4.10, ZS + 1.06, TOP - .02), frame((0, yy - .20, 0), (0, -1, 0)), .40, LIME, 6, grime=.7); cs = courses(8.3, [.27, .28, .27, .28, .28], .42, .78, key_seed(11463, yy > 0), 0, ZS, False, -4.15); clip = [tangent_clip(x, ZS, R_ + .27) for x in (-2.6, 0, 2.6)]
         def cl(p):
             for c in clip:
@@ -165,7 +166,7 @@ def hall_basin(seed):
                 if p is None: return None
             return p
         for sd in (-1, 1): u = frame((0, yy + sd * .25, 0), (0, sd, 0)); wall_face(b, u, cs if sd < 0 else courses(8.3, [.27, .28, .27, .28, .28], .42, .78, key_seed(11464, yy > 0), 0, ZS, False, -4.15), depth=.10, joint=.010, clip=cl, rr=.014, dome=.006, amp=.005, chips=.010, spacing=.11, moss=.15, back=False); [arch_ring(b, u, x, ZS, R_, R_ + .28, 0., math.pi, 11, .14, key_seed(11465, x, yy > 0, sd), proud=.022, grid=.075, moss=.1) for x in (-2.6, 0, 2.6)]
-        for x in (-2.6, 0, 2.6): vault(b, x, ZS, R_ + .004, yy - .235, yy + .235, key_seed(11466, x, yy > 0), .10, 11, 0., math.pi, grid=(.13, .11, .12), moss=.3)
+        for x in (-2.6, 0, 2.6): lining(b, x, ZS, R_, 0., math.pi, yy - .129, yy + .129, key_seed(11466, x, yy > 0), 12, shift=0., under=(yy - .225, yy + .225), moss=.3)
         for k, l in enumerate(split_len(8.5, .7, 1.1, np.random.default_rng(key_seed(11467, yy > 0)))): x0 = -4.25 + sum(split_len(8.5, .7, 1.1, np.random.default_rng(key_seed(11467, yy > 0)))[:k]); block(b, (l - .008, .62, .11), (x0 + l / 2, yy, TOP + .055), np.eye(3), LIME, key_seed(11468, yy > 0, k), r=.022, step=.15, amp=.004, chips=.014, moss=.3)
         for x in (-2.6, 0, 2.6): H += [[(x + r_ * math.cos(t), yy + s * .25, ZS + r_ * math.sin(t)) for t in (t0, t1) for r_ in (R_, R_ + .28) for s in (-1, 1)] for t0, t1 in zip(np.linspace(0, math.pi, 7)[:-1], np.linspace(0, math.pi, 7)[1:])]
         H.append(box_hull(-4.2, 4.2, yy - .3, yy + .3, ZS + R_ + .25, TOP + .11))
@@ -393,11 +394,11 @@ def spring_house(seed):
             if p is None: return None
         c = poly_centroid(p); d = c - (SG_CX, SG_PC); L = np.hypot(*d); n = d / max(L, 1e-6); return clip_poly(p, n, A([SG_CX, SG_PC]) @ n + SG_PR) if L > .5 * SG_PR else p
     wall_face(b, u, courses(3.2, [.22, .24, .21, .23, .22, .24, .23, .22], .34, .66, 11631, 0, SG_SP, False, SG_CX - 1.6), depth=.20, joint=.010, clip=clip, rr=.016, dome=.007, amp=.006, chips=.012, spacing=.07, moss=.45, back=False)
-    for k, (x, r) in enumerate(SG_A): arch_ring(b, u, x, SG_SP, r, r + .20, 0., math.pi, 9 if k == 1 else 7, .20, key_seed(11632, k), proud=.03, grid=.045, moss=.2); vault(b, x, SG_SP, r + .004, .03, .62, key_seed(11633, k), .08, 9, 0., math.pi, grid=(.12, .10, .12), moss=.4)
-    a0 = math.acos(1.6 / SG_PR); arch_ring(b, u, SG_CX, SG_PC, SG_PR - .01, SG_PR + .17, a0, math.pi - a0, 15, .46, 11634, proud=.07, grid=.055, moss=.55); th = np.linspace(a0 + .22, math.pi - a0 - .22, 15); prism(b, np.c_[SG_CX + SG_PR * .97 * np.cos(th), SG_PC + SG_PR * .97 * np.sin(th)], (A([0, .12, 0]), u[1]), .34, GRIT, 7, grime=.9)
-    for x, w, a_, c_ in ((1.02, .22, 0., .20), (1.96, .16, .20, .20), (3.04, .16, .20, .20), (3.98, .22, .20, 0.)): prism(b, A([(x - w / 2, SG_SP), (x + w / 2, SG_SP), (x + w / 2 + c_, SG_SP + .75), (x - w / 2 - a_, SG_SP + .75)]), (A([0, .12, 0]), u[1]), .34, GRIT, 8, grime=.9)
+    for k, (x, r) in enumerate(SG_A): arch_ring(b, u, x, SG_SP, r, r + .20, 0., math.pi, 9 if k == 1 else 7, .20 + .005 * k, key_seed(11632, k), proud=.03, grid=.045, moss=.2); lining(b, x, SG_SP, r, 0., math.pi, .184, .62, key_seed(11633, k), 10 if k == 1 else 8, lo=.18, hi=.30, shift=.10, least=.06, under=(.03, .616), moss=.4)
+    a0 = math.acos(1.6 / SG_PR); arch_ring(b, u, SG_CX, SG_PC, SG_PR - .01, SG_PR + .17, a0, math.pi - a0, 15, .46, 11634, proud=.07, grid=.055, moss=.55); th = np.linspace(a0 + .22, math.pi - a0 - .22, 15); prism(b, np.c_[SG_CX + SG_PR * .97 * np.cos(th), SG_PC + SG_PR * .97 * np.sin(th)], (A([0, .12, 0]), u[1]), .34, GRIT, 7, grime=.9); tq = np.linspace(a0, math.pi - a0, 25); [prism(b, A([(SG_CX + r_ * math.cos(q), SG_PC + r_ * math.sin(q)) for r_, q in ((SG_PR - .06, q0), (SG_PR + .150, q0), (SG_PR + .150, q1), (SG_PR - .06, q1))]), (A([0, .04, 0]), u[1]), .32, GRIT, 7, grime=.9) for q0, q1 in zip(tq[:-1], tq[1:])]      # mortar behind the open joints of the gable ring
+    for x, w, a_, c_ in ((1.00, .18, 0., .16), (1.96, .16, .16, .16), (3.04, .16, .16, .16), (4.00, .18, .16, 0.)): prism(b, A([(x - w / 2, SG_SP), (x + w / 2, SG_SP), (x + w / 2 + c_, SG_SP + .75), (x - w / 2 - a_, SG_SP + .75)]), (A([0, .12, 0]), u[1]), .34, GRIT, 8, grime=.9)
     for x in (1.96, 3.04):
-        lathe(b, [(.0, .0), (.155, .0), (.155, .05), (.13, .075), (.145, .10), (.13, .125), (.105, .145), (.100, .6), (.090, 1.10), (.105, 1.115), (.108, 1.14), (.095, 1.155), (.125, 1.22), (.13, 1.24), (.0, 1.24)], (x, .15, 0), (0, 0, 1), 26, LIME, key_seed(11635, x), closed=False, moss=.3); block(b, (.29, .34, .105), (x, .17, 1.297), np.eye(3), LIME, key_seed(11636, x), r=.014, step=.07, amp=.003, chips=.008, moss=.2); block(b, (.22, .28, 1.24), (x, .48, .62), np.eye(3), SHORE, key_seed(11637, x), r=.02, step=.14, amp=.008, chips=.01, moss=.3); H.append(box_hull(x - .14, x + .14, 0, .62, 0, 1.35))
+        lathe(b, [(.0, .0), (.155, .0), (.155, .05), (.13, .075), (.145, .10), (.13, .125), (.105, .145), (.100, .6), (.090, 1.10), (.105, 1.115), (.108, 1.14), (.095, 1.155), (.125, 1.22), (.13, 1.24), (.0, 1.24)], (x, .15, 0), (0, 0, 1), 26, LIME, key_seed(11635, x), closed=False, moss=.3); block(b, (.29, .34, .105), (x, .17, 1.297), np.eye(3), LIME, key_seed(11636, x), r=.014, step=.07, amp=.003, chips=.008, moss=.2); block(b, (.22, .28, 1.352), (x, .48, .676), np.eye(3), SHORE, key_seed(11637, x), r=.02, step=.14, amp=.008, chips=.01, moss=.3); H.append(box_hull(x - .14, x + .14, 0, .62, 0, 1.35))
     for x in (1.01, 3.99):
         for k, (z0, z1) in enumerate(((0, .42), (.42, .80), (.80, 1.24))): block(b, (.23, .60, z1 - z0 - .008), (x, .30, (z0 + z1) / 2), np.eye(3), LIME, key_seed(11638, x, k), r=.018, step=.09, amp=.006, chips=.014, moss=.4)
         block(b, (.30, .66, .105), (x, .30, 1.297), np.eye(3), LIME, key_seed(11639, x), r=.014, step=.08, amp=.003, chips=.008, moss=.2); H.append(box_hull(x - .13, x + .13, 0, .6, 0, 1.35))

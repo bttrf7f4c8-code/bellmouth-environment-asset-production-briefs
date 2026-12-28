@@ -7,7 +7,7 @@ Forty families: twenty animals and traces of animals (rows 0421 to 0440) and twe
 * **They are still models.** One neutral pose, closed mesh, no bones, no weights, no animation. `rig_joints.json` holds suggested joint positions for the fourteen that would move (left side, metres); it is a help for a rigger, not a rig.
 * **They look along +X** (Unreal: +X). The pivot is between the feet, or as noted in the manifest: the fish swim round their own centre, the songbird sits on z = 0.
 * **They are our own animals.** Built up from simple bodies in `orra_creatures.py`, `orra_animals.py`, `orra_birds.py` and `orra_small.py`. They stay close to real anatomy, but none is a copy of a certain species, scan or bought model.
-* **Fur and feathers are thin spikes of real geometry over a painted coat.** Only grass and leaves are masked cards.
+* **Fur and feathers are thin spikes of real geometry over a painted coat.** Grass and leaves are flat shapes cut out as geometry; only the wings of the dragonflies use an opacity mask.
 * The pack animal comes without gear; its saddle (`ORRA-0436_PackAnimal_Saddle`) is cut to its back and shares its pivot.
 
 ### LOD advice for the animals
@@ -53,8 +53,8 @@ The percentages are a starting point, not a measurement.
 | ORRA-0424_Songbird | primary | 0.12 x 0.3 x 0.12 | one-off | 19,848 | 1 | top of the twig between the feet, looking along +X |
 | ORRA-0425_Moth | primary | 0.06 x 0.09 x 0.02 | one-off | 13,674 | 1 | under the body on the surface it sits on, looking along +X |
 | ORRA-0426_TwilightButterfly | primary | 0.08 x 0.12 x 0.07 | one-off | 11,860 | 1 | under the feet, looking along +X |
-| ORRA-0427_Dragonfly | primary | 0.25 x 0.09 x 0.03 | one-off | 10,000 | 1 | centre of the body, 5 mm above the reed |
-| ORRA-0428_CoastalCrab | primary | 0.19 x 0.22 x 0.06 | one-off | 23,792 | 1 | under the body on the ground, looking along +X (it walks along Y) |
+| ORRA-0427_Dragonfly | primary | 0.25 x 0.09 x 0.03 | one-off | 10,168 | 1 | centre of the body, 5 mm above the reed |
+| ORRA-0428_CoastalCrab | primary | 0.19 x 0.22 x 0.06 | one-off | 23,932 | 1 | under the body on the ground, looking along +X (it walks along Y) |
 | ORRA-0429_RiverFish | primary | 0.37 x 0.1 x 0.15 | one-off | 15,796 | 1 | centre of the body, looking along +X |
 | ORRA-0430_SmallFishSchool | primary | 1.14 x 0.64 x 0.31 | one-off | 32,552 | 1 | centre of the school, swimming along +X |
 | ORRA-0431_SnailShells | primary | 0.12 x 0.08 x 0.03 | one-off | 20,800 | 1 | centre of the group on the ground |
@@ -77,27 +77,27 @@ The percentages are a starting point, not a measurement.
 | ORRA-0456_GlyphPanel | primary | 1.58 x 0.8 x 1.7 | one-off | 123,278 | 2 | centre of the back at ground level; the front faces -Y (Unreal: +Y) |
 | ORRA-0457_RelicFragments | primary | 1.01 x 0.94 x 0.47 | one-off | 10,968 | 1 | centre of the standing foot at ground level |
 | ORRA-0458_MemorialStair | primary | 3.98 x 3.27 x 1.71 | one-off | 176,116 | 8 | top edge of the stair, centre, at the lower ground level; you climb towards +Y (Unreal: -Y) |
-| ORRA-0444_ObservationShelter | primary | 4.74 x 5.13 x 3.83 | one-off | 198,386 | 28 | centre of the round floor; the door faces -Y (Unreal: +Y), the slit looks along +X at the sun |
+| ORRA-0444_ObservationShelter | primary | 4.74 x 5.13 x 3.83 | one-off | 202,994 | 28 | centre of the round floor; the door faces -Y (Unreal: +Y), the slit looks along +X at the sun |
 | ORRA-0448_SolarCollector | primary | 4.6 x 4.17 x 2.18 | one-off | 34,836 | 3 | centre of the stand at ground level; the collectors face -Y (Unreal: +Y) |
-| ORRA-0450_UndergroundEntrance | primary | 6.22 x 4.84 x 4.05 | one-off | 162,400 | 11 | middle of the portal at ground level on the front plane of the bank; the front faces -Y (Unreal: +Y) |
-| ORRA-0453_ObservatoryDome | primary | 8 x 6.71 x 5.6 | one-off | 291,210 | 39 | centre of the round floor; the door faces -Y (Unreal: +Y), the slit looks along +X at the sun |
-| ORRA-0454_SignalTower | primary | 5.4 x 8.86 x 7.67 | one-off | 405,302 | 32 | centre of the stone base at ground level; the front faces -Y (Unreal: +Y) |
-| ORRA-0459_ResearchAnnex | primary | 9.3 x 5.92 x 6.07 | one-off | 434,524 | 9 | centre of the plan at ground level; the front faces -Y (Unreal: +Y) |
-| ORRA-0445_HouseShell | primary | 8.83 x 6.54 x 5.03 | one-off | 340,054 | 22 | centre of the plan at floor level; the door faces -Y (Unreal: +Y) |
+| ORRA-0450_UndergroundEntrance | primary | 6.22 x 4.84 x 4.05 | one-off | 165,388 | 11 | middle of the portal at ground level on the front plane of the bank; the front faces -Y (Unreal: +Y) |
+| ORRA-0453_ObservatoryDome | primary | 8 x 6.71 x 5.6 | one-off | 298,926 | 39 | centre of the round floor; the door faces -Y (Unreal: +Y), the slit looks along +X at the sun |
+| ORRA-0454_SignalTower | primary | 5.4 x 8.86 x 7.67 | one-off | 411,014 | 32 | centre of the stone base at ground level; the front faces -Y (Unreal: +Y) |
+| ORRA-0459_ResearchAnnex | primary | 9.3 x 5.92 x 6.07 | one-off | 440,872 | 9 | centre of the plan at ground level; the front faces -Y (Unreal: +Y) |
+| ORRA-0445_HouseShell | primary | 8.83 x 6.54 x 5.03 | one-off | 349,726 | 22 | centre of the plan at floor level; the door faces -Y (Unreal: +Y) |
 | ORRA-0446_RubbleKit_Heap | primary | 3.35 x 2.6 x 1.22 | one-off | 41,106 | 3 | centre on the ground |
-| ORRA-0447_BrokenArch | primary | 6.05 x 2.3 x 4.79 | one-off | 71,712 | 9 | middle of the opening at ground level; you walk through along Y |
-| ORRA-0460_BuriedFoundation | primary | 6.8 x 5.2 x 1.26 | one-off | 50,244 | 6 | centre at the level of the old floor; the bank rises towards +Y (Unreal: -Y). Its rim lies 5 cm below z = 0 |
+| ORRA-0447_BrokenArch | primary | 6.05 x 2.3 x 4.79 | one-off | 73,200 | 9 | middle of the opening at ground level; you walk through along Y |
+| ORRA-0460_BuriedFoundation | primary | 6.8 x 5.2 x 1.26 | one-off | 51,072 | 6 | centre at the level of the old floor; the bank rises towards +Y (Unreal: -Y). Its rim lies 5 cm below z = 0 |
 | ORRA-0436_PackAnimal_Saddle | companion | 1.59 x 0.68 x 0.97 | one-off | 16,448 | 3 | same pivot as ORRA-0436_PackAnimal: put both at the same place |
 | ORRA-0424_Songbird_NoTwig | companion | 0.12 x 0.05 x 0.12 | one-off | 19,760 | 1 | point between the feet; put it on the top of a branch 1 cm thick |
 | ORRA-0426_TwilightButterfly_Closed | companion | 0.08 x 0.03 x 0.09 | one-off | 11,860 | 1 | under the feet, looking along +X |
-| ORRA-0427_Dragonfly_NoReed | companion | 0.08 x 0.09 x 0.02 | one-off | 9,616 | 1 | centre of the body, 5 mm above the surface it sits on |
+| ORRA-0427_Dragonfly_NoReed | companion | 0.08 x 0.09 x 0.02 | one-off | 9,784 | 1 | centre of the body, 5 mm above the surface it sits on |
 | ORRA-0430_SmallFish_Single | companion | 0.08 x 0.01 x 0.03 | one-off | 1,252 | 1 | centre of the body, looking along +X |
 | ORRA-0438_ClamHalf | companion | 0.04 x 0.08 x 0.02 | one-off | 1,968 | 1 | centre on the ground |
 | ORRA-0439_BirdNest_Empty | companion | 0.29 x 0.28 x 0.11 | one-off | 22,070 | 1 | centre of the bottom |
 | ORRA-0441_ReliefPlaque_Blank | companion | 1.12 x 0.1 x 0.82 | one-off | 62,564 | 1 | centre of the back on the wall plane y = 0; the front faces -Y (Unreal: +Y) |
 | ORRA-0451_FallenStatue_Plinth | companion | 1.59 x 1.57 x 1.5 | one-off | 39,904 | 3 | centre at ground level |
-| ORRA-0446_RubbleKit_WallStump | companion | 2.62 x 1.31 x 1.44 | one-off | 11,508 | 3 | centre at ground level |
-| ORRA-0446_RubbleKit_CornerStump | companion | 2.23 x 2.5 x 1.72 | one-off | 20,638 | 4 | middle of the corner at ground level |
+| ORRA-0446_RubbleKit_WallStump | companion | 2.62 x 1.31 x 1.44 | one-off | 11,856 | 3 | centre at ground level |
+| ORRA-0446_RubbleKit_CornerStump | companion | 2.23 x 2.5 x 1.72 | one-off | 21,322 | 4 | middle of the corner at ground level |
 | ORRA-0446_RubbleKit_Scatter | companion | 2.86 x 2.01 x 0.29 | one-off | 7,190 | 0 | centre at ground level |
 | ORRA-0446_RubbleKit_SlopeAgainstWall | companion | 3.46 x 1.56 x 1.43 | one-off | 34,170 | 1 | middle of the flat side at ground level |
 
@@ -224,7 +224,7 @@ Warnings:
 
 * ORRA-0425_Moth: texel_density: M_BM_Eyes: 2.95x the density its 0.02 m tile implies
 * ORRA-0426_TwilightButterfly: texel_density: M_BM_Eyes: 2.44x the density its 0.02 m tile implies
-* ORRA-0428_CoastalCrab: degenerate_triangles: 6 of 23792 triangles have (near) zero area
+* ORRA-0428_CoastalCrab: degenerate_triangles: 6 of 23932 triangles have (near) zero area
 * ORRA-0433_Hare: texel_density: M_BM_Eyes: 0.453x the density its 0.02 m tile implies
 * ORRA-0434_SmallFox: texel_density: M_BM_SkinFox: 0.292x the density its 1.3293 m tile implies
 * ORRA-0435_GrazingGoat: texel_density: M_BM_SkinGoat: 0.277x the density its 1.9427 m tile implies; M_BM_Eyes: 0.334x the density its 0.02 m tile implies
@@ -250,3 +250,10 @@ Warnings:
 * The collision of the ruins follows walls, steps and floors. Loose stones, ivy, fallen sheets and glass have none.
 * Rubble and weeds are part of the meshes. When you place the same ruin twice, turn it and cover one side.
 * The figure and the cube in the previews are for scale only; they are not part of any file.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0444_ObservationShelter`, `0445_HouseShell`, both stumps of `0446_RubbleKit`, `0447_BrokenArch`, `0450_UndergroundEntrance`, `0453_ObservatoryDome`, `0454_SignalTower`, `0459_ResearchAnnex` and `0460_BuriedFoundation`: the ruin walls now have a rubble core between the two faces, so far less light comes through the joints. In `0450` the paving of the passage now runs under the side walls. Origin, size, connection points, collision and material names are unchanged.
+* `0427_Dragonfly` and `0427_Dragonfly_NoReed`: the eyes are closed at the back and sit on the head; before, they were open half shells that stood off it. `0428_CoastalCrab`: the eyes now stand on stalks that grow out of the shell and sit in a cup; before, the shell had torn faces and small holes in front of them; the texture `T_BM_SkinCrab` was made again to fit. Origin, size, connection points, collision and material names are unchanged.

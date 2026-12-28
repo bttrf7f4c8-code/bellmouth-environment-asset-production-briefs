@@ -75,9 +75,9 @@ which reads as a normal joint. Spline meshes should also work, because every pie
 | ORRA-0101_CobbleRoad_Calm_A | alternate | 4 x 4 x 0.12 | 4 x 4 x 0 | 66,712 | 1 | centre of the 4 x 4 m tile, z = 0 at the mean walking surface |
 | ORRA-0101_CobbleRoad_Calm_B | alternate | 4 x 4 x 0.12 | 4 x 4 x 0 | 66,712 | 1 | centre of the 4 x 4 m tile, z = 0 at the mean walking surface |
 | ORRA-0106_MossySteps_Light | alternate | 2.36 x 2.51 x 1.23 | 2 x 0 x 0.8 | 21,068 | 1 | foot of the flight on the centre line: x = 0 is the first riser, z = 0 lower grade |
-| ORRA-0116_StoneFootbridge_Light | alternate | 6 x 2.78 x 3.03 | 6 x 0 x 0 | 77,447 | 26 | start of the span on the centre line, z = 0 path level at both ends |
+| ORRA-0116_StoneFootbridge_Light | alternate | 6 x 2.78 x 3.03 | 6 x 0 x 0 | 70,453 | 26 | start of the span on the centre line, z = 0 path level at both ends |
 | ORRA-0117_RopeDeck_Span8m_Light | alternate | 10.8 x 2.13 x 2.12 | one-off | 54,922 | 30 | start of the span on the centre line, z = 0 at the plank tops |
-| ORRA-0118_CoveredBridgePortal_Light | alternate | 2.48 x 4.79 x 5.37 | 2 x 0 x 0 | 56,940 | 10 | front of the deck on the centre line, z = 0 road level; the bridge continues along +X |
+| ORRA-0118_CoveredBridgePortal_Light | alternate | 2.48 x 4.79 x 5.37 | 2 x 0 x 0 | 57,415 | 10 | front of the deck on the centre line, z = 0 road level; the bridge continues along +X |
 | ORRA-0120_StairRestLanding_Light | alternate | 4.43 x 3.18 x 2.34 | 4 x 0 x 1.2 | 57,306 | 12 | foot of the flight on the centre line: x = 0 first riser, z = 0 lower grade |
 
 ### Notes per asset
@@ -140,9 +140,9 @@ Warnings:
 * ORRA-2115_Boardwalk_PileBent3m: pivot: origin is 0.216 m outside the bounds
 * ORRA-2115_Boardwalk_PileBent6m: pivot: origin is 0.216 m outside the bounds
 * ORRA-0101_CobbleRoad_Calm_A: loose_geometry: 21 loose vertices, 0 loose edges
-* ORRA-0101_CobbleRoad_Calm_A: seam_y: 2 of 1074 open seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm); 3 of 49 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole
+* ORRA-0101_CobbleRoad_Calm_A: seam_y: all 24 open seam vertices lie within 1 mm of the opposite edge; 3 of 1077 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole
 * ORRA-0101_CobbleRoad_Calm_B: loose_geometry: 21 loose vertices, 0 loose edges
-* ORRA-0101_CobbleRoad_Calm_B: seam_y: 2 of 1074 open seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm); 3 of 49 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole
+* ORRA-0101_CobbleRoad_Calm_B: seam_y: all 24 open seam vertices lie within 1 mm of the opposite edge; 3 of 1077 capped seam vertices are more than 1 mm from the opposite edge (worst 2.2 mm): ends are closed, so a visible step, not a hole
 
 ## Not verified
 
@@ -171,3 +171,11 @@ Warnings:
 
 A new check (`tools/orient_check.py`) found surfaces that were turned inside out. Blender shows both sides, Unreal does not, so previews never revealed it:
 `ORRA-0111_DrainGrate` (all bars), `ORRA-0114_TerracedWall` (three drain pipes) and `ORRA-0153_SpringSurround` (the earth bank). All three are rebuilt; please import them again.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0116_StoneFootbridge_Light`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. Origin, size, connection points, collision and material names are unchanged.
+* `0116_StoneFootbridge_Light`: the mortar behind the stones of both parapets now reaches the end of the piece; before, it stopped 3 to 5 cm short and one could see through the joint between two pieces. Origin, size, connection points, collision and material names are unchanged.
+* `0118_CoveredBridgePortal_Light`: ridge boards, cut roof ends, rafters and gable boards no longer share a plane (1 to 3 mm apart), so nothing flickers there. The outer size changes by 4 mm. Origin, connection points, collision and material names are unchanged.

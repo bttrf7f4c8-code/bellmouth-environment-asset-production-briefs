@@ -43,15 +43,15 @@ the old colour; the two `_assembly_street` pictures show the new one.
 | ORRA-0109_CurbCutRamp | primary | 4 x 2.17 x 0.31 | 4 x 2 x 0 | 51,152 | 7 | start of the curb run, back edge on y = 0, z = 0 road level |
 | ORRA-0110_DrainageChannel | primary | 2 x 0.5 x 0.19 | 2 x 0 x 0 | 12,552 | 6 | start of the run on the road edge (y = 0), z = 0 road level |
 | ORRA-0111_DrainGrate | primary | 0.5 x 0.34 x 0.12 | 0.5 x 0 x 0 | 7,680 | 1 | start corner on the road edge (y = 0), z = 0 road level; grate face 12 mm below |
-| ORRA-0112_CulvertEntrance | primary | 5.8 x 4.24 x 2.56 | one-off | 182,808 | 11 | centre of the opening at the face of the headwall, z = 0 water invert; channel leaves along -Y |
+| ORRA-0112_CulvertEntrance | primary | 5.8 x 4.24 x 2.56 | one-off | 165,516 | 11 | centre of the opening at the face of the headwall, z = 0 water invert; channel leaves along -Y |
 | ORRA-0113_LowRetainingWall_A | primary | 2 x 0.46 x 1.08 | 2 x 0 x 0 | 16,680 | 1 | start of the run (x = 0), front face line y = 0, z = 0 at the lower grade; retained earth on +Y at z = 0.8 |
 | ORRA-0113_LowRetainingWall_B | alternate | 2 x 0.46 x 1.09 | 2 x 0 x 0 | 16,620 | 1 | start of the run (x = 0), front face line y = 0, z = 0 at the lower grade; retained earth on +Y at z = 0.8 |
 | ORRA-0114_TerracedWall | primary | 4 x 1.66 x 2.66 | 4 x 0 x 0 | 81,362 | 3 | start of the run, lower face on y = 0, z = 0 lower grade; retained earth beyond y = 1.6 |
 | ORRA-0115_TimberBoardwalk | primary | 2 x 2.03 x 1.67 | 2 x 0 x 0 | 32,988 | 3 | start of the run on the centre line, z = 0 at the deck surface; piles reach 1.5 m below |
-| ORRA-0116_StoneFootbridge | primary | 6 x 2.79 x 3.03 | 6 x 0 x 0 | 270,302 | 26 | start of the span on the centre line, z = 0 path level at both ends |
+| ORRA-0116_StoneFootbridge | primary | 6 x 2.79 x 3.03 | 6 x 0 x 0 | 232,338 | 26 | start of the span on the centre line, z = 0 path level at both ends |
 | ORRA-0117_RopeDeck_Bay2m | primary | 2 x 1.42 x 1.14 | 2 x 0 x 0 | 19,808 | 6 | start of the span on the centre line, z = 0 at the plank tops |
 | ORRA-0117_RopeDeck_Span8m | alternate | 10.81 x 2.13 x 2.12 | one-off | 93,090 | 30 | start of the span on the centre line, z = 0 at the plank tops |
-| ORRA-0118_CoveredBridgePortal | primary | 2.48 x 4.79 x 5.37 | 2 x 0 x 0 | 126,570 | 10 | front of the deck on the centre line, z = 0 road level; the bridge continues along +X |
+| ORRA-0118_CoveredBridgePortal | primary | 2.49 x 4.79 x 5.37 | 2 x 0 x 0 | 126,570 | 10 | front of the deck on the centre line, z = 0 road level; the bridge continues along +X |
 | ORRA-0119_SwitchbackLanding | primary | 4 x 4 x 2.21 | one-off | 103,679 | 11 | outer edge of the turn on the axis between the legs, z = 0 at the lower leg |
 | ORRA-0120_StairRestLanding | primary | 4.43 x 3.18 x 2.34 | 4 x 0 x 1.2 | 162,512 | 12 | foot of the flight on the centre line: x = 0 first riser, z = 0 lower grade |
 
@@ -111,14 +111,14 @@ Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 17 pa
 Warnings:
 
 * ORRA-0101_CobbleRoad_A: loose_geometry: 67 loose vertices, 0 loose edges
-* ORRA-0101_CobbleRoad_A: seam_x: 2 of 1848 open seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm); 1 of 41 capped seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm): ends are closed, so a visible step, not a hole
-* ORRA-0101_CobbleRoad_A: seam_y: 6 of 1598 open seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm); 6 of 77 capped seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm): ends are closed, so a visible step, not a hole
+* ORRA-0101_CobbleRoad_A: seam_x: all 15 open seam vertices lie within 1 mm of the opposite edge; 2 of 1849 capped seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm): ends are closed, so a visible step, not a hole
+* ORRA-0101_CobbleRoad_A: seam_y: all 17 open seam vertices lie within 1 mm of the opposite edge; 7 of 1606 capped seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm): ends are closed, so a visible step, not a hole
 * ORRA-0101_CobbleRoad_B: loose_geometry: 67 loose vertices, 0 loose edges
-* ORRA-0101_CobbleRoad_B: seam_x: 2 of 1848 open seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm); 1 of 41 capped seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm): ends are closed, so a visible step, not a hole
-* ORRA-0101_CobbleRoad_B: seam_y: 6 of 1598 open seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm); 6 of 77 capped seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm): ends are closed, so a visible step, not a hole
+* ORRA-0101_CobbleRoad_B: seam_x: all 15 open seam vertices lie within 1 mm of the opposite edge; 2 of 1849 capped seam vertices are more than 1 mm from the opposite edge (worst 6.8 mm): ends are closed, so a visible step, not a hole
+* ORRA-0101_CobbleRoad_B: seam_y: all 17 open seam vertices lie within 1 mm of the opposite edge; 7 of 1606 capped seam vertices are more than 1 mm from the opposite edge (worst 18.7 mm): ends are closed, so a visible step, not a hole
 * ORRA-0103_WetSettsCrossing: loose_geometry: 16 loose vertices, 0 loose edges
-* ORRA-0105_EarthPath_A: seam_x: 1 of 563 open seam vertices are more than 1 mm from the opposite edge (worst 2.0 mm); all 9 capped seam vertices lie within 1 mm of the opposite edge
-* ORRA-0105_EarthPath_B_Roots: seam_x: 1 of 563 open seam vertices are more than 1 mm from the opposite edge (worst 2.0 mm); all 9 capped seam vertices lie within 1 mm of the opposite edge
+* ORRA-0105_EarthPath_A: seam_x: all 44 open seam vertices lie within 1 mm of the opposite edge; 1 of 534 capped seam vertices are more than 1 mm from the opposite edge (worst 2.0 mm): ends are closed, so a visible step, not a hole
+* ORRA-0105_EarthPath_B_Roots: seam_x: all 44 open seam vertices lie within 1 mm of the opposite edge; 1 of 534 capped seam vertices are more than 1 mm from the opposite edge (worst 2.0 mm): ends are closed, so a visible step, not a hole
 * ORRA-0107_CurbStraight_2m: seam_x: 3 of 3 capped seam vertices are more than 1 mm from the opposite edge (worst inf mm): ends are closed, so a visible step, not a hole
 * ORRA-0111_DrainGrate: pivot: origin is 0.011 m outside the bounds
 * ORRA-0113_LowRetainingWall_A: seam_x: 6 of 514 capped seam vertices are more than 1 mm from the opposite edge (worst 110.8 mm): ends are closed, so a visible step, not a hole
@@ -169,3 +169,11 @@ the two earth paths and wall B, which show the same kind of warning.
 
 The `pivot` warning on the drain grate is expected: its frame starts 11 mm inside the module corner. The `texel_density` warning on
 the rope deck comes from thin ropes using half a rope tile.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0112_CulvertEntrance` and `0116_StoneFootbridge`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. Mortar lies behind the joints, so no light comes through. Origin, size, connection points, collision and material names are unchanged.
+* `0116_StoneFootbridge`: the mortar behind the stones of both parapets now reaches the end of the piece; before, it stopped 3 to 5 cm short and one could see through the joint between two pieces. Origin, size, connection points, collision and material names are unchanged.
+* `0118_CoveredBridgePortal`: ridge boards, cut roof ends, rafters and gable boards no longer share a plane (1 to 3 mm apart), so nothing flickers there. The outer size changes by 4 mm. Origin, connection points, collision and material names are unchanged.

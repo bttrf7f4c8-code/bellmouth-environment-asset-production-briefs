@@ -11,3 +11,10 @@
 * The beads of the counting frame (0492) and all chains and boards are fixed.
 * The lamps of 0481, 0488 and 0490 are meshes with a glowing core. The light itself has to be added in Unreal.
 * The figure and the cube in the previews are for scale only; they are not part of any file.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* The letters O, 0 and 8 no longer have a notch where the ring closes. This changes `0481`, `0482`, `0484`, `0487`, `0488`, `0489`, `0491`, `0492`, `0493`, `0496`, `0497` and `0500` where they carry such a letter or number. The outer size of some plates changes by up to 1.3 mm. Origin, connection points, collision and material names are unchanged.
+* `0494_CraftsEmblem`: on the head of the mallet, the grain of the wood now runs along the board, before it ran across it.

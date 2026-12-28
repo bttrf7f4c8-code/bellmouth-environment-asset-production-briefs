@@ -123,7 +123,7 @@ def drawer(b, fr, u0, u1, v0, v1, mat, seed, pull="cup", bead=True, t=.024, open
     if open_ > 0:
         L = open_ + .02
         for u in (u0 + .014, u1 - .014): beam(b, P(u, (v0 + v1) / 2 - .01, -.008), P(u, (v0 + v1) / 2 - .01, -L), h - .035, .012, OILED, key_seed(seed, "si", u), up=ex, **OK)
-        beam(b, P((u0 + u1) / 2, v0 + .012, -.008), P((u0 + u1) / 2, v0 + .012, -L), w - .03, .010, OILED, seed + 5, up=R[:, 1], **OK)
+        beam(b, P(u0 + .015, v0 + .012, -(L + .008) / 2), P(u1 - .015, v0 + .012, -(L + .008) / 2), L - .008, .010, OILED, seed + 5, up=R[:, 1], **OK)          # bottom board: grain from side to side
         if fill: q = PBuf(); folded(q, (0, 0, 0), w - .06, L - .01, h * .62, 3, seed + 6, fill); b.merge(q.xform(np.stack([ex, -n, R[:, 1]], 1), P((u0 + u1) / 2, v0 + .018, -L / 2 - .004)))
 def louvre(b, fr, u0, u1, v0, v1, mat, seed, st=.052, t=.026, pitch=.040, tilt=.62):
     """Louvred light in a door: frame and slanting slats, front at w = 0."""

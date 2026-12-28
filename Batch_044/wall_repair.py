@@ -6,8 +6,8 @@ def cross_plate(ctx, fr, u, v, w=.018, r=.24):
     O, R = fr; P = lambda *q: O + R @ np.array(q, float)
     for a in (math.pi / 4, -math.pi / 4): d = np.array([math.cos(a), math.sin(a)]) * r; e = w + (a < 0) * .004; strut(ctx.b, P(u - d[0], v - d[1], e), P(u + d[0], v + d[1], e), .06, .022, IRON, ctx.sd("tp"), up=R[:, 2], r=.004, grime=.7)
     blob(ctx.b, P(u, v, w + .017), (.04, .04, .04), IRON, ctx.sd("tn"), 2, amp=.05)
-def brick_sheet(ctx, fr, u0, u1, v0, v1, w, seed, holes=(), top=None, mat=BRICK_NEW, bed=PLASTER_NEW, ch=.075, seg=None):
-    """Running-bond brickwork with rectangular openings under an optional curved head. seg = longest piece of the mortar bed (for walls that are bent afterwards)."""
+def brick_sheet(ctx, fr, u0, u1, v0, v1, w, seed, holes=(), top=None, mat=BRICK_NEW, bed=PLASTER_NEW, ch=.075, seg=None, inset=0.):
+    """Running-bond brickwork with rectangular openings under an optional curved head. seg = longest piece of the mortar bed (for walls that are bent afterwards). inset = the mortar ends that much behind the brick ends."""
     b = ctx.b; r = np.random.default_rng(seed); n = max(1, int(round((v1 - v0) / ch))); ch = (v1 - v0) / n; bl = .222
     for k in range(n):
         z = v0 + k * ch; e0, e1 = u0, u1
@@ -19,7 +19,7 @@ def brick_sheet(ctx, fr, u0, u1, v0, v1, w, seed, holes=(), top=None, mat=BRICK_
         for a_, c_, d_, e_ in holes:
             if d_ < z + ch / 2 < e_: parts = [q for a, c in parts for q in ((a, min(c, a_)), (max(a, c_), c)) if q[1] - q[0] > .03]
         for a_, c_ in parts:
-            m = max(1, int(math.ceil((c_ - a_) / seg))) if seg else 1; [bx(b, fr, a_ + (c_ - a_) * i / m, a_ + (c_ - a_) * (i + 1) / m, z, z + ch, w - .10, w - .006, bed, ctx.sd("bb"), r=0, grime=.35, shade=.5) for i in range(m)]; x = u0 - (bl / 2 if k % 2 else 0)
+            m = max(1, int(math.ceil((c_ - a_) / seg))) if seg else 1; [bx(b, fr, a_ + inset + (c_ - a_ - 2 * inset) * i / m, a_ + inset + (c_ - a_ - 2 * inset) * (i + 1) / m, z, z + ch, w - .10, w - .006, bed, ctx.sd("bb"), r=0, grime=.35, shade=.5) for i in range(m)]; x = u0 - (bl / 2 if k % 2 else 0)
             while x < c_ - .02:
                 a, c = max(x, a_), min(x + bl, c_); x += bl
                 if c - a > .035: bx(b, fr, a + .005, c - .005, z + .005, z + ch - .005, w - .08, w + r.uniform(-.002, .004), mat, ctx.sd("bk"), r=.005, jit=.002, grime=.25 + .3 * r.random())
@@ -90,12 +90,12 @@ def arcade_repaired(seed):
         b = ctx.b; x0, x1 = o["x0"], o["x1"]; sp, rise = o["z1"] - o["arch"], o["arch"]; tp = lambda u: float(arch_z(np.array(np.clip(u, x0 + 1e-6, x1 - 1e-6)), x0, x1, sp, rise)); d = dict(type="door", x0=.86, x1=1.88, z0=0., z1=2.06, id="door"); w = win_(2.38, 3.10, 1.12, 1.98, leaves=2, cols=1, rows=2); q = (FR[0] - FR[1][:, 2] * .15, FR[1]); HO = [(d["x0"], d["x1"], -.01, d["z1"]), (w["x0"], w["x1"], w["z0"], w["z1"])]
         xs = np.unique(np.round(np.r_[np.linspace(x0, x1, 17), d["x0"], d["x1"], w["x0"], w["x1"]], 5)); O, R = q
         for a, c in zip(xs[:-1], xs[1:]):                                      # backing of the infill, open at door and window
-            m = (a + c) / 2; za, zc = tp(a) + .02, tp(c) + .02; h = next((h for h in HO if h[0] < m < h[1]), None)
-            for lo, flat in (([(0., None)] if h is None else [(0., h[2]), (h[3], None)])):
+            m = (a + c) / 2; za, zc = tp(a) + .02, tp(c) + .02; h = next((h for h in HO if h[0] < m < h[1]), None); ia, ic = (.003 * any(abs(e - h_[1 - k]) < 1e-4 for h_ in HO) * (h is None) for k, e in enumerate((a, c)))          # the backing ends 3 mm behind the lining of door and window
+            for lo, flat in (([(0., None)] if h is None else [(0., h[2] - .003), (h[3] + .003, None)])):
                 if flat is not None and flat - lo < .05: continue
-                y0, y1 = (za, zc) if flat is None else (flat, flat); prism(b, np.array([(a - (.02 if a == x0 else 0), lo), (c + (.02 if c == x1 else 0), lo), (c + (.02 if c == x1 else 0), y1), (a - (.02 if a == x0 else 0), y0)]), (O - R[:, 2] * .02, R), .16, PLASTER, 7, grime=.45)
+                y0, y1 = (za, zc) if flat is None else (flat, flat); prism(b, np.array([(a + ia - (.02 if a == x0 else 0), lo), (c - ic + (.02 if c == x1 else 0), lo), (c - ic + (.02 if c == x1 else 0), y1), (a + ia - (.02 if a == x0 else 0), y0)]), (O - R[:, 2] * .02, R), .16, PLASTER, 7, grime=.45)
             top = min(tp(a), tp(c)); [ctx.hull(q, a, c, p0, p1, -.18, .0) for p0, p1 in ([(0, top)] if h is None else [(h[3], top)] + ([(0, h[2])] if h[2] > .05 else []))]
-        brick_sheet(ctx, q, x0 + .004, x1 - .004, .002, sp + rise, 0., ctx.sd("ai"), HO, tp, BRICKFACE, PLASTER); reveal(ctx, q, d, .18, TIMBER, floor=False); door(ctx, q, d, .18, P_GREEN); reveal(ctx, q, w, .18, PLASTER); window(ctx, q, w, P_CREAM, .08); s = site(ctx, 4., lambda x, y=0.: -.15)
+        brick_sheet(ctx, q, x0 + .004, x1 - .004, .002, sp + rise, 0., ctx.sd("ai"), HO, tp, BRICKFACE, PLASTER, inset=.003); reveal(ctx, q, d, .18, TIMBER, floor=False); door(ctx, q, d, .18, P_GREEN); reveal(ctx, q, w, .18, PLASTER); window(ctx, q, w, P_CREAM, .08); s = site(ctx, 4., lambda x, y=0.: -.15)
         for o_ in (d, w): bx(b, q, o_["x0"] - .16, o_["x1"] + .16, o_["z1"], o_["z1"] + .15, -.10, .022, TIMBER, ctx.sd("ln"), r=.010, jit=.004, grime=.6)
         bx(b, q, w["x0"] - .08, w["x1"] + .08, w["z0"] - .09, w["z0"] + .006, -.08, .075, LIME_NEW, ctx.sd("ws"), **HW); s("crack", pts=[(2.02, 3.44), (2.16, 3.30), (2.06, 3.16)], staples=False, width=.03); s("crack", pts=[(.30, 3.52), (.44, 3.24), (.32, 2.96), (.46, 2.62)], width=.04, w0=.004); s("patch", kind="lime", u=3.38, v=2.72, w=.52, h=.72); [cross_plate(ctx, FR, u, 3.40, .02, .13) for u in (1.0, 3.0)]
         for x in (2.45, 3.35): strut(b, (x, 1.25, .06), (x, 1.25, 3.30), .14, .14, TIMBER_NEW, ctx.sd("sh"), up=(0, 1, 0), r=.010, grime=.3); box(b, (.34, .24, .055), (x, 1.25, .028), I3, TIMBER_NEW, ctx.sd("sp"), r=.006, grime=.3); ctx.hbox(x - .08, x + .08, 1.17, 1.33, 0, 3.4)
@@ -105,7 +105,7 @@ def archway_repaired(seed):
     L, D, xa, zs = 4., 1.0, .80, 2.0
     def extra(ctx, k):
         b = ctx.b; z0, z1 = .325, zs - .34; core = .012; bx(b, F0, core, xa - core, z0, z1, -D + core, -core, PLASTER, 7, r=0, grime=.5)          # left pier rebuilt in brick
-        for f, l in ((FR, xa), (frame((xa, 0, 0), (1, 0, 0)), D), (frame((xa, D, 0), (0, 1, 0)), xa), (frame((0, D, 0), (-1, 0, 0)), D)): brick_sheet(ctx, f, .003, l - .003, z0, z1, .003, ctx.sd("pier"))
+        for f, l in ((FR, xa), (frame((xa, 0, 0), (1, 0, 0)), D), (frame((xa, D, 0), (0, 1, 0)), xa), (frame((0, D, 0), (-1, 0, 0)), D)): brick_sheet(ctx, f, .003, l - .003, z0, z1, .003, ctx.sd("pier"), inset=.008)
         s = site(ctx, L, lambda x, y=0.: 0.); y, z = D * .5, zs + .16; tube(b, [(-.05, y, z), (L + .05, y, z)], .016, IRON, 8, ctx.sd("rod"), grime=.7); [box(b, (.10, .055, .055), (L / 2 + e, y, z), I3, IRON, ctx.sd("tb"), r=.004, grime=.8) for e in (-.12, .12)]; [tube(b, [(L / 2 - .12, y + e, z), (L / 2 + .12, y + e, z)], .009, IRON, 6, ctx.sd("tb"), grime=.8) for e in (-.022, .022)]
         [cross_plate(ctx, frame((x, y, z), (sg, 0, 0)), 0., 0., .012, .20) for x, sg in ((-.0, -1), (L, 1))]; cx, Ra = L / 2, k["Ra"]
         for a in (1.02, 1.26, 2.30): n = np.array([math.cos(a), math.sin(a)]); t = np.array([-n[1], n[0]]); c = np.array([cx, zs]) + n * (Ra + .19); p = [np.array([*(c + t * e), 0.]) for e in (-.13, .13)]; strut(b, FR[1] @ (p[0] + (0, 0, .040)), FR[1] @ (p[1] + (0, 0, .040)), .024, .016, IRON, ctx.sd("st"), up=(0, -1, 0), r=.003, grime=.8); [strut(b, FR[1] @ (q + (0, 0, -.02)), FR[1] @ (q + (0, 0, .046)), .024, .024, IRON, ctx.sd("sq"), up=(0, 0, 1), r=.003, grime=.8) for q in p]
@@ -115,7 +115,7 @@ def market_repaired(seed):
     W, D, na0_ = 12., 14., 3.7; ys = np.linspace(.40, D - .40, 5)
     def extra(ctx, k):
         b = ctx.b; xo, xi, ys, zt = k["xo"], k["xi"], k["ys"], k["zt"]; fw = frame((0, D, 0), (-1, 0, 0)); s = site(ctx, D, lambda x, y=0.: -.15, fw)
-        a, c = D - ys[4] + .34, D - ys[3] - .34; q = (fw[0] - fw[1][:, 2] * (xo[0] - .12), fw[1]); bx(b, q, a, c, .0, 1.24, -.22, -.012, PLASTER, 7, r=0, grime=.5); brick_sheet(ctx, q, a, c, .002, 1.24, 0., ctx.sd("bw")); q2 = frame((xo[0] + .12 - .02, D - c, 0), (1, 0, 0)); brick_sheet(ctx, q2, 0, c - a, .002, 1.24, .0, ctx.sd("bw")); ctx.hull(q, a, c, 0, 1.3, -.24, 0)
+        a, c = D - ys[4] + .34, D - ys[3] - .34; q = (fw[0] - fw[1][:, 2] * (xo[0] - .12), fw[1]); bx(b, q, a + .012, c - .012, .0, 1.234, -.208, -.012, PLASTER, 7, r=0, grime=.5); brick_sheet(ctx, q, a, c, .002, 1.24, 0., ctx.sd("bw")); q2 = frame((xo[0] + .12 - .02, D - c, 0), (1, 0, 0)); brick_sheet(ctx, q2, 0, c - a, .002, 1.24, .0, ctx.sd("bw")); ctx.hull(q, a, c, 0, 1.3, -.24, 0)
         m = 4; [bx(b, q, a + (c - a) * i / m + .003, a + (c - a) * (i + 1) / m - .003, 1.24, 1.33, -.27, .035, LIME_NEW, ctx.sd("bc"), **HW) for i in range(m)]          # one bay closed with a low brick wall
         for x, y, z in ((xo[1], ys[1], 1.55), (xo[1], ys[1], 2.35), (xi[0], ys[2], 1.2), (xi[0], ys[2], 1.9)): collar(ctx, x, y, z, .265 if x == xo[1] else .245)
         for x, y, h in ((na0_ * .5 + .1, ys[1], zt - .235), (W - na0_ * .5 - .2, ys[3], zt - .235)): strut(b, (x, y, .055), (x, y, h), .16, .16, TIMBER_NEW, ctx.sd("sh"), up=(0, 1, 0), r=.012, grime=.3); box(b, (.46, .30, .055), (x, y, .028), I3, TIMBER_NEW, ctx.sd("so"), r=.006, grime=.3); [strut(b, (x - .10, y + e, .068 + e * .05), (x + .10, y + e, .068 - e * .05), .05, .03, TIMBER, ctx.sd("we"), r=.003) for e in (-.11, .11)]; ctx.hbox(x - .08, x + .08, y - .08, y + .08, 0, h)          # shores under two tie beams

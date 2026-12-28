@@ -854,7 +854,7 @@ class Batch:
             q = Buf(); TILE_M.setdefault("PV", 1.); block(q, (1, 1, 1), (0, 0, .5), mat=LIME, r=.001, step=1., amp=0., grime=0.); me = to_mesh("ORRA_REF_Cube1m", q, td); o = bpy.data.objects.new(me.name, me); sc.collection.objects.link(o); export_fbx(f"{s.out}/meshes/ORRA_REF_Cube1m.fbx", [o]); bpy.data.objects.remove(o)
         for it, d in built:
             nm = it["name"]; aid, fam, var = catalog_ids(it["num"]); me = to_mesh(nm, d["buf"], td, d.get("clips", ()), d.get("sharp", 52.)); o = bpy.data.objects.new(nm, me); col_ = bpy.data.collections.new(nm); sc.collection.children.link(col_); col_.objects.link(o); hs = []
-            for k, pts in enumerate(d.get("hulls", ())): hm = hull_mesh(f"UCX_{nm}_{k:02d}", pts); h = bpy.data.objects.new(hm.name, hm); h.display_type = "WIRE"; h.hide_render = True; col_.objects.link(h); hs.append(h)
+            for k, pts in enumerate(d["hull_fn"](me) if "hull_fn" in d else d.get("hulls", ())): hm = hull_mesh(f"UCX_{nm}_{k:02d}", pts); h = bpy.data.objects.new(hm.name, hm); h.display_type = "WIRE"; h.hide_render = True; col_.objects.link(h); hs.append(h)
             v, t, gh = mesh_stats(me); lo, hi = v.min(0), v.max(0)
             if not s.a.no_fbx: export_fbx(f"{s.out}/meshes/{nm}.fbx", [o] + hs)
             cx += 0 if not entries else .8; dx = cx - float(lo[0])

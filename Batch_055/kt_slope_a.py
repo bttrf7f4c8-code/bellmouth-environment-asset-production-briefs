@@ -1,5 +1,6 @@
 """ORRA-1721 to 1730: kit pieces for raised floors and sloping ground, part A (floor, plinth, ramp, walls, gable, corner)."""
 from kt_base import *
+from orra_vault import arch_block, lining
 
 # ---------------------------------------------------------------- 1721 floor on one pole
 def pole_floor(seed):
@@ -39,7 +40,7 @@ def vault_plinth(seed):
         x = e
         for i, l_ in enumerate(split_len(L - KW - e, .66, 1.02, r)): bx(b, f, x + .003, x + l_ - .003, -.147, -.0008 - r.uniform(0, .0015), -KW, .022, LIME, s("k", k, i), hewn=True, r=.020, amp=.004, chips=.014, moss=.10, grime=.45); x += l_
     f = fc[0]; arch_cut(b, f, cx, zc, Ro, e, L - e, zs[6:], -.264, -e, s("ac"))
-    for i in range(3): voussoirs(b, f, cx, zc, Ri, Ro, 0, math.pi, 12 if i == 0 else 9 + i, (-.292, -1.19, -2.12)[i], (.012, -.294, -1.192)[i], s("vs", i))      # ring and barrel, three rows deep
+    [arch_block(b, cx, zc, Ri, Ro, math.pi * (i + .5) / 12, math.pi / 12, -.012, .292, s("vs", i), moss=.08, grime=.45) for i in range(12)]; lining(b, cx, zc, Ri, 0, math.pi, .294, 2.12, s("vl"), 11, moss=.08, grime=.45)      # ring and barrel
     zj = zs[2:7]; fl, fr_ = (np.array([cx - Ri, 0, 0.]), np.stack([(0, 1., 0), (0, 0, 1.), (1., 0, 0)], 1)), (np.array([cx + Ri, 0, 0.]), np.stack([(0, -1., 0), (0, 0, 1.), (-1., 0, 0)], 1))
     for j, (z0, z1) in enumerate(zip(zj[:-1], zj[1:])):
         rough_course(b, fl, .268, D, z0, z1, -.20, -.001, s("jl", j), .34, .62, .006, .15, .2); rough_course(b, fr_, -D, -.268, z0, z1, -.20, -.001, s("jr", j), .34, .62, .006, .15, .2); rough_course(b, yf(D), cx - Ri, cx + Ri, z0, z1, -.20, -.001, s("jb", j), .30, .55, .006, .15, .25)

@@ -40,3 +40,10 @@ player can reach, at most 0.005 % of the rays meet the back of a surface.
 The pieces named here were built again; import them again if you already have them.
 
 * `0005_CurvedCorner`: the open edge between the wall skin and the end jambs is closed, and faces that lay in one plane there are gone. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0012_CouncilHall`: in the open arches of the ground floor a strip of stone lay in the same plane as the paving and showed through it. The strip is gone. Origin, size, connection points, collision and material names are unchanged.
+* `0009_MerchantHouse`, `0012_CouncilHall` (both on the roof lantern) and `0019_StairTower`: the spike on the top of the roof now stands on a small metal boot that covers the ends of the four hip rolls; before, there were black gaps around its foot. Origin, size, connection points, collision and material names are unchanged.

@@ -20,3 +20,11 @@
 
 A new check (`tools/orient_check.py`) found surfaces that were turned inside out. Blender shows both sides, Unreal does not, so previews never revealed it:
 `ORRA-0111_DrainGrate` (all bars), `ORRA-0114_TerracedWall` (three drain pipes) and `ORRA-0153_SpringSurround` (the earth bank). All three are rebuilt; please import them again.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0116_StoneFootbridge_Light`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. Origin, size, connection points, collision and material names are unchanged.
+* `0116_StoneFootbridge_Light`: the mortar behind the stones of both parapets now reaches the end of the piece; before, it stopped 3 to 5 cm short and one could see through the joint between two pieces. Origin, size, connection points, collision and material names are unchanged.
+* `0118_CoveredBridgePortal_Light`: ridge boards, cut roof ends, rafters and gable boards no longer share a plane (1 to 3 mm apart), so nothing flickers there. The outer size changes by 4 mm. Origin, connection points, collision and material names are unchanged.

@@ -36,3 +36,13 @@ Wall ends meet their neighbours; where rubble or repaired stones end a wall, sin
 The pieces named here were built again; import them again if you already have them.
 
 * `2016_ApartmentsHill` (Lower, Middle, Upper), `2019`, `2503` and `2519_StairTowerRepaired`: open wall and roof ends closed, the head of the slates is bedded, doubled faces removed. `2505_CurvedCornerRepaired`: open edge at the end jambs closed. `1505` and `2005` were built again with the same parts so that source and mesh agree (nothing visible changes). Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1509_MerchantHouseQuay`, `1512_CouncilHallQuay`, `1519_StairTowerQuay`, `2011_ChapelHill`, `2012_CouncilHallHill`, `2511_ChapelRepaired` and `2512_CouncilHallRepaired`: the spikes on the tops of hip roofs and roof lanterns now stand on a small metal boot that covers the ends of the four hip rolls; before, there were black gaps around the foot. In `2012` the corner stones that were only 6 to 7 cm high, at the level of the upper ground, are left out. Origin, size, connection points, collision and material names are unchanged.
+* `1503_TimberFrameQuay` and `2003_TimberFrameHill`: the lining of doors and windows now lies 2 mm in front of the posts, and posts that overlap lie 1.5 mm apart; before, they shared a plane and could flicker. Origin, size, connection points, collision and material names are unchanged.
+* `2512_CouncilHallRepaired`: in the open arches of the ground floor a strip of stone lay in the same plane as the paving and showed through it. The strip is gone. Origin, size, connection points, collision and material names are unchanged.
+* `2515_PierDwellingRepaired`: the patch of boards on the back wall was there twice; now it is there once. Origin, size, connection points, collision and material names are unchanged.
+* `2517_ArcadeBayRepaired`, `2518_ArchwayRepaired` and `2520_MarketHallRepaired`: the mortar and the plaster behind the brick now end 3 to 12 mm before the edges, so they no longer share a plane with the linings, the coping and the brick corners. Origin, size, connection points, collision and material names are unchanged.

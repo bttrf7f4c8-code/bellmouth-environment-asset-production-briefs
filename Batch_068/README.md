@@ -80,11 +80,11 @@ The percentages are a starting point, not a measurement.
 | ORRA-2426_Butterfly_DrinkingAtMud | primary | 0.18 x 0.14 x 0.09 | one-off | 24,248 | 1 | middle of the mud patch at ground level, looking along +X |
 | ORRA-2426_Butterfly_Drinking_NoMud | companion | 0.07 x 0.06 x 0.07 | one-off | 11,976 | 1 | under the feet, looking along +X |
 | ORRA-2926_Butterfly_WornOnSeedHead | primary | 0.11 x 0.13 x 0.35 | one-off | 37,212 | 1 | top of the seed head under the feet; the stalk reaches 25 cm below it |
-| ORRA-1927_Dragonfly_UnderABentLeaf | primary | 0.34 x 0.06 x 0.45 | one-off | 10,804 | 1 | in the thorax, 1.5 cm below the bend of the leaf; the back faces -Y (Unreal: +Y), head up |
-| ORRA-1927_Dragonfly_Hanging_NoLeaf | companion | 0.1 x 0.02 x 0.08 | one-off | 10,096 | 1 | in the thorax; the feet hold on 1.5 cm above and 5 mm behind it |
-| ORRA-2427_DarkWinged_AtTheStream | primary | 0.15 x 0.12 x 0.36 | one-off | 11,190 | 1 | in the thorax, looking along +X |
-| ORRA-2927_Dragonfly_TailRaised_OnStone | primary | 0.17 x 0.13 x 0.07 | one-off | 17,046 | 1 | under the middle of the stone at ground level, looking along +X |
-| ORRA-2927_Dragonfly_TailRaised_NoStone | companion | 0.08 x 0.09 x 0.03 | one-off | 10,932 | 1 | under the feet, looking along +X |
+| ORRA-1927_Dragonfly_UnderABentLeaf | primary | 0.34 x 0.06 x 0.45 | one-off | 10,972 | 1 | in the thorax, 1.5 cm below the bend of the leaf; the back faces -Y (Unreal: +Y), head up |
+| ORRA-1927_Dragonfly_Hanging_NoLeaf | companion | 0.1 x 0.02 x 0.08 | one-off | 10,264 | 1 | in the thorax; the feet hold on 1.5 cm above and 5 mm behind it |
+| ORRA-2427_DarkWinged_AtTheStream | primary | 0.15 x 0.12 x 0.36 | one-off | 11,358 | 1 | in the thorax, looking along +X |
+| ORRA-2927_Dragonfly_TailRaised_OnStone | primary | 0.17 x 0.13 x 0.07 | one-off | 17,214 | 1 | under the middle of the stone at ground level, looking along +X |
+| ORRA-2927_Dragonfly_TailRaised_NoStone | companion | 0.08 x 0.09 x 0.03 | one-off | 11,100 | 1 | under the feet, looking along +X |
 | ORRA-1939_DomedNest_UnderALedge | primary | 0.5 x 0.38 x 0.44 | one-off | 56,496 | 5 | under the middle of the stone at ground level; the open side faces -Y (Unreal: +Y) |
 | ORRA-1939_DomedNest_Hatchlings_Alone | companion | 0.18 x 0.17 x 0.16 | one-off | 73,784 | 1 | under the middle of the nest; the entrance faces -Y (Unreal: +Y) |
 | ORRA-2439_FloatingNest_InTheReed | primary | 0.94 x 1.06 x 1.54 | one-off | 40,431 | 1 | middle of the raft at the water line; the stems reach 0.42 m below it |
@@ -107,10 +107,10 @@ The percentages are a starting point, not a measurement.
 | ORRA-1936_PackAnimal_TailToTheWind | primary | 1.95 x 0.72 x 1.35 | one-off | 116,098 | 4 | between the feet at ground level, looking along +X |
 | ORRA-2436_PackAnimal_WadingToDrink | primary | 2.01 x 0.66 x 1.36 | one-off | 109,426 | 4 | under the body at the WATER LINE; the feet stand 0.30 m deeper |
 | ORRA-2936_PackAnimal_AsleepHeadBack | primary | 2.11 x 1.13 x 0.89 | one-off | 103,990 | 3 | under the middle of the body at ground level, looking along +X |
-| ORRA-1928_Crab_UnderALedge | primary | 0.54 x 0.47 x 0.17 | one-off | 39,472 | 3 | under the crab on the sand, looking along +X |
-| ORRA-1928_Crab_Buried_Alone | companion | 0.21 x 0.17 x 0.05 | one-off | 23,332 | 1 | under the crab on the sand, looking along +X; the shell reaches below z = 0 |
-| ORRA-2428_Crab_Swimming | primary | 0.34 x 0.29 x 0.09 | one-off | 33,404 | 1 | between the feet at ground level, looking along +X |
-| ORRA-2928_Crab_ClawGrowingBack | primary | 0.32 x 0.3 x 0.1 | one-off | 28,980 | 1 | between the feet at ground level, looking along +X |
+| ORRA-1928_Crab_UnderALedge | primary | 0.54 x 0.47 x 0.17 | one-off | 39,824 | 3 | under the crab on the sand, looking along +X |
+| ORRA-1928_Crab_Buried_Alone | companion | 0.21 x 0.17 x 0.05 | one-off | 23,684 | 1 | under the crab on the sand, looking along +X; the shell reaches below z = 0 |
+| ORRA-2428_Crab_Swimming | primary | 0.34 x 0.29 x 0.09 | one-off | 33,756 | 1 | between the feet at ground level, looking along +X |
+| ORRA-2928_Crab_ClawGrowingBack | primary | 0.32 x 0.3 x 0.1 | one-off | 29,332 | 1 | between the feet at ground level, looking along +X |
 | ORRA-1929_Fish_RestingOnTheBottom | primary | 0.35 x 0.2 x 0.1 | one-off | 18,444 | 1 | on the river bed under the body, looking along +X |
 | ORRA-2429_Fish_SeaRunSilver | primary | 0.59 x 0.12 x 0.18 | one-off | 15,108 | 1 | middle of the body |
 | ORRA-2929_Fish_ScarredRubbing | primary | 0.44 x 0.18 x 0.15 | one-off | 16,220 | 1 | on the river bed under the body, looking along +X |
@@ -287,7 +287,7 @@ Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
 
 ## What was checked
 
-Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 41 passed clean, 37 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
+Every FBX was re-imported into an empty Blender 5.2.6 LTS scene by Tool M: 42 passed clean, 36 passed with warnings, 0 failed, 0 not run. Details: `validation/validation_report.md`.
 
 Warnings:
 
@@ -307,9 +307,8 @@ Warnings:
 * ORRA-2426_Butterfly_DrinkingAtMud: texel_density: M_BM_Eyes: 2.97x the density its 0.02 m tile implies
 * ORRA-2426_Butterfly_Drinking_NoMud: texel_density: M_BM_Eyes: 2.97x the density its 0.02 m tile implies
 * ORRA-2926_Butterfly_WornOnSeedHead: texel_density: M_BM_Eyes: 2.07x the density its 0.02 m tile implies
-* ORRA-2427_DarkWinged_AtTheStream: texel_density: M_BM_Eyes: 2.15x the density its 0.02 m tile implies
-* ORRA-2927_Dragonfly_TailRaised_OnStone: degenerate_triangles: 2 of 17046 triangles have (near) zero area
-* ORRA-2927_Dragonfly_TailRaised_NoStone: degenerate_triangles: 2 of 10932 triangles have (near) zero area
+* ORRA-2927_Dragonfly_TailRaised_OnStone: degenerate_triangles: 2 of 17214 triangles have (near) zero area
+* ORRA-2927_Dragonfly_TailRaised_NoStone: degenerate_triangles: 2 of 11100 triangles have (near) zero area
 * ORRA-2439_FloatingNest_InTheReed: texel_density: M_BM_EggShell: 0.363x the density its 0.03 m tile implies
 * ORRA-1933_Hare_InItsForm: texel_density: M_BM_SkinHareForm: 0.291x the density its 0.7886 m tile implies; M_BM_Eyes: 0.474x the density its 0.02 m tile implies
 * ORRA-1933_Hare_InItsForm_Alone: texel_density: M_BM_SkinHareForm: 0.291x the density its 0.7886 m tile implies; M_BM_Eyes: 0.474x the density its 0.02 m tile implies
@@ -337,7 +336,7 @@ Warnings:
 
 ## Materials to set up by hand
 * **Dragonfly wings** (`M_BM_DragonflyWing`) of `1927` and `2927` are partly transparent: Masked with dithering or Translucent, two-sided. Nanite does not take translucent slots. The dark wings of `2427` are opaque and need nothing special.
-* **Leaves, grass and reed** are masked cards, two-sided foliage, the same atlas as in the flora batches.
+* **Leaves, grass and reed** are two-sided foliage without an opacity mask (real shapes, the atlas has no alpha channel), the same atlas as in the flora batches.
 * **Fur and feather spikes** use the skin material of the animal itself: opaque, one-sided, no masked cards.
 * **Water is not part of any piece.** Place your own surface at the height that the table names. Wet fur, mud and stone are in the vertex colour (R).
 
@@ -376,3 +375,9 @@ Warnings:
 * **The heaviest pieces:** `1936_PackAnimal_TailToTheWind` 116,098, `2435_Goat_ForefeetOnLedge` 109,560, `2436_PackAnimal_WadingToDrink` 109,426, `2936_PackAnimal_AsleepHeadBack` 103,990, `1925_Moth_InACrackOfBark` 102,968, `2430_SilverRibbon_AlongTheShore` 102,960, `2435_Goat_ForefeetUp_Alone` 101,598, `2935_Goat_GrazingOnKnees` 100,158. They are meant for Nanite; without it they need LODs first.
 * **Collision is simple:** boxes for the animals, a few hulls for stones and banks. Insects, shells and fish do not need any; switch it off for them. Nobody can crawl into a hole.
 * **Fins, wings, leaves and hair are stiff.**
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1928`, `2428` and `2928` (crabs): the eyes now stand on stalks that grow out of the shell and sit in a cup. `1927`, `2427` and `2927` (dragonflies): the eyes are closed at the back and sit on the head; before, they were open half shells that stood off it. Origin, size, connection points, collision and material names are unchanged.

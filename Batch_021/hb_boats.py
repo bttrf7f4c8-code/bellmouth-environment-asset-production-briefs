@@ -147,7 +147,7 @@ def capstan(seed):
     m = 28; a = np.arange(m * 2) * math.pi / m; P = np.stack([np.cos(a), np.sin(a)], 1) * np.where(np.arange(m * 2) % 2 == 0, .385, .345)[:, None]; bracket(b, (V(0, 0, .245), I3), P, .038, 5, IRON)
     logwood(b, [(0, .25), (.30, .25), (.31, .28), (.275, .34), (.225, .56), (.225, .70), (.26, .86), (.27, .90), (0, .90)], key_seed(seed, "dr"), n=36, checks=4, O=(0, 0, 0), axis=(0, 0, 1))
     for k in range(8):                                                    # whelps
-        a = 2 * math.pi * k / 8; Rz = rot("z", a); pr = [(.265, .30), (.335, .30), (.318, .38), (.268, .58), (.268, .70), (.305, .86), (.24, .86)]; bracket(b, (Rz @ V(0, -.030, 0), Rz @ np.stack([(1., 0, 0), (0, 0, 1.), (0, -1., 0)], 1)), pr, .060, key_seed(seed, "wh", k), TIMBER)
+        a = 2 * math.pi * k / 8; Rz = rot("z", a); pr = [(.265, .30), (.335, .30), (.318, .38), (.268, .58), (.268, .70), (.305, .86), (.24, .86)]; bracket(b, (Rz @ V(0, -.030, 0), Rz @ np.stack([(1., 0, 0), (0, 0, 1.), (0, -1., 0)], 1)), pr, .060, key_seed(seed, "wh", k), TIMBER, ang=math.pi / 2)
     for z, r in ((.875, .285), (1.115, .43)): band(b, r, z - .02, z + .02, .012, 6, n=44)
     logwood(b, [(0, .90), (.40, .90), (.43, .92), (.43, 1.13), (.40, 1.16), (.15, 1.19), (0, 1.19)], key_seed(seed, "hd"), n=40, checks=4, O=(0, 0, 0), axis=(0, 0, 1)); lathe(b, [(.13, 1.18), (.13, 1.20), (.10, 1.215), (0, 1.22)], n=20, mat=IRON, seed=7)
     for k in range(8):

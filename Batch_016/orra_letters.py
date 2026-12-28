@@ -22,16 +22,19 @@ FONT = {  # letter: (width, strokes); cap height 1, stroke centre lines
     "Q": (.88, [_a(.44, .5, .44, .5, 90, 450, 26), [(.50, .24), (.90, -.08)]]), "R": (.60, [_St(), [(0, 1), (.22, 1)] + _a(.26, .74, .27, .26, 90, -90) + [(0, .48)], [(.22, .48), (.62, 0)]]), "S": (.54, [_a(.28, .745, .24, .255, 42, 268) + _a(.26, .255, .28, .255, 86, -140)[1:]]), "T": (.70, [[(0, 1), (.70, 1)], _St(.35)]),
     "U": (.68, [[(0, 1), (0, .34)] + _a(.34, .33, .34, .33, 188, 352) + [(.68, .34), (.68, 1)]]), "V": (.74, [[(0, 1), (.37, 0)], [(.74, 1), (.37, 0)]]), "W": (1.08, [[(0, 1), (.26, 0)], [(.26, 0), (.54, .86)], [(.54, .86), (.82, 0)], [(1.08, 1), (.82, 0)]]), "X": (.68, [[(0, 0), (.66, 1)], [(.02, 1), (.68, 0)]]), "Y": (.70, [[(0, 1), (.35, .46)], [(.70, 1), (.35, .46)], [(.35, .46), (.35, 0)]]), "Z": (.62, [[(.02, 1), (.60, 1)], [(.60, 1), (0, 0)], [(0, 0), (.63, 0)]]),
     "0": (.60, [_a(.30, .5, .30, .5, 90, 450, 24)]), "1": (.26, [[(0, .80), (.25, 1)], [(.25, 1), (.25, 0)]]), "2": (.58, [_a(.28, .72, .27, .28, 165, -38) + [(0, 0)], [(0, 0), (.60, 0)]]), "3": (.55, [_a(.26, .755, .25, .245, 140, -90), _a(.26, .265, .29, .265, 90, -140)]), "4": (.62, [[(.46, 1), (0, .28)], [(0, .28), (.64, .28)], [(.46, 1), (.46, 0)]]),
-    "5": (.55, [[(.08, 1), (.50, 1)], [(.08, 1), (.05, .56)], _a(.24, .32, .31, .32, 126, -140)]), "6": (.58, [[(.46, 1)] + _a(.44, .34, .44, .50, 130, 176, 5) + _a(.29, .30, .29, .30, 180, 530)]), "7": (.56, [[(0, 1), (.57, 1)], [(.57, 1), (.18, 0)]]), "8": (.56, [_a(.28, .755, .235, .245, -90, 270, 20), _a(.28, .265, .28, .265, 90, 450, 22)]), "9": (.58, [[(.12, 0)] + _a(.14, .66, .44, .50, -50, -4, 5) + _a(.29, .70, .29, .30, 0, 350)]),
+    "5": (.55, [[(.08, 1), (.50, 1)], [(.08, 1), (.05, .56)], _a(.24, .32, .31, .32, 126, -140)]), "6": (.58, [_a(.29, .30, .29, .30, 90, 450, 24), [(.46, 1)] + _a(.44, .30, .44, .54, 130, 180, 6) + _a(.29, .30, .29, .30, 196, 228, 3)]), "7": (.56, [[(0, 1), (.57, 1)], [(.57, 1), (.18, 0)]]), "8": (.56, [_a(.28, .755, .235, .245, -90, 270, 20), _a(.28, .265, .28, .265, 90, 450, 22)]), "9": (.58, [_a(.29, .70, .29, .30, 90, 450, 24), [(.15, 0)] + _a(.12, .70, .46, .56, -48, 0, 7) + _a(.29, .70, .29, .30, 16, 48, 3)]),
     "-": (.30, [[(0, .44), (.30, .44)]]), ".": (.0, [[(0, .0), (0, .05)]]), " ": (.30, [])}
 KERN = {"AT": -.16, "TA": -.16, "LT": -.16, "AV": -.16, "VA": -.16, "LY": -.18, "AY": -.16, "YA": -.16, "TO": -.06, "OT": -.05, "RY": -.08, "RA": .02, "PA": -.12, "FA": -.12, "LO": -.05, "AC": -.05, "AO": -.05, "RT": -.05, "KE": -.02, "CL": .02, "WA": -.12, "AW": -.12, "XI": 0.}
 W_, TRACK = .135, .205
 
-def raised(b, M, pts, w, t, seed, mat, flare=0., k=8, lift=0.):
+def raised(b, M, pts, w, t, seed, mat, flare=0., k=8, lift=0., tail=False):
     """One stroke on a plane. M: function (n x 2) -> n x 3 and the outward normal. Width w, height t, ends flared by `flare`."""
     P, n = M; p = A(pts, float); d = np.linalg.norm(np.diff(p, axis=0), axis=1); s = np.r_[0, np.cumsum(d)]
     if len(p) == 2: q = np.array([0, .10, .28, .72, .90, 1.]) if flare else np.array([0, 1.]); p = p[0] + (p[1] - p[0]) * q[:, None]; s = q * s[-1]
-    L = s[-1]; ww = w * (1 + flare * (np.exp(-(s / (w * 1.1)) ** 2) + np.exp(-((L - s) / (w * 1.1)) ** 2))); q3 = P(p) + n * lift; T = np.gradient(q3, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; return sweep(b, q3, np.cross(n, T), np.repeat(n[None], len(p), 0), ww, t, mat, seed, k, 5., .22)
+    L = s[-1]; ww = w * (1 + flare * (np.exp(-(s / (w * 1.1)) ** 2) + np.exp(-((L - s) / (w * 1.1)) ** 2))); q3 = P(p) + n * lift; T = np.gradient(q3, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]
+    if tail: ww = w * (1 + flare * np.exp(-(s / (w * 1.1)) ** 2)) * (1 - .4 * np.clip((s - L + 1.7 * w) / (1.7 * w), 0, 1))          # the tail of 6 and 9 runs out inside the ring
+    if len(p) > 3 and np.linalg.norm(p[0] - p[-1]) < 1e-6 and T[0] @ T[-1] > .8: T[0] = T[-1] = unit(T[0] + T[-1]); ww = ww * 0 + w          # closed round letter: both ends meet without a notch
+    return sweep(b, q3, np.cross(n, T), np.repeat(n[None], len(p), 0), ww, t, mat, seed, k, 5., .22)
 def plane(c, n=(0, -1, 0), s=1., tilt=0.):
     """Drawing plane at c: x to the reader's right, y up, scaled by s."""
     n = unit(n); u = Z if abs(n[2]) < .9 else Y; e = unit(np.cross(u, n)); u = np.cross(n, e); e, u = e * math.cos(tilt) + u * math.sin(tilt), u * math.cos(tilt) - e * math.sin(tilt); c = A(c, float); return (lambda p: c + (A(p, float) * s) @ np.stack([e, u])), n
@@ -46,7 +49,7 @@ def word(b, text, c, h, seed, mat=BRASS, n=(0, -1, 0), t=None, w=W_, track=TRACK
     if fit and (W + w) * h > fit: h = fit / (W + w)
     t = t or h * .075; M = plane(c, n, h, tilt); q = PBuf()
     for i, (ch, x) in enumerate(pl):
-        for j, st in enumerate(FONT[ch][1]): p = A(st, float) + [x - W / 2, -.5]; raised(q, M, p * [1, 1], w * h, t, key_seed(seed, i, j), mat, flare, k, .25 * t + .00025 * (j % 3))   # strokes that cross never share a face
+        for j, st in enumerate(FONT[ch][1]): p = A(st, float) + [x - W / 2, -.5]; raised(q, M, p * [1, 1], w * h, t, key_seed(seed, i, j), mat, flare, k, .25 * t + .00025 * (j % 3), ch in "69" and j == 1)   # strokes that cross never share a face
     b.merge(q); return h
 
 def pict(b, kind, c, s, seed, mat=BRASS, n=(0, -1, 0), w=.075, t=None, tilt=0.):

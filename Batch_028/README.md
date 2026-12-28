@@ -65,7 +65,7 @@ The fires (`M_BM_LampGlow`) are emissive. `fire` points in the manifest (`snap.c
 | ORRA-0782_OvenBulge_SlateCone | primary | 2.13 x 0.99 x 2.58 | one-off | 11,448 | 2 | on the outer wall face (y = 0) at ground level, middle of the bulge |
 | ORRA-0782_OvenBulge_MouthFront | companion | 1.24 x 0.34 x 0.85 | one-off | 5,320 | 2 | on the wall face (y = 0), room side to -Y (Unreal: +Y), floor level |
 | ORRA-0783_TiledArch_FireBasket | primary | 1.14 x 0.35 x 1.16 | one-off | 15,964 | 3 | on the wall face (y = 0), room side to -Y (Unreal: +Y), floor level, middle of the opening |
-| ORRA-0784_GreenCupboard_KneadingSlide | primary | 1.03 x 0.74 x 0.9 | one-off | 7,364 | 2 | centre at floor level; doors on -Y (Unreal: +Y), the back stands 0.25 m behind the pivot |
+| ORRA-0784_GreenCupboard_KneadingSlide | primary | 1.03 x 0.74 x 0.9 | one-off | 7,472 | 2 | centre at floor level; doors on -Y (Unreal: +Y), the back stands 0.25 m behind the pivot |
 | ORRA-0785_WallSlab_IronBrackets | primary | 1.1 x 0.5 x 0.94 | one-off | 10,268 | 4 | on the wall face (y = 0), room side to -Y (Unreal: +Y), floor level |
 | ORRA-0786_RoundBoard_RimAndScraper | primary | 0.46 x 0.58 x 0.08 | one-off | 1,636 | 1 | centre; it rests on the table on two battens, the rim is at the back (+Y) |
 | ORRA-0787_TaperedPin_LeatherLoop | primary | 0.52 x 0.06 x 0.04 | one-off | 3,600 | 1 | centre of the resting line; the pin lies along X |
@@ -98,7 +98,7 @@ The fires (`M_BM_LampGlow`) are emissive. `fire` points in the manifest (`snap.c
 | ORRA-1294_FishPlatter_OvalLugs | primary | 0.76 x 0.41 x 0.06 | one-off | 6,564 | 1 | centre of the base, resting on a table |
 | ORRA-1295_StirPaddle_BrassShoe | primary | 1.46 x 0.13 x 0.05 | one-off | 4,512 | 2 | middle of the paddle, lying on a surface |
 | ORRA-1296_BreadBoard_CrumbTrough | primary | 0.89 x 0.5 x 0.19 | one-off | 7,904 | 2 | centre of the base, resting on a table |
-| ORRA-1297_PantryWall_ThreeBays | primary | 2.77 x 0.55 x 2.34 | one-off | 106,730 | 2 | on the wall face (y = 0), room side to -Y (Unreal: +Y), floor level |
+| ORRA-1297_PantryWall_ThreeBays | primary | 2.77 x 0.55 x 2.34 | one-off | 106,910 | 2 | on the wall face (y = 0), room side to -Y (Unreal: +Y), floor level |
 | ORRA-1298_SpiceWall_DrawersAndJars | primary | 1.84 x 0.23 x 1.4 | one-off | 48,712 | 2 | on the wall face (y = 0), room side to -Y (Unreal: +Y), underside of the drawers; hang it about 0.80 m above the floor |
 | ORRA-1299_HallTable_EighteenSeats | primary | 4.8 x 0.96 x 0.76 | one-off | 6,204 | 5 | centre at floor level, long side along X |
 | ORRA-1300_WashTrough_CopperPipe | primary | 2.78 x 0.64 x 2.3 | one-off | 22,566 | 6 | on the wall face (y = 0), room side to -Y (Unreal: +Y), floor level |
@@ -149,53 +149,55 @@ The fires (`M_BM_LampGlow`) are emissive. `fire` points in the manifest (`snap.c
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BasaltSett | 1.0 | 1024 px |
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_BreadCrumb | 0.25 | 512 px |
-| M_BM_BreadCrust | 0.25 | 512 px |
-| M_BM_CandleWax | 0.25 | 256 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_CheeseAtlas | 1.0 | 1024 px |
-| M_BM_ClothStriped | 1.0 | 1024 px |
-| M_BM_FlourHeap | 0.4 | 512 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_FoodSkins | 1.0 | 1024 px |
-| M_BM_GlazedCeramic | 0.5 | 1024 px |
-| M_BM_GlazedCream | 0.5 | 1024 px |
-| M_BM_GrainHeap | 0.2 | 1024 px |
-| M_BM_HarborCopperPatina | 1.0 | 1024 px |
-| M_BM_IronPaintGreen | 1.0 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_KitchenCopper | 0.5 | 1024 px |
-| M_BM_KitchenTimber | 1.0 | 1024 px |
-| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LeatherTan | 0.5 | 1024 px |
-| M_BM_LimePlaster | 4.0 | 2048 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_LinenClay | 1.0 | 1024 px |
-| M_BM_Moss | 1.0 | 1024 px |
-| M_BM_NoticePaper | 0.6 | 1024 px |
-| M_BM_OvenBrick | 0.5 | 1024 px |
-| M_BM_PaintBoneWhite | 1.0 | 1024 px |
-| M_BM_PaintOchre | 1.0 | 1024 px |
-| M_BM_PaintRedClay | 1.0 | 1024 px |
-| M_BM_PaintSageGreen | 1.0 | 1024 px |
-| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_PineRaw | 1.0 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_SackJute | 0.4 | 1024 px |
-| M_BM_SoilTilled | 1.0 | 1024 px |
-| M_BM_SteelWorn | 0.25 | 512 px |
-| M_BM_StovePolish | 1.0 | 1024 px |
-| M_BM_StrawPacked | 0.5 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_WillowRod | 0.25 | 512 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BasaltSett | 1.0 | 1024 px |  |
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_BreadCrumb | 0.25 | 512 px |  |
+| M_BM_BreadCrust | 0.25 | 512 px |  |
+| M_BM_CandleWax | 0.25 | 256 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_CheeseAtlas | 1.0 | 1024 px |  |
+| M_BM_ClothStriped | 1.0 | 1024 px |  |
+| M_BM_FlourHeap | 0.4 | 512 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_FoodSkins | 1.0 | 1024 px |  |
+| M_BM_GlazedCeramic | 0.5 | 1024 px |  |
+| M_BM_GlazedCream | 0.5 | 1024 px |  |
+| M_BM_GrainHeap | 0.2 | 1024 px |  |
+| M_BM_HarborCopperPatina | 1.0 | 1024 px |  |
+| M_BM_IronPaintGreen | 1.0 | 1024 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_KitchenCopper | 0.5 | 1024 px |  |
+| M_BM_KitchenTimber | 1.0 | 1024 px |  |
+| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LeatherTan | 0.5 | 1024 px |  |
+| M_BM_LimePlaster | 4.0 | 2048 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_LinenClay | 1.0 | 1024 px |  |
+| M_BM_Moss | 1.0 | 1024 px |  |
+| M_BM_NoticePaper | 0.6 | 1024 px |  |
+| M_BM_OvenBrick | 0.5 | 1024 px |  |
+| M_BM_PaintBoneWhite | 1.0 | 1024 px |  |
+| M_BM_PaintOchre | 1.0 | 1024 px |  |
+| M_BM_PaintRedClay | 1.0 | 1024 px |  |
+| M_BM_PaintSageGreen | 1.0 | 1024 px |  |
+| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_PineRaw | 1.0 | 1024 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_SackJute | 0.4 | 1024 px |  |
+| M_BM_SoilTilled | 1.0 | 1024 px |  |
+| M_BM_SteelWorn | 0.25 | 512 px |  |
+| M_BM_StovePolish | 1.0 | 1024 px |  |
+| M_BM_StrawPacked | 0.5 | 1024 px |  |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_WillowRod | 0.25 | 512 px |  |
 
 ## What was checked
 
@@ -226,7 +228,7 @@ Warnings:
 * **Glass** slots (`M_BM_LampGlass`, `M_BM_PaneGlass`, stove door, jars, pantry doors) have no texture and need a translucent material. Nanite does not render translucent sections: switch it off for these
   meshes or split the glass off.
 * **Water** (`0800`, `1300`) is its own slot without texture. Use the water material of the project.
-* **Plants** (`0796`, `0798`) use the shared leaf atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage. The vertex colours carry the wind data; indoors set the wind strength to zero.
+* **Plants** (`0796`, `0798`) use the shared leaf atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed). The vertex colours carry the wind data; indoors set the wind strength to zero.
 * **Bread crumb** (`M_BM_BreadCrumb`) is new in this batch. A little subsurface scattering helps.
 
 ## Pictures
@@ -252,3 +254,10 @@ walls, floors and ceilings are stand-ins and not part of the delivery.
 * **Hall table:** seven people on each long side is close; six sit comfortably.
 * **Oven mouths:** the open mouth of `1282` is 0.9 m deep and closed behind; the dome inside is not modelled.
 * **The pantry wall has about 107,000 triangles**, most of them in fruit, loaves and jars. Use Nanite for the opaque part, or a reduced LOD.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0783_TiledArch_FireBasket` and `1282_TownOven_TwoMouths`: the sawn ends of the logs show end grain and rings; before, they carried the bark texture. In `1282` the mortar of the four chimney walls no longer shares a plane at the corners. Origin, size, connection points, collision and material names are unchanged.
+* `0784_GreenCupboard_KneadingSlide` and `1297_PantryWall_ThreeBays`: a thin loose tongue inside the boards closes the open joints of 4 mm, so no light comes through. Origin, collision and material names are unchanged.

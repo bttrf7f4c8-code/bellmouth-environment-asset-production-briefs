@@ -4,15 +4,9 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
-| ORRA-0801_CaptainBed_ThreeDrawers | PASS | 16162 | 4 | 2.00 x 1.04 x 1.03 |  |
+| ORRA-0801_CaptainBed_ThreeDrawers | PASS | 16098 | 4 | 2.00 x 1.04 x 1.03 |  |
 | ORRA-0801_CaptainBed_Bedding | WARN | 14848 | 1 | 1.84 x 0.85 x 0.27 | WARN `uv_area`: 288 of 14848 triangles (1.94%) have no UV area |
 | ORRA-0802_LoftBed_Ladder | PASS | 14948 | 10 | 2.13 x 2.06 x 2.49 |  |
 | ORRA-0802_LoftBed_Bedding | WARN | 22476 | 1 | 1.94 x 1.39 x 0.30 | WARN `uv_area`: 352 of 22476 triangles (1.57%) have no UV area |
@@ -20,7 +14,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0804_BlanketLadder_TwoThrows | WARN | 7468 | 1 | 0.49 x 0.39 x 1.54 | WARN `pivot`: origin is 0.014 m outside the bounds |
 | ORRA-0805_NeckRoll_TiedEnds | PASS | 8524 | 1 | 0.62 x 0.18 x 0.17 |  |
 | ORRA-0806_CornerWardrobe_LouvredDoor | PASS | 6960 | 1 | 0.86 x 0.86 x 1.96 |  |
-| ORRA-0807_TallChest_SixDrawers | PASS | 13016 | 1 | 0.52 x 0.54 x 1.35 |  |
+| ORRA-0807_TallChest_SixDrawers | PASS | 12944 | 1 | 0.52 x 0.54 x 1.35 |  |
 | ORRA-0808_WallTable_FoldingLeaf | WARN | 2652 | 2 | 0.80 x 0.41 x 0.50 | WARN `pivot`: origin is 0.244 m outside the bounds |
 | ORRA-0809_FoldingStool_LeatherStraps | PASS | 7428 | 1 | 0.40 x 0.37 x 0.44 |  |
 | ORRA-0810_SpindleChair_ThreeLegs | PASS | 2912 | 2 | 0.44 x 0.53 x 0.89 |  |
@@ -41,10 +35,10 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-1303_MatRack_FiveRolls | PASS | 32484 | 2 | 1.00 x 0.45 x 1.48 |  |
 | ORRA-1304_BlanketCrate_TwoStacks | WARN | 28324 | 1 | 1.07 x 0.58 x 0.49 | WARN `texel_density`: M_BM_RopeFibre: 2.6x the density its 0.125 m tile implies |
 | ORRA-1305_FloorCushions_PileOfThree | PASS | 16464 | 1 | 0.87 x 0.84 x 0.46 |  |
-| ORRA-1306_FamilyWardrobe_ThreeBays | PASS | 76756 | 6 | 2.16 x 0.78 x 2.22 |  |
+| ORRA-1306_FamilyWardrobe_ThreeBays | PASS | 76688 | 6 | 2.16 x 0.78 x 2.22 |  |
 | ORRA-1306_FamilyWardrobe_Door | WARN | 2318 | 1 | 0.65 x 0.10 x 1.83 | WARN `texel_density`: M_BM_RopeFibre: 4.71x the density its 0.125 m tile implies |
-| ORRA-1307_LowChest_NineDrawers | PASS | 22384 | 1 | 1.57 x 0.64 x 0.82 |  |
-| ORRA-1308_LongSideTable_LowerShelf | PASS | 58696 | 2 | 1.72 x 0.47 x 0.80 |  |
+| ORRA-1307_LowChest_NineDrawers | PASS | 22268 | 1 | 1.57 x 0.64 x 0.82 |  |
+| ORRA-1308_LongSideTable_LowerShelf | PASS | 58624 | 2 | 1.72 x 0.47 x 0.80 |  |
 | ORRA-1309_RushBench_TwoSeats | PASS | 28552 | 1 | 1.01 x 0.41 x 0.46 |  |
 | ORRA-1310_RockingChair_LadderBack | PASS | 26920 | 3 | 0.64 x 0.97 x 1.17 |  |
 | ORRA-1311_SettleCushions_SeatAndBack | PASS | 22716 | 2 | 1.52 x 0.53 x 0.63 |  |

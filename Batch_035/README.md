@@ -65,7 +65,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 
 | Name | Role | Size x/y/z (m) | Snap module (m) | Triangles | Hulls | Pivot |
 |---|---|---|---|---|---|---|
-| ORRA-0801_CaptainBed_ThreeDrawers | primary | 2 x 1.04 x 1.03 | one-off | 16,162 | 4 | centre at floor level; the head end is on -X, the wall side on +Y (Unreal: -Y) |
+| ORRA-0801_CaptainBed_ThreeDrawers | primary | 2 x 1.04 x 1.03 | one-off | 16,098 | 4 | centre at floor level; the head end is on -X, the wall side on +Y (Unreal: -Y) |
 | ORRA-0801_CaptainBed_Bedding | companion | 1.84 x 0.85 x 0.27 | one-off | 14,848 | 1 | centre of the underside; the pillow is on -X |
 | ORRA-0802_LoftBed_Ladder | primary | 2.13 x 2.06 x 2.49 | one-off | 14,948 | 10 | centre at floor level; the ladder is on -Y (Unreal: +Y), the wall side on +Y |
 | ORRA-0802_LoftBed_Bedding | companion | 1.94 x 1.39 x 0.3 | one-off | 22,476 | 1 | centre of the underside; the pillows are on -X |
@@ -73,7 +73,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-0804_BlanketLadder_TwoThrows | primary | 0.49 x 0.39 x 1.54 | one-off | 7,468 | 1 | wall plane at floor level, middle of the ladder; it leans against the wall |
 | ORRA-0805_NeckRoll_TiedEnds | primary | 0.62 x 0.18 x 0.17 | one-off | 8,524 | 1 | centre of the resting line; the roll lies along X |
 | ORRA-0806_CornerWardrobe_LouvredDoor | primary | 0.86 x 0.86 x 1.96 | one-off | 6,960 | 1 | in the corner of the room at floor level: one wall along +X, the other along -Y (Unreal: +Y) |
-| ORRA-0807_TallChest_SixDrawers | primary | 0.52 x 0.54 x 1.35 | one-off | 13,016 | 1 | centre at floor level; it opens to -Y (Unreal: +Y) |
+| ORRA-0807_TallChest_SixDrawers | primary | 0.52 x 0.54 x 1.35 | one-off | 12,944 | 1 | centre at floor level; it opens to -Y (Unreal: +Y) |
 | ORRA-0808_WallTable_FoldingLeaf | primary | 0.8 x 0.41 x 0.5 | one-off | 2,652 | 2 | wall plane at floor level, middle of the table |
 | ORRA-0809_FoldingStool_LeatherStraps | primary | 0.4 x 0.37 x 0.44 | one-off | 7,428 | 1 | centre between the feet at floor level |
 | ORRA-0810_SpindleChair_ThreeLegs | primary | 0.44 x 0.53 x 0.89 | one-off | 2,912 | 2 | centre of the seat at floor level; it faces -Y (Unreal: +Y) |
@@ -94,10 +94,10 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1303_MatRack_FiveRolls | primary | 1 x 0.45 x 1.48 | one-off | 32,484 | 2 | centre at floor level; the rolls lie on both sides |
 | ORRA-1304_BlanketCrate_TwoStacks | primary | 1.07 x 0.58 x 0.49 | one-off | 28,324 | 1 | centre of the crate at floor level |
 | ORRA-1305_FloorCushions_PileOfThree | primary | 0.87 x 0.84 x 0.46 | one-off | 16,464 | 1 | centre of the pile at floor level |
-| ORRA-1306_FamilyWardrobe_ThreeBays | primary | 2.16 x 0.78 x 2.22 | one-off | 76,756 | 6 | centre at floor level; it opens to -Y (Unreal: +Y) |
+| ORRA-1306_FamilyWardrobe_ThreeBays | primary | 2.16 x 0.78 x 2.22 | one-off | 76,688 | 6 | centre at floor level; it opens to -Y (Unreal: +Y) |
 | ORRA-1306_FamilyWardrobe_Door | companion | 0.65 x 0.1 x 1.83 | one-off | 2,318 | 1 | hinge line at the lower edge; the leaf runs to -X and opens towards -Y (Unreal: turn yaw 0 to -110) |
-| ORRA-1307_LowChest_NineDrawers | primary | 1.57 x 0.64 x 0.82 | one-off | 22,384 | 1 | centre at floor level; it opens to -Y (Unreal: +Y) |
-| ORRA-1308_LongSideTable_LowerShelf | primary | 1.72 x 0.47 x 0.8 | one-off | 58,696 | 2 | centre at floor level; it opens to -Y (Unreal: +Y) |
+| ORRA-1307_LowChest_NineDrawers | primary | 1.57 x 0.64 x 0.82 | one-off | 22,268 | 1 | centre at floor level; it opens to -Y (Unreal: +Y) |
+| ORRA-1308_LongSideTable_LowerShelf | primary | 1.72 x 0.47 x 0.8 | one-off | 58,624 | 2 | centre at floor level; it opens to -Y (Unreal: +Y) |
 | ORRA-1309_RushBench_TwoSeats | primary | 1.01 x 0.41 x 0.46 | one-off | 28,552 | 1 | centre between the feet at floor level |
 | ORRA-1310_RockingChair_LadderBack | primary | 0.64 x 0.97 x 1.17 | one-off | 26,920 | 3 | floor contact line of the rockers, in the middle; it faces -Y (Unreal: +Y). For rocking, roll the chair about this line by 8 degrees each way |
 | ORRA-1311_SettleCushions_SeatAndBack | primary | 1.52 x 0.53 x 0.63 | one-off | 22,716 | 2 | on the seat of the bench, in the middle of the back edge; the back cushion leans on the backrest |
@@ -240,7 +240,7 @@ Warnings:
 ## Materials to set up by hand
 * **Cloth:** `M_BM_LinenOat`, `_Sage`, `_Slate` and `_Ochre` are one set of maps with a tint each; the tint is already in the exported textures, so four plain instances work. A cloth shading model is
   optional; the maps are made for the default one.
-* **Leaves** (`1317`) use the shared leaf atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage. Set the wind strength to zero indoors.
+* **Leaves** (`1317`) use the shared leaf atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed). Set the wind strength to zero indoors.
 * **Reed screen `0813`:** the gaps between the reeds are real gaps, not a mask.
 
 ## Pictures
@@ -266,3 +266,9 @@ finished meshes; walls, floors, the window and the plain bench under the settle 
 * **Contents are part of the mesh:** books, folded linen, boots, cloaks and hats cannot be taken away one by one.
 * **Curtains, strips, rugs and small wall pieces have no collision** on purpose.
 * **Heavy pieces:** the bead strips `0815`, the wardrobe `1306`, the library `1312` and the rush seats have many small parts (see the asset table). Use Nanite, or a reduced LOD for distance.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0801_CaptainBed_ThreeDrawers`, `0807_TallChest_SixDrawers`, `1306_FamilyWardrobe_ThreeBays`, `1307_LowChest_NineDrawers` and `1308_LongSideTable_LowerShelf`: on the drawer bottoms, the grain of the wood now runs along the board, before it ran across it. In `1308` the folded cloths are smaller and no longer stick out through the side of the basket. Origin, size, connection points, collision and material names are unchanged.

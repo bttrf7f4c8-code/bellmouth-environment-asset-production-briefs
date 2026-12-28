@@ -29,13 +29,13 @@ def tex_eyes(out, n=512):
 def tex_horn(out, n=512): L = fbm(n, 6, 40, 4, 911); g = fbm(n, 60, 6, 3, 912); y = np.mgrid[0:n, 0:n][0] / n; ring = .5 + .5 * np.sin(2 * np.pi * (y * 14 + .5 * L)); c = ramp(np.clip(.35 + .30 * ring + .35 * L + .2 * g, 0, 1), [(0, (.20, .165, .13)), (.5, (.40, .345, .28)), (1, (.62, .56, .46))]); finish(out, "Horn", .10, c, ring * .35 + g * .12, .52 + .12 * L)
 register_material(EYES, .02, tex_eyes); register_material(HORN, .10, tex_horn)
 
-def eye(b, c, r, n, kind="brown", seed=0, seg=20, bulge=.62):
-    """Front dome of an eyeball, r = radius, n = where it looks."""
+def eye(b, c, r, n, kind="brown", seed=0, seg=20, bulge=.62, back=0):
+    """Front dome of an eyeball, r = radius, n = where it looks. back = rings that close it behind, for eyes that stand off the head."""
     i = [k[0] for k in IRIS].index(kind); n = unit(A(n, float)); u = unit(np.cross((0, 0, 1), n)); v = np.cross(n, u); V, F, U = [A(c, float) + n * r * bulge], [], []; rows = 5; uv = [(.5, .5)]
-    for j in range(1, rows + 1):
-        a = j / rows * 1.45
-        for k in range(seg): t = 2 * math.pi * k / seg; V.append(A(c, float) + r * (math.sin(a) * (math.cos(t) * u + math.sin(t) * v) + math.cos(a) * bulge * n)); q = min(a / 1.45, 1) * .49; uv.append((.5 + q * math.cos(t), .5 + q * math.sin(t)))
-    f = [(0, 1 + k, 1 + (k + 1) % seg, -1) for k in range(seg)] + [(1 + (j - 1) * seg + k, 1 + j * seg + k, 1 + j * seg + (k + 1) % seg, 1 + (j - 1) * seg + (k + 1) % seg) for j in range(1, rows) for k in range(seg)]; f = A(f); uv = A(uv) * .5 + A([(i % 2) * .5, .5 - (i // 2) * .5]); uvf = uv[np.where(f < 0, 0, f)]; C = np.zeros((len(V), 4)); C[:, 3] = .5; return b.add(A(V), f, uvf, C, EYES)
+    for j in range(1, rows + back + 1):
+        a = j / rows * 1.45 if j <= rows else 1.45 + (j - rows) / back * 1.60
+        for k in range(seg): t = 2 * math.pi * k / seg; V.append(A(c, float) + r * (math.sin(a) * (math.cos(t) * u + math.sin(t) * v) + math.cos(a) * bulge * n)); q = a / 1.45 * .49 if j <= rows else .49 - (j - rows) / back * .20; uv.append((.5 + q * math.cos(t), .5 + q * math.sin(t)))
+    f = [(0, 1 + k, 1 + (k + 1) % seg, -1) for k in range(seg)] + [(1 + (j - 1) * seg + k, 1 + j * seg + k, 1 + j * seg + (k + 1) % seg, 1 + (j - 1) * seg + (k + 1) % seg) for j in range(1, rows + back) for k in range(seg)]; f = A(f); uv = A(uv) * .5 + A([(i % 2) * .5, .5 - (i // 2) * .5]); uvf = uv[np.where(f < 0, 0, f)]; C = np.zeros((len(V), 4)); C[:, 3] = .5; return b.add(A(V), f, uvf, C, EYES)
 def bed(s, c, r, k=.004): return s.ball(c, r, k, neg=True)
 
 def lit(V, F, U, C, N, least=.4):

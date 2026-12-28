@@ -199,3 +199,9 @@ actual Bellmouth landscape.
     python validation/make_readme.py
 
 `generator.py` needs `orra_core.py` beside it (shared core 1.0.3, unmodified).
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0153_SpringSurround`: inside the spout niche, stone and mortar faces that lay in the same plane are now 4 mm apart. Origin, size, connection points, collision and material names are unchanged.

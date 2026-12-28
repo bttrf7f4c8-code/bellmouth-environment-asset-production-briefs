@@ -6,9 +6,9 @@ This covers the files only. Nothing here was tested in Unreal.
 
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
-| ORRA-0821_BenchCupboard_FrontVise | PASS | 15124 | 2 | 1.19 x 1.00 x 0.95 |  |
+| ORRA-0821_BenchCupboard_FrontVise | PASS | 15028 | 2 | 1.19 x 1.00 x 0.95 |  |
 | ORRA-0822_ToolChest_OpenLid | WARN | 15714 | 4 | 1.03 x 0.66 x 0.99 | WARN `texel_density`: M_BM_RopeFibre: 2.1x the density its 0.125 m tile implies |
-| ORRA-0823_NarrowToolRack_DoorSide | WARN | 10194 | 1 | 0.42 x 0.21 x 1.36 | WARN `texel_density`: M_BM_RopeFibre: 3.55x the density its 0.125 m tile implies |
+| ORRA-0823_NarrowToolRack_DoorSide | WARN | 10170 | 1 | 0.42 x 0.21 x 1.36 | WARN `texel_density`: M_BM_RopeFibre: 3.55x the density its 0.125 m tile implies |
 | ORRA-0824_FoldingSawbuck_ThinLogs | WARN | 8381 | 3 | 1.44 x 1.15 x 1.03 | WARN `texel_density`: M_BM_RopeFibre: 2.98x the density its 0.125 m tile implies |
 | ORRA-0825_BoardRack_Upright | WARN | 5648 | 3 | 0.92 x 0.48 x 2.59 | WARN `texel_density`: M_BM_RopeFibre: 2.43x the density its 0.125 m tile implies |
 | ORRA-0826_OffcutTub_Staves | WARN | 7090 | 2 | 0.66 x 0.61 x 0.95 | WARN `texel_density`: M_BM_RopeFibre: 2.37x the density its 0.125 m tile implies |
@@ -26,13 +26,13 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0838_TiltBins_WallRack | PASS | 20860 | 2 | 0.68 x 0.29 x 0.72 |  |
 | ORRA-0839_ClampLamp_BendableNeck | PASS | 14152 | 3 | 0.14 x 0.43 x 0.66 |  |
 | ORRA-0840_FumeArm_SwingFunnel | PASS | 11856 | 4 | 0.97 x 1.33 x 1.07 |  |
-| ORRA-1321_JoinersIsland_FourVises | PASS | 62936 | 5 | 2.60 x 1.79 x 1.11 |  |
-| ORRA-1322_ToolStore_GlazedDoors | PASS | 63800 | 2 | 2.43 x 0.77 x 2.21 |  |
+| ORRA-1321_JoinersIsland_FourVises | PASS | 62824 | 5 | 2.60 x 1.79 x 1.11 |  |
+| ORRA-1322_ToolStore_GlazedDoors | PASS | 63752 | 2 | 2.43 x 0.77 x 2.21 |  |
 | ORRA-1323_ToolWall_LongSaws | WARN | 44016 | 2 | 3.33 x 0.21 x 1.56 | WARN `texel_density`: M_BM_RopeFibre: 3.26x the density its 0.125 m tile implies |
 | ORRA-1324_LogCradle_ChainDogs | PASS | 27033 | 3 | 3.84 x 1.74 x 1.31 |  |
 | ORRA-1325_TimberRack_ThreeTiers | WARN | 21656 | 9 | 3.74 x 1.21 x 2.32 | WARN `texel_density`: M_BM_RopeFibre: 2.86x the density its 0.125 m tile implies |
 | ORRA-1326_OffcutBay_FourStalls | PASS | 34350 | 11 | 2.18 x 0.83 x 1.69 |  |
-| ORRA-1327_CarKiln_ArchDoor | PASS | 69408 | 10 | 2.96 x 5.68 x 4.79 |  |
+| ORRA-1327_CarKiln_ArchDoor | PASS | 69728 | 10 | 2.96 x 5.68 x 4.79 |  |
 | ORRA-1327_CarKiln_WareCar | WARN | 54890 | 3 | 1.20 x 2.08 x 1.50 | WARN `pivot`: origin is 0.060 m outside the bounds |
 | ORRA-1327_CarKiln_HingedDoor | WARN | 5934 | 2 | 1.57 x 0.18 x 1.66 | WARN `pivot`: origin is 0.095 m outside the bounds<br>WARN `degenerate_triangles`: 4 of 5934 triangles have (near) zero area |
 | ORRA-1328_TwinWheels_BeltDrive | PASS | 32686 | 4 | 2.30 x 1.38 x 2.68 |  |
@@ -45,7 +45,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1335_SpoolCreel_FortyEight | PASS | 63008 | 4 | 1.94 x 1.75 x 1.88 |  |
 | ORRA-1336_TannersTable_StoneTrough | PASS | 39282 | 4 | 3.53 x 1.10 x 1.98 |  |
 | ORRA-1337_MachineBench_PillarDrill | PASS | 29878 | 5 | 2.60 x 0.98 x 1.82 |  |
-| ORRA-1338_RevolvingPartsCabinet_EightSides | PASS | 92704 | 2 | 0.97 x 1.08 x 1.81 |  |
+| ORRA-1338_RevolvingPartsCabinet_EightSides | PASS | 91648 | 2 | 0.97 x 1.08 x 1.81 |  |
 | ORRA-1339_RiseFallLamp_ThreeShades | PASS | 28260 | 6 | 1.77 x 0.35 x 1.58 |  |
 | ORRA-1340_ForgeHood_FanDrum | PASS | 18236 | 8 | 2.57 x 1.23 x 1.90 |  |
 

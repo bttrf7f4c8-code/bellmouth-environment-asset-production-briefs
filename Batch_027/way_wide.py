@@ -1,5 +1,6 @@
 """Wide service-route versions, ORRA-1102 to 1115 and 1119, 1120 (1101 is in Batch_011)."""
 from way_base import *
+from orra_vault import lining
 from way_narrow import rosette_fern
 
 KW = .30                                                                                    # heavy kerb: 0.30 m wide, 0.12 m high like the older kerbs
@@ -146,7 +147,7 @@ def pier_wall(seed):
 
 @lean(.75)
 def arch_wall(seed):
-    b = PBuf(); L, H, T = 4., 4.2, .9; Rr = 1.38; cx = 2.; sp = 1.75; z0 = -.25; hs = [.30, .28, .29, .27, .28, .26, .27, .25, .26, .24, .25, .24, .23, .23, .24]; k_ = (H - z0) / sum(hs); hs = [h * k_ for h in hs]; tc = tangent_clip(cx, sp, Rr + .17); rec = .42; g = np.random.default_rng(seed)
+    b = PBuf(); L, H, T = 4., 4.2, .9; Rr = 1.38; cx = 2.; sp = 1.75; z0 = -.25; hs = [.30, .28, .29, .27, .28, .26, .27, .25, .26, .24, .25, .24, .23, .23, .24]; hs = [h * ((sp - z0) / sum(hs[:6]) if i < 6 else (H - sp) / sum(hs[6:])) for i, h in enumerate(hs)]; tc = tangent_clip(cx, sp, Rr + .17); rec = .42; g = np.random.default_rng(seed)
     def clip(p):
         c = poly_centroid(p); d = min((c[0] - cx) % L, (cx - c[0]) % L)
         if c[1] < sp:
@@ -154,15 +155,15 @@ def arch_wall(seed):
             return clip_poly(p, (1, 0), cx - Rr) if c[0] < cx else clip_poly(p, (-1, 0), -(cx + Rr))
         return tc(p) if np.hypot(c[0] - cx, c[1] - sp) < Rr + .9 else p
     st = courses(L, hs, .36, .74, key_seed(seed, "f"), 0, z0); st = [q for q in st] ; wall_face(b, frame((0, 0, 0), (0, -1, 0)), st, depth=.28, clip=clip, moss=.35, rr=.020, dome=.014, min_area=.010, spacing=.045); arch_ring(b, frame((0, 0, 0), (0, -1, 0)), cx, sp, Rr, Rr + .34, 0, math.pi, 19, .34, key_seed(seed, "a"), moss=.2)
-    vault(b, cx, sp, Rr, .16, rec + .02, key_seed(seed, "v"), ring=.22, na=17, moss=.25, wet=.2)
-    for s in (-1, 1): wall_face(b, frame((cx + s * Rr, 0, 0), (-s, 0, 0)), courses(rec - .10, hs[:7], .26, .5, key_seed(seed, "j", s), 0, z0, False, .12 if s < 0 else -(rec + .02)), depth=.2, moss=.35, wet=.25, clip=lambda p: clip_poly(p, (0, 1), sp + .02))
+    lining(b, cx, sp, Rr, 0, math.pi, .315, rec + .02, key_seed(seed, "v"), 17, shift=0., under=(.03, rec + .02), moss=.25, wet=.2)
+    for s in (-1, 1): wall_face(b, frame((cx + s * Rr, 0, 0), (-s, 0, 0)), courses(rec - .10, hs[:6], .26, .5, key_seed(seed, "j", s), 0, z0, False, .12 if s < 0 else -(rec + .02)), depth=.2, moss=.35, wet=.25, clip=lambda p: clip_poly(p, (0, 1), sp + .02))
     wall_face(b, frame((0, rec, 0), (0, -1, 0)), courses(2 * Rr + .1, [h * .9 for h in hs[:13]], .28, .56, key_seed(seed, "r"), 0, z0, False, cx - Rr - .05), depth=.2, moss=.55, wet=.35, spacing=.05, clip=lambda p: p if np.hypot(max(0., abs(poly_centroid(p)[0] - cx)), max(0., poly_centroid(p)[1] - sp)) < Rr + .25 else None)
     prism(b, rect(.001, L - .001, z0, H - .02), frame((0, rec + .16, 0), (0, -1, 0)), T - rec - .16, GRIT, 3, grime=.9)
     for x0, x1 in ((.001, cx - Rr - .02), (cx + Rr + .02, L - .001)): prism(b, rect(x0, x1, z0, sp + .3), frame((0, .10, 0), (0, -1, 0)), rec, GRIT, 4, grime=.9)
     n = 15; t = np.linspace(0, math.pi, n + 1)
     for t0, t1 in zip(t[:-1], t[1:]): q = [(cx + (Rr + .10) * math.cos(v), sp + (Rr + .10) * math.sin(v)) for v in (t0, t1)]; prism(b, ccw([q[0], (q[0][0], H - .02), (q[1][0], H - .02), q[1]]), frame((0, .10, 0), (0, -1, 0)), rec, GRIT, 5, grime=.9)
     for x0, x1 in ((.001, cx - Rr - .09), (cx + Rr + .09, L - .001)): prism(b, rect(x0, x1, sp + .28, H - .02), frame((0, .10, 0), (0, -1, 0)), rec, GRIT, 5, grime=.9)
-    longs = courses(L, [1.], .60, 1.0, key_seed(seed, "cop"), 0, 0); [block(b, (c - a - .008, .62, .14), ((a + c) / 2, .20, H + .07), mat=LIME, seed=sid, r=.022, step=.09, amp=.005, chips=.016, moss=.5) for a, c, _, _, sid in longs]; [block(b, (c - a - .006, .22, .12), ((a + c) / 2, -.03, H - .42), mat=LIME, seed=sid + 1, r=.018, step=.09, amp=.004, chips=.012, moss=.4) for a, c, _, _, sid in courses(L, [1.], .55, .9, key_seed(seed, "str"), 0, 0)]
+    longs = courses(L, [1.], .60, 1.0, key_seed(seed, "cop"), 0, 0); [block(b, (c - a - .008, .62, .14), ((a + c) / 2, .20, H + .07), mat=LIME, seed=sid, r=.022, step=.09, amp=.005, chips=.016, moss=.5) for a, c, _, _, sid in longs]; [block(b, (c - a - .006, .126, .12), ((a + c) / 2, -.077, H - .42), mat=LIME, seed=sid + 1, r=.018, step=.09, amp=.004, chips=.012, moss=.4) for a, c, _, _, sid in courses(L, [1.], .55, .9, key_seed(seed, "str"), 0, 0)]
     block(b, (2.1, .42, .10), (cx, .20, .46), mat=LIME, seed=key_seed(seed, "seat"), r=.02, step=.09, amp=.004, chips=.014, moss=.25); [block(b, (.24, .34, .42), (cx + s * .78, .22, .20), mat=LIME, seed=key_seed(seed, "sb", s), r=.02, step=.08, amp=.005, chips=.014, moss=.4, wet=.2) for s in (-1, 1)]
     ground_wet(b, .5, .45); weather(b, .3, .45, .35, seed); r = np.random.default_rng(key_seed(seed, "iv"))
     for k in range(13):                                                                     # creepers over the coping
@@ -212,7 +213,7 @@ def cart_hairpin(seed):
             zc = -.15 + sum((hw + [.2])[:j]) + h / 2
             if zc + h / 2 < z or zc - h / 2 > H + .02: continue
             block(b, (.24, l - .010, h - .008), P(R0 - .12, a, zc), rot("z", a), LIME, key_seed(seed, "n", i, j), r=.022, step=.08, amp=.008, chips=.014, moss=.45, wet=.12, grime=.6)
-    prism(b, rect(-La + .001, 0, -.2, H + .10), frame((0, -R0 + .10, 0), (0, -1, 0)), 2 * R0 - .12, core.EARTH, 5, grime=.6); lathe(b, [(R0 - .10, -.2), (R0 - .10, H + .10), (0, H + .10)], (0, 0, 0), Z, 28, core.EARTH, 6, closed=False); block(b, (.02, .02, .02), (0, 0, H - .1), mat=GRIT, seed=1, r=.002, step=.5, amp=0.)
+    prism(b, rect(-La + .001, 0, -.2, H + .10), frame((0, -R0 + .10, 0), (0, -1, 0)), 2 * R0 - .12, core.EARTH, 5, grime=.6); lathe(b, [(R0 - .10, -.2), (R0 - .10, H + .096), (0, H + .096)], (0, 0, 0), Z, 28, core.EARTH, 6, closed=False); block(b, (.02, .02, .02), (0, 0, H - .1), mat=GRIT, seed=1, r=.002, step=.5, amp=0.)
     for x in np.arange(-La, -.1, .52): block(b, (.50, .34, .13), (x + .26, -R0 + .12, H + .11 + g.uniform(-.008, .008)), rot("z", g.uniform(-.02, .02)), LIME, key_seed(seed, "cp", x), r=.022, step=.08, amp=.007, chips=.016, moss=.5)
     for i in range(9): a = -math.pi / 2 + math.pi * (i + .5) / 9; block(b, (.34, (R0 - .10) * math.pi / 9 - .012, .13), P(R0 - .12, a, H + .11), rot("z", a), LIME, key_seed(seed, "cn", i), r=.022, step=.08, amp=.007, chips=.016, moss=.5)
     weather(b, .25, .45, .35, seed); G_ = [(g.uniform(-2.9, .3), g.uniform(-.55, .55), H + .09) for _ in range(46)] + [tuple(P(R1 + g.uniform(.34, .8), a, float(za(a)) - .02)) for a in g.uniform(-1.5, 1.5, 30)] + [(g.uniform(-2.9, 0), s * (R1 - .02), (H if s > 0 else 0)) for s in (-1, 1) for _ in range(8)]; tufts(b, G_, seed, (.12, .34), n=(10, 18), R=.07); [at(b, (x, y, H + .08), mound, key_seed(seed, "m", i), (0, 0, 0), .30, .34, ["shrub", "hedge"], .055, .034, 60) for i, (x, y) in enumerate(((-2.2, .1), (-1.0, -.12), (.1, .1)))]

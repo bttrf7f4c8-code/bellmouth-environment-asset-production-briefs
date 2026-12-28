@@ -52,3 +52,9 @@ The three buildings of the pictures `_assembly_kit_house`, `_assembly_kit_upper`
 The pieces named here were built again; import them again if you already have them.
 
 * `0061`, `0064`, `0065` (fronts), `0068_PotteryShop_Front` (back of the brick arch), `0069_ToolKiosk_Body` (feet and ends of the metal roof rolls, stove pipe) and `0226_StoneWall_CornerPier`: open ends closed, faces in one plane separated. Sizes of 0064 change by less than 1 mm; origin, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0077_TileBorder_End`, `0227_WindowWall_SlideShutter`, both leaves of `0228_DoorwayWall` and `0230_AngledCorner_Floor`: faces that lay in the same plane and could flicker are now 0.5 to 2 mm apart. `0232_RidgeJoint_2m` and `0232_RidgeJoint_End`: on the two ridge boards, the grain of the wood now runs along the board, before it ran across it. Origin, connection points, collision and material names are unchanged.

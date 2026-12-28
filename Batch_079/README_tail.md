@@ -1,7 +1,7 @@
 ## Materials to set up by hand
 * `M_BM_WaterSurface` is a **water shader**, as in Batch_033: the vertex colour carries depth (R), foam (G) and speed (B); the manifest names the helper maps.
 * `M_BM_SkyTwilight` is **unlit**: the panorama goes into Emissive. The dome faces inwards. Switch off its shadows and leave it out of the distance fields.
-* `M_BM_FoliageAtlas` and the other leaf materials are **masked and two-sided**.
+* `M_BM_FoliageAtlas` and the other leaf materials are **opaque and two-sided**: the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed.
 * Materials with a tint in their name (`..._Ochre`, `..._DeepGreen`) use the maps of the plain material times a colour; the values are in `shared/MATERIAL_TINTS.csv`. The kitchen layout also tints the plaster of its walls (`view.tint` in its `layout.json`): use a material instance.
 * All other materials are the same as in the earlier batches: import each texture name once into one shared folder.
 
@@ -18,6 +18,7 @@ All tests ran on the finished files in Blender and Python. **Nothing has been op
 * **Looking in from outside:** 19 of 30 closed. The dome is meant to be seen from inside. The pool basin (3.3 % of the view rays), the bed of the torrent (4.3 %), the channel pieces, the bell headland and the chard row are open below or at the ends, where ground, rock or the next piece covers them. The clamped pipe is open at the end that goes into the wall. The moss curtains (7 and 10 %) have an open upper edge, which goes into the rock. The bough is closed; the check looks through leaf textures, and its cut end uses one.
 * **Wrong corners in flat faces:** none. **Grain across the wood:** the check found no long boards in this batch, so there was nothing to test.
 * **Overlaps in the layouts (corrected after delivery):** this line used to say that no two pieces stand in each other by accident. **That was wrong.** The check had been told that every overlap was meant. Looked at again on the visible meshes, 27 pairs overlap that should not (engine 1, farm 2, garden 16, gorge 1, harbour 1, market 4, street 2), by 3 to 39 cm. Most are garden paving; the ones you would notice are two street houses, boulders in the trestle bridge, a crate in a clay pot and a shorebird on a boulder. The list is `validation/layout_overlaps.json`. The meshes are not affected. **Use the layouts of Batch_082 instead; they are corrected.**
+* **Corrected after delivery:** in the `farm` layout the two copper wall pipes (`0247_WallPipe`) ran down into the ground; now they go up the wall. The farm pictures still show the old position; Batch_082 has the layout with new pictures. `1153_SpringGrotto_ThreeArchFront`: the stones under its three arches leaned against each other; now they lie along the arch. Outer size, collision, materials and connection points are unchanged; import the mesh again if you already have it.
 * **Floors:** the walk check finds no floor in the pieces that a player could not reach or get out of. The layouts themselves were not walked through.
 
 ## Known weak points

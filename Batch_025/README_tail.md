@@ -1,7 +1,7 @@
 ## Materials to set up by hand
 * `M_BM_PaneGlass` (greenhouse, lean-to frame, glass bells): no texture, needs a translucent material. Nanite does not render translucent sections: switch it off for these meshes or split the glass off.
 * **Water** slots: `M_BM_WaterFilm` has no texture. Use the water material of the project.
-* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage. The vertex colours carry the wind data as in Batch_009: see `UNREAL_IMPORT.md`.
+* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed). The vertex colours carry the wind data as in Batch_009: see `UNREAL_IMPORT.md`.
 
 ## Pictures
 `previews/<name>.png` shows each piece from its better side, `<name>_detail.png` a close view. The grey figure is 1.75 m tall, the cube 1 m. The `_assembly_*.png` pictures join the finished meshes
@@ -31,3 +31,10 @@ by their connection points; the ground, paths, plain walls and water outside the
 * **Greenhouse:** ridge vents and roof vents are fixed. The glass has no thickness effect and no condensation. The path and the beds are part of each bay, so the house needs a level site.
 * **Triangle counts** above 90,000: see the table below. They count on Nanite; pieces with glass need the split described above, plants may be cheaper as normal meshes with LODs.
 * Thin parts (strings, wires, glazing bars, grain stems) may shimmer in the distance.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0718_ToolCupboard_TwoDoors`: loose tongues close the open joints in the back and the sides. Origin, size, connection points, collision and material names are unchanged.
+* `0716_LeanToFrame_WallGlass`: the bottom rail of the front was there twice in one place and is now single. Origin, size, connection points, collision and material names are unchanged.

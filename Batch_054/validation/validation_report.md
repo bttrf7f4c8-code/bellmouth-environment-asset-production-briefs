@@ -4,25 +4,19 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1741_AlcoveFountain_SlateHood | PASS | 46028 | 8 | 3.00 x 2.08 x 3.56 |  |
-| ORRA-1742_PumpShelter_LeanTo | PASS | 13340 | 10 | 2.24 x 2.22 x 2.67 |  |
+| ORRA-1742_PumpShelter_LeanTo | PASS | 13384 | 10 | 2.24 x 2.22 x 2.67 |  |
 | ORRA-1742_PumpShelter_Lever | PASS | 880 | 0 | 0.04 x 0.89 x 0.63 |  |
-| ORRA-1743_WellHouse_HatchGable | PASS | 42622 | 10 | 2.50 x 2.65 x 2.91 |  |
+| ORRA-1743_WellHouse_HatchGable | PASS | 42676 | 10 | 2.50 x 2.65 x 2.91 |  |
 | ORRA-1744_JarRack_TiledHood | PASS | 16880 | 7 | 1.79 x 0.84 x 2.24 |  |
-| ORRA-1745_CisternHouse_TapPorch | PASS | 62264 | 8 | 4.14 x 4.09 x 3.61 |  |
+| ORRA-1745_CisternHouse_TapPorch | PASS | 62352 | 8 | 4.14 x 4.09 x 3.61 |  |
 | ORRA-1746_WaterTower_BoardedIn | PASS | 27088 | 4 | 3.37 x 3.41 x 6.14 |  |
 | ORRA-1747_CasedPipe_Straight2m | PASS | 14798 | 2 | 2.00 x 0.47 x 0.63 |  |
 | ORRA-1748_CasedPipe_Elbow90 | PASS | 4460 | 4 | 0.59 x 0.59 x 0.69 |  |
 | ORRA-1749_CasedPipe_ValveKiosk | PASS | 9032 | 7 | 1.00 x 1.34 x 1.38 |  |
-| ORRA-1750_RainButt_SlattedBooth | PASS | 11094 | 4 | 1.22 x 1.26 x 2.67 |  |
+| ORRA-1750_RainButt_SlattedBooth | PASS | 11086 | 4 | 1.22 x 1.26 x 2.67 |  |
 | ORRA-1751_CoveredGutter_LeafGuard2m | PASS | 2796 | 0 | 2.00 x 0.24 x 0.28 |  |
 | ORRA-1751_CoveredGutter_SettlingBox | PASS | 4536 | 0 | 0.63 x 0.34 x 1.43 |  |
 | ORRA-1752_ShroudRotor_GableHood | PASS | 8694 | 2 | 1.90 x 0.70 x 2.21 |  |
@@ -35,8 +29,8 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-1757_MeterAlcove_TiledPent | PASS | 21926 | 7 | 2.24 x 0.90 x 2.62 |  |
 | ORRA-1758_SwingBin_CopperHood | PASS | 3804 | 2 | 0.68 x 0.57 x 1.26 |  |
 | ORRA-1758_SwingBin_Flap | PASS | 302 | 0 | 0.43 x 0.04 x 0.12 |  |
-| ORRA-1759_CulvertMouth_CoveredChannel | PASS | 25360 | 18 | 3.02 x 3.59 x 2.27 |  |
-| ORRA-1760_FilterShed_Verandah | PASS | 39516 | 12 | 4.95 x 4.68 x 4.10 |  |
+| ORRA-1759_CulvertMouth_CoveredChannel | PASS | 31040 | 18 | 3.02 x 3.59 x 2.27 |  |
+| ORRA-1760_FilterShed_Verandah | PASS | 39536 | 12 | 4.95 x 4.68 x 4.10 |  |
 | ORRA-2241_QuayFountain_WaveWornBlock | PASS | 24260 | 4 | 2.50 x 1.98 x 1.90 |  |
 | ORRA-2242_QuayPump_StoneJacket | PASS | 23530 | 9 | 2.20 x 1.82 x 1.84 |  |
 | ORRA-2242_QuayPump_Lever | WARN | 2224 | 0 | 0.06 x 0.99 x 0.30 | WARN `texel_density`: M_BM_RopeFibre: 3.56x the density its 0.125 m tile implies |
@@ -66,10 +60,10 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2741_HexFountain_TwoNewSlabs | PASS | 7056 | 8 | 3.57 x 3.13 x 2.20 |  |
 | ORRA-2742_BoardedPump_NewCheeks | PASS | 4826 | 3 | 1.24 x 1.62 x 1.65 |  |
 | ORRA-2742_BoardedPump_Lever | PASS | 1496 | 0 | 0.22 x 1.14 x 0.38 |  |
-| ORRA-2743_OldWell_SplicedPosts | PASS | 20898 | 13 | 2.75 x 2.50 x 3.07 |  |
+| ORRA-2743_OldWell_SplicedPosts | PASS | 20942 | 13 | 2.75 x 2.50 x 3.07 |  |
 | ORRA-2744_StapledJar_IronCradle | PASS | 11120 | 3 | 1.11 x 1.11 x 1.72 |  |
 | ORRA-2745_OldCistern_RebuiltCorner | PASS | 32856 | 3 | 3.33 x 2.90 x 1.97 |  |
-| ORRA-2746_OldTank_NewStaves | PASS | 17314 | 10 | 3.89 x 3.23 x 4.59 |  |
+| ORRA-2746_OldTank_NewStaves | PASS | 17274 | 10 | 3.89 x 3.23 x 4.59 |  |
 | ORRA-2747_MendedPipe_SleeveStraight2m | PASS | 4510 | 2 | 2.00 x 0.24 x 0.31 |  |
 | ORRA-2748_MendedPipe_RivetedElbow90 | PASS | 3406 | 2 | 0.40 x 0.40 x 0.31 |  |
 | ORRA-2749_MendedPipe_ValveBypass | PASS | 6486 | 4 | 1.00 x 0.46 x 0.57 |  |

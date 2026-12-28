@@ -11,3 +11,9 @@
 ## Changes
 
 * 2026-12-26: the wall plates of ORRA-0256 (lantern) and ORRA-0289 (cookware rack) had stuck 3 cm and 1.2 cm into the wall. They now lie flat on y = 0. No other mesh changed.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0257_UtilityCabinet`, `0297_PantryCabinet` and `0298_SpiceRack`: a thin loose tongue inside the boards closes the open joints of 4 mm, so no light comes through in the back and the sides. The back of `0298` now reaches the top shelf. Origin, collision and material names are unchanged.

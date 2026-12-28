@@ -8,6 +8,7 @@ Options: --only 101,107  --skip-textures  --detail 0.5  --samples 40  --threads 
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from orra_core import *
+from orra_vault import lining
 
 CAT = "Roads, pathways and circulation"
 KERB_W, KERB_H = .16, .12          # kerb width, exposed height: shared by every kerb piece and the pavement level
@@ -340,7 +341,7 @@ def culvert(seed):
             for k, l in enumerate(split_len(hw - ri, .30, .55, np.random.default_rng(key_seed(seed, "j", ci, sg)))): a, c = sg * x, sg * (x + l); out.append((min(a, c), max(a, c), z, z + h, key_seed(seed, "j", ci, sg, k))); x += l
         z += h
     wall_face(b, fr, out, depth=.30, clip=clip, moss=.45, rr=.020, dome=.014); arch_ring(b, fr, 0, sp, ri, ro, 0, math.pi, 13, .36, seed, moss=.3)
-    barrel(b, 0, sp, ri, .20, 2.0, seed, moss=.3, wet=.5, grime=.95)
+    lining(b, 0, sp, ri, 0, math.pi, .336, 1.995, key_seed(seed, "v"), 9, lo=.42, hi=.62, shift=.15, least=.06, under=(.03, 1.99), ring=.24, moss=.3, wet=.5, grime=.95)
     for sg in (-1, 1): wall_face(b, frame((sg * ri, 0, 0), (-sg, 0, 0)), [(a if sg < 0 else -c, c if sg < 0 else -a, z0, z1, i) for a, c, z0, z1, i in courses(1.75, [.27, .25, .24], .35, .6, key_seed(seed, "in", sg), 0, -.16, False, .25)], depth=.22, moss=.4, wet=.6)
     for sg in (-1, 1): prism(b, rect(*sorted((sg * (ri + .05), sg * (hw - .03))), -.3, top - .02), frame((0, .04, 0), (0, -1, 0)), .42, GRIT, 3, grime=.9)
     prism(b, rect(-hw + .03, hw - .03, sp + ro - .06, top - .02), frame((0, .05, 0), (0, -1, 0)), .42, GRIT, 4, grime=.9); prism(b, rect(-ri - .25, ri + .25, -.3, sp + ro), frame((0, 2.0, 0), (0, -1, 0)), .05, GRIT, 5, grime=1., wet=.8)
@@ -419,16 +420,8 @@ def footbridge(seed):
             z += h
         x = -.04
         for k, l in enumerate(split_len(X1 + .08, .6, .95, np.random.default_rng(key_seed(seed, "c", sg)))): block(g, (l - .008, PT + .10, .11), (x + l / 2, yc, z + .055), mat=LIME, seed=key_seed(seed, "c", sg, k), r=.020, step=(.08, .06, .05), amp=.005, chips=.014, moss=.45); x += l
-        block(g, (X1 - .1, PT - .10, z - .02), (X1 / 2, yc, z / 2), mat=GRIT, seed=4, r=.004, step=(.3, .2, .3), amp=0, grime=.9); b.merge(g.deform(shear))
-    g = Buf(); nb = 5; wb = (2 * hw - .84) / nb
-    for i in range(17):                                                                                     # soffit
-        t = math.pi / 2 - ha + 2 * ha * (i + .5) / 17
-        y = -hw + .42 - (.2 if i % 2 else 0)
-        for j, l in enumerate(split_len(2 * hw - .84 + .2, .38, .6, np.random.default_rng(key_seed(seed, "s", i)))):
-            ya, yb = max(y, -hw + .42), min(y + l, hw - .42); y += l
-            if yb - ya < .06: continue
-            Rm = np.stack([(0, 1, 0), (math.sin(t), 0, -math.cos(t)), (-math.cos(t), 0, -math.sin(t))], 1); Rm[:, 1] *= np.sign(np.linalg.det(Rm)); block(g, (yb - ya - .008, 2 * ha * R / 17 + .006, .26), (cx + (R + .13) * math.cos(t), (ya + yb) / 2, cz + (R + .13) * math.sin(t)), Rm, LIME, key_seed(seed, "s", i, j), r=.012, step=(.09, .06, .14), amp=.005, chips=.010, moss=.2, wet=.35, grime=.9)
-    b.merge(g)
+        block(g, (X1, PT - .10, z - .02), (X1 / 2, yc, z / 2), mat=GRIT, seed=4, r=.004, step=(.3, .2, .3), amp=0, grime=.9); b.merge(g.deform(shear))
+    lining(b, cx, cz, R, math.pi / 2 - ha, math.pi / 2 + ha, -hw + .43, hw - .43, key_seed(seed, "s"), 17, lo=.38, hi=.6, shift=.2, least=.06, under=(-hw + .03, hw - .03), moss=.2, wet=.35, grime=.9)      # soffit
     for x_, d in ((1., 1), (5., -1)): wall_face(b, frame((x_, 0, 0), (d, 0, 0)), [(a, c, z0, z1, i) for a, c, z0, z1, i in courses(2 * hw + .02, [.26, .24, .22, .25], .38, .66, key_seed(seed, "ab", d), 0, bot, False, -hw - .01)], depth=.25, moss=.55, wet=.45); 
     bed = lambda X, Y: zd(X) - .020; field(b, 0, X1, -W / 2 - .02, W / 2 + .02, .06, bed, GRIT, lambda X, Y, Z: np.stack([0 * X + .1, .45 + .5 * pnoise_xy(X, Y, 6., 14, 1161, 2), 0 * X + .5, 0 * X + .5], -1))
     lay = [(p + (x_, 0.), i) for x_ in (1., 3., 5.) for p, i in slab_layout(2., 1162, int(x_))]
@@ -488,7 +481,7 @@ def bridge_portal(seed):
     for x in (.24, 1.76): beam(b, (x, -Y - .35, ZP + .34), (x, Y + .35, ZP + .34), .22, .24, **T("tie", x)); beam(b, (x, 0, ZP + .46), (x, 0, ridge - .20), .18, .18, **T("king", x)); [beam(b, (x, sg * .08, ZP + .62), (x, sg * .95, ZP + .62 + .52), .12, .13, **T("strut", x, sg)) for sg in (-1, 1)]
     cs, sn = math.cos(pitch), math.sin(pitch); slope = ye / cs; up = lambda s, sg, off=0.: np.array([sg * (ye - s * cs) + sg * off * sn, eave + s * sn + off * cs])
     for x in (-.24, .24, .75, 1.25, 1.76):
-        for sg in (-1, 1): a, c = up(.02, sg, -.09), up(slope - .03, sg, -.09); beam(b, (x, *a), (x, *c), .11, .15, **T("raf", x, sg))
+        for sg in (-1, 1): a, c = up(.02, sg, -.09), up(slope - .03, sg, -.09); beam(b, (x + .001 * sg, *a), (x + .001 * sg, *c), .11, .15, **T("raf", x, sg))
     beam(b, (-.42, 0, ridge - .16), (D, 0, ridge - .16), .10, .22, **T("ridge"))
     for sg in (-1, 1):
         R = np.stack([(1, 0, 0), (0, -sg * cs, sn), (0, sg * sn, cs)], 1); R = R if np.linalg.det(R) > 0 else R * np.array([-1, 1, 1])
@@ -497,19 +490,19 @@ def bridge_portal(seed):
         for i in range(nr + 0):
             x = -.46 - r.uniform(0, .08)
             while x < D - .01:
-                w = min(r.uniform(.10, .19), D - x)
+                w = min(r.uniform(.10, .19), D - x); e_ = .0015 * (i % 3)                                # the cut ends of rows that lie on each other are never in one plane
                 if w > .03:
-                    g = min(D, x + w); xa = max(x, -.46); ln = ex * 1.75; c = up(i * ex - .045 + ln / 2 + r.uniform(-.012, .012), sg, .030 + .006); lift = .075 + r.uniform(-.012, .018); Rl = R @ rot("x", -lift); sr = np.random.default_rng(key_seed(seed, "sh", sg, i, x)); hw_ = max(.01, (g - xa) / 2 - .0035); hl = ln / 2
+                    g = min(D - e_, x + w); xa = max(x, -.452 + e_); ln = ex * 1.75; c = up(i * ex - .045 + ln / 2 + r.uniform(-.012, .012), sg, .030 + .006); lift = .075 + r.uniform(-.012, .018); Rl = R @ rot("x", -lift); sr = np.random.default_rng(key_seed(seed, "sh", sg, i, x)); hw_ = max(.01, (g - xa) / 2 - .0035); hl = ln / 2
                     p = np.array([(-hw_, -hl + sr.uniform(-.008, .008)), (sr.uniform(-.4, .4) * hw_, -hl + sr.uniform(-.010, .006)), (hw_, -hl + sr.uniform(-.008, .008)), (hw_, hl), (-hw_, hl)]); prism(b, p, (np.array([(xa + g) / 2, *c]) + Rl[:, 2] * .008, Rl @ rot("x", sr.uniform(-.012, .012)) @ rot("y", sr.uniform(-.02, .02))), .016, TIMBER, key_seed(seed, "shu", sg, i, x), uvang=math.pi / 2, moss=.55 if (sg > 0 and sr.random() < .6) else .12, grime=sr.uniform(.2, .7))
                 x += w
-    for x0 in np.arange(-.46, D, .41): x1 = min(x0 + .43, D); [beam(b, (x0, sg * .075, ridge + .045), (x1, sg * .075, ridge + .045), .20, .024, up=(0, sg * sn, cs), seed=key_seed(seed, "cap", sg, x0), r=.004, step=(.1, .06, .05), chips=.006, moss=.2) for sg in (-1, 1)]
+    for j, x0 in enumerate(np.arange(-.46, D, .41)): x1 = min(x0 + .43, D); [beam(b, (x0, sg * .075, ridge + .045 + .003 * (j % 2) + .0012 * (sg > 0)), (x1, sg * .075, ridge + .045 + .003 * (j % 2) + .0012 * (sg > 0)), .20, .024, up=(0, sg * sn, cs), seed=key_seed(seed, "cap", sg, x0), r=.004, step=(.1, .06, .05), chips=.006, moss=.2) for sg in (-1, 1)]
     yy = np.arange(-2.02, 2.03, .155)                                     # gable boarding with a shallow arched lower edge and an open sun vent
     for k, y in enumerate(yy[:-1]):
         yc = y + .0775; zt = eave + (ye - abs(yc)) * math.tan(pitch) - .10; zb = ZP + .16 + .20 * (1 - (yc / 2.0) ** 2) * (abs(yc) < 1.6); 
         if abs(yc) < .40: zt = min(zt, 4.12)
         if zt - zb > .12: g = Buf(); beam(g, (.085, yc, zb), (.085, yc, zt), .146, .026, up=(-1, 0, 0), seed=key_seed(seed, "gb", k), r=.004, chips=.008, bow=.004, grime=.5); sl = -math.copysign(math.tan(pitch), yc) if zt > 4.2 or abs(yc) > .4 else 0; b.merge(g.deform(lambda V: np.c_[V[:, :2], V[:, 2] + sl * (V[:, 1] - yc) * np.clip((V[:, 2] - zb) / (zt - zb), 0, 1)]))
     for k in range(5): z_ = 4.17 + k * .085; hw_ = min(.40, (eave + ye * math.tan(pitch) - .14 - z_) / math.tan(pitch)); beam(b, (.09, -hw_, z_), (.09, hw_, z_), .07, .014, up=(.6, 0, .8), seed=key_seed(seed, "lv", k), r=.003, grime=.6) if hw_ > .06 else None
-    for sg in (-1, 1): a, c = up(-.06, sg, -.02), up(slope + .02, sg, -.02); beam(b, (-.44, *a), (-.44, *c), .035, .21, **{**T("barge", sg), "r": .006})
+    for sg in (-1, 1): a, c = up(-.06, sg, -.02), up(slope + .02, sg, -.02); beam(b, (-.440 - .002 * (sg > 0), *a), (-.440 - .002 * (sg > 0), *c), .035, .21, **{**T("barge", sg), "r": .006})
     b.paint(lambda V, C: C + np.stack([.35 * sstep(.4, -.1, V[:, 2]), .2 * sstep(.6, 0, V[:, 2]), .2 * sstep(.5, 0, V[:, 2]), 0 * V[:, 0]], 1))
     hulls = [box_hull(0, D, -1.52, 1.52, -.30, 0)] + [box_hull(-.02 if x < 1 else 1.5, .5 if x < 1 else 2.02, sg * Y - .26, sg * Y + .26, -.16, ZP + .25) for x in (.24, 1.76) for sg in (-1, 1)] + [box_hull(.4, 1.6, sg * Y - .08, sg * Y + .08, .3, 1.1) for sg in (-1, 1)] + [[(x, *up(s_, sg, o)) for x in (-.46, D) for s_ in (-.04, slope) for o in (-.12, .06)] for sg in (-1, 1)] + [[(x, y, z) for x in (.05, .36) for y, z in ((-1.9, 3.4), (1.9, 3.4), (0, 4.85))]]
     return dict(buf=b, hulls=hulls, module=(2, 0, 0), tiles=(), pivot="front of the deck on the centre line, z = 0 road level; the bridge continues along +X", connections=[("road", (0, 0, 0), (-1, 0, 0)), ("bridge bay", (2, 0, 0), (1, 0, 0))], view=dict(az=-152, eye=1.65, ground_z=-.16, fill=1.0), close=dict(at=(0, 0, 3.6), az=-160, pitch=4, dist=3.4),

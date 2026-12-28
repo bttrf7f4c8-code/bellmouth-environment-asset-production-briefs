@@ -8,6 +8,7 @@ Options: --only 101,107  --skip-textures  --detail 0.5  --samples 40  --threads 
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from orra_core import *
+from orra_vault import lining
 
 CAT = "Roads, pathways and circulation"
 KERB_W, KERB_H = .16, .12          # kerb width, exposed height: shared by every kerb piece and the pavement level
@@ -340,7 +341,7 @@ def culvert(seed):
             for k, l in enumerate(split_len(hw - ri, .30, .55, np.random.default_rng(key_seed(seed, "j", ci, sg)))): a, c = sg * x, sg * (x + l); out.append((min(a, c), max(a, c), z, z + h, key_seed(seed, "j", ci, sg, k))); x += l
         z += h
     wall_face(b, fr, out, depth=.30, clip=clip, moss=.45, rr=.020, dome=.014); arch_ring(b, fr, 0, sp, ri, ro, 0, math.pi, 13, .36, seed, moss=.3)
-    barrel(b, 0, sp, ri, .20, 2.0, seed, moss=.3, wet=.5, grime=.95)
+    lining(b, 0, sp, ri, 0, math.pi, .336, 1.995, key_seed(seed, "v"), 9, lo=.42, hi=.62, shift=.15, least=.06, under=(.03, 1.99), ring=.24, moss=.3, wet=.5, grime=.95)
     for sg in (-1, 1): wall_face(b, frame((sg * ri, 0, 0), (-sg, 0, 0)), [(a if sg < 0 else -c, c if sg < 0 else -a, z0, z1, i) for a, c, z0, z1, i in courses(1.75, [.27, .25, .24], .35, .6, key_seed(seed, "in", sg), 0, -.16, False, .25)], depth=.22, moss=.4, wet=.6)
     for sg in (-1, 1): prism(b, rect(*sorted((sg * (ri + .05), sg * (hw - .03))), -.3, top - .02), frame((0, .04, 0), (0, -1, 0)), .42, GRIT, 3, grime=.9)
     prism(b, rect(-hw + .03, hw - .03, sp + ro - .06, top - .02), frame((0, .05, 0), (0, -1, 0)), .42, GRIT, 4, grime=.9); prism(b, rect(-ri - .25, ri + .25, -.3, sp + ro), frame((0, 2.0, 0), (0, -1, 0)), .05, GRIT, 5, grime=1., wet=.8)
@@ -420,15 +421,7 @@ def footbridge(seed):
         x = -.04
         for k, l in enumerate(split_len(X1 + .08, .6, .95, np.random.default_rng(key_seed(seed, "c", sg)))): block(g, (l - .008, PT + .10, .11), (x + l / 2, yc, z + .055), mat=LIME, seed=key_seed(seed, "c", sg, k), r=.020, step=(.08, .06, .05), amp=.005, chips=.014, moss=.45); x += l
         block(g, (X1 - .1, PT - .10, z - .02), (X1 / 2, yc, z / 2), mat=GRIT, seed=4, r=.004, step=(.3, .2, .3), amp=0, grime=.9); b.merge(g.deform(shear))
-    g = Buf(); nb = 5; wb = (2 * hw - .84) / nb
-    for i in range(17):                                                                                     # soffit
-        t = math.pi / 2 - ha + 2 * ha * (i + .5) / 17
-        y = -hw + .42 - (.2 if i % 2 else 0)
-        for j, l in enumerate(split_len(2 * hw - .84 + .2, .38, .6, np.random.default_rng(key_seed(seed, "s", i)))):
-            ya, yb = max(y, -hw + .42), min(y + l, hw - .42); y += l
-            if yb - ya < .06: continue
-            Rm = np.stack([(0, 1, 0), (math.sin(t), 0, -math.cos(t)), (-math.cos(t), 0, -math.sin(t))], 1); Rm[:, 1] *= np.sign(np.linalg.det(Rm)); block(g, (yb - ya - .008, 2 * ha * R / 17 + .006, .26), (cx + (R + .13) * math.cos(t), (ya + yb) / 2, cz + (R + .13) * math.sin(t)), Rm, LIME, key_seed(seed, "s", i, j), r=.012, step=(.09, .06, .14), amp=.005, chips=.010, moss=.2, wet=.35, grime=.9)
-    b.merge(g)
+    lining(b, cx, cz, R, math.pi / 2 - ha, math.pi / 2 + ha, -hw + .43, hw - .43, key_seed(seed, "s"), 17, lo=.38, hi=.6, shift=.2, least=.06, under=(-hw + .03, hw - .03), moss=.2, wet=.35, grime=.9)      # soffit
     for x_, d in ((1., 1), (5., -1)): wall_face(b, frame((x_, 0, 0), (d, 0, 0)), [(a, c, z0, z1, i) for a, c, z0, z1, i in courses(2 * hw + .02, [.26, .24, .22, .25], .38, .66, key_seed(seed, "ab", d), 0, bot, False, -hw - .01)], depth=.25, moss=.55, wet=.45); 
     bed = lambda X, Y: zd(X) - .020; field(b, 0, X1, -W / 2 - .02, W / 2 + .02, .06, bed, GRIT, lambda X, Y, Z: np.stack([0 * X + .1, .45 + .5 * pnoise_xy(X, Y, 6., 14, 1161, 2), 0 * X + .5, 0 * X + .5], -1))
     lay = [(p + (x_, 0.), i) for x_ in (1., 3., 5.) for p, i in slab_layout(2., 1162, int(x_))]

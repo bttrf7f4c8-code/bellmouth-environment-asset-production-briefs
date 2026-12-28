@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0301_SingleBedFrame | PASS | 8180 | 3 | 2.02 x 0.94 x 1.06 |  |
@@ -17,13 +11,13 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0303_RolledSleepingMat | PASS | 14604 | 1 | 0.79 x 0.26 x 0.31 |  |
 | ORRA-0304_LayeredBlanket | PASS | 6952 | 1 | 0.57 x 0.44 x 0.15 |  |
 | ORRA-0305_Pillow | PASS | 5140 | 1 | 0.62 x 0.49 x 0.14 |  |
-| ORRA-0306_Wardrobe | PASS | 10288 | 1 | 1.35 x 0.64 x 2.02 |  |
-| ORRA-0307_DrawerChest | PASS | 8508 | 1 | 1.01 x 0.53 x 0.92 |  |
+| ORRA-0306_Wardrobe | PASS | 10360 | 1 | 1.35 x 0.64 x 2.02 |  |
+| ORRA-0307_DrawerChest | PASS | 8628 | 1 | 1.01 x 0.53 x 0.92 |  |
 | ORRA-0308_SideTable | PASS | 3276 | 3 | 0.47 x 0.48 x 0.57 |  |
 | ORRA-0309_WovenStool | PASS | 7464 | 1 | 0.38 x 0.38 x 0.42 |  |
 | ORRA-0310_DiningChair | PASS | 3968 | 2 | 0.45 x 0.53 x 0.95 |  |
 | ORRA-0311_BenchCushion | PASS | 12180 | 1 | 1.20 x 0.49 x 0.09 |  |
-| ORRA-0312_Bookshelf | PASS | 15796 | 1 | 1.02 x 0.35 x 1.88 |  |
+| ORRA-0312_Bookshelf | PASS | 15836 | 1 | 1.02 x 0.35 x 1.88 |  |
 | ORRA-0313_FoldingScreen | PASS | 9708 | 3 | 1.59 x 0.25 x 1.62 |  |
 | ORRA-0314_CurtainRail | WARN | 25856 | 0 | 1.97 x 0.16 x 2.21 | WARN `pivot`: origin is 0.020 m outside the bounds<br>WARN `texel_density`: M_BM_RopeFibre: 2.35x the density its 0.125 m tile implies |
 | ORRA-0315_DoorHanging | WARN | 8224 | 0 | 1.29 x 0.09 x 1.97 | WARN `pivot`: origin is 0.183 m outside the bounds |
@@ -51,7 +45,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0335_ThreadSpools | WARN | 22372 | 1 | 0.46 x 0.42 x 0.24 | WARN `texel_density`: M_BM_DyedClothAtlas: 2.85x the density its 1.0 m tile implies |
 | ORRA-0336_TannerWorktable | WARN | 26808 | 4 | 1.86 x 0.92 x 1.05 | WARN `texel_density`: M_BM_RopeFibre: 4.57x the density its 0.125 m tile implies |
 | ORRA-0337_ClampBench | WARN | 12518 | 8 | 1.40 x 0.77 x 1.11 | WARN `texel_density`: M_BM_RopeFibre: 3.22x the density its 0.125 m tile implies |
-| ORRA-0338_SmallPartsCabinet | PASS | 22800 | 2 | 1.00 x 0.41 x 1.18 |  |
+| ORRA-0338_SmallPartsCabinet | PASS | 22848 | 2 | 1.00 x 0.41 x 1.18 |  |
 | ORRA-0339_TaskLamp | PASS | 5596 | 4 | 0.59 x 0.21 x 0.65 |  |
 | ORRA-0340_VentHood | PASS | 11342 | 5 | 1.52 x 0.85 x 1.63 |  |
 

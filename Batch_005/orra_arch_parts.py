@@ -140,7 +140,7 @@ def reveal(ctx, fr, o, d, mat, cfn=None, uvo=(0, 0), inner=True, floor=True, seg
         if rev: p, uv = p[::-1], uv[::-1]
         W = np.array(p, float) @ R.T + O; b.add(W, [[0, 1, 2, 3]], np.array([uv], float) / TILE_M[mat] + np.asarray(uvo), cfn(W) if cfn else [0, 0, .35, .52], mat)
     quad([(x0, z0, 0), (x0, z0, -d), (x0, zs, -d), (x0, zs, 0)], [(0, z0), (-d, z0), (-d, zs), (0, zs)]); quad([(x1, z0, 0), (x1, z0, -d), (x1, zs, -d), (x1, zs, 0)], [(0, z0), (d, z0), (d, zs), (0, zs)], True)
-    if floor: quad([(x0, z0, 0), (x1, z0, 0), (x1, z0, -d), (x0, z0, -d)], [(x0, 0), (x1, 0), (x1, d), (x0, d)])
+    if floor and not o.get("paved"): quad([(x0, z0, 0), (x1, z0, 0), (x1, z0, -d), (x0, z0, -d)], [(x0, 0), (x1, 0), (x1, d), (x0, d)])
     if not rise: quad([(x0, z1, 0), (x1, z1, 0), (x1, z1, -d), (x0, z1, -d)], [(x0, 0), (x1, 0), (x1, -d), (x0, -d)], True); return
     t = np.linspace(0, np.pi, seg + 1); xs = (x0 + x1) / 2 - np.cos(t) * (x1 - x0) / 2; za = arch_z(xs, x0, x1, zs, rise); za[0] = za[-1] = zs; za[seg // 2] = z1; m2 = fill or mat
     for i in range(seg):

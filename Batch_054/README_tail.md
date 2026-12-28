@@ -26,3 +26,10 @@ by their connection points; plain walls, paving, ground, the sea and lamp light 
 * **Thin things** (netting of `2258`, bars, guy ropes, lamp scrolls) may shimmer in the distance.
 * **Loads and flow are rules of thumb.** Proportions were checked for plausibility, nothing was calculated.
 * `OldTank_NewStaves` has a ladder without a ladder volume.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1759_CulvertMouth_CoveredChannel`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. The vault is now made of whole stones, seen from above as well, and the two open corners between vault and wall are closed. Origin, size, connection points, collision and material names are unchanged.
+* `1742_PumpShelter_LeanTo`, `1743_WellHouse_HatchGable`, `1745_CisternHouse_TapPorch`, `1750_RainButt_SlattedBooth`, `1760_FilterShed_Verandah`, `2743_OldWell_SplicedPosts` and `2746_OldTank_NewStaves` (pails, casks and vats made of staves): the inside follows the taper of the outside and no longer comes out near the bottom, and the joints between the staves have proper side faces. Origin, size, connection points, collision and material names are unchanged.

@@ -36,9 +36,16 @@ def embers(b, x0, x1, y0, y1, z, seed, fl=.10, n=16):
     g = np.random.default_rng(seed)
     for i in range(n): r = g.uniform(.016, .030); blob(b, (g.uniform(x0, x1), g.uniform(y0, y1), z + r * .5), (r, r, r * .8), GLOW if g.random() < .45 else STOVE, key_seed(seed, i), 1, .3)
     [flame(b, (x0 + (x1 - x0) * (i + .5) / 4 + g.uniform(-.01, .01), (y0 + y1) / 2 + g.uniform(-.02, .02), z + .02), fl * g.uniform(.7, 1.25), seed + i) for i in range(4)]
+def bark_log(b, poly, fr, depth, bark, seed, grime=.5):
+    """Prism of bark whose two end faces are kept in b.late; `log_ends` turns them into sawn wood when the piece is complete (so the order of its materials stays)."""
+    prism(b, poly, fr, depth, bark, seed, grime=grime); b.late = getattr(b, "late", []) + [(len(b.U) - k, bark, seed) for k in (3, 2)]; return b
+def log_ends(b, wood=TIMBER):
+    if wood not in b.mats: b.mats.append(wood)
+    for i, bark, seed in b.late: b.U[i] = b.U[i] * (TILE_M[bark] / TILE_M[wood]) + np.random.default_rng(seed + 5).random(2); b.M[i] = np.full(len(b.F[i]), b.mats.index(wood)); b.C[i] = b.C[i] * A([1, 1, .5, 1])
+    b.late = []; return b
 def split_logs(b, c, L, seed, n=3, r=.045):
     g = np.random.default_rng(seed); c = A(c, float)
-    for i in range(n): an = g.uniform(0, 6.28); prism(b, [(r * math.cos(an + t), r * .92 * math.sin(an + t)) for t in (0, 1.1, 2.2, 3.3, 4.9)], (c + A([-L / 2, (i - (n - 1) / 2) * r * 1.7, r * .9 + (i % 2) * r * .5]), np.stack([-Y, Z, -X], 1)), L * g.uniform(.9, 1.), BARK_OAK, key_seed(seed, "lg", i), grime=.5)
+    for i in range(n): an = g.uniform(0, 6.28); bark_log(b, [(r * math.cos(an + t), r * .92 * math.sin(an + t)) for t in (0, 1.1, 2.2, 3.3, 4.9)], (c + A([-L / 2, (i - (n - 1) / 2) * r * 1.7, r * .9 + (i % 2) * r * .5]), np.stack([-Y, Z, -X], 1)), L * g.uniform(.9, 1.), BARK_OAK, key_seed(seed, "lg", i))
 def wall_bracket(b, x, y, z, L, h, seed, mat=IRON, w=.022):
     """Forged shelf bracket: top strap, wall strap, curved brace; the shelf rests at height z."""
     beam(b, (x, y - .0035, z - h), (x, y - .0035, z - .001), w, .006, mat, seed, up=Y, **IK); beam(b, (x, y - .001, z - .004), (x, y - L, z - .004), w, .007, mat, seed + 1, **IK); flat(b, path(seed, [(x, y - .008, z - h * .90), (x, y - L * .42, z - h * .66), (x, y - L * .82, z - .012)], 0, 14), w * .7, .006, seed + 2, X, mat); [bolt(b, (x, y - .0065, z - h * q), -Y, .006, seed) for q in (.94, .30)]

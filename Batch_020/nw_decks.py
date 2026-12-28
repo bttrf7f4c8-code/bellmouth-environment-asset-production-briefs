@@ -159,7 +159,7 @@ def terrace_wide(seed):
 def bracket_(b, g, pr, t, seed):
     """Beam with shaped ends: as one board, faces cut into strips so that the shading stays even."""
     from nw_roofs import bracket
-    bracket(b, (g[0], g[1]), pr, t, seed)
+    bracket(b, (g[0], g[1]), pr, t, seed, ang=0.)
 
 # ---------------------------------------------------------------- 0526 / 1026 curved slate roofs
 class Bow:

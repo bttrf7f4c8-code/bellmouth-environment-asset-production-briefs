@@ -38,16 +38,16 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | Name | Role | Size x/y/z (m) | Snap module (m) | Triangles | Hulls | Pivot |
 |---|---|---|---|---|---|---|
 | ORRA-1741_AlcoveFountain_SlateHood | primary | 3 x 2.08 x 3.56 | one-off | 46,028 | 8 | centre of the alcove, z = 0 at grade, basin towards -Y |
-| ORRA-1742_PumpShelter_LeanTo | primary | 2.24 x 2.22 x 2.67 | one-off | 13,340 | 10 | centre between the posts, z = 0 at grade; open towards -Y, boarded on +Y and half of -X |
+| ORRA-1742_PumpShelter_LeanTo | primary | 2.24 x 2.22 x 2.67 | one-off | 13,384 | 10 | centre between the posts, z = 0 at grade; open towards -Y, boarded on +Y and half of -X |
 | ORRA-1742_PumpShelter_Lever | companion | 0.04 x 0.89 x 0.63 | one-off | 880 | 0 | the pivot pin; turns about X, 25 degrees each way |
-| ORRA-1743_WellHouse_HatchGable | primary | 2.5 x 2.65 x 2.91 | one-off | 42,622 | 10 | centre of the well, z = 0 at grade, hatch towards -Y, crank on +X |
+| ORRA-1743_WellHouse_HatchGable | primary | 2.5 x 2.65 x 2.91 | one-off | 42,676 | 10 | centre of the well, z = 0 at grade, hatch towards -Y, crank on +X |
 | ORRA-1744_JarRack_TiledHood | primary | 1.79 x 0.84 x 2.24 | one-off | 16,880 | 7 | on the wall face (y = 0) at grade, centre of the rack |
-| ORRA-1745_CisternHouse_TapPorch | primary | 4.14 x 4.09 x 3.61 | one-off | 62,264 | 8 | centre of the front wall line (wall face at y = -0.20), z = 0 at grade, porch towards -Y |
+| ORRA-1745_CisternHouse_TapPorch | primary | 4.14 x 4.09 x 3.61 | one-off | 62,352 | 8 | centre of the front wall line (wall face at y = -0.20), z = 0 at grade, porch towards -Y |
 | ORRA-1746_WaterTower_BoardedIn | primary | 3.37 x 3.41 x 6.14 | one-off | 27,088 | 4 | centre of the tower, z = 0 at grade, door and tap towards -Y |
 | ORRA-1747_CasedPipe_Straight2m | primary | 2 x 0.47 x 0.63 | 2 x 0 x 0 | 14,798 | 2 | centre of the start flange; the pipe runs along +X, grade is at z = -0.21 |
 | ORRA-1748_CasedPipe_Elbow90 | primary | 0.59 x 0.59 x 0.69 | 0.3 x 0.3 x 0 | 4,460 | 4 | centre of the start flange; leaves at (0.30, 0.30) towards +Y, grade is at z = -0.21 |
 | ORRA-1749_CasedPipe_ValveKiosk | primary | 1 x 1.34 x 1.38 | 1 x 0 x 0 | 9,032 | 7 | centre of the start flange; the pipe runs along +X, grade is at z = -0.21, door towards -Y |
-| ORRA-1750_RainButt_SlattedBooth | primary | 1.22 x 1.26 x 2.67 | one-off | 11,094 | 4 | on the wall face (y = 0) at grade, centre of the booth |
+| ORRA-1750_RainButt_SlattedBooth | primary | 1.22 x 1.26 x 2.67 | one-off | 11,086 | 4 | on the wall face (y = 0) at grade, centre of the booth |
 | ORRA-1751_CoveredGutter_LeafGuard2m | primary | 2 x 0.24 x 0.28 | 2 x 0 x 0 | 2,796 | 0 | centre of the rim at the start; the eaves board is behind it at y = 0.13 |
 | ORRA-1751_CoveredGutter_SettlingBox | companion | 0.63 x 0.34 x 1.43 | one-off | 4,536 | 0 | centre of the rim at the start, same as the gutter |
 | ORRA-1752_ShroudRotor_GableHood | primary | 1.9 x 0.7 x 2.21 | one-off | 8,694 | 2 | on the wall face (y = 0) at the height of the shaft |
@@ -60,8 +60,8 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1757_MeterAlcove_TiledPent | primary | 2.24 x 0.9 x 2.62 | one-off | 21,926 | 7 | on the wall line behind the alcove (y = 0) at grade, centre |
 | ORRA-1758_SwingBin_CopperHood | primary | 0.68 x 0.57 x 1.26 | one-off | 3,804 | 2 | centre of the bin, z = 0 at grade, opening towards -Y |
 | ORRA-1758_SwingBin_Flap | companion | 0.43 x 0.04 x 0.12 | one-off | 302 | 0 | hinge pin; turns about X, up to 70 degrees inwards |
-| ORRA-1759_CulvertMouth_CoveredChannel | primary | 3.02 x 3.59 x 2.27 | one-off | 25,360 | 18 | centre of the headwall face (y = 0), z = 0 at the foot of the channel |
-| ORRA-1760_FilterShed_Verandah | primary | 4.95 x 4.68 x 4.1 | one-off | 39,516 | 12 | centre of the front wall (y = 0), z = 0 at grade, verandah towards -Y |
+| ORRA-1759_CulvertMouth_CoveredChannel | primary | 3.02 x 3.59 x 2.27 | one-off | 31,040 | 18 | centre of the headwall face (y = 0), z = 0 at the foot of the channel |
+| ORRA-1760_FilterShed_Verandah | primary | 4.95 x 4.68 x 4.1 | one-off | 39,536 | 12 | centre of the front wall (y = 0), z = 0 at grade, verandah towards -Y |
 | ORRA-2241_QuayFountain_WaveWornBlock | primary | 2.5 x 1.98 x 1.9 | one-off | 24,260 | 4 | centre, z = 0 on the quay; people stand at -Y, the sea is at +Y |
 | ORRA-2242_QuayPump_StoneJacket | primary | 2.2 x 1.82 x 1.84 | one-off | 23,530 | 9 | centre, z = 0 at grade; people stand at -Y, the sea is at +Y |
 | ORRA-2242_QuayPump_Lever | companion | 0.06 x 0.99 x 0.3 | one-off | 2,224 | 0 | the pivot pin; turns about X, 25 degrees each way |
@@ -91,10 +91,10 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-2741_HexFountain_TwoNewSlabs | primary | 3.57 x 3.13 x 2.2 | one-off | 7,056 | 8 | centre, z = 0 at grade |
 | ORRA-2742_BoardedPump_NewCheeks | primary | 1.24 x 1.62 x 1.65 | one-off | 4,826 | 3 | axis of the pump, z = 0 at grade, spout towards -Y |
 | ORRA-2742_BoardedPump_Lever | companion | 0.22 x 1.14 x 0.38 | one-off | 1,496 | 0 | the pivot pin; turns about X, 20 degrees each way |
-| ORRA-2743_OldWell_SplicedPosts | primary | 2.75 x 2.5 x 3.07 | one-off | 20,898 | 13 | centre of the well, z = 0 at grade, crank on +X |
+| ORRA-2743_OldWell_SplicedPosts | primary | 2.75 x 2.5 x 3.07 | one-off | 20,942 | 13 | centre of the well, z = 0 at grade, crank on +X |
 | ORRA-2744_StapledJar_IronCradle | primary | 1.11 x 1.11 x 1.72 | one-off | 11,120 | 3 | centre, z = 0 at grade |
 | ORRA-2745_OldCistern_RebuiltCorner | primary | 3.33 x 2.9 x 1.97 | one-off | 32,856 | 3 | centre, z = 0 at grade, valve towards -Y |
-| ORRA-2746_OldTank_NewStaves | primary | 3.89 x 3.23 x 4.59 | one-off | 17,314 | 10 | centre between the posts, z = 0 at grade; valve towards -Y, ladder on +X |
+| ORRA-2746_OldTank_NewStaves | primary | 3.89 x 3.23 x 4.59 | one-off | 17,274 | 10 | centre between the posts, z = 0 at grade; valve towards -Y, ladder on +X |
 | ORRA-2747_MendedPipe_SleeveStraight2m | primary | 2 x 0.24 x 0.31 | 2 x 0 x 0 | 4,510 | 2 | centre of the start flange; the pipe runs along +X, grade is at z = -0.21 |
 | ORRA-2748_MendedPipe_RivetedElbow90 | primary | 0.4 x 0.4 x 0.31 | 0.3 x 0.3 x 0 | 3,406 | 2 | centre of the start flange; leaves at (0.30, 0.30) towards +Y, grade is at z = -0.21 |
 | ORRA-2749_MendedPipe_ValveBypass | primary | 1 x 0.46 x 0.57 | 1 x 0 x 0 | 6,486 | 4 | centre of the start flange; the pipe runs along +X, grade is at z = -0.21, bypass towards -Y |
@@ -286,3 +286,10 @@ by their connection points; plain walls, paving, ground, the sea and lamp light 
 * **Thin things** (netting of `2258`, bars, guy ropes, lamp scrolls) may shimmer in the distance.
 * **Loads and flow are rules of thumb.** Proportions were checked for plausibility, nothing was calculated.
 * `OldTank_NewStaves` has a ladder without a ladder volume.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1759_CulvertMouth_CoveredChannel`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. The vault is now made of whole stones, seen from above as well, and the two open corners between vault and wall are closed. Origin, size, connection points, collision and material names are unchanged.
+* `1742_PumpShelter_LeanTo`, `1743_WellHouse_HatchGable`, `1745_CisternHouse_TapPorch`, `1750_RainButt_SlattedBooth`, `1760_FilterShed_Verandah`, `2743_OldWell_SplicedPosts` and `2746_OldTank_NewStaves` (pails, casks and vats made of staves): the inside follows the taper of the outside and no longer comes out near the bottom, and the joints between the staves have proper side faces. Origin, size, connection points, collision and material names are unchanged.

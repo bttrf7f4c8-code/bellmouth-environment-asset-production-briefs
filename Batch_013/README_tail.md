@@ -9,3 +9,9 @@
 * The stand inside the closed stall 0379 is a plain frame, because nobody can see it. Do not cut the cover open.
 * Thin cords use a finer rope scale than the rest of the kit (the validator notes this as texel density). That is intended: a 5 mm cord has thinner strands than a mooring line.
 * The figure and the cube in the previews are for scale only; they are not part of any file.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0354_ClinicWallCabinet`: the joints in the back are closed. `0374_BreadCrate`: on the corner posts, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.

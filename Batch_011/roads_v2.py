@@ -55,7 +55,7 @@ def to_mesh_culled(name, *a, **k):
     me = _to_mesh(name, *a, **k)
     if name not in CULL: return me
     n0 = len(me.polygons); vs = [v.co.copy() for v in me.vertices]; tree = BVHTree.FromPolygons(vs, [p.vertices[:] for p in me.polygons]); keepm = {i for i, m in enumerate(me.materials) if m.name in (GRIT, JOINT, EARTH)}
-    g = np.random.default_rng(6); D = g.normal(size=(40, 3)); D /= np.linalg.norm(D, axis=1)[:, None]; dirs = [Vector(d) for d in D]; bad = []
+    g = np.random.default_rng(6); D = g.normal(size=(200 if "CulvertEntrance" in name else 40, 3)); D /= np.linalg.norm(D, axis=1)[:, None]; dirs = [Vector(d) for d in D]; bad = []
     for p in me.polygons:
         if p.material_index in keepm: continue
         nr = p.normal; c = p.center; e = [vs[i] for i in p.vertices]; m = [(a + q) / 2 for a, q in zip(e, e[1:] + e[:1])]; far = max((a - c).length for a in e); pts = [c] + [c.lerp(a, .93) for a in e + m] + [c.lerp(a, .5) for a in e + m]

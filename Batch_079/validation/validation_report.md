@@ -7,7 +7,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1127_SpringGrotto_Overhang | PASS | 291483 | 8 | 18.88 x 9.20 x 9.49 |  |
-| ORRA-1153_SpringGrotto_ThreeArchFront | WARN | 85094 | 13 | 4.43 x 2.61 x 5.58 | WARN `pivot`: origin is 0.553 m outside the bounds |
+| ORRA-1153_SpringGrotto_ThreeArchFront | WARN | 89890 | 13 | 4.43 x 2.61 x 5.58 | WARN `pivot`: origin is 0.553 m outside the bounds |
 | ORRA-1158_SpringGrotto_TorrentBed | PASS | 73148 | 30 | 7.51 x 7.75 x 3.81 |  |
 | ORRA-1158_SpringGrotto_TorrentWater | PASS | 19040 | 0 | 6.23 x 6.95 x 4.16 |  |
 | ORRA-1145_SpringGrotto_PoolBasin | PASS | 131558 | 63 | 18.24 x 12.80 x 3.53 |  |

@@ -105,7 +105,7 @@ dark, glossy).
 | ORRA-0509_MerchantHouseNarrow | primary | 5.75 x 11.69 x 13.52 | one-off | 107,536 | 33 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0510_HillsideHouseSplit | primary | 5.6 x 8.2 x 9.8 | one-off | 65,530 | 31 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0511_ChapelOratory | primary | 5.13 x 9.31 x 9.51 | one-off | 67,747 | 33 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
-| ORRA-0512_CouncilHouseNarrow | primary | 9.29 x 11.6 x 17.46 | one-off | 131,521 | 42 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
+| ORRA-0512_CouncilHouseNarrow | primary | 9.29 x 11.6 x 17.46 | one-off | 131,673 | 42 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0513_WarehouseTall | primary | 6.54 x 16.09 x 13.06 | one-off | 106,368 | 43 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0514_GranarySmall | primary | 3.88 x 6.2 x 6.3 | one-off | 20,100 | 20 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-0515_PierCabin | primary | 5.98 x 13.54 x 8.71 | one-off | 49,344 | 39 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
@@ -124,17 +124,17 @@ dark, glossy).
 | ORRA-1006_ChamferedCornerLarge | primary | 6.68 x 6.68 x 6.51 | 6 x 6 x 6 | 30,072 | 18 | (0, 0, 0) = start of the street face (y = 0, facing -Y), z = 0 = ground-floor level, street grade z = -0.15; the side-street face is x = 6 facing +X and ends at y = 6 |
 | ORRA-1007_RowhouseCartPassage | primary | 7.01 x 8.81 x 4.56 | 7 x 0 x 3 | 27,674 | 25 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1008_FishermansHouseBoatshed | primary | 14.36 x 7.96 x 9.81 | one-off | 118,510 | 54 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
-| ORRA-1009_MerchantHouseArcade | primary | 14.49 x 10.84 x 15.78 | one-off | 224,542 | 66 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
+| ORRA-1009_MerchantHouseArcade | primary | 14.49 x 10.84 x 15.78 | one-off | 224,694 | 66 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1010_HillsideHouseWide | primary | 13.88 x 7.8 x 7.82 | one-off | 84,750 | 43 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1011_ChapelTransept | primary | 12.27 x 12.48 x 10.95 | one-off | 118,767 | 45 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
-| ORRA-1012_CouncilHallPavilions | primary | 21.18 x 10.49 x 14.67 | one-off | 168,736 | 63 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
+| ORRA-1012_CouncilHallPavilions | primary | 21.18 x 10.49 x 14.67 | one-off | 168,888 | 63 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1013_WarehouseTwinGable | primary | 16.89 x 14.46 x 10.86 | one-off | 232,360 | 53 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1014_GranaryLong | primary | 10.03 x 7.73 x 7.57 | one-off | 56,964 | 37 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1015_PierHouseDouble | primary | 12.06 x 11.5 x 8.23 | one-off | 44,584 | 50 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1016_ApartmentsCorner | primary | 18.88 x 12.91 x 12.2 | one-off | 263,104 | 97 | front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes |
 | ORRA-1017_ArcadeBayWide | primary | 6 x 3.1 x 4.51 | 6 x 0 x 0 | 22,850 | 14 | start of the run in the middle of the first pier (x = 0), arcade face y = 0 facing -Y, z = 0 = passage floor, street grade z = -0.15 |
 | ORRA-1018_GatehouseArch | primary | 6.55 x 3.42 x 6.33 | 6 x 2.4 x 0 | 56,204 | 17 | left end of the street face (x = 0, y = 0 facing -Y), z = 0 = street paving, foundations to z = -0.5 |
-| ORRA-1019_StairTowerLookout | primary | 5.72 x 6.39 x 12.86 | 5 x 5 x 3.2 | 63,050 | 48 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
+| ORRA-1019_StairTowerLookout | primary | 5.72 x 6.39 x 12.86 | 5 x 5 x 3.2 | 63,202 | 48 | front corner on the building line: the blind west side x = 0 stands against a building, front face y = 0 faces -Y, z = 0 = entrance level |
 | ORRA-1020_MarketHallWide | primary | 19.79 x 12.83 x 9.84 | one-off | 143,050 | 37 | front-left corner of the floor (x = 0, y = 0), z = 0 = paving, street grade z = -0.15 |
 
 ### Notes per asset
@@ -266,3 +266,10 @@ a stair. After that the body reaches every floor of all twenty. It is a grid tes
 The pieces named here were built again; import them again if you already have them.
 
 * `0519` and `1019`: open wall and roof ends closed, doubled faces removed. `1005_CurvedCornerBow`: open edge at the end jambs closed; its underside moved by 1 mm. `0505_CurvedCornerCorbelled` was built again with the same parts so that source and mesh agree (nothing visible changes). Origin, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1012_CouncilHallPavilions`: the two chimneys now stand on the roofs of the side pavilions; before, they hung about 0.3 m above them. `0512_CouncilHouseNarrow`: the base of the roof lantern now goes down into the front slope; before, it stuck out over it and was open below. Origin, size, connection points and material names are unchanged; the collision of the chimneys and of the lantern base goes down as far as the parts themselves.
+* `0512_CouncilHouseNarrow`, `1009_MerchantHouseArcade`, `1012_CouncilHallPavilions` (all three on the roof lantern) and `1019_StairTowerLookout`: the spike on the top of the roof now stands on a small metal boot that covers the ends of the four hip rolls; before, there were black gaps around its foot. Origin, size, connection points, collision and material names are unchanged.

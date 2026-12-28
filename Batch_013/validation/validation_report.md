@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0341_SchoolDesk | PASS | 7460 | 3 | 1.12 x 0.50 x 0.74 |  |
@@ -25,7 +19,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0351_ClinicCounter | PASS | 29686 | 4 | 2.12 x 0.68 x 1.63 |  |
 | ORRA-0352_ExaminationCot | PASS | 44256 | 4 | 1.99 x 1.04 x 1.01 |  |
 | ORRA-0353_PrivacyCurtain | PASS | 21776 | 4 | 2.00 x 1.07 x 1.84 |  |
-| ORRA-0354_ClinicWallCabinet | PASS | 20480 | 1 | 0.98 x 0.64 x 1.36 |  |
+| ORRA-0354_ClinicWallCabinet | PASS | 20516 | 1 | 0.98 x 0.64 x 1.36 |  |
 | ORRA-0355_MedicineBottles | PASS | 10636 | 3 | 0.53 x 0.39 x 0.26 |  |
 | ORRA-0356_ClinicWashbasin | PASS | 7168 | 3 | 0.81 x 0.49 x 1.26 |  |
 | ORRA-0357_AssemblyLectern | PASS | 9668 | 3 | 0.80 x 0.96 x 1.44 |  |

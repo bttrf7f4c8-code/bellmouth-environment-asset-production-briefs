@@ -34,7 +34,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0154_RiverFord_WaterSurface | WARN | 6912 | 0 | 4.00 x 2.35 x 0.02 | WARN `pivot`: origin is 0.171 m outside the bounds |
 | ORRA-0155_ReedMarshEdge | PASS | 57510 | 3 | 4.00 x 4.10 x 2.07 |  |
 | ORRA-0155_ReedMarsh_WaterSurface | WARN | 8198 | 0 | 4.00 x 2.65 x 0.00 | WARN `pivot`: origin is 0.159 m outside the bounds |
-| ORRA-0156_StreamGravelBed | WARN | 150806 | 1 | 4.00 x 4.00 x 0.28 | WARN `seam_y`: all 188 open seam vertices lie within 1 mm of the opposite edge; 10 of 1107 capped seam vertices are more than 1 mm from the opposite edge (worst 4.9 mm): ends are closed, so a visible step, not a hole |
+| ORRA-0156_StreamGravelBed | WARN | 150806 | 1 | 4.00 x 4.00 x 0.28 | WARN `seam_y`: all 154 open seam vertices lie within 1 mm of the opposite edge; 10 of 1179 capped seam vertices are more than 1 mm from the opposite edge (worst 4.9 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0157_CanalEdge | PASS | 76525 | 4 | 4.00 x 2.40 x 1.93 |  |
 | ORRA-0157_CanalEdge_WaterSurface | WARN | 4096 | 0 | 4.00 x 2.02 x 0.01 | WARN `pivot`: origin is 0.497 m outside the bounds |
 | ORRA-0158_WaterfallSpill | WARN | 13076 | 0 | 4.20 x 4.20 x 3.57 | WARN `pivot`: origin is 0.177 m outside the bounds |

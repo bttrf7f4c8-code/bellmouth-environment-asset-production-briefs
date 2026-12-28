@@ -84,7 +84,7 @@ def market(L, v):
 def engine(L, v): e = v["cameras"][0]["eye"]; gulls(L, (GLIDE, e[0] + 9, e[1] + 12, 5.2, 160, 1., 5), (GLIDE, e[0] + 19, e[1] + 15, 7.0, 120), (GLIDE, e[0] + 26, e[1] + 30, 9.0, 200)); far(L); light(v, 1.25, .16); tone(v, ("FarTown", "M_BM_FarTown", (1.0, .80, .58)), ("0905_FerryLaunch_GreenHull", "M_BM_PaintHullGreen", (3.0, 4.6, 3.2))); tone(v, ("1260_PumpHall_", "M_BM_HallGlass", (1, 1, 1)), clear=.5); v["water_colour"] = [.006, .022, .034]
 def heights(v):
     """Height of the stand-in ground of a layout at (x, y), interpolated on its grid."""
-    g = v["ground_data"]; R = g["z"]
+    g = dict(v["ground_data"]); R = g["z"]          # a copy: the grid may be made finer later on
     def z(x, y): u, w = (x - g["x0"]) / g["step"], (y - g["y0"]) / g["step"]; i, j = min(max(int(u), 0), len(R[0]) - 2), min(max(int(w), 0), len(R) - 2); u, w = u - i, w - j; return (R[j][i] * (1 - u) + R[j][i + 1] * u) * (1 - w) + (R[j + 1][i] * (1 - u) + R[j + 1][i + 1] * u) * w
     return z
 def tone(v, *rows, **more):

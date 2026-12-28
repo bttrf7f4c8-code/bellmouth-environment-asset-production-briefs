@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0241_PublicFountain | PASS | 11996 | 4 | 1.70 x 1.24 x 2.18 |  |
@@ -28,7 +22,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0254_SolarWaterFrame | PASS | 4952 | 2 | 1.23 x 2.25 x 1.78 |  |
 | ORRA-0255_LampPostFluted | PASS | 4704 | 3 | 0.46 x 0.65 x 3.35 |  |
 | ORRA-0256_HoodedWallLantern | PASS | 5296 | 1 | 0.31 x 0.48 x 0.54 |  |
-| ORRA-0257_UtilityCabinet | PASS | 10148 | 1 | 1.26 x 0.64 x 1.83 |  |
+| ORRA-0257_UtilityCabinet | PASS | 10316 | 1 | 1.26 x 0.64 x 1.83 |  |
 | ORRA-0258_SlattedWasteBin | PASS | 9580 | 1 | 0.63 x 0.62 x 1.22 |  |
 | ORRA-0259_StormDrainOutlet | WARN | 18876 | 9 | 2.71 x 2.75 x 1.84 | WARN `degenerate_triangles`: 16 of 18876 triangles have (near) zero area |
 | ORRA-0260_WaterTreatmentShed | PASS | 47762 | 5 | 4.68 x 5.28 x 3.75 |  |
@@ -52,8 +46,8 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0294_ServingPlate | PASS | 3840 | 1 | 0.30 x 0.30 x 0.03 |  |
 | ORRA-0295_ServingSpoon | PASS | 2202 | 2 | 0.29 x 0.06 x 0.03 |  |
 | ORRA-0296_CuttingBoard | PASS | 2814 | 2 | 0.57 x 0.26 x 0.08 |  |
-| ORRA-0297_PantryCabinet | PASS | 18704 | 1 | 1.30 x 0.57 x 2.03 |  |
-| ORRA-0298_SpiceRack | PASS | 11464 | 1 | 0.68 x 0.11 x 0.61 |  |
+| ORRA-0297_PantryCabinet | PASS | 18872 | 1 | 1.30 x 0.57 x 2.03 |  |
+| ORRA-0298_SpiceRack | PASS | 11512 | 1 | 0.68 x 0.11 x 0.61 |  |
 | ORRA-0299_CommunalTable | PASS | 6956 | 4 | 2.60 x 0.92 x 0.76 |  |
 | ORRA-0300_StoneWashBasin | PASS | 9752 | 7 | 1.02 x 0.61 x 1.21 |  |
 

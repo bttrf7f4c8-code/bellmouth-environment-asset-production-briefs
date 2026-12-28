@@ -26,3 +26,9 @@
 * 1056 has two states, no rolling movement. 0554 needs two linked turns; the second leaf hangs on the first.
 * The shaft under 0544 and 1044 ends at 0.62 and 0.67 m. The cellar below is not modelled.
 * The plants of 0557 and the ten pots of 1057 are part of the mesh and always the same. Turn or mix them on long fronts.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0545_TelescopeDoor_Track`: on the board behind the track, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.

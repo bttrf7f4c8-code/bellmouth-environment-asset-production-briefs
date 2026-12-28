@@ -25,7 +25,7 @@ def crab_form(K, C, legs, claws, plump=1., tilt=0.):
 class Place_:
     def __init__(s, C, k, M): s.C, s.k, s.M = A(C, float), k, M
     def __call__(s, p): return s.C + s.k * (A(p, float) - (0, 0, .037)) @ s.M.T + A([0, 0, .037 * s.k])
-def crabeyes(b, T, seed, up=1.): [(eye(b, T((.0452, e * .0182, .0412 + .0160 * up)), .0034 * T.k, T.M @ A([.60, e * .45, .66]), "dark", seed, 16, .95), lathe(b, [(0, 0), (.0034 * T.k, 0), (.0025 * T.k, .0050 * T.k), (.0026 * T.k, .0120 * T.k * up), (.0034 * T.k, .0150 * T.k * up), (.0033 * T.k, .0165 * T.k * up), (0, .0168 * T.k * up)], T((.0385, e * .0150, .0420)), T.M @ A([.38, e * .18, .90]), 14, HORN, seed, closed=False)) for e in (-1, 1)]
+def crabeyes(b, T, seed, up=1.): [crabeye(b, T, T.M, T.k, seed, e, up) for e in (-1, 1)]
 YK = .34; YL = {}
 for _k, (_x, _y, _r) in enumerate(((.034, .066, 1.), (.010, .078, 1.), (-.018, .074, 1.), (-.042, .058, .9))):
     for _e in (-1, 1): _o = A([.018 - .0135 * _k, _e * .040, .025]); _t = A([_x, _e * _y, .0010]); YL[_k, _e] = (_o * .30 + _t * .70 + A([-.004, _e * .012, .026 * _r]), _o * .02 + _t * .98 + A([0, _e * .010, .016 * _r]), _t)

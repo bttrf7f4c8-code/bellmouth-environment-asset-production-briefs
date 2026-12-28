@@ -45,7 +45,7 @@ Four companion meshes come with them: the pump lever, the gutter outlet and the 
 | ORRA-0254_SolarWaterFrame | primary | 1.23 x 2.25 x 1.78 | one-off | 4,952 | 2 | centre between the feet at ground level; the glass faces +X, towards the sun |
 | ORRA-0255_LampPostFluted | primary | 0.46 x 0.65 x 3.35 | one-off | 4,704 | 3 | centre of the base at ground level |
 | ORRA-0256_HoodedWallLantern | primary | 0.31 x 0.48 x 0.54 | one-off | 5,296 | 1 | wall plane at the height of the hood rim; the lamp faces -Y (Unreal: +Y) |
-| ORRA-0257_UtilityCabinet | primary | 1.26 x 0.64 x 1.83 | one-off | 10,148 | 1 | centre at ground level; the doors are on -Y (Unreal: +Y) |
+| ORRA-0257_UtilityCabinet | primary | 1.26 x 0.64 x 1.83 | one-off | 10,316 | 1 | centre at ground level; the doors are on -Y (Unreal: +Y) |
 | ORRA-0258_SlattedWasteBin | primary | 0.63 x 0.62 x 1.22 | one-off | 9,580 | 1 | centre of the base at ground level |
 | ORRA-0259_StormDrainOutlet | primary | 2.71 x 2.75 x 1.84 | one-off | 18,876 | 9 | centre of the wall face at the apron floor; water leaves towards -Y (Unreal: +Y) |
 | ORRA-0260_WaterTreatmentShed | primary | 4.68 x 5.28 x 3.75 | one-off | 47,762 | 5 | centre of the shed at ground level; the door is on -Y (Unreal: +Y), the open settling tank behind it on +Y |
@@ -69,8 +69,8 @@ Four companion meshes come with them: the pump lever, the gutter outlet and the 
 | ORRA-0294_ServingPlate | primary | 0.3 x 0.3 x 0.03 | one-off | 3,840 | 1 | centre of the base at ground level |
 | ORRA-0295_ServingSpoon | primary | 0.29 x 0.06 x 0.03 | one-off | 2,202 | 2 | end of the handle, resting on the table; the spoon points to +X |
 | ORRA-0296_CuttingBoard | primary | 0.57 x 0.26 x 0.08 | one-off | 2,814 | 2 | centre of the board, resting on the table; the handle is on +X |
-| ORRA-0297_PantryCabinet | primary | 1.3 x 0.57 x 2.03 | one-off | 18,704 | 1 | centre at floor level; the doors are on -Y (Unreal: +Y) |
-| ORRA-0298_SpiceRack | primary | 0.68 x 0.11 x 0.61 | one-off | 11,464 | 1 | wall plane, middle of the lower edge; it faces -Y (Unreal: +Y) |
+| ORRA-0297_PantryCabinet | primary | 1.3 x 0.57 x 2.03 | one-off | 18,872 | 1 | centre at floor level; the doors are on -Y (Unreal: +Y) |
+| ORRA-0298_SpiceRack | primary | 0.68 x 0.11 x 0.61 | one-off | 11,512 | 1 | wall plane, middle of the lower edge; it faces -Y (Unreal: +Y) |
 | ORRA-0299_CommunalTable | primary | 2.6 x 0.92 x 0.76 | one-off | 6,956 | 4 | centre of the base at ground level |
 | ORRA-0300_StoneWashBasin | primary | 1.02 x 0.61 x 1.21 | one-off | 9,752 | 7 | centre at floor level; the back board on +Y stands 0.30 m behind the pivot, against the wall |
 
@@ -123,38 +123,40 @@ Four companion meshes come with them: the pump lever, the gutter outlet and the 
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_BreadCrust | 0.25 | 512 px |
-| M_BM_CandleWax | 0.25 | 256 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_ClothStriped | 1.0 | 1024 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_GlazedCeramic | 0.5 | 1024 px |
-| M_BM_GlazedCream | 0.5 | 1024 px |
-| M_BM_HarborCopperPatina | 1.0 | 1024 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_KitchenCopper | 0.5 | 1024 px |
-| M_BM_KitchenTimber | 1.0 | 1024 px |
-| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LimePlaster | 4.0 | 2048 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_NoticePaper | 0.6 | 1024 px |
-| M_BM_OvenBrick | 0.5 | 1024 px |
-| M_BM_PaintSageGreen | 1.0 | 1024 px |
-| M_BM_PaintSlateBlue | 1.0 | 1024 px |
-| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_SailCanvas | 1.0 | 1024 px |
-| M_BM_SoilTilled | 1.0 | 1024 px |
-| M_BM_StovePolish | 1.0 | 1024 px |
-| M_BM_StrawPacked | 0.5 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_WillowRod | 0.25 | 512 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_BreadCrust | 0.25 | 512 px |  |
+| M_BM_CandleWax | 0.25 | 256 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_ClothStriped | 1.0 | 1024 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_GlazedCeramic | 0.5 | 1024 px |  |
+| M_BM_GlazedCream | 0.5 | 1024 px |  |
+| M_BM_HarborCopperPatina | 1.0 | 1024 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_KitchenCopper | 0.5 | 1024 px |  |
+| M_BM_KitchenTimber | 1.0 | 1024 px |  |
+| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LimePlaster | 4.0 | 2048 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_NoticePaper | 0.6 | 1024 px |  |
+| M_BM_OvenBrick | 0.5 | 1024 px |  |
+| M_BM_PaintSageGreen | 1.0 | 1024 px |  |
+| M_BM_PaintSlateBlue | 1.0 | 1024 px |  |
+| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_SailCanvas | 1.0 | 1024 px |  |
+| M_BM_SoilTilled | 1.0 | 1024 px |  |
+| M_BM_StovePolish | 1.0 | 1024 px |  |
+| M_BM_StrawPacked | 0.5 | 1024 px |  |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_WillowRod | 0.25 | 512 px |  |
 
 ## What was checked
 
@@ -187,3 +189,9 @@ Warnings:
 ## Changes
 
 * 2026-12-26: the wall plates of ORRA-0256 (lantern) and ORRA-0289 (cookware rack) had stuck 3 cm and 1.2 cm into the wall. They now lie flat on y = 0. No other mesh changed.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0257_UtilityCabinet`, `0297_PantryCabinet` and `0298_SpiceRack`: a thin loose tongue inside the boards closes the open joints of 4 mm, so no light comes through in the back and the sides. The back of `0298` now reaches the top shelf. Origin, collision and material names are unchanged.

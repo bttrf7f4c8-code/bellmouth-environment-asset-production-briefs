@@ -19,7 +19,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1412_Plane_WingLeft | PASS | 3988 | 5 | 2.06 x 5.88 x 1.78 |  |
 | ORRA-1412_Plane_WingRight | PASS | 3892 | 5 | 1.75 x 5.88 x 1.78 |  |
 | ORRA-1412_Plane_Propeller | PASS | 2452 | 2 | 0.16 x 0.21 x 2.20 |  |
-| ORRA-1412_Plane_CockpitFront | PASS | 57484 | 2 | 2.47 x 1.53 x 1.22 |  |
+| ORRA-1412_Plane_CockpitFront | PASS | 57628 | 2 | 2.47 x 1.53 x 1.22 |  |
 | ORRA-1412_Plane_WheelChocks | WARN | 1960 | 2 | 0.79 x 0.47 x 0.14 | WARN `texel_density`: M_BM_RopeFibre: 2.37x the density its 0.125 m tile implies |
 | ORRA-1412_Plane_BoardingSteps | PASS | 8686 | 3 | 0.94 x 1.08 x 1.64 |  |
 

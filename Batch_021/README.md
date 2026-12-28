@@ -247,3 +247,9 @@ by their connection points; water, paving and the ground behind are stand-ins an
 The pieces named here were built again; import them again if you already have them.
 
 * `1084_MooringRing_ChainPocket`: doubled faces in the pocket removed and its back closed. The back of the block now ends 20 cm nearer to the quay face (total depth 0.57 m instead of 0.77 m); this part lies inside the quay wall. Origin, front, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1092_CargoWinch_QuayCapstan`: on the ribs of the drum, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.

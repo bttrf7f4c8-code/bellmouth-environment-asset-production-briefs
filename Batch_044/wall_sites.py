@@ -51,13 +51,14 @@ def frame_parts(ctx, L, H, t, seed, holes, sills, posts, rails=(), braces=(), he
     """Timber frame from explicit members. sills = (u0, u1, z) lower beams, posts = (u, width, z0[, material])."""
     b = ctx.b; surf(ctx, BACK(L, t), 0, L, 0, H, mir(L, holes), PLASTER, 0., .5, weather(L, 78, 0, 0, 0, .2))
     [bx(b, FR, a, c, z, z + .20, -.16, .014, m[0] if m else TIMBER, ctx.sd("si"), **J_) for a, c, z, *m in sills]; bx(b, FR, 0, L, H - head, H, -.16, .014, TIMBER, 2, **J_)
-    for u, w, z0, *m in posts: a, c = max(0, u - w / 2), min(L, u + w / 2); bx(b, FR, a, c, z0 + .195, H - head + .005, -.16, 0, m[0] if m else TIMBER, 3 if u in (0, L) else ctx.sd("po"), "v", **J_); [peg(ctx, FR, min(max(u, .06), L - .06) + e, H - head / 2, .014) for e in (-.03, .03)]
+    for i, (u, w, z0, *m) in enumerate(posts): a, c = max(0, u - w / 2), min(L, u + w / 2); k = .0015 * sum(abs(u - q[0]) < (w + q[1]) / 2 - .001 for q in posts[:i]); bx(b, FR, a, c, z0 + .195, H - head + .005, -.16 + k, -k, m[0] if m else TIMBER, 3 if u in (0, L) else ctx.sd("po"), "v", **J_); [peg(ctx, FR, min(max(u, .06), L - .06) + e, H - head / 2, .014) for e in (-.03, .03)]
     for a, c, z, *m in rails: bx(b, FR, a, c, z - .06, z + .06, -.16, -.003, m[0] if m else TIMBER, ctx.sd("ra"), **K_)
     for p0, p1, bow, w in braces: brace(ctx, p0, p1, bow, w)
+def ins(o, e=.002): return dict(o, x0=o["x0"] + e, x1=o["x1"] - e, z1=o["z1"] - e, z0=o["z0"] + (e if o["type"] == "window" else 0))          # lining 2 mm in front of the posts
 def frame_quay(seed):
     ctx = Ctx(seed); b, L, H, t = ctx.b, 4., 3., .20; s = site(ctx, L, lambda x, y: QG); d = dict(type="door", x0=1.02, x1=2.14, z0=0., z1=2.20, id="door"); w = dict(type="window", x0=2.86, x1=3.62, z0=1.34, z1=2.36, leaves=1, cols=2, rows=3); H_ = [(d["x0"], d["x1"], -.01, d["z1"]), (w["x0"], w["x1"], w["z0"], w["z1"])]
     surf(ctx, FR, 0, L, 0, H, H_, PLASTER, .008, .20, weather(L, seed % 991, 0, .08, .06, .32, .5), -.036); frame_parts(ctx, L, H, t, seed, H_, [(0, .96, 0.), (2.20, L, 0.)], [(0, .24, 0.), (L, .24, 0.), (.96, .12, -.2), (2.20, .12, -.2), (2.80, .12, 0.), (3.68, .12, 0.)], [(1.02, 2.14, 2.26), (2.86, 3.62, 1.28), (2.86, 3.62, 2.42), (.12, .90, 1.28)], [((.16, 1.36), (.86, 2.72), .05, .11)])
-    reveal(ctx, FR, d, t, TIMBER, floor=False); door(ctx, FR, d, t, P_RED); reveal(ctx, FR, w, t, TIMBER); window(ctx, FR, w, P_CREAM, .07)
+    reveal(ctx, FR, ins(d), t, TIMBER, floor=False); door(ctx, FR, d, t, P_RED); reveal(ctx, FR, ins(w), t, TIMBER); window(ctx, FR, w, P_CREAM, .07)
     for a, c in ((.0, .90), (2.26, 4.)):                                       # lapped tarred boards on the lower wall
         for k in range(6): z = .205 + .165 * k; strut(b, (a + .001, -.034, z + .09), (c - .001, -.034, z + .09), .020, .190, TARRED, key_seed(seed, "lap", k, a > 1), up=(0, .10, 1), r=.004, grime=.5, wet=.1)
         bx(b, FR, a, c, 1.205, 1.235, -.04, .072, COPPER, ctx.sd("dr"), r=.004, grime=.45)

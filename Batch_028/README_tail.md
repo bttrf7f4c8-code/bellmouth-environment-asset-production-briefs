@@ -2,7 +2,7 @@
 * **Glass** slots (`M_BM_LampGlass`, `M_BM_PaneGlass`, stove door, jars, pantry doors) have no texture and need a translucent material. Nanite does not render translucent sections: switch it off for these
   meshes or split the glass off.
 * **Water** (`0800`, `1300`) is its own slot without texture. Use the water material of the project.
-* **Plants** (`0796`, `0798`) use the shared leaf atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage. The vertex colours carry the wind data; indoors set the wind strength to zero.
+* **Plants** (`0796`, `0798`) use the shared leaf atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed). The vertex colours carry the wind data; indoors set the wind strength to zero.
 * **Bread crumb** (`M_BM_BreadCrumb`) is new in this batch. A little subsurface scattering helps.
 
 ## Pictures
@@ -28,3 +28,10 @@ walls, floors and ceilings are stand-ins and not part of the delivery.
 * **Hall table:** seven people on each long side is close; six sit comfortably.
 * **Oven mouths:** the open mouth of `1282` is 0.9 m deep and closed behind; the dome inside is not modelled.
 * **The pantry wall has about 107,000 triangles**, most of them in fruit, loaves and jars. Use Nanite for the opaque part, or a reduced LOD.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0783_TiledArch_FireBasket` and `1282_TownOven_TwoMouths`: the sawn ends of the logs show end grain and rings; before, they carried the bark texture. In `1282` the mortar of the four chimney walls no longer shares a plane at the corners. Origin, size, connection points, collision and material names are unchanged.
+* `0784_GreenCupboard_KneadingSlide` and `1297_PantryWall_ThreeBays`: a thin loose tongue inside the boards closes the open joints of 4 mm, so no light comes through. Origin, collision and material names are unchanged.

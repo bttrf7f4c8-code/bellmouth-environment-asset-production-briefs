@@ -1,16 +1,8 @@
 # Validation: Batch_068
 
-78 assets re-imported in Blender 5.2.6 LTS: **41 pass, 37 pass with warnings, 0 fail**. Batch-level checks: PASS.
+78 assets re-imported in Blender 5.2.6 LTS: **42 pass, 36 pass with warnings, 0 fail**. Batch-level checks: PASS.
 
 This covers the files only. Nothing here was tested in Unreal.
-
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_ClamShell_BC.png`, `T_BM_ClamShell_N.png`, `T_BM_ClamShell_ORM.png`: invalid values in a few pixels at the hinge had left black pixels in BC and N and turned the occlusion channel of the whole picture black, so that shells came out far too dark; repaired, and the hinge edge now meets the rim edge.
-- `T_BM_Anemone_BC.png`: feeler tips that run over the edge of the picture ended in a hard dark spot; the upper and lower edge now meet.
-- `T_BM_DragonflyWing_BC.png`, `T_BM_DragonflyWing_N.png`, `T_BM_DragonflyWing_ORM.png`: wing tips and hinges that run over the edge of the picture; the upper and lower edge of both wings now meet.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
 
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
@@ -41,11 +33,11 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2426_Butterfly_DrinkingAtMud | WARN | 24248 | 1 | 0.18 x 0.14 x 0.09 | WARN `texel_density`: M_BM_Eyes: 2.97x the density its 0.02 m tile implies |
 | ORRA-2426_Butterfly_Drinking_NoMud | WARN | 11976 | 1 | 0.07 x 0.06 x 0.07 | WARN `texel_density`: M_BM_Eyes: 2.97x the density its 0.02 m tile implies |
 | ORRA-2926_Butterfly_WornOnSeedHead | WARN | 37212 | 1 | 0.11 x 0.13 x 0.35 | WARN `texel_density`: M_BM_Eyes: 2.07x the density its 0.02 m tile implies |
-| ORRA-1927_Dragonfly_UnderABentLeaf | PASS | 10804 | 1 | 0.34 x 0.06 x 0.45 |  |
-| ORRA-1927_Dragonfly_Hanging_NoLeaf | PASS | 10096 | 1 | 0.10 x 0.02 x 0.08 |  |
-| ORRA-2427_DarkWinged_AtTheStream | WARN | 11190 | 1 | 0.15 x 0.12 x 0.36 | WARN `texel_density`: M_BM_Eyes: 2.15x the density its 0.02 m tile implies |
-| ORRA-2927_Dragonfly_TailRaised_OnStone | WARN | 17046 | 1 | 0.17 x 0.13 x 0.07 | WARN `degenerate_triangles`: 2 of 17046 triangles have (near) zero area |
-| ORRA-2927_Dragonfly_TailRaised_NoStone | WARN | 10932 | 1 | 0.08 x 0.09 x 0.03 | WARN `degenerate_triangles`: 2 of 10932 triangles have (near) zero area |
+| ORRA-1927_Dragonfly_UnderABentLeaf | PASS | 10972 | 1 | 0.34 x 0.06 x 0.45 |  |
+| ORRA-1927_Dragonfly_Hanging_NoLeaf | PASS | 10264 | 1 | 0.10 x 0.02 x 0.08 |  |
+| ORRA-2427_DarkWinged_AtTheStream | PASS | 11358 | 1 | 0.15 x 0.12 x 0.36 |  |
+| ORRA-2927_Dragonfly_TailRaised_OnStone | WARN | 17214 | 1 | 0.17 x 0.13 x 0.07 | WARN `degenerate_triangles`: 2 of 17214 triangles have (near) zero area |
+| ORRA-2927_Dragonfly_TailRaised_NoStone | WARN | 11100 | 1 | 0.08 x 0.09 x 0.03 | WARN `degenerate_triangles`: 2 of 11100 triangles have (near) zero area |
 | ORRA-1939_DomedNest_UnderALedge | PASS | 56496 | 5 | 0.50 x 0.38 x 0.44 |  |
 | ORRA-1939_DomedNest_Hatchlings_Alone | PASS | 73784 | 1 | 0.18 x 0.17 x 0.16 |  |
 | ORRA-2439_FloatingNest_InTheReed | WARN | 40431 | 1 | 0.94 x 1.06 x 1.54 | WARN `texel_density`: M_BM_EggShell: 0.363x the density its 0.03 m tile implies |
@@ -68,10 +60,10 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-1936_PackAnimal_TailToTheWind | WARN | 116098 | 4 | 1.95 x 0.72 x 1.35 | WARN `texel_density`: M_BM_SkinPackWind: 0.277x the density its 4.2148 m tile implies; M_BM_Eyes: 0.214x the density its 0.02 m tile implies |
 | ORRA-2436_PackAnimal_WadingToDrink | WARN | 109426 | 4 | 2.01 x 0.66 x 1.36 | WARN `texel_density`: M_BM_SkinPackWade: 0.28x the density its 4.2691 m tile implies; M_BM_Eyes: 0.214x the density its 0.02 m tile implies |
 | ORRA-2936_PackAnimal_AsleepHeadBack | WARN | 103990 | 3 | 2.11 x 1.13 x 0.89 | WARN `texel_density`: M_BM_SkinPackLying: 0.278x the density its 3.9498 m tile implies; M_BM_Eyes: 0.214x the density its 0.02 m tile implies |
-| ORRA-1928_Crab_UnderALedge | PASS | 39472 | 3 | 0.54 x 0.47 x 0.17 |  |
-| ORRA-1928_Crab_Buried_Alone | PASS | 23332 | 1 | 0.21 x 0.17 x 0.05 |  |
-| ORRA-2428_Crab_Swimming | PASS | 33404 | 1 | 0.34 x 0.29 x 0.09 |  |
-| ORRA-2928_Crab_ClawGrowingBack | PASS | 28980 | 1 | 0.32 x 0.30 x 0.10 |  |
+| ORRA-1928_Crab_UnderALedge | PASS | 39824 | 3 | 0.54 x 0.47 x 0.17 |  |
+| ORRA-1928_Crab_Buried_Alone | PASS | 23684 | 1 | 0.21 x 0.17 x 0.05 |  |
+| ORRA-2428_Crab_Swimming | PASS | 33756 | 1 | 0.34 x 0.29 x 0.09 |  |
+| ORRA-2928_Crab_ClawGrowingBack | PASS | 29332 | 1 | 0.32 x 0.30 x 0.10 |  |
 | ORRA-1929_Fish_RestingOnTheBottom | PASS | 18444 | 1 | 0.35 x 0.20 x 0.10 |  |
 | ORRA-2429_Fish_SeaRunSilver | PASS | 15108 | 1 | 0.59 x 0.12 x 0.18 |  |
 | ORRA-2929_Fish_ScarredRubbing | PASS | 16220 | 1 | 0.44 x 0.18 x 0.15 |  |

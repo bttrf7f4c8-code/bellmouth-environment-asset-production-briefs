@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0701_PlanterTable_Yard | PASS | 20468 | 3 | 1.41 x 0.75 x 1.03 |  |
@@ -29,9 +23,9 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0714_ReedScreen_Movable | WARN | 26776 | 3 | 1.42 x 0.68 x 1.64 | WARN `texel_density`: M_BM_RopeFibre: 3.25x the density its 0.125 m tile implies |
 | ORRA-0715_GardenGateway_StonePiers | PASS | 9824 | 2 | 2.25 x 0.64 x 1.59 |  |
 | ORRA-0715_GardenGateway_GreenLeaf | WARN | 3560 | 1 | 1.01 x 0.08 x 1.31 | WARN `pivot`: origin is 0.060 m outside the bounds |
-| ORRA-0716_LeanToFrame_WallGlass | PASS | 23390 | 2 | 2.13 x 1.32 x 1.58 |  |
+| ORRA-0716_LeanToFrame_WallGlass | PASS | 23186 | 2 | 2.13 x 1.32 x 1.58 |  |
 | ORRA-0717_CompostBasket_Wattle | PASS | 41038 | 1 | 1.08 x 1.08 x 1.88 |  |
-| ORRA-0718_ToolCupboard_TwoDoors | WARN | 13080 | 1 | 1.31 x 0.96 x 2.10 | WARN `texel_density`: M_BM_RopeFibre: 2.98x the density its 0.125 m tile implies |
+| ORRA-0718_ToolCupboard_TwoDoors | WARN | 13200 | 1 | 1.31 x 0.96 x 2.10 | WARN `texel_density`: M_BM_RopeFibre: 2.98x the density its 0.125 m tile implies |
 | ORRA-0719_GatheringTrug_Vegetables | PASS | 10912 | 1 | 0.58 x 0.38 x 0.41 |  |
 | ORRA-0720_HayCock_ThreePoles | WARN | 22280 | 1 | 1.94 x 1.95 x 1.76 | WARN `texel_density`: M_BM_RopeFibre: 2.97x the density its 0.125 m tile implies |
 | ORRA-1201_TierBed_LongTwoLevel | PASS | 56540 | 6 | 4.85 x 1.95 x 1.72 |  |

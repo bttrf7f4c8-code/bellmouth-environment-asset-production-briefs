@@ -6,7 +6,7 @@
  "batch": "Batch_025",
  "blender": "5.2.6 LTS",
  "partial": false,
- "manifest_sha256": "ff01a92150d8b8c6df849ce7b9245c74c219817938552e524f626899f8b9f07f",
+ "manifest_sha256": "3d95581dab62cffc7bfe7641433fde963887ccd6fd00b577f411a24921ac6de3",
  "thresholds": {
   "bounds_m": 0.002,
   "transform": 0.0001,
@@ -39,6 +39,7 @@
   "seam_m": 0.001,
   "seam_plane_m": 0.0005,
   "seam_warn_share": 0.01,
+  "seam_back_m": 0.006,
   "color_eps": 0.001
  },
  "scope": "File-level checks in Blender only. Not tested in Unreal.",
@@ -588,20 +589,6 @@
    }
   }
  ],
- "corrections": [
-  {
-   "date": "2026-12-27",
-   "after_this_check": true,
-   "reason": "the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step",
-   "files": [
-    {
-     "path": "textures/T_BM_RopeFibre_BC.png",
-     "sha256_before": "7898eff25b6ef1e6ac1cd63b28bf60289436aff81a9b85046756f55d79c97adc",
-     "sha256": "84b4907c059a49019aec4280b3efcec1e7f1d0ade51c28bcce290b9815c45f59"
-    }
-   ]
-  }
- ],
  "assets": [
   {
    "asset_id": "ORRA-0701",
@@ -996,7 +983,7 @@
      31.9489
     ]
    },
-   "seconds": 0.5,
+   "seconds": 0.34,
    "result": "PASS"
   },
   {
@@ -1724,7 +1711,7 @@
      11.7629
     ]
    },
-   "seconds": 0.12,
+   "seconds": 0.17,
    "result": "WARN"
   },
   {
@@ -2073,7 +2060,7 @@
      46.1754
     ]
    },
-   "seconds": 0.91,
+   "seconds": 1.09,
    "result": "WARN"
   },
   {
@@ -2390,7 +2377,7 @@
      11.7459
     ]
    },
-   "seconds": 0.17,
+   "seconds": 0.35,
    "result": "PASS"
   },
   {
@@ -2709,7 +2696,7 @@
      8.32891
     ]
    },
-   "seconds": 0.1,
+   "seconds": 0.14,
    "result": "WARN"
   },
   {
@@ -3068,7 +3055,7 @@
      12.1603
     ]
    },
-   "seconds": 0.26,
+   "seconds": 0.09,
    "result": "WARN"
   },
   {
@@ -3407,7 +3394,7 @@
      13.5464
     ]
    },
-   "seconds": 0.16,
+   "seconds": 0.27,
    "result": "WARN"
   },
   {
@@ -3774,7 +3761,7 @@
      19.6454
     ]
    },
-   "seconds": 0.2,
+   "seconds": 0.35,
    "result": "WARN"
   },
   {
@@ -4097,7 +4084,7 @@
      24.3688
     ]
    },
-   "seconds": 0.27,
+   "seconds": 0.54,
    "result": "WARN"
   },
   {
@@ -4412,7 +4399,7 @@
      6.7151
     ]
    },
-   "seconds": 0.07,
+   "seconds": 0.09,
    "result": "PASS"
   },
   {
@@ -4692,7 +4679,7 @@
      0.848841
     ]
    },
-   "seconds": 0.05,
+   "seconds": 0.08,
    "result": "WARN"
   },
   {
@@ -5344,7 +5331,7 @@
      2.27806
     ]
    },
-   "seconds": 0.12,
+   "seconds": 0.11,
    "result": "WARN"
   },
   {
@@ -5657,7 +5644,7 @@
      18.0025
     ]
    },
-   "seconds": 0.2,
+   "seconds": 0.34,
    "result": "WARN"
   },
   {
@@ -6022,7 +6009,7 @@
      23.6733
     ]
    },
-   "seconds": 0.17,
+   "seconds": 0.21,
    "result": "PASS"
   },
   {
@@ -6327,7 +6314,7 @@
      16.9977
     ]
    },
-   "seconds": 0.06,
+   "seconds": 0.13,
    "result": "WARN"
   },
   {
@@ -6339,7 +6326,7 @@
     {
      "check": "file_present",
      "level": "PASS",
-     "reason": "1.15 MB"
+     "reason": "1.14 MB"
     },
     {
      "check": "finite_coords",
@@ -6425,7 +6412,7 @@
     {
      "check": "counts",
      "level": "PASS",
-     "reason": "23390 triangles, 16280 vertices"
+     "reason": "23186 triangles, 16176 vertices"
     },
     {
      "check": "material_slots",
@@ -6435,7 +6422,7 @@
       "triangles_per_slot": {
        "M_BM_LimestoneWeathered": 2288,
        "M_BM_JointGrit": 12,
-       "M_BM_GlazedCream": 5160,
+       "M_BM_GlazedCream": 4956,
        "M_BM_PaneGlass": 180,
        "M_BM_BrassAged": 648,
        "M_BM_CastIron": 480,
@@ -6464,9 +6451,9 @@
     {
      "check": "uv_area",
      "level": "PASS",
-     "reason": "0 of 23390 triangles (0.00%) have no UV area",
+     "reason": "0 of 23186 triangles (0.00%) have no UV area",
      "data": {
-      "mirrored_uv_share": 0.4372
+      "mirrored_uv_share": 0.441
      }
     },
     {
@@ -6577,15 +6564,15 @@
      "level": "PASS",
      "reason": "0 zero-length/non-finite, 0.05% of corners oppose their face",
      "data": {
-      "corners": 19791
+      "corners": 19689
      }
     },
     {
      "check": "winding",
      "level": "PASS",
-     "reason": "80 closed shells face outward",
+     "reason": "79 closed shells face outward",
      "data": {
-      "closed_shells": 80
+      "closed_shells": 79
      }
     },
     {
@@ -6661,10 +6648,10 @@
      "reason": "not declared as continuously tiling"
     }
    ],
-   "sha256": "9c91847afa82f04591d0d0759aba77225ced3694d5c8a2710b7a4550ab0e8cd0",
-   "bytes": 1148812,
-   "triangles": 23390,
-   "vertices": 16280,
+   "sha256": "ecdabe88dcd6ad74db0f73acaf6401b62c18fd318e1bb24334202698daac2fa2",
+   "bytes": 1140364,
+   "triangles": 23186,
+   "vertices": 16176,
    "bounds_min_m": [
     -1.06624,
     -1.30836,
@@ -6680,7 +6667,7 @@
     1.31565,
     1.57788
    ],
-   "surface_area_m2": 25.526,
+   "surface_area_m2": 25.083,
    "material_slots": [
     "M_BM_LimestoneWeathered",
     "M_BM_JointGrit",
@@ -6695,36 +6682,36 @@
    ],
    "ucx_hulls": 2,
    "geometry_fingerprint": {
-    "hash": "c651b42a9daf7d41fdf9fc06",
-    "triangles": 23390,
-    "vertices": 16280,
-    "area_m2": 25.52582,
+    "hash": "df51e7431813424391fc7e26",
+    "triangles": 23186,
+    "vertices": 16176,
+    "area_m2": 25.08254,
     "dims_m": [
      2.1301,
      1.3156,
      1.5779
     ],
     "moments": [
-     0.47692,
-     0.0881225,
-     0.237204,
-     -0.0139153,
-     0.00845799,
-     0.0291427
+     0.479132,
+     0.0880563,
+     0.240721,
+     -0.0141459,
+     0.00861736,
+     0.0286201
     ],
     "third": [
-     0.00312195,
-     0.00243993,
-     0.0528515
+     0.00318767,
+     0.00156539,
+     0.0514611
     ],
     "shape": [
-     0.102262,
-     0.30235,
-     0.595388,
-     31.8179
+     0.101825,
+     0.304191,
+     0.593985,
+     31.0462
     ]
    },
-   "seconds": 0.17,
+   "seconds": 0.34,
    "result": "PASS"
   },
   {
@@ -7096,7 +7083,7 @@
      38.2606
     ]
    },
-   "seconds": 0.47,
+   "seconds": 0.34,
    "result": "PASS"
   },
   {
@@ -7194,7 +7181,7 @@
     {
      "check": "counts",
      "level": "PASS",
-     "reason": "13080 triangles, 6930 vertices"
+     "reason": "13200 triangles, 7010 vertices"
     },
     {
      "check": "material_slots",
@@ -7203,7 +7190,7 @@
      "data": {
       "triangles_per_slot": {
        "M_BM_LimestoneWeathered": 312,
-       "M_BM_TimberWeathered": 7820,
+       "M_BM_TimberWeathered": 7940,
        "M_BM_PaintHullGreen": 1896,
        "M_BM_CastIron": 1008,
        "M_BM_KitchenTimber": 216,
@@ -7231,9 +7218,9 @@
     {
      "check": "uv_area",
      "level": "PASS",
-     "reason": "60 of 13080 triangles (0.46%) have no UV area",
+     "reason": "60 of 13200 triangles (0.45%) have no UV area",
      "data": {
-      "mirrored_uv_share": 0.1887,
+      "mirrored_uv_share": 0.1915,
       "where_m": [
        [
         -0.401,
@@ -7319,12 +7306,12 @@
        0.0,
        0.0,
        0.0,
-       0.025
+       0.011
       ],
       "max": [
        0.35,
        0.41,
-       0.941,
+       0.962,
        0.995
       ],
       "constant_channels": []
@@ -7353,15 +7340,15 @@
      "level": "PASS",
      "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
      "data": {
-      "corners": 8844
+      "corners": 8854
      }
     },
     {
      "check": "winding",
      "level": "PASS",
-     "reason": "113 closed shells face outward",
+     "reason": "123 closed shells face outward",
      "data": {
-      "closed_shells": 113
+      "closed_shells": 123
      }
     },
     {
@@ -7405,10 +7392,10 @@
      "reason": "not declared as continuously tiling"
     }
    ],
-   "sha256": "8582fa723da20db60e999685690b2f79da8e62065d67a2a0d282d8d0ee0862de",
-   "bytes": 627852,
-   "triangles": 13080,
-   "vertices": 6930,
+   "sha256": "957f273e7ebe70f79f92fbd828ed327361a6e94c04f08448da6d257964d93f1c",
+   "bytes": 632300,
+   "triangles": 13200,
+   "vertices": 7010,
    "bounds_min_m": [
     -0.68659,
     -0.91731,
@@ -7424,7 +7411,7 @@
     0.95534,
     2.10318
    ],
-   "surface_area_m2": 21.586,
+   "surface_area_m2": 22.595,
    "material_slots": [
     "M_BM_LimestoneWeathered",
     "M_BM_TimberWeathered",
@@ -7437,36 +7424,36 @@
    ],
    "ucx_hulls": 1,
    "geometry_fingerprint": {
-    "hash": "79bc0bee8b23667e139933e0",
-    "triangles": 13080,
-    "vertices": 6930,
-    "area_m2": 21.586294,
+    "hash": "14b1f1344763aba4e1b629e1",
+    "triangles": 13200,
+    "vertices": 7010,
+    "area_m2": 22.59475,
     "dims_m": [
      1.307,
      0.9553,
      2.1032
     ],
     "moments": [
-     0.168959,
-     0.0664606,
-     0.435417,
-     0.00591753,
-     0.00174241,
-     -0.0107725
+     0.168203,
+     0.0657006,
+     0.421214,
+     0.00576844,
+     0.00160408,
+     -0.0113832
     ],
     "third": [
-     -0.00392416,
-     -0.00986467,
-     -0.0752259
+     -0.0037713,
+     -0.0105228,
+     -0.0655778
     ],
     "shape": [
-     0.0980884,
-     0.252363,
-     0.649548,
-     32.1782
+     0.099232,
+     0.257241,
+     0.643527,
+     34.4896
     ]
    },
-   "seconds": 0.11,
+   "seconds": 0.2,
    "result": "WARN"
   },
   {
@@ -7816,7 +7803,7 @@
      52.5679
     ]
    },
-   "seconds": 0.11,
+   "seconds": 0.17,
    "result": "PASS"
   },
   {
@@ -8134,7 +8121,7 @@
      25.0909
     ]
    },
-   "seconds": 0.22,
+   "seconds": 0.37,
    "result": "WARN"
   },
   {
@@ -8506,7 +8493,7 @@
      25.2939
     ]
    },
-   "seconds": 0.5,
+   "seconds": 0.66,
    "result": "PASS"
   },
   {
@@ -8902,7 +8889,7 @@
      24.5801
     ]
    },
-   "seconds": 1.49,
+   "seconds": 1.84,
    "result": "PASS"
   },
   {
@@ -9181,7 +9168,7 @@
      6.90906
     ]
    },
-   "seconds": 0.09,
+   "seconds": 0.12,
    "result": "PASS"
   },
   {
@@ -9551,7 +9538,7 @@
      12.9333
     ]
    },
-   "seconds": 1.51,
+   "seconds": 2.55,
    "result": "WARN"
   },
   {
@@ -9868,7 +9855,7 @@
      6.91005
     ]
    },
-   "seconds": 0.81,
+   "seconds": 1.09,
    "result": "PASS"
   },
   {
@@ -10168,7 +10155,7 @@
      6.67938
     ]
    },
-   "seconds": 0.19,
+   "seconds": 0.23,
    "result": "PASS"
   },
   {
@@ -10512,7 +10499,7 @@
      14.5015
     ]
    },
-   "seconds": 0.21,
+   "seconds": 0.3,
    "result": "PASS"
   },
   {
@@ -10859,7 +10846,7 @@
      11.8217
     ]
    },
-   "seconds": 0.46,
+   "seconds": 0.69,
    "result": "WARN"
   },
   {
@@ -11231,7 +11218,7 @@
      9.29198
     ]
    },
-   "seconds": 0.4,
+   "seconds": 0.52,
    "result": "WARN"
   },
   {
@@ -11611,7 +11598,7 @@
      4.63968
     ]
    },
-   "seconds": 0.35,
+   "seconds": 0.42,
    "result": "WARN"
   },
   {
@@ -11950,7 +11937,7 @@
      26.1115
     ]
    },
-   "seconds": 0.16,
+   "seconds": 0.21,
    "result": "PASS"
   },
   {
@@ -12230,7 +12217,7 @@
      2.82254
     ]
    },
-   "seconds": 0.05,
+   "seconds": 0.06,
    "result": "WARN"
   },
   {
@@ -12545,7 +12532,7 @@
      18.1124
     ]
    },
-   "seconds": 0.29,
+   "seconds": 0.13,
    "result": "PASS"
   },
   {
@@ -12833,7 +12820,7 @@
      2.72703
     ]
    },
-   "seconds": 0.05,
+   "seconds": 0.06,
    "result": "WARN"
   },
   {
@@ -13567,7 +13554,7 @@
      43.5357
     ]
    },
-   "seconds": 0.6,
+   "seconds": 0.29,
    "result": "WARN"
   },
   {
@@ -13888,7 +13875,7 @@
      17.0563
     ]
    },
-   "seconds": 0.33,
+   "seconds": 0.42,
    "result": "WARN"
   },
   {
@@ -14195,7 +14182,7 @@
      4.64373
     ]
    },
-   "seconds": 0.12,
+   "seconds": 0.16,
    "result": "PASS"
   },
   {
@@ -14500,7 +14487,7 @@
      8.48406
     ]
    },
-   "seconds": 0.07,
+   "seconds": 0.08,
    "result": "WARN"
   },
   {
@@ -14805,7 +14792,7 @@
      12.8494
     ]
    },
-   "seconds": 0.06,
+   "seconds": 0.08,
    "result": "WARN"
   },
   {
@@ -15134,7 +15121,7 @@
      17.8709
     ]
    },
-   "seconds": 0.28,
+   "seconds": 0.39,
    "result": "PASS"
   },
   {
@@ -15816,7 +15803,7 @@
      11.9392
     ]
    },
-   "seconds": 0.1,
+   "seconds": 0.11,
    "result": "WARN"
   },
   {
@@ -16139,7 +16126,7 @@
      21.3528
     ]
    },
-   "seconds": 0.21,
+   "seconds": 0.25,
    "result": "PASS"
   },
   {
@@ -16526,7 +16513,7 @@
      21.7168
     ]
    },
-   "seconds": 0.26,
+   "seconds": 0.38,
    "result": "PASS"
   },
   {
@@ -17218,7 +17205,7 @@
      30.7126
     ]
    },
-   "seconds": 0.33,
+   "seconds": 0.27,
    "result": "PASS"
   },
   {
@@ -17588,7 +17575,7 @@
      46.2868
     ]
    },
-   "seconds": 0.47,
+   "seconds": 0.78,
    "result": "WARN"
   },
   {
@@ -17960,7 +17947,7 @@
      43.6488
     ]
    },
-   "seconds": 1.05,
+   "seconds": 1.04,
    "result": "WARN"
   },
   {
@@ -18297,7 +18284,7 @@
      46.3384
     ]
    },
-   "seconds": 0.65,
+   "seconds": 0.66,
    "result": "PASS"
   }
  ]

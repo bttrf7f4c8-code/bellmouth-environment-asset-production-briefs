@@ -21,7 +21,7 @@ Nothing else moves. The winch, the hinged plate of 2609, the hanging bridges and
 
 * **Wet places** are painted in the red channel of the vertex colour (green moss, blue grime, alpha random). Without the wetness function of `UNREAL_IMPORT.md` the V4 pieces look dry.
 * **Water** is not part of any mesh. The notes in the manifest say where it runs in 1606, 1614, 2110 and 2112.
-* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage. The second UV set `Wind` carries the wind data as in the earlier batches: see `UNREAL_IMPORT.md`.
+* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed). The second UV set `Wind` carries the wind data as in the earlier batches: see `UNREAL_IMPORT.md`.
 
 ## Pictures
 
@@ -63,3 +63,9 @@ Warnings that remain on purpose:
 * Thin parts (chains, net cords, grating bars, rail wires) may shimmer in the distance.
 * Terrain pieces (1605, 1619, 2104, 2105, 2114, 2119, 2619) have open backs that belong into the ground. Sink them in or the rear shows.
 * Pieces with plants always carry the same plants. Turn or mix them.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1616_TideCauseway_ThreeMouths`, `2116_RampantBridge_Steps`, `2612_Culvert_ProppedArch` and `2616_Footbridge_IronMiddle`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. The bottom of `2116`, which lies in the ground, ends 8 mm higher. Origin, connection points, collision and material names are unchanged.

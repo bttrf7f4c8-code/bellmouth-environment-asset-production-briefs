@@ -33,3 +33,10 @@ finished meshes; walls, floors, beams, paving, the two hearths under the hood an
 The pieces named here were built again; import them again if you already have them.
 
 * `1327_CarKiln_ArchDoor`: the sawn end of the rail is closed over its whole height. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1327_CarKiln_ArchDoor`: 107 places where brick or mortar faces shared a plane are gone (3 small ones on hidden undersides are left), and mortar fills the black gaps between the door arch and the front wall. The outer size changes by up to 2.6 mm. Origin, connection points, collision and material names are unchanged.
+* `0821`, `0822`, `0823`, `1321`, `1322`, `1323` and `1338`: on the drawer bottoms and, in `1338`, the upright partitions, the grain of the wood now runs along the board, before it ran across it. Origin, connection points, collision and material names are unchanged.

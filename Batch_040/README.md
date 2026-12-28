@@ -59,8 +59,8 @@ The percentages are a starting point, not a measurement.
 | ORRA-0924_Fledgling | primary | 0.12 x 0.22 x 0.11 | one-off | 25,003 | 1 | top of the twig between the feet, looking along +X |
 | ORRA-0925_Moth_RoofWinged | primary | 0.03 x 0.02 x 0.01 | one-off | 9,836 | 1 | under the body on the surface it sits on, looking along +X |
 | ORRA-0926_Butterfly_FreshFromChrysalis | primary | 0.08 x 0.18 x 0.12 | one-off | 12,689 | 1 | point on the twig from which the chrysalis hangs |
-| ORRA-0927_Dragonfly_FreshOnReed | primary | 0.09 x 0.12 x 0.26 | one-off | 11,300 | 1 | foot of the reed |
-| ORRA-0928_CoastalCrab_Young | primary | 0.06 x 0.06 x 0.02 | one-off | 21,352 | 1 | under the body on the ground, looking along +X (it walks along Y) |
+| ORRA-0927_Dragonfly_FreshOnReed | primary | 0.09 x 0.12 x 0.26 | one-off | 11,468 | 1 | foot of the reed |
+| ORRA-0928_CoastalCrab_Young | primary | 0.06 x 0.06 x 0.02 | one-off | 21,508 | 1 | under the body on the ground, looking along +X (it walks along Y) |
 | ORRA-0929_RiverFish_Young | primary | 0.13 x 0.04 x 0.04 | one-off | 10,712 | 1 | centre of the body, looking along +X |
 | ORRA-0930_FrySchool | primary | 0.42 x 0.29 x 0.15 | one-off | 62,208 | 1 | centre of the school, swimming along +X |
 | ORRA-0931_SnailShells_Tiny | primary | 0.09 x 0.09 x 0.02 | one-off | 39,834 | 1 | centre of the group on the ground |
@@ -79,8 +79,8 @@ The percentages are a starting point, not a measurement.
 | ORRA-1424_Songbird_Singing | primary | 0.18 x 0.4 x 0.16 | one-off | 22,067 | 1 | top of the branch between the feet, looking along +X |
 | ORRA-1425_Moth_EyeSpots | primary | 0.1 x 0.18 x 0.03 | one-off | 18,820 | 1 | under the body on the surface it sits on, looking along +X |
 | ORRA-1426_TwilightButterfly_Basking | primary | 0.14 x 0.21 x 0.05 | one-off | 14,040 | 1 | under the feet, looking along +X |
-| ORRA-1427_Dragonfly_OnStickTip | primary | 0.2 x 0.13 x 0.16 | one-off | 15,169 | 1 | centre of the body, 8 mm above the tip of the stick |
-| ORRA-1428_CoastalCrab_ClawsUp | primary | 0.37 x 0.46 x 0.29 | one-off | 32,212 | 1 | under the body on the ground, looking along +X (it walks along Y) |
+| ORRA-1427_Dragonfly_OnStickTip | primary | 0.2 x 0.13 x 0.16 | one-off | 15,361 | 1 | centre of the body, 8 mm above the tip of the stick |
+| ORRA-1428_CoastalCrab_ClawsUp | primary | 0.37 x 0.46 x 0.29 | one-off | 32,364 | 1 | under the body on the ground, looking along +X (it walks along Y) |
 | ORRA-1429_RiverFish_Old | primary | 0.68 x 0.23 x 0.28 | one-off | 18,348 | 1 | centre of the body, looking along +X |
 | ORRA-1430_Shoal_TurningFish | primary | 1.67 x 1.58 x 0.63 | one-off | 67,528 | 1 | middle of the shoal; the leading fish swim along +X |
 | ORRA-1431_SnailShells_Large | primary | 0.23 x 0.2 x 0.07 | one-off | 30,548 | 1 | centre of the largest shell on the ground |
@@ -96,7 +96,7 @@ The percentages are a starting point, not a measurement.
 | ORRA-0924_Fledgling_NoTwig | companion | 0.08 x 0.06 x 0.11 | one-off | 24,890 | 1 | point between the feet; put it on the top of a branch 1 cm thick |
 | ORRA-1424_Songbird_Singing_NoBranch | companion | 0.12 x 0.06 x 0.16 | one-off | 21,876 | 1 | point between the feet; put it on the top of a branch 1.7 cm thick |
 | ORRA-0926_Butterfly_Fresh_NoTwig | companion | 0.05 x 0.02 x 0.07 | one-off | 12,612 | 1 | point from which the chrysalis hangs |
-| ORRA-1427_Dragonfly_Large_NoStick | companion | 0.12 x 0.13 x 0.03 | one-off | 15,112 | 1 | centre of the body, 8 mm above the surface it sits on |
+| ORRA-1427_Dragonfly_Large_NoStick | companion | 0.12 x 0.13 x 0.03 | one-off | 15,304 | 1 | centre of the body, 8 mm above the surface it sits on |
 | ORRA-0930_Fry_Single | companion | 0.04 x 0.01 x 0.01 | one-off | 972 | 1 | centre of the body, looking along +X |
 | ORRA-1430_ShoalFish_Single | companion | 0.17 x 0.04 x 0.07 | one-off | 1,468 | 1 | centre of the body, looking along +X |
 | ORRA-1438_Clam_LargeHalf | companion | 0.11 x 0.19 x 0.06 | one-off | 9,176 | 1 | centre on the ground |
@@ -227,7 +227,7 @@ Warnings:
 * ORRA-0923_Duckling: texel_density: M_BM_SkinDuckling: 0.292x the density its 0.2368 m tile implies
 * ORRA-0925_Moth_RoofWinged: texel_density: M_BM_Eyes: 4.59x the density its 0.02 m tile implies
 * ORRA-0926_Butterfly_FreshFromChrysalis: texel_density: M_BM_Eyes: 3.3x the density its 0.02 m tile implies
-* ORRA-0927_Dragonfly_FreshOnReed: texel_density: M_BM_DragonflyWing: 2.41x the density its 0.06 m tile implies; M_BM_Eyes: 2.01x the density its 0.02 m tile implies
+* ORRA-0927_Dragonfly_FreshOnReed: texel_density: M_BM_DragonflyWing: 2.41x the density its 0.06 m tile implies
 * ORRA-0928_CoastalCrab_Young: texel_density: M_BM_Eyes: 3.16x the density its 0.02 m tile implies
 * ORRA-0931_SnailShells_Tiny: texel_density: M_BM_SnailShell: 3.79x the density its 0.04 m tile implies
 * ORRA-0933_Leveret: texel_density: M_BM_SkinLeveret: 0.29x the density its 0.4806 m tile implies
@@ -257,7 +257,7 @@ Warnings:
 
 ## Materials to set up by hand
 * **Dragonfly wings** (`M_BM_DragonflyWing`) are partly transparent: Masked with dithering or Translucent, two-sided. Nanite does not take translucent slots.
-* **Leaves, grass and reed** are masked cards, two-sided foliage, the same atlas as in the flora batches.
+* **Leaves, grass and reed** are two-sided foliage without an opacity mask (real shapes, the atlas has no alpha channel), the same atlas as in the flora batches.
 * **Fur and feather spikes** use the skin material of the animal itself: opaque, one-sided, no masked cards.
 
 ## What goes together
@@ -292,3 +292,9 @@ Warnings:
 * **Hatchlings, eggs and nest are one mesh.** The empty nests are separate pieces.
 * **Collision is simple:** one box per animal, two or three for the burrows. Nobody can crawl into a hole.
 * **Fins, wings and hair are stiff.**
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0928_CoastalCrab_Young` and `1428_CoastalCrab_ClawsUp`: the eyes now stand on stalks that grow out of the shell and sit in a cup; before, the shell had torn faces and small holes in front of them; the textures `T_BM_SkinCrabYoung` and `T_BM_SkinCrabOld` were made again to fit. `0927` and both versions of `1427` (dragonflies): the eyes are closed at the back and sit on the head; before, they were open half shells that stood off it. Origin, size, connection points, collision and material names are unchanged.

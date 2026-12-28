@@ -74,7 +74,7 @@ In Unreal the y value changes its sign, and so does the direction of a turn abou
 | ORRA-1721_FloorPanel_PoleFoot_2m | primary | 2 x 2 x 1.5 | 2 x 2 x 3 | 7,454 | 3 | corner of the panel, walking surface |
 | ORRA-1721_FloorPanel_PoleExtension | companion | 0.44 x 0.44 x 1.5 | 0 x 0 x 1.5 | 1,744 | 1 | middle of the post, upper end |
 | ORRA-1721_FloorPanel_PoleStone | companion | 1.04 x 1 x 0.72 | one-off | 3,116 | 2 | upper face, middle |
-| ORRA-1722_FoundationTile_HillVault_4m | primary | 4.05 x 4.05 x 2.51 | 4 x 4 x 3 | 45,264 | 9 | corner of the tile, walking surface |
+| ORRA-1722_FoundationTile_HillVault_4m | primary | 4.05 x 4.05 x 2.51 | 4 x 4 x 3 | 49,330 | 9 | corner of the tile, walking surface |
 | ORRA-1723_FoundationRamp_Trestle_4m | primary | 1.98 x 4.07 x 2.35 | 2 x 4 x 1 | 13,986 | 7 | left end of the upper edge, level with the floor it leads to |
 | ORRA-1724_HalfWall_SlopeBase_2m | primary | 2 x 0.35 x 2.46 | 2 x 0 x 1.5 | 12,763 | 2 | outer wall face on the grid line, left end, floor level |
 | ORRA-1725_FullWall_HillSide_2m | primary | 2.01 x 0.37 x 3.62 | 2 x 0 x 3 | 17,124 | 2 | outer wall face on the grid line, left end, floor level |
@@ -323,3 +323,9 @@ Batch_034; ground, water and lamp light are stand-ins and not part of the delive
 The pieces named here were built again; import them again if you already have them.
 
 * 11 pieces built again: `1726` pier core, `1727`, `1736`, `1737`, `2225`, `2228`, `2229`, `2230`, `2240`, `2731`, `2736`. Open ends closed, faces in one plane separated. Two `1737` in a row now fit, also `1737` with `0740` and with `2240`; the deck of `2240` reaches the grid line. The left edge of `2225` moves by less than 1 mm towards the grid line. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1722_FoundationTile_HillVault_4m`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. Origin, size, connection points, collision and material names are unchanged.

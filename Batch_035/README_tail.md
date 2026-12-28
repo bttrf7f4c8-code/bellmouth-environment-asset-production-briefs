@@ -1,7 +1,7 @@
 ## Materials to set up by hand
 * **Cloth:** `M_BM_LinenOat`, `_Sage`, `_Slate` and `_Ochre` are one set of maps with a tint each; the tint is already in the exported textures, so four plain instances work. A cloth shading model is
   optional; the maps are made for the default one.
-* **Leaves** (`1317`) use the shared leaf atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage. Set the wind strength to zero indoors.
+* **Leaves** (`1317`) use the shared leaf atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed). Set the wind strength to zero indoors.
 * **Reed screen `0813`:** the gaps between the reeds are real gaps, not a mask.
 
 ## Pictures
@@ -27,3 +27,9 @@ finished meshes; walls, floors, the window and the plain bench under the settle 
 * **Contents are part of the mesh:** books, folded linen, boots, cloaks and hats cannot be taken away one by one.
 * **Curtains, strips, rugs and small wall pieces have no collision** on purpose.
 * **Heavy pieces:** the bead strips `0815`, the wardrobe `1306`, the library `1312` and the rush seats have many small parts (see the asset table). Use Nanite, or a reduced LOD for distance.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0801_CaptainBed_ThreeDrawers`, `0807_TallChest_SixDrawers`, `1306_FamilyWardrobe_ThreeBays`, `1307_LowChest_NineDrawers` and `1308_LongSideTable_LowerShelf`: on the drawer bottoms, the grain of the wood now runs along the board, before it ran across it. In `1308` the folded cloths are smaller and no longer stick out through the side of the basket. Origin, size, connection points, collision and material names are unchanged.

@@ -6,7 +6,7 @@
  "batch": "Batch_014",
  "blender": "5.2.6 LTS",
  "partial": false,
- "manifest_sha256": "df4e3d72750d265d0cf68350cd92cb0d3428543bad27d07dd3551f3aa6c19ace",
+ "manifest_sha256": "c0db3167366f21d7faecb9cdb34006548699b1ddce8c41a495d5ae92f81833d9",
  "thresholds": {
   "bounds_m": 0.002,
   "transform": 0.0001,
@@ -39,6 +39,7 @@
   "seam_m": 0.001,
   "seam_plane_m": 0.0005,
   "seam_warn_share": 0.01,
+  "seam_back_m": 0.006,
   "color_eps": 0.001
  },
  "scope": "File-level checks in Blender only. Not tested in Unreal.",
@@ -625,20 +626,6 @@
    }
   }
  ],
- "corrections": [
-  {
-   "date": "2026-12-27",
-   "after_this_check": true,
-   "reason": "the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step",
-   "files": [
-    {
-     "path": "textures/T_BM_RopeFibre_BC.png",
-     "sha256_before": "7898eff25b6ef1e6ac1cd63b28bf60289436aff81a9b85046756f55d79c97adc",
-     "sha256": "84b4907c059a49019aec4280b3efcec1e7f1d0ade51c28bcce290b9815c45f59"
-    }
-   ]
-  }
- ],
  "assets": [
   {
    "asset_id": "ORRA-0381",
@@ -986,7 +973,7 @@
      35.1144
     ]
    },
-   "seconds": 0.2,
+   "seconds": 0.25,
    "result": "WARN"
   },
   {
@@ -1326,7 +1313,7 @@
      43.6549
     ]
    },
-   "seconds": 0.34,
+   "seconds": 0.42,
    "result": "PASS"
   },
   {
@@ -1658,7 +1645,7 @@
      27.0047
     ]
    },
-   "seconds": 0.17,
+   "seconds": 0.22,
    "result": "WARN"
   },
   {
@@ -1974,7 +1961,7 @@
      10.4618
     ]
    },
-   "seconds": 0.41,
+   "seconds": 0.27,
    "result": "PASS"
   },
   {
@@ -2306,7 +2293,7 @@
      23.9942
     ]
    },
-   "seconds": 0.15,
+   "seconds": 0.2,
    "result": "PASS"
   },
   {
@@ -2655,7 +2642,7 @@
      28.0181
     ]
    },
-   "seconds": 0.43,
+   "seconds": 0.21,
    "result": "WARN"
   },
   {
@@ -2915,8 +2902,8 @@
      "reason": "not declared as continuously tiling"
     }
    ],
-   "sha256": "b8dfefd7bf2c76dfbba2ecb26ecda4a921be806eae3ac4f686da63d7473c2f5b",
-   "bytes": 301932,
+   "sha256": "2fbccb5026a3004eebadf2d5d1d5fa7ff7cf57bb449858f9e587f725ebe7f10f",
+   "bytes": 301916,
    "triangles": 6632,
    "vertices": 3740,
    "bounds_min_m": [
@@ -2971,7 +2958,7 @@
      32.7787
     ]
    },
-   "seconds": 0.13,
+   "seconds": 0.19,
    "result": "PASS"
   },
   {
@@ -3320,7 +3307,7 @@
      56.5996
     ]
    },
-   "seconds": 0.46,
+   "seconds": 0.63,
    "result": "WARN"
   },
   {
@@ -3677,7 +3664,7 @@
      16.6323
     ]
    },
-   "seconds": 0.19,
+   "seconds": 0.25,
    "result": "WARN"
   },
   {
@@ -4017,7 +4004,7 @@
      53.1249
     ]
    },
-   "seconds": 0.71,
+   "seconds": 0.58,
    "result": "WARN"
   },
   {
@@ -4349,7 +4336,7 @@
      25.7552
     ]
    },
-   "seconds": 0.15,
+   "seconds": 0.17,
    "result": "WARN"
   },
   {
@@ -4681,7 +4668,7 @@
      29.4865
     ]
    },
-   "seconds": 0.15,
+   "seconds": 0.2,
    "result": "WARN"
   },
   {
@@ -5054,7 +5041,7 @@
      180.23
     ]
    },
-   "seconds": 0.32,
+   "seconds": 0.29,
    "result": "WARN"
   },
   {
@@ -5403,7 +5390,7 @@
      29.456
     ]
    },
-   "seconds": 0.15,
+   "seconds": 0.2,
    "result": "WARN"
   },
   {
@@ -5415,7 +5402,7 @@
     {
      "check": "file_present",
      "level": "PASS",
-     "reason": "0.43 MB"
+     "reason": "0.60 MB"
     },
     {
      "check": "finite_coords",
@@ -5501,7 +5488,7 @@
     {
      "check": "counts",
      "level": "PASS",
-     "reason": "9304 triangles, 5188 vertices"
+     "reason": "12900 triangles, 7804 vertices"
     },
     {
      "check": "material_slots",
@@ -5509,9 +5496,9 @@
      "reason": "4 slot(s), all used",
      "data": {
       "triangles_per_slot": {
-       "M_BM_LeatherTan": 7284,
+       "M_BM_LeatherTan": 9520,
        "M_BM_BrassAged": 1204,
-       "M_BM_LinenClay": 780,
+       "M_BM_LinenClay": 2140,
        "M_BM_NoticePaper": 36
       }
      }
@@ -5534,9 +5521,9 @@
     {
      "check": "uv_area",
      "level": "PASS",
-     "reason": "0 of 9304 triangles (0.00%) have no UV area",
+     "reason": "0 of 12900 triangles (0.00%) have no UV area",
      "data": {
-      "mirrored_uv_share": 0.5828
+      "mirrored_uv_share": 0.5797
      }
     },
     {
@@ -5546,10 +5533,10 @@
      "data": {
       "per_material": {
        "M_BM_LeatherTan": {
-        "uv_per_m": 2.0006,
+        "uv_per_m": 2.0004,
         "expected": 2.0,
         "ratio": 1.0,
-        "texels_per_m": 2049.0
+        "texels_per_m": 2048.0
        },
        "M_BM_BrassAged": {
         "uv_per_m": 2.0678,
@@ -5586,7 +5573,7 @@
       "max": [
        0.0,
        0.0,
-       0.378,
+       0.401,
        0.894
       ],
       "constant_channels": [
@@ -5616,25 +5603,25 @@
     {
      "check": "normals",
      "level": "PASS",
-     "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
+     "reason": "0 zero-length/non-finite, 0.01% of corners oppose their face",
      "data": {
-      "corners": 6312
+      "corners": 9746
      }
     },
     {
      "check": "winding",
      "level": "PASS",
-     "reason": "21 closed shells face outward",
+     "reason": "22 closed shells face outward",
      "data": {
-      "closed_shells": 21
+      "closed_shells": 22
      }
     },
     {
      "check": "open_shells",
      "level": "PASS",
-     "reason": "informational: 126 open shell(s), 126 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
+     "reason": "informational: 330 open shell(s), 330 with a boundary, 0 with edges shared by 3+ faces; 0 look concave or inside out when capped (normal for basins, channels and trays; look at them once)",
      "data": {
-      "open_edges": 840
+      "open_edges": 2200
      }
     },
     {
@@ -5670,10 +5657,10 @@
      "reason": "not declared as continuously tiling"
     }
    ],
-   "sha256": "04cc36cedb6a46cd1edf36c228e7cf1c147d711af5af10fc7bd0b2ad7529292e",
-   "bytes": 427196,
-   "triangles": 9304,
-   "vertices": 5188,
+   "sha256": "cbb30fe1a1118e294f5c57a77ab46cd706989cd86ed1ffdaf80a4123b9d10740",
+   "bytes": 595756,
+   "triangles": 12900,
+   "vertices": 7804,
    "bounds_min_m": [
     -0.18454,
     -0.07145,
@@ -5689,7 +5676,7 @@
     0.1654,
     0.42569
    ],
-   "surface_area_m2": 0.679,
+   "surface_area_m2": 0.706,
    "material_slots": [
     "M_BM_LeatherTan",
     "M_BM_BrassAged",
@@ -5698,36 +5685,36 @@
    ],
    "ucx_hulls": 1,
    "geometry_fingerprint": {
-    "hash": "c4f7a547e88ce84958fac51a",
-    "triangles": 9304,
-    "vertices": 5188,
-    "area_m2": 0.678687,
+    "hash": "72d2c070b1d3cd0391f76148",
+    "triangles": 12900,
+    "vertices": 7804,
+    "area_m2": 0.706211,
     "dims_m": [
      0.3676,
      0.1654,
      0.4257
     ],
     "moments": [
-     0.00864316,
-     0.00154874,
-     0.0069097,
-     5.50195e-06,
-     4.53894e-05,
-     0.000917641
+     0.00896332,
+     0.00248892,
+     0.00740781,
+     1.76852e-05,
+     0.000141239,
+     0.000173208
     ],
     "third": [
-     7.796e-05,
-     1.47788e-06,
-     2.94258e-05
+     1.36615e-05,
+     -2.9978e-05,
+     0.000318154
     ],
     "shape": [
-     0.0816305,
-     0.412892,
-     0.505478,
-     39.6856
+     0.131643,
+     0.392419,
+     0.475938,
+     37.4448
     ]
    },
-   "seconds": 0.18,
+   "seconds": 0.28,
    "result": "PASS"
   },
   {
@@ -6084,7 +6071,7 @@
      36.4069
     ]
    },
-   "seconds": 0.18,
+   "seconds": 0.35,
    "result": "PASS"
   },
   {
@@ -6418,7 +6405,7 @@
      32.4806
     ]
    },
-   "seconds": 0.17,
+   "seconds": 0.14,
    "result": "WARN"
   },
   {
@@ -6775,7 +6762,7 @@
      46.9775
     ]
    },
-   "seconds": 0.17,
+   "seconds": 0.15,
    "result": "PASS"
   },
   {
@@ -7124,7 +7111,7 @@
      20.36
     ]
    },
-   "seconds": 0.25,
+   "seconds": 0.21,
    "result": "WARN"
   },
   {
@@ -7505,7 +7492,7 @@
      48.3852
     ]
    },
-   "seconds": 0.22,
+   "seconds": 0.29,
    "result": "WARN"
   }
  ]

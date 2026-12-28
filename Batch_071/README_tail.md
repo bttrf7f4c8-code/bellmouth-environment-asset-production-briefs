@@ -28,3 +28,9 @@
 * **Sizes are rules of thumb.** Frames, shores, spars and wing were chosen for plausible proportions, not calculated. She is no aeroplane that would have to fly.
 * **My reading of the pictures:** they show ship, hull and aeroplane from one side or from inside only. Sterns, decks, undersides and the outside of the aeroplane are my own additions.
 * **Open question:** steamer, steam box and aeroplane burn something. Whether Orra has fuel of this kind is not known to me.
+
+## Further corrections
+
+The piece named here was built again; import it again if you already have it.
+
+* `1412_Plane_CockpitFront`: a small brass bar on the leather in front of the pilot stuck half into it and looked like a splinter. It is now a small plate with two screws that lies on the leather. Origin, size, collision and material names are unchanged.

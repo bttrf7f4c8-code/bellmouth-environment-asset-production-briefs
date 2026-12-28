@@ -38,13 +38,13 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1110_DeepChannel_StoneCovers | WARN | 12450 | 4 | 2.00 x 0.81 x 0.68 | WARN `loose_geometry`: 2 loose vertices, 0 loose edges<br>WARN `seam_x`: 11 of 475 capped seam vertices are more than 1 mm from the opposite edge (worst 101.9 mm): ends are closed, so a visible step, not a hole |
 | ORRA-1110_DeepChannel_Open | WARN | 10046 | 3 | 2.00 x 0.81 x 0.56 | WARN `seam_x`: 12 of 465 capped seam vertices are more than 1 mm from the opposite edge (worst 101.0 mm): ends are closed, so a visible step, not a hole |
 | ORRA-1111_DrainGrate_TwinFrame | PASS | 8584 | 1 | 1.64 x 0.94 x 0.62 |  |
-| ORRA-1112_Culvert_TwinArch | PASS | 87482 | 9 | 8.40 x 4.13 x 3.25 |  |
+| ORRA-1112_Culvert_TwinArch | PASS | 88418 | 9 | 8.40 x 4.13 x 3.25 |  |
 | ORRA-1113_PromenadeWall_PierAndRails | PASS | 16392 | 3 | 3.10 x 0.60 x 1.50 |  |
-| ORRA-1114_TerraceWall_BlindArch | PASS | 80721 | 7 | 4.03 x 1.24 x 4.77 |  |
+| ORRA-1114_TerraceWall_BlindArch | PASS | 78191 | 7 | 4.03 x 1.24 x 4.77 |  |
 | ORRA-1115_CargoBoardwalk_IronFrame | PASS | 21252 | 6 | 3.00 x 4.02 x 4.40 |  |
-| ORRA-1116_StoneBridge_RiverSpan9m | PASS | 155590 | 13 | 9.00 x 5.31 x 6.85 |  |
-| ORRA-1116_StoneBridge_RiverPier | PASS | 72158 | 8 | 3.00 x 7.86 x 6.85 |  |
-| ORRA-1116_StoneBridge_FloodArch_RoundDoor | PASS | 165112 | 8 | 6.50 x 6.47 x 7.12 |  |
+| ORRA-1116_StoneBridge_RiverSpan9m | PASS | 152404 | 13 | 9.00 x 5.31 x 6.85 |  |
+| ORRA-1116_StoneBridge_RiverPier | PASS | 72006 | 8 | 3.00 x 7.86 x 6.85 |  |
+| ORRA-1116_StoneBridge_FloodArch_RoundDoor | PASS | 165846 | 8 | 6.50 x 6.47 x 7.12 |  |
 | ORRA-1116_StoneBridge_ClampedPipe | WARN | 7254 | 3 | 3.62 x 0.53 x 2.51 | WARN `pivot`: origin is 2.520 m outside the bounds |
 | ORRA-1117_PipeBridge_Span_1of3 | PASS | 46700 | 4 | 8.03 x 3.89 x 5.82 |  |
 | ORRA-1117_PipeBridge_Span_2of3 | PASS | 46772 | 4 | 8.02 x 3.80 x 2.60 |  |

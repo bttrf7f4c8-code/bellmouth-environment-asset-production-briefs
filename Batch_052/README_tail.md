@@ -26,3 +26,4 @@ walls and paving are stand-ins, the grass and ferns between the trees are from B
 The pieces named here were built again; import them again if you already have them.
 
 * `2177_RootWeir`: the open root ends above the bank are closed. Origin, size, connection points, collision and material names are unchanged.
+* `2670_WillowShell`: the torn rims of the hollow trunk faced the wrong way, so in the engine the edge of the shell would have been invisible from outside. They face outwards now. Origin, size, connection points, collision and material names are unchanged.

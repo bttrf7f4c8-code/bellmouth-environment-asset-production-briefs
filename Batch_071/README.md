@@ -55,7 +55,7 @@ Axes: +X is the bow or the nose, +Y the left (port) side. Yaw is given for Blend
 | ORRA-1412_Plane_WingLeft | companion | 2.06 x 5.88 x 1.78 | one-off | 3,988 | 5 | on the hinge line at the root of the left wing, 2.32 m above the ground; the leading edge looks to +X |
 | ORRA-1412_Plane_WingRight | companion | 1.75 x 5.88 x 1.78 | one-off | 3,892 | 5 | on the hinge line at the root of the right wing, 2.32 m above the ground; the leading edge looks to +X |
 | ORRA-1412_Plane_Propeller | companion | 0.16 x 0.21 x 2.2 | one-off | 2,452 | 2 | on the shaft where the propeller meets the engine; turns about X |
-| ORRA-1412_Plane_CockpitFront | companion | 2.47 x 1.53 x 1.22 | one-off | 57,484 | 2 | the pilot's eye: put the piece at the camera; the view goes along +X |
+| ORRA-1412_Plane_CockpitFront | companion | 2.47 x 1.53 x 1.22 | one-off | 57,628 | 2 | the pilot's eye: put the piece at the camera; the view goes along +X |
 | ORRA-1412_Plane_WheelChocks | companion | 0.79 x 0.47 x 0.14 | one-off | 1,960 | 2 | on the ground under the axle of the wheel; the wheel runs along X |
 | ORRA-1412_Plane_BoardingSteps | companion | 0.94 x 1.08 x 1.64 | one-off | 8,686 | 3 | on the ground at the edge that stands against the aeroplane; the steps climb towards +Y, the landing reaches to +X |
 
@@ -164,3 +164,9 @@ Warnings:
 * **Sizes are rules of thumb.** Frames, shores, spars and wing were chosen for plausible proportions, not calculated. She is no aeroplane that would have to fly.
 * **My reading of the pictures:** they show ship, hull and aeroplane from one side or from inside only. Sterns, decks, undersides and the outside of the aeroplane are my own additions.
 * **Open question:** steamer, steam box and aeroplane burn something. Whether Orra has fuel of this kind is not known to me.
+
+## Further corrections
+
+The piece named here was built again; import it again if you already have it.
+
+* `1412_Plane_CockpitFront`: a small brass bar on the leather in front of the pilot stuck half into it and looked like a splinter. It is now a small plate with two screws that lies on the leather. Origin, size, collision and material names are unchanged.

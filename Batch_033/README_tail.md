@@ -25,3 +25,10 @@ R for colour and opacity. Splash and mist are not meshes: add Niagara at the fee
 * **`1145`** is an open structure for a hall. Walls and roof come from the building kits.
 * **`1153`, `1158`** are open at the back or at the sides and go into a slope.
 * **Gates of `1159`** are part of the mesh and do not move.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1145_CisternHall_Arcades` and `1153_SpringHouse_ThreeArches`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. The mortar core no longer sticks out between the arches, and in `1153` the gap between wall and vault behind the columns is closed. Origin, size, connection points, collision and material names are unchanged.
+* `1143_FloodDrain_SeatSteps`: one hidden wall stone crossed the end of the tile by a hair, so that the two ends did not match there; both ends now match. Origin, size, connection points, collision and material names are unchanged.

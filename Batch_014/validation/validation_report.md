@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0381_SmallCrate | WARN | 6582 | 1 | 0.61 x 0.37 x 0.36 | WARN `texel_density`: M_BM_RopeFibre: 2.62x the density its 0.125 m tile implies; M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies |
@@ -26,7 +20,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0392_SealedParcel | WARN | 7692 | 1 | 0.44 x 0.32 x 0.10 | WARN `texel_density`: M_BM_RopeFibre: 5.26x the density its 0.125 m tile implies |
 | ORRA-0393_BlanketBundle | WARN | 17806 | 2 | 0.92 x 0.43 x 0.41 | WARN `texel_density`: M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
 | ORRA-0394_ToolCaddy | WARN | 7092 | 2 | 0.58 x 0.27 x 0.32 | WARN `uv_area`: 52 of 7092 triangles (0.73%) have no UV area<br>WARN `texel_density`: M_BM_RopeFibre: 4.53x the density its 0.125 m tile implies |
-| ORRA-0395_LeatherSatchel | PASS | 9304 | 1 | 0.37 x 0.17 x 0.43 |  |
+| ORRA-0395_LeatherSatchel | PASS | 12900 | 1 | 0.37 x 0.17 x 0.43 |  |
 | ORRA-0396_EquipmentCase | PASS | 13308 | 1 | 0.81 x 0.45 x 0.31 |  |
 | ORRA-0397_SpecimenJar | WARN | 3674 | 1 | 0.14 x 0.13 x 0.29 | WARN `texel_density`: M_BM_RopeFibre: 5.49x the density its 0.125 m tile implies |
 | ORRA-0398_MineralTray | PASS | 7046 | 1 | 0.60 x 0.51 x 0.09 |  |

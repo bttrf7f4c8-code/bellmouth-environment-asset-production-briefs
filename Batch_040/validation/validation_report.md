@@ -4,15 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-- `T_BM_ClamShell_BC.png`, `T_BM_ClamShell_N.png`, `T_BM_ClamShell_ORM.png`: invalid values in a few pixels at the hinge had left black pixels in BC and N and turned the occlusion channel of the whole picture black, so that shells came out far too dark; repaired, and the hinge edge now meets the rim edge.
-- `T_BM_Anemone_BC.png`: feeler tips that run over the edge of the picture ended in a hard dark spot; the upper and lower edge now meet.
-- `T_BM_DragonflyWing_BC.png`, `T_BM_DragonflyWing_N.png`, `T_BM_DragonflyWing_ORM.png`: wing tips and hinges that run over the edge of the picture; the upper and lower edge of both wings now meet.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0921_ShorebirdChick | WARN | 29868 | 1 | 0.09 x 0.06 x 0.09 | WARN `texel_density`: M_BM_SkinShoreChick: 0.288x the density its 0.1429 m tile implies |
@@ -21,8 +12,8 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0924_Fledgling | PASS | 25003 | 1 | 0.12 x 0.22 x 0.11 |  |
 | ORRA-0925_Moth_RoofWinged | WARN | 9836 | 1 | 0.03 x 0.02 x 0.01 | WARN `texel_density`: M_BM_Eyes: 4.59x the density its 0.02 m tile implies |
 | ORRA-0926_Butterfly_FreshFromChrysalis | WARN | 12689 | 1 | 0.08 x 0.18 x 0.12 | WARN `texel_density`: M_BM_Eyes: 3.3x the density its 0.02 m tile implies |
-| ORRA-0927_Dragonfly_FreshOnReed | WARN | 11300 | 1 | 0.09 x 0.12 x 0.26 | WARN `texel_density`: M_BM_DragonflyWing: 2.41x the density its 0.06 m tile implies; M_BM_Eyes: 2.01x the density its 0.02 m tile implies |
-| ORRA-0928_CoastalCrab_Young | WARN | 21352 | 1 | 0.06 x 0.06 x 0.02 | WARN `texel_density`: M_BM_Eyes: 3.16x the density its 0.02 m tile implies |
+| ORRA-0927_Dragonfly_FreshOnReed | WARN | 11468 | 1 | 0.09 x 0.12 x 0.26 | WARN `texel_density`: M_BM_DragonflyWing: 2.41x the density its 0.06 m tile implies |
+| ORRA-0928_CoastalCrab_Young | WARN | 21508 | 1 | 0.06 x 0.06 x 0.02 | WARN `texel_density`: M_BM_Eyes: 3.16x the density its 0.02 m tile implies |
 | ORRA-0929_RiverFish_Young | PASS | 10712 | 1 | 0.13 x 0.04 x 0.04 |  |
 | ORRA-0930_FrySchool | PASS | 62208 | 1 | 0.42 x 0.29 x 0.15 |  |
 | ORRA-0931_SnailShells_Tiny | WARN | 39834 | 1 | 0.09 x 0.09 x 0.02 | WARN `texel_density`: M_BM_SnailShell: 3.79x the density its 0.04 m tile implies |
@@ -41,8 +32,8 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-1424_Songbird_Singing | PASS | 22067 | 1 | 0.18 x 0.40 x 0.16 |  |
 | ORRA-1425_Moth_EyeSpots | PASS | 18820 | 1 | 0.10 x 0.18 x 0.03 |  |
 | ORRA-1426_TwilightButterfly_Basking | PASS | 14040 | 1 | 0.14 x 0.21 x 0.05 |  |
-| ORRA-1427_Dragonfly_OnStickTip | PASS | 15169 | 1 | 0.20 x 0.13 x 0.16 |  |
-| ORRA-1428_CoastalCrab_ClawsUp | PASS | 32212 | 1 | 0.37 x 0.46 x 0.29 |  |
+| ORRA-1427_Dragonfly_OnStickTip | PASS | 15361 | 1 | 0.20 x 0.13 x 0.16 |  |
+| ORRA-1428_CoastalCrab_ClawsUp | PASS | 32364 | 1 | 0.37 x 0.46 x 0.29 |  |
 | ORRA-1429_RiverFish_Old | WARN | 18348 | 1 | 0.68 x 0.23 x 0.28 | WARN `texel_density`: M_BM_Eyes: 0.396x the density its 0.02 m tile implies |
 | ORRA-1430_Shoal_TurningFish | PASS | 67528 | 1 | 1.67 x 1.58 x 0.63 |  |
 | ORRA-1431_SnailShells_Large | WARN | 30548 | 1 | 0.23 x 0.20 x 0.07 | WARN `texel_density`: M_BM_SnailShell: 0.325x the density its 0.04 m tile implies |
@@ -58,7 +49,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0924_Fledgling_NoTwig | PASS | 24890 | 1 | 0.08 x 0.06 x 0.11 |  |
 | ORRA-1424_Songbird_Singing_NoBranch | PASS | 21876 | 1 | 0.12 x 0.06 x 0.16 |  |
 | ORRA-0926_Butterfly_Fresh_NoTwig | WARN | 12612 | 1 | 0.05 x 0.02 x 0.07 | WARN `texel_density`: M_BM_Eyes: 3.3x the density its 0.02 m tile implies |
-| ORRA-1427_Dragonfly_Large_NoStick | PASS | 15112 | 1 | 0.12 x 0.13 x 0.03 |  |
+| ORRA-1427_Dragonfly_Large_NoStick | PASS | 15304 | 1 | 0.12 x 0.13 x 0.03 |  |
 | ORRA-0930_Fry_Single | PASS | 972 | 1 | 0.04 x 0.01 x 0.01 |  |
 | ORRA-1430_ShoalFish_Single | PASS | 1468 | 1 | 0.17 x 0.04 x 0.07 |  |
 | ORRA-1438_Clam_LargeHalf | WARN | 9176 | 1 | 0.11 x 0.19 x 0.06 | WARN `texel_density`: M_BM_ClamShell: 0.346x the density its 0.1 m tile implies |

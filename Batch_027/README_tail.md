@@ -2,7 +2,7 @@
 * **Tinted instance:** `M_BM_IronPaintGreen_MainPipe` uses the textures of `M_BM_IronPaintGreen` with the colour multiplied by 0.96 / 1.27 / 1.48 (linear). Make it a Material Instance with one colour parameter, the same as in Batch_023.
 * **Glass and flame:** lamp panes (`M_BM_LampGlass`) have no texture and need a translucent material; Nanite does not render translucent sections. `M_BM_LampGlow` is emissive. Every lamp has a `light` point for a warm point light.
 * **Water** is not part of the meshes. The points `water` in the manifest give the level.
-* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage. The vertex colours carry the wind data as in Batch_009: see `UNREAL_IMPORT.md`.
+* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed). The vertex colours carry the wind data as in Batch_009: see `UNREAL_IMPORT.md`.
 
 ## Pictures
 `previews/<name>.png` shows each piece from its better side, `<name>_detail.png` a close view. The grey figure is 1.75 m tall, the cube 1 m. The `_assembly_*.png` pictures join the finished meshes
@@ -27,3 +27,13 @@ on their connection points; ground, water and banks are stand-ins and not part o
 * **Joints between different pieces** are straight vertical joints. Between the parts of the stone bridge a fine line can be seen in the parapet when the light is low.
 * **Stepped streets and stairs** have a ramp as collision, so feet do not follow the single steps unless foot IK is on.
 * Thin parts (hangers, hand wires, chains, rack bars) may shimmer in the distance.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1116_StoneBridge_RiverSpan9m`, `1116_StoneBridge_FloodArch_RoundDoor` and `1112_Culvert_TwinArch`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. In both bridge pieces mortar faces that shared a plane with stones are gone. Origin, size, connection points, collision and material names are unchanged.
+* `1116_StoneBridge_RiverSpan9m`, `1116_StoneBridge_RiverPier` and `1116_StoneBridge_FloodArch_RoundDoor`: the mortar behind the stones of both parapets now reaches the end of the piece; before, it stopped 3 to 5 cm short and one could see through the joint between two pieces. Origin, size, connection points, collision and material names are unchanged.
+* `1116_StoneBridge_RiverPier`: on one of the two round noses the stones of the ledge were turned the wrong way and stood out like teeth; they now form an even ring, and mortar lies close behind the stones of the cone, so no light comes through. The outer size changes by 1 mm.
+* `1114_TerraceWall_BlindArch`: the stones on the underside of the small arch lie on the curve as well, the open joint of 8 cm where the arch starts is closed by a full course, and the string course no longer shares a plane with the wall. Origin, size, connection points, collision and material names are unchanged.
+* `1119_HairpinLanding_CartTurn`: the planted middle had two earth surfaces in the same plane, which showed as a black patch; one now lies 4 mm lower. Origin, size, connection points, collision and material names are unchanged.

@@ -2,7 +2,7 @@
 * **Glass** slots (`M_BM_LampGlass`, `M_BM_PaneGlass`) have no texture and need a translucent material. Nanite does not render translucent sections: switch it off for these meshes or split the glass off.
 * **Flames** are emissive (`M_BM_LampGlow`); the points `light ...` in the manifest (`snap.connections`) mark where a warm point light belongs.
 * **Map** (`M_BM_MapSheet`), **flag** (`M_BM_CivicFlag`) and the **empty writing fields** are their own material slots: replace the texture without touching the mesh.
-* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Masked, Two Sided Foliage.
+* **Plants** use the shared leaf atlas `M_BM_FoliageAtlas`: Opaque, Two Sided Foliage (the leaves are real shapes, the atlas has no alpha channel, so no opacity mask is needed).
 
 ## Pictures
 `previews/<name>.png` shows each piece from its better side, `<name>_detail.png` a close view. The grey figure is 1.75 m tall, the cube 1 m. The `_assembly_*.png` pictures put finished meshes into a stand-in place;
@@ -29,3 +29,9 @@ paving, walls and ground there are not part of the delivery.
 * **Thin parts** (stay wires, halyards, lattice, chains) may shimmer in the distance and have no collision.
 * **Large signs need a footing in the level:** the gantry, the masts and the pylon stand on flat ground; on a slope sink the foot or build a level pad.
 * **Triangle counts** are in the table below. The heaviest pieces are the trail beacon (stones), the gantry, the market mast and the ferry board.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0994_CraftsSeal_DoorRing` and `1494_CraftsTympanum_CogRing`: on the head of the mallet, the grain of the wood now runs along the board, before it ran across it. Origin, connection points, collision and material names are unchanged.

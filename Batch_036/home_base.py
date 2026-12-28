@@ -99,14 +99,14 @@ SAGEL = tint_instance(FLAX, "Sage", (.49, .60, .63), False); SLATEL = tint_insta
 def face(o, out):
     """Frame of a vertical front: u to the right seen from outside, v up, w outwards."""
     n = unit(out); return A(o, float), np.stack([np.cross(Z, n), Z, n], 1)
-def slab(b, poly, fr, t, mat, seed, r=.006, uvang=0., grime=.35, rings=3):
-    """Shaped board with rounded edges: poly in the frame's u v plane, front at w = 0, body to -t."""
+def slab(b, poly, fr, t, mat, seed, r=.006, uvang=0., grime=.35, rings=3, deep=False):
+    """Shaped board with rounded edges: poly in the frame's u v plane, front at w = 0, body to -t. deep = tall piece: grain of the edge runs along the thickness."""
     p = A(poly, float); p = p if poly_area(p) > 0 else p[::-1]; n = len(p); d = np.roll(p, -1, 0) - p; nn = np.stack([d[:, 1], -d[:, 0]], 1) / np.linalg.norm(d, axis=1)[:, None]; m = nn + np.roll(nn, 1, 0); m = m / np.maximum((m * nn).sum(1), .35)[:, None]; a = np.linspace(0, np.pi / 2, rings); R_ = []
     for q in a: R_.append(np.c_[p - m * r * (1 - math.sin(q)), np.full(n, -r * (1 - math.cos(q)))])
     for q in a[::-1]: R_.append(np.c_[p - m * r * (1 - math.sin(q)), np.full(n, -t + r * (1 - math.cos(q)))])
     V = np.concatenate(R_); k = len(R_); i = np.arange(n); j = (i + 1) % n; F = [np.stack([e * n + i, (e + 1) * n + i, (e + 1) * n + j, e * n + j], 1) for e in range(k - 1)]; s = np.r_[0, np.cumsum(np.linalg.norm(d, axis=1))]; T = TILE_M[mat]; g = np.random.default_rng(seed); o = g.random(2); ca, sa = math.cos(uvang), math.sin(uvang); W_ = A([[ca, sa], [-sa, ca]]); U = []
     hz = np.r_[0, np.cumsum(np.linalg.norm(np.diff(A([q[0] for q in R_]), axis=0), axis=1))]
-    for e in range(k - 1): U.append(np.stack([np.c_[s[i], 0 * i + hz[e]], np.c_[s[i], 0 * i + hz[e + 1]], np.c_[s[i + 1], 0 * i + hz[e + 1]], np.c_[s[i + 1], 0 * i + hz[e]]], 1) / T + o)
+    for e in range(k - 1): U.append(np.stack([np.c_[s[i], 0 * i + hz[e]], np.c_[s[i], 0 * i + hz[e + 1]], np.c_[s[i + 1], 0 * i + hz[e + 1]], np.c_[s[i + 1], 0 * i + hz[e]]], 1)[..., ::-1 if deep else 1] / T + o)
     c = p.mean(0); V = np.vstack([V, [[*c, 0], [*c, -t]]]); u2 = np.vstack([p, c[None]]) @ W_ / T + o; f0 = np.stack([i, j, 0 * i + k * n, 0 * i - 1], 1); f1 = np.stack([(k - 1) * n + j, (k - 1) * n + i, 0 * i + k * n + 1, 0 * i - 1], 1); U += [np.stack([u2[i], u2[j], u2[0 * i + n], u2[i]], 1), np.stack([u2[j], u2[i], u2[0 * i + n], u2[j]], 1)]
     V = V @ A(fr[1], float).T + A(fr[0], float); return b.add(V, np.vstack(F + [f0, f1]), np.concatenate(U), vcol(V, seed, grime), mat)
 def halfround(R, n=18, a0=np.pi, a1=2 * np.pi): return [(R * math.cos(t), R * math.sin(t)) for t in np.linspace(a0, a1, n)]
@@ -123,7 +123,7 @@ def drawer(b, fr, u0, u1, v0, v1, mat, seed, pull="cup", bead=True, t=.024, open
     if open_ > 0:
         L = open_ + .02
         for u in (u0 + .014, u1 - .014): beam(b, P(u, (v0 + v1) / 2 - .01, -.008), P(u, (v0 + v1) / 2 - .01, -L), h - .035, .012, OILED, key_seed(seed, "si", u), up=ex, **OK)
-        beam(b, P((u0 + u1) / 2, v0 + .012, -.008), P((u0 + u1) / 2, v0 + .012, -L), w - .03, .010, OILED, seed + 5, up=R[:, 1], **OK)
+        beam(b, P(u0 + .015, v0 + .012, -(L + .008) / 2), P(u1 - .015, v0 + .012, -(L + .008) / 2), L - .008, .010, OILED, seed + 5, up=R[:, 1], **OK)          # bottom board: grain from side to side
         if fill: q = PBuf(); folded(q, (0, 0, 0), w - .06, L - .01, h * .62, 3, seed + 6, fill); b.merge(q.xform(np.stack([ex, -n, R[:, 1]], 1), P((u0 + u1) / 2, v0 + .018, -L / 2 - .004)))
 def louvre(b, fr, u0, u1, v0, v1, mat, seed, st=.052, t=.026, pitch=.040, tilt=.62):
     """Louvred light in a door: frame and slanting slats, front at w = 0."""

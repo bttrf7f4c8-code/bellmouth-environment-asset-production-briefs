@@ -67,8 +67,8 @@ Water in the basins at z = -0.45, basin floor at -1.37; both belong to the level
 | ORRA-1241_WashFountain_ArcadeEnd | companion | 0.71 x 0.65 x 4.18 | one-off | 1,296 | 2 | centre line of the pier (x = 0), front face at y = 0, z = 0 at grade |
 | ORRA-1242_FlywheelPump_CastHouse | primary | 1.69 x 1.46 x 2.3 | one-off | 4,774 | 5 | centre of the base, z = 0 at grade; wheel on +X, spouts on -Y and +Y |
 | ORRA-1242_FlywheelPump_Wheel | companion | 0.29 x 1.14 x 1.14 | one-off | 2,224 | 1 | centre of the hub, shaft along X, handle towards +X |
-| ORRA-0743_YardWell_CurbAndLid | primary | 2.12 x 2.13 x 2.34 | one-off | 8,626 | 9 | centre of the well, z = 0 on the paving round it |
-| ORRA-1243_WellHouse_Octagon | primary | 5.48 x 5.48 x 6.82 | one-off | 93,348 | 21 | centre of the well, z = 0 at grade; open bays on all eight sides, wheels on -X and +X |
+| ORRA-0743_YardWell_CurbAndLid | primary | 2.12 x 2.13 x 2.34 | one-off | 8,680 | 9 | centre of the well, z = 0 on the paving round it |
+| ORRA-1243_WellHouse_Octagon | primary | 5.48 x 5.48 x 6.82 | one-off | 93,446 | 21 | centre of the well, z = 0 at grade; open bays on all eight sides, wheels on -X and +X |
 | ORRA-0744_FilterJar_TwoStage | primary | 0.47 x 0.59 x 1.47 | one-off | 11,330 | 2 | centre of the stand, z = 0 on the floor, tap towards -Y |
 | ORRA-1244_JarBench_FourTaps | primary | 3.64 x 1.55 x 2.74 | one-off | 34,434 | 7 | left end of the bench, front of the slab at y = 0, z = 0 at grade; drinking side on -Y |
 | ORRA-0745_CisternVault_Yard | primary | 2.58 x 2.04 x 1.74 | one-off | 18,618 | 2 | near end of the vault on its centre line, z = 0 at grade; runs along +X, tap towards -Y |
@@ -76,8 +76,8 @@ Water in the basins at z = -0.45, basin floor at -1.37; both belong to the level
 | ORRA-0746_HeaderTank_FourPost | primary | 1.87 x 1.36 x 3.66 | one-off | 9,046 | 6 | centre between the posts, z = 0 at grade, tap towards -Y, ladder on +X |
 | ORRA-1246_WaterTower_RivetedIron | primary | 5.9 x 5.15 x 13.07 | one-off | 54,300 | 44 | centre under the tank, z = 0 at grade; ladder on +X |
 | ORRA-0750_RainKeg_WallBracket | primary | 0.85 x 0.78 x 1.51 | one-off | 7,412 | 3 | on the wall face (y = 0) at grade |
-| ORRA-1250_RainVats_TwinTrough | primary | 3.6 x 1.88 x 2.79 | one-off | 15,322 | 4 | centre of the stand, z = 0 at grade, taps towards -Y |
-| ORRA-0751_CatchTrough_ForkedPosts | primary | 2.89 x 0.62 x 2.13 | one-off | 12,788 | 4 | upper end of the trough on its axis, z = 0 at grade; runs along +X with 5.5 % fall |
+| ORRA-1250_RainVats_TwinTrough | primary | 3.6 x 1.88 x 2.79 | one-off | 15,242 | 4 | centre of the stand, z = 0 at grade, taps towards -Y |
+| ORRA-0751_CatchTrough_ForkedPosts | primary | 2.89 x 0.62 x 2.13 | one-off | 12,804 | 4 | upper end of the trough on its axis, z = 0 at grade; runs along +X with 5.5 % fall |
 | ORRA-1251_Flume_TrestleBay3m | primary | 3 x 1.43 x 3.13 | 3 x 0 x 0 | 3,728 | 3 | start of the bay on the centre line, z = 0 at grade; bottom of the channel at 2.54 m |
 | ORRA-1251_Flume_SpoutEnd | companion | 1 x 0.99 x 3.11 | one-off | 1,690 | 3 | joint with the last bay on the centre line, z = 0 at grade; spout towards +X |
 | ORRA-0759_WallScupper_ClayPipe | primary | 0.63 x 0.85 x 0.94 | one-off | 2,608 | 2 | on the wall face (y = 0) at grade; centre of the pipe at 0.62 m |
@@ -110,7 +110,7 @@ Water in the basins at z = -0.45, basin floor at -1.37; both belong to the level
 | ORRA-1260_PumpHall_WalkBay | companion | 4 x 2.31 x 2.66 | 4 x 0 x 0 | 20,334 | 5 | centre line of the walk at the start of the bay, z = 0 on the grating |
 | ORRA-1260_PumpHall_WeirBay | companion | 4 x 2.89 x 3.05 | 4 x 0 x 0 | 18,932 | 7 | basin edge at the start of the bay (y = 0, basin towards -Y), z = 0 at the height of the grating walk |
 | ORRA-1260_PumpHall_PumpSet | companion | 1.81 x 1.01 x 2.64 | one-off | 8,060 | 5 | centre of the plinth, z = 0 on the platform, dials towards -Y |
-| ORRA-1260_PumpHall_MainInlet | companion | 1.57 x 1.7 x 1.62 | one-off | 10,662 | 5 | centre of the foot flange on the platform, back of the stone frame at y = +0.975 |
+| ORRA-1260_PumpHall_MainInlet | companion | 1.57 x 1.7 x 1.62 | one-off | 11,062 | 5 | centre of the foot flange on the platform, back of the stone frame at y = +0.975 |
 | ORRA-1260_PumpHall_FloorBay | companion | 4.04 x 12.16 x 2.71 | one-off | 18,916 | 11 | centre line of the hall at the gable (x = 0), z = 0 on the floor; basins begin at x = 4 |
 | ORRA-1260_PumpHall_PendantLamp | companion | 0.61 x 0.61 x 1.92 | one-off | 3,412 | 1 | top of the rod at the ceiling |
 | ORRA-0747_HousePipe_Straight1m | primary | 1 x 0.07 x 0.17 | 1 x 0 x 0 | 2,920 | 1 | start of the run on the wall face (y = 0), on the axis of the lower pipe |
@@ -291,4 +291,6 @@ by their connection points; plain walls, paving, water in the basins, ground and
 
 The pieces named here were built again; import them again if you already have them.
 
+* `0743_YardWell_CurbAndLid`, `1243_WellHouse_Octagon`, `0750_RainKeg_WallBracket`, `1250_RainVats_TwinTrough`, `0751_CatchTrough_ForkedPosts`: pails, kegs and vats are made of staves, and one could look through the joints between them; on the small pails the inside wall also came out through the outside near the bottom. The joints are now grooves that close at the inside, and the inside follows the taper of the outside. Size, place and names are the same.
+* `1260_PumpHall_MainInlet`: round the foot of the pipe one could see into the back of its flange through a ring-shaped gap. A collar closes it.
 * `1260_PumpHall_WeirBay`: the gate post with screw and hand wheel at the start of the bay was cut in half and had no other half in the bay before; the railing had a gap of 10 cm at every joint. Each bay now carries whole posts and the railing runs through. `1260_PumpHall_WalkBay`: the railing posts at both ends are whole. The gate posts end in the coping and no longer show through the wall below it. At the open ends of both bays the cut faces no longer cover each other in one plane, and all cut parts are closed. `1242_FlywheelPump_CastHouse`: gap behind the ring closed. Origin, size, connection points, collision and material names are unchanged.

@@ -187,13 +187,16 @@ def gab_eave(b, p0, p1, seed, ext=(0., 0.), n=3, up=0.):
             x = Lg * (k + .5) / n + s; g = (f[0] + f[1] @ np.array([x + .045, 0, 0]), np.stack([f[1][:, 2], f[1][:, 1], -f[1][:, 0]], 1)); pr = [(0, ze - .085), (0, ze - .62), (.075, ze - .62), (.095, ze - .55)] + [(.095 + .42 * math.sin(t), ze - .55 + .33 * (1 - math.cos(t)) ** .9) for t in np.linspace(.2, 1.45, 7)] + [(.60, ze - .20), (.60, ze - .085)]; core_ = ccw(pr)
             quads = [[pr[0], pr[1], pr[2], pr[3]], [pr[0], pr[3], pr[4], pr[5]], [pr[0], pr[5], pr[6], pr[7]], [pr[0], pr[7], pr[8], pr[9]], [pr[0], pr[9], pr[10], pr[11]], [pr[0], pr[11], pr[12]]]; bracket(b, g, core_, .09, key_seed(seed, "b", k, s))
     bx(b, f, 0, Lg, ze - .26, ze - .085, -.01, .040, TIMBER, key_seed(seed, "fr"), "u", r=.008, grime=.45)
-def bracket(b, fr, out, t, seed, mat=TIMBER):
-    """Shaped board with any outline: both faces cut into triangles, edge band round it."""
+def bracket(b, fr, out, t, seed, mat=TIMBER, ang=None):
+    """Shaped board with any outline: both faces cut into triangles, edge band round it. ang = direction of the grain in the outline (None: upright on the faces only)."""
     from mathutils.geometry import tessellate_polygon
     from mathutils import Vector
-    Q = ccw(out); n = len(Q); O, R = fr; T = TILE_M[mat]; r = np.random.default_rng(seed); o = r.random(2); c = [0, .05, .5 * r.uniform(.7, 1.3), r.random()]; f = np.array([w for w in tessellate_polygon([[Vector((*q, 0)) for q in Q]])]); e = Q[f]; k = (e[:, 1, 0] - e[:, 0, 0]) * (e[:, 2, 1] - e[:, 0, 1]) - (e[:, 1, 1] - e[:, 0, 1]) * (e[:, 2, 0] - e[:, 0, 0]); f[k < 0] = f[k < 0][:, ::-1]; f = f[np.abs(k) > 1e-9]; u = Q[:, ::-1] / T + o
+    Q = ccw(out); n = len(Q); O, R = fr; T = TILE_M[mat]; r = np.random.default_rng(seed); o = r.random(2); c = [0, .05, .5 * r.uniform(.7, 1.3), r.random()]; f = np.array([w for w in tessellate_polygon([[Vector((*q, 0)) for q in Q]])]); e = Q[f]; k = (e[:, 1, 0] - e[:, 0, 0]) * (e[:, 2, 1] - e[:, 0, 1]) - (e[:, 1, 1] - e[:, 0, 1]) * (e[:, 2, 0] - e[:, 0, 0]); f[k < 0] = f[k < 0][:, ::-1]; f = f[np.abs(k) > 1e-9]; u = (Q[:, ::-1] if ang is None else np.stack([Q @ (math.cos(ang), math.sin(ang)), Q @ (-math.sin(ang), math.cos(ang))], 1)) / T + o
     for w, g in ((0., f), (-t, f[:, ::-1])): b.add(np.c_[Q, np.full(n, w)] @ R.T + O, g, u[g], c, mat)
-    i = np.arange(n); j = (i + 1) % n; s = np.r_[0, np.cumsum(np.linalg.norm(np.roll(Q, -1, 0) - Q, axis=1))]; V = np.stack([np.c_[Q, 0 * i][i], np.c_[Q, 0 * i - t][i], np.c_[Q, 0 * i - t][j], np.c_[Q, 0 * i][j]], 1).reshape(-1, 3); U = np.stack([np.c_[0 * i, s[i]], np.c_[0 * i - t, s[i]], np.c_[0 * i - t, s[i + 1]], np.c_[0 * i, s[i + 1]]], 1) / T + o; b.add(V @ R.T + O, np.arange(4 * n).reshape(-1, 4), U, c, mat)
+    i = np.arange(n); j = (i + 1) % n; s = np.r_[0, np.cumsum(np.linalg.norm(np.roll(Q, -1, 0) - Q, axis=1))]; V = np.stack([np.c_[Q, 0 * i][i], np.c_[Q, 0 * i - t][i], np.c_[Q, 0 * i - t][j], np.c_[Q, 0 * i][j]], 1).reshape(-1, 3); U = np.stack([np.c_[0 * i, s[i]], np.c_[0 * i - t, s[i]], np.c_[0 * i - t, s[i + 1]], np.c_[0 * i, s[i + 1]]], 1) / T + o
+    if ang is not None:                                    # along the long edges the grain runs with the edge, only the two ends keep it across
+        q = (Q[j] - Q[i]) @ (math.cos(ang), math.sin(ang)); l = np.abs(q) > .5 * np.linalg.norm(Q[j] - Q[i], axis=1); U[l] = U[l][..., ::-1]
+    b.add(V @ R.T + O, np.arange(4 * n).reshape(-1, 4), U, c, mat)
 def gablet_end(seed):
     ctx = Ctx(seed); b = ctx.b; e, L_, D_ = GOV, GL_, GDP; z0 = -e * GPT; xv = GX - .28; h = DECK + .030
     gab_slope(ctx, (-e, -e, z0), (1, 0), (0, 1), [[(-e, -e), (L_, -e), (L_, GX), (GX, GX)], [(xv, GX), (L_, GX), (L_, GH2), (xv, GH2)]], key_seed(seed, "S"), .22)

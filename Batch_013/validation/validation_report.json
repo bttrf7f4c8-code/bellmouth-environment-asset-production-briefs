@@ -6,7 +6,7 @@
  "batch": "Batch_013",
  "blender": "5.2.6 LTS",
  "partial": false,
- "manifest_sha256": "3682a01c67b3027b2fee6003aef9437fffd91e042da392c082152641dbd08bfd",
+ "manifest_sha256": "53b8fe6a02ef60a99ad9601ba0dfed5e53e665dccb6f27c6dc1afc65f74078cc",
  "thresholds": {
   "bounds_m": 0.002,
   "transform": 0.0001,
@@ -39,6 +39,7 @@
   "seam_m": 0.001,
   "seam_plane_m": 0.0005,
   "seam_warn_share": 0.01,
+  "seam_back_m": 0.006,
   "color_eps": 0.001
  },
  "scope": "File-level checks in Blender only. Not tested in Unreal.",
@@ -814,20 +815,6 @@
    }
   }
  ],
- "corrections": [
-  {
-   "date": "2026-12-27",
-   "after_this_check": true,
-   "reason": "the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step",
-   "files": [
-    {
-     "path": "textures/T_BM_RopeFibre_BC.png",
-     "sha256_before": "7898eff25b6ef1e6ac1cd63b28bf60289436aff81a9b85046756f55d79c97adc",
-     "sha256": "84b4907c059a49019aec4280b3efcec1e7f1d0ade51c28bcce290b9815c45f59"
-    }
-   ]
-  }
- ],
  "assets": [
   {
    "asset_id": "ORRA-0341",
@@ -1166,7 +1153,7 @@
      21.3656
     ]
    },
-   "seconds": 0.16,
+   "seconds": 0.24,
    "result": "PASS"
   },
   {
@@ -1482,7 +1469,7 @@
      12.5074
     ]
    },
-   "seconds": 0.11,
+   "seconds": 0.13,
    "result": "PASS"
   },
   {
@@ -1839,7 +1826,7 @@
      37.8255
     ]
    },
-   "seconds": 0.2,
+   "seconds": 0.25,
    "result": "PASS"
   },
   {
@@ -2196,7 +2183,7 @@
      22.2889
     ]
    },
-   "seconds": 0.17,
+   "seconds": 0.19,
    "result": "PASS"
   },
   {
@@ -2592,7 +2579,7 @@
      108.926
     ]
    },
-   "seconds": 0.35,
+   "seconds": 0.57,
    "result": "PASS"
   },
   {
@@ -2940,7 +2927,7 @@
      41.3404
     ]
    },
-   "seconds": 0.11,
+   "seconds": 0.15,
    "result": "WARN"
   },
   {
@@ -3312,7 +3299,7 @@
      21.9659
     ]
    },
-   "seconds": 0.33,
+   "seconds": 0.66,
    "result": "PASS"
   },
   {
@@ -3677,7 +3664,7 @@
      15.8968
     ]
    },
-   "seconds": 0.1,
+   "seconds": 0.15,
    "result": "PASS"
   },
   {
@@ -3993,7 +3980,7 @@
      19.353
     ]
    },
-   "seconds": 0.13,
+   "seconds": 0.14,
    "result": "PASS"
   },
   {
@@ -4366,7 +4353,7 @@
      17.6157
     ]
    },
-   "seconds": 0.06,
+   "seconds": 0.14,
    "result": "WARN"
   },
   {
@@ -4805,7 +4792,7 @@
      60.2659
     ]
    },
-   "seconds": 0.21,
+   "seconds": 0.56,
    "result": "PASS"
   },
   {
@@ -5169,7 +5156,7 @@
      32.866
     ]
    },
-   "seconds": 0.37,
+   "seconds": 0.68,
    "result": "PASS"
   },
   {
@@ -5526,7 +5513,7 @@
      17.1669
     ]
    },
-   "seconds": 0.16,
+   "seconds": 0.38,
    "result": "PASS"
   },
   {
@@ -5624,7 +5611,7 @@
     {
      "check": "counts",
      "level": "PASS",
-     "reason": "20480 triangles, 10582 vertices"
+     "reason": "20516 triangles, 10606 vertices"
     },
     {
      "check": "material_slots",
@@ -5632,7 +5619,7 @@
      "reason": "9 slot(s), all used",
      "data": {
       "triangles_per_slot": {
-       "M_BM_PaintBoneWhite": 4240,
+       "M_BM_PaintBoneWhite": 4276,
        "M_BM_BrassAged": 864,
        "M_BM_PaneGlass": 24,
        "M_BM_GlazedCeramic": 3240,
@@ -5654,7 +5641,7 @@
        -0.029
       ],
       "uv_max": [
-       4.175,
+       4.697,
        2.691
       ]
      }
@@ -5662,9 +5649,9 @@
     {
      "check": "uv_area",
      "level": "PASS",
-     "reason": "24 of 20480 triangles (0.12%) have no UV area",
+     "reason": "24 of 20516 triangles (0.12%) have no UV area",
      "data": {
-      "mirrored_uv_share": 0.3596,
+      "mirrored_uv_share": 0.3599,
       "where_m": [
        [
         -0.417,
@@ -5761,7 +5748,7 @@
       "max": [
        0.0,
        0.0,
-       0.448,
+       0.627,
        0.979
       ],
       "constant_channels": [
@@ -5793,15 +5780,15 @@
      "level": "PASS",
      "reason": "0 zero-length/non-finite, 0.00% of corners oppose their face",
      "data": {
-      "corners": 14597
+      "corners": 14599
      }
     },
     {
      "check": "winding",
      "level": "PASS",
-     "reason": "104 closed shells face outward",
+     "reason": "107 closed shells face outward",
      "data": {
-      "closed_shells": 104
+      "closed_shells": 107
      }
     },
     {
@@ -5845,10 +5832,10 @@
      "reason": "not declared as continuously tiling"
     }
    ],
-   "sha256": "bec98eaccdb901b83e1fd58c1fd71b4438f396e3678d057ee8b70503396c2a26",
-   "bytes": 898444,
-   "triangles": 20480,
-   "vertices": 10582,
+   "sha256": "7b2bd602f532f98daa1fb77c372ceb339d3023fd9b0b51222fbfdf5ab04d1d94",
+   "bytes": 899452,
+   "triangles": 20516,
+   "vertices": 10606,
    "bounds_min_m": [
     -0.45015,
     -0.63713,
@@ -5864,7 +5851,7 @@
     0.63743,
     1.35505
    ],
-   "surface_area_m2": 7.872,
+   "surface_area_m2": 7.986,
    "material_slots": [
     "M_BM_PaintBoneWhite",
     "M_BM_BrassAged",
@@ -5878,36 +5865,36 @@
    ],
    "ucx_hulls": 1,
    "geometry_fingerprint": {
-    "hash": "5ad4ed3b9f42ea24370bb4dd",
-    "triangles": 20480,
-    "vertices": 10582,
-    "area_m2": 7.872407,
+    "hash": "3e55934ba1917eb46f4496af",
+    "triangles": 20516,
+    "vertices": 10606,
+    "area_m2": 7.985788,
     "dims_m": [
      0.9794,
      0.6374,
      1.355
     ],
     "moments": [
-     0.082121,
-     0.0168618,
-     0.0925802,
-     -0.0129027,
-     0.00186433,
-     -0.000709353
+     0.0813461,
+     0.0169001,
+     0.0916144,
+     -0.0127642,
+     0.00183805,
+     -0.000727193
     ],
     "third": [
-     0.00373461,
-     -0.00294239,
-     -0.00683963
+     0.00371603,
+     -0.00296209,
+     -0.00668266
     ],
     "shape": [
-     0.0751807,
-     0.439142,
-     0.485677,
-     41.0956
+     0.0761734,
+     0.438887,
+     0.48494,
+     42.0613
     ]
    },
-   "seconds": 0.15,
+   "seconds": 0.5,
    "result": "PASS"
   },
   {
@@ -6263,7 +6250,7 @@
      31.2243
     ]
    },
-   "seconds": 0.1,
+   "seconds": 0.28,
    "result": "PASS"
   },
   {
@@ -6603,7 +6590,7 @@
      43.6047
     ]
    },
-   "seconds": 0.07,
+   "seconds": 0.22,
    "result": "PASS"
   },
   {
@@ -6968,7 +6955,7 @@
      32.3801
     ]
    },
-   "seconds": 0.09,
+   "seconds": 0.27,
    "result": "PASS"
   },
   {
@@ -7293,7 +7280,7 @@
      6.33659
     ]
    },
-   "seconds": 0.07,
+   "seconds": 0.14,
    "result": "WARN"
   },
   {
@@ -7650,7 +7637,7 @@
      24.7524
     ]
    },
-   "seconds": 0.09,
+   "seconds": 0.17,
    "result": "WARN"
   },
   {
@@ -8043,7 +8030,7 @@
      57.4284
     ]
    },
-   "seconds": 0.14,
+   "seconds": 0.3,
    "result": "PASS"
   },
   {
@@ -8368,7 +8355,7 @@
      7.61306
     ]
    },
-   "seconds": 0.06,
+   "seconds": 0.15,
    "result": "WARN"
   },
   {
@@ -8692,7 +8679,7 @@
      48.8735
     ]
    },
-   "seconds": 0.22,
+   "seconds": 0.62,
    "result": "WARN"
   },
   {
@@ -9010,7 +8997,7 @@
      97.7624
     ]
    },
-   "seconds": 0.27,
+   "seconds": 0.63,
    "result": "WARN"
   },
   {
@@ -9350,7 +9337,7 @@
      23.2702
     ]
    },
-   "seconds": 0.17,
+   "seconds": 0.3,
    "result": "WARN"
   },
   {
@@ -9711,7 +9698,7 @@
      67.9402
     ]
    },
-   "seconds": 0.23,
+   "seconds": 0.53,
    "result": "WARN"
   },
   {
@@ -10037,7 +10024,7 @@
      68.8068
     ]
    },
-   "seconds": 0.3,
+   "seconds": 0.68,
    "result": "WARN"
   },
   {
@@ -10386,7 +10373,7 @@
      29.1504
     ]
    },
-   "seconds": 0.27,
+   "seconds": 0.63,
    "result": "PASS"
   },
   {
@@ -10734,7 +10721,7 @@
      122.277
     ]
    },
-   "seconds": 0.38,
+   "seconds": 0.65,
    "result": "PASS"
   },
   {
@@ -11082,7 +11069,7 @@
      39.8591
     ]
    },
-   "seconds": 0.13,
+   "seconds": 0.2,
    "result": "WARN"
   },
   {
@@ -11455,7 +11442,7 @@
      27.4986
     ]
    },
-   "seconds": 0.15,
+   "seconds": 0.21,
    "result": "PASS"
   },
   {
@@ -11799,7 +11786,7 @@
      10.2849
     ]
    },
-   "seconds": 0.24,
+   "seconds": 0.35,
    "result": "WARN"
   },
   {
@@ -12123,7 +12110,7 @@
      12.7281
     ]
    },
-   "seconds": 0.24,
+   "seconds": 0.39,
    "result": "WARN"
   },
   {
@@ -12447,7 +12434,7 @@
      14.7613
     ]
    },
-   "seconds": 0.26,
+   "seconds": 0.5,
    "result": "WARN"
   },
   {
@@ -13054,8 +13041,8 @@
      "reason": "not declared as continuously tiling"
     }
    ],
-   "sha256": "951d318a08a5f047d5b8a5a9ada67bf3c1ee50763a21ff6daeb3179ed1374283",
-   "bytes": 1332204,
+   "sha256": "b9892cfb1d014b8820ab4e99886fec96d034dd754c63731d1de05700daf309d4",
+   "bytes": 1331980,
    "triangles": 34756,
    "vertices": 17490,
    "bounds_min_m": [
@@ -13082,36 +13069,36 @@
    ],
    "ucx_hulls": 1,
    "geometry_fingerprint": {
-    "hash": "e3f50cc3057f862c588557a1",
+    "hash": "9ed44925d32c56565c810f6b",
     "triangles": 34756,
     "vertices": 17490,
-    "area_m2": 3.673172,
+    "area_m2": 3.672891,
     "dims_m": [
      0.721,
      0.4903,
      0.247
     ],
     "moments": [
-     0.0492822,
-     0.0223297,
-     0.00381896,
-     -0.000405256,
-     -0.000951637,
-     9.68676e-05
+     0.0492774,
+     0.0223276,
+     0.00381885,
+     -0.00040057,
+     -0.000953568,
+     9.64531e-05
     ],
     "third": [
-     0.000819148,
-     -5.18203e-05,
-     0.000130431
+     0.000819987,
+     -5.18582e-05,
+     0.000130434
     ],
     "shape": [
-     0.0503591,
-     0.295953,
-     0.653688,
-     48.6959
+     0.0503613,
+     0.295954,
+     0.653684,
+     48.6967
     ]
    },
-   "seconds": 0.24,
+   "seconds": 0.48,
    "result": "PASS"
   },
   {
@@ -13476,7 +13463,7 @@
      29.5461
     ]
    },
-   "seconds": 0.12,
+   "seconds": 0.25,
    "result": "WARN"
   },
   {
@@ -13857,7 +13844,7 @@
      41.0968
     ]
    },
-   "seconds": 0.18,
+   "seconds": 0.41,
    "result": "WARN"
   },
   {
@@ -14206,7 +14193,7 @@
      8.09932
     ]
    },
-   "seconds": 0.1,
+   "seconds": 0.19,
    "result": "WARN"
   },
   {
@@ -14605,7 +14592,7 @@
      49.3737
     ]
    },
-   "seconds": 0.18,
+   "seconds": 0.25,
    "result": "WARN"
   },
   {
@@ -14945,7 +14932,7 @@
      29.8557
     ]
    },
-   "seconds": 0.31,
+   "seconds": 0.59,
    "result": "WARN"
   },
   {
@@ -15318,7 +15305,7 @@
      20.2512
     ]
    },
-   "seconds": 0.16,
+   "seconds": 0.4,
    "result": "WARN"
   }
  ]

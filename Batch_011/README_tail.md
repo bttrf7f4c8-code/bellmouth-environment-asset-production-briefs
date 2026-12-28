@@ -23,3 +23,9 @@ The pieces named here were built again; import them again if you already have th
 
 * `1101_RiseStreet` (10 meshes), `2110_RiseEdge` (3), `2111_RiseStreet_Grate1m` and `2109` (`CrossWalk1m`, `CrossEdge1m`): the end faces were there twice in one plane and are now single. Origin, size, connection points, collision and material names are unchanged.
 * `0602_RiseWalk`: the `end` connection of eight ready-made pieces stood 6.5 cm too low in the manifest and now lies on the walking surface. The meshes are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0112_CulvertEntrance_Light`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. Origin, size, connection points, collision and material names are unchanged.

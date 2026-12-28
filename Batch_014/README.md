@@ -42,7 +42,7 @@ Twenty families, rows 0381 to 0400: crates, barrels, jars, bags and cases that m
 | ORRA-0392_SealedParcel | primary | 0.44 x 0.32 x 0.1 | one-off | 7,692 | 1 | centre of the underside |
 | ORRA-0393_BlanketBundle | primary | 0.92 x 0.43 x 0.41 | one-off | 17,806 | 2 | centre of the frame at ground level |
 | ORRA-0394_ToolCaddy | primary | 0.58 x 0.27 x 0.32 | one-off | 7,092 | 2 | centre of the underside |
-| ORRA-0395_LeatherSatchel | primary | 0.37 x 0.17 x 0.43 | one-off | 9,304 | 1 | centre of the underside |
+| ORRA-0395_LeatherSatchel | primary | 0.37 x 0.17 x 0.43 | one-off | 12,900 | 1 | centre of the underside |
 | ORRA-0396_EquipmentCase | primary | 0.81 x 0.45 x 0.31 | one-off | 13,308 | 1 | centre of the underside |
 | ORRA-0397_SpecimenJar | primary | 0.14 x 0.13 x 0.29 | one-off | 3,674 | 1 | centre of the underside |
 | ORRA-0398_MineralTray | primary | 0.6 x 0.51 x 0.09 | one-off | 7,046 | 1 | centre of the underside |
@@ -65,7 +65,7 @@ Twenty families, rows 0381 to 0400: crates, barrels, jars, bags and cases that m
 * **ORRA-0392_SealedParcel**: Flat parcel in brown paper with folded ends, cord with a bow, a wax seal with our ring over waves and a blank label, 43 x 30 cm, 8 cm thick.
 * **ORRA-0393_BlanketBundle**: Three rolled blankets strapped on a carrying frame, 0.92 x 0.42 m, 0.4 m high, with a leather carrying handle. Real spirals at both ends. The single reed mat is ORRA-0303.
 * **ORRA-0394_ToolCaddy**: Open wooden tool carrier, 0.56 x 0.27 m, 0.32 m high, with hammer, mallet, pliers, chisel, file, twine, nails and nuts. The tools belong to the same family of shapes as the workshop batch.
-* **ORRA-0395_LeatherSatchel**: Leather shoulder bag with a flap, two buckled straps and a carrying strap that stands up behind it, 0.37 x 0.13 m, 0.25 m high (0.43 m with the strap). Stitches along the flap are modelled. It stands upright by itself.
+* **ORRA-0395_LeatherSatchel**: Leather shoulder bag with a flap, two buckled straps and a carrying strap that stands up behind it, 0.37 x 0.13 m, 0.25 m high (0.43 m with the strap). The flap is sewn to the back; below it a flat pocket holds three sheets of paper. Stitches are modelled. It stands upright by itself.
 * **ORRA-0396_EquipmentCase**: Case covered in waxed canvas with wooden battens, brass corners, two lever latches, a leather gasket and a blank label under two brass strips, 0.76 x 0.44 m, 0.31 m high. Closed; the lid does not open.
 * **ORRA-0397_SpecimenJar**: Collector's jar with turned lid, cord and blank tag, 13 cm wide, 29 cm high, with a spiral shell and three dry sprigs on a wooden disc. The glass is a separate slot (M_BM_LampGlass, translucent): use the fallback mesh for that part, not Nanite.
 * **ORRA-0398_MineralTray**: Tray with 24 fields and 39 rock and ore samples of 16 kinds from one atlas (M_BM_MineralAtlas), blank labels, brass handles, a magnifier in front. 0.60 x 0.40 m. The names of the kinds in the code are plain geology and carry no story.
@@ -74,36 +74,38 @@ Twenty families, rows 0381 to 0400: crates, barrels, jars, bags and cases that m
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_ClothStriped | 1.0 | 1024 px |
-| M_BM_CopperBrowned | 1.0 | 1024 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_GlazedCeramic | 0.5 | 1024 px |
-| M_BM_GlazedCream | 0.5 | 1024 px |
-| M_BM_KitchenCopper | 0.5 | 1024 px |
-| M_BM_KitchenTimber | 1.0 | 1024 px |
-| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LeatherTan | 0.5 | 1024 px |
-| M_BM_LinenClay | 1.0 | 1024 px |
-| M_BM_MineralAtlas | 0.48 | 1024 px |
-| M_BM_NoticePaper | 0.6 | 1024 px |
-| M_BM_PaintSageGreen | 1.0 | 1024 px |
-| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_PineRaw | 1.0 | 1024 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_SackJute | 0.4 | 1024 px |
-| M_BM_SailCanvas | 1.0 | 1024 px |
-| M_BM_StovePolish | 1.0 | 1024 px |
-| M_BM_StrawPacked | 0.5 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_WaxedCanvas | 1.0 | 1024 px |
-| M_BM_WillowRod | 0.25 | 512 px |
-| M_BM_WoolBlanket | 1.0 | 1024 px |
-| M_BM_WrapPaper | 0.5 | 512 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_ClothStriped | 1.0 | 1024 px |  |
+| M_BM_CopperBrowned | 1.0 | 1024 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_GlazedCeramic | 0.5 | 1024 px |  |
+| M_BM_GlazedCream | 0.5 | 1024 px |  |
+| M_BM_KitchenCopper | 0.5 | 1024 px |  |
+| M_BM_KitchenTimber | 1.0 | 1024 px |  |
+| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LeatherTan | 0.5 | 1024 px |  |
+| M_BM_LinenClay | 1.0 | 1024 px |  |
+| M_BM_MineralAtlas | 0.48 | 1024 px |  |
+| M_BM_NoticePaper | 0.6 | 1024 px |  |
+| M_BM_PaintSageGreen | 1.0 | 1024 px |  |
+| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_PineRaw | 1.0 | 1024 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_SackJute | 0.4 | 1024 px |  |
+| M_BM_SailCanvas | 1.0 | 1024 px |  |
+| M_BM_StovePolish | 1.0 | 1024 px |  |
+| M_BM_StrawPacked | 0.5 | 1024 px |  |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_WaxedCanvas | 1.0 | 1024 px |  |
+| M_BM_WillowRod | 0.25 | 512 px |  |
+| M_BM_WoolBlanket | 1.0 | 1024 px |  |
+| M_BM_WrapPaper | 0.5 | 512 px |  |
 
 ## What was checked
 
@@ -141,3 +143,10 @@ Warnings:
 * The debris 0384 has collision only on the corner that still stands. Boards on the ground are walked over.
 * Thin cords use a finer rope scale than the rest of the kit (the validator notes this as texel density). That is intended: a 5 mm cord has thinner strands than a mooring line.
 * The figure and the cube in the previews are for scale only; they are not part of any file.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0395_LeatherSatchel`: the flap is now sewn to the back, goes over the top and hangs down in front with a stitched edge; before, it lay on the bag as a loose sheet with the papers standing through it. The papers now stand in a flat pocket on the back. Origin, size, connection points, collision and material names are unchanged.
+* `0387_OpenBarrel`: on the two staves with a handle hole, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.

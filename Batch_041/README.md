@@ -224,3 +224,9 @@ Warnings:
 * **Rubble, ivy and weeds are part of the meshes.** When you place the same ruin twice, turn it and cover one side.
 * **The earth of `0960`, `1457` and `1460` is a mesh with one earth material.** Its rim will show until it is blended into the landscape.
 * **Nothing can be opened, turned or broken.** The doors, the grilles and the instrument are scenery.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0945_HouseShell_Gable`: on the shelf over the fireplace, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.

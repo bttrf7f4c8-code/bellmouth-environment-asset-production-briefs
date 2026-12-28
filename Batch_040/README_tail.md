@@ -1,6 +1,6 @@
 ## Materials to set up by hand
 * **Dragonfly wings** (`M_BM_DragonflyWing`) are partly transparent: Masked with dithering or Translucent, two-sided. Nanite does not take translucent slots.
-* **Leaves, grass and reed** are masked cards, two-sided foliage, the same atlas as in the flora batches.
+* **Leaves, grass and reed** are two-sided foliage without an opacity mask (real shapes, the atlas has no alpha channel), the same atlas as in the flora batches.
 * **Fur and feather spikes** use the skin material of the animal itself: opaque, one-sided, no masked cards.
 
 ## What goes together
@@ -35,3 +35,9 @@
 * **Hatchlings, eggs and nest are one mesh.** The empty nests are separate pieces.
 * **Collision is simple:** one box per animal, two or three for the burrows. Nobody can crawl into a hole.
 * **Fins, wings and hair are stiff.**
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0928_CoastalCrab_Young` and `1428_CoastalCrab_ClawsUp`: the eyes now stand on stalks that grow out of the shell and sit in a cup; before, the shell had torn faces and small holes in front of them; the textures `T_BM_SkinCrabYoung` and `T_BM_SkinCrabOld` were made again to fit. `0927` and both versions of `1427` (dragonflies): the eyes are closed at the back and sit on the head; before, they were open half shells that stood off it. Origin, size, connection points, collision and material names are unchanged.

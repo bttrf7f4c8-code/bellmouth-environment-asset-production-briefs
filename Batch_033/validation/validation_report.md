@@ -1,6 +1,6 @@
 # Validation: Batch_033
 
-81 assets re-imported in Blender 5.2.6 LTS: **23 pass, 58 pass with warnings, 0 fail**. Batch-level checks: PASS.
+81 assets re-imported in Blender 5.2.6 LTS: **24 pass, 57 pass with warnings, 0 fail**. Batch-level checks: PASS.
 
 This covers the files only. Nothing here was tested in Unreal.
 
@@ -37,7 +37,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0655_ReedFringe_WaterSurface | WARN | 3684 | 0 | 4.00 x 1.04 x 0.00 | WARN `pivot`: origin is 0.560 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-0656_RillRiffle_GravelBar | WARN | 77719 | 6 | 4.00 x 1.79 x 0.48 | WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-0656_RillRiffle_WaterSurface | WARN | 5572 | 0 | 4.00 x 0.90 x 0.01 | WARN `pivot`: origin is 0.134 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
-| ORRA-0657_TimberEdge_Wattle | WARN | 46889 | 2 | 4.04 x 1.87 x 2.11 | WARN `seam_x`: 4 of 1008 open seam vertices are more than 1 mm from the opposite edge (worst 1.2 mm) |
+| ORRA-0657_TimberEdge_Wattle | WARN | 46889 | 2 | 4.04 x 1.87 x 2.11 | WARN `seam_x`: all 70 open seam vertices lie within 1 mm of the opposite edge; 4 of 946 capped seam vertices are more than 1 mm from the opposite edge (worst 1.2 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0657_TimberEdge_WaterSurface | WARN | 3952 | 0 | 4.00 x 0.99 x 0.00 | WARN `pivot`: origin is 0.499 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-0658_RillCascade_TwoDrops | WARN | 7426 | 0 | 4.00 x 1.56 x 2.00 | WARN `pivot`: origin is 0.138 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-0658_RillCascade_Rock | PASS | 70695 | 12 | 4.00 x 2.71 x 3.10 |  |
@@ -51,12 +51,12 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1141_River_WaterSurface | WARN | 17380 | 0 | 8.00 x 8.57 x 0.02 | WARN `pivot`: origin is 0.288 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-1142_RiverBend45_FallenTree | PASS | 81196 | 35 | 13.44 x 12.64 x 2.22 |  |
 | ORRA-1142_RiverBend45_WaterSurface | WARN | 17414 | 0 | 12.83 x 11.41 x 0.02 | WARN `pivot`: origin is 0.291 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
-| ORRA-1143_FloodDrain_SeatSteps | WARN | 87424 | 12 | 4.00 x 7.20 x 1.73 | WARN `seam_x`: 4 of 1372 open seam vertices are more than 1 mm from the opposite edge (worst 29.2 mm) |
+| ORRA-1143_FloodDrain_SeatSteps | PASS | 87400 | 12 | 4.00 x 7.20 x 1.73 |  |
 | ORRA-1143_FloodDrain_WaterSurface | WARN | 3200 | 0 | 4.00 x 1.27 x 0.00 | WARN `pivot`: origin is 1.418 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-1144_CivicBasin_IronFountain | PASS | 64808 | 45 | 9.23 x 5.24 x 2.63 |  |
 | ORRA-1144_CivicBasin_WaterSurface | WARN | 9144 | 0 | 8.02 x 4.02 x 1.76 | WARN `pivot`: origin is 0.231 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-1145_CisternHall_PoolSurface | WARN | 18888 | 0 | 6.42 x 4.02 x 0.01 | WARN `pivot`: origin is 1.045 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
-| ORRA-1145_CisternHall_Arcades | PASS | 188036 | 62 | 8.80 x 6.20 x 5.92 |  |
+| ORRA-1145_CisternHall_Arcades | PASS | 165848 | 62 | 8.80 x 6.20 x 5.92 |  |
 | ORRA-1146_HarbourWater_Swell32m | WARN | 32768 | 0 | 32.00 x 32.00 x 0.41 | WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-1146_HarbourWater_QuayCorner | WARN | 6270 | 0 | 8.00 x 8.00 x 0.15 | WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-1147_RockShelf_ThreePools | PASS | 95111 | 39 | 9.32 x 5.50 x 1.88 |  |
@@ -71,7 +71,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1151_RutPuddles_Pair | WARN | 5892 | 0 | 5.80 x 2.03 x 0.00 | WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-1152_Spillway_BaffleBlocks | PASS | 65653 | 24 | 6.02 x 3.80 x 2.70 |  |
 | ORRA-1152_Spillway_WaterSheet | WARN | 8924 | 0 | 6.00 x 2.99 x 1.50 | WARN `pivot`: origin is 0.160 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
-| ORRA-1153_SpringHouse_ThreeArches | PASS | 187069 | 25 | 10.06 x 8.43 x 5.98 |  |
+| ORRA-1153_SpringHouse_ThreeArches | PASS | 180401 | 25 | 10.06 x 8.43 x 5.98 |  |
 | ORRA-1153_SpringHouse_WaterSurface | WARN | 15056 | 0 | 8.91 x 6.90 x 1.97 | WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-1154_WagonFord_Slabs | PASS | 82911 | 25 | 8.00 x 10.16 x 2.59 |  |
 | ORRA-1154_WagonFord_WaterSurface | WARN | 21686 | 0 | 8.00 x 8.33 x 0.04 | WARN `pivot`: origin is 0.286 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
