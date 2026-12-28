@@ -1,0 +1,2698 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_075",
+ "title": "Construction kit completions: hips, valleys, roofs over cut corners, inner walls, stair well, end rails with an opening",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LeadSheet",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LeadSheet_BC.png",
+    "N": "textures/T_BM_LeadSheet_N.png",
+    "ORM": "textures/T_BM_LeadSheet_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimePlaster",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimePlaster_BC.png",
+    "N": "textures/T_BM_LimePlaster_N.png",
+    "ORM": "textures/T_BM_LimePlaster_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_SageGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/paint mask, NOT metallic: set Metallic 0 (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PaintedTimber",
+    "multiply_linear_rgb": [
+     0.2,
+     0.27,
+     0.17
+    ],
+    "only_painted_area": true
+   }
+  },
+  {
+   "name": "M_BM_TimberEndGrain",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_TimberEndGrain_BC.png",
+    "N": "textures/T_BM_TimberEndGrain_N.png",
+    "ORM": "textures/T_BM_TimberEndGrain_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-0231",
+   "family_id": "F231",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0231_RoofPanel_HipLeft",
+   "asset_name": "Roof eave extension",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0231_RoofPanel_HipLeft.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0231_RoofPanel_HipLeft.png"
+   },
+   "dimensions_m": [
+    2.0501,
+    2.0321,
+    1.6195
+   ],
+   "bounds_min_m": [
+    0.0013,
+    -0.1084,
+    0.0095
+   ],
+   "bounds_max_m": [
+    2.0514,
+    1.9236,
+    1.629
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     2.0,
+     1.5
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "eave",
+      "pos_m": [
+       1,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -0.8,
+       -0.6
+      ]
+     },
+     {
+      "name": "side_end",
+      "pos_m": [
+       2,
+       1,
+       0.75
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "hip",
+      "pos_m": [
+       1,
+       1,
+       0.75
+      ],
+      "dir": [
+       -0.7071,
+       0.7071,
+       -0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "outer edge of the wall head, left end of the grid square",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2738,
+   "vertices": 2642,
+   "geometry_sha256": "b386caaac5c21738824582782abcc65b311b386a746e387bafdf757b5005a0a7",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1300842441,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Half of a RoofPanel_2m, cut on the slant: the roof of a front wall whose LEFT end runs up into a hip. Eave 2.00 m, nothing left at the ridge. Rafters, boards and shakes end 6 cm beside the hip; RidgeJoint_Hip covers the gap and brings the hip rafter. Interlocks on the right with RoofPanel_2m. Do not mirror it: the shakes would not fit, use RoofPanel_HipRight.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0231",
+   "family_id": "F231",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0231_RoofPanel_HipRight",
+   "asset_name": "Roof eave extension",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0231_RoofPanel_HipRight.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0231_RoofPanel_HipRight.png"
+   },
+   "dimensions_m": [
+    2.0512,
+    2.0293,
+    1.6196
+   ],
+   "bounds_min_m": [
+    -0.0521,
+    -0.109,
+    0.008
+   ],
+   "bounds_max_m": [
+    1.9991,
+    1.9203,
+    1.6276
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     2.0,
+     1.5
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "eave",
+      "pos_m": [
+       1,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -0.8,
+       -0.6
+      ]
+     },
+     {
+      "name": "side_start",
+      "pos_m": [
+       0,
+       1,
+       0.75
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "hip",
+      "pos_m": [
+       1,
+       1,
+       0.75
+      ],
+      "dir": [
+       0.7071,
+       0.7071,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "outer edge of the wall head, left end of the grid square",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2812,
+   "vertices": 2699,
+   "geometry_sha256": "6fe105d0be94edb2b531134efcec88e267b799916f595e312288fc21a9bbe984",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 355207370,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The other half: the hip lies on the RIGHT end of the wall, as seen from the eave. Interlocks on the left with RoofPanel_2m. A hipped end of a house 4 m deep is one HipRight and one HipLeft side by side, turned by 90 degrees.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0231",
+   "family_id": "F231",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0231_RoofPanel_ValleyLeft",
+   "asset_name": "Roof eave extension",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0231_RoofPanel_ValleyLeft.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0231_RoofPanel_ValleyLeft.png"
+   },
+   "dimensions_m": [
+    1.892,
+    1.924,
+    1.4235
+   ],
+   "bounds_min_m": [
+    0.1582,
+    0.0659,
+    0.2126
+   ],
+   "bounds_max_m": [
+    2.0503,
+    1.9899,
+    1.6361
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     2.0,
+     1.5
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "ridge",
+      "pos_m": [
+       1,
+       2,
+       1.5
+      ],
+      "dir": [
+       0,
+       0.8,
+       0.6
+      ]
+     },
+     {
+      "name": "side_end",
+      "pos_m": [
+       2,
+       1,
+       0.75
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "valley",
+      "pos_m": [
+       1,
+       1,
+       0.75
+      ],
+      "dir": [
+       -0.7071,
+       -0.7071,
+       -0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "outer edge of the wall head, left end of the grid square",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2544,
+   "vertices": 2537,
+   "geometry_sha256": "239c3162e59c384b00e366c3b3f18109433e3fab2b0fbe217240fcef1024bfd8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1367947455,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The other side of the same valley, with the valley on the LEFT as seen from its own eave. For the inner corner of an L turn it by -90 degrees and place it 2.00 m behind the corner.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.213 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0231",
+   "family_id": "F231",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0231_RoofPanel_ValleyRight",
+   "asset_name": "Roof eave extension",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0231_RoofPanel_ValleyRight.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0231_RoofPanel_ValleyRight.png"
+   },
+   "dimensions_m": [
+    1.8968,
+    1.96,
+    1.4191
+   ],
+   "bounds_min_m": [
+    -0.0517,
+    0.0309,
+    0.2158
+   ],
+   "bounds_max_m": [
+    1.8451,
+    1.9909,
+    1.6349
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     2.0,
+     1.5
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "ridge",
+      "pos_m": [
+       1,
+       2,
+       1.5
+      ],
+      "dir": [
+       0,
+       0.8,
+       0.6
+      ]
+     },
+     {
+      "name": "side_start",
+      "pos_m": [
+       0,
+       1,
+       0.75
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "valley",
+      "pos_m": [
+       1,
+       1,
+       0.75
+      ],
+      "dir": [
+       0.7071,
+       -0.7071,
+       0.0
+      ]
+     }
+    ]
+   },
+   "pivot": "outer edge of the wall head, left end of the grid square",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_JointGrit"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2576,
+   "vertices": 2555,
+   "geometry_sha256": "6c386c9382ba1f67ae0f14a21b0c72d7d9fd446fa19e96fc4c412c4fb21a4b1d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 752278716,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Half of a RoofPanel_2m for the inner corner of an L-shaped house: nothing at the eave, whole ridge edge, the valley on the RIGHT. Its pivot stands on the inner corner of the two walls. RoofPanel_ValleyGutter lies in the valley, RoofPanel_ValleyLeft on its other side.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.216 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0231",
+   "family_id": "F231",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0231_RoofPanel_ValleyGutter",
+   "asset_name": "Roof eave extension",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0231_RoofPanel_ValleyGutter.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0231_RoofPanel_ValleyGutter.png"
+   },
+   "dimensions_m": [
+    2.2579,
+    2.2579,
+    1.8799
+   ],
+   "bounds_min_m": [
+    -0.1444,
+    -0.1444,
+    -0.1134
+   ],
+   "bounds_max_m": [
+    2.1135,
+    2.1135,
+    1.7664
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     2.0,
+     1.5
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "valley_low",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -0.7071,
+       -0.7071,
+       -0.0
+      ]
+     },
+     {
+      "name": "valley_high",
+      "pos_m": [
+       2.0,
+       2.0,
+       1.5
+      ],
+      "dir": [
+       0.7071,
+       0.7071,
+       0.0
+      ]
+     },
+     {
+      "name": "roof_left",
+      "pos_m": [
+       1,
+       1,
+       0.75
+      ],
+      "dir": [
+       -0.7071,
+       0.7071,
+       0
+      ]
+     },
+     {
+      "name": "roof_right",
+      "pos_m": [
+       1,
+       1,
+       0.75
+      ],
+      "dir": [
+       0.7071,
+       -0.7071,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "foot of the valley, on the inner corner of the two wall heads",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 1218,
+   "vertices": 851,
+   "geometry_sha256": "1b791cf6022081ec465ce90fced45fa945f6fa7ef578c5f61a35ae2d45e9a8bc",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1546698296,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Lies between RoofPanel_ValleyRight and RoofPanel_ValleyLeft: valley rafter under the two decks and a lead gutter in three lengths that lap downwards, the lowest 5 cm over the lead of the next piece below, and reach 10 cm under the shakes on both sides; 11 cm of lead stay open. Two of them in line serve a wing 8 m deep. EaveExtension_ValleyCorner_2m carries the lead on to the eave.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0231",
+   "family_id": "F231",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0231_EaveExtension_HipCorner",
+   "asset_name": "Roof eave extension",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0231_EaveExtension_HipCorner.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0231_EaveExtension_HipCorner.png"
+   },
+   "dimensions_m": [
+    0.985,
+    0.9824,
+    1.1891
+   ],
+   "bounds_min_m": [
+    -0.8042,
+    -0.8054,
+    -0.86
+   ],
+   "bounds_max_m": [
+    0.1808,
+    0.177,
+    0.3291
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     0.5,
+     0.5,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hip",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0.7071,
+       0.7071,
+       0.0
+      ]
+     },
+     {
+      "name": "side_end",
+      "pos_m": [
+       0,
+       -0.25,
+       -0.1875
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side_y",
+      "pos_m": [
+       -0.25,
+       0,
+       -0.1875
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "outer corner of the two wall heads",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_JointGrit",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2174,
+   "vertices": 1713,
+   "geometry_sha256": "4fb1fdca03b8fd78f8a662058224cef53c8813a1133d89fbc77352b65061561a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 783744609,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The eave overhang round the outer corner of a hipped roof, 0.50 x 0.50 m: both eave boards meet on a mitre, the hip rafter shows its end and rests on a strut from the corner. Fits between two EaveExtension_2m, one on each wall; RidgeJoint_Hip goes on above it. It needs a CornerPost or a corner pier below.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0231",
+   "family_id": "F231",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0231_EaveExtension_ValleyCorner_2m",
+   "asset_name": "Roof eave extension",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0231_EaveExtension_ValleyCorner_2m.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0231_EaveExtension_ValleyCorner_2m.png"
+   },
+   "dimensions_m": [
+    2.3337,
+    2.3327,
+    1.1072
+   ],
+   "bounds_min_m": [
+    -2.0507,
+    -2.05,
+    -0.8
+   ],
+   "bounds_max_m": [
+    0.283,
+    0.2827,
+    0.3072
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     2.0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "valley",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0.7071,
+       0.7071,
+       0.0
+      ]
+     },
+     {
+      "name": "side_start",
+      "pos_m": [
+       -2.0,
+       -0.25,
+       -0.1875
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side_y",
+      "pos_m": [
+       -0.25,
+       -2.0,
+       -0.1875
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "outlet",
+      "pos_m": [
+       -0.6,
+       -0.6,
+       -0.3
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "inner corner of the two wall heads",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_JointGrit",
+    "M_BM_CastIron",
+    "M_BM_LeadSheet"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 5278,
+   "vertices": 3972,
+   "geometry_sha256": "2d002809d43344dda73646c8f210bdbaadbb228a6630e727c8b0fbba49e952f6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1400452286,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Eave of an inner corner: replaces the EaveExtension_2m on the last 2.00 m of both walls. The two overhangs meet on the diagonal, the lead of the valley runs out over them and drips free 0.60 m from both walls. The pivot stands on the inner corner; as built one wall runs to the left (-x), the other comes forward (-y). Put a butt or a drain under the outlet.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0232",
+   "family_id": "F232",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0232_RidgeJoint_Hip",
+   "asset_name": "Roof ridge modular joint",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0232_RidgeJoint_Hip.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0232_RidgeJoint_Hip.png"
+   },
+   "dimensions_m": [
+    2.3589,
+    2.3578,
+    1.9715
+   ],
+   "bounds_min_m": [
+    -0.1798,
+    -0.1799,
+    -0.1424
+   ],
+   "bounds_max_m": [
+    2.1791,
+    2.1779,
+    1.8291
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     2.0,
+     1.5
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hip_low",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -0.7071,
+       -0.7071,
+       -0.0
+      ]
+     },
+     {
+      "name": "hip_high",
+      "pos_m": [
+       2.0,
+       2.0,
+       1.5
+      ],
+      "dir": [
+       0.7071,
+       0.7071,
+       0.0
+      ]
+     },
+     {
+      "name": "roof_left",
+      "pos_m": [
+       1,
+       1,
+       0.75
+      ],
+      "dir": [
+       -0.7071,
+       0.7071,
+       0
+      ]
+     },
+     {
+      "name": "roof_right",
+      "pos_m": [
+       1,
+       1,
+       0.75
+      ],
+      "dir": [
+       0.7071,
+       -0.7071,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "foot of the hip, on the outer corner of the two wall heads",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 1140,
+   "vertices": 754,
+   "geometry_sha256": "025c9741a37924a8ce0d8c24202f7542126d9704077291c472638355e8ee2b11",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1485427397,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Ridge joint on the slant: hip rafter between the two decks, two cap boards over the cut shakes, half-round log and two yokes like RidgeJoint_2m. It runs over the diagonal of a grid square, 3.20 m long; two in line serve a house 8 m deep. Its caps lie 3 to 6 mm lower than those of the ridge, so hips, valleys and ridges may meet in one point without a special piece. Turn it by 90 degrees for the other corners.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0730",
+   "family_id": "F230",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0730_RoofCorner_Cut1m",
+   "asset_name": "Angled wall corner module",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0730_RoofCorner_Cut1m.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0730_RoofCorner_Cut1m.png"
+   },
+   "dimensions_m": [
+    2.7999,
+    2.798,
+    2.6291
+   ],
+   "bounds_min_m": [
+    -0.6201,
+    -0.6194,
+    -0.8
+   ],
+   "bounds_max_m": [
+    2.1798,
+    2.1786,
+    1.8291
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     2.0,
+     1.5
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "side_x",
+      "pos_m": [
+       2.0,
+       1.0,
+       0.75
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side_y",
+      "pos_m": [
+       1.0,
+       2.0,
+       0.75
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "eave_x",
+      "pos_m": [
+       2.0,
+       -0.25,
+       -0.1875
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "eave_y",
+      "pos_m": [
+       -0.25,
+       2.0,
+       -0.1875
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "hip",
+      "pos_m": [
+       2.0,
+       2.0,
+       1.5
+      ],
+      "dir": [
+       0.7071,
+       0.7071,
+       0
+      ]
+     },
+     {
+      "name": "foot",
+      "pos_m": [
+       0.5,
+       0.5,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "grid point of the outer corner that is cut off, at the wall head; same place as the angled wall below",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_JointGrit",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 13666,
+   "vertices": 11393,
+   "geometry_sha256": "72afeb7e8a42b4eae3ffa9af8098b0afff1cf9962c0710ecbbf16f77f15afd3c",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 377958222,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Roof and eave over a corner cut off by 1.00 m (AngledCorner_Small 0730). Fills the whole grid square: a small facet of 1.41 m at the eave, one metre of ordinary roof with its eave on each side, and the hip that goes on from the point of the facet. Its neighbours start on the next grid line. Only for a hipped roof.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0230",
+   "family_id": "F230",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0230_RoofCorner_Cut2m",
+   "asset_name": "Angled wall corner module",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0230_RoofCorner_Cut2m.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0230_RoofCorner_Cut2m.png"
+   },
+   "dimensions_m": [
+    2.8584,
+    2.8563,
+    2.6289
+   ],
+   "bounds_min_m": [
+    -0.6218,
+    -0.6197,
+    -0.8
+   ],
+   "bounds_max_m": [
+    2.2366,
+    2.2366,
+    1.8289
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     2.0,
+     1.5
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "side_x",
+      "pos_m": [
+       2.0,
+       1.0,
+       0.75
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side_y",
+      "pos_m": [
+       1.0,
+       2.0,
+       0.75
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "eave_x",
+      "pos_m": [
+       2.0,
+       -0.25,
+       -0.1875
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "eave_y",
+      "pos_m": [
+       -0.25,
+       2.0,
+       -0.1875
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "hip",
+      "pos_m": [
+       2.0,
+       2.0,
+       1.5
+      ],
+      "dir": [
+       0.7071,
+       0.7071,
+       0
+      ]
+     },
+     {
+      "name": "foot",
+      "pos_m": [
+       1.0,
+       1.0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "grid point of the outer corner that is cut off, at the wall head; same place as the angled wall below",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_JointGrit",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 9436,
+   "vertices": 7933,
+   "geometry_sha256": "dc68b72ca825ea0bd5de59c88146e74f20bc9785f1fd83cf5a4ef865fee26f21",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 371240082,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Roof and eave over a corner cut off by 2.00 m (AngledCorner_Wall 0230, Bastion 1730, WindFacets 2230, GuardStone 2730). Fills the whole grid square: facet of 46.7 degrees, eave with two struts, and the two hips beside it with their rafters and caps, which reach 17 cm over the shakes of the neighbours. The neighbouring slopes go on with RoofPanel_2m and EaveExtension_2m from the next grid line; RidgeJoint_Hip goes on at the top corner. Only for a hipped roof, not under a gable.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1230",
+   "family_id": "F230",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1230_RoofCorner_Cut4m",
+   "asset_name": "Angled wall corner module",
+   "category": "Player settlement construction kit",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1230_RoofCorner_Cut4m.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-1230_RoofCorner_Cut4m.png"
+   },
+   "dimensions_m": [
+    4.8553,
+    4.8577,
+    4.1289
+   ],
+   "bounds_min_m": [
+    -0.6187,
+    -0.6211,
+    -0.8
+   ],
+   "bounds_max_m": [
+    4.2366,
+    4.2366,
+    3.3289
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     4.0,
+     4.0,
+     3.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "side_x",
+      "pos_m": [
+       4.0,
+       1.0,
+       0.75
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side_y",
+      "pos_m": [
+       1.0,
+       4.0,
+       0.75
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "eave_x",
+      "pos_m": [
+       4.0,
+       -0.25,
+       -0.1875
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "eave_y",
+      "pos_m": [
+       -0.25,
+       4.0,
+       -0.1875
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "hip",
+      "pos_m": [
+       4.0,
+       4.0,
+       3.0
+      ],
+      "dir": [
+       0.7071,
+       0.7071,
+       0
+      ]
+     },
+     {
+      "name": "foot",
+      "pos_m": [
+       2.0,
+       2.0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "grid point of the outer corner that is cut off, at the wall head; same place as the angled wall below",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_JointGrit",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 21319,
+   "vertices": 18282,
+   "geometry_sha256": "9adf780abcc4a8abba16b763b99916d1c1e2fcf218f570132dac2fbcfccac492",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1604356234,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Roof and eave over the wide corner with the bay window (1230), 5.66 m along the slanting wall, up to 3.00 m above the wall head: for a house 8 m deep. Takes the place of four grid squares. Above the bay the eave has a narrow board and flat lookouts instead of rafter tails; it stays 2 cm clear of the lead roof of the bay. The neighbours are ordinary panels in two rows. Only for a hipped roof.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0225",
+   "family_id": "F225",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0225_InnerWall_200",
+   "asset_name": "Full-height timber wall",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0225_InnerWall_200.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0225_InnerWall_200.png"
+   },
+   "dimensions_m": [
+    2.0004,
+    0.2205,
+    2.9621
+   ],
+   "bounds_min_m": [
+    0.0001,
+    -0.1114,
+    -0.0083
+   ],
+   "bounds_max_m": [
+    2.0005,
+    0.1092,
+    2.9538
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     3.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "side_start",
+      "pos_m": [
+       0.0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side_end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "foot",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "head",
+      "pos_m": [
+       0,
+       0,
+       3.0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "grid point, middle of the wall's thickness, floor level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2230,
+   "vertices": 1457,
+   "geometry_sha256": "c5cce34cb5d665317febb37bef92c5173579acc4ad73a284a7404f57a055bcb9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 231840385,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Inner wall over a whole grid length, 0.16 m thick, oak frame with plaster, finished on both sides: middle part of a cross wall in a house 6 m deep or more, or a wall along the house. Its middle line lies on the grid; the plate on top takes in the edge beams of the floors above on both sides.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0225",
+   "family_id": "F225",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0225_InnerWall_184",
+   "asset_name": "Full-height timber wall",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0225_InnerWall_184.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0225_InnerWall_184.png"
+   },
+   "dimensions_m": [
+    1.8431,
+    0.2182,
+    2.9607
+   ],
+   "bounds_min_m": [
+    0.1575,
+    -0.1095,
+    -0.0078
+   ],
+   "bounds_max_m": [
+    2.0006,
+    0.1087,
+    2.953
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     3.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "side_start",
+      "pos_m": [
+       0.16,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side_end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "foot",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "head",
+      "pos_m": [
+       0,
+       0,
+       3.0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "grid point at the wall that it starts from, middle of the wall's thickness, floor level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2324,
+   "vertices": 1516,
+   "geometry_sha256": "3f843f48187ae3b06e9af9b87d9650aec95a52b8b53898e56d9f9a41454efe28",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1076062921,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Inner wall from a TIMBER outer wall (0.16 m thick) to the next grid line, 1.84 m long. Two of them, one mirrored (scale X = -1), close a house 4 m deep. Its middle line lies on the grid; the plate on top takes in the edge beams of the floors above on both sides.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.157 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0225",
+   "family_id": "F225",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0225_InnerWall_170",
+   "asset_name": "Full-height timber wall",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0225_InnerWall_170.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0225_InnerWall_170.png"
+   },
+   "dimensions_m": [
+    1.7093,
+    0.2218,
+    2.9588
+   ],
+   "bounds_min_m": [
+    0.2913,
+    -0.111,
+    -0.0064
+   ],
+   "bounds_max_m": [
+    2.0006,
+    0.1108,
+    2.9524
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     3.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "side_start",
+      "pos_m": [
+       0.3,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side_end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "foot",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "head",
+      "pos_m": [
+       0,
+       0,
+       3.0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "grid point at the wall that it starts from, middle of the wall's thickness, floor level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2258,
+   "vertices": 1477,
+   "geometry_sha256": "58913721e10256ab559e9cb86fe2cb559a52fa3e42e3856e755a127b6f6e95b8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1087812127,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Inner wall from a STONE outer wall (0.30 m thick) to the next grid line, 1.70 m long. For the other end mirror it (scale X = -1). Its middle line lies on the grid; the plate on top takes in the edge beams of the floors above on both sides.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.291 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0228",
+   "family_id": "F228",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0228_InnerDoorWall_184",
+   "asset_name": "Doorway timber wall",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0228_InnerDoorWall_184.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0228_InnerDoorWall_184.png"
+   },
+   "dimensions_m": [
+    1.8432,
+    0.222,
+    2.9599
+   ],
+   "bounds_min_m": [
+    0.1575,
+    -0.1113,
+    -0.007
+   ],
+   "bounds_max_m": [
+    2.0007,
+    0.1107,
+    2.9529
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     3.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "side_start",
+      "pos_m": [
+       0.16,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side_end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "foot",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "head",
+      "pos_m": [
+       0,
+       0,
+       3.0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "door",
+      "pos_m": [
+       1.12,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "hinge",
+      "pos_m": [
+       0.664,
+       -0.084,
+       0.008
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "grid point at the wall that it starts from, middle of the wall's thickness, floor level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2916,
+   "vertices": 1992,
+   "geometry_sha256": "2d06563a57ddbdbb1878641c81dc59450847d1bf9b1e387e636f2b4ab6af6cd0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1501185206,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same wall with a doorway, for TIMBER outer walls. Clear opening 0.89 x 2.09 m between the stops. InnerDoorLeaf hangs on the point hinge and opens towards -Y. Its middle line lies on the grid; the plate on top takes in the edge beams of the floors above on both sides.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.157 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0228",
+   "family_id": "F228",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0228_InnerDoorWall_170",
+   "asset_name": "Doorway timber wall",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0228_InnerDoorWall_170.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0228_InnerDoorWall_170.png"
+   },
+   "dimensions_m": [
+    1.7089,
+    0.2187,
+    2.96
+   ],
+   "bounds_min_m": [
+    0.292,
+    -0.1097,
+    -0.0061
+   ],
+   "bounds_max_m": [
+    2.0009,
+    0.109,
+    2.9539
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     0,
+     3.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "side_start",
+      "pos_m": [
+       0.3,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "side_end",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "foot",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "name": "head",
+      "pos_m": [
+       0,
+       0,
+       3.0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "door",
+      "pos_m": [
+       1.12,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "hinge",
+      "pos_m": [
+       0.664,
+       -0.084,
+       0.008
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "grid point at the wall that it starts from, middle of the wall's thickness, floor level",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3012,
+   "vertices": 2052,
+   "geometry_sha256": "e371e76edd080ad257938fe42ce4d030060d3b7edb473205f724e42b5a2df49e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1502583904,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "The same wall with a doorway, for STONE outer walls. Clear opening 0.89 x 2.09 m between the stops. InnerDoorLeaf hangs on the point hinge and opens towards -Y. Its middle line lies on the grid; the plate on top takes in the edge beams of the floors above on both sides.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.292 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0228",
+   "family_id": "F228",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0228_InnerDoorLeaf",
+   "asset_name": "Doorway timber wall",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0228_InnerDoorLeaf.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0228_InnerDoorLeaf.png"
+   },
+   "dimensions_m": [
+    0.9163,
+    0.174,
+    2.0701
+   ],
+   "bounds_min_m": [
+    -0.0085,
+    -0.061,
+    0.0059
+   ],
+   "bounds_max_m": [
+    0.9078,
+    0.113,
+    2.076
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "hinge",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "hinge line on the left, lower edge",
+   "material_slots": [
+    "M_BM_PaintedTimber_SageGreen",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 3864,
+   "vertices": 2796,
+   "geometry_sha256": "cba026f5d254a7a74a48ebfe1d6510fa3c3c3f006090b3ccfb854903990d34ec",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 6792901,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Framed door with four raised panels on each side, 0.90 x 2.07 m, painted, with iron knobs. Place it on the point hinge of an InnerDoorWall; it turns from 0 to 165 degrees (Blender: yaw 0 to -165 degrees, Unreal: 0 to +165). Open by 90 degrees it leaves 0.86 m clear.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0221",
+   "family_id": "F221",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0221_FloorPanel_StairWell_Long",
+   "asset_name": "2m square timber floor panel",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0221_FloorPanel_StairWell_Long.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0221_FloorPanel_StairWell_Long.png"
+   },
+   "dimensions_m": [
+    1.9988,
+    3.9988,
+    0.2575
+   ],
+   "bounds_min_m": [
+    0.0006,
+    0.0006,
+    -0.2499
+   ],
+   "bounds_max_m": [
+    1.9994,
+    3.9994,
+    0.0077
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": [
+     2.0,
+     4.0,
+     3.0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "edge_x0",
+      "pos_m": [
+       0,
+       2,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "edge_x1",
+      "pos_m": [
+       2,
+       2,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "edge_y0",
+      "pos_m": [
+       1,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "edge_y1",
+      "pos_m": [
+       1,
+       4,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "stair_top",
+      "pos_m": [
+       1.0,
+       4.0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "guard",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "pivot": "corner of the panel, walking surface",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6794,
+   "vertices": 4099,
+   "geometry_sha256": "5f25803233f0a5db867faf15b4ce6d950061c7f5118a5b3a8d94930fe6793679",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1939958621,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Floor of 2 x 4 m with an opening of 1.19 x 3.50 m for a stair that one can walk up: two StairModule_2m in line below it, the first with its foot at (0.50, 0, -3.00), the second at (0.50, 2.00, -1.50), both with StairModule_Rail on both sides (right side: mirrored, at x = 1.50). The stair arrives on the edge y = 4.00, so an ordinary floor panel must follow there. Takes the place of two FloorPanel_2m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0221",
+   "family_id": "F221",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0221_FloorPanel_StairWell_LongGuard",
+   "asset_name": "2m square timber floor panel",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0221_FloorPanel_StairWell_LongGuard.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0221_FloorPanel_StairWell_LongGuard.png"
+   },
+   "dimensions_m": [
+    1.3523,
+    3.562,
+    1.105
+   ],
+   "bounds_min_m": [
+    0.3248,
+    0.419,
+    0.007
+   ],
+   "bounds_max_m": [
+    1.6771,
+    3.981,
+    1.112
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "open_side",
+      "pos_m": [
+       1.0,
+       4.0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "floor",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "same corner as FloorPanel_StairWell_Long",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 6352,
+   "vertices": 4556,
+   "geometry_sha256": "bfc742f9f266170aeeb25f160b1123010fc0e8e366c34e4619fe4f601a6394df",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 517954258,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Guard rail round three sides of the long opening, 1.05 m high, open where the stair arrives. Place it at the origin of the floor.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.419 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0234",
+   "family_id": "F234",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0234_BalconyModule_EndRailOpen",
+   "asset_name": "Balcony floor module",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0234_BalconyModule_EndRailOpen.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-0234_BalconyModule_EndRailOpen.png"
+   },
+   "dimensions_m": [
+    0.0888,
+    0.3897,
+    1.148
+   ],
+   "bounds_min_m": [
+    -0.004,
+    -1.3917,
+    0.002
+   ],
+   "bounds_max_m": [
+    0.0848,
+    -1.002,
+    1.15
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "opening",
+      "pos_m": [
+       0,
+       -0.5,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "corner",
+      "pos_m": [
+       0.041,
+       -1.425,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face at the grid point, walking surface",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_TimberEndGrain"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 607,
+   "vertices": 446,
+   "geometry_sha256": "0b65691fb713c35c2c996a849881f3bea019b7d57930a64926f3bc65e098dbe1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 612049690,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "End railing of a balcony 1.50 m deep with a way through of 1.00 m next to the wall: for a StairModule_2m that arrives at the side, a bridge or the next house. Stands at the left end; for the right end mirror it (scale X = -1) at the last grid point.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 1.002 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1234",
+   "family_id": "F234",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1234_BalconyModule_GalleryEndOpen",
+   "asset_name": "Balcony floor module",
+   "category": "Player settlement construction kit",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1234_BalconyModule_GalleryEndOpen.fbx",
+    "blend": "source/Batch_075.blend",
+    "preview": "previews/ORRA-1234_BalconyModule_GalleryEndOpen.png"
+   },
+   "dimensions_m": [
+    0.09,
+    0.9826,
+    1.1928
+   ],
+   "bounds_min_m": [
+    -0.0329,
+    -1.9536,
+    0.0032
+   ],
+   "bounds_max_m": [
+    0.0571,
+    -0.971,
+    1.196
+   ],
+   "snap": {
+    "grid_m": 0.5,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "opening",
+      "pos_m": [
+       0,
+       -0.5,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "wall face at the end of the gallery, walking surface",
+   "material_slots": [
+    "M_BM_IronPaintGreen"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 2338,
+   "vertices": 1286,
+   "geometry_sha256": "f15d77afa40e9d574d4ed9aee7d195b543b6a011b19d528260704f797a78fa8a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1449431792,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "End rail of the iron gallery (2.00 m deep) with a way through of 1.00 m next to the wall. Stands inside the grid line at the left end; mirror it (scale X = -1) for the right end.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.971 m outside the bounds"
+    ],
+    "failures": []
+   }
+  }
+ ]
+}
