@@ -35,7 +35,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0271_GardenTable_Planks1m8 | PASS | 13460 | 5 | 1.80 x 0.84 x 0.75 |  |
 | ORRA-0317_EnamelJug_GardenSprigs | PASS | 9204 | 2 | 0.38 x 0.30 x 0.48 |  |
 | ORRA-0299_TeaTowel_OverTableEdge | PASS | 21696 | 0 | 0.48 x 0.38 x 0.33 |  |
-| ORRA-0401_HandcartLoad_Melons | WARN | 31208 | 3 | 1.51 x 0.78 x 0.64 | WARN `pivot`: origin is 0.573 m outside the bounds<br>WARN `texel_density`: M_BM_RopeFibre: 3.16x the density its 0.125 m tile implies |
+| ORRA-0401_HandcartLoad_Melons | WARN | 31210 | 3 | 1.51 x 0.78 x 0.64 | WARN `pivot`: origin is 0.573 m outside the bounds<br>WARN `texel_density`: M_BM_RopeFibre: 3.16x the density its 0.125 m tile implies |
 | ORRA-0364_Melon_CutOnBoard | PASS | 3834 | 3 | 0.48 x 0.34 x 0.25 |  |
 | ORRA-0320_WashBasket_HeapedLinen | PASS | 70032 | 1 | 0.62 x 0.58 x 0.48 |  |
 | ORRA-0320_WashBasket_FoldedLinen | PASS | 38020 | 2 | 0.70 x 0.48 x 0.36 |  |

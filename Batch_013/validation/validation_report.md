@@ -34,7 +34,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0365_RootsBasket | WARN | 43261 | 1 | 0.70 x 0.59 x 0.52 | WARN `texel_density`: M_BM_RopeFibre: 3.97x the density its 0.125 m tile implies |
 | ORRA-0366_PotteryStand | PASS | 37956 | 3 | 1.50 x 0.81 x 1.11 |  |
 | ORRA-0367_ClothPile | PASS | 56408 | 3 | 1.50 x 0.76 x 0.87 |  |
-| ORRA-0368_SackStack | WARN | 15310 | 4 | 1.24 x 1.41 x 0.67 | WARN `texel_density`: M_BM_RopeFibre: 3.16x the density its 0.125 m tile implies |
+| ORRA-0368_SackStack | WARN | 15322 | 4 | 1.24 x 1.41 x 0.67 | WARN `texel_density`: M_BM_RopeFibre: 3.16x the density its 0.125 m tile implies |
 | ORRA-0369_OilJars | PASS | 19468 | 2 | 1.39 x 0.50 x 1.12 |  |
 | ORRA-0370_HerbBundles | WARN | 31800 | 0 | 1.50 x 0.26 x 1.06 | WARN `texel_density`: M_BM_RopeFibre: 3.91x the density its 0.125 m tile implies; M_BM_FoodSkins: 2.89x the density its 1.0 m tile implies |
 | ORRA-0371_CuredFish | WARN | 33156 | 1 | 1.42 x 0.63 x 1.63 | WARN `texel_density`: M_BM_RopeFibre: 3.89x the density its 0.125 m tile implies; M_BM_FishSkins: 3.36x the density its 1.0 m tile implies |
@@ -45,7 +45,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0376_TillBox | WARN | 24814 | 2 | 0.39 x 0.50 x 0.42 | WARN `texel_density`: M_BM_RopeFibre: 5.06x the density its 0.125 m tile implies |
 | ORRA-0377_PricePlacards | WARN | 9616 | 2 | 0.71 x 0.55 x 1.57 | WARN `uv_area`: 90 of 9616 triangles (0.94%) have no UV area |
 | ORRA-0378_RainCoveredTray | WARN | 24594 | 3 | 1.42 x 0.83 x 1.24 | WARN `texel_density`: M_BM_RopeFibre: 3.97x the density its 0.125 m tile implies |
-| ORRA-0379_ClosedStallCover | WARN | 52136 | 2 | 3.00 x 1.77 x 2.17 | WARN `texel_density`: M_BM_RopeFibre: 2.3x the density its 0.125 m tile implies |
+| ORRA-0379_ClosedStallCover | WARN | 52144 | 2 | 3.00 x 1.77 x 2.17 | WARN `texel_density`: M_BM_RopeFibre: 2.3x the density its 0.125 m tile implies |
 | ORRA-0380_HandcartCanopy | WARN | 20640 | 5 | 1.80 x 1.00 x 1.70 | WARN `texel_density`: M_BM_RopeFibre: 3.98x the density its 0.125 m tile implies |
 
 ## Batch-level

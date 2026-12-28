@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0861_DoorstepCrates_Apples | WARN | 16914 | 2 | 0.62 x 0.40 x 0.58 | WARN `texel_density`: M_BM_FoodSkins: 2.33x the density its 1.0 m tile implies; M_BM_RopeFibre: 2.89x the density its 0.125 m tile implies |
@@ -20,7 +14,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0865_BackPannier_Roots | WARN | 26919 | 3 | 0.79 x 0.44 x 0.91 | WARN `texel_density`: M_BM_FoodSkins: 2.14x the density its 1.0 m tile implies; M_BM_RopeFibre: 3.86x the density its 0.125 m tile implies |
 | ORRA-0866_PedlarPottery_Cloth | PASS | 27828 | 4 | 1.21 x 0.81 x 0.27 |  |
 | ORRA-0867_ClothPedlar_PackFrame | PASS | 35936 | 4 | 0.48 x 0.42 x 1.06 |  |
-| ORRA-0868_GrainBench_Sacks | WARN | 14714 | 6 | 1.07 x 0.73 x 0.49 | WARN `texel_density`: M_BM_RopeFibre: 3.16x the density its 0.125 m tile implies |
+| ORRA-0868_GrainBench_Sacks | WARN | 14718 | 6 | 1.07 x 0.73 x 0.49 | WARN `texel_density`: M_BM_RopeFibre: 3.16x the density its 0.125 m tile implies |
 | ORRA-0869_OilCarrier_FourJars | WARN | 11558 | 3 | 0.47 x 0.30 x 0.39 | WARN `texel_density`: M_BM_RopeFibre: 5.48x the density its 0.125 m tile implies |
 | ORRA-0870_HerbHoop_Hanging | WARN | 20882 | 1 | 0.68 x 0.68 x 0.91 | WARN `texel_density`: M_BM_RopeFibre: 4.36x the density its 0.125 m tile implies; M_BM_FoodSkins: 2.89x the density its 1.0 m tile implies |
 | ORRA-0871_FishPegboard_Wall | WARN | 10052 | 4 | 0.86 x 0.15 x 0.51 | WARN `texel_density`: M_BM_RopeFibre: 3.97x the density its 0.125 m tile implies; M_BM_FishSkins_Smoked: 3.44x the density its 1.0 m tile implies; M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies |
@@ -44,7 +38,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-1365_RootHamper_Trolley | WARN | 42632 | 6 | 1.41 x 1.00 x 1.08 | WARN `texel_density`: M_BM_RopeFibre: 2.34x the density its 0.125 m tile implies |
 | ORRA-1366_PotteryRack_TwoSided | PASS | 71168 | 1 | 2.32 x 0.65 x 2.00 |  |
 | ORRA-1367_ClothGantry_GreenIron | PASS | 53304 | 4 | 2.79 x 1.11 x 2.43 |  |
-| ORRA-1368_SackStore_Stack | WARN | 37930 | 4 | 1.87 x 1.45 x 1.28 | WARN `texel_density`: M_BM_RopeFibre: 4.92x the density its 0.125 m tile implies |
+| ORRA-1368_SackStore_Stack | WARN | 37934 | 4 | 1.87 x 1.45 x 1.28 | WARN `texel_density`: M_BM_RopeFibre: 4.92x the density its 0.125 m tile implies |
 | ORRA-1369_OilCradles_Stand | PASS | 13660 | 7 | 2.26 x 0.92 x 0.73 |  |
 | ORRA-1369_OilCradles_Jar | WARN | 4880 | 5 | 0.78 x 0.49 x 0.75 | WARN `texel_density`: M_BM_RopeFibre: 4.92x the density its 0.125 m tile implies |
 | ORRA-1370_HerbGrid_Ceiling | WARN | 67269 | 3 | 2.11 x 1.22 x 1.22 | WARN `texel_density`: M_BM_RopeFibre: 4.32x the density its 0.125 m tile implies; M_BM_FoodSkins: 3x the density its 1.0 m tile implies |

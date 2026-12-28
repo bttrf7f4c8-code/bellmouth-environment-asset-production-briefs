@@ -109,7 +109,7 @@ No writing anywhere: the timetables carry pictures, coloured discs and rows of d
 | ORRA-2401_Handcart_LiddedBox | primary | 2.59 x 1.34 x 1.67 | one-off | 39,510 | 7 | on the ground under the axle; the handles point to +X |
 | ORRA-2402_FreightWagon_SheetedLoad | primary | 4.94 x 1.85 x 1.76 | one-off | 65,684 | 10 | on the ground in the middle of the wagon bed; the drawbar points to +X |
 | ORRA-2403_Wheelbarrow_IronPan | primary | 1.91 x 0.69 x 0.82 | one-off | 13,516 | 5 | on the ground under the middle of the pan; the wheel points to +X |
-| ORRA-2404_PushCart_GlassCase | primary | 1.81 x 1.44 x 2.4 | one-off | 35,244 | 12 | on the ground in the middle of the cart; people are served on the -Y side (Unreal: +Y), the handle points to -X |
+| ORRA-2404_PushCart_GlassCase | primary | 1.82 x 1.44 x 2.4 | one-off | 35,468 | 12 | on the ground in the middle of the cart; people are served on the -Y side (Unreal: +Y), the handle points to -X |
 | ORRA-2405_PassengerFerry_StormCabin | primary | 15.19 x 4.56 x 5.7 | one-off | 83,932 | 26 | on the waterline amidships; the bow points to +X |
 | ORRA-2405_PassengerFerry_StormDoor | companion | 0.98 x 0.18 x 2.1 | one-off | 3,500 | 1 | hinge edge, bottom; the leaf points to +X, its outside is -Y. Turn it about Z |
 | ORRA-2406_FishingSkiff_SprayHood | primary | 5.94 x 2.12 x 1.76 | one-off | 41,510 | 22 | on the waterline amidships; the bow points to +X |
@@ -402,3 +402,9 @@ Warnings that remain on purpose:
 The pieces named here were built again; import them again if you already have them.
 
 * Track pieces `1913`, `1914`, `1915`, `2413`, `2414`, `2415`, `2913`, `2914`, `2915`: the sawn end of the rail is closed over its whole height; before, the web was open. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2404_PushCart_GlassCase`: the gutter on the two short sides of the roof now has its full thickness all along; before, it was pinched to nothing in the middle. The roof boards close with the edge of the roof. The piece is up to 8 mm smaller at the corners of the gutter; origin, collision and material names are unchanged.

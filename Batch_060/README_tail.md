@@ -75,3 +75,9 @@ Warnings that remain on purpose:
 * Props, splints, hinges and roofs were sized by eye. They are looks, not calculations.
 * The A-shaped store (2718) can only be entered stooping; the door of the wheeled hut (1718) is half shut. Neither is meant to be walked into.
 * Thin parts (nets, strings, wires, chains) may shimmer in the distance.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2715_BattenGate_Posts`: the copper cap now has four sides like the post; before, it had six. Origin, size, connection points, collision and material names are unchanged.

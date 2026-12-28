@@ -19,7 +19,7 @@ def endboard(b, h, tt, mat, seed, t=.030, qs=None, up=.02, crown=.02):
 def chine_planks(b, h, nb, ns, matb, mats, seed, t=.018, nt=26, lap=.008):
     """Bottom boards running across, side strakes lapped. mats = material per side strake from the chine up."""
     T = np.linspace(0, 1, nt)
-    for i in range(nb): a, c = i / nb, (i + 1) / nb - .0008; tt = np.linspace(a, c, 3); G = np.stack([h.pt(tt, np.full(3, min(abs(q), 1) * h.qc * .995 + .0005), 1 if q >= 0 else -1) for q in np.linspace(-1, 1, 7)], 1); nn = np.cross(G[1, 3] - G[0, 3], G[0, 4] - G[0, 3]); slab_grid(b, G if nn[2] < 0 else G[:, ::-1], t, matb, key_seed(seed, "b", i), grime=.55)
+    for i in range(nb): a, c = i / nb, (i + 1) / nb - .0008; tt = np.linspace(a, c, 3); G = np.stack([h.pt(tt, np.full(3, min(abs(q), 1) * h.qc * .995 + .0005), 1 if q >= 0 else -1) for q in np.linspace(-1, 1, 7)], 1); nn = np.cross(G[1, 3] - G[0, 3], G[0, 4] - G[0, 3]); slab_grid(b, G if nn[2] < 0 else G[:, ::-1], t, matb, key_seed(seed, "b", i), grime=.55, swap=True)      # grain along the board
     e = np.linspace(h.qc, 1, ns + 1)
     for s in (-1, 1):
         for k in range(ns): a, c = e[k] - (.018 if k else .012), e[k + 1]; q, w = np.linspace(a, c, 3), np.linspace(1, 0, 3); G = np.stack([h.pt(T, np.full(nt, max(x, .004)), s, lap * v + t / 2) for x, v in zip(q, w)], 1); nn = np.cross(G[1, 1] - G[0, 1], G[0, 2] - G[0, 1]); slab_grid(b, G if nn[1] * s > 0 else G[:, ::-1], t, mats[k], key_seed(seed, s, k), grime=.35 + .2 * (k == 0))

@@ -149,7 +149,7 @@ def twin_bitts(seed):
     ctx = Ctx(seed); b = ctx.b; a = .17; H_ = 1.02
     for y in (-.31, .31): tb(b, FL, -1.25, 1.25, y - .13, y + .13, 0, .24, TIMBER, key_seed(seed, "sl", y), checks=2, step=.7, r=.020, fix=(-.55, .55, -1.05, 1.05)); [(lathe(b, [(.06, 0), (.06, .008), (.0, .009)], (x, y, .24), n=14, seed=3), bolt(b, (x, y, .247), (0, 0, 1), .020, 3)) for x in (-1.05, 0, 1.05)]
     for s in (-1, 1):
-        x = s * .55; tb(b, FL, x - a, x + a, -a, a, 0., H_ - .055, TIMBER, key_seed(seed, "po", s), "w", checks=2, step=.3, r=.030, wear=.012, fix=(.35,)); lathe(b, [(.248, 0), (.248, .055), (.226, .072), (.10, .094), (0, .098)], (x, 0, H_ - .057), n=4, mat=IRON, seed=5, ref=(1, 1, 0), grime=.6); [bx(b, FL, x - a - .008, x + a + .008, -a - .008, a + .008, z, z + .055, IRON, 6, r=.004, grime=.7) for z in (.30, .86)]
+        x = s * .55; tb(b, FL, x - a, x + a, -a, a, 0., H_ - .055, TIMBER, key_seed(seed, "po", s), "w", checks=2, step=.3, r=.030, wear=.012, fix=(.35,)); lathe(b, [(.10, 0), (.248, 0), (.248, .055), (.226, .072), (.10, .094), (0, .098)], (x, 0, H_ - .057), n=4, mat=IRON, seed=5, ref=(1, 1, 0), grime=.6); [bx(b, FL, x - a - .008, x + a + .008, -a - .008, a + .008, z, z + .055, IRON, 6, r=.004, grime=.7) for z in (.30, .86)]
         rod(b, (x, -.40, .74), (x, .40, .74), .027, IRON, 7, 12, grime=.5); wraps(b, (x, 0, .44), a * 1.13, .022, 3 + (s > 0), key_seed(seed, "ro", s))
     for s in (-1, 1): P = [(.17, .24), (.62, .24), (.62, .30), (.235, .66), (.17, .66)]
     line(b, (.32, -.10, .50), (-.36, .12, .49), .02, .022, 8); line(b, (.72, -.12, .47), (1.05, -.80, .024), .10, .022, 9, 18)

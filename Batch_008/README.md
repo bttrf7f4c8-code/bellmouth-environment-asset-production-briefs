@@ -95,7 +95,7 @@ No slot in this batch has to be two-sided.
 | ORRA-0025_FlatParapetRoof_SideParapet | companion | 0.42 x 8 x 1 | one-off | 1,644 | 1 | same corner as the bay it closes |
 | ORRA-0025_FlatParapetRoof_LanternBay4m | companion | 4 x 8.36 x 1.25 | 4 x 0 x 0 | 19,474 | 5 | front left corner: x = 0 bay line, y = 0 front wall face, z = 0 wall head |
 | ORRA-0026_CurvedSlateRoof_Bay4m | primary | 4.01 x 8.97 x 3.98 | 4 x 0 x 0 | 26,188 | 10 | front left corner of the bay: y = 0 front wall face, z = 0 wall head |
-| ORRA-0026_CurvedSlateRoof_GableEnd | companion | 0.5 x 8.96 x 3.99 | one-off | 4,920 | 2 | same corner as the bay it closes |
+| ORRA-0026_CurvedSlateRoof_GableEnd | companion | 0.5 x 8.96 x 3.99 | one-off | 4,940 | 2 | same corner as the bay it closes |
 | ORRA-0027_RidgeCap_CrestedStrip2m | primary | 2.04 x 0.52 x 0.46 | 2 x 0 x 0 | 3,260 | 1 | start of the strip on the ridge line of the roof (point `ridge` of ORRA-0021) |
 | ORRA-0027_RidgeCap_EndFinial | companion | 0.41 x 0.51 x 0.65 | one-off | 3,588 | 2 | outer end on the ridge line; the tile runs along +X |
 | ORRA-0028_RainGutter_Straight2m | primary | 2 x 0.16 x 0.12 | 2 x 0 x 0 | 1,038 | 1 | start of the piece, centre of the half circle at rim height (point `gutter_front` of the roofs) |
@@ -104,7 +104,7 @@ No slot in this batch has to be two-sided.
 | ORRA-0029_RainGutter_OutsideCorner | primary | 0.58 x 0.58 x 0.12 | one-off | 690 | 2 | crossing of the two gutter axes at rim height |
 | ORRA-0029_RainGutter_InsideCorner | companion | 0.57 x 0.57 x 0.19 | one-off | 714 | 2 | crossing of the two gutter axes at rim height |
 | ORRA-0030_Downspout_DrainShoe | primary | 0.48 x 0.71 x 1.71 | one-off | 2,220 | 2 | wall face on the pipe axis at floor level; the street is 0.15 m lower |
-| ORRA-0030_Downspout_SwanNeck | companion | 0.2 x 0.5 x 1.07 | one-off | 946 | 3 | wall face at the pipe joint |
+| ORRA-0030_Downspout_SwanNeck | companion | 0.15 x 0.5 x 1.07 | one-off | 928 | 3 | wall face at the pipe joint |
 | ORRA-0030_Downspout_Pipe3m | companion | 0.15 x 0.12 x 3 | 0 x 0 x 3 | 1,088 | 1 | wall face at the lower joint |
 | ORRA-0031_TimberTruss_QueenPost8m | primary | 0.35 x 7.9 x 3.03 | one-off | 5,448 | 6 | bay line (middle of the truss) at the front wall face, z = 0 wall head |
 | ORRA-0032_RoofLantern | primary | 1.83 x 2.45 x 1.61 | one-off | 9,360 | 2 | centre of the kerb on the roof surface |
@@ -117,7 +117,7 @@ No slot in this batch has to be two-sided.
 | ORRA-0037_TimberGallery_Bay4m | primary | 4.01 x 2.36 x 3.71 | 4 x 0 x 0 | 21,725 | 5 | wall face at the bay line, z = 0 finished floor (street 0.15 m lower) |
 | ORRA-0037_TimberGallery_End | companion | 0.82 x 2.37 x 3.71 | one-off | 3,778 | 4 | same corner as the bay it closes |
 | ORRA-0038_GalleryScreen_Louvered | primary | 1.89 x 0.06 x 1.82 | 2 x 0 x 0 | 4,328 | 1 | middle of the gap between two posts, floor level, plane of the posts |
-| ORRA-0039_TimberStair_QuarterTurn | primary | 4.99 x 3.59 x 4.37 | one-off | 22,349 | 17 | wall face on the axis of the upper door, z = 0 ground-floor level; street at -0.15 m, platform at 3.0 m |
+| ORRA-0039_TimberStair_QuarterTurn | primary | 4.99 x 3.59 x 4.37 | one-off | 22,301 | 17 | wall face on the axis of the upper door, z = 0 ground-floor level; street at -0.15 m, platform at 3.0 m |
 | ORRA-0040_StoneStair_WallFlight | primary | 6.35 x 1.29 x 4.15 | one-off | 9,786 | 11 | wall face in the middle of the upper platform, z = 0 ground-floor level; street at -0.15 m, platform at 3.0 m |
 | ORRA-0041_PlankDoor_Frame | primary | 1.12 x 0.18 x 2.24 | one-off | 1,680 | 3 | middle of the opening on the outer wall face, floor level |
 | ORRA-0041_PlankDoor_Leaf | companion | 0.94 x 0.11 x 2.12 | one-off | 3,110 | 1 | hinge axis at floor level; the leaf runs along +X when closed |
@@ -352,3 +352,11 @@ The rays that pass go through plank joints and the 3 mm play of sashes, and thro
 The pieces named here were built again; import them again if you already have them.
 
 * `0023_ShallowHipRoof_End`: the feet of the metal hip rolls are closed. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0026_CurvedSlateRoof_GableEnd`: the end of the ridge roll is closed; before, one looked into an open half pipe. Origin, size, connection points, collision and material names are unchanged.
+* `0039_TimberStair_QuarterTurn`: the pointed caps of the newel posts now have four sides like the posts; before, they had five. Origin, size, connection points, collision and material names are unchanged.
+* `0030_Downspout_SwanNeck`: the two side irons now sit in the rain head; before, they lay in one plane with its sides. The piece is 47 mm narrower across the pipe; origin, connection points, collision and material names are unchanged.

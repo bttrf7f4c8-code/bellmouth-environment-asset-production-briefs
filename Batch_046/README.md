@@ -40,7 +40,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1587_ServiceStair_WornWallSteps | primary | 3.02 x 1.34 x 2.43 | one-off | 29,004 | 8 | on the quay edge at the head of the flight: y = 0 quay face, z = 0 walking surface; the steps fall along +X and stand out 1.02 m over the water (-Y) |
 | ORRA-1588_FloatingPontoon_IronTanks | primary | 4 x 3.6 x 1.18 | 4 x 3 x 0 | 30,528 | 3 | centre of the float, z = 0 at the WATERLINE (place at -1.6 for mean water); deck at +0.40 |
 | ORRA-1589_SlipwayRamp_WashedOut | primary | 4 x 4.14 x 1.88 | 4 x 0 x -0.5 | 62,044 | 3 | upper end on the centre line, z = 0 at the ramp surface; the ramp falls 1:8 along +X |
-| ORRA-1590_BoatCradle_ScrubbingGrid | primary | 6.2 x 4.64 x 4.71 | one-off | 19,036 | 11 | centre of the grid, z = 0 on the beach: set it at low water (-2.4) |
+| ORRA-1590_BoatCradle_ScrubbingGrid | primary | 6.2 x 4.64 x 4.71 | one-off | 19,836 | 11 | centre of the grid, z = 0 on the beach: set it at low water (-2.4) |
 | ORRA-1591_NetDryingRack_WindScreen | primary | 4.3 x 1.85 x 2.84 | 4.2 x 0 x 0 | 76,348 | 9 | centre of the rack, z = 0 at grade; the closed side looks along +Y |
 | ORRA-1592_CargoWinch_HoodedCrab | primary | 1.81 x 1.68 x 2.05 | one-off | 19,870 | 6 | centre of the base stone; z = 0 is the winch base, the stone reaches down to -0.40 (set it at quay level -0.10) |
 | ORRA-1593_CraneLatticeFrame_SheerLegs | primary | 8.86 x 5.4 x 9.78 | one-off | 33,432 | 9 | on the quay edge (x = 0), z = 0 on the quay; water and hook on +X, anchor stone at -4.5 |
@@ -248,3 +248,9 @@ by their connection points. Water, paving, ground, reeds and the green rowing bo
 * **Low head room** is noted per piece in the manifest: 1.3 m under the hood of `1592` and 1.9 m under the yards of `2091`.
 * The tide staff, cone, ball and stripes are shapes made for this world. They are not real navigation codes and carry no letters or figures.
 * No water, boats, fish or light sources are included.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1588_FloatingPontoon_IronTanks`: the outer iron bands now sit on the tanks; before, they stood out over the tapering ends. `1590_BoatCradle_ScrubbingGrid`: the bolts now have a washer and a shank; before, some of them hung a little above the worn beam. Origin, size, connection points, collision and material names are unchanged.

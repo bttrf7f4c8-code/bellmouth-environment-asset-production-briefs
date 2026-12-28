@@ -29,7 +29,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2161_BankOak_WaterArm | WARN | 103991 | 15 | 4.78 x 9.20 x 7.07 | WARN `normals`: 0 zero-length/non-finite, 1.51% of corners oppose their face |
 | ORRA-2162_ButtressOak_FloodLine | PASS | 148995 | 12 | 9.73 x 9.10 x 10.14 |  |
 | ORRA-2163_DriftlogNursery | PASS | 17103 | 3 | 3.37 x 0.80 x 1.81 |  |
-| ORRA-2164_StiltPine_TideEdge | PASS | 60826 | 32 | 4.02 x 4.69 x 7.13 |  |
+| ORRA-2164_StiltPine_TideEdge | PASS | 60904 | 32 | 4.02 x 4.69 x 7.13 |  |
 | ORRA-2165_BogSprucePair | PASS | 49920 | 6 | 3.14 x 2.46 x 7.82 |  |
 | ORRA-2166_BasinFruitTree_Post | PASS | 70358 | 5 | 3.91 x 5.06 x 4.57 |  |
 | ORRA-2167_CanalPollard_WallRoots | WARN | 54691 | 8 | 5.41 x 5.36 x 6.47 | WARN `normals`: 0 zero-length/non-finite, 2.31% of corners oppose their face |
@@ -41,7 +41,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2173_KneeRootTree | PASS | 51163 | 19 | 4.82 x 5.00 x 7.96 |  |
 | ORRA-2174_LevelTrunk_OverWater | PASS | 100958 | 17 | 6.39 x 9.98 x 6.03 |  |
 | ORRA-2175_DroopingFruitBough | WARN | 26924 | 0 | 1.96 x 1.66 x 1.38 | WARN `uv_area`: 380 of 26924 triangles (1.41%) have no UV area |
-| ORRA-2176_TrunkBridge | PASS | 25618 | 4 | 7.26 x 2.45 x 1.45 |  |
+| ORRA-2176_TrunkBridge | PASS | 25708 | 4 | 7.26 x 2.45 x 1.45 |  |
 | ORRA-2177_RootWeir | PASS | 19426 | 35 | 4.58 x 0.85 x 1.62 |  |
 | ORRA-2178_DrownedStump_SedgeIsland | PASS | 26272 | 1 | 3.38 x 2.87 x 2.12 |  |
 | ORRA-2179_HummockBirch | WARN | 38166 | 1 | 2.51 x 2.72 x 4.72 | WARN `normals`: 0 zero-length/non-finite, 1.03% of corners oppose their face |

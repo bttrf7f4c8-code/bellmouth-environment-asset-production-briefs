@@ -141,7 +141,7 @@ z = 0 is the ground beside the water (harbour tiles: the still water itself). Me
 | ORRA-2160_WeirLow_WaterSheet | companion | 4 x 4.8 x 0.92 | 4 x 0 x 0 | 24,794 | 0 | same origin as ORRA-2160_WeirLow_DryCrest |
 | ORRA-2641_StreamGreen_SedgeBanks | primary | 4.24 x 3.37 x 1.31 | 4 x 0 x 0 | 73,043 | 22 | upstream end on the channel centre line, z = 0 at bank grade; flow is +X |
 | ORRA-2641_StreamGreen_WaterSurface | companion | 4 x 2.2 x 0.01 | 4 x 0 x 0 | 6,282 | 0 | same origin as ORRA-2641_StreamGreen_SedgeBanks |
-| ORRA-2642_BendGreen_UndercutRoots | primary | 5.35 x 4.42 x 1.59 | one-off | 71,179 | 30 | upstream end on the centre line, z = 0 at bank grade; flow enters along +X and leaves turned 45 degrees left (+Y) |
+| ORRA-2642_BendGreen_UndercutRoots | primary | 5.35 x 4.42 x 1.51 | one-off | 70,486 | 30 | upstream end on the centre line, z = 0 at bank grade; flow enters along +X and leaves turned 45 degrees left (+Y) |
 | ORRA-2642_BendGreen_WaterSurface | companion | 5.01 x 3.64 x 0.01 | one-off | 10,702 | 0 | same origin as ORRA-2642_BendGreen_UndercutRoots |
 | ORRA-2643_DitchGreen_FernedSides | primary | 4.07 x 2.42 x 1.23 | 4 x 0 x 0 | 77,441 | 3 | start of the run on the centre line, z = 0 at field grade; flow is +X |
 | ORRA-2643_DitchGreen_WaterSurface | companion | 4 x 0.66 x 0.01 | 4 x 0 x 0 | 5,908 | 0 | same origin as ORRA-2643_DitchGreen_FernedSides |
@@ -154,7 +154,7 @@ z = 0 is the ground beside the water (harbour tiles: the still water itself). Me
 | ORRA-2647_TidePoolGreen_KelpRim | primary | 3.81 x 3.52 x 1.2 | one-off | 107,637 | 13 | centre of the pool, z = 0 at the surrounding rock-shelf grade; the skirt dips to -0.35 m |
 | ORRA-2647_TidePoolGreen_WaterSurface | companion | 2.12 x 1.89 x 0 | one-off | 11,072 | 0 | same origin as ORRA-2647_TidePoolGreen_KelpRim |
 | ORRA-2648_FoamGreen_WeedLine | primary | 4 x 1.5 x 0.17 | 4 x 0 x 0 | 15,360 | 0 | same origin as ORRA-2649_SandGreen_DuneEdge (centre of its 4 x 4 m strip) |
-| ORRA-2649_SandGreen_DuneEdge | primary | 4.06 x 4.25 x 1.27 | 4 x 0 x 0 | 70,765 | 15 | centre of the 4 x 4 m strip, z = 0 at the landward edge (y = +2); sea on -Y |
+| ORRA-2649_SandGreen_DuneEdge | primary | 4.06 x 4.25 x 1.27 | 4 x 0 x 0 | 72,505 | 15 | centre of the 4 x 4 m strip, z = 0 at the landward edge (y = +2); sea on -Y |
 | ORRA-2649_SandGreen_WaterSurface | companion | 4 x 1.86 x 0.01 | 4 x 0 x 0 | 7,216 | 0 | same origin as ORRA-2649_SandGreen_DuneEdge |
 | ORRA-2650_PathGreen_RushMargins | primary | 4.03 x 4.19 x 0.88 | 4 x 0 x 0 | 54,866 | 4 | centre of the 4 x 4 m patch, z = 0 at both verges (y = +-2); path runs along X |
 | ORRA-2650_PathGreen_WaterSurface | companion | 4 x 2.27 x 0 | 4 x 0 x 0 | 8,318 | 0 | same origin as ORRA-2650_PathGreen_RushMargins |
@@ -168,7 +168,7 @@ z = 0 is the ground beside the water (harbour tiles: the still water itself). Me
 | ORRA-2654_FordGreen_WaterSurface | companion | 4 x 2.2 x 0.01 | 4 x 0 x 0 | 6,920 | 0 | same origin as ORRA-2654_FordGreen_TussockStones |
 | ORRA-2655_MarshGreen_SedgeCarr | primary | 5.05 x 4.38 x 2.52 | 4 x 0 x 0 | 107,464 | 14 | centre of the 4 x 4 m strip, z = 0 at the dry edge (y = +2); open water on -Y |
 | ORRA-2655_MarshGreen_WaterSurface | companion | 4 x 2.58 x 0 | 4 x 0 x 0 | 11,074 | 0 | same origin as ORRA-2655_MarshGreen_SedgeCarr |
-| ORRA-2656_GravelGreen_WillowherbBar | primary | 4 x 4 x 1.19 | 4 x 4 x 0 | 135,896 | 8 | centre of the 4 x 4 m tile, z = 0 = mean bed height; flow is +X |
+| ORRA-2656_GravelGreen_WillowherbBar | primary | 4 x 4 x 1.19 | 4 x 4 x 0 | 136,236 | 8 | centre of the 4 x 4 m tile, z = 0 = mean bed height; flow is +X |
 | ORRA-2656_GravelGreen_WaterSurface | companion | 4 x 4 x 0.01 | 4 x 4 x 0 | 21,118 | 0 | same origin as ORRA-2656_GravelGreen_WillowherbBar |
 | ORRA-2657_CanalGreen_TurfBank | primary | 4 x 2.47 x 3.34 | 4 x 0 x 0 | 92,546 | 8 | start of the run at the coping face line (y = 0), z = 0 at the towpath; canal on -Y, land on +Y |
 | ORRA-2657_CanalGreen_WaterSurface | companion | 4 x 2.27 x 0 | 4 x 0 x 0 | 4,716 | 0 | same origin as ORRA-2657_CanalGreen_TurfBank |
@@ -379,7 +379,7 @@ Warnings:
 * ORRA-1655_MarshHigh_WaterSurface: pivot: origin is 0.019 m outside the bounds
 * ORRA-1655_MarshHigh_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
 * ORRA-1656_GravelHigh_ScouredLag: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-1656_GravelHigh_ScouredLag: seam_x: all 183 open seam vertices lie within 1 mm of the opposite edge; 1 of 1129 capped seam vertices are more than 1 mm from the opposite edge (worst 3.0 mm): ends are closed, so a visible step, not a hole
+* ORRA-1656_GravelHigh_ScouredLag: seam_x: all 146 open seam vertices lie within 1 mm of the opposite edge; 1 of 1196 capped seam vertices are more than 1 mm from the opposite edge (worst 3.0 mm): ends are closed, so a visible step, not a hole
 * ORRA-1656_GravelHigh_WaterSurface: pivot: origin is 0.087 m outside the bounds
 * ORRA-1656_GravelHigh_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
 * ORRA-1657_CanalHigh_WaterSurface: pivot: origin is 0.116 m outside the bounds
@@ -416,7 +416,7 @@ Warnings:
 * ORRA-2154_FordLow_WaterSurface: pivot: origin is 0.367 m outside the bounds
 * ORRA-2155_MarshLow_WaterSurface: pivot: origin is 0.400 m outside the bounds
 * ORRA-2155_MarshLow_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
-* ORRA-2156_GravelLow_BraidedBars: seam_x: all 202 open seam vertices lie within 1 mm of the opposite edge; 10 of 450 capped seam vertices are more than 1 mm from the opposite edge (worst 12.0 mm): ends are closed, so a visible step, not a hole
+* ORRA-2156_GravelLow_BraidedBars: seam_x: all 188 open seam vertices lie within 1 mm of the opposite edge; 10 of 484 capped seam vertices are more than 1 mm from the opposite edge (worst 12.0 mm): ends are closed, so a visible step, not a hole
 * ORRA-2156_GravelLow_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
 * ORRA-2157_CanalLow_WaterSurface: pivot: origin is 1.349 m outside the bounds
 * ORRA-2158_FallLow_WaterThreads: pivot: origin is 0.370 m outside the bounds
@@ -452,7 +452,7 @@ Warnings:
 * ORRA-2655_MarshGreen_WaterSurface: pivot: origin is 0.159 m outside the bounds
 * ORRA-2655_MarshGreen_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
 * ORRA-2655_MarshGreen_WaterSurface: seam_x: 1 of 117 open seam vertices are more than 1 mm from the opposite edge (worst 39.7 mm)
-* ORRA-2656_GravelGreen_WillowherbBar: seam_y: all 180 open seam vertices lie within 1 mm of the opposite edge; 7 of 701 capped seam vertices are more than 1 mm from the opposite edge (worst 9.4 mm): ends are closed, so a visible step, not a hole
+* ORRA-2656_GravelGreen_WillowherbBar: seam_y: all 140 open seam vertices lie within 1 mm of the opposite edge; 7 of 765 capped seam vertices are more than 1 mm from the opposite edge (worst 9.4 mm): ends are closed, so a visible step, not a hole
 * ORRA-2656_GravelGreen_WaterSurface: pivot: origin is 0.030 m outside the bounds
 * ORRA-2656_GravelGreen_WaterSurface: uv_layer: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']
 * ORRA-2657_CanalGreen_WaterSurface: pivot: origin is 0.499 m outside the bounds
@@ -492,3 +492,9 @@ Splash and mist are not meshes: add Niagara at the feet of `1652`, `1653`, `1658
 * **Collision of beds is simplified:** flat steps and boxes instead of every stone. Reeds, grass, weed, ferns, roots, small stones and water have none.
 * **Back sides:** falls, springs and canal walls are open behind and go into the ground.
 * **Gate, float, chains and flood boards** are part of their meshes and do not move; only the gate leaf of `2159` is a loose piece.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2642_BendGreen_UndercutRoots`, `2649_SandGreen_DuneEdge` and `2656_GravelGreen_WillowherbBar`: the fine roots at the washed edge now begin in the earth or on a thicker root; before, many began several centimetres in the air. In `2642` the shoots grow out of the stool and the sawn stems are closed with end grain; its highest shoot is 7 cm lower. Origin, footprint, connection points, collision and material names are unchanged.

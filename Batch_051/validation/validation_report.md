@@ -35,7 +35,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1654_FordHigh_WaterSurface | WARN | 8814 | 0 | 4.00 x 2.85 x 0.02 | WARN `pivot`: origin is 0.040 m outside the bounds |
 | ORRA-1655_MarshHigh_DrownedReeds | PASS | 59472 | 3 | 4.07 x 4.41 x 2.23 |  |
 | ORRA-1655_MarshHigh_WaterSurface | WARN | 12780 | 0 | 4.00 x 3.95 x 0.00 | WARN `pivot`: origin is 0.019 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
-| ORRA-1656_GravelHigh_ScouredLag | WARN | 168762 | 7 | 4.00 x 4.00 x 0.53 | WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']<br>WARN `seam_x`: all 183 open seam vertices lie within 1 mm of the opposite edge; 1 of 1129 capped seam vertices are more than 1 mm from the opposite edge (worst 3.0 mm): ends are closed, so a visible step, not a hole |
+| ORRA-1656_GravelHigh_ScouredLag | WARN | 168762 | 7 | 4.00 x 4.00 x 0.53 | WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']<br>WARN `seam_x`: all 146 open seam vertices lie within 1 mm of the opposite edge; 1 of 1196 capped seam vertices are more than 1 mm from the opposite edge (worst 3.0 mm): ends are closed, so a visible step, not a hole |
 | ORRA-1656_GravelHigh_WaterSurface | WARN | 20000 | 0 | 4.00 x 4.00 x 0.08 | WARN `pivot`: origin is 0.087 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-1657_CanalHigh_OverflowWeir | PASS | 93929 | 10 | 4.00 x 2.40 x 2.35 |  |
 | ORRA-1657_CanalHigh_WaterSurface | WARN | 4420 | 0 | 4.00 x 3.20 x 0.05 | WARN `pivot`: origin is 0.116 m outside the bounds |
@@ -75,7 +75,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2154_FordLow_WaterSurface | WARN | 3868 | 0 | 4.00 x 1.70 x 0.01 | WARN `pivot`: origin is 0.367 m outside the bounds |
 | ORRA-2155_MarshLow_MudFlat | PASS | 72480 | 3 | 4.01 x 4.07 x 2.13 |  |
 | ORRA-2155_MarshLow_WaterSurface | WARN | 7782 | 0 | 4.00 x 1.92 x 0.00 | WARN `pivot`: origin is 0.400 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
-| ORRA-2156_GravelLow_BraidedBars | WARN | 108857 | 24 | 4.00 x 4.00 x 0.47 | WARN `seam_x`: all 202 open seam vertices lie within 1 mm of the opposite edge; 10 of 450 capped seam vertices are more than 1 mm from the opposite edge (worst 12.0 mm): ends are closed, so a visible step, not a hole |
+| ORRA-2156_GravelLow_BraidedBars | WARN | 108857 | 24 | 4.00 x 4.00 x 0.47 | WARN `seam_x`: all 188 open seam vertices lie within 1 mm of the opposite edge; 10 of 484 capped seam vertices are more than 1 mm from the opposite edge (worst 12.0 mm): ends are closed, so a visible step, not a hole |
 | ORRA-2156_GravelLow_WaterSurface | WARN | 33104 | 0 | 4.00 x 4.00 x 0.00 | WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-2157_CanalLow_ExposedFooting | PASS | 117959 | 6 | 4.00 x 2.40 x 1.94 |  |
 | ORRA-2157_CanalLow_WaterSurface | WARN | 3694 | 0 | 4.00 x 2.02 x 0.00 | WARN `pivot`: origin is 1.349 m outside the bounds |
@@ -88,7 +88,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2160_WeirLow_WaterSheet | WARN | 24794 | 0 | 4.00 x 4.80 x 0.92 | WARN `pivot`: origin is 0.359 m outside the bounds |
 | ORRA-2641_StreamGreen_SedgeBanks | PASS | 73043 | 22 | 4.24 x 3.37 x 1.31 |  |
 | ORRA-2641_StreamGreen_WaterSurface | WARN | 6282 | 0 | 4.00 x 2.20 x 0.01 | WARN `pivot`: origin is 0.176 m outside the bounds |
-| ORRA-2642_BendGreen_UndercutRoots | PASS | 71179 | 30 | 5.35 x 4.42 x 1.59 |  |
+| ORRA-2642_BendGreen_UndercutRoots | PASS | 70486 | 30 | 5.35 x 4.42 x 1.51 |  |
 | ORRA-2642_BendGreen_WaterSurface | WARN | 10702 | 0 | 5.01 x 3.64 x 0.01 | WARN `pivot`: origin is 0.176 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-2643_DitchGreen_FernedSides | PASS | 77441 | 3 | 4.07 x 2.42 x 1.23 |  |
 | ORRA-2643_DitchGreen_WaterSurface | WARN | 5908 | 0 | 4.00 x 0.66 x 0.01 | WARN `pivot`: origin is 0.631 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
@@ -101,7 +101,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2647_TidePoolGreen_KelpRim | WARN | 107637 | 13 | 3.81 x 3.52 x 1.20 | WARN `degenerate_triangles`: 200 of 107637 triangles have (near) zero area |
 | ORRA-2647_TidePoolGreen_WaterSurface | WARN | 11072 | 0 | 2.12 x 1.89 x 0.00 | WARN `pivot`: origin is 0.050 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-2648_FoamGreen_WeedLine | WARN | 15360 | 0 | 4.00 x 1.50 x 0.17 | WARN `pivot`: origin is 0.115 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
-| ORRA-2649_SandGreen_DuneEdge | PASS | 70765 | 15 | 4.06 x 4.25 x 1.27 |  |
+| ORRA-2649_SandGreen_DuneEdge | PASS | 72505 | 15 | 4.06 x 4.25 x 1.27 |  |
 | ORRA-2649_SandGreen_WaterSurface | WARN | 7216 | 0 | 4.00 x 1.86 x 0.01 | WARN `pivot`: origin is 0.295 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-2650_PathGreen_RushMargins | PASS | 54866 | 4 | 4.03 x 4.19 x 0.88 |  |
 | ORRA-2650_PathGreen_WaterSurface | WARN | 8318 | 0 | 4.00 x 2.27 x 0.00 | WARN `pivot`: origin is 0.045 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
@@ -115,7 +115,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2654_FordGreen_WaterSurface | WARN | 6920 | 0 | 4.00 x 2.20 x 0.01 | WARN `pivot`: origin is 0.176 m outside the bounds |
 | ORRA-2655_MarshGreen_SedgeCarr | PASS | 107464 | 14 | 5.05 x 4.38 x 2.52 |  |
 | ORRA-2655_MarshGreen_WaterSurface | WARN | 11074 | 0 | 4.00 x 2.58 x 0.00 | WARN `pivot`: origin is 0.159 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind']<br>WARN `seam_x`: 1 of 117 open seam vertices are more than 1 mm from the opposite edge (worst 39.7 mm) |
-| ORRA-2656_GravelGreen_WillowherbBar | WARN | 135896 | 8 | 4.00 x 4.00 x 1.19 | WARN `seam_y`: all 180 open seam vertices lie within 1 mm of the opposite edge; 7 of 701 capped seam vertices are more than 1 mm from the opposite edge (worst 9.4 mm): ends are closed, so a visible step, not a hole |
+| ORRA-2656_GravelGreen_WillowherbBar | WARN | 136236 | 8 | 4.00 x 4.00 x 1.19 | WARN `seam_y`: all 140 open seam vertices lie within 1 mm of the opposite edge; 7 of 765 capped seam vertices are more than 1 mm from the opposite edge (worst 9.4 mm): ends are closed, so a visible step, not a hole |
 | ORRA-2656_GravelGreen_WaterSurface | WARN | 21118 | 0 | 4.00 x 4.00 x 0.01 | WARN `pivot`: origin is 0.030 m outside the bounds<br>WARN `uv_layer`: UV sets ['UVMap'] differ from manifest ['UVMap', 'Wind'] |
 | ORRA-2657_CanalGreen_TurfBank | PASS | 92546 | 8 | 4.00 x 2.47 x 3.34 |  |
 | ORRA-2657_CanalGreen_WaterSurface | WARN | 4716 | 0 | 4.00 x 2.27 x 0.00 | WARN `pivot`: origin is 0.499 m outside the bounds |

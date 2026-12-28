@@ -63,7 +63,7 @@ All directions are Blender axes. The FBX import mirrors Y, so a yaw in Unreal ha
 | ORRA-2161_BankOak_WaterArm | primary | 4.78 x 9.2 x 7.07 | one-off | 103,991 | 15 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
 | ORRA-2162_ButtressOak_FloodLine | primary | 9.73 x 9.1 x 10.14 | one-off | 148,995 | 12 | trunk axis at ground level; the tree stands on flat meadow and has no bank side |
 | ORRA-2163_DriftlogNursery | primary | 3.37 x 0.8 x 1.81 | one-off | 17,103 | 3 | middle of the log at ground level, the log lies along X |
-| ORRA-2164_StiltPine_TideEdge | primary | 4.02 x 4.69 x 7.13 | one-off | 60,826 | 32 | trunk axis at the level of the washed-out beach (z = 0); ordinary high water at z = 0.55 m |
+| ORRA-2164_StiltPine_TideEdge | primary | 4.02 x 4.69 x 7.13 | one-off | 60,904 | 32 | trunk axis at the level of the washed-out beach (z = 0); ordinary high water at z = 0.55 m |
 | ORRA-2165_BogSprucePair | primary | 3.14 x 2.46 x 7.82 | one-off | 49,920 | 6 | middle between the two stems at the moss surface |
 | ORRA-2166_BasinFruitTree_Post | primary | 3.91 x 5.06 x 4.57 | one-off | 70,358 | 5 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
 | ORRA-2167_CanalPollard_WallRoots | primary | 5.41 x 5.36 x 6.47 | one-off | 54,691 | 8 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
@@ -75,7 +75,7 @@ All directions are Blender axes. The FBX import mirrors Y, so a yaw in Unreal ha
 | ORRA-2173_KneeRootTree | primary | 4.82 x 5 x 7.96 | one-off | 51,163 | 19 | trunk axis at ground level; the ground is wet, water may stand up to z = 0.15 m |
 | ORRA-2174_LevelTrunk_OverWater | primary | 6.39 x 9.98 x 6.03 | one-off | 100,958 | 17 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
 | ORRA-2175_DroopingFruitBough | primary | 1.96 x 1.66 x 1.38 | one-off | 26,924 | 0 | cut end of the bough, +X = growing direction; it hangs 1.3 m below that |
-| ORRA-2176_TrunkBridge | primary | 7.26 x 2.45 x 1.45 | one-off | 25,618 | 4 | middle of the span at bank level (z = 0); the trunk lies along X |
+| ORRA-2176_TrunkBridge | primary | 7.26 x 2.45 x 1.45 | one-off | 25,708 | 4 | middle of the span at bank level (z = 0); the trunk lies along X |
 | ORRA-2177_RootWeir | primary | 4.58 x 0.85 x 1.62 | one-off | 19,426 | 35 | middle of the stream at bank level (z = 0), flow to -Y, stream bed about z = -0.8 m |
 | ORRA-2178_DrownedStump_SedgeIsland | primary | 3.38 x 2.87 x 2.12 | one-off | 26,272 | 1 | stump axis at the water surface (z = 0); the foot goes 0.6 m deeper |
 | ORRA-2179_HummockBirch | primary | 2.51 x 2.72 x 4.72 | one-off | 38,166 | 1 | middle of the hummock at the level of the wet ground |
@@ -239,3 +239,10 @@ The pieces named here were built again; import them again if you already have th
 
 * `2177_RootWeir`: the open root ends above the bank are closed. Origin, size, connection points, collision and material names are unchanged.
 * `2670_WillowShell`: the torn rims of the hollow trunk faced the wrong way, so in the engine the edge of the shell would have been invisible from outside. They face outwards now. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2176_TrunkBridge` and `2164_StiltPine_TideEdge`: the foot of the trunk is closed. Origin, size, connection points, collision and material names are unchanged.
+* `2164_StiltPine_TideEdge`: the weed now hangs on the roots; before, part of it stood in the air between them. Origin, size, connection points, collision and material names are unchanged.

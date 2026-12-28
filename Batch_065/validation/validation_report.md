@@ -41,7 +41,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2401_Handcart_LiddedBox | WARN | 39510 | 7 | 2.59 x 1.34 x 1.67 | WARN `uv_area`: 198 of 39510 triangles (0.50%) have no UV area |
 | ORRA-2402_FreightWagon_SheetedLoad | WARN | 65684 | 10 | 4.94 x 1.85 x 1.76 | WARN `texel_density`: M_BM_RopeFibre: 2.44x the density its 0.125 m tile implies |
 | ORRA-2403_Wheelbarrow_IronPan | WARN | 13516 | 5 | 1.91 x 0.69 x 0.82 | WARN `texel_density`: M_BM_RopeFibre: 3.61x the density its 0.125 m tile implies |
-| ORRA-2404_PushCart_GlassCase | PASS | 35244 | 12 | 1.81 x 1.44 x 2.40 |  |
+| ORRA-2404_PushCart_GlassCase | PASS | 35468 | 12 | 1.82 x 1.44 x 2.40 |  |
 | ORRA-2405_PassengerFerry_StormCabin | PASS | 83932 | 26 | 15.19 x 4.56 x 5.70 |  |
 | ORRA-2405_PassengerFerry_StormDoor | PASS | 3500 | 1 | 0.98 x 0.18 x 2.10 |  |
 | ORRA-2406_FishingSkiff_SprayHood | PASS | 41510 | 22 | 5.94 x 2.12 x 1.76 |  |

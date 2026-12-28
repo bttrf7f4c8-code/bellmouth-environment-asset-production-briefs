@@ -70,7 +70,7 @@ Put a point light of about 2700 K on `light` of the lamp.
 | ORRA-0271_GardenTable_Planks1m8 | companion | 1.8 x 0.84 x 0.75 | one-off | 13,460 | 5 | centre of the base at ground level |
 | ORRA-0317_EnamelJug_GardenSprigs | companion | 0.38 x 0.3 x 0.48 | one-off | 9,204 | 2 | centre of the base, resting on a table; the spout points to -X, the handle to +X |
 | ORRA-0299_TeaTowel_OverTableEdge | companion | 0.48 x 0.38 x 0.33 | one-off | 21,696 | 0 | on the top edge of the table: y = 0 is the edge, the table lies at +Y, the towel hangs down at -Y (Unreal: +Y) |
-| ORRA-0401_HandcartLoad_Melons | companion | 1.51 x 0.78 x 0.64 | one-off | 31,208 | 3 | same as the handcart ORRA-0401 (on the ground under the axle): put both at one place with one yaw |
+| ORRA-0401_HandcartLoad_Melons | companion | 1.51 x 0.78 x 0.64 | one-off | 31,210 | 3 | same as the handcart ORRA-0401 (on the ground under the axle): put both at one place with one yaw |
 | ORRA-0364_Melon_CutOnBoard | companion | 0.48 x 0.34 x 0.25 | one-off | 3,834 | 3 | centre of the base, resting on a table |
 | ORRA-0320_WashBasket_HeapedLinen | companion | 0.62 x 0.58 x 0.48 | one-off | 70,032 | 1 | middle of the bottom, on the ground |
 | ORRA-0320_WashBasket_FoldedLinen | companion | 0.7 x 0.48 x 0.36 | one-off | 38,020 | 2 | middle of the bottom, on the ground |
@@ -249,3 +249,9 @@ Warnings:
 * **The swallow nests look a little woven.** The mud pellets lie in regular rows; real nests are more irregular.
 * **Heavy pieces:** see the triangle column. They are meant for Nanite; without it use the reduced levels from tool O.
 * **My reading of the pictures:** back sides, undersides and everything outside the frame of the picture are my own additions.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0401_HandcartLoad_Melons`: the neck of the tied sack is closed. Origin, size, connection points, collision and material names are unchanged.

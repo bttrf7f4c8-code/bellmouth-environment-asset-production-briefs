@@ -300,3 +300,9 @@ Warnings:
 * **Plants are part of the meshes.** When you place the same ruin twice, turn it and cover one side.
 * **Ground patches, dunes and banks are meshes with one earth or sand material.** Their rim shows until it is blended into the landscape.
 * **Nothing can be opened, turned or broken.** Doors, grilles, lids and instruments are scenery.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2958_MemorialStair_TimberOverlay`: the grain of the bearers under the timber steps now runs along them; before, it ran across. Origin, size, connection points, collision and material names are unchanged.

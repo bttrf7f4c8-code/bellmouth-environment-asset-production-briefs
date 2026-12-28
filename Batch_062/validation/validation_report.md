@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1861_CrossLegTray_FiveRows | WARN | 42674 | 2 | 1.36 x 0.81 x 1.00 | WARN `texel_density`: M_BM_FoodSkins: 2.61x the density its 1.0 m tile implies |
@@ -59,7 +53,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2865_StrawNestHamper_WetSack | WARN | 51076 | 2 | 0.98 x 0.89 x 0.53 | WARN `texel_density`: M_BM_FoodSkins: 2.26x the density its 1.0 m tile implies; M_BM_RopeFibre: 4.68x the density its 0.125 m tile implies |
 | ORRA-2866_DrainRack_RainBowls | PASS | 19436 | 2 | 1.36 x 1.48 x 1.12 |  |
 | ORRA-2867_RidgeTent_ClothRolls | WARN | 25870 | 3 | 2.19 x 1.01 x 1.00 | WARN `texel_density`: M_BM_RopeFibre: 3.8x the density its 0.125 m tile implies |
-| ORRA-2868_StaddleDeck_BoardRoof | WARN | 22758 | 7 | 1.76 x 1.57 x 1.85 | WARN `texel_density`: M_BM_RopeFibre: 3.3x the density its 0.125 m tile implies |
+| ORRA-2868_StaddleDeck_BoardRoof | WARN | 22768 | 7 | 1.76 x 1.57 x 1.85 | WARN `texel_density`: M_BM_RopeFibre: 3.3x the density its 0.125 m tile implies |
 | ORRA-2869_WrappedJars_LeadTray | WARN | 52690 | 4 | 1.32 x 0.58 x 0.78 | WARN `texel_density`: M_BM_RopeFibre: 4.75x the density its 0.125 m tile implies |
 | ORRA-2870_RoundShakeRoof_HerbRing | WARN | 44594 | 4 | 1.26 x 1.26 x 2.23 | WARN `texel_density`: M_BM_RopeFibre: 4.35x the density its 0.125 m tile implies |
 | ORRA-2871_GableRack_BirdNets | WARN | 48148 | 2 | 1.54 x 1.27 x 1.94 | WARN `texel_density`: M_BM_RopeFibre: 4.1x the density its 0.125 m tile implies; M_BM_FishSkins_Smoked: 3.41x the density its 1.0 m tile implies |

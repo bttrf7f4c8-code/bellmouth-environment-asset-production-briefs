@@ -60,7 +60,7 @@ One companion mesh comes with them: the hall bench folded flat.
 | ORRA-0365_RootsBasket | primary | 0.7 x 0.59 x 0.52 | one-off | 43,261 | 1 | centre of the underside |
 | ORRA-0366_PotteryStand | primary | 1.5 x 0.81 x 1.11 | one-off | 37,956 | 3 | centre at floor level; the customer stands on -Y (Unreal: +Y) |
 | ORRA-0367_ClothPile | primary | 1.5 x 0.76 x 0.87 | one-off | 56,408 | 3 | centre at floor level; the customer stands on -Y (Unreal: +Y) |
-| ORRA-0368_SackStack | primary | 1.24 x 1.41 x 0.67 | one-off | 15,310 | 4 | centre of the board platform at floor level |
+| ORRA-0368_SackStack | primary | 1.24 x 1.41 x 0.67 | one-off | 15,322 | 4 | centre of the board platform at floor level |
 | ORRA-0369_OilJars | primary | 1.39 x 0.5 x 1.12 | one-off | 19,468 | 2 | centre at floor level; the taps are on -Y (Unreal: +Y) |
 | ORRA-0370_HerbBundles | primary | 1.5 x 0.26 x 1.06 | one-off | 31,800 | 0 | middle of the pole, which hangs on two ropes 0.5 m long; hook the rings at 2.5 m so the bundles end at 1.55 m |
 | ORRA-0371_CuredFish | primary | 1.42 x 0.63 x 1.63 | one-off | 33,156 | 1 | centre at floor level |
@@ -71,7 +71,7 @@ One companion mesh comes with them: the hall bench folded flat.
 | ORRA-0376_TillBox | primary | 0.39 x 0.5 x 0.42 | one-off | 24,814 | 2 | centre of the underside; it opens towards -Y (Unreal: +Y) |
 | ORRA-0377_PricePlacards | primary | 0.71 x 0.55 x 1.57 | one-off | 9,616 | 2 | centre at floor level; the slates face -Y (Unreal: +Y) |
 | ORRA-0378_RainCoveredTray | primary | 1.42 x 0.83 x 1.24 | one-off | 24,594 | 3 | centre at floor level; the customer stands on -Y (Unreal: +Y) |
-| ORRA-0379_ClosedStallCover | primary | 3 x 1.77 x 2.17 | one-off | 52,136 | 2 | centre at floor level; the overlap of the curtains is on -Y (Unreal: +Y) |
+| ORRA-0379_ClosedStallCover | primary | 3 x 1.77 x 2.17 | one-off | 52,144 | 2 | centre at floor level; the overlap of the curtains is on -Y (Unreal: +Y) |
 | ORRA-0380_HandcartCanopy | primary | 1.8 x 1 x 1.7 | one-off | 20,640 | 5 | centre of the cart bed at the height of the side rails' upper edge; the posts reach 0.16 m below it |
 
 ### Notes per asset
@@ -213,3 +213,4 @@ Warnings:
 The pieces named here were built again; import them again if you already have them.
 
 * `0354_ClinicWallCabinet`: the joints in the back are closed. `0374_BreadCrate`: on the corner posts, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.
+* `0379_ClosedStallCover` and `0368_SackStack`: the necks of the tied sacks are closed. Origin, size, connection points, collision and material names are unchanged.

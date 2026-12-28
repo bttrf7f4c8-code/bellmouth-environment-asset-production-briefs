@@ -74,3 +74,9 @@ Warnings that remain on purpose:
 The pieces named here were built again; import them again if you already have them.
 
 * Track pieces `1913`, `1914`, `1915`, `2413`, `2414`, `2415`, `2913`, `2914`, `2915`: the sawn end of the rail is closed over its whole height; before, the web was open. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2404_PushCart_GlassCase`: the gutter on the two short sides of the roof now has its full thickness all along; before, it was pinched to nothing in the middle. The roof boards close with the edge of the roof. The piece is up to 8 mm smaller at the corners of the gutter; origin, collision and material names are unchanged.

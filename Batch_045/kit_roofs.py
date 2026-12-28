@@ -20,6 +20,11 @@ def roll_cap(b, p0, p1, fall, mat=LEAD, seed=0, rad=.034, wing=.13, ln=1.1, dh=.
         for e in (0, m - 1):                              # dressed edges
             q = np.vstack([V[e::m], V[e::m] - (0, 0, .006)]); i = np.arange(4); f = np.stack([i, i + 5, i + 6, i + 1], 1); f = f if e else f[:, ::-1]; b.add(q @ R.T + p0, f, (np.c_[q[:, 0], q[:, 2]] / T)[f], col_, mat)
 
+def roll_end(b, p, q, fall, mat=LEAD, rad=.034, wing=.13, drop=.024):
+    """Lead dressed down over the open end of a roll_cap at p, from the profile to the slates; q = its other end."""
+    p, q = np.asarray(p, float), np.asarray(q, float); d = unit(q - p); y = unit(np.cross((0, 0, 1), d)); z = np.cross(d, y); th = np.linspace(-.35, math.pi + .35, 7)
+    top = np.array([(wing, -wing * fall), (rad * 1.5, -rad * 1.5 * fall + .004)] + [(rad * math.cos(t), rad * (.55 + math.sin(t))) for t in th] + [(-rad * 1.5, -rad * 1.5 * fall + .004), (-wing, -wing * fall)]) + (0, .001); u = np.array([wing, rad * 1.5, .9 * rad, .6 * rad, .3 * rad, 0, -.3 * rad, -.6 * rad, -.9 * rad, -rad * 1.5, -wing]); low = np.c_[u, -np.abs(u) * fall - drop]
+    m = len(top); V = np.vstack([top, low]); i = np.arange(m - 1); F = np.stack([i, i + 1, i + 1 + m, i + m], 1); W = p + d * .002 + V[:, :1] * y + V[:, 1:] * z; F = F if np.cross(W[1] - W[0], W[m] - W[0]) @ d < 0 else F[:, ::-1]; b.add(W, F, (V / TILE_M[mat])[F], [.05, .05, .5, .5], mat)
 def tunnel(b, fr, loop, w0, w1, mat, seed=0, grime=.45):
     """Inner face of an opening between depths w0 (front) and w1 (back)."""
     O, R = fr; P = np.asarray(loop, float); n = len(P); V = np.vstack([np.c_[P, np.full(n, w0)], np.c_[P, np.full(n, w1)]]); i = np.arange(n); j = (i + 1) % n; s = np.r_[0, np.cumsum(np.linalg.norm(np.roll(P, -1, 0) - P, axis=1))]; T = TILE_M[mat]; F = np.stack([i, j, j + n, i + n], 1); U = np.stack([np.c_[s[i], 0 * i], np.c_[s[i + 1], 0 * i], np.c_[s[i + 1], 0 * i + w0 - w1], np.c_[s[i], 0 * i + w0 - w1]], 1) / T; b.add(V @ R.T + O, F, U, [0, 0, grime, .5], mat)

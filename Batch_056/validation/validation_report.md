@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1761_ArcadeLamp_TwoBaskets | PASS | 11540 | 4 | 0.84 x 0.60 x 2.56 |  |
@@ -38,7 +32,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2264_GooseNeck_ReflectorHat | PASS | 6808 | 4 | 0.45 x 0.96 x 0.45 |  |
 | ORRA-2265_DeckLantern_Weighted | PASS | 4632 | 3 | 0.23 x 0.23 x 0.42 |  |
 | ORRA-2266_QuarterHood_DripLip | PASS | 2120 | 2 | 0.35 x 0.24 x 0.54 |  |
-| ORRA-2267_SillHouse_OutdoorCandle | PASS | 3344 | 3 | 0.23 x 0.20 x 0.29 |  |
+| ORRA-2267_SillHouse_OutdoorCandle | PASS | 3320 | 3 | 0.17 x 0.17 x 0.29 |  |
 | ORRA-2268_LogBench_DrainCut | PASS | 4498 | 3 | 2.07 x 0.55 x 0.56 |  |
 | ORRA-2269_SerpentineBench_DrainSlots | PASS | 15864 | 29 | 5.74 x 2.24 x 0.61 |  |
 | ORRA-2270_WaitingHut_StoneSlate | PASS | 52420 | 7 | 3.34 x 2.47 x 3.20 |  |
@@ -51,11 +45,11 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2277_SilverPosts_TriangleLine | WARN | 18294 | 6 | 3.40 x 2.98 x 2.41 | WARN `texel_density`: M_BM_RopeFibre: 3.23x the density its 0.125 m tile implies |
 | ORRA-2278_FunnelCanopy_RainColumn | PASS | 16804 | 6 | 3.25 x 3.25 x 3.12 |  |
 | ORRA-2279_KelpRack_Trestles | WARN | 49746 | 6 | 2.76 x 1.74 x 1.69 | WARN `texel_density`: M_BM_RopeFibre: 3.43x the density its 0.125 m tile implies |
-| ORRA-2280_StormBell_LouvreTurret | WARN | 22030 | 3 | 1.64 x 1.64 x 4.51 | WARN `texel_density`: M_BM_RopeFibre: 2.83x the density its 0.125 m tile implies |
+| ORRA-2280_StormBell_LouvreTurret | WARN | 22008 | 3 | 1.20 x 1.20 x 4.51 | WARN `texel_density`: M_BM_RopeFibre: 2.83x the density its 0.125 m tile implies |
 | ORRA-2280_StormBell_Bell | PASS | 5248 | 1 | 0.35 x 0.35 x 0.32 |  |
 | ORRA-2761_OldLamp_SleevedPost | PASS | 7248 | 5 | 1.13 x 0.84 x 3.60 |  |
-| ORRA-2762_OldBollard_NewHead | PASS | 5592 | 2 | 0.49 x 0.49 x 1.11 |  |
-| ORRA-2763_PatchedLantern_TinPane | WARN | 6248 | 3 | 0.26 x 0.26 x 0.57 | WARN `texel_density`: M_BM_RopeFibre: 2.97x the density its 0.125 m tile implies<br>WARN `degenerate_triangles`: 4 of 6248 triangles have (near) zero area |
+| ORRA-2762_OldBollard_NewHead | PASS | 5556 | 2 | 0.42 x 0.44 x 1.11 |  |
+| ORRA-2763_PatchedLantern_TinPane | WARN | 6220 | 3 | 0.19 x 0.19 x 0.57 | WARN `texel_density`: M_BM_RopeFibre: 2.97x the density its 0.125 m tile implies<br>WARN `degenerate_triangles`: 4 of 6220 triangles have (near) zero area |
 | ORRA-2764_LeadedPendant_MixedPanes | WARN | 6124 | 2 | 0.39 x 0.39 x 0.78 | WARN `uv_area`: 192 of 6124 triangles (3.14%) have no UV area |
 | ORRA-2765_MendedLamp_NewTank | PASS | 6020 | 4 | 0.16 x 0.15 x 0.34 |  |
 | ORRA-2766_RivetedShield_NewArm | PASS | 2080 | 2 | 0.31 x 0.22 x 0.50 |  |
@@ -68,7 +62,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2773_StrappedTrough_OakEnd | PASS | 15422 | 3 | 1.50 x 0.62 x 0.84 |  |
 | ORRA-2774_StapledJar_CopperBand | PASS | 19814 | 4 | 0.62 x 0.62 x 1.40 |  |
 | ORRA-2775_NoticeFrame_ShoedPosts | WARN | 13618 | 6 | 1.89 x 0.96 x 2.32 | WARN `texel_density`: M_BM_BrassAged: 0.485x the density its 0.5 m tile implies |
-| ORRA-2776_SplintedPost_MixedArms | WARN | 6742 | 7 | 1.41 x 1.27 x 2.90 | WARN `texel_density`: M_BM_RopeFibre: 2.93x the density its 0.125 m tile implies |
+| ORRA-2776_SplintedPost_MixedArms | WARN | 6730 | 7 | 1.41 x 1.27 x 2.90 | WARN `texel_density`: M_BM_RopeFibre: 2.93x the density its 0.125 m tile implies |
 | ORRA-2777_OldPosts_SplicedRope | WARN | 24492 | 5 | 5.41 x 0.80 x 2.33 | WARN `texel_density`: M_BM_RopeFibre: 3.17x the density its 0.125 m tile implies |
 | ORRA-2778_PatchedSail_OldMasts | WARN | 17948 | 12 | 5.28 x 4.12 x 3.40 | WARN `texel_density`: M_BM_RopeFibre: 2.9x the density its 0.125 m tile implies |
 | ORRA-2779_CartwheelRack_Hanging | WARN | 17278 | 4 | 1.57 x 1.13 x 2.51 | WARN `texel_density`: M_BM_RopeFibre: 3.17x the density its 0.125 m tile implies |

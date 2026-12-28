@@ -309,7 +309,7 @@ def patched_wattle(seed):
 @lean(.8)
 def batten_gate(seed):
     b = PBuf(); W = 2.955; K = KP                                                             # hinge line x = 0.155 and catch x = 2.955 as in ORRA-0215
-    beam(b, (.035, .0, -.50), (.035, .0, 2.02), .150, .150, TIMBER, seed, up=X, moss=.3, **K); lathe(b, [(0, 2.02), (.112, 2.02), (.112, 2.035), (.02, 2.10), (0, 2.102)], (.035, 0, 0), n=4, mat=COPPER, seed=seed, closed=False, rfn=lambda th, r: r)
+    beam(b, (.035, .0, -.50), (.035, .0, 2.02), .150, .150, TIMBER, seed, up=X, moss=.3, **K); cp_ = PBuf(); lathe(cp_, [(0, 2.02), (.112, 2.02), (.112, 2.035), (.02, 2.10), (0, 2.102)], n=4, mat=COPPER, seed=seed, closed=False); b.merge(cp_.xform(rot("z", math.pi / 4), (.035, 0, 0)))
     beam(b, (3.115, 0, -.50), (3.115, 0, .34), .150, .150, TIMBER, seed + 1, up=X, moss=.45, wet=.3, **K); beam(b, (3.115, 0, .345), (3.115, 0, 1.36), .146, .146, PINE, seed + 2, up=X, **K)                                 # catch post: old foot, new top, bolted cheeks
     for s in (-1, 1): beam(b, (3.115, s * .089, .10), (3.115, s * .089, .66), .120, .030, PINE, key_seed(seed, "ch", s), up=X, **K); [bolt(b, (3.115 + dx, s * .105, z), (0, s, 0), .012, key_seed(seed, "cb", s, z)) for z, dx in ((.18, -.03), (.28, .03), (.44, -.03), (.57, .03))]
     beam(b, (-.62, 0, .02), (-.030, 0, 1.05), .080, .080, TIMBER, seed + 3, up=(0, 1, 0), **K); block(b, (.30, .26, .16), (-.66, 0, .015), rot("z", .1), LIME, seed + 4, r=.022, step=.06, amp=.007, chips=.014, moss=.5, wet=.3)

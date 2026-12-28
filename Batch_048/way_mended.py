@@ -1,7 +1,7 @@
 """V6, worn and repaired: ORRA-2601 to 2620. Streets, walls and bridges that were opened, patched, propped or half replaced."""
 from way_more import *
 from orra_rooms import bricks
-from orra_vault import lining
+from orra_vault import lining, ring_bed
 BRICK = OBRICK
 import roads_v1 as R1
 
@@ -325,8 +325,8 @@ def propped_culvert(seed):
     for k in range(m):                                                                              # arch stones, the crown has dropped on the timber centring
         t0, t1 = math.pi * k / m, math.pi * (k + 1) / m; drop_ = .055 * math.exp(-((k - 7.) / 1.6) ** 2); p = ccw(A([(r * math.cos(t), sp + r * math.sin(t) - drop_ * 1.) for r, t in ((r0, t0), (r0 + .26, t0), (r0 + .26, t1), (r0, t1))])); core.stone(b, inset_poly(p, .006 + .003 * (abs(k - 7) < 2)), fr, .02 + g.uniform(-.008, .012), .34, LIME, key_seed(seed, "v", k), .06, rr=.016, dome=.009, amp=.005, corner=.012, chips=.016, moss=.35, wet=.2)
     for s in (-1, 1): t = np.linspace(0, math.pi / 2, 9); prism(b, ccw([(s * (r0 + .02), Zb), (s * (W - .02), Zb), (s * (W - .02), HT - .01), (0, HT - .01)] + [(s * math.sin(q) * (r0 + .03), sp + math.cos(q) * (r0 + .03)) for q in t]), frame((0, .11, 0), (0, -1, 0)), D - .11, GRIT, 3, grime=.9, wet=.2)
-    for s in (-1, 1): mface(b, "+x" if s < 0 else "-x", s * r0, .24, 1.6, fit([.28, .3, .32], sp - Zb), .4, .7, key_seed(seed, "in", s), Zb, depth=.18, moss=.4, wet=.6)
-    lining(b, 0, sp, r0, 0, math.pi, .325, 1.6, key_seed(seed, "so"), w=.30, under=(.04, 1.58), ring=.20); prism(b, rect(-r0 - .1, r0 + .1, Zb, sp + r0 + .1), frame((0, 1.58, 0), (0, -1, 0)), .05, GRIT, 5, grime=1., wet=.9)
+    for s in (-1, 1): mface(b, "+x" if s < 0 else "-x", s * r0, .24, 1.6, fit([.28, .3, .32], sp - Zb), .4, .7, key_seed(seed, "in", s), Zb, depth=.18, moss=.4, wet=.6); prism(b, rect(*sorted((s * (r0 + .045), s * (r0 + .16))), Zb + .01, sp + .03), frame((0, .47, 0), (0, -1, 0)), 1.12, GRIT, 7, grime=.9, wet=.5)
+    lining(b, 0, sp, r0, 0, math.pi, .325, 1.6, key_seed(seed, "so"), w=.30, ring=.20); t = np.linspace(math.pi, 0, 60); ring_bed(b, np.c_[r0 * np.cos(t), sp + r0 * np.sin(t) - .055 * np.exp(-((t * m / math.pi - 7.5) / 1.6) ** 2)], -.006, .355, .26, wet=.2); prism(b, rect(-r0 - .1, r0 + .1, Zb, sp + r0 + .1), frame((0, 1.58, 0), (0, -1, 0)), .05, GRIT, 5, grime=1., wet=.9)
     for x in (-W, W): mface(b, "-x" if x < 0 else "+x", x, 0, D, hs, .25, .46, key_seed(seed, "e", x), Zb, depth=.12, moss=.35, clip=(under(lambda a: 1.56) if x > 0 else None))
     bricks(b, (W - .012, 0., 1.53), Y, Z, D, HT - 1.53, key_seed(seed, "bs"), depth=.10, mat=BRICK, back=False); coping(b, W + ck(HT) + .02, -.06, D + .04, HT, .12, key_seed(seed, "cp"), 0, .5, .85, x0=-W - .04, moss=.45, periodic=False)
     x = ck(HT) + .02; n = 21; w = (W + .03 - x) / n; [block(b, (w - .009, .215, .10), (x + (i + .5) * w, .055 + .225 * j, HT + .05 + g.uniform(-.004, .003)), np.eye(3), BRICK, key_seed(seed, "bc", i, j), r=.007, step=.05, amp=.003, chips=.012, grime=.6, moss=.15 * g.random()) for i in range(n) for j in range(2)]      # brick on edge where the coping is lost
@@ -469,7 +469,7 @@ def iron_middle(seed):
         for i in range(46):
             y = g.uniform(-hw + .14, hw - .14); z = g.uniform(-1.05, -.20); x = min(float(brk(z, 0, e)) - .06, cx - math.sqrt(max(0., (R + .16) ** 2 - (z - cz) ** 2)) if z > sp else .9); s = g.uniform(.09, .17); block(b, (s * 2, s * 1.7, s * 1.25), (m(x - g.uniform(0, .10)), y, z), rot("z", g.uniform(-.5, .5)) @ rot("x", g.uniform(-.25, .25)), LIME if g.random() < .85 else GREY, key_seed(seed, "co", e, i), r=.03, step=.11, amp=.012, chips=.025, moss=.4, grime=.65)
         x = m(cx - hf); mface(b, "+x" if e == 0 else "-x", x, -hw + .02, hw - .02, fit([.27, .26], sp - Zb), .4, .7, key_seed(seed, "ab", e), Zb, depth=.22, moss=.5, wet=.4); mface(b, "-x" if e == 0 else "+x", m(0.), -hw + .02, hw - .02, hs, .4, .75, key_seed(seed, "en", e), Zb, depth=.08, moss=.35)
-        a0, a1 = sorted((math.acos(-hf / R), math.radians(121.5))) if e == 0 else sorted((math.acos(hf / R), math.radians(58.5))); lining(b, cx, cz, R, a0, a1, -hw + .40, hw - .40, key_seed(seed, "so", e), w=.40, depth=.16)
+        a0, a1 = sorted((math.acos(-hf / R), math.radians(121.5))) if e == 0 else sorted((math.acos(hf / R), math.radians(58.5))); lining(b, cx, cz, R, a0, a1, -hw + .40, hw - .40, key_seed(seed, "so", e), w=.40, depth=.16, front=(-hw - .021, hw + .021, .28, (.012, -.022) if e == 0 else (-.022, .012)))
         F = rows_(1.50 + .04 * e, -hw + .30, hw - .30, (.5, .6, .5), .42, .75, key_seed(seed, "fl", e), False, .0 if e == 0 else L - 1.54); flags(b, F, thick=.14, moss=.3, wet=.12); bed_box(b, *sorted((m(.02), m(1.44))), -hw + .28, hw - .28, -.12, .10, seed=3)
         [block(b, (.46, .52, .20), (m(1.30), s * .74, -.555), mat=GREY, seed=key_seed(seed, "ps", e, s), r=.015, step=.09, amp=.004, chips=.012, moss=.2) for s in (-1, 1)]
     for s in (-1, 1): girder(b, (1.10, s * .74, -.095), (4.90, s * .74, -.095), .36, .17, key_seed(seed, "g", s), ribs=8)
@@ -632,7 +632,7 @@ def timber_flight(seed):
                 if s > 0 and x > rag(z) - max(0., z - .2) * .2 and z > .05: return None
                 return None if inner and p[:, 1].max() < (min(4, int(x / TR) + 1) * RI if x < 2.8 else -9) - .25 else p
             mface(b, "+y" if side > 0 else "-y", y, 0, X1, hs, .30, .58, key_seed(seed, "c", s, side), bot, clip=both(f, under(ztop)), depth=.15, moss=.3, wet=.1, rr=.016, dome=.010)
-        e = X1 - .02 if s < 0 else 2.84; prism(b, ccw([(.02, bot), (e, bot), (e, ztop(e) - .03)] + ([(2.8, .94)] if s < 0 else []) + [(.9, .94), (.02, .50)]), frame((0, s * (W / 2 - CT / 2) - .135, 0), (0, -1, 0)), .27, GRIT, 3, grime=.9)
+        e = X1 - .02 if s < 0 else 2.84; prism(b, ccw([(.02, bot), (e, bot), (e, ztop(e) + (.015 if s < 0 else -.03))] + ([(2.8, .985)] if s < 0 else [(2.50, .94), (2.50, .985)]) + [(.9, .985), (.02, .545)]), frame((0, s * (W / 2 - CT / 2) - .135, 0), (0, -1, 0)), .27, GRIT, 3, grime=.9)
         for (xa, za), (xb, zb) in zip(pf[:-1], pf[1:]):
             if not (s > 0 and xa > 2.): stonerow(b, (xa, s * (W / 2 - CT / 2), za + .10), (xb - (.25 if s > 0 and xa > .5 else 0), s * (W / 2 - CT / 2), zb + .10), CT + .09, .10, key_seed(seed, "cp", s, xa), .5, .75, moss=.35)
         block(b, (CT + .10, CT + .10, .95), (-.16, s * (W / 2 - CT / 2), .225), mat=LIME, seed=key_seed(seed, "nw", s), r=.02, step=.08, amp=.005, chips=.018, moss=.35, wet=.12); block(b, (CT + .18, CT + .18, .10), (-.16, s * (W / 2 - CT / 2), .745), mat=LIME, seed=key_seed(seed, "nc", s), r=.02, step=.07, amp=.004, chips=.016, moss=.4)

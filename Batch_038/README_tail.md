@@ -46,3 +46,9 @@ parts, `python Batch_038/loose_parts.py` from the repository root the search for
 * **Wheels** of `1363`, `1365` and `1374` do not turn.
 * **Canopy `1380`:** the feet and clamps touch the side boards of the dray and cut up to a few millimetres into them, as clamps do. With another cart they would have to be moved.
 * **Rope and fruit textures** are finer than the usual texel density (up to six times); this costs nothing but can shimmer at a distance.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0868_GrainBench_Sacks` and `1368_SackStore_Stack`: the necks of the tied sacks are closed. Origin, size, connection points, collision and material names are unchanged.

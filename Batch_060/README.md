@@ -141,7 +141,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-2713_ZigzagRails_NewLengths | primary | 3.8 x 1.08 x 1.64 | 3.4 x 0 x 0 | 8,215 | 2 | centre line of the zigzag at the first corner, at ground level |
 | ORRA-2713_ZigzagRails_NewLengths_End | companion | 0.54 x 0.58 x 1.64 | one-off | 2,141 | 1 | centre line of the zigzag at the last corner, at ground level |
 | ORRA-2714_WattleFence_PeeledPatch | primary | 2 x 1.34 x 1.51 | 2 x 0 x 0 | 34,273 | 2 | fence line at the start, ground level |
-| ORRA-2715_BattenGate_Posts | primary | 4.09 x 0.99 x 2.6 | one-off | 4,822 | 3 | fence line at the hinge post, ground level; the opening runs to +X |
+| ORRA-2715_BattenGate_Posts | primary | 4.09 x 0.99 x 2.6 | one-off | 4,810 | 3 | fence line at the hinge post, ground level; the opening runs to +X |
 | ORRA-2715_BattenGate_Leaf | companion | 2.85 x 0.19 x 1.74 | one-off | 10,724 | 3 | hinge axis at ground level; the leaf points to +X |
 | ORRA-2716_PitGlass_SashesOff | primary | 4.32 x 2.51 x 1.83 | one-off | 69,481 | 8 | front left corner of the wall at ground level |
 | ORRA-2717_CompostBay_SieveHeap | primary | 3.14 x 3.59 x 1.33 | one-off | 33,416 | 5 | front left corner of the side wall at ground level |
@@ -418,3 +418,9 @@ Warnings that remain on purpose:
 * Props, splints, hinges and roofs were sized by eye. They are looks, not calculations.
 * The A-shaped store (2718) can only be entered stooping; the door of the wheeled hut (1718) is half shut. Neither is meant to be walked into.
 * Thin parts (nets, strings, wires, chains) may shimmer in the distance.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2715_BattenGate_Posts`: the copper cap now has four sides like the post; before, it had six. Origin, size, connection points, collision and material names are unchanged.

@@ -29,3 +29,10 @@ paving, plain walls, posts, ground and sea are stand-ins and not part of the del
 * **Cloth, ropes and glass panes in frames:** cloth and ropes have no collision. Keep the guy ropes of `2778` out of the walking line.
 * **Heavy pieces:** `1779_YarnRack_DyedHanks` has 91,316 triangles, `1770_GlassStop_BothSides` 56,032 and `2270_WaitingHut_StoneSlate` 52,420. They count on Nanite; plants and cloth do not need it at a distance.
 * Thin parts (chains, wires, ropes, lantern bars) may shimmer in the distance.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2280_StormBell_LouvreTurret`: the roof now has four sides like the tower below it; before, it had six and stood askew, and one saw into it from below.
+* `2267_SillHouse_OutdoorCandle`, `2762_OldBollard_NewHead`, `2763_PatchedLantern_TinPane` and `2776_SplintedPost_MixedArms`: foot, plate, hood and cap now have four sides like the square part they sit on; before, they had six. `2280` becomes 1.20 m wide instead of 1.64 m, `2267` 17 x 17 cm instead of 23 x 20 cm, `2762` 42 x 44 cm instead of 49 x 49 cm, `2763` 19 x 19 cm instead of 26 x 26 cm. Origin, height, connection points, collision and material names are unchanged.

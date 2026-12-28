@@ -108,7 +108,7 @@ Kerbs of the left bend: `KerbCurve_RisingInner` at (0, 2, 0) of the bend, `KerbC
 | ORRA-1614_HarbourWall_WaterStair | primary | 4.05 x 2.69 x 3.51 | 4 x 0 x 0 | 53,960 | 12 | start of the run, lower face on y = 0, z = 0 lower grade; upper street at z = 3.2 beyond y = 1.4 |
 | ORRA-1614_HarbourWall_Plain2m | companion | 2.04 x 1.62 x 3.51 | 2 x 0 x 0 | 22,152 | 3 | start of the run, lower face on y = 0, z = 0 lower grade; upper street at z = 3.2 beyond y = 1.4 |
 | ORRA-1615_SplashWalk_LongSlats | primary | 2 x 2.34 x 3.15 | 2 x 0 x 0 | 19,916 | 3 | start of the run on the centre line, z = 0 at the deck surface; sea side on -Y; piles reach 2.0 m below |
-| ORRA-1616_TideCauseway_ThreeMouths | primary | 6.04 x 3.49 x 3.4 | 6 x 0 x 0 | 87,718 | 19 | start of the span on the centre line, z = 0 walking level; foot at z = -1.75 |
+| ORRA-1616_TideCauseway_ThreeMouths | primary | 6.04 x 3.46 x 3.4 | 6 x 0 x 0 | 88,954 | 19 | start of the span on the centre line, z = 0 walking level; foot at z = -1.75 |
 | ORRA-1617_ChainBridge_GratingDeck | primary | 12.9 x 2.69 x 3.83 | 9 x 0 x 0 | 56,368 | 33 | start of the span on the centre line, z = 0 path level at both ends |
 | ORRA-1618_StormPorch_BarrelRoof | primary | 2.42 x 3.49 x 3.81 | 2.4 x 0 x 0 | 48,118 | 6 | front of the sill on the centre line, z = 0 deck; the bridge goes on along +X |
 | ORRA-1618_StormPorch_BarrelBay2m | companion | 2 x 3.39 x 3.52 | 2 x 0 x 0 | 20,392 | 4 | start of the bay on the centre line, z = 0 deck |
@@ -137,7 +137,7 @@ Kerbs of the left bend: `KerbCurve_RisingInner` at (0, 2, 0) of the bend, `KerbC
 | ORRA-2114_TerraceWall_ThreeBeds | primary | 4 x 2.67 x 3.49 | 4 x 0 x 0.5 | 60,276 | 15 | start of the run, lowest face on y = 0, z = 0 ground at the lower end; upper ground beyond y = 2.16 |
 | ORRA-2115_TrestleRamp_Cleated | alternate | 3 x 2.6 x 1.74 | 3 x 0 x 0.36 | 17,916 | 3 | start of the ramp on the centre line, z = 0 at the deck surface |
 | ORRA-2115_TrestleRamp_Bent | companion | 0.47 x 2.89 x 2.52 | one-off | 4,976 | 1 | deck centre line, z = 0 at the deck surface (same height as the ramp and deck pieces) |
-| ORRA-2116_RampantBridge_Steps | primary | 6.05 x 2.94 x 4.06 | one-off | 96,027 | 21 | lower end of the bridge on the centre line, z = 0 walking level there; foot of the walls at z = -2.1 |
+| ORRA-2116_RampantBridge_Steps | primary | 6.05 x 2.94 x 4.06 | one-off | 96,735 | 21 | lower end of the bridge on the centre line, z = 0 walking level there; foot of the walls at z = -2.1 |
 | ORRA-2117_SlopeBridge_RungDeck | primary | 13.07 x 2.71 x 4.97 | one-off | 46,236 | 37 | lower end of the deck on the centre line, z = 0 path level there |
 | ORRA-2118_HillGate_SteppedRoofs | primary | 3.15 x 3.44 x 4.27 | one-off | 77,490 | 14 | front of the gate on the centre line, z = 0 street level |
 | ORRA-2118_HillGate_Bay | companion | 1.39 x 3.04 x 3.67 | 1.08 x 0 x 0.48 | 25,312 | 5 | foot of the first riser on the centre line, z = 0 level before it |
@@ -157,18 +157,18 @@ Kerbs of the left bend: `KerbCurve_RisingInner` at (0, 2, 0) of the bend, `KerbC
 | ORRA-2609_CurbCut_PlatedRamp | primary | 2.4 x 1.94 x 0.32 | 2.4 x 0 x 0 | 22,188 | 2 | start of the run on the road edge: kerb front on y = 0, z = 0 road level; pavement on +Y at z = 0.12 |
 | ORRA-2610_Channel_PipeSplice | primary | 2 x 0.51 x 0.19 | 2 x 0 x 0 | 11,851 | 6 | start of the run on the road edge (y = 0), z = 0 road level |
 | ORRA-2611_DrainGrate_RivetedHalf | primary | 0.82 x 0.5 x 0.35 | 0.82 x 0 x 0 | 8,624 | 1 | start corner on the road edge (y = 0), z = 0 road level |
-| ORRA-2612_Culvert_ProppedArch | primary | 4.22 x 3.55 x 2.66 | one-off | 75,037 | 8 | centre of the opening at the face of the headwall, z = 0 water bed; water leaves along -Y |
+| ORRA-2612_Culvert_ProppedArch | primary | 4.22 x 3.55 x 2.66 | one-off | 75,275 | 8 | centre of the opening at the face of the headwall, z = 0 water bed; water leaves along -Y |
 | ORRA-2613_LowWall_BrickBreach | primary | 2 x 0.53 x 1.09 | 2 x 0 x 0 | 15,784 | 1 | start of the run (x = 0), front face line y = 0, z = 0 at the lower grade; retained earth on +Y at z = 0.8 |
 | ORRA-2614_TerraceWall_TiePlates | primary | 4 x 1.44 x 3.53 | 4 x 0 x 0 | 36,099 | 3 | start of the run, lower face on y = 0, z = 0 lower grade; retained earth beyond y = 1.4 |
 | ORRA-2614_TerraceWall_RakingShore | companion | 0.53 x 2.13 x 2.95 | one-off | 5,532 | 1 | foot of the wall face behind it: y = 0 wall face, z = 0 ground |
 | ORRA-2615_Boardwalk_OddBoards | primary | 2 x 2.1 x 2.8 | 2 x 0 x 0 | 19,978 | 5 | start of the run on the centre line, z = 0 at the deck surface; piles reach 2.6 m below |
 | ORRA-2615_Boardwalk_BoardStack | companion | 2.15 x 0.94 x 0.35 | one-off | 6,576 | 2 | centre of the stack on the ground |
-| ORRA-2616_Footbridge_IronMiddle | primary | 6.05 x 3.06 x 3.03 | 6 x 0 x 0 | 93,827 | 13 | start of the span on the centre line, z = 0 path level at both ends; foot of the walls at z = -2.0 |
+| ORRA-2616_Footbridge_IronMiddle | primary | 6.05 x 3.06 x 3.03 | 6 x 0 x 0 | 94,139 | 13 | start of the span on the centre line, z = 0 path level at both ends; foot of the walls at z = -2.0 |
 | ORRA-2617_RopeDeck_ProppedSpan | primary | 11.63 x 3.01 x 4.25 | one-off | 77,100 | 27 | start of the deck on the centre line, z = 0 path level at both ends |
 | ORRA-2618_CoveredBridge_HalfReroofed | primary | 2.88 x 5.73 x 5.38 | 2 x 0 x 0 | 63,294 | 11 | front of the deck on the centre line, z = 0 road level; the bridge continues along +X |
 | ORRA-2618_CoveredBridge_ReroofedBay2m | companion | 2 x 4.75 x 5.37 | 2 x 0 x 0 | 52,064 | 9 | front of the deck on the centre line, z = 0 road level; the bridge continues along +X |
 | ORRA-2619_Hairpin_SlumpCrib | primary | 4.33 x 4.24 x 3.36 | one-off | 86,950 | 18 | outer edge of the turn on the axis between the legs, z = 0 at the lower leg |
-| ORRA-2620_StairLanding_TimberFlight | primary | 4.43 x 3.18 x 2.59 | 4 x 0 x 1.2 | 65,041 | 12 | foot of the flight on the centre line: x = 0 first riser, z = 0 lower grade |
+| ORRA-2620_StairLanding_TimberFlight | primary | 4.43 x 3.18 x 2.59 | 4 x 0 x 1.2 | 65,049 | 12 | foot of the flight on the centre line: x = 0 first riser, z = 0 lower grade |
 
 ### Notes per asset
 
@@ -396,3 +396,7 @@ Warnings that remain on purpose:
 The pieces named here were built again; import them again if you already have them.
 
 * `1616_TideCauseway_ThreeMouths`, `2116_RampantBridge_Steps`, `2612_Culvert_ProppedArch` and `2616_Footbridge_IronMiddle`: the stones on the underside of the arch now lie on the curve, with joints of 7 mm and slightly worn edges; before, each stone was a flat slab tilted against its neighbours, which looked like fish scales in low light. The bottom of `2116`, which lies in the ground, ends 8 mm higher. Origin, connection points, collision and material names are unchanged.
+* `1616_TideCauseway_ThreeMouths`, `2116_RampantBridge_Steps`, `2612_Culvert_ProppedArch` and `2616_Footbridge_IronMiddle`: mortar now lies behind the joints of the stones in the face of the arch; before, one saw the sky through slits up to 14 cm high at the lower edge when standing under the arch. In `1616` the wall above the piers now has a core; before, one could see through a joint from one side of the causeway to the other. Origin, size, connection points, collision and material names are unchanged.
+* `2620_StairLanding_TimberFlight`: mortar closes the open joint of 2 cm under the coping stones. Origin, size, connection points, collision and material names are unchanged.
+* `2612_Culvert_ProppedArch`: mortar lies behind the joints of the side walls in the passage; before, light came through them. Origin, size, connection points, collision and material names are unchanged.
+* `1616_TideCauseway_ThreeMouths`: the iron cap of the tide post now has four sides like the post. The piece is 31 mm less deep; origin, connection points, collision and material names are unchanged.

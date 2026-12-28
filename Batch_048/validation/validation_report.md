@@ -28,7 +28,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1614_HarbourWall_WaterStair | WARN | 53960 | 12 | 4.05 x 2.69 x 3.51 | WARN `texel_density`: M_BM_BarkFissured: 2.97x the density its 1.0 m tile implies<br>WARN `seam_x`: 4 of 673 capped seam vertices are more than 1 mm from the opposite edge (worst 141.7 mm): ends are closed, so a visible step, not a hole |
 | ORRA-1614_HarbourWall_Plain2m | WARN | 22152 | 3 | 2.04 x 1.62 x 3.51 | WARN `texel_density`: M_BM_BarkFissured: 2.8x the density its 1.0 m tile implies<br>WARN `seam_x`: 4 of 822 capped seam vertices are more than 1 mm from the opposite edge (worst 97.1 mm): ends are closed, so a visible step, not a hole |
 | ORRA-1615_SplashWalk_LongSlats | WARN | 19916 | 3 | 2.00 x 2.34 x 3.15 | WARN `seam_x`: all 30 open seam vertices lie within 1 mm of the opposite edge; 13 of 31 capped seam vertices are more than 1 mm from the opposite edge (worst 145.6 mm): ends are closed, so a visible step, not a hole |
-| ORRA-1616_TideCauseway_ThreeMouths | PASS | 87718 | 19 | 6.04 x 3.49 x 3.40 |  |
+| ORRA-1616_TideCauseway_ThreeMouths | PASS | 88954 | 19 | 6.04 x 3.46 x 3.40 |  |
 | ORRA-1617_ChainBridge_GratingDeck | PASS | 56368 | 33 | 12.90 x 2.69 x 3.83 |  |
 | ORRA-1618_StormPorch_BarrelRoof | PASS | 48118 | 6 | 2.42 x 3.49 x 3.81 |  |
 | ORRA-1618_StormPorch_BarrelBay2m | WARN | 20392 | 4 | 2.00 x 3.39 x 3.52 | WARN `seam_x`: all 24 open seam vertices lie within 1 mm of the opposite edge; 73 of 343 capped seam vertices are more than 1 mm from the opposite edge (worst 442.6 mm): ends are closed, so a visible step, not a hole |
@@ -57,7 +57,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2114_TerraceWall_ThreeBeds | PASS | 60276 | 15 | 4.00 x 2.67 x 3.49 |  |
 | ORRA-2115_TrestleRamp_Cleated | PASS | 17916 | 3 | 3.00 x 2.60 x 1.74 |  |
 | ORRA-2115_TrestleRamp_Bent | WARN | 4976 | 1 | 0.47 x 2.89 x 2.52 | WARN `pivot`: origin is 0.215 m outside the bounds |
-| ORRA-2116_RampantBridge_Steps | WARN | 96027 | 21 | 6.05 x 2.94 x 4.06 | WARN `texel_density`: M_BM_BarkFissured: 3.26x the density its 1.0 m tile implies |
+| ORRA-2116_RampantBridge_Steps | WARN | 96735 | 21 | 6.05 x 2.94 x 4.06 | WARN `texel_density`: M_BM_BarkFissured: 3.26x the density its 1.0 m tile implies |
 | ORRA-2117_SlopeBridge_RungDeck | PASS | 46236 | 37 | 13.07 x 2.71 x 4.97 |  |
 | ORRA-2118_HillGate_SteppedRoofs | PASS | 77490 | 14 | 3.15 x 3.44 x 4.27 |  |
 | ORRA-2118_HillGate_Bay | PASS | 25312 | 5 | 1.39 x 3.04 x 3.67 |  |
@@ -77,18 +77,18 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2609_CurbCut_PlatedRamp | PASS | 22188 | 2 | 2.40 x 1.94 x 0.32 |  |
 | ORRA-2610_Channel_PipeSplice | PASS | 11851 | 6 | 2.00 x 0.51 x 0.19 |  |
 | ORRA-2611_DrainGrate_RivetedHalf | PASS | 8624 | 1 | 0.82 x 0.50 x 0.35 |  |
-| ORRA-2612_Culvert_ProppedArch | WARN | 75037 | 8 | 4.22 x 3.55 x 2.66 | WARN `texel_density`: M_BM_BarkFissured: 3.22x the density its 1.0 m tile implies |
+| ORRA-2612_Culvert_ProppedArch | WARN | 75275 | 8 | 4.22 x 3.55 x 2.66 | WARN `texel_density`: M_BM_BarkFissured: 3.22x the density its 1.0 m tile implies |
 | ORRA-2613_LowWall_BrickBreach | WARN | 15784 | 1 | 2.00 x 0.53 x 1.09 | WARN `texel_density`: M_BM_BarkFissured: 3.65x the density its 1.0 m tile implies |
 | ORRA-2614_TerraceWall_TiePlates | WARN | 36099 | 3 | 4.00 x 1.44 x 3.53 | WARN `texel_density`: M_BM_BarkFissured: 2.72x the density its 1.0 m tile implies |
 | ORRA-2614_TerraceWall_RakingShore | PASS | 5532 | 1 | 0.53 x 2.13 x 2.95 |  |
 | ORRA-2615_Boardwalk_OddBoards | WARN | 19978 | 5 | 2.00 x 2.10 x 2.80 | WARN `seam_x`: 11 of 27 capped seam vertices are more than 1 mm from the opposite edge (worst 130.9 mm): ends are closed, so a visible step, not a hole |
 | ORRA-2615_Boardwalk_BoardStack | PASS | 6576 | 2 | 2.15 x 0.94 x 0.35 |  |
-| ORRA-2616_Footbridge_IronMiddle | WARN | 93827 | 13 | 6.05 x 3.06 x 3.03 | WARN `texel_density`: M_BM_BarkFissured: 3.01x the density its 1.0 m tile implies |
+| ORRA-2616_Footbridge_IronMiddle | WARN | 94139 | 13 | 6.05 x 3.06 x 3.03 | WARN `texel_density`: M_BM_BarkFissured: 3.01x the density its 1.0 m tile implies |
 | ORRA-2617_RopeDeck_ProppedSpan | PASS | 77100 | 27 | 11.63 x 3.01 x 4.25 |  |
 | ORRA-2618_CoveredBridge_HalfReroofed | PASS | 63294 | 11 | 2.88 x 5.73 x 5.38 |  |
 | ORRA-2618_CoveredBridge_ReroofedBay2m | WARN | 52064 | 9 | 2.00 x 4.75 x 5.37 | WARN `seam_x`: 77 of 77 capped seam vertices are more than 1 mm from the opposite edge (worst inf mm): ends are closed, so a visible step, not a hole |
 | ORRA-2619_Hairpin_SlumpCrib | WARN | 86950 | 18 | 4.33 x 4.24 x 3.36 | WARN `texel_density`: M_BM_BarkFissured: 2.9x the density its 1.0 m tile implies |
-| ORRA-2620_StairLanding_TimberFlight | WARN | 65041 | 12 | 4.43 x 3.18 x 2.59 | WARN `texel_density`: M_BM_BarkFissured: 3.09x the density its 1.0 m tile implies |
+| ORRA-2620_StairLanding_TimberFlight | WARN | 65049 | 12 | 4.43 x 3.18 x 2.59 | WARN `texel_density`: M_BM_BarkFissured: 3.09x the density its 1.0 m tile implies |
 
 ## Batch-level
 

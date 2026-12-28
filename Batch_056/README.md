@@ -90,7 +90,7 @@ Flames are emissive (`M_BM_LampGlow`), and every lamp has one or more `light` po
 | ORRA-2264_GooseNeck_ReflectorHat | primary | 0.45 x 0.96 x 0.45 | one-off | 6,808 | 4 | on the wall face (y = 0), street side to -Y, middle of the wall plate; fix it at 2.7 m or higher |
 | ORRA-2265_DeckLantern_Weighted | primary | 0.23 x 0.23 x 0.42 | one-off | 4,632 | 3 | centre of the base |
 | ORRA-2266_QuarterHood_DripLip | primary | 0.35 x 0.24 x 0.54 | one-off | 2,120 | 2 | on the wall face (y = 0), street side to -Y, middle of the lower edge of the plate; fix it at 1.6 m |
-| ORRA-2267_SillHouse_OutdoorCandle | primary | 0.23 x 0.2 x 0.29 | one-off | 3,344 | 3 | centre of the base on the sill; the opening looks to -Y |
+| ORRA-2267_SillHouse_OutdoorCandle | primary | 0.17 x 0.17 x 0.29 | one-off | 3,320 | 3 | centre of the base on the sill; the opening looks to -Y |
 | ORRA-2268_LogBench_DrainCut | primary | 2.07 x 0.55 x 0.56 | one-off | 4,498 | 3 | centre on the ground; people sit to both sides, the low rim is at +Y |
 | ORRA-2269_SerpentineBench_DrainSlots | primary | 5.74 x 2.24 x 0.61 | one-off | 15,864 | 29 | middle of the S on the ground |
 | ORRA-2270_WaitingHut_StoneSlate | primary | 3.34 x 2.47 x 3.2 | one-off | 52,420 | 7 | centre on the ground; the open side looks to -Y, the road |
@@ -103,11 +103,11 @@ Flames are emissive (`M_BM_LampGlow`), and every lamp has one or more `light` po
 | ORRA-2277_SilverPosts_TriangleLine | primary | 3.4 x 2.98 x 2.41 | one-off | 18,294 | 6 | middle of the triangle on the ground |
 | ORRA-2278_FunnelCanopy_RainColumn | primary | 3.25 x 3.25 x 3.12 | one-off | 16,804 | 6 | centre of the column on the ground; the spout looks to -Y |
 | ORRA-2279_KelpRack_Trestles | primary | 2.76 x 1.74 x 1.69 | one-off | 49,746 | 6 | centre on the ground; the bars run along X |
-| ORRA-2280_StormBell_LouvreTurret | primary | 1.64 x 1.64 x 4.51 | one-off | 22,030 | 3 | centre on the ground; the rope hangs at -Y |
+| ORRA-2280_StormBell_LouvreTurret | primary | 1.2 x 1.2 x 4.51 | one-off | 22,008 | 3 | centre on the ground; the rope hangs at -Y |
 | ORRA-2280_StormBell_Bell | companion | 0.35 x 0.35 x 0.32 | one-off | 5,248 | 1 | bearing of the bell; swing it about the X axis |
 | ORRA-2761_OldLamp_SleevedPost | primary | 1.13 x 0.84 x 3.6 | one-off | 7,248 | 5 | centre of the stone on the ground; the crook reaches to +X |
-| ORRA-2762_OldBollard_NewHead | primary | 0.49 x 0.49 x 1.11 | one-off | 5,592 | 2 | centre on the ground |
-| ORRA-2763_PatchedLantern_TinPane | primary | 0.26 x 0.26 x 0.57 | one-off | 6,248 | 3 | on the hook; the lantern hangs down |
+| ORRA-2762_OldBollard_NewHead | primary | 0.42 x 0.44 x 1.11 | one-off | 5,556 | 2 | centre on the ground |
+| ORRA-2763_PatchedLantern_TinPane | primary | 0.19 x 0.19 x 0.57 | one-off | 6,220 | 3 | on the hook; the lantern hangs down |
 | ORRA-2764_LeadedPendant_MixedPanes | primary | 0.39 x 0.39 x 0.78 | one-off | 6,124 | 2 | on the ceiling hook; the lamp hangs down |
 | ORRA-2765_MendedLamp_NewTank | primary | 0.16 x 0.15 x 0.34 | one-off | 6,020 | 4 | centre of the base |
 | ORRA-2766_RivetedShield_NewArm | primary | 0.31 x 0.22 x 0.5 | one-off | 2,080 | 2 | on the wall face (y = 0), street side to -Y, middle near the lower tip; fix it at 1.55 m |
@@ -120,7 +120,7 @@ Flames are emissive (`M_BM_LampGlow`), and every lamp has one or more `light` po
 | ORRA-2773_StrappedTrough_OakEnd | primary | 1.5 x 0.62 x 0.84 | one-off | 15,422 | 3 | centre on the ground; the long side looks to -Y |
 | ORRA-2774_StapledJar_CopperBand | primary | 0.62 x 0.62 x 1.4 | one-off | 19,814 | 4 | centre on the ground |
 | ORRA-2775_NoticeFrame_ShoedPosts | primary | 1.89 x 0.96 x 2.32 | one-off | 13,618 | 6 | centre on the ground; the sheets look to -Y |
-| ORRA-2776_SplintedPost_MixedArms | primary | 1.41 x 1.27 x 2.9 | one-off | 6,742 | 7 | centre of the post on the ground |
+| ORRA-2776_SplintedPost_MixedArms | primary | 1.41 x 1.27 x 2.9 | one-off | 6,730 | 7 | centre of the post on the ground |
 | ORRA-2777_OldPosts_SplicedRope | primary | 5.41 x 0.8 x 2.33 | one-off | 24,492 | 5 | foot of the first post on the ground; the lines run along +X, 4.2 m |
 | ORRA-2778_PatchedSail_OldMasts | primary | 5.28 x 4.12 x 3.4 | one-off | 17,948 | 12 | centre on the ground |
 | ORRA-2779_CartwheelRack_Hanging | primary | 1.57 x 1.13 x 2.51 | one-off | 17,278 | 4 | foot of the post on the ground; the arm reaches to +X |
@@ -272,7 +272,7 @@ Warnings:
 * ORRA-2279_KelpRack_Trestles: texel_density: M_BM_RopeFibre: 3.43x the density its 0.125 m tile implies
 * ORRA-2280_StormBell_LouvreTurret: texel_density: M_BM_RopeFibre: 2.83x the density its 0.125 m tile implies
 * ORRA-2763_PatchedLantern_TinPane: texel_density: M_BM_RopeFibre: 2.97x the density its 0.125 m tile implies
-* ORRA-2763_PatchedLantern_TinPane: degenerate_triangles: 4 of 6248 triangles have (near) zero area
+* ORRA-2763_PatchedLantern_TinPane: degenerate_triangles: 4 of 6220 triangles have (near) zero area
 * ORRA-2764_LeadedPendant_MixedPanes: uv_area: 192 of 6124 triangles (3.14%) have no UV area
 * ORRA-2775_NoticeFrame_ShoedPosts: texel_density: M_BM_BrassAged: 0.485x the density its 0.5 m tile implies
 * ORRA-2776_SplintedPost_MixedArms: texel_density: M_BM_RopeFibre: 2.93x the density its 0.125 m tile implies
@@ -317,3 +317,10 @@ paving, plain walls, posts, ground and sea are stand-ins and not part of the del
 * **Cloth, ropes and glass panes in frames:** cloth and ropes have no collision. Keep the guy ropes of `2778` out of the walking line.
 * **Heavy pieces:** `1779_YarnRack_DyedHanks` has 91,316 triangles, `1770_GlassStop_BothSides` 56,032 and `2270_WaitingHut_StoneSlate` 52,420. They count on Nanite; plants and cloth do not need it at a distance.
 * Thin parts (chains, wires, ropes, lantern bars) may shimmer in the distance.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2280_StormBell_LouvreTurret`: the roof now has four sides like the tower below it; before, it had six and stood askew, and one saw into it from below.
+* `2267_SillHouse_OutdoorCandle`, `2762_OldBollard_NewHead`, `2763_PatchedLantern_TinPane` and `2776_SplintedPost_MixedArms`: foot, plate, hood and cap now have four sides like the square part they sit on; before, they had six. `2280` becomes 1.20 m wide instead of 1.64 m, `2267` 17 x 17 cm instead of 23 x 20 cm, `2762` 42 x 44 cm instead of 49 x 49 cm, `2763` 19 x 19 cm instead of 26 x 26 cm. Origin, height, connection points, collision and material names are unchanged.

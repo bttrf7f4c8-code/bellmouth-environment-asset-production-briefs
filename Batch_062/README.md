@@ -91,7 +91,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-2865_StrawNestHamper_WetSack | primary | 0.98 x 0.89 x 0.53 | one-off | 51,076 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2866_DrainRack_RainBowls | primary | 1.36 x 1.48 x 1.12 | one-off | 19,436 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2867_RidgeTent_ClothRolls | primary | 2.19 x 1.01 x 1 | one-off | 25,870 | 3 | centre of the platform at ground level; the open side is -Y (Unreal: +Y) |
-| ORRA-2868_StaddleDeck_BoardRoof | primary | 1.76 x 1.57 x 1.85 | one-off | 22,758 | 7 | centre at floor level; the front is on -Y (Unreal: +Y) |
+| ORRA-2868_StaddleDeck_BoardRoof | primary | 1.76 x 1.57 x 1.85 | one-off | 22,768 | 7 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2869_WrappedJars_LeadTray | primary | 1.32 x 0.58 x 0.78 | one-off | 52,690 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2870_RoundShakeRoof_HerbRing | primary | 1.26 x 1.26 x 2.23 | one-off | 44,594 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2871_GableRack_BirdNets | primary | 1.54 x 1.27 x 1.94 | one-off | 48,148 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
@@ -347,3 +347,9 @@ pictures join the finished meshes; plain walls, paving and tables are stand-ins 
 * **Leaves of cabbages, salads and herbs are flat cards.** They look right from standing height, not from a hand's width.
 * **`1879` is empty under its cloth.** The bulges are closed shapes; do not open the stall.
 * **The canopies `1880`, `2380` and `2880` have only been set on the numbers of `ORRA-0401`,** not tried on the cart in Unreal.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2868_StaddleDeck_BoardRoof`: the necks of the tied sacks are closed. Origin, size, connection points, collision and material names are unchanged.

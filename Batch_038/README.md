@@ -76,7 +76,7 @@ set on the dray, it is 2.15 m; its two stays come down to 2.07 m close to the wh
 | ORRA-0865_BackPannier_Roots | primary | 0.79 x 0.44 x 0.91 | one-off | 26,919 | 3 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-0866_PedlarPottery_Cloth | primary | 1.21 x 0.81 x 0.27 | one-off | 27,828 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-0867_ClothPedlar_PackFrame | primary | 0.48 x 0.42 x 1.06 | one-off | 35,936 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
-| ORRA-0868_GrainBench_Sacks | primary | 1.07 x 0.73 x 0.49 | one-off | 14,714 | 6 | centre at floor level; the front is on -Y (Unreal: +Y) |
+| ORRA-0868_GrainBench_Sacks | primary | 1.07 x 0.73 x 0.49 | one-off | 14,718 | 6 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-0869_OilCarrier_FourJars | primary | 0.47 x 0.3 x 0.39 | one-off | 11,558 | 3 | centre of the underside; the front is on -Y (Unreal: +Y) |
 | ORRA-0870_HerbHoop_Hanging | primary | 0.68 x 0.68 x 0.91 | one-off | 20,882 | 1 | at the hook it hangs from; everything is below it |
 | ORRA-0871_FishPegboard_Wall | primary | 0.86 x 0.15 x 0.51 | one-off | 10,052 | 4 | middle of the board on the wall face (y = 0), room side to -Y (Unreal: +Y) |
@@ -100,7 +100,7 @@ set on the dray, it is 2.15 m; its two stays come down to 2.07 m close to the wh
 | ORRA-1365_RootHamper_Trolley | primary | 1.41 x 1 x 1.08 | one-off | 42,632 | 6 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-1366_PotteryRack_TwoSided | primary | 2.32 x 0.65 x 2 | one-off | 71,168 | 1 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-1367_ClothGantry_GreenIron | primary | 2.79 x 1.11 x 2.43 | one-off | 53,304 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
-| ORRA-1368_SackStore_Stack | primary | 1.87 x 1.45 x 1.28 | one-off | 37,930 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
+| ORRA-1368_SackStore_Stack | primary | 1.87 x 1.45 x 1.28 | one-off | 37,934 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-1369_OilCradles_Stand | primary | 2.26 x 0.92 x 0.73 | one-off | 13,660 | 7 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-1369_OilCradles_Jar | companion | 0.78 x 0.49 x 0.75 | one-off | 4,880 | 5 | on the axis of the two iron pins; it tips round the X axis, neck towards -Y |
 | ORRA-1370_HerbGrid_Ceiling | primary | 2.11 x 1.22 x 1.22 | one-off | 67,269 | 3 | on the ceiling between the two plates; everything is below it |
@@ -309,3 +309,9 @@ parts, `python Batch_038/loose_parts.py` from the repository root the search for
 * **Wheels** of `1363`, `1365` and `1374` do not turn.
 * **Canopy `1380`:** the feet and clamps touch the side boards of the dray and cut up to a few millimetres into them, as clamps do. With another cart they would have to be moved.
 * **Rope and fruit textures** are finer than the usual texel density (up to six times); this costs nothing but can shimmer at a distance.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0868_GrainBench_Sacks` and `1368_SackStore_Stack`: the necks of the tied sacks are closed. Origin, size, connection points, collision and material names are unchanged.

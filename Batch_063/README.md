@@ -47,8 +47,8 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1882_OpenSideCrate_GreenPump | primary | 2.44 x 1.48 x 1.22 | one-off | 29,160 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-1883_CrateShelf_ThreeOnSide | primary | 1.27 x 0.36 x 0.86 | one-off | 9,648 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-1884_SortedBoards_NailTin | primary | 1.71 x 0.88 x 0.12 | one-off | 13,474 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
-| ORRA-1885_CutawayCask_StavesShown | primary | 1.24 x 1.04 x 0.97 | one-off | 11,718 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
-| ORRA-1886_DoorBarrel_HarborStore | primary | 0.71 x 1.03 x 1.16 | one-off | 36,568 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
+| ORRA-1885_CutawayCask_StavesShown | primary | 1.24 x 1.04 x 0.97 | one-off | 13,418 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
+| ORRA-1886_DoorBarrel_HarborStore | primary | 0.71 x 1.03 x 1.16 | one-off | 39,768 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-1887_ToolBarrel_EightHandles | primary | 1.07 x 1.29 x 1.65 | one-off | 12,880 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-1888_TiltedJars_StepRack | primary | 1.15 x 0.8 x 0.92 | one-off | 27,906 | 1 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-1889_PouringStand_TippedAmphora | primary | 0.72 x 0.98 x 1.12 | one-off | 9,776 | 3 | centre at floor level; the front is on -Y (Unreal: +Y) |
@@ -65,10 +65,10 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1900_TiltedBins_SalvagedParts | primary | 1.15 x 0.63 x 0.99 | one-off | 39,948 | 1 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2381_PriedCrate_HalfStraw | primary | 1.03 x 0.69 x 0.37 | one-off | 16,830 | 1 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2382_HalfUnpackedCrate_JarsOut | primary | 2.45 x 1.71 x 1.13 | one-off | 66,580 | 7 | centre at floor level; the front is on -Y (Unreal: +Y) |
-| ORRA-2383_LunchCrate_Upturned | primary | 0.69 x 0.97 x 0.6 | one-off | 12,160 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
+| ORRA-2383_LunchCrate_Upturned | primary | 0.69 x 0.97 x 0.6 | one-off | 12,162 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2384_KindlingBlock_CrateBoards | primary | 1.25 x 1.01 x 0.53 | one-off | 10,530 | 3 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2385_DripCask_LastLitres | primary | 0.6 x 0.84 x 0.66 | one-off | 8,466 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
-| ORRA-2386_BiscuitBarrel_HalfEaten | primary | 0.92 x 0.98 x 0.75 | one-off | 54,346 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
+| ORRA-2386_BiscuitBarrel_HalfEaten | primary | 0.92 x 0.98 x 0.75 | one-off | 56,346 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2387_BrineTub_LastPickles | primary | 1.08 x 0.89 x 0.64 | one-off | 11,652 | 3 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2388_WinterJars_OneTipped | primary | 0.93 x 0.82 x 0.63 | one-off | 13,614 | 4 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2389_SandBoxAmphora_Dipper | primary | 0.56 x 0.76 x 0.9 | one-off | 8,880 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
@@ -87,8 +87,8 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-2882_RollerCrate_TinPatch | primary | 2.41 x 1.39 x 1.21 | one-off | 23,800 | 3 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2883_WiredCrate_NewEnd | primary | 0.67 x 0.41 x 0.24 | one-off | 7,146 | 5 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2884_RebuiltCrate_CordClamp | primary | 0.94 x 0.8 x 0.29 | one-off | 11,060 | 5 | centre at floor level; the front is on -Y (Unreal: +Y) |
-| ORRA-2885_SledgeCask_RopeHoops | primary | 1.65 x 0.53 x 0.7 | one-off | 21,212 | 3 | centre at floor level; the front is on -Y (Unreal: +Y) |
-| ORRA-2886_TruckBarrel_TinPatches | primary | 0.57 x 0.76 x 1.27 | one-off | 18,876 | 3 | centre at floor level; the front is on -Y (Unreal: +Y) |
+| ORRA-2885_SledgeCask_RopeHoops | primary | 1.65 x 0.53 x 0.7 | one-off | 22,812 | 3 | centre at floor level; the front is on -Y (Unreal: +Y) |
+| ORRA-2886_TruckBarrel_TinPatches | primary | 0.57 x 0.76 x 1.27 | one-off | 20,476 | 3 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2887_PoleTub_TarredCover | primary | 1.7 x 0.5 x 0.51 | one-off | 17,398 | 2 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2888_RivetedJars_SlattedBox | primary | 0.67 x 0.47 x 0.39 | one-off | 13,518 | 3 | centre at floor level; the front is on -Y (Unreal: +Y) |
 | ORRA-2889_FrameAmphora_RivetedShoulder | primary | 0.39 x 0.53 x 0.98 | one-off | 19,614 | 3 | centre at floor level; the front is on -Y (Unreal: +Y) |
@@ -356,3 +356,10 @@ pictures join the finished meshes; plain walls, paving and tables are stand-ins 
 * **Collision is simple.** Boxes and round hulls follow the container, not the loose tools, boards and straw beside it; those can be walked through.
 * **Repeats are noticed.** The same tipped jar or torn board twice in one view gives the copy away: use each V5 piece once per place, or turn it.
 * **Straw is a closed, bumpy sheet with single stalks on it.** Good from standing height, simple from a hand's width.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1885_CutawayCask_StavesShown`, `1886_DoorBarrel_HarborStore`, `2386_BiscuitBarrel_HalfEaten`, `2885_SledgeCask_RopeHoops` and `2886_TruckBarrel_TinPatches`: a thin loose tongue inside the staves closes the joints of 2 mm, so no light comes through. Origin, size, connection points, collision and material names are unchanged.
+* `2383_LunchCrate_Upturned`: the neck of the tied sack is closed. Origin, size, connection points, collision and material names are unchanged.

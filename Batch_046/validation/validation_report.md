@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1581_WharfDeck_HalfTideLanding | WARN | 15225 | 4 | 3.00 x 2.45 x 3.45 | WARN `pivot`: origin is 1.149 m outside the bounds |
@@ -21,7 +15,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-1587_ServiceStair_WornWallSteps | PASS | 29004 | 8 | 3.02 x 1.34 x 2.43 |  |
 | ORRA-1588_FloatingPontoon_IronTanks | PASS | 30528 | 3 | 4.00 x 3.60 x 1.18 |  |
 | ORRA-1589_SlipwayRamp_WashedOut | PASS | 62044 | 3 | 4.00 x 4.14 x 1.88 |  |
-| ORRA-1590_BoatCradle_ScrubbingGrid | PASS | 19036 | 11 | 6.20 x 4.64 x 4.71 |  |
+| ORRA-1590_BoatCradle_ScrubbingGrid | PASS | 19836 | 11 | 6.20 x 4.64 x 4.71 |  |
 | ORRA-1591_NetDryingRack_WindScreen | WARN | 76348 | 9 | 4.30 x 1.85 x 2.84 | WARN `texel_density`: M_BM_RopeFibre: 4.1x the density its 0.125 m tile implies |
 | ORRA-1592_CargoWinch_HoodedCrab | PASS | 19870 | 6 | 1.81 x 1.68 x 2.05 |  |
 | ORRA-1593_CraneLatticeFrame_SheerLegs | PASS | 33432 | 9 | 8.86 x 5.40 x 9.78 |  |

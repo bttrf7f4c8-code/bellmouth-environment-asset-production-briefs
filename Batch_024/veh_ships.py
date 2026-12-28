@@ -123,7 +123,7 @@ def cargo_barge(seed):
     for i, x in enumerate(hops): P = arc(x); sweep(b, P, X, nrm_rows(np.cross(np.gradient(P, axis=0), X)), .055, .024, OILED, key_seed(seed, "hp", i), 8, 5., .4)
     [rod(b, (xc0, (wc - .025) * math.cos(t), zd + .36 + .975 * math.sin(t) ** .82), (xc1, (wc - .025) * math.cos(t), zd + .36 + .975 * math.sin(t) ** .82), .015, OILED, key_seed(seed, "hr", t), 9) for t in (.6, 1.57, 2.54)]
     xs = np.linspace(xc0 - .12, xc1 + .14, 64); G = []
-    for x in xs: dd = min(abs(x - q) for q in hops); sg = .055 * math.sin(min(1, dd / ((hops[1] - hops[0]) / 2)) * np.pi / 2); g_ = arc(x, .034 - sg * .9); g_[0] = (x, wc + .085 - sg * .3, zd + .16); g_[-1] = (x, -wc - .085 + sg * .3, zd + .16); G.append(g_)
+    for x in xs: dd = min(abs(x - q) for q in hops); sg = .055 * math.sin(min(1, dd / ((hops[1] - hops[0]) / 2)) * np.pi / 2); g_ = arc(x, .034 - sg * .9 * np.clip((np.sin(a) - .14) / .45, 0, 1)); g_[0] = (x, wc + .085 - sg * .3, zd + .16); g_[-1] = (x, -wc - .085 + sg * .3, zd + .16); G.append(g_)
     cloth(b, A(G), .005, WAXED, seed + 3, .55, True)
     for s in (-1, 1): tube(b, [(x, s * (wc + .098), zd + .17 + .008 * math.sin(x * 7)) for x in np.linspace(xc0 - .1, xc1 + .12, 60)], .011, ROPE, 7, seed + s); [tube(b, [(x, s * (wc + .10), zd + .18), (x + .02, s * (wc + .135), zd + .06), (x, s * (wc + .10), zd + .015)], .008, ROPE, 6, key_seed(seed, "ty", s, x)) for x in np.linspace(xc0, xc1, 15)]
     [tube(b, np.vstack([[(x, wc + .09, zd + .18)], arc(x, .046)[1:-1], [(x, -wc - .09, zd + .18)]]), .011, ROPE, 7, key_seed(seed, "er", x)) for x in (xc0 - .11, xc1 + .13)]

@@ -30,3 +30,10 @@ pictures join the finished meshes; plain walls, paving and tables are stand-ins 
 * **Collision is simple.** Boxes and round hulls follow the container, not the loose tools, boards and straw beside it; those can be walked through.
 * **Repeats are noticed.** The same tipped jar or torn board twice in one view gives the copy away: use each V5 piece once per place, or turn it.
 * **Straw is a closed, bumpy sheet with single stalks on it.** Good from standing height, simple from a hand's width.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1885_CutawayCask_StavesShown`, `1886_DoorBarrel_HarborStore`, `2386_BiscuitBarrel_HalfEaten`, `2885_SledgeCask_RopeHoops` and `2886_TruckBarrel_TinPatches`: a thin loose tongue inside the staves closes the joints of 2 mm, so no light comes through. Origin, size, connection points, collision and material names are unchanged.
+* `2383_LunchCrate_Upturned`: the neck of the tied sack is closed. Origin, size, connection points, collision and material names are unchanged.

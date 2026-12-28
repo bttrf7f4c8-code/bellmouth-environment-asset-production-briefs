@@ -43,7 +43,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1175_BroadFruitBough | WARN | 14356 | 0 | 2.94 x 2.63 x 0.71 | WARN `uv_area`: 316 of 14356 triangles (2.20%) have no UV area |
 | ORRA-1176_UprootedGiant | PASS | 33419 | 7 | 11.65 x 3.36 x 3.05 |  |
 | ORRA-1177_StiltRoots_1m5 | PASS | 30508 | 34 | 8.81 x 8.94 x 1.83 |  |
-| ORRA-1178_HollowStump_Ferns | PASS | 30350 | 8 | 3.31 x 3.26 x 1.50 |  |
+| ORRA-1178_HollowStump_Ferns | PASS | 29298 | 8 | 3.31 x 3.26 x 1.50 |  |
 | ORRA-1179_TwinHangingBirch | PASS | 82897 | 17 | 6.78 x 5.51 x 12.81 |  |
 | ORRA-1180_LaidFieldHedge_2m | PASS | 70057 | 1 | 2.41 x 2.12 x 3.83 |  |
 

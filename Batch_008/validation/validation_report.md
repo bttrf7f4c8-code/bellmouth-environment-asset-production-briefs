@@ -20,7 +20,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0025_FlatParapetRoof_SideParapet | PASS | 1644 | 1 | 0.42 x 8.00 x 1.00 |  |
 | ORRA-0025_FlatParapetRoof_LanternBay4m | PASS | 19474 | 5 | 4.00 x 8.36 x 1.25 |  |
 | ORRA-0026_CurvedSlateRoof_Bay4m | PASS | 26188 | 10 | 4.01 x 8.97 x 3.98 |  |
-| ORRA-0026_CurvedSlateRoof_GableEnd | PASS | 4920 | 2 | 0.50 x 8.96 x 3.99 |  |
+| ORRA-0026_CurvedSlateRoof_GableEnd | PASS | 4940 | 2 | 0.50 x 8.96 x 3.99 |  |
 | ORRA-0027_RidgeCap_CrestedStrip2m | PASS | 3260 | 1 | 2.04 x 0.52 x 0.46 |  |
 | ORRA-0027_RidgeCap_EndFinial | PASS | 3588 | 2 | 0.41 x 0.51 x 0.65 |  |
 | ORRA-0028_RainGutter_Straight2m | PASS | 1038 | 1 | 2.00 x 0.16 x 0.12 |  |
@@ -29,7 +29,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0029_RainGutter_OutsideCorner | PASS | 690 | 2 | 0.58 x 0.58 x 0.12 |  |
 | ORRA-0029_RainGutter_InsideCorner | PASS | 714 | 2 | 0.57 x 0.57 x 0.19 |  |
 | ORRA-0030_Downspout_DrainShoe | PASS | 2220 | 2 | 0.48 x 0.71 x 1.71 |  |
-| ORRA-0030_Downspout_SwanNeck | PASS | 946 | 3 | 0.20 x 0.50 x 1.07 |  |
+| ORRA-0030_Downspout_SwanNeck | PASS | 928 | 3 | 0.15 x 0.50 x 1.07 |  |
 | ORRA-0030_Downspout_Pipe3m | PASS | 1088 | 1 | 0.15 x 0.12 x 3.00 |  |
 | ORRA-0031_TimberTruss_QueenPost8m | WARN | 5448 | 6 | 0.35 x 7.90 x 3.03 | WARN `pivot`: origin is 0.050 m outside the bounds |
 | ORRA-0032_RoofLantern | WARN | 9360 | 2 | 1.83 x 2.45 x 1.61 | WARN `pivot`: origin is 0.011 m outside the bounds |
@@ -42,7 +42,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0037_TimberGallery_Bay4m | WARN | 21725 | 5 | 4.01 x 2.36 x 3.71 | WARN `seam_x`: all 142 open seam vertices lie within 1 mm of the opposite edge; 3 of 597 capped seam vertices are more than 1 mm from the opposite edge (worst 65.7 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0037_TimberGallery_End | PASS | 3778 | 4 | 0.82 x 2.37 x 3.71 |  |
 | ORRA-0038_GalleryScreen_Louvered | WARN | 4328 | 1 | 1.89 x 0.06 x 1.82 | WARN `pivot`: origin is 0.035 m outside the bounds |
-| ORRA-0039_TimberStair_QuarterTurn | PASS | 22349 | 17 | 4.99 x 3.59 x 4.37 |  |
+| ORRA-0039_TimberStair_QuarterTurn | PASS | 22301 | 17 | 4.99 x 3.59 x 4.37 |  |
 | ORRA-0040_StoneStair_WallFlight | PASS | 9786 | 11 | 6.35 x 1.29 x 4.15 |  |
 | ORRA-0041_PlankDoor_Frame | WARN | 1680 | 3 | 1.12 x 0.18 x 2.24 | WARN `pivot`: origin is 0.050 m outside the bounds |
 | ORRA-0041_PlankDoor_Leaf | WARN | 3110 | 1 | 0.94 x 0.11 x 2.12 | WARN `pivot`: origin is 0.021 m outside the bounds |

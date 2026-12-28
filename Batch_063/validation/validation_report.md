@@ -4,20 +4,14 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1881_DropFrontCrate_LampGlasses | WARN | 19058 | 3 | 0.73 x 0.73 x 0.74 | WARN `texel_density`: M_BM_RopeFibre: 2.76x the density its 0.125 m tile implies; M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies |
 | ORRA-1882_OpenSideCrate_GreenPump | PASS | 29160 | 2 | 2.44 x 1.48 x 1.22 |  |
 | ORRA-1883_CrateShelf_ThreeOnSide | PASS | 9648 | 2 | 1.27 x 0.36 x 0.86 |  |
 | ORRA-1884_SortedBoards_NailTin | WARN | 13474 | 2 | 1.71 x 0.88 x 0.12 | WARN `texel_density`: M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
-| ORRA-1885_CutawayCask_StavesShown | WARN | 11718 | 2 | 1.24 x 1.04 x 0.97 | WARN `texel_density`: M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
-| ORRA-1886_DoorBarrel_HarborStore | WARN | 36568 | 2 | 0.71 x 1.03 x 1.16 | WARN `texel_density`: M_BM_RopeFibre: 2.79x the density its 0.125 m tile implies |
+| ORRA-1885_CutawayCask_StavesShown | WARN | 13418 | 2 | 1.24 x 1.04 x 0.97 | WARN `texel_density`: M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
+| ORRA-1886_DoorBarrel_HarborStore | WARN | 39768 | 2 | 0.71 x 1.03 x 1.16 | WARN `texel_density`: M_BM_RopeFibre: 2.79x the density its 0.125 m tile implies |
 | ORRA-1887_ToolBarrel_EightHandles | WARN | 12880 | 2 | 1.07 x 1.29 x 1.65 | WARN `texel_density`: M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
 | ORRA-1888_TiltedJars_StepRack | PASS | 27906 | 1 | 1.15 x 0.80 x 0.92 |  |
 | ORRA-1889_PouringStand_TippedAmphora | WARN | 9776 | 3 | 0.72 x 0.98 x 1.12 | WARN `texel_density`: M_BM_RopeFibre: 3.26x the density its 0.125 m tile implies |
@@ -34,10 +28,10 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-1900_TiltedBins_SalvagedParts | WARN | 39948 | 1 | 1.15 x 0.63 x 0.99 | WARN `texel_density`: M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies; M_BM_NoticePaper_Buff: 0.18x the density its 0.6 m tile implies; M_BM_NoticePaper_Sage: 0.18x the density its 0.6 m tile implies; M_BM_NoticePaper_Rose: 0.18x the density its 0.6 m tile implies |
 | ORRA-2381_PriedCrate_HalfStraw | PASS | 16830 | 1 | 1.03 x 0.69 x 0.37 |  |
 | ORRA-2382_HalfUnpackedCrate_JarsOut | PASS | 66580 | 7 | 2.45 x 1.71 x 1.13 |  |
-| ORRA-2383_LunchCrate_Upturned | WARN | 12160 | 2 | 0.69 x 0.97 x 0.60 | WARN `texel_density`: M_BM_FoodSkins: 2.61x the density its 1.0 m tile implies; M_BM_RopeFibre: 3.16x the density its 0.125 m tile implies |
+| ORRA-2383_LunchCrate_Upturned | WARN | 12162 | 2 | 0.69 x 0.97 x 0.60 | WARN `texel_density`: M_BM_FoodSkins: 2.61x the density its 1.0 m tile implies; M_BM_RopeFibre: 3.16x the density its 0.125 m tile implies |
 | ORRA-2384_KindlingBlock_CrateBoards | WARN | 10530 | 3 | 1.25 x 1.01 x 0.53 | WARN `texel_density`: M_BM_RopeFibre: 3.97x the density its 0.125 m tile implies |
 | ORRA-2385_DripCask_LastLitres | WARN | 8466 | 2 | 0.60 x 0.84 x 0.66 | WARN `texel_density`: M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
-| ORRA-2386_BiscuitBarrel_HalfEaten | WARN | 54346 | 2 | 0.92 x 0.98 x 0.75 | WARN `texel_density`: M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
+| ORRA-2386_BiscuitBarrel_HalfEaten | WARN | 56346 | 2 | 0.92 x 0.98 x 0.75 | WARN `texel_density`: M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
 | ORRA-2387_BrineTub_LastPickles | WARN | 11652 | 3 | 1.08 x 0.89 x 0.64 | WARN `texel_density`: M_BM_FoodSkins: 2.95x the density its 1.0 m tile implies |
 | ORRA-2388_WinterJars_OneTipped | PASS | 13614 | 4 | 0.93 x 0.82 x 0.63 |  |
 | ORRA-2389_SandBoxAmphora_Dipper | WARN | 8880 | 2 | 0.56 x 0.76 x 0.90 | WARN `texel_density`: M_BM_RopeFibre: 4.36x the density its 0.125 m tile implies |
@@ -56,8 +50,8 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2882_RollerCrate_TinPatch | PASS | 23800 | 3 | 2.41 x 1.39 x 1.21 |  |
 | ORRA-2883_WiredCrate_NewEnd | WARN | 7146 | 5 | 0.67 x 0.41 x 0.24 | WARN `texel_density`: M_BM_RopeFibre: 3.65x the density its 0.125 m tile implies |
 | ORRA-2884_RebuiltCrate_CordClamp | WARN | 11060 | 5 | 0.94 x 0.80 x 0.29 | WARN `texel_density`: M_BM_RopeFibre: 3.52x the density its 0.125 m tile implies |
-| ORRA-2885_SledgeCask_RopeHoops | WARN | 21212 | 3 | 1.65 x 0.53 x 0.70 | WARN `texel_density`: M_BM_RopeFibre: 2.92x the density its 0.125 m tile implies |
-| ORRA-2886_TruckBarrel_TinPatches | WARN | 18876 | 3 | 0.57 x 0.76 x 1.27 | WARN `texel_density`: M_BM_NoticePaper_Buff: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
+| ORRA-2885_SledgeCask_RopeHoops | WARN | 22812 | 3 | 1.65 x 0.53 x 0.70 | WARN `texel_density`: M_BM_RopeFibre: 2.92x the density its 0.125 m tile implies |
+| ORRA-2886_TruckBarrel_TinPatches | WARN | 20476 | 3 | 0.57 x 0.76 x 1.27 | WARN `texel_density`: M_BM_NoticePaper_Buff: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
 | ORRA-2887_PoleTub_TarredCover | WARN | 17398 | 2 | 1.70 x 0.50 x 0.51 | WARN `texel_density`: M_BM_RopeFibre: 4.12x the density its 0.125 m tile implies |
 | ORRA-2888_RivetedJars_SlattedBox | WARN | 13518 | 3 | 0.67 x 0.47 x 0.39 | WARN `texel_density`: M_BM_RopeFibre: 4.48x the density its 0.125 m tile implies |
 | ORRA-2889_FrameAmphora_RivetedShoulder | WARN | 19614 | 3 | 0.39 x 0.53 x 0.98 | WARN `texel_density`: M_BM_RopeFibre: 3.1x the density its 0.125 m tile implies |

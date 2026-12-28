@@ -15,3 +15,4 @@
 The pieces named here were built again; import them again if you already have them.
 
 * `0354_ClinicWallCabinet`: the joints in the back are closed. `0374_BreadCrate`: on the corner posts, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.
+* `0379_ClosedStallCover` and `0368_SackStack`: the necks of the tied sacks are closed. Origin, size, connection points, collision and material names are unchanged.

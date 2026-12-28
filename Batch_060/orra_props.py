@@ -58,7 +58,7 @@ def lathe(b, prof, O=(0, 0, 0), axis=(0, 0, 1), n=24, mat=IRON, seed=0, closed=T
     """Revolve (r, z) points about `axis` through O. List the profile counter-clockwise in the (r, z) plane (outer wall going up).
     rfn(theta, r) -> r lets gear teeth or barrel staves modulate the radius. along=True runs the texture's U along the axis (timber)."""
     if along is None: q_ = np.asarray(prof, float); along = turned_wood(mat) and np.ptp(q_[:, 1]) > 4 * q_[:, 0].max()          # rods, poles and handles: grain runs lengthwise
-    P = np.asarray(prof, float); m = len(P); n = max(6, int(round(n * max(DETAIL, .5)))); th = np.arange(n) * 2 * np.pi / n; R = basis(axis); rg = np.random.default_rng(seed); T = TILE_M[mat]
+    P = np.asarray(prof, float); m = len(P); n = 4 if n == 4 else max(6, int(round(n * max(DETAIL, .5)))); th = np.arange(n) * 2 * np.pi / n; R = basis(axis); rg = np.random.default_rng(seed); T = TILE_M[mat]
     rr = np.repeat(P[None, :, 0], n, 0); rr = rfn(th[:, None], rr) if rfn is not None else rr; V = np.stack([rr * np.cos(th)[:, None], rr * np.sin(th)[:, None], np.repeat(P[None, :, 1], n, 0)], -1).reshape(-1, 3)
     pole = P[:, 0] < 1e-9; vid = lambda i, j: np.where(pole[j], j, (i % n) * m + j); F, U = [], []; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.vstack([P, P[:1]]), axis=0), axis=1))]; rm = max(P[:, 0].mean(), .5 * P[:, 0].max()); o = rg.random(2); i = np.arange(n)
     for j in range(m if closed else m - 1):

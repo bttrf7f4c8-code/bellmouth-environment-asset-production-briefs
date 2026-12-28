@@ -41,3 +41,11 @@ All tests ran in Blender or on the FBX files, none in Unreal.
 * **Plants** (1525, 1527, 1535, 1536, 1538, 1540) are fixed geometry without wind movement.
 * Long rows of the same roof bay repeat the same tiles and patches. Break them up with chimneys, vents, lanterns and bays of the older batches.
 * The moving leaves and lids have simple box collision. A leaf that moves in the game needs its own movable actor.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2024_SawtoothRoof_CurvedCopper4m`: the storm panels of the window band now have an inner side. `2026_CurvedSlateRoof_SweptGableEnd` and `2526_CurvedSlateRoof_ScarfedBowEnd`: the end of the ridge roll is closed; in `2526` the gable wall now reaches the roof boards on the straight side, and a lining closes the joints of the loading door. `2032_RoofLantern_StormDome`: the drum has an inner wall. `2533_ChimneyStack_LeaningRebuilt`: the cowl has an underside. Origin, size, connection points, collision and material names are unchanged.
+* `2024_SawtoothRoof_CurvedCopper4m`: a timber core under the lead of the ridge closes a line of light. `2533_ChimneyStack_LeaningRebuilt`: the mortar now reaches the cap of the chimney. Origin, size, connection points, collision and material names are unchanged.
+* `2526_CurvedSlateRoof_ScarfedBow4m`: both ends of the ridge now have the same shape and height, so the roll runs on without a step when bays follow one another. Origin, size, connection points, collision and material names are unchanged.

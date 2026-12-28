@@ -69,7 +69,7 @@ One old tree is a landmark: use each V3 tree once per district and fill up with 
 | ORRA-1175_BroadFruitBough | primary | 2.94 x 2.63 x 0.71 | one-off | 14,356 | 0 | cut end of the bough, +X = growing direction |
 | ORRA-1176_UprootedGiant | primary | 11.65 x 3.36 x 3.05 | one-off | 33,419 | 7 | middle of the trunk at ground level, trunk lies along X, root plate at the -X end |
 | ORRA-1177_StiltRoots_1m5 | primary | 8.81 x 8.94 x 1.83 | one-off | 30,508 | 34 | centre of the root crown at ground level; the trunk seat is 1.5 m above it |
-| ORRA-1178_HollowStump_Ferns | primary | 3.31 x 3.26 x 1.5 | one-off | 30,350 | 8 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
+| ORRA-1178_HollowStump_Ferns | primary | 3.31 x 3.26 x 1.5 | one-off | 29,298 | 8 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
 | ORRA-1179_TwinHangingBirch | primary | 6.78 x 5.51 x 12.8 | one-off | 82,897 | 17 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
 | ORRA-1180_LaidFieldHedge_2m | primary | 2.41 x 2.12 x 3.83 | 2 x 0 x 0 | 70,057 | 1 | centre line of the hedge at ground level, start of the 2 m module |
 
@@ -118,15 +118,17 @@ One old tree is a landmark: use each V3 tree once per district and fill up with 
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BarkPale | 1.0 | 1024 px |
-| M_BM_BarkPlated | 1.0 | 1024 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_Moss | 1.0 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BarkPale | 1.0 | 1024 px |  |
+| M_BM_BarkPlated | 1.0 | 1024 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_Moss | 1.0 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
 
 ## What was checked
 
@@ -175,3 +177,9 @@ walls and paving are stand-ins, and the grass and ferns between the trees are fr
 * **The barks have no height map.** Close-ups rely on the normal map.
 * **Climbing:** the player can stand on the trunks of `1161` and `1176` because of their collision hulls. Whether that is wanted is a decision for the map.
 * **`1178` and `1169`** have openings that look as if one could crawl in; the hulls close them.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1178_HollowStump_Ferns`: the roots now begin in the wood of the stump; before, their open ends stood in the hollow. Origin, size, connection points, collision and material names are unchanged.

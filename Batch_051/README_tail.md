@@ -23,3 +23,9 @@ Splash and mist are not meshes: add Niagara at the feet of `1652`, `1653`, `1658
 * **Collision of beds is simplified:** flat steps and boxes instead of every stone. Reeds, grass, weed, ferns, roots, small stones and water have none.
 * **Back sides:** falls, springs and canal walls are open behind and go into the ground.
 * **Gate, float, chains and flood boards** are part of their meshes and do not move; only the gate leaf of `2159` is a loose piece.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2642_BendGreen_UndercutRoots`, `2649_SandGreen_DuneEdge` and `2656_GravelGreen_WillowherbBar`: the fine roots at the washed edge now begin in the earth or on a thicker root; before, many began several centimetres in the air. In `2642` the shoots grow out of the stool and the sawn stems are closed with end grain; its highest shoot is 7 cm lower. Origin, footprint, connection points, collision and material names are unchanged.

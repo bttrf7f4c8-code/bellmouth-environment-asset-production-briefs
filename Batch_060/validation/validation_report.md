@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1701_LogCribBed_SquashRamp | WARN | 19379 | 4 | 2.77 x 2.13 x 2.30 | WARN `uv_area`: 133 of 19379 triangles (0.69%) have no UV area<br>WARN `texel_density`: M_BM_RopeFibre: 3.48x the density its 0.125 m tile implies |
@@ -84,7 +78,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2713_ZigzagRails_NewLengths | PASS | 8215 | 2 | 3.80 x 1.08 x 1.64 |  |
 | ORRA-2713_ZigzagRails_NewLengths_End | WARN | 2141 | 1 | 0.54 x 0.58 x 1.64 | WARN `pivot`: origin is 0.131 m outside the bounds |
 | ORRA-2714_WattleFence_PeeledPatch | WARN | 34273 | 2 | 2.00 x 1.34 x 1.51 | WARN `texel_density`: M_BM_RopeFibre: 3.69x the density its 0.125 m tile implies |
-| ORRA-2715_BattenGate_Posts | PASS | 4822 | 3 | 4.09 x 0.99 x 2.60 |  |
+| ORRA-2715_BattenGate_Posts | PASS | 4810 | 3 | 4.09 x 0.99 x 2.60 |  |
 | ORRA-2715_BattenGate_Leaf | PASS | 10724 | 3 | 2.85 x 0.19 x 1.74 |  |
 | ORRA-2716_PitGlass_SashesOff | WARN | 69481 | 8 | 4.32 x 2.51 x 1.83 | WARN `texel_density`: M_BM_BarkFissured: 3.07x the density its 1.0 m tile implies |
 | ORRA-2717_CompostBay_SieveHeap | WARN | 33416 | 5 | 3.14 x 3.59 x 1.33 | WARN `texel_density`: M_BM_BarkFissured: 2.76x the density its 1.0 m tile implies |

@@ -84,10 +84,10 @@ Staging only. Nothing here touches the live Orra project.
 | ORRA-2021_ClayGableRoof_StormGableEnd | companion | 0.47 x 8.21 x 3.69 | one-off | 6,526 | 4 | same corner as the bay it closes: x = 0 on the outer face, z = 0 wall head; the wall is 0.32 m thick and stands inside the bay grid |
 | ORRA-2022_SeamMetalRoof_ValleyDrain4m | primary | 4 x 8.11 x 1.23 | 4 x 0 x 0 | 14,796 | 5 | front left corner of the bay: x = 0 bay line, y = 0 front wall face, z = 0 wall head |
 | ORRA-2023_ShallowHipRoof_PolygonEnd | primary | 5.52 x 9.32 x 2.35 | one-off | 16,228 | 10 | front wall face at the bay line where the end begins, z = 0 wall head; the end lies at -X |
-| ORRA-2024_SawtoothRoof_CurvedCopper4m | primary | 4.37 x 8.92 x 2.22 | 4 x 0 x 0 | 23,740 | 8 | front left corner of the bay: x = 0 in the valley gutter, y = 0 front wall face, z = 0 wall head |
+| ORRA-2024_SawtoothRoof_CurvedCopper4m | primary | 4.37 x 8.92 x 2.22 | 4 x 0 x 0 | 25,032 | 8 | front left corner of the bay: x = 0 in the valley gutter, y = 0 front wall face, z = 0 wall head |
 | ORRA-2025_FlatParapetRoof_ScupperDeck4m | primary | 4 x 8.31 x 2.49 | 4 x 0 x 0 | 13,844 | 8 | front left corner: x = 0 bay line, y = 0 front wall face, z = 0 wall head |
 | ORRA-2026_CurvedSlateRoof_SweptEave4m | primary | 4.02 x 9.67 x 3.77 | 4 x 0 x 0 | 22,048 | 12 | front left corner of the bay: x = 0 bay line, y = 0 front wall face, z = 0 wall head |
-| ORRA-2026_CurvedSlateRoof_SweptGableEnd | companion | 0.44 x 9.67 x 3.69 | one-off | 6,102 | 24 | same corner as the bay it closes: x = 0 on the bay line, y = 0 front wall face |
+| ORRA-2026_CurvedSlateRoof_SweptGableEnd | companion | 0.44 x 9.67 x 3.69 | one-off | 6,122 | 24 | same corner as the bay it closes: x = 0 on the bay line, y = 0 front wall face |
 | ORRA-2027_RidgeCap_StoneSaddle2m | primary | 2 x 0.44 x 0.27 | 2 x 0 x 0 | 1,052 | 1 | start of the strip on the ridge line (point `ridge` of the 38 degree roofs) |
 | ORRA-2027_RidgeCap_StoneSaddleEnd | companion | 0.45 x 0.41 x 0.66 | one-off | 282 | 2 | outer end on the ridge line; the stone runs along +X |
 | ORRA-2028_RainGutter_CastOgeeOverflow2m | primary | 2 x 0.23 x 0.29 | 2 x 0 x 0 | 2,302 | 1 | start of the piece on the gutter axis at rim height (point `gutter_front` of the roofs) |
@@ -96,7 +96,7 @@ Staging only. Nothing here touches the live Orra project.
 | ORRA-2029_RainGutter_OgeeCornerSpitter | primary | 1.01 x 1.01 x 0.39 | one-off | 1,568 | 3 | crossing of the two gutter axes at rim height |
 | ORRA-2030_Downspout_TwinYBranch | primary | 1.06 x 0.99 x 2.83 | one-off | 5,402 | 9 | wall face on the middle axis at floor level; the street is 0.15 m lower |
 | ORRA-2031_TimberTruss_ScissorHoldDown8m | primary | 0.43 x 7.97 x 3.86 | one-off | 4,954 | 7 | bay line (middle of the truss) at the front wall face, z = 0 wall head |
-| ORRA-2032_RoofLantern_StormDome | primary | 2.82 x 2.82 x 1.6 | one-off | 11,392 | 3 | centre of the drum on the roof surface |
+| ORRA-2032_RoofLantern_StormDome | primary | 2.82 x 2.82 x 1.6 | one-off | 12,560 | 3 | centre of the drum on the roof surface |
 | ORRA-2033_ChimneyStack_StormRound | primary | 3 x 1.32 x 3.21 | one-off | 4,940 | 3 | centre of the stack on the ridge line (point `ridge` of the 38 degree roofs) |
 | ORRA-2034_RoofCowl_HPipeStorm | primary | 0.89 x 0.85 x 1.8 | one-off | 3,344 | 5 | centre on the ridge line of a 38 degree roof |
 | ORRA-2035_TimberBalcony_RodHung | primary | 3.01 x 1.37 x 2.71 | one-off | 14,842 | 4 | middle of the balcony on the wall face, z = 0 finished floor |
@@ -114,8 +114,8 @@ Staging only. Nothing here touches the live Orra project.
 | ORRA-2524_SawtoothRoof_OddTeeth4m | primary | 4.12 x 8.23 x 5.33 | 4 x 0 x 0 | 29,190 | 11 | front left corner of the bay: x = 0 in the valley gutter, y = 0 front wall face, z = 0 wall head |
 | ORRA-2525_FlatParapetRoof_RebuiltCorner4m | primary | 4 x 8.35 x 1.39 | 4 x 0 x 0 | 17,722 | 16 | front left corner: x = 0 bay line, y = 0 front wall face, z = 0 wall head |
 | ORRA-2525_FlatParapetRoof_HatchLid | companion | 1.23 x 1.44 x 0.16 | one-off | 1,732 | 1 | hinge line at the edge of the lid, middle of its length |
-| ORRA-2526_CurvedSlateRoof_ScarfedBow4m | primary | 4.04 x 8.95 x 4.06 | 4 x 0 x 0 | 19,834 | 6 | front left corner of the bay: y = 0 front wall face, z = 0 wall head |
-| ORRA-2526_CurvedSlateRoof_ScarfedBowEnd | companion | 0.5 x 8.95 x 4.07 | one-off | 5,962 | 16 | same corner as the bay it closes |
+| ORRA-2526_CurvedSlateRoof_ScarfedBow4m | primary | 4.04 x 8.95 x 4.06 | 4 x 0 x 0 | 19,836 | 6 | front left corner of the bay: y = 0 front wall face, z = 0 wall head |
+| ORRA-2526_CurvedSlateRoof_ScarfedBowEnd | companion | 0.5 x 8.95 x 4.07 | one-off | 6,034 | 16 | same corner as the bay it closes |
 | ORRA-2527_RidgeCap_MixedRepair2m | primary | 2 x 1.02 x 0.44 | 2 x 0 x 0 | 3,004 | 1 | start of the strip on the ridge line (point `ridge` of the 38 degree roofs) |
 | ORRA-2528_RainGutter_SplicedPatch2m | primary | 2 x 0.19 x 0.33 | 2 x 0 x 0 | 1,456 | 1 | start of the piece on the gutter axis at rim height (point `gutter_front` of the roofs) |
 | ORRA-2528_RainGutter_SplicedLogSpout | companion | 1.04 x 0.19 x 0.18 | one-off | 590 | 1 | wall corner on the gutter axis at rim height |
@@ -123,7 +123,7 @@ Staging only. Nothing here touches the live Orra project.
 | ORRA-2530_Downspout_PatchedBarrel | primary | 1.11 x 0.84 x 2.87 | one-off | 6,748 | 4 | wall face on the pipe axis at floor level; the street is 0.15 m lower |
 | ORRA-2531_TimberTruss_ScarfedPropped8m | primary | 0.45 x 7.96 x 5.87 | one-off | 6,596 | 6 | bay line (middle of the truss) at the front wall face, z = 0 wall head |
 | ORRA-2532_RoofLantern_ReclaimedSash | primary | 2.21 x 1.68 x 1.16 | one-off | 6,180 | 1 | centre of the lantern on the roof surface |
-| ORRA-2533_ChimneyStack_LeaningRebuilt | primary | 2.86 x 0.95 x 3.26 | one-off | 18,622 | 3 | centre of the stack at the ridge line (point `ridge` of the 38 degree roofs) |
+| ORRA-2533_ChimneyStack_LeaningRebuilt | primary | 2.86 x 0.95 x 3.26 | one-off | 18,638 | 3 | centre of the stack at the ridge line (point `ridge` of the 38 degree roofs) |
 | ORRA-2534_RoofCowl_HalfBarrelVent | primary | 1.32 x 1.01 x 1.61 | one-off | 7,216 | 2 | centre on the ridge line of a 38 degree roof |
 | ORRA-2535_TimberBalcony_ExtendedProp | primary | 3.36 x 1.73 x 4.37 | one-off | 10,930 | 10 | wall face at the joint between the old and the new part, z = 0 finished floor |
 | ORRA-2536_StoneCorbelBalcony_BrokenSlab | primary | 2.57 x 1.33 x 2.23 | one-off | 6,894 | 8 | wall face near the broken edge of the slab, z = 0 finished floor |
@@ -267,10 +267,10 @@ Warnings:
 * ORRA-1524_SawtoothRoof_YardShedEnd: pivot: origin is 3.182 m outside the bounds
 * ORRA-1530_Downspout_RainChainBasin: pivot: origin is 0.099 m outside the bounds
 * ORRA-1531_TimberTruss_YardHalfTruss4m: pivot: origin is 0.050 m outside the bounds
-* ORRA-2025_FlatParapetRoof_ScupperDeck4m: seam_x: all 426 open seam vertices lie within 1 mm of the opposite edge; 3 of 43 capped seam vertices are more than 1 mm from the opposite edge (worst 94.3 mm): ends are closed, so a visible step, not a hole
+* ORRA-2025_FlatParapetRoof_ScupperDeck4m: seam_x: all 114 open seam vertices lie within 1 mm of the opposite edge; 3 of 333 capped seam vertices are more than 1 mm from the opposite edge (worst 94.3 mm): ends are closed, so a visible step, not a hole
 * ORRA-2031_TimberTruss_ScissorHoldDown8m: pivot: origin is 0.017 m outside the bounds
 * ORRA-2035_TimberBalcony_RodHung: texel_density: M_BM_RopeFibre: 2.73x the density its 0.125 m tile implies
-* ORRA-2526_CurvedSlateRoof_ScarfedBow4m: seam_x: 7 of 1313 open seam vertices are more than 1 mm from the opposite edge (worst 60.7 mm)
+* ORRA-2526_CurvedSlateRoof_ScarfedBow4m: seam_x: all 136 open seam vertices lie within 1 mm of the opposite edge; 4 of 1248 capped seam vertices are more than 1 mm from the opposite edge (worst 60.7 mm): ends are closed, so a visible step, not a hole
 * ORRA-2530_Downspout_PatchedBarrel: texel_density: M_BM_RopeFibre: 2.04x the density its 0.125 m tile implies
 * ORRA-2531_TimberTruss_ScarfedPropped8m: pivot: origin is 0.020 m outside the bounds
 * ORRA-2534_RoofCowl_HalfBarrelVent: texel_density: M_BM_RopeFibre: 2.26x the density its 0.125 m tile implies
@@ -327,3 +327,11 @@ All tests ran in Blender or on the FBX files, none in Unreal.
 * **Plants** (1525, 1527, 1535, 1536, 1538, 1540) are fixed geometry without wind movement.
 * Long rows of the same roof bay repeat the same tiles and patches. Break them up with chimneys, vents, lanterns and bays of the older batches.
 * The moving leaves and lids have simple box collision. A leaf that moves in the game needs its own movable actor.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2024_SawtoothRoof_CurvedCopper4m`: the storm panels of the window band now have an inner side. `2026_CurvedSlateRoof_SweptGableEnd` and `2526_CurvedSlateRoof_ScarfedBowEnd`: the end of the ridge roll is closed; in `2526` the gable wall now reaches the roof boards on the straight side, and a lining closes the joints of the loading door. `2032_RoofLantern_StormDome`: the drum has an inner wall. `2533_ChimneyStack_LeaningRebuilt`: the cowl has an underside. Origin, size, connection points, collision and material names are unchanged.
+* `2024_SawtoothRoof_CurvedCopper4m`: a timber core under the lead of the ridge closes a line of light. `2533_ChimneyStack_LeaningRebuilt`: the mortar now reaches the cap of the chimney. Origin, size, connection points, collision and material names are unchanged.
+* `2526_CurvedSlateRoof_ScarfedBow4m`: both ends of the ridge now have the same shape and height, so the roll runs on without a step when bays follow one another. Origin, size, connection points, collision and material names are unchanged.

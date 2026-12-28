@@ -20,3 +20,9 @@ walls and paving are stand-ins, and the grass and ferns between the trees are fr
 * **The barks have no height map.** Close-ups rely on the normal map.
 * **Climbing:** the player can stand on the trunks of `1161` and `1176` because of their collision hulls. Whether that is wanted is a decision for the map.
 * **`1178` and `1169`** have openings that look as if one could crawl in; the hulls close them.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1178_HollowStump_Ferns`: the roots now begin in the wood of the stump; before, their open ends stood in the hollow. Origin, size, connection points, collision and material names are unchanged.

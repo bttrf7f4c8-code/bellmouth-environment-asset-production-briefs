@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-1521_ClayGableRoof_YardCatslide4m | PASS | 59966 | 6 | 4.05 x 10.92 x 6.63 |  |
@@ -46,10 +40,10 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2021_ClayGableRoof_StormGableEnd | PASS | 6526 | 4 | 0.47 x 8.21 x 3.69 |  |
 | ORRA-2022_SeamMetalRoof_ValleyDrain4m | PASS | 14796 | 5 | 4.00 x 8.11 x 1.23 |  |
 | ORRA-2023_ShallowHipRoof_PolygonEnd | PASS | 16228 | 10 | 5.52 x 9.32 x 2.35 |  |
-| ORRA-2024_SawtoothRoof_CurvedCopper4m | PASS | 23740 | 8 | 4.37 x 8.92 x 2.22 |  |
-| ORRA-2025_FlatParapetRoof_ScupperDeck4m | WARN | 13844 | 8 | 4.00 x 8.31 x 2.49 | WARN `seam_x`: all 426 open seam vertices lie within 1 mm of the opposite edge; 3 of 43 capped seam vertices are more than 1 mm from the opposite edge (worst 94.3 mm): ends are closed, so a visible step, not a hole |
+| ORRA-2024_SawtoothRoof_CurvedCopper4m | PASS | 25032 | 8 | 4.37 x 8.92 x 2.22 |  |
+| ORRA-2025_FlatParapetRoof_ScupperDeck4m | WARN | 13844 | 8 | 4.00 x 8.31 x 2.49 | WARN `seam_x`: all 114 open seam vertices lie within 1 mm of the opposite edge; 3 of 333 capped seam vertices are more than 1 mm from the opposite edge (worst 94.3 mm): ends are closed, so a visible step, not a hole |
 | ORRA-2026_CurvedSlateRoof_SweptEave4m | PASS | 22048 | 12 | 4.02 x 9.67 x 3.77 |  |
-| ORRA-2026_CurvedSlateRoof_SweptGableEnd | PASS | 6102 | 24 | 0.44 x 9.67 x 3.69 |  |
+| ORRA-2026_CurvedSlateRoof_SweptGableEnd | PASS | 6122 | 24 | 0.44 x 9.67 x 3.69 |  |
 | ORRA-2027_RidgeCap_StoneSaddle2m | PASS | 1052 | 1 | 2.00 x 0.44 x 0.27 |  |
 | ORRA-2027_RidgeCap_StoneSaddleEnd | PASS | 282 | 2 | 0.45 x 0.41 x 0.66 |  |
 | ORRA-2028_RainGutter_CastOgeeOverflow2m | PASS | 2302 | 1 | 2.00 x 0.23 x 0.29 |  |
@@ -58,7 +52,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2029_RainGutter_OgeeCornerSpitter | PASS | 1568 | 3 | 1.01 x 1.01 x 0.39 |  |
 | ORRA-2030_Downspout_TwinYBranch | PASS | 5402 | 9 | 1.06 x 0.99 x 2.83 |  |
 | ORRA-2031_TimberTruss_ScissorHoldDown8m | WARN | 4954 | 7 | 0.43 x 7.97 x 3.86 | WARN `pivot`: origin is 0.017 m outside the bounds |
-| ORRA-2032_RoofLantern_StormDome | PASS | 11392 | 3 | 2.82 x 2.82 x 1.60 |  |
+| ORRA-2032_RoofLantern_StormDome | PASS | 12560 | 3 | 2.82 x 2.82 x 1.60 |  |
 | ORRA-2033_ChimneyStack_StormRound | PASS | 4940 | 3 | 3.00 x 1.32 x 3.21 |  |
 | ORRA-2034_RoofCowl_HPipeStorm | PASS | 3344 | 5 | 0.89 x 0.85 x 1.80 |  |
 | ORRA-2035_TimberBalcony_RodHung | WARN | 14842 | 4 | 3.01 x 1.37 x 2.71 | WARN `texel_density`: M_BM_RopeFibre: 2.73x the density its 0.125 m tile implies |
@@ -76,8 +70,8 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2524_SawtoothRoof_OddTeeth4m | PASS | 29190 | 11 | 4.12 x 8.23 x 5.33 |  |
 | ORRA-2525_FlatParapetRoof_RebuiltCorner4m | PASS | 17722 | 16 | 4.00 x 8.35 x 1.39 |  |
 | ORRA-2525_FlatParapetRoof_HatchLid | PASS | 1732 | 1 | 1.23 x 1.44 x 0.16 |  |
-| ORRA-2526_CurvedSlateRoof_ScarfedBow4m | WARN | 19834 | 6 | 4.04 x 8.95 x 4.06 | WARN `seam_x`: 7 of 1313 open seam vertices are more than 1 mm from the opposite edge (worst 60.7 mm) |
-| ORRA-2526_CurvedSlateRoof_ScarfedBowEnd | PASS | 5962 | 16 | 0.50 x 8.95 x 4.07 |  |
+| ORRA-2526_CurvedSlateRoof_ScarfedBow4m | WARN | 19836 | 6 | 4.04 x 8.95 x 4.06 | WARN `seam_x`: all 136 open seam vertices lie within 1 mm of the opposite edge; 4 of 1248 capped seam vertices are more than 1 mm from the opposite edge (worst 60.7 mm): ends are closed, so a visible step, not a hole |
+| ORRA-2526_CurvedSlateRoof_ScarfedBowEnd | PASS | 6034 | 16 | 0.50 x 8.95 x 4.07 |  |
 | ORRA-2527_RidgeCap_MixedRepair2m | PASS | 3004 | 1 | 2.00 x 1.02 x 0.44 |  |
 | ORRA-2528_RainGutter_SplicedPatch2m | PASS | 1456 | 1 | 2.00 x 0.19 x 0.33 |  |
 | ORRA-2528_RainGutter_SplicedLogSpout | PASS | 590 | 1 | 1.04 x 0.19 x 0.18 |  |
@@ -85,7 +79,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-2530_Downspout_PatchedBarrel | WARN | 6748 | 4 | 1.11 x 0.84 x 2.87 | WARN `texel_density`: M_BM_RopeFibre: 2.04x the density its 0.125 m tile implies |
 | ORRA-2531_TimberTruss_ScarfedPropped8m | WARN | 6596 | 6 | 0.45 x 7.96 x 5.87 | WARN `pivot`: origin is 0.020 m outside the bounds |
 | ORRA-2532_RoofLantern_ReclaimedSash | PASS | 6180 | 1 | 2.21 x 1.68 x 1.16 |  |
-| ORRA-2533_ChimneyStack_LeaningRebuilt | PASS | 18622 | 3 | 2.86 x 0.95 x 3.26 |  |
+| ORRA-2533_ChimneyStack_LeaningRebuilt | PASS | 18638 | 3 | 2.86 x 0.95 x 3.26 |  |
 | ORRA-2534_RoofCowl_HalfBarrelVent | WARN | 7216 | 2 | 1.32 x 1.01 x 1.61 | WARN `texel_density`: M_BM_RopeFibre: 2.26x the density its 0.125 m tile implies |
 | ORRA-2535_TimberBalcony_ExtendedProp | WARN | 10930 | 10 | 3.36 x 1.73 x 4.37 | WARN `texel_density`: M_BM_RopeFibre: 2.04x the density its 0.125 m tile implies |
 | ORRA-2536_StoneCorbelBalcony_BrokenSlab | WARN | 6894 | 8 | 2.57 x 1.33 x 2.23 | WARN `texel_density`: M_BM_RopeFibre: 2.03x the density its 0.125 m tile implies |

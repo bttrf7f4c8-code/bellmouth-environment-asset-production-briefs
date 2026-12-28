@@ -515,3 +515,9 @@ Hinge line: 5 mm outside the edge of the opening, 52 mm in front of the wall, le
 * 2050 catches spray from one side only. Mirror the actor for the other side.
 * The stairs under 1544, 2044 and 2544 are only started (0.84, 0.80 and 0.64 m). The cellar below is not modelled.
 * The shapes of the carvings (leaf branch, rope, shell) are plain ornament. They carry no meaning in the story of Orra.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2045_ClinkerSlider_Leaf`: the grain of the overlapping boards now runs along each board; before, it ran across. Origin, size, connection points, collision and material names are unchanged.

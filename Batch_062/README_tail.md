@@ -31,3 +31,9 @@ pictures join the finished meshes; plain walls, paving and tables are stand-ins 
 * **Leaves of cabbages, salads and herbs are flat cards.** They look right from standing height, not from a hand's width.
 * **`1879` is empty under its cloth.** The bulges are closed shapes; do not open the stall.
 * **The canopies `1880`, `2380` and `2880` have only been set on the numbers of `ORRA-0401`,** not tried on the cart in Unreal.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `2868_StaddleDeck_BoardRoof`: the necks of the tied sacks are closed. Origin, size, connection points, collision and material names are unchanged.

@@ -37,3 +37,4 @@ The pieces named here were built again; import them again if you already have th
 The pieces named here were built again; import them again if you already have them.
 
 * `1092_CargoWinch_QuayCapstan`: on the ribs of the drum, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.
+* `1085_TimberBollard_TwinBitts`: the iron caps are closed on the underside. Origin, size, connection points, collision and material names are unchanged.

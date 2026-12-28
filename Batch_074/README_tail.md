@@ -29,3 +29,9 @@
 * **The swallow nests look a little woven.** The mud pellets lie in regular rows; real nests are more irregular.
 * **Heavy pieces:** see the triangle column. They are meant for Nanite; without it use the reduced levels from tool O.
 * **My reading of the pictures:** back sides, undersides and everything outside the frame of the picture are my own additions.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0401_HandcartLoad_Melons`: the neck of the tied sack is closed. Origin, size, connection points, collision and material names are unchanged.

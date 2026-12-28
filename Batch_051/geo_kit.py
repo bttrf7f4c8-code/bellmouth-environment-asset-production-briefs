@@ -99,10 +99,10 @@ def moss_mat(b, k, cond, h, seed, wet=.35, sub=1, mat=None):
 
 def strand(b, P, r0, seed, mat=None, wet=.5, r1=None, seg=5): tube(b, P, np.linspace(r0, r1 or r0 * .35, len(P)), mat or MOSS, seg, seed, caps=False, wet=wet, grime=.5)
 
-def hairs(b, P, L, seed, mat=None, r=(.002, .005), wet=.5, sway=.10, out=(0, -.05)):
-    """Fine hanging roots or weed from the points P."""
+def hairs(b, P, L, seed, mat=None, r=(.002, .005), wet=.5, sway=.10, out=(0, -.05), held=False):
+    """Fine hanging roots or weed from the points P. held: they begin exactly there (points of water_green.grip lie in a surface)."""
     g = np.random.default_rng(seed)
-    for q, p in enumerate(P): d = g.uniform(.5, 1.) * L; a, c = g.normal(0, sway, 2) * d; strand(b, [(p[0] + a * t * t + .012 * math.sin(4 * t + q), p[1] + out[1] + c * t * t * .4, p[2] - d * t) for t in np.linspace(0, 1, 6)], g.uniform(*r), key_seed(seed, q), mat or TIMBER, wet)
+    for q, p in enumerate(P): d = g.uniform(.5, 1.) * L; a, c = g.normal(0, sway, 2) * d; strand(b, [tuple(p)] * held + [(p[0] + a * t * t + .012 * math.sin(4 * t + q), p[1] + out[1] + c * t * t * .4, p[2] - d * t) for t in np.linspace(0, 1, 6)[int(held):]], g.uniform(*r), key_seed(seed, q), mat or TIMBER, wet)
 
 def shards(b, body, P, move, lo, hi, vox, mats, matfn=None, gap=.02, disp=None, paint=None, bedz=None, seed=0, cut_mat=None, turn=None, wob=.03):
     """Break the solid `body` along the planes between the seed points P and shift every piece by move[i]; turn[i] = (axis, angle) about the seed point.

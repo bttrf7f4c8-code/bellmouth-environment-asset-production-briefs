@@ -19,6 +19,7 @@ def staves(b, R, L, seed, keep, n=20, bulge=.14, w=.022, mat=OILED, z0=0., z1=No
     f = barrel_r(R, L, bulge); z1 = L if z1 is None else z1
     for i in keep:
         g = gap / R; a = np.linspace(2 * np.pi * i / n + g, 2 * np.pi * (i + 1) / n - g, 4); zs = np.linspace(z0, z1, 13); slab_grid(b, A([[((f(z) - w / 2) * math.cos(t), (f(z) - w / 2) * math.sin(t), z) for z in zs] for t in a]), w, mat, key_seed(seed, i), grime=grime, swap=True)
+        if (i + 1) % n in keep: h = (gap + .004) / R; e = 2 * np.pi * (i + 1) / n; slab_grid(b, A([[((f(z) - w / 2) * math.cos(t), (f(z) - w / 2) * math.sin(t), z) for z in (z0 + .010, *zs[1:-1], z1 - .010)] for t in (e - h, e + h)]), w * .4, mat, key_seed(seed, i, "t"), grime=.9, swap=True)      # tongue in the joint, so that no daylight comes through
     return f
 def hoop_arc(b, r, z, a0, a1, seed, w=.034, t=.0034, mat=IRON):
     """Iron hoop over part of the circle (angles in radians, counter-clockwise)."""

@@ -72,7 +72,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1082_QuayWall_DeepBattered6m | primary | 6 x 2.05 x 7.76 | 6 x 0 x 0 | 61,104 | 5 | start of the run on the quay edge: y = 0 at the wall line, coping 0.05 m in front of it, z = 0 at the walking surface |
 | ORRA-1083_MooringPost_Dolphin | primary | 3.03 x 2.95 x 8.72 | one-off | 46,364 | 7 | axis of the middle pile at quay level; feet at -7, spread 1.35 m; middle pile ends at +1.6 |
 | ORRA-1084_MooringRing_ChainPocket | primary | 1.5 x 0.57 x 1.91 | one-off | 5,054 | 2 | on the quay face at the walking level; stone panel from -0.5 to -1.7 |
-| ORRA-1085_TimberBollard_TwinBitts | primary | 2.5 x 1.25 x 1.06 | one-off | 4,966 | 3 | middle of the base on the deck |
+| ORRA-1085_TimberBollard_TwinBitts | primary | 2.5 x 1.25 x 1.06 | one-off | 4,968 | 3 | middle of the base on the deck |
 | ORRA-1086_Gangway_CargoBridge12m | primary | 15.01 x 3.16 x 2.24 | one-off | 34,602 | 4 | middle of the quay edge, z = 0 at the walking surface; the bridge falls along +X |
 | ORRA-1087_ServiceStair_GrandLanding6m | primary | 6.03 x 5.24 x 4.96 | 6 x 0 x 0 | 54,846 | 21 | start of the run on the quay edge: y = 0 water face, z = 0 at the walking surface; the stair is cut into the land side |
 | ORRA-1088_FloatingPontoon_CargoFloat | primary | 9.31 x 5.63 x 2.1 | one-off | 50,158 | 9 | centre of the float, z = 0 at the WATERLINE (place at -1.6 for mean water); deck at +0.76 |
@@ -253,3 +253,4 @@ The pieces named here were built again; import them again if you already have th
 The pieces named here were built again; import them again if you already have them.
 
 * `1092_CargoWinch_QuayCapstan`: on the ribs of the drum, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.
+* `1085_TimberBollard_TwinBitts`: the iron caps are closed on the underside. Origin, size, connection points, collision and material names are unchanged.

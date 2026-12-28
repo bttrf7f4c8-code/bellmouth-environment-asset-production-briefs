@@ -31,3 +31,10 @@ by their connection points; water, paving, the quay and the ground are stand-ins
 * **Loads and stability** were checked for plausible proportions only, nothing was calculated.
 * **1415:** the crossover is one 12 m piece and only fits straight, level street.
 * Thin parts (rigging, chains, glazing bars) may shimmer in the distance.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0906_Dory_FlatBottom`, `0907_CanopyPunt_CrateLoad` and `1407_CargoBarge_HoopedCover`: the grain of the bottom boards now runs along each board; before, it ran across. Origin, size, connection points, collision and material names are unchanged.
+* `1407_CargoBarge_HoopedCover`: the canvas no longer sags into the coaming, whose edge showed through it. Origin, size, connection points, collision and material names are unchanged.

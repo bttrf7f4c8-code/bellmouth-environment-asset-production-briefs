@@ -27,3 +27,9 @@ by their connection points. Water, paving, ground, reeds and the green rowing bo
 * **Low head room** is noted per piece in the manifest: 1.3 m under the hood of `1592` and 1.9 m under the yards of `2091`.
 * The tide staff, cone, ball and stripes are shapes made for this world. They are not real navigation codes and carry no letters or figures.
 * No water, boats, fish or light sources are included.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `1588_FloatingPontoon_IronTanks`: the outer iron bands now sit on the tanks; before, they stood out over the tapering ends. `1590_BoatCradle_ScrubbingGrid`: the bolts now have a washer and a shank; before, some of them hung a little above the worn beam. Origin, size, connection points, collision and material names are unchanged.

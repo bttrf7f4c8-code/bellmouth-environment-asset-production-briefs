@@ -24,7 +24,7 @@ def scrubbing_grid(seed):
     ctx = Ctx(seed); b = ctx.b; r = np.random.default_rng(seed); X = (-2.6, -1.3, 0, 1.3, 2.6)
     for y in (-1.05, 1.05): tb(b, FL, -3.1, 3.1, y - .14, y + .14, -.10, .16, TIMBER, key_seed(seed, "gb", y), checks=4, step=.4, r=.045, wear=.022, moss=.6, grime=.8); [hew(b, (.6, .52, .30), (x, y, -.21), rot("z", .1 * x), LIME, key_seed(seed, "st", x, y), r=.05, amp=.012, chips=.03, moss=.4, grime=.8) for x in (-2.7, 0, 2.7)]
     for k, x in enumerate(X):
-        w = 1.75 if k != 3 else 1.52; tb(b, FL, x - .13, x + .13, -1.62, w, .155, .40, TIMBER, key_seed(seed, "cb", k), "v", checks=4, step=.35, r=.045, wear=.024, moss=.6, grime=.8); [bolt(b, (x + e * .05, y, .40), (0, 0, 1), .018, 4) for y in (-1.05, 1.05) for e in (-1, 1)]
+        w = 1.75 if k != 3 else 1.52; tb(b, FL, x - .13, x + .13, -1.62, w, .155, .40, TIMBER, key_seed(seed, "cb", k), "v", checks=4, step=.35, r=.045, wear=.024, moss=.6, grime=.8); [(bolt(b, (x + e * .05, y, .392), (0, 0, 1), .018, 4), lathe(b, [(0, .30), (.024, .30), (.024, .3935), (0, .3935)], (x + e * .05, y, 0), n=10, mat=IRON, seed=5, grime=.8)) for y in (-1.05, 1.05) for e in (-1, 1)]      # bolt with washer and shank, sunk into the worn top
         tb(b, FL, x - .14, x + .14, -.17, .17, .385, .50, FRESH if k == 1 else TIMBER, key_seed(seed, "kb", k), checks=2, step=.4, r=.03, wear=.018, moss=.3); ctx.hbox(x - .13, x + .13, -1.62, w, .0, .40)
     ctx.hbox(-3.1, 3.1, -1.19, -.91, -.1, .16); ctx.hbox(-3.1, 3.1, .91, 1.19, -.1, .16)
     for k, x in enumerate((-1.95, 1.95)):                                  # two tall posts the boat leans against

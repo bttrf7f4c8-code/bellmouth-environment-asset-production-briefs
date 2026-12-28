@@ -48,3 +48,11 @@ The rays that pass go through plank joints and the 3 mm play of sashes, and thro
 The pieces named here were built again; import them again if you already have them.
 
 * `0023_ShallowHipRoof_End`: the feet of the metal hip rolls are closed. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* `0026_CurvedSlateRoof_GableEnd`: the end of the ridge roll is closed; before, one looked into an open half pipe. Origin, size, connection points, collision and material names are unchanged.
+* `0039_TimberStair_QuarterTurn`: the pointed caps of the newel posts now have four sides like the posts; before, they had five. Origin, size, connection points, collision and material names are unchanged.
+* `0030_Downspout_SwanNeck`: the two side irons now sit in the rain head; before, they lay in one plane with its sides. The piece is 47 mm narrower across the pipe; origin, connection points, collision and material names are unchanged.

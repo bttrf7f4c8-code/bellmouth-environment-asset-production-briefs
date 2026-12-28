@@ -307,7 +307,7 @@ def rampant_bridge(seed):
         mface(b, "+y" if sd < 0 else "-y", sd * (W - .30), 0, L, hs, .44, .84, key_seed(seed, "i", sd), Zb, clip=both(under(ptop), lambda p: clip_poly(p, (0, -1), -(walk(poly_centroid(p)[0]) - .22))), depth=.10, moss=.3, spacing=.075); xs = np.linspace(0, L, 25)
         for u, v in ((0, xs0 - T), (xs0 - T, xs0 + 6 * T), (xs0 + 6 * T, L)): stonerow(b, (u, sd * (W - .15), ptop(u) + .11), (v, sd * (W - .15), ptop(v) + .11), .40, .13, key_seed(seed, "cp", sd, u), .5, .8, moss=.4)
         fill_over(b, xs, lambda x: walk(x) - .35, lambda x: ptop(x) - .02, *sorted((sd * (W - .08), sd * (W - .22))), 4)
-    lining_on(b, P, m, -W + .275, W - .275, key_seed(seed, "so"), lo=.6, hi=1., under=(-W + .03, W - .03), moss=.35, wet=.3)
+    lining_on(b, P, m, -W + .275, W - .275, key_seed(seed, "so"), lo=.6, hi=1., front=(-W - .021, W + .021, .27, 0.), moss=.35, wet=.3)
     xx = np.unique(np.r_[np.linspace(.02, L - .02, 40), ca - a_ - .02, ca + a_ + .095, ca + a_ + .10]); low = lambda x: float(zi(x)) + .18 if ca - a_ < x < ca + a_ + .098 else Zb + .02; fill_over(b, xx, low, lambda x: walk(x) - .20, -W + .10, W - .10, 5)
     mface(b, "-x", ca + a_, -W + .20, W - .20, fit([.26, .29, .27], float(base(ca + a_)) - Zb), .42, .80, key_seed(seed, "ab"), Zb, depth=.12, moss=.5, wet=.4)                 # upright foot under the higher end of the arch
     for sd in (-1, 1):
