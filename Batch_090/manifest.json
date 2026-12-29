@@ -1,0 +1,3197 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_090",
+ "title": "The airfield by the town: weathered green hangar, white aeroplane with cockpit, runway of old concrete, gravel yard, windsock on a timber pole, field grass, freight, low town by the sea, limestone ridge and winding river",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_AmberGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_BrassAged",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BrassAged_BC.png",
+    "N": "textures/T_BM_BrassAged_N.png",
+    "ORM": "textures/T_BM_BrassAged_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CandleWax",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 256,
+   "textures": {
+    "BC": "textures/T_BM_CandleWax_BC.png",
+    "N": "textures/T_BM_CandleWax_N.png",
+    "ORM": "textures/T_BM_CandleWax_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperBrowned",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperBrowned_BC.png",
+    "N": "textures/T_BM_CopperBrowned_N.png",
+    "ORM": "textures/T_BM_CopperBrowned_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperBrowned_BoardBronze",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperBrowned_BC.png",
+    "N": "textures/T_BM_CopperBrowned_N.png",
+    "ORM": "textures/T_BM_CopperBrowned_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_CopperBrowned",
+    "multiply_linear_rgb": [
+     0.62,
+     0.56,
+     0.52
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_EarthPacked",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_EarthPacked_BC.png",
+    "N": "textures/T_BM_EarthPacked_N.png",
+    "ORM": "textures/T_BM_EarthPacked_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FarPaint",
+   "kind": "surface",
+   "tile_size_m": null,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_FarPaint_BC.png",
+    "N": "textures/T_BM_FarPaint_N.png",
+    "ORM": "textures/T_BM_FarPaint_ORM.png"
+   },
+   "notes": "One sheet per field (UV 0 to 1), does not tile. BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FarRiver",
+   "kind": "surface",
+   "tile_size_m": 32.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_FarRiver_BC.png",
+    "N": "textures/T_BM_FarRiver_N.png",
+    "ORM": "textures/T_BM_FarRiver_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FarRock",
+   "kind": "surface",
+   "tile_size_m": 40.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_FarRock_BC.png",
+    "N": "textures/T_BM_FarRock_N.png",
+    "ORM": "textures/T_BM_FarRock_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FarSlope",
+   "kind": "surface",
+   "tile_size_m": 32.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_FarSlope_BC.png",
+    "N": "textures/T_BM_FarSlope_N.png",
+    "ORM": "textures/T_BM_FarSlope_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FarTown",
+   "kind": "surface",
+   "tile_size_m": 24.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FarTown_BC.png",
+    "N": "textures/T_BM_FarTown_N.png",
+    "ORM": "textures/T_BM_FarTown_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FieldGrass",
+   "kind": "masked",
+   "tile_size_m": null,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FieldGrass_BC.png",
+    "N": "textures/T_BM_FieldGrass_N.png",
+    "ORM": "textures/T_BM_FieldGrass_ORM.png"
+   },
+   "notes": "One sheet per field (UV 0 to 1), does not tile. BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCream",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCream_BC.png",
+    "N": "textures/T_BM_GlazedCream_N.png",
+    "ORM": "textures/T_BM_GlazedCream_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GravelCompacted",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_GravelCompacted_BC.png",
+    "N": "textures/T_BM_GravelCompacted_N.png",
+    "ORM": "textures/T_BM_GravelCompacted_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HangarSheet",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_HangarSheet_BC.png",
+    "N": "textures/T_BM_HangarSheet_N.png",
+    "ORM": "textures/T_BM_HangarSheet_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_IronPaintRusted",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintRusted_BC.png",
+    "N": "textures/T_BM_IronPaintRusted_N.png",
+    "ORM": "textures/T_BM_IronPaintRusted_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_KitchenTimber",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_KitchenTimber_BC.png",
+    "N": "textures/T_BM_KitchenTimber_N.png",
+    "ORM": "textures/T_BM_KitchenTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LampGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LampGlow",
+   "kind": "emissive",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LeadSheet",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LeadSheet_BC.png",
+    "N": "textures/T_BM_LeadSheet_N.png",
+    "ORM": "textures/T_BM_LeadSheet_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LeatherTan",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_LeatherTan_BC.png",
+    "N": "textures/T_BM_LeatherTan_N.png",
+    "ORM": "textures/T_BM_LeatherTan_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimePlaster",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimePlaster_BC.png",
+    "N": "textures/T_BM_LimePlaster_N.png",
+    "ORM": "textures/T_BM_LimePlaster_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_OldRunwayPaint",
+   "kind": "masked",
+   "tile_size_m": 2.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_OldRunwayPaint_BC.png",
+    "N": "textures/T_BM_OldRunwayPaint_N.png",
+    "ORM": "textures/T_BM_OldRunwayPaint_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_OldRunwaySlab",
+   "kind": "surface",
+   "tile_size_m": 5.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_OldRunwaySlab_BC.png",
+    "N": "textures/T_BM_OldRunwaySlab_N.png",
+    "ORM": "textures/T_BM_OldRunwaySlab_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_OldRunwaySlab_TarJoint",
+   "kind": "surface",
+   "tile_size_m": 5.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_OldRunwaySlab_BC.png",
+    "N": "textures/T_BM_OldRunwaySlab_N.png",
+    "ORM": "textures/T_BM_OldRunwaySlab_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_OldRunwaySlab",
+    "multiply_linear_rgb": [
+     0.26,
+     0.25,
+     0.25
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_PaintBoneWhite_AirframeWhite",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintBoneWhite_BC.png",
+    "N": "textures/T_BM_PaintBoneWhite_N.png",
+    "ORM": "textures/T_BM_PaintBoneWhite_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PaintBoneWhite",
+    "multiply_linear_rgb": [
+     1.18,
+     1.22,
+     1.33
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_PaintBoneWhite_CowlSage",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintBoneWhite_BC.png",
+    "N": "textures/T_BM_PaintBoneWhite_N.png",
+    "ORM": "textures/T_BM_PaintBoneWhite_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PaintBoneWhite",
+    "multiply_linear_rgb": [
+     0.36,
+     0.5,
+     0.42
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_PaintOchre",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintOchre_BC.png",
+    "N": "textures/T_BM_PaintOchre_N.png",
+    "ORM": "textures/T_BM_PaintOchre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintSageGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintSageGreen_BC.png",
+    "N": "textures/T_BM_PaintSageGreen_N.png",
+    "ORM": "textures/T_BM_PaintSageGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintSlateBlue",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintSlateBlue_BC.png",
+    "N": "textures/T_BM_PaintSlateBlue_N.png",
+    "ORM": "textures/T_BM_PaintSlateBlue_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaneGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_PineRaw_FreightBatten",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PineRaw_BC.png",
+    "N": "textures/T_BM_PineRaw_N.png",
+    "ORM": "textures/T_BM_PineRaw_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PineRaw",
+    "multiply_linear_rgb": [
+     0.8,
+     0.75,
+     0.7
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_PineRaw_FreightBoard",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PineRaw_BC.png",
+    "N": "textures/T_BM_PineRaw_N.png",
+    "ORM": "textures/T_BM_PineRaw_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PineRaw",
+    "multiply_linear_rgb": [
+     0.98,
+     0.94,
+     0.9
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SailCanvas_SockOrange",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_SailCanvas",
+    "multiply_linear_rgb": [
+     1.12,
+     0.4,
+     0.085
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_SailCanvas_SockWhite",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SailCanvas_BC.png",
+    "N": "textures/T_BM_SailCanvas_N.png",
+    "ORM": "textures/T_BM_SailCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_SailCanvas",
+    "multiply_linear_rgb": [
+     1.1,
+     1.12,
+     1.18
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_SteelWorn",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_SteelWorn_BC.png",
+    "N": "textures/T_BM_SteelWorn_N.png",
+    "ORM": "textures/T_BM_SteelWorn_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_StovePolish",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_StovePolish_BC.png",
+    "N": "textures/T_BM_StovePolish_N.png",
+    "ORM": "textures/T_BM_StovePolish_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered_Silver",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_TimberWeathered",
+    "multiply_linear_rgb": [
+     1.55,
+     1.62,
+     1.72
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_TreeCards",
+   "kind": "masked",
+   "tile_size_m": null,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TreeCards_BC.png",
+    "N": "textures/T_BM_TreeCards_N.png",
+    "ORM": "textures/T_BM_TreeCards_ORM.png"
+   },
+   "notes": "One sheet per field (UV 0 to 1), does not tile. BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TyreRubber",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_TyreRubber_BC.png",
+    "N": "textures/T_BM_TyreRubber_N.png",
+    "ORM": "textures/T_BM_TyreRubber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_OldHangar_Bay4m",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_OldHangar_Bay4m.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1412_OldHangar_Bay4m.png"
+   },
+   "dimensions_m": [
+    15.5674,
+    4.0012,
+    8.0973
+   ],
+   "bounds_min_m": [
+    -7.7839,
+    0.0,
+    -0.3046
+   ],
+   "bounds_max_m": [
+    7.7834,
+    4.0012,
+    7.7927
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "front",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "back",
+      "pos_m": [
+       0,
+       4.0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "lamp",
+      "pos_m": [
+       0,
+       2.0,
+       7.33
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line of the hangar at the front of the bay, z = 0 on the floor; the hangar opens to -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_HangarSheet"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 28892,
+   "vertices": 16308,
+   "geometry_sha256": "6ebf8c31b19e7f1a98a2758f259aabfb9061e45f1d0e193a8f796d9ba156e588",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 15
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1064051144,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bay of the weathered hangar, 4 m long, 15.2 m wide, 7.75 m high. Bays join at both ends with a standing seam over the joint; three to six bays make a hangar.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_OldHangar_BayRoofGlass4m",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_OldHangar_BayRoofGlass4m.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1412_OldHangar_BayRoofGlass4m.png"
+   },
+   "dimensions_m": [
+    15.5683,
+    4.0021,
+    8.0971
+   ],
+   "bounds_min_m": [
+    -7.7847,
+    -0.001,
+    -0.3044
+   ],
+   "bounds_max_m": [
+    7.7836,
+    4.0011,
+    7.7927
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "front",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "back",
+      "pos_m": [
+       0,
+       4.0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "lamp",
+      "pos_m": [
+       0,
+       2.0,
+       7.33
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line of the hangar at the front of the bay, z = 0 on the floor; the hangar opens to -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_IronPaintGreen",
+    "M_BM_LimestoneWeathered",
+    "M_BM_CastIron",
+    "M_BM_HangarSheet",
+    "M_BM_PaneGlass",
+    "M_BM_IronPaintRusted"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 29932,
+   "vertices": 17204,
+   "geometry_sha256": "306fc507579fad0a14a0463c02f6eb897624a5f8bdadc7c4b0d5d23e4cf6a3c4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 15
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1038533266,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bay of the weathered hangar, 4 m long, 15.2 m wide, 7.75 m high, with two strips of old roof glass in rusty bars. Bays join at both ends with a standing seam over the joint; three to six bays make a hangar.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_OldHangar_Front",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_OldHangar_Front.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1412_OldHangar_Front.png"
+   },
+   "dimensions_m": [
+    15.5624,
+    1.2892,
+    8.0932
+   ],
+   "bounds_min_m": [
+    -7.7802,
+    -1.155,
+    -0.3042
+   ],
+   "bounds_max_m": [
+    7.7822,
+    0.1342,
+    7.789
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "door leaf 1",
+      "pos_m": [
+       -6.5,
+       -0.24,
+       4.825
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "door leaf 2",
+      "pos_m": [
+       -5.3,
+       -0.35,
+       4.825
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "door leaf 3",
+      "pos_m": [
+       5.3,
+       -0.35,
+       4.825
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "door leaf 4",
+      "pos_m": [
+       6.5,
+       -0.24,
+       4.825
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line of the hangar in the plane where the first bay starts, z = 0 on the floor",
+   "material_slots": [
+    "M_BM_HangarSheet",
+    "M_BM_LimestoneWeathered",
+    "M_BM_IronPaintGreen",
+    "M_BM_IronPaintRusted",
+    "M_BM_LampGlow"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15752,
+   "vertices": 9048,
+   "geometry_sha256": "a1cb693b839f4a709d4ba8e279f8b8e1f311acbdc38f114c1bcc207e462691d4",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 14
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 886357413,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Front of the weathered hangar: opening 10.4 x 4.62 m, two running rails for four leaves, lamps over the opening (emissive, put a light at the bulbs).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_OldHangar_DoorLeaf",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_OldHangar_DoorLeaf.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1412_OldHangar_DoorLeaf.png"
+   },
+   "dimensions_m": [
+    2.6206,
+    0.1634,
+    4.9067
+   ],
+   "bounds_min_m": [
+    -1.3104,
+    -0.1184,
+    -4.8003
+   ],
+   "bounds_max_m": [
+    1.3102,
+    0.045,
+    0.1064
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "rail",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the running rail between the two rollers; the leaf slides along X",
+   "material_slots": [
+    "M_BM_HangarSheet",
+    "M_BM_IronPaintGreen",
+    "M_BM_IronPaintRusted",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5764,
+   "vertices": 3306,
+   "geometry_sha256": "24b770344c88ed57b6caa0b6a61cf9f4d774d07849eaeb16eb2061a8efef0b24",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 850348011,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Sliding leaf of the weathered hangar, 2.62 x 4.72 m, on two grooved rollers. Slide it along local X; the front names four rail points.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_OldHangar_Back",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_OldHangar_Back.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1412_OldHangar_Back.png"
+   },
+   "dimensions_m": [
+    15.5639,
+    0.4646,
+    8.0937
+   ],
+   "bounds_min_m": [
+    -7.7822,
+    -0.1524,
+    -0.3047
+   ],
+   "bounds_max_m": [
+    7.7817,
+    0.3122,
+    7.789
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "bay",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line of the hangar in the plane where the last bay ends, z = 0 on the floor",
+   "material_slots": [
+    "M_BM_LimestoneWeathered",
+    "M_BM_HangarSheet",
+    "M_BM_IronPaintGreen",
+    "M_BM_IronPaintRusted",
+    "M_BM_PaneGlass",
+    "M_BM_PaintSageGreen",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 38132,
+   "vertices": 20034,
+   "geometry_sha256": "d088ecd5ab18524360efa0014e9f3ecb36f8673e311277f3296bbcfeb604f645",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 498389843,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Back of the weathered hangar with two many-paned windows and a closed boarded door. Its outer side looks to +Y (Unreal: -Y).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_MailPlane_Body",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_MailPlane_Body.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1412_MailPlane_Body.png"
+   },
+   "dimensions_m": [
+    8.4675,
+    3.48,
+    2.899
+   ],
+   "bounds_min_m": [
+    -5.8595,
+    -1.74,
+    0.001
+   ],
+   "bounds_max_m": [
+    2.608,
+    1.74,
+    2.9
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "wing",
+      "pos_m": [
+       0.42000000000000004,
+       0,
+       2.34
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "propeller",
+      "pos_m": [
+       2.608,
+       0,
+       1.26
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the ground on the centre line under the wing; the nose points to +X",
+   "material_slots": [
+    "M_BM_PaintBoneWhite_AirframeWhite",
+    "M_BM_PaintSlateBlue",
+    "M_BM_StovePolish",
+    "M_BM_SteelWorn",
+    "M_BM_CopperBrowned",
+    "M_BM_PaneGlass",
+    "M_BM_TyreRubber",
+    "M_BM_IronPaintGreen",
+    "M_BM_BrassAged",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber",
+    "M_BM_LeatherTan",
+    "M_BM_PineRaw_FreightBoard",
+    "M_BM_PineRaw_FreightBatten"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 92572,
+   "vertices": 52989,
+   "geometry_sha256": "4282590338e474f9268ecfecbfbca4f0f638630a2eae193ced2198a8f3b53ba3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 12
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 575261299,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Freight aeroplane of riveted white sheet, standing level on a nose wheel, 8.2 m long, 2.9 m high. Put MailPlane_Wing and MailPlane_Propeller on their connection points. No signs on it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_MailPlane_Wing",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_MailPlane_Wing.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1412_MailPlane_Wing.png"
+   },
+   "dimensions_m": [
+    1.6727,
+    11.39,
+    1.5993
+   ],
+   "bounds_min_m": [
+    -1.12,
+    -5.695,
+    -1.3854
+   ],
+   "bounds_max_m": [
+    0.5527,
+    5.695,
+    0.2139
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "body",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the wing over the cabin, on the chord line 0.5 m behind the leading edge; the leading edge looks to +X",
+   "material_slots": [
+    "M_BM_PaintBoneWhite_AirframeWhite",
+    "M_BM_SteelWorn",
+    "M_BM_BrassAged",
+    "M_BM_LampGlass",
+    "M_BM_AmberGlass"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15596,
+   "vertices": 10082,
+   "geometry_sha256": "1205eefe8d0c6845b039b8a1b0c6efa9670bc8e3dafdb59068492e6bc9611469",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1105446021,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wing of the freight aeroplane, 11.4 m across, with flaps, ailerons and one streamlined strut on each side.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_MailPlane_Propeller",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_MailPlane_Propeller.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1412_MailPlane_Propeller.png"
+   },
+   "dimensions_m": [
+    0.2963,
+    1.006,
+    1.715
+   ],
+   "bounds_min_m": [
+    -0.0053,
+    -0.503,
+    -0.8575
+   ],
+   "bounds_max_m": [
+    0.291,
+    0.503,
+    0.8575
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "shaft",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the shaft where the propeller meets the engine; turns about X",
+   "material_slots": [
+    "M_BM_SteelWorn",
+    "M_BM_PaintOchre",
+    "M_BM_PaintBoneWhite_AirframeWhite"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 1568,
+   "vertices": 842,
+   "geometry_sha256": "f134b65c767e1ac65fdd04a489886fbbc51fc198c49b3280ed4ecf57a5bf9f60",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 87313739,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "1.96 m across, metal blades with ochre tips, round spinner. For a running engine turn it about X or hide it behind a disc effect.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_PilotView_BronzeBoard",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_PilotView_BronzeBoard.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1412_PilotView_BronzeBoard.png"
+   },
+   "dimensions_m": [
+    3.0523,
+    1.6142,
+    1.0903
+   ],
+   "bounds_min_m": [
+    -0.3519,
+    -0.807,
+    -0.746
+   ],
+   "bounds_max_m": [
+    2.7005,
+    0.8072,
+    0.3443
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "eye",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "the pilot's eye: put the piece at the camera, the view goes along +X",
+   "material_slots": [
+    "M_BM_CopperBrowned_BoardBronze",
+    "M_BM_BrassAged",
+    "M_BM_StovePolish",
+    "M_BM_PaintSlateBlue",
+    "M_BM_KitchenTimber",
+    "M_BM_LimePlaster",
+    "M_BM_CandleWax",
+    "M_BM_SteelWorn",
+    "M_BM_PaintBoneWhite_CowlSage",
+    "M_BM_IronPaintGreen"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 87348,
+   "vertices": 48051,
+   "geometry_sha256": "1fb0686b248697eb1fa5da114ab96cb2088a1ac8f0d38e7de881c933da7c0b15",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 234461469,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "For the view from the seat only: no glass, no back sides, no floor; fits the freight aeroplane or any other cabin. Strokes on the dials, no figures. The hands are fixed; the horizon does not move.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1101",
+   "family_id": "F101",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1101_Runway15_Strip20m",
+   "asset_name": "Uneven cobblestone road tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1101_Runway15_Strip20m.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1101_Runway15_Strip20m.png"
+   },
+   "dimensions_m": [
+    20.2909,
+    16.9032,
+    0.7304
+   ],
+   "bounds_min_m": [
+    -0.1586,
+    -8.4516,
+    -0.1877
+   ],
+   "bounds_max_m": [
+    20.1323,
+    8.4516,
+    0.5427
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       20.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line at the start of the piece, z = 0 on the concrete; the runway runs along +X",
+   "material_slots": [
+    "M_BM_OldRunwaySlab_TarJoint",
+    "M_BM_OldRunwaySlab",
+    "M_BM_OldRunwayPaint",
+    "M_BM_FieldGrass",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3229,
+   "vertices": 4772,
+   "geometry_sha256": "4e0c91db1538e70d72004664a3c75834c4e204f067d14d7b4f9f9e78622d20f6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 752378505,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Runway, 20 m long, 15 m wide, slabs of 5 m with tarred joints and white edge lines. Pieces join end to end without a step. The soil shoulder with grass reaches 0.95 m beyond each side. Paint on its own masked slot, 4 mm above the concrete.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1101",
+   "family_id": "F101",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1101_Runway15_Strip20mPatched",
+   "asset_name": "Uneven cobblestone road tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1101_Runway15_Strip20mPatched.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1101_Runway15_Strip20mPatched.png"
+   },
+   "dimensions_m": [
+    20.1427,
+    16.9174,
+    0.7306
+   ],
+   "bounds_min_m": [
+    0.0,
+    -8.4658,
+    -0.1886
+   ],
+   "bounds_max_m": [
+    20.1427,
+    8.4516,
+    0.5419
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       20.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line at the start of the piece, z = 0 on the concrete; the runway runs along +X",
+   "material_slots": [
+    "M_BM_OldRunwaySlab_TarJoint",
+    "M_BM_OldRunwaySlab",
+    "M_BM_OldRunwayPaint",
+    "M_BM_FieldGrass",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3838,
+   "vertices": 5649,
+   "geometry_sha256": "f65da4fff3ec9e4a179854e7a64196874acd2796fdb71685311fdb87420ccb21",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1200779649,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Runway, 20 m long, 15 m wide, old and patched: broken slabs, tarred repairs, grass in the joints. Pieces join end to end without a step. The soil shoulder with grass reaches 0.95 m beyond each side. Paint on its own masked slot, 4 mm above the concrete.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1101",
+   "family_id": "F101",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1101_Runway15_Threshold10m",
+   "asset_name": "Uneven cobblestone road tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1101_Runway15_Threshold10m.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1101_Runway15_Threshold10m.png"
+   },
+   "dimensions_m": [
+    10.256,
+    16.9032,
+    0.7292
+   ],
+   "bounds_min_m": [
+    -0.0381,
+    -8.4516,
+    -0.1887
+   ],
+   "bounds_max_m": [
+    10.2179,
+    8.4516,
+    0.5405
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       10.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line at the outer end of the piece, z = 0 on the concrete; the runway goes on along +X",
+   "material_slots": [
+    "M_BM_OldRunwaySlab_TarJoint",
+    "M_BM_OldRunwaySlab",
+    "M_BM_OldRunwayPaint",
+    "M_BM_FieldGrass",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 1725,
+   "vertices": 2601,
+   "geometry_sha256": "693f1a06ec111b5e2a9627387d39efdbeb2dc46c02cb6801e62441bebe3e6904",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 50704621,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Threshold of the runway: eight white bars of 6 m between the edge lines, 10 m long. The first 1.3 m stay free; put Runway15_BrokenEnd before it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1101",
+   "family_id": "F101",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1101_Runway15_BrokenEnd",
+   "asset_name": "Uneven cobblestone road tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1101_Runway15_BrokenEnd.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1101_Runway15_BrokenEnd.png"
+   },
+   "dimensions_m": [
+    7.112,
+    16.9032,
+    0.8023
+   ],
+   "bounds_min_m": [
+    -6.9257,
+    -8.4516,
+    -0.2327
+   ],
+   "bounds_max_m": [
+    0.1863,
+    8.4516,
+    0.5696
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "end",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line where the runway starts (z = 0 on the concrete); the broken end lies on the -X side",
+   "material_slots": [
+    "M_BM_OldRunwaySlab",
+    "M_BM_GravelCompacted",
+    "M_BM_FieldGrass",
+    "M_BM_EarthPacked"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4004,
+   "vertices": 5794,
+   "geometry_sha256": "053c3906775c7182cf12976b01d5c9783b72b9c1412222d3d17d5c90ecdcd32b",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1783429898,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Broken rim at the end of the runway: loose pieces of concrete run out into gravel and grass over 6 m. Turn it by 180 degrees for the other end.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1105",
+   "family_id": "F105",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1105_GravelYard_24x18m",
+   "asset_name": "Packed earth footpath tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1105_GravelYard_24x18m.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1105_GravelYard_24x18m.png"
+   },
+   "dimensions_m": [
+    25.9388,
+    20.1465,
+    0.6629
+   ],
+   "bounds_min_m": [
+    -13.0513,
+    -10.0667,
+    -0.145
+   ],
+   "bounds_max_m": [
+    12.8875,
+    10.0798,
+    0.5179
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the yard on the ground",
+   "material_slots": [
+    "M_BM_GravelCompacted",
+    "M_BM_FieldGrass"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5580,
+   "vertices": 7335,
+   "geometry_sha256": "b2e2a97037a8d3133fe930f3aaa708899a083eb5e8a0eb6d90f7686576ac4334",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1831284335,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Trodden gravel yard before the hangar, about 24 x 18 m, with wheel tracks and grass creeping in from the rim. Lies 35 mm proud of the field and dips into it along the rim; walk on the ground below it (no collision of its own).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1105",
+   "family_id": "F105",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1105_GravelYard_14x10m",
+   "asset_name": "Packed earth footpath tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1105_GravelYard_14x10m.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1105_GravelYard_14x10m.png"
+   },
+   "dimensions_m": [
+    15.8511,
+    12.2058,
+    0.6541
+   ],
+   "bounds_min_m": [
+    -7.5054,
+    -5.847,
+    -0.145
+   ],
+   "bounds_max_m": [
+    8.3457,
+    6.3588,
+    0.5091
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the yard on the ground",
+   "material_slots": [
+    "M_BM_GravelCompacted",
+    "M_BM_FieldGrass"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4552,
+   "vertices": 5279,
+   "geometry_sha256": "3562bb6308a472e1d3afb72c8a8171ca80a5c4a1d8e36b003b9ce20b1582329c",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 594204361,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small trodden gravel yard, about 14 x 10 m, for a shed door or a turning place. Lies 35 mm proud of the field and dips into it along the rim; walk on the ground below it (no collision of its own).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1105",
+   "family_id": "F105",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1105_GravelTrack_12m",
+   "asset_name": "Packed earth footpath tile",
+   "category": "Roads, pathways and circulation",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1105_GravelTrack_12m.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1105_GravelTrack_12m.png"
+   },
+   "dimensions_m": [
+    12.1904,
+    6.1056,
+    0.5228
+   ],
+   "bounds_min_m": [
+    -0.1123,
+    -2.9665,
+    -0.0631
+   ],
+   "bounds_max_m": [
+    12.0781,
+    3.1391,
+    0.4597
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "start",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "end",
+      "pos_m": [
+       12.0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "centre line at the start of the piece on the ground; the track runs along +X",
+   "material_slots": [
+    "M_BM_GravelCompacted",
+    "M_BM_FieldGrass"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2296,
+   "vertices": 2650,
+   "geometry_sha256": "8b5f0caaea88c83deb0367daf12b87078d293363ae3738a7576c8b25401454ad",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1282212934,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Gravel track with two wheel ruts and a green strip in the middle, 12 m long, 4.8 m wide; the ends are straight, so that pieces join. No collision of its own.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_Windsock_TimberPole",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_Windsock_TimberPole.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1412_Windsock_TimberPole.png"
+   },
+   "dimensions_m": [
+    1.6526,
+    1.712,
+    10.0783
+   ],
+   "bounds_min_m": [
+    -0.8416,
+    -0.9396,
+    -0.6033
+   ],
+   "bounds_max_m": [
+    0.8109,
+    0.7724,
+    9.475
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "sock",
+      "pos_m": [
+       0.2106,
+       0.0244,
+       8.85
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "foot of the pole on the ground",
+   "material_slots": [
+    "M_BM_TimberWeathered_Silver",
+    "M_BM_LeadSheet",
+    "M_BM_CastIron",
+    "M_BM_GlazedCream",
+    "M_BM_BrassAged",
+    "M_BM_LimestoneWeathered",
+    "M_BM_FieldGrass"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7830,
+   "vertices": 4505,
+   "geometry_sha256": "75e75b2d4ae588f0d650a5df26201ace0efce201a37d2d67a9eef14807bac1fe",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 757026959,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Timber pole for the windsock, 9.4 m above the ground, with a yard, step irons and three braces in a heap of stones. The sock turns on the brass axle.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1412",
+   "family_id": "F412",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1412_Windsock_SteadyWind",
+   "asset_name": "Rail station platform module",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1412_Windsock_SteadyWind.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1412_Windsock_SteadyWind.png"
+   },
+   "dimensions_m": [
+    3.4904,
+    0.7105,
+    1.1238
+   ],
+   "bounds_min_m": [
+    -0.032,
+    -0.3565,
+    -0.7698
+   ],
+   "bounds_max_m": [
+    3.4584,
+    0.354,
+    0.354
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "pole",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   "pivot": "axle on the pole; turns round local Z, the cloth points to +X",
+   "material_slots": [
+    "M_BM_SailCanvas_SockOrange",
+    "M_BM_SailCanvas_SockWhite",
+    "M_BM_CastIron",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 10952,
+   "vertices": 5496,
+   "geometry_sha256": "c14d8d4e27c182c8b005ff5407be54dca0a8f58df95615ddb01fbb843afe7e52",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 279321427,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Orange and white windsock in a steady wind, 3.4 m long, six bands. Turn it round Z with the wind and let it swing a few degrees in gusts.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0200",
+   "family_id": "F200",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0200_FieldGrass_Turf6m6",
+   "asset_name": "Mixed wet meadow vegetation patch",
+   "category": "Understory and ground cover",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0200_FieldGrass_Turf6m6.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-0200_FieldGrass_Turf6m6.png"
+   },
+   "dimensions_m": [
+    6.4885,
+    6.2335,
+    0.7711
+   ],
+   "bounds_min_m": [
+    -3.2007,
+    -2.946,
+    -0.03
+   ],
+   "bounds_max_m": [
+    3.2878,
+    3.2874,
+    0.7411
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the patch on the ground",
+   "material_slots": [
+    "M_BM_FieldGrass"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 920,
+   "vertices": 1840,
+   "geometry_sha256": "a9c4be790c400a537280ff741f4c8d0444c8c4e7a75258dea32c37f12e13a209",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1323478998,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Short turf of an open field, up to 0.3 m high, 6.6 m across. 230 cards on one masked material (T_BM_FieldGrass), front and back 6 mm apart, 920 triangles; no collision. The blades sink 3 cm into the ground. Wind: vertex map UVW1, U = sway, V = phase.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0200",
+   "family_id": "F200",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0200_FieldGrass_Seeding6m6",
+   "asset_name": "Mixed wet meadow vegetation patch",
+   "category": "Understory and ground cover",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0200_FieldGrass_Seeding6m6.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-0200_FieldGrass_Seeding6m6.png"
+   },
+   "dimensions_m": [
+    6.6712,
+    6.4492,
+    0.9384
+   ],
+   "bounds_min_m": [
+    -3.3363,
+    -3.0465,
+    -0.03
+   ],
+   "bounds_max_m": [
+    3.3349,
+    3.4027,
+    0.9084
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the patch on the ground",
+   "material_slots": [
+    "M_BM_FieldGrass"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 688,
+   "vertices": 1376,
+   "geometry_sha256": "cc4b6705375360a8e90018bf6871cb6b3709c74dcb8c03fb52af599a1910f438",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1222996699,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Uncut field grass with seed heads, up to 0.8 m high, 6.6 m across. 172 cards on one masked material (T_BM_FieldGrass), front and back 6 mm apart, 688 triangles; no collision. The blades sink 3 cm into the ground. Wind: vertex map UVW1, U = sway, V = phase.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0200",
+   "family_id": "F200",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0200_FieldGrass_WhiteUmbels6m6",
+   "asset_name": "Mixed wet meadow vegetation patch",
+   "category": "Understory and ground cover",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0200_FieldGrass_WhiteUmbels6m6.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-0200_FieldGrass_WhiteUmbels6m6.png"
+   },
+   "dimensions_m": [
+    6.6002,
+    6.4746,
+    0.9401
+   ],
+   "bounds_min_m": [
+    -3.2578,
+    -3.1242,
+    -0.03
+   ],
+   "bounds_max_m": [
+    3.3424,
+    3.3504,
+    0.9101
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the patch on the ground",
+   "material_slots": [
+    "M_BM_FieldGrass"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 684,
+   "vertices": 1368,
+   "geometry_sha256": "5b30a31a77fa9944c643cee3bc0dff8a7adc51f418cf84627e71e02a02a609a7",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 23189847,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Field grass with drifts of white umbels and a few daisies. 171 cards on one masked material (T_BM_FieldGrass), front and back 6 mm apart, 684 triangles; no collision. The blades sink 3 cm into the ground. Wind: vertex map UVW1, U = sway, V = phase.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0200",
+   "family_id": "F200",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0200_FieldGrass_Lupins6m6",
+   "asset_name": "Mixed wet meadow vegetation patch",
+   "category": "Understory and ground cover",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0200_FieldGrass_Lupins6m6.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-0200_FieldGrass_Lupins6m6.png"
+   },
+   "dimensions_m": [
+    6.237,
+    6.7635,
+    0.9477
+   ],
+   "bounds_min_m": [
+    -3.0141,
+    -3.2744,
+    -0.03
+   ],
+   "bounds_max_m": [
+    3.2229,
+    3.4891,
+    0.9177
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the patch on the ground",
+   "material_slots": [
+    "M_BM_FieldGrass"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 688,
+   "vertices": 1376,
+   "geometry_sha256": "5f65420737a78f91c583b2e33dfb68c6d5b9622608147a611da471a3324b6e36",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 105899965,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Field grass with drifts of violet lupins and a few buttercups. 172 cards on one masked material (T_BM_FieldGrass), front and back 6 mm apart, 688 triangles; no collision. The blades sink 3 cm into the ground. Wind: vertex map UVW1, U = sway, V = phase.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0200",
+   "family_id": "F200",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0200_FieldGrass_DaisiesButtercups6m6",
+   "asset_name": "Mixed wet meadow vegetation patch",
+   "category": "Understory and ground cover",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0200_FieldGrass_DaisiesButtercups6m6.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-0200_FieldGrass_DaisiesButtercups6m6.png"
+   },
+   "dimensions_m": [
+    6.2247,
+    6.6872,
+    0.8692
+   ],
+   "bounds_min_m": [
+    -3.1728,
+    -3.2179,
+    -0.03
+   ],
+   "bounds_max_m": [
+    3.052,
+    3.4692,
+    0.8392
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the patch on the ground",
+   "material_slots": [
+    "M_BM_FieldGrass"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 824,
+   "vertices": 1648,
+   "geometry_sha256": "e86480a4749fe523c743a16d9bb998e60736f8aa345fa64bcbeadeac9368ea14",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1668810845,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low turf with daisies and buttercups. 206 cards on one masked material (T_BM_FieldGrass), front and back 6 mm apart, 824 triangles; no collision. The blades sink 3 cm into the ground. Wind: vertex map UVW1, U = sway, V = phase.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0402",
+   "family_id": "F402",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0402_AirFreight_TrolleyTenCrates",
+   "asset_name": "Four-wheeled freight wagon",
+   "category": "Vehicles and travel scenery",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0402_AirFreight_TrolleyTenCrates.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-0402_AirFreight_TrolleyTenCrates.png"
+   },
+   "dimensions_m": [
+    2.7895,
+    1.124,
+    1.2267
+   ],
+   "bounds_min_m": [
+    -1.0508,
+    -0.562,
+    0.0007
+   ],
+   "bounds_max_m": [
+    1.7387,
+    0.562,
+    1.2274
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the trolley on the ground; the draw bar points to +X",
+   "material_slots": [
+    "M_BM_KitchenTimber",
+    "M_BM_CastIron",
+    "M_BM_SteelWorn",
+    "M_BM_TyreRubber",
+    "M_BM_IronPaintGreen",
+    "M_BM_BrassAged",
+    "M_BM_StovePolish",
+    "M_BM_PineRaw_FreightBoard",
+    "M_BM_PineRaw_FreightBatten",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 28846,
+   "vertices": 16188,
+   "geometry_sha256": "7895dba5f97c9275bd341af19c22a590a80a91eafc28702acc4727eda95c9d27",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 366006353,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Flat trolley with ten crates under a rope, draw bar down. Deck 2.10 x 1.06 m, 0.52 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.53x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1382",
+   "family_id": "F382",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1382_AirFreight_CrateStackAtWall",
+   "asset_name": "Large reinforced shipping crate",
+   "category": "Containers, resources and inventory props",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1382_AirFreight_CrateStackAtWall.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1382_AirFreight_CrateStackAtWall.png"
+   },
+   "dimensions_m": [
+    3.0215,
+    1.4715,
+    1.7659
+   ],
+   "bounds_min_m": [
+    -1.6208,
+    -0.6847,
+    -0.0013
+   ],
+   "bounds_max_m": [
+    1.4007,
+    0.7868,
+    1.7646
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the stack on the floor, the wall lies at y = 0.80",
+   "material_slots": [
+    "M_BM_StovePolish",
+    "M_BM_PineRaw_FreightBoard",
+    "M_BM_PineRaw_FreightBatten",
+    "M_BM_CastIron",
+    "M_BM_KitchenTimber"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15692,
+   "vertices": 9968,
+   "geometry_sha256": "8ddde140229940c7560be9e8d2e97f08e1f970755a5798a9977f12ec38da5077",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 5
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1125908515,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Eleven freight crates of different size on bearers, stacked against a wall, 1.75 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1382",
+   "family_id": "F382",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1382_AirFreight_CratesSetDown",
+   "asset_name": "Large reinforced shipping crate",
+   "category": "Containers, resources and inventory props",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1382_AirFreight_CratesSetDown.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1382_AirFreight_CratesSetDown.png"
+   },
+   "dimensions_m": [
+    1.9671,
+    1.4675,
+    1.0711
+   ],
+   "bounds_min_m": [
+    -1.005,
+    -0.9304,
+    -0.001
+   ],
+   "bounds_max_m": [
+    0.9621,
+    0.537,
+    1.0702
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the group on the ground",
+   "material_slots": [
+    "M_BM_StovePolish",
+    "M_BM_PineRaw_FreightBoard",
+    "M_BM_PineRaw_FreightBatten",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5112,
+   "vertices": 3334,
+   "geometry_sha256": "4c1e5a28bd7d37f7afd826f02c1f7cb6dd4acf89bdb95db7d6b4b99372403ec9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1633407873,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Four crates as they were set down, with a length of rope on the ground.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 2.02x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1010",
+   "family_id": "F010",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1010_FarTown_LowSeaside240m",
+   "asset_name": "Terraced hillside cottage shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1010_FarTown_LowSeaside240m.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1010_FarTown_LowSeaside240m.png"
+   },
+   "dimensions_m": [
+    241.4267,
+    120.9213,
+    23.7796
+   ],
+   "bounds_min_m": [
+    -120.5023,
+    -0.5111,
+    -11.775
+   ],
+   "bounds_max_m": [
+    120.9244,
+    120.4102,
+    12.0046
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the front edge at ground level (z = 0); the town falls 9 m towards +Y, where the sea lies",
+   "material_slots": [
+    "M_BM_FarSlope",
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow",
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18866,
+   "vertices": 34118,
+   "geometry_sha256": "f2caa30830dd54558865b06c0c384e4c666110e7250819b36e9ffcca4a52043f",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 364411541,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low town of mostly two-storey houses, 240 x 118 m: 99 houses in seven loose rows, 290 trees made of crossed cards, garden walls along the front. The ground falls away from the front, so that roofs, trees and the sea show behind each other. For the end of the airfield and other views over the coast. Backdrop only, not enterable: keep it at least 80 m from the player.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1010",
+   "family_id": "F010",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1010_FarTown_LowSeaside120m",
+   "asset_name": "Terraced hillside cottage shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1010_FarTown_LowSeaside120m.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1010_FarTown_LowSeaside120m.png"
+   },
+   "dimensions_m": [
+    124.4226,
+    85.6762,
+    19.6727
+   ],
+   "bounds_min_m": [
+    -61.9239,
+    0.0,
+    -8.5842
+   ],
+   "bounds_max_m": [
+    62.4987,
+    85.6762,
+    11.0884
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the front edge at ground level (z = 0); the town falls 6 m towards +Y",
+   "material_slots": [
+    "M_BM_FarSlope",
+    "M_BM_FarTown",
+    "M_BM_FarPaint",
+    "M_BM_LampGlow",
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6156,
+   "vertices": 11024,
+   "geometry_sha256": "63690c0211438e428bb764260e825825fc0c06f081b6b17a860b3b3a57850b59",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 58763721,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Smaller and looser part of the low town, 120 x 84 m: 30 houses in five rows, 108 trees. Put it beside FarTown_LowSeaside240m or use it alone as a village. Backdrop only, not enterable: keep it at least 80 m from the player.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1140",
+   "family_id": "F140",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1140_FarRidge_LimestoneHeadland460m",
+   "asset_name": "Far-distance coastal ridge silhouette",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1140_FarRidge_LimestoneHeadland460m.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1140_FarRidge_LimestoneHeadland460m.png"
+   },
+   "dimensions_m": [
+    460.0,
+    210.0,
+    115.1372
+   ],
+   "bounds_min_m": [
+    -230.0,
+    0.0,
+    -4.0
+   ],
+   "bounds_max_m": [
+    230.0,
+    210.0,
+    111.1372
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the ridge, middle of the front edge at ground level; it rises towards +Y and runs out into the sea at +X",
+   "material_slots": [
+    "M_BM_FarRock",
+    "M_BM_FarSlope",
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 46277,
+   "vertices": 66322,
+   "geometry_sha256": "2de1e440906195ac77a64c401ebca959a2d6f53b2979060e7bcdf7f5311ef1e1",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 772413305,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Limestone ridge, 460 x 210 m, up to about 110 m high at its -X end, falling in three steps to the sea at the +X end. 27 % of the ground faces are pale rock, 89 outcrops, 1385 low trees and bushes. For 200 m and more: behind the airfield and the river.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1140",
+   "family_id": "F140",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1140_FarHill_ScrubFoothill220m",
+   "asset_name": "Far-distance coastal ridge silhouette",
+   "category": "Terrain and geological formations",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1140_FarHill_ScrubFoothill220m.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1140_FarHill_ScrubFoothill220m.png"
+   },
+   "dimensions_m": [
+    220.0,
+    110.0,
+    38.4183
+   ],
+   "bounds_min_m": [
+    -110.0,
+    0.0,
+    -2.5
+   ],
+   "bounds_max_m": [
+    110.0,
+    110.0,
+    35.9183
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "foot of the hill, middle of the front edge at ground level; it rises towards +Y",
+   "material_slots": [
+    "M_BM_FarRock",
+    "M_BM_FarSlope",
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 15178,
+   "vertices": 19040,
+   "geometry_sha256": "5d26f103ade8f16ee69bac3634908a5d0bde4bced9b7d68164f3ab2e2c00b787",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2007741688,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Low foothill with loose woods, 220 x 110 m, about 28 m high: 572 trees and bushes, 28 pale outcrops. Stands before the limestone ridge and closes the step between it and the fields. For 100 m and more.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1141",
+   "family_id": "F141",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1141_FarRiver_WindingReach250m",
+   "asset_name": "Shallow stream bed mesh",
+   "category": "Water, shore and wet ground",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1141_FarRiver_WindingReach250m.fbx",
+    "blend": "source/Batch_090.blend",
+    "preview": "previews/ORRA-1141_FarRiver_WindingReach250m.png"
+   },
+   "dimensions_m": [
+    261.9633,
+    102.9772,
+    15.3346
+   ],
+   "bounds_min_m": [
+    -1.5293,
+    -51.5634,
+    -6.9
+   ],
+   "bounds_max_m": [
+    260.4341,
+    51.4138,
+    8.4346
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "upstream",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     {
+      "name": "downstream",
+      "pos_m": [
+       250.0,
+       20.536413177860677,
+       -4.0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "upper end of the reach on the line of the river, field level (z = 0); the water lies 1.9 m lower and flows towards +X",
+   "material_slots": [
+    "M_BM_FarRiver",
+    "M_BM_FarSlope",
+    "M_BM_FarRock",
+    "M_BM_TreeCards"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 26170,
+   "vertices": 50694,
+   "geometry_sha256": "19908685f36634c21f6a98bbae96017a182f5e9f75da07d445217a29bcf39544",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 588386831,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Winding river seen from far, 250 m long, water 15 to 22 m wide, falling 4 m on the way: white riffles, 230 rocks at the edges and in the stream, 93 trees and bushes: groups on the left bank, only low bushes on the right one down to 210 m, so that the water shows from there. The ground of the level must leave a trough under it; the rim of the banks dips 0.45 m below the field. For 60 m and more; the near river is ORRA-1141 and ORRA-1142.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ]
+}
