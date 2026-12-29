@@ -1,6 +1,6 @@
 # Production tracker
 
-Updated 2026-12-29 02:37 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
+Updated 2026-12-29 04:30 UTC. Written by `tools/deliver_batch.py tracker` from the files and the verified uploads.
 
 | | Catalog rows |
 |---|---:|
@@ -106,6 +106,7 @@ Tested in Unreal so far: scale, and two walking tests on the road pieces (Batch_
 | Batch_086 | companion pieces, no catalog rows of their own | [commit 11d56bb](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/11d56bbb0aced990659bd093cd739be29d589874/Batch_086) | 218 MB | 2026-12-28 23:35 |
 | Batch_087 | companion pieces, no catalog rows of their own | [commit a76ffe6](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/a76ffe60583f25b39efe2014a9da95a5f686badc/Batch_087) | 187 MB | 2026-12-29 00:47 |
 | Batch_088 | companion pieces, no catalog rows of their own | [commit 135d01d](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/135d01dfb2c9edd9efab49f08ef71e8de326bacf/Batch_088) | 244 MB | 2026-12-29 02:36 |
+| Batch_089 | companion pieces, no catalog rows of their own | [commit 8304c2e](https://github.com/bttrf7f4c8-code/bellmouth-environment-asset-production-briefs/tree/8304c2edc37d50e8841b6858146464b239cf236f/Batch_089) | 307 MB | 2026-12-29 04:30 |
 
 ## By category
 
