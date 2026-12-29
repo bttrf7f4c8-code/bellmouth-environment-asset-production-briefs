@@ -70,7 +70,7 @@ The percentages are a starting point, not a measurement.
 | ORRA-0441_ReliefPlaque | primary | 1.12 x 0.1 x 0.82 | one-off | 67,116 | 1 | centre of the back on the wall plane y = 0; the front faces -Y (Unreal: +Y) |
 | ORRA-0442_SkyMosaic | primary | 2.72 x 0.11 x 1.92 | one-off | 30,292 | 1 | bottom centre of the picture on the wall plane y = 0; the front faces -Y (Unreal: +Y) |
 | ORRA-0443_MeridianPillar | primary | 3.17 x 2.01 x 1.88 | one-off | 75,922 | 4 | centre of the steps at ground level |
-| ORRA-0449_InstrumentCasing | primary | 1.2 x 0.87 x 1.88 | one-off | 12,122 | 4 | centre of the foot at ground level |
+| ORRA-0449_InstrumentCasing | primary | 1.2 x 0.87 x 1.86 | one-off | 12,234 | 4 | centre of the foot at ground level |
 | ORRA-0451_FallenStatue | primary | 2.21 x 1.26 x 0.67 | one-off | 33,870 | 2 | centre on the ground; the piece is sunk 5 cm into the earth |
 | ORRA-0452_SurveyMarker | primary | 0.64 x 0.69 x 0.85 | one-off | 34,444 | 1 | centre at ground level |
 | ORRA-0455_SealedArchiveDoor | primary | 2.93 x 0.93 x 2.96 | one-off | 53,110 | 5 | centre of the back on the wall plane y = 0; the front faces -Y (Unreal: +Y), at ground level |
@@ -79,9 +79,9 @@ The percentages are a starting point, not a measurement.
 | ORRA-0458_MemorialStair | primary | 3.98 x 3.27 x 1.69 | one-off | 176,116 | 8 | top edge of the stair, centre, at the lower ground level; you climb towards +Y (Unreal: -Y) |
 | ORRA-0444_ObservationShelter | primary | 4.74 x 5.13 x 3.83 | one-off | 202,994 | 28 | centre of the round floor; the door faces -Y (Unreal: +Y), the slit looks along +X at the sun |
 | ORRA-0448_SolarCollector | primary | 4.6 x 4.17 x 2.18 | one-off | 34,836 | 3 | centre of the stand at ground level; the collectors face -Y (Unreal: +Y) |
-| ORRA-0450_UndergroundEntrance | primary | 6.22 x 4.84 x 4.05 | one-off | 165,388 | 11 | middle of the portal at ground level on the front plane of the bank; the front faces -Y (Unreal: +Y) |
+| ORRA-0450_UndergroundEntrance | primary | 6.22 x 4.83 x 4.05 | one-off | 165,388 | 11 | middle of the portal at ground level on the front plane of the bank; the front faces -Y (Unreal: +Y) |
 | ORRA-0453_ObservatoryDome | primary | 8 x 6.71 x 5.6 | one-off | 298,926 | 39 | centre of the round floor; the door faces -Y (Unreal: +Y), the slit looks along +X at the sun |
-| ORRA-0454_SignalTower | primary | 5.4 x 8.86 x 7.67 | one-off | 411,014 | 32 | centre of the stone base at ground level; the front faces -Y (Unreal: +Y) |
+| ORRA-0454_SignalTower | primary | 5.4 x 8.86 x 7.67 | one-off | 411,514 | 32 | centre of the stone base at ground level; the front faces -Y (Unreal: +Y) |
 | ORRA-0459_ResearchAnnex | primary | 9.3 x 5.92 x 6.07 | one-off | 440,872 | 9 | centre of the plan at ground level; the front faces -Y (Unreal: +Y) |
 | ORRA-0445_HouseShell | primary | 8.83 x 6.54 x 5.03 | one-off | 349,726 | 22 | centre of the plan at floor level; the door faces -Y (Unreal: +Y) |
 | ORRA-0446_RubbleKit_Heap | primary | 3.35 x 2.6 x 1.22 | one-off | 41,106 | 3 | centre on the ground |
@@ -257,3 +257,4 @@ The pieces named here were built again; import them again if you already have th
 * `0444_ObservationShelter`, `0445_HouseShell`, both stumps of `0446_RubbleKit`, `0447_BrokenArch`, `0450_UndergroundEntrance`, `0453_ObservatoryDome`, `0454_SignalTower`, `0459_ResearchAnnex` and `0460_BuriedFoundation`: the ruin walls now have a rubble core between the two faces, so far less light comes through the joints. In `0450` the paving of the passage now runs under the side walls. Origin, size, connection points, collision and material names are unchanged.
 * `0427_Dragonfly` and `0427_Dragonfly_NoReed`: the eyes are closed at the back and sit on the head; before, they were open half shells that stood off it. `0428_CoastalCrab`: the eyes now stand on stalks that grow out of the shell and sit in a cup; before, the shell had torn faces and small holes in front of them; the texture `T_BM_SkinCrab` was made again to fit. Origin, size, connection points, collision and material names are unchanged.
 * `0458_MemorialStair`: the stone ball on the end of the right wall and the coping stones now rest on the wall; before, the ball hung 3 cm above it. `0454_SignalTower`: the two signal wires no longer lie in each other. Origin, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: one stone of `0442_SkyMosaic`, a floor board of `0445_HouseShell`, the lid of `0449_InstrumentCasing`, the sill plate of `0453_ObservatoryDome`, a stay of `0448_SolarCollector`, rail and root of `0450_UndergroundEntrance`, the bar of `0455_SealedArchiveDoor` and boards of `0454_SignalTower` (10 to 18 mm). The two arms of the signal tower turn on an axle in the post, and their wires end on a crank. The spokes of the graduated arc of `0449_InstrumentCasing` start at the axle, and its marks touch the arc. Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0449_InstrumentCasing` 26 mm lower, `0450_UndergroundEntrance` 12 mm less deep.

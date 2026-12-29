@@ -16,6 +16,8 @@ for _m in ("kit_eaves", "kit_top", "kit_galleries", "kit_doors", "kit_windows"):
 ROOFS, OPENINGS = "Roofs, galleries and structure", "Doors, windows and glazing"
 SEE = "Nanite off, 2 automatic LODs: the glass is see-through (UNREAL_IMPORT.md, 4c)"
 PARTS = {}                                                 # fixed mesh -> [(moving or added mesh, position, yaw in degrees)] for previews and scenes
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 B = Batch("Batch_008", "Roofs, galleries, doors, windows and glazing", __file__)
 def add(num, desc, name, fn, role="primary", parts=(), **kw):
     if fn not in globals(): return

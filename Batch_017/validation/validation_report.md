@@ -29,7 +29,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0441_ReliefPlaque | PASS | 67116 | 1 | 1.12 x 0.10 x 0.82 |  |
 | ORRA-0442_SkyMosaic | PASS | 30292 | 1 | 2.72 x 0.11 x 1.92 |  |
 | ORRA-0443_MeridianPillar | PASS | 75922 | 4 | 3.17 x 2.01 x 1.88 |  |
-| ORRA-0449_InstrumentCasing | PASS | 12122 | 4 | 1.20 x 0.87 x 1.88 |  |
+| ORRA-0449_InstrumentCasing | PASS | 12234 | 4 | 1.20 x 0.87 x 1.86 |  |
 | ORRA-0451_FallenStatue | PASS | 33870 | 2 | 2.21 x 1.26 x 0.67 |  |
 | ORRA-0452_SurveyMarker | PASS | 34444 | 1 | 0.64 x 0.69 x 0.85 |  |
 | ORRA-0455_SealedArchiveDoor | PASS | 53110 | 5 | 2.93 x 0.93 x 2.96 |  |
@@ -38,9 +38,9 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0458_MemorialStair | PASS | 176116 | 8 | 3.98 x 3.27 x 1.69 |  |
 | ORRA-0444_ObservationShelter | PASS | 202994 | 28 | 4.74 x 5.13 x 3.83 |  |
 | ORRA-0448_SolarCollector | PASS | 34836 | 3 | 4.60 x 4.17 x 2.18 |  |
-| ORRA-0450_UndergroundEntrance | PASS | 165388 | 11 | 6.22 x 4.84 x 4.05 |  |
+| ORRA-0450_UndergroundEntrance | PASS | 165388 | 11 | 6.22 x 4.83 x 4.05 |  |
 | ORRA-0453_ObservatoryDome | PASS | 298926 | 39 | 8.00 x 6.71 x 5.60 |  |
-| ORRA-0454_SignalTower | PASS | 411014 | 32 | 5.40 x 8.86 x 7.67 |  |
+| ORRA-0454_SignalTower | PASS | 411514 | 32 | 5.40 x 8.86 x 7.67 |  |
 | ORRA-0459_ResearchAnnex | PASS | 440872 | 9 | 9.30 x 5.92 x 6.07 |  |
 | ORRA-0445_HouseShell | PASS | 349726 | 22 | 8.83 x 6.54 x 5.03 |  |
 | ORRA-0446_RubbleKit_Heap | PASS | 41106 | 3 | 3.35 x 2.60 x 1.22 |  |

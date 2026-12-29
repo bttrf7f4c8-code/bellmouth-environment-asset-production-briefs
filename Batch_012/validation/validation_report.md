@@ -37,11 +37,11 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0327_CeramicKiln | PASS | 28704 | 7 | 2.72 x 2.59 x 3.06 |  |
 | ORRA-0328_PottersWheel | PASS | 12336 | 8 | 1.12 x 1.15 x 1.03 |  |
 | ORRA-0329_PotteryDryingRack | PASS | 36500 | 8 | 1.59 x 0.46 x 1.80 |  |
-| ORRA-0330_SailCuttingTable | WARN | 20652 | 5 | 2.60 x 1.19 x 1.00 | WARN `texel_density`: M_BM_RopeFibre: 6.16x the density its 0.125 m tile implies |
+| ORRA-0330_SailCuttingTable | WARN | 20652 | 5 | 2.60 x 1.19 x 0.99 | WARN `texel_density`: M_BM_RopeFibre: 6.16x the density its 0.125 m tile implies |
 | ORRA-0331_SailclothRoll | WARN | 26376 | 1 | 2.38 x 0.40 x 0.33 | WARN `texel_density`: M_BM_RopeFibre: 2.62x the density its 0.125 m tile implies |
 | ORRA-0332_SailRepairPanel | WARN | 25524 | 0 | 2.04 x 0.32 x 2.23 | WARN `pivot`: origin is 0.131 m outside the bounds<br>WARN `texel_density`: M_BM_RopeFibre: 2.45x the density its 0.125 m tile implies |
 | ORRA-0333_TailorsForm | PASS | 14136 | 3 | 0.48 x 0.42 x 1.72 |  |
-| ORRA-0334_FloorLoom | WARN | 18320 | 2 | 1.31 x 1.10 x 1.56 | WARN `texel_density`: M_BM_RopeFibre: 4.07x the density its 0.125 m tile implies; M_BM_DyedClothAtlas: 3.86x the density its 1.0 m tile implies |
+| ORRA-0334_FloorLoom | WARN | 18320 | 2 | 1.28 x 1.10 x 1.56 | WARN `texel_density`: M_BM_RopeFibre: 4.07x the density its 0.125 m tile implies; M_BM_DyedClothAtlas: 3.86x the density its 1.0 m tile implies |
 | ORRA-0335_ThreadSpools | WARN | 22372 | 1 | 0.46 x 0.42 x 0.24 | WARN `texel_density`: M_BM_DyedClothAtlas: 2.85x the density its 1.0 m tile implies |
 | ORRA-0336_TannerWorktable | WARN | 26808 | 4 | 1.86 x 0.92 x 1.05 | WARN `texel_density`: M_BM_RopeFibre: 4.57x the density its 0.125 m tile implies |
 | ORRA-0337_ClampBench | WARN | 12518 | 8 | 1.40 x 0.77 x 1.11 | WARN `texel_density`: M_BM_RopeFibre: 3.22x the density its 0.125 m tile implies |

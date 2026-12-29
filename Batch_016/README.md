@@ -83,7 +83,7 @@ DecalSize = (20, 50, 50) for the 1 m decals          // half sizes in centimetre
 | ORRA-0479_DecalDirtBoots | primary | 1 x 1 x 0 | one-off | 2 | 0 | centre, on the ground |
 | ORRA-0480_DecalPlasterCracks | primary | 1 x 0 x 1 | one-off | 2 | 0 | lower edge, middle, on the wall line y = 0 |
 | ORRA-0481_WelcomeSign | primary | 3.31 x 0.91 x 2.33 | one-off | 36,940 | 4 | centre between the piers at ground level; the sign faces -Y (Unreal: +Y) |
-| ORRA-0482_CooperativeSignboard | primary | 3.12 x 0.16 x 0.63 | one-off | 16,904 | 1 | centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y) |
+| ORRA-0482_CooperativeSignboard | primary | 3.12 x 0.16 x 0.61 | one-off | 16,904 | 1 | centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y) |
 | ORRA-0483_MarketDirectionSign | primary | 1.35 x 0.36 x 2.88 | one-off | 10,356 | 3 | centre of the post at ground level; the arrow points along +X |
 | ORRA-0484_RiverCrossingMarker | primary | 1.52 x 0.89 x 1.87 | one-off | 12,366 | 2 | centre of the stone at ground level; the sign faces -Y (Unreal: +Y) |
 | ORRA-0485_FarmRouteMarker | primary | 1.04 x 0.74 x 2.01 | one-off | 9,388 | 2 | centre of the foot at ground level; the sign faces -Y (Unreal: +Y) |
@@ -103,7 +103,7 @@ DecalSize = (20, 50, 50) for the 1 m decals          // half sizes in centimetre
 | ORRA-0499_MeridianTrailSign | primary | 0.94 x 0.94 x 2.4 | one-off | 8,176 | 5 | centre of the foot at ground level; the sign faces -Y (Unreal: +Y), the brass line runs along Y |
 | ORRA-0500_CivicFlag | primary | 2.84 x 1.48 x 7.45 | one-off | 11,208 | 5 | centre of the foot at ground level; the flag flies along +X |
 | ORRA-0481_WelcomeSign_Blank | companion | 3.3 x 0.91 x 2.33 | one-off | 31,444 | 4 | centre between the piers at ground level; the sign faces -Y (Unreal: +Y) |
-| ORRA-0482_CooperativeSignboard_Blank | companion | 3.12 x 0.16 x 0.63 | one-off | 11,464 | 1 | centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y) |
+| ORRA-0482_CooperativeSignboard_Blank | companion | 3.12 x 0.16 x 0.61 | one-off | 11,464 | 1 | centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y) |
 | ORRA-0483_MarketDirectionSign_Blank | companion | 1.35 x 0.37 x 2.88 | one-off | 6,636 | 3 | centre of the post at ground level; the arrow points along +X |
 | ORRA-0484_RiverCrossingMarker_Blank | companion | 1.58 x 0.83 x 1.87 | one-off | 8,330 | 2 | centre of the stone at ground level; the sign faces -Y (Unreal: +Y) |
 | ORRA-0485_FarmRouteMarker_Blank | companion | 0.99 x 0.85 x 2.01 | one-off | 7,684 | 2 | centre of the foot at ground level; the sign faces -Y (Unreal: +Y) |
@@ -119,7 +119,7 @@ DecalSize = (20, 50, 50) for the 1 m decals          // half sizes in centimetre
 | ORRA-0491_ClinicHoursSign_Closed | companion | 0.56 x 0.1 x 1.02 | one-off | 9,940 | 2 | centre of the back on the wall line y = 0; the sign faces -Y (Unreal: +Y) |
 | ORRA-0488_TownMapBoard_Empty | companion | 1.82 x 1.26 x 2.42 | one-off | 13,160 | 4 | between the two posts' front at ground level; readers stand on the -Y side (Unreal: +Y) |
 | ORRA-0488_TownMapBoard_MapSheet | companion | 1.11 x 0.58 x 0.46 | one-off | 12 | 0 | same origin as ORRA-0488_TownMapBoard: put both at the same place |
-| ORRA-0500_CivicFlag_Pole | companion | 1.48 x 1.48 x 7.45 | one-off | 7,808 | 5 | centre of the foot at ground level; the flag flies along +X |
+| ORRA-0500_CivicFlag_Pole | companion | 1.48 x 1.48 x 7.45 | one-off | 7,940 | 5 | centre of the foot at ground level; the flag flies along +X |
 | ORRA-0500_CivicFlag_Cloth | companion | 2.1 x 0 x 1.4 | one-off | 2,920 | 0 | upper corner at the pole; the cloth runs along +X and hangs down |
 | ORRA-0487_LaneNumberSign_Tile0 | companion | 0.09 x 0.02 x 0.15 | one-off | 904 | 1 | centre of the back; fits the fields of ORRA-0487 at x = 0 and x = 0.100, y = -0.026 |
 | ORRA-0487_LaneNumberSign_Tile1 | companion | 0.09 x 0.02 x 0.15 | one-off | 708 | 1 | centre of the back; fits the fields of ORRA-0487 at x = 0 and x = 0.100, y = -0.026 |
@@ -306,3 +306,4 @@ The pieces named here were built again; import them again if you already have th
 
 * The letters O, 0 and 8 no longer have a notch where the ring closes. This changes `0481`, `0482`, `0484`, `0487`, `0488`, `0489`, `0491`, `0492`, `0493`, `0496`, `0497` and `0500` where they carry such a letter or number. The outer size of some plates changes by up to 1.3 mm. Origin, connection points, collision and material names are unchanged.
 * `0494_CraftsEmblem`: on the head of the mallet, the grain of the wood now runs along the board, before it ran across it.
+* Parts that hung free in the air now touch what carries them: the copper cap of `0482_CooperativeSignboard`, the scroll of `0483_MarketDirectionSign`, the arm of `0486_MountainTrailMarker` (32 to 37 mm) and the scroll of `0493_LibrarySign` (20 mm), each also in the version without writing. The sun of the sign over `0492_SchoolEntranceSign` and the mark on top of `0500_CivicFlag_Pole` are joined to their ring. The arm that carries the lantern of `0488_TownMapBoard` is fixed to the roof battens (19 mm below them before). The lower stay of `0493_LibrarySign` no longer runs through the book, and the paint bands and the rope of `0486_MountainTrailMarker` follow the crooked pole (in the version without writing the wood stood out through them). Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0482_CooperativeSignboard` 18 mm lower, `0482_CooperativeSignboard_Blank` 18 mm lower.

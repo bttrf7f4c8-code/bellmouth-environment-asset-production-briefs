@@ -34,6 +34,8 @@ def beast(fn, zm, lens=60, fill=.80, az=-62, hulls=None, up=.18, notes="", close
         d = fn(seed, **kw); V = np.concatenate(d["buf"].V); JOINTS.update({NOW[0]: d["joints"]} if d.get("joints") else {}); lo, hi = V.min(0), V.max(0); h = hulls or [box_hull(lo[0], hi[0], lo[1], hi[1], max(lo[2], 0), hi[2])]; return res(d["buf"], h, pivot=pivot, view=dict(small(zm, lens, fill, up, az=az), **v), close=close, notes=notes, joints=d.get("joints"))
     return build
 def saddle(seed): d = pack_saddle(seed); return res(d["buf"], d["hulls"], pivot="same pivot as ORRA-0436_PackAnimal: put both at the same place", view=dict(small(1.10, 60, 1.0, .35, az=-62)), notes="Pack saddle for the pack animal: blanket, pad, two cross trees with side boards, girths, breast strap and breeching. Shaped on the animal's own surface, so it fits without adjusting.")
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 B = FBatch("Batch_017", "Local wildlife and lore ruins", __file__, grid=.05)
 ROWS = [(421, "Shorebird", "Small shorebird resting mesh", beast(shorebird_mesh, .05, lens=85, up=.10, az=-58, fill=.9, pivot="under the body on the ground, looking along +X", notes="Small shorebird sitting on the ground, 0.26 m from bill to tail. The legs are folded under the feathers and not modelled.", close=dict(at=(.05, 0, .075), dist=.26, pitch=10, az=-50))),
         (422, "MarshBird", "Long-legged marsh bird static mesh", beast(marshbird_mesh, .50, fill=.99, notes="Tall marsh bird standing, 0.88 m high.", close=dict(at=(.17, 0, .80), dist=.62, pitch=5, az=-52))),

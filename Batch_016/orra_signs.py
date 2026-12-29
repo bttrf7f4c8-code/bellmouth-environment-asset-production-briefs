@@ -81,10 +81,10 @@ def frame4(b, w, h, c, fw, ft, seed, mat=OILED, over=.0):
     for s in (-1, 1): beam(b, c + [-w / 2 - fw - over, 0, s * (h / 2 + fw / 2)], c + [w / 2 + fw + over, 0, s * (h / 2 + fw / 2)], ft, fw, mat, key_seed(seed, "h", s), **SK); beam(b, c + [s * (w / 2 + fw / 2), 0, -h / 2 + .0004], c + [s * (w / 2 + fw / 2), 0, h / 2 - .0004], fw, ft - .003, mat, key_seed(seed, "v", s), up=Y, **SK)
     return b
 def footstone(b, x, y, seed, s=.30, h=.16, sink=.05): return block(b, (s, s, h), (x, y, h / 2 - sink), mat=LIME, seed=seed, r=.020, step=.05, amp=.005, chips=.012, moss=.25)
-def civic(b, c, s, seed, mat=BRASS, n=(0, -1, 0)):
-    """Civic mark of the towns, our own drawing: ring, low sun with rays, two waves. Same as in Batch_013 and Batch_015. s = radius."""
+def civic(b, c, s, seed, mat=BRASS, n=(0, -1, 0), free=False):
+    """Civic mark of the towns, our own drawing: ring, low sun with rays, two waves. Same as in Batch_013 and Batch_015. s = radius. free = stands free: the rays reach the sun."""
     M = plane(c, n, s); q = PBuf(); raised(q, M, _ring(1.), .11 * s, .09 * s, seed, mat, 0., 8, .02 * s); P, nn = M; e = unit(P([(1, 0)])[0] - P([(0, 0)])[0]); u = np.cross(nn, e); prism(q, A([(.34 * math.cos(t), .02 + .34 * math.sin(t)) for t in np.linspace(0, np.pi, 15)]) * s, (P([(0, 0)])[0] + nn * .055 * s, np.stack([e, u, nn], 1)), .06 * s, mat, seed)
-    for i, t in enumerate(np.linspace(.35, np.pi - .35, 5)): raised(q, M, [(.46 * math.cos(t), .02 + .46 * math.sin(t)), (.70 * math.cos(t), .02 + .70 * math.sin(t))], .075 * s, .06 * s, key_seed(seed, i), mat, 0., 8, .012 * s)
+    for i, t in enumerate(np.linspace(.35, np.pi - .35, 5)): raised(q, M, [((.32 if free else .46) * math.cos(t), .02 + (.32 if free else .46) * math.sin(t)), (.70 * math.cos(t), .02 + .70 * math.sin(t))], .075 * s, .06 * s, key_seed(seed, i), mat, 0., 8, .012 * s)
     for y0, w in ((-.22, .84), (-.50, .66)): raised(q, M, [(x, y0 + .07 * math.sin(x * 8.2)) for x in np.linspace(-w, w, 21)], .085 * s, .06 * s, seed + 3, mat, 0., 8, .012 * s)
     return b.merge(q)
 def _ring(r, n=41): t = np.linspace(0, 2 * np.pi, n); return [(r * math.cos(a), r * math.sin(a)) for a in t]

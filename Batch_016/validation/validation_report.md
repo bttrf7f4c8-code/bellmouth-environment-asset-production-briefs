@@ -27,7 +27,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0479_DecalDirtBoots | PASS | 2 | 0 | 1.00 x 1.00 x 0.00 |  |
 | ORRA-0480_DecalPlasterCracks | PASS | 2 | 0 | 1.00 x 0.00 x 1.00 |  |
 | ORRA-0481_WelcomeSign | PASS | 36940 | 4 | 3.31 x 0.91 x 2.33 |  |
-| ORRA-0482_CooperativeSignboard | WARN | 16904 | 1 | 3.12 x 0.16 x 0.63 | WARN `degenerate_triangles`: 6 of 16904 triangles have (near) zero area |
+| ORRA-0482_CooperativeSignboard | WARN | 16904 | 1 | 3.12 x 0.16 x 0.61 | WARN `degenerate_triangles`: 6 of 16904 triangles have (near) zero area |
 | ORRA-0483_MarketDirectionSign | PASS | 10356 | 3 | 1.35 x 0.36 x 2.88 |  |
 | ORRA-0484_RiverCrossingMarker | PASS | 12366 | 2 | 1.52 x 0.89 x 1.87 |  |
 | ORRA-0485_FarmRouteMarker | WARN | 9388 | 2 | 1.04 x 0.74 x 2.01 | WARN `texel_density`: M_BM_RopeFibre: 3.14x the density its 0.125 m tile implies |
@@ -47,7 +47,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0499_MeridianTrailSign | WARN | 8176 | 5 | 0.94 x 0.94 x 2.40 | WARN `texel_density`: M_BM_SignField: 2.97x the density its 1.0 m tile implies |
 | ORRA-0500_CivicFlag | WARN | 11208 | 5 | 2.84 x 1.48 x 7.45 | WARN `texel_density`: M_BM_RopeFibre: 3.44x the density its 0.125 m tile implies |
 | ORRA-0481_WelcomeSign_Blank | PASS | 31444 | 4 | 3.30 x 0.91 x 2.33 |  |
-| ORRA-0482_CooperativeSignboard_Blank | WARN | 11464 | 1 | 3.12 x 0.16 x 0.63 | WARN `degenerate_triangles`: 6 of 11464 triangles have (near) zero area |
+| ORRA-0482_CooperativeSignboard_Blank | WARN | 11464 | 1 | 3.12 x 0.16 x 0.61 | WARN `degenerate_triangles`: 6 of 11464 triangles have (near) zero area |
 | ORRA-0483_MarketDirectionSign_Blank | PASS | 6636 | 3 | 1.35 x 0.37 x 2.88 |  |
 | ORRA-0484_RiverCrossingMarker_Blank | PASS | 8330 | 2 | 1.58 x 0.83 x 1.87 |  |
 | ORRA-0485_FarmRouteMarker_Blank | WARN | 7684 | 2 | 0.99 x 0.85 x 2.01 | WARN `texel_density`: M_BM_RopeFibre: 3.14x the density its 0.125 m tile implies |
@@ -63,7 +63,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0491_ClinicHoursSign_Closed | PASS | 9940 | 2 | 0.56 x 0.10 x 1.02 |  |
 | ORRA-0488_TownMapBoard_Empty | PASS | 13160 | 4 | 1.82 x 1.26 x 2.42 |  |
 | ORRA-0488_TownMapBoard_MapSheet | WARN | 12 | 0 | 1.11 x 0.58 x 0.46 | WARN `pivot`: origin is 0.794 m outside the bounds |
-| ORRA-0500_CivicFlag_Pole | WARN | 7808 | 5 | 1.48 x 1.48 x 7.45 | WARN `texel_density`: M_BM_RopeFibre: 3.44x the density its 0.125 m tile implies |
+| ORRA-0500_CivicFlag_Pole | WARN | 7940 | 5 | 1.48 x 1.48 x 7.45 | WARN `texel_density`: M_BM_RopeFibre: 3.44x the density its 0.125 m tile implies |
 | ORRA-0500_CivicFlag_Cloth | PASS | 2920 | 0 | 2.10 x 0.00 x 1.40 |  |
 | ORRA-0487_LaneNumberSign_Tile0 | PASS | 904 | 1 | 0.09 x 0.02 x 0.15 |  |
 | ORRA-0487_LaneNumberSign_Tile1 | PASS | 708 | 1 | 0.09 x 0.02 x 0.15 |  |

@@ -51,7 +51,7 @@ One companion mesh comes with them: the hall bench folded flat.
 | ORRA-0357_AssemblyLectern | primary | 0.8 x 0.96 x 1.44 | one-off | 9,668 | 3 | centre of the body at floor level; the front faces -Y (Unreal: +Y), the speaker stands on the step behind |
 | ORRA-0358_FoldingBench | primary | 1.6 x 0.33 x 0.45 | one-off | 4,032 | 3 | centre at floor level |
 | ORRA-0359_BulletinBoard | primary | 1.63 x 0.12 x 1.25 | one-off | 7,444 | 1 | wall plane at the lower edge of the pin field, middle; it faces -Y (Unreal: +Y); hang it at 0.95 m |
-| ORRA-0360_LibraryReadingDesk | primary | 2 x 1.1 x 1.32 | one-off | 16,180 | 4 | centre at floor level; both long sides are for readers |
+| ORRA-0360_LibraryReadingDesk | primary | 2 x 1.1 x 1.29 | one-off | 16,180 | 4 | centre at floor level; both long sides are for readers |
 | ORRA-0358_FoldingBench_Folded | companion | 1.6 x 0.09 x 0.33 | one-off | 3,712 | 1 | lower long edge, middle; the seat faces -Y (Unreal: +Y), stack several with 9 cm distance |
 | ORRA-0361_ProduceCrate | primary | 1.28 x 0.78 x 0.89 | one-off | 36,122 | 2 | centre at floor level; the low side faces the customer on -Y (Unreal: +Y) |
 | ORRA-0362_FishBaskets | primary | 0.79 x 0.49 x 0.46 | one-off | 40,080 | 1 | centre of the underside |
@@ -214,3 +214,4 @@ The pieces named here were built again; import them again if you already have th
 
 * `0354_ClinicWallCabinet`: the joints in the back are closed. `0374_BreadCrate`: on the corner posts, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.
 * `0379_ClosedStallCover` and `0368_SackStack`: the necks of the tied sacks are closed. Origin, size, connection points, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: the iron brackets of `0341_SchoolDesk` (30 mm), the handle of `0346_SchoolBell`, paper and rolls of `0351_ClinicCounter`, the corner irons of `0352_ExaminationCot`, shades and rail of `0360_LibraryReadingDesk`, one fruit and the loose leaves in `0364_FruitBasket`, the bowls of `0366_PotteryStand`, the shelf of `0369_OilJars` and the cord of `0379_ClosedStallCover` (9 to 30 mm). Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0360_LibraryReadingDesk` 31 mm lower.

@@ -25,7 +25,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0397_SpecimenJar | WARN | 3674 | 1 | 0.14 x 0.13 x 0.29 | WARN `texel_density`: M_BM_RopeFibre: 5.49x the density its 0.125 m tile implies |
 | ORRA-0398_MineralTray | PASS | 7046 | 1 | 0.60 x 0.51 x 0.09 |  |
 | ORRA-0399_SupplyRoll | WARN | 9234 | 1 | 0.97 x 0.27 x 0.30 | WARN `texel_density`: M_BM_RopeFibre: 3.42x the density its 0.125 m tile implies; M_BM_NoticePaper: 0.179x the density its 0.6 m tile implies |
-| ORRA-0400_SalvageBin | WARN | 14528 | 2 | 0.95 x 0.58 x 0.58 | WARN `uv_area`: 124 of 14528 triangles (0.85%) have no UV area<br>WARN `texel_density`: M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
+| ORRA-0400_SalvageBin | WARN | 14528 | 2 | 0.95 x 0.58 x 0.56 | WARN `uv_area`: 124 of 14528 triangles (0.85%) have no UV area<br>WARN `texel_density`: M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies; M_BM_RopeFibre: 6.67x the density its 0.125 m tile implies |
 
 ## Batch-level
 

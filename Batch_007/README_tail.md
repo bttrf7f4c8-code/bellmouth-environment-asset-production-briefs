@@ -13,3 +13,9 @@
 The pieces named here were built again; import them again if you already have them.
 
 * `0176_FallenLog`: the hollow and broken ends are closed between bark and wood; before, one could look behind the bark. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* Parts that hung free in the air now touch what carries them: the loose twigs of `0163_OakSapling`, `0195_SpinyShrub` and `0199_TwigScatter` start on a branch or lie on the ground (9 to 32 mm). Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0163_OakSapling` 6 mm less deep and 10 mm lower.

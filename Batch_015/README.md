@@ -47,17 +47,17 @@ Y is given as in the FBX; in Unreal its sign is turned round.
 | ORRA-0409_OarSet | primary | 2.6 x 1.13 x 0.57 | one-off | 7,096 | 3 | centre on the ground |
 | ORRA-0410_BoatRudder | primary | 1.61 x 0.92 x 2.23 | one-off | 5,840 | 3 | on the ground under the rudder's leading edge |
 | ORRA-0405_PassengerFerry | primary | 15.22 x 4.61 x 7 | one-off | 110,580 | 26 | on the waterline amidships; the bow points to +X, the side with the ladder is -Y |
-| ORRA-0407_CoveredRiverboat | primary | 11.98 x 2.55 x 2.85 | one-off | 60,404 | 21 | on the waterline amidships; the bow points to +X |
+| ORRA-0407_CoveredRiverboat | primary | 11.98 x 2.55 x 2.85 | one-off | 60,624 | 21 | on the waterline amidships; the bow points to +X |
 | ORRA-0412_StationPlatform | primary | 4 x 3.08 x 0.8 | one-off | 15,750 | 1 | on the ground in the middle of the module; the track side is -Y (Unreal: +Y) |
 | ORRA-0413_RailStraight | primary | 4 x 2.3 x 0.28 | one-off | 22,426 | 3 | start of the piece on the centre line, on the ground; the track runs along +X |
 | ORRA-0414_RailCurve | primary | 5.03 x 3.13 x 0.28 | one-off | 25,978 | 7 | start of the piece on the centre line, on the ground; it leaves along +X and turns to +Y (Unreal: -Y) |
 | ORRA-0415_RailSwitch | primary | 6.01 x 3.97 x 1.18 | one-off | 53,970 | 6 | start of the piece on the centre line, on the ground; the main track runs along +X, the branch leaves to +Y (Unreal: -Y) |
 | ORRA-0411_CargoPallet | primary | 1.21 x 0.99 x 0.15 | one-off | 5,544 | 1 | centre of the underside |
-| ORRA-0416_WaitingPavilion | primary | 5.69 x 3.35 x 3.5 | one-off | 69,916 | 7 | centre of the shelter on the floor; long sides face -Y and +Y |
+| ORRA-0416_WaitingPavilion | primary | 5.67 x 3.35 x 3.5 | one-off | 70,132 | 7 | centre of the shelter on the floor; long sides face -Y and +Y |
 | ORRA-0417_TimetableBoard | primary | 2.12 x 0.68 x 2.47 | one-off | 34,172 | 3 | centre between the posts on the floor; the board faces -Y (Unreal: +Y) |
-| ORRA-0418_FreightCarriage | primary | 4.33 x 1.96 x 2.78 | one-off | 58,762 | 5 | on the ground under the middle of the carriage; the length runs along X. Put it on the centre line of the track: the wheels stand on the rails of ORRA-0413 to 0415 |
+| ORRA-0418_FreightCarriage | primary | 4.33 x 1.93 x 2.78 | one-off | 58,762 | 5 | on the ground under the middle of the carriage; the length runs along X. Put it on the centre line of the track: the wheels stand on the rails of ORRA-0413 to 0415 |
 | ORRA-0419_LuggageTrolley | primary | 2.04 x 0.81 x 1.02 | one-off | 18,946 | 6 | centre between the wheels on the ground; the draw bar points to +X |
-| ORRA-0420_TrailWaystation | primary | 4.26 x 3.23 x 2.87 | one-off | 67,286 | 8 | centre of the shelter on the ground; the open side faces -Y (Unreal: +Y) |
+| ORRA-0420_TrailWaystation | primary | 4.26 x 3.23 x 2.87 | one-off | 67,334 | 8 | centre of the shelter on the ground; the open side faces -Y (Unreal: +Y) |
 | ORRA-0405_PassengerFerry_Funnel | companion | 1.35 x 1.36 x 1.61 | one-off | 4,056 | 1 | centre of the foot; put it on the `funnel` point of the ferry, 0.55 m behind amidships |
 | ORRA-0412_StationPlatform_Steps | companion | 1.4 x 3.03 x 1.61 | one-off | 5,988 | 4 | on the ground at the end of the platform, middle; the steps go down along +X |
 | ORRA-0413_RailStraight_2m | companion | 2 x 2.3 x 0.28 | one-off | 13,474 | 3 | start of the piece on the centre line, on the ground; the track runs along +X |
@@ -175,3 +175,9 @@ Warnings:
 The pieces named here were built again; import them again if you already have them.
 
 * `0413_RailStraight` (4 m and 2 m), `0414_RailCurve` and `0415_RailSwitch`: the sawn end of the rail is closed over its whole height; before, the web was open. In `0413` and `0414` the marks on the rail head lie 1 mm deeper, so they no longer share a plane with it. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* Parts that hung free in the air now touch what carries them: the bolts of `0402_FreightWagon` (12 and 45 mm), two clods in `0403_Wheelbarrow`, the brass strips of `0405_PassengerFerry`, the cross bar of `0409_OarSet` (35 mm), the brackets of `0417_TimetableBoard`, boards, steps, handles and lamp hooks of `0418_FreightCarriage` (the steps hung 88 mm below the sole) and rope, boards and pegs of `0420_TrailWaystation`. The free-standing mark on `0405_PassengerFerry`, `0407_CoveredRiverboat` and `0416_WaitingPavilion` has a thin bar behind it that carries sun and waves (they stood loose in the ring), and the columns of `0416_WaitingPavilion` reach their beam. The two lanterns of `0407_CoveredRiverboat` hang on a rod from the roof hoops; they hung in the air 7 cm below them. Two gaps one could look through are shut: between the boards of the barrow tray and in the corner piers of the waystation. Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0416_WaitingPavilion` 19 mm shorter, `0418_FreightCarriage` 26 mm less deep.

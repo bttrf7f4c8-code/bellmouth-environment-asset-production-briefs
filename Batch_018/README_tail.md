@@ -58,3 +58,4 @@ The pieces named here were built again; import them again if you already have th
 The pieces named here were built again; import them again if you already have them.
 
 * `0077_TileBorder_End`, `0227_WindowWall_SlideShutter`, both leaves of `0228_DoorwayWall` and `0230_AngledCorner_Floor`: faces that lay in the same plane and could flicker are now 0.5 to 2 mm apart. `0232_RidgeJoint_2m` and `0232_RidgeJoint_End`: on the two ridge boards, the grain of the wood now runs along the board, before it ran across it. Origin, connection points, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: three shelves of `0062_ProvisionsStore_Front` (14 and 24 mm) and the wall plate of `0239_LeanToStore_2m`; its lead flashing follows the wall down to the roof. Origin, module size, connection points, collision and material names are unchanged.

@@ -60,11 +60,11 @@ and a tanner. Two companion meshes come with them: the mattresses of the two bed
 | ORRA-0327_CeramicKiln | primary | 2.72 x 2.59 x 3.06 | one-off | 28,704 | 7 | centre at ground level; the bricked-up door faces -Y (Unreal: +Y) |
 | ORRA-0328_PottersWheel | primary | 1.12 x 1.15 x 1.03 | one-off | 12,336 | 8 | centre of the wheel at floor level; the seat is on -Y (Unreal: +Y) |
 | ORRA-0329_PotteryDryingRack | primary | 1.59 x 0.46 x 1.8 | one-off | 36,500 | 8 | centre at floor level |
-| ORRA-0330_SailCuttingTable | primary | 2.6 x 1.19 x 1 | one-off | 20,652 | 5 | centre at floor level |
+| ORRA-0330_SailCuttingTable | primary | 2.6 x 1.19 x 0.99 | one-off | 20,652 | 5 | centre at floor level |
 | ORRA-0331_SailclothRoll | primary | 2.38 x 0.4 x 0.33 | one-off | 26,376 | 1 | centre at ground level; the roll lies along X |
 | ORRA-0332_SailRepairPanel | primary | 2.04 x 0.32 x 2.23 | one-off | 25,524 | 0 | wall plane at floor level, in the middle (the spar is at z = 2.27) |
 | ORRA-0333_TailorsForm | primary | 0.48 x 0.42 x 1.72 | one-off | 14,136 | 3 | centre at floor level; the front is on -Y (Unreal: +Y) |
-| ORRA-0334_FloorLoom | primary | 1.31 x 1.1 x 1.56 | one-off | 18,320 | 2 | centre at floor level; the weaver sits on -Y (Unreal: +Y) |
+| ORRA-0334_FloorLoom | primary | 1.28 x 1.1 x 1.56 | one-off | 18,320 | 2 | centre at floor level; the weaver sits on -Y (Unreal: +Y) |
 | ORRA-0335_ThreadSpools | primary | 0.46 x 0.42 x 0.24 | one-off | 22,372 | 1 | centre of the tray, standing surface |
 | ORRA-0336_TannerWorktable | primary | 1.86 x 0.92 x 1.05 | one-off | 26,808 | 4 | centre at floor level |
 | ORRA-0337_ClampBench | primary | 1.4 x 0.77 x 1.11 | one-off | 12,518 | 8 | centre at floor level; the vise is on -Y (Unreal: +Y) |
@@ -198,3 +198,4 @@ The pieces named here were built again; import them again if you already have th
 
 * `0306_Wardrobe`, `0307_DrawerChest` and `0338_SmallPartsCabinet`: a thin loose tongue inside the boards closes the open joints of 4 mm, so no light comes through. `0307` and `0312_Bookshelf`: sides and back now reach the underside of the top; `0307` also has a bottom board. Origin, size, connection points, collision and material names are unchanged.
 * `0310_DiningChair`: in the two bent rails of the back, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: the rings of `0314_CurtainRail` hang on the rail; the sewn squares of `0315_DoorHanging`, the two pots of `0328_PottersWheel`, the canvas of `0330_SailCuttingTable` and the pedals of `0334_FloorLoom` (9 to 27 mm). Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0330_SailCuttingTable` 10 mm lower, `0334_FloorLoom` 31 mm shorter.

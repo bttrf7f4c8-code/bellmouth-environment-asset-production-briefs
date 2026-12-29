@@ -47,7 +47,7 @@ Twenty families, rows 0381 to 0400: crates, barrels, jars, bags and cases that m
 | ORRA-0397_SpecimenJar | primary | 0.14 x 0.13 x 0.29 | one-off | 3,674 | 1 | centre of the underside |
 | ORRA-0398_MineralTray | primary | 0.6 x 0.51 x 0.09 | one-off | 7,046 | 1 | centre of the underside |
 | ORRA-0399_SupplyRoll | primary | 0.97 x 0.27 x 0.3 | one-off | 9,234 | 1 | centre underneath, the roll lies along X |
-| ORRA-0400_SalvageBin | primary | 0.95 x 0.58 x 0.58 | one-off | 14,528 | 2 | centre of the underside |
+| ORRA-0400_SalvageBin | primary | 0.95 x 0.58 x 0.56 | one-off | 14,528 | 2 | centre of the underside |
 
 ### Notes per asset
 
@@ -150,3 +150,4 @@ The pieces named here were built again; import them again if you already have th
 
 * `0395_LeatherSatchel`: the flap is now sewn to the back, goes over the top and hangs down in front with a stitched edge; before, it lay on the bag as a loose sheet with the papers standing through it. The papers now stand in a flat pocket on the back. Origin, size, connection points, collision and material names are unchanged.
 * `0387_OpenBarrel`: on the two staves with a handle hole, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: the label of `0381_SmallCrate` (16 mm) and the scrap in `0400_SalvageBin`, which comes to rest on what lies below it (9 to 20 mm). Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0381_SmallCrate` 9 mm shorter, `0400_SalvageBin` 14 mm lower.

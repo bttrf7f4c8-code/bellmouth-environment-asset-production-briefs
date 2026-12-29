@@ -41,7 +41,7 @@ benches and everything else that stands in a street or a yard. Five small compan
 | ORRA-0213_PaleOrchardFence | primary | 2.05 x 0.11 x 1.38 | 2 x 0 x 0 | 8,724 | 1 | start of the fence line at ground level |
 | ORRA-0214_WattleFence | primary | 2.08 x 0.08 x 1.43 | 2 x 0 x 0 | 26,056 | 1 | start of the fence line at ground level |
 | ORRA-0215_FieldGatePosts | primary | 4.42 x 0.19 x 2.02 | one-off | 1,704 | 2 | centre of the hinge post at ground level |
-| ORRA-0216_SeedlingGreenhouse | primary | 3.5 x 2.04 x 2.33 | one-off | 37,514 | 9 | centre of the floor at ground level; the door is on +X |
+| ORRA-0216_SeedlingGreenhouse | primary | 3.5 x 2.04 x 2.33 | one-off | 37,890 | 9 | centre of the floor at ground level; the door is on +X |
 | ORRA-0217_CompostBin | primary | 1.25 x 1.95 x 1.45 | 1.2 x 0 x 0 | 9,184 | 1 | centre of the bin at ground level; the open front faces -Y (Unreal: +Y) |
 | ORRA-0218_ToolShelter | primary | 2.66 x 1.59 x 2.48 | one-off | 18,674 | 4 | centre of the floor at ground level; open side faces -Y (Unreal: +Y) |
 | ORRA-0219_FruitBasket | primary | 0.51 x 0.46 x 0.36 | one-off | 25,679 | 1 | centre of the base at ground level |
@@ -49,7 +49,7 @@ benches and everything else that stands in a street or a yard. Five small compan
 | ORRA-0211_LogFlume_Water | companion | 3.12 x 0.22 x 0.07 | 3 x 0 x -0.06 | 468 | 0 | same as ORRA-0211_LogFlume |
 | ORRA-0215_FieldGateLeaf | companion | 2.83 x 0.09 x 1.17 | one-off | 3,690 | 1 | hinge line at ground level; the leaf runs along +X |
 | ORRA-0220_HayBaleSingle | companion | 1.02 x 0.56 x 0.45 | one-off | 4,916 | 1 | centre of the base at ground level |
-| ORRA-0261_WroughtStreetLamp | primary | 0.52 x 0.96 x 3.44 | one-off | 14,852 | 2 | centre of the base at ground level |
+| ORRA-0261_WroughtStreetLamp | primary | 0.52 x 0.94 x 3.44 | one-off | 14,852 | 2 | centre of the base at ground level |
 | ORRA-0262_CourtyardBollardLight | primary | 0.42 x 0.42 x 1.05 | one-off | 2,328 | 1 | centre of the base at ground level |
 | ORRA-0263_SuspendedLantern | primary | 0.16 x 0.19 x 0.63 | one-off | 5,200 | 1 | fixing point of the hook, the lantern hangs below it |
 | ORRA-0264_GlassPendantLamp | primary | 0.33 x 0.33 x 1.16 | one-off | 5,492 | 1 | ceiling plate, the lamp hangs below it |
@@ -68,7 +68,7 @@ benches and everything else that stands in a street or a yard. Five small compan
 | ORRA-0277_RopeClothesline | primary | 4.26 x 1.04 x 2.62 | 4 x 0 x 0 | 25,860 | 2 | first post at ground level, line runs along +X |
 | ORRA-0278_CourtyardShadeCanopy | primary | 4.93 x 4.93 x 3.6 | one-off | 17,318 | 4 | centre of the shaded area at ground level |
 | ORRA-0279_OutdoorDryingRack | primary | 2.2 x 1.1 x 1.96 | one-off | 74,573 | 1 | centre of the base at ground level |
-| ORRA-0280_ShiftBellHousing | primary | 1.39 x 1.06 x 3.14 | one-off | 15,432 | 4 | centre of the base at ground level; the bell sign faces -Y (Unreal: +Y) |
+| ORRA-0280_ShiftBellHousing | primary | 1.39 x 1.06 x 3.08 | one-off | 15,432 | 4 | centre of the base at ground level; the bell sign faces -Y (Unreal: +Y) |
 | ORRA-0277_RopeClothesline_Empty | companion | 4.27 x 1.04 x 2.62 | 4 x 0 x 0 | 7,220 | 2 | first post at ground level, line runs along +X |
 | ORRA-0280_ShiftBell | companion | 0.62 x 0.51 x 1.09 | one-off | 6,422 | 1 | axle of the bell; it swings round local X |
 
@@ -122,31 +122,33 @@ benches and everything else that stands in a street or a yard. Five small compan
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BarkFissured | 1.0 | 1024 px |
-| M_BM_BrassAged | 0.5 | 512 px |
-| M_BM_CandleWax | 0.25 | 256 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_ClothStriped | 1.0 | 1024 px |
-| M_BM_FoliageAtlas | 1.0 | 2048 px |
-| M_BM_GlazedCeramic | 0.5 | 1024 px |
-| M_BM_HarborCopperPatina | 1.0 | 1024 px |
-| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_NoticePaper | 0.6 | 1024 px |
-| M_BM_PaintSageGreen | 1.0 | 1024 px |
-| M_BM_PaintSlateBlue | 1.0 | 1024 px |
-| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_SailCanvas | 1.0 | 1024 px |
-| M_BM_SoilTilled | 1.0 | 1024 px |
-| M_BM_StrawPacked | 0.5 | 1024 px |
-| M_BM_Terracotta | 0.5 | 1024 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
-| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_WillowRod | 0.25 | 512 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BarkFissured | 1.0 | 1024 px |  |
+| M_BM_BrassAged | 0.5 | 512 px |  |
+| M_BM_CandleWax | 0.25 | 256 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_ClothStriped | 1.0 | 1024 px |  |
+| M_BM_FoliageAtlas | 1.0 | 2048 px |  |
+| M_BM_GlazedCeramic | 0.5 | 1024 px |  |
+| M_BM_HarborCopperPatina | 1.0 | 1024 px |  |
+| M_BM_LampGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LampGlow | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_NoticePaper | 0.6 | 1024 px |  |
+| M_BM_PaintSageGreen | 1.0 | 1024 px |  |
+| M_BM_PaintSlateBlue | 1.0 | 1024 px |  |
+| M_BM_PaneGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_SailCanvas | 1.0 | 1024 px |  |
+| M_BM_SoilTilled | 1.0 | 1024 px |  |
+| M_BM_StrawPacked | 0.5 | 1024 px |  |
+| M_BM_Terracotta | 0.5 | 1024 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
+| M_BM_WaterFilm | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_WillowRod | 0.25 | 512 px |  |
 
 ## What was checked
 
@@ -190,3 +192,9 @@ Warnings:
 * The pool of light from a lamp is not baked in. Without a point light the glass glows but lights nothing.
 * Lamps and lanterns are close relatives of `ORRA-0255` and `ORRA-0256` in Batch_010. They were drawn differently on purpose; the catalog asks for both.
 * The bell (0280) makes no sound and its swing is not animated.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* Parts that hung free in the air now touch what carries them: the hinge parts of `0215_FieldGateLeaf`, the three tools in `0218_ToolShelter` (32 to 139 mm in front of the wall), the scroll of `0261_WroughtStreetLamp`, the scroll of `0266_ShieldWallSconce` (it lies on its arm), the feet of `0268_PublicTimberBench`, the seat back of `0270_CoveredWaitingBench`, the roof of `0275_CityNoticeboard`, the arm of `0276_DirectionalSignpost` and the copper roof of `0280_ShiftBellHousing` (45 mm). The wires of `0213_PaleOrchardFence` lie on the pales, and the open door of `0216_SeedlingGreenhouse` hangs on two strap hinges (it stood 21 mm beside its post without any). Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0215_FieldGateLeaf` 6 mm shorter, `0261_WroughtStreetLamp` 15 mm less deep, `0276_DirectionalSignpost` 5 mm shorter, `0280_ShiftBellHousing` 50 mm lower.

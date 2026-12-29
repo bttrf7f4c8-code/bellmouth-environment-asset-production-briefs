@@ -15,6 +15,8 @@ import roads_v1 as R1, roads_v2 as R2
 
 CAT = "Roads, pathways and circulation"
 
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 def main():
     B = Batch("Batch_011", "Bellmouth street fit set (measured uphill street and quay)", __file__); A, C = "alternate", "companion"
     add = lambda n, d, a, f, **k: B.add(n, d, a, CAT, f, **{"priority": "P1_Map_Core" if n < 1001 else "P2_Map_Variation", **k})

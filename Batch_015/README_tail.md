@@ -14,3 +14,9 @@
 The pieces named here were built again; import them again if you already have them.
 
 * `0413_RailStraight` (4 m and 2 m), `0414_RailCurve` and `0415_RailSwitch`: the sawn end of the rail is closed over its whole height; before, the web was open. In `0413` and `0414` the marks on the rail head lie 1 mm deeper, so they no longer share a plane with it. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* Parts that hung free in the air now touch what carries them: the bolts of `0402_FreightWagon` (12 and 45 mm), two clods in `0403_Wheelbarrow`, the brass strips of `0405_PassengerFerry`, the cross bar of `0409_OarSet` (35 mm), the brackets of `0417_TimetableBoard`, boards, steps, handles and lamp hooks of `0418_FreightCarriage` (the steps hung 88 mm below the sole) and rope, boards and pegs of `0420_TrailWaystation`. The free-standing mark on `0405_PassengerFerry`, `0407_CoveredRiverboat` and `0416_WaitingPavilion` has a thin bar behind it that carries sun and waves (they stood loose in the ring), and the columns of `0416_WaitingPavilion` reach their beam. The two lanterns of `0407_CoveredRiverboat` hang on a rod from the roof hoops; they hung in the air 7 cm below them. Two gaps one could look through are shut: between the boards of the barrow tray and in the corner piers of the waystation. Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0416_WaitingPavilion` 19 mm shorter, `0418_FreightCarriage` 26 mm less deep.

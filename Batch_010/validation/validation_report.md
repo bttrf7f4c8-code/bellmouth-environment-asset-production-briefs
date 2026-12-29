@@ -18,8 +18,8 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0250_RainBarrel | PASS | 7920 | 2 | 0.95 x 0.85 x 2.08 |  |
 | ORRA-0251_RoofGutter_2m | PASS | 3338 | 0 | 2.00 x 0.21 x 0.17 |  |
 | ORRA-0252_WallRotorBracket | PASS | 3616 | 1 | 0.92 x 0.62 x 1.49 |  |
-| ORRA-0253_WindHouse | PASS | 33056 | 3 | 3.04 x 2.81 x 6.12 |  |
-| ORRA-0254_SolarWaterFrame | PASS | 4952 | 2 | 1.23 x 2.25 x 1.78 |  |
+| ORRA-0253_WindHouse | PASS | 33304 | 3 | 3.04 x 2.81 x 6.12 |  |
+| ORRA-0254_SolarWaterFrame | PASS | 5000 | 2 | 1.23 x 2.25 x 1.78 |  |
 | ORRA-0255_LampPostFluted | PASS | 4704 | 3 | 0.46 x 0.65 x 3.35 |  |
 | ORRA-0256_HoodedWallLantern | PASS | 5296 | 1 | 0.31 x 0.48 x 0.54 |  |
 | ORRA-0257_UtilityCabinet | PASS | 10316 | 1 | 1.26 x 0.64 x 1.83 |  |

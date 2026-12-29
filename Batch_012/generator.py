@@ -188,7 +188,7 @@ def curtain(seed):
     for j, k in enumerate(kz):                                                            # right half is tied back to the wall
         s = q(k); xm = np.interp(k, [0, .56, 1], [(c0 + c1) / 2 - .12, .735, .70]); w = np.interp(k, [0, .30, .56, .8, 1], [.78, .50, .10, .24, .30]); am = np.interp(k, [0, .56, 1], [.026, .030, .048]); yy = np.interp(k, [0, .56, 1], [y, -.050, y]); f = np.sin(u * 8 * 2 * np.pi + .6 * math.sin(3 * k)); G[:, j] = np.stack([xm + (u - .5) * w + .03 * math.sin(k * np.pi) * (u - .5), yy + am * f, zt - .045 - (zt - .075) * k + .02 * (u - .5) * math.sin(k * np.pi) * 2], 1)
     G[..., 1] = np.minimum(G[..., 1], -.006); sheet(b, G[:, ::-1], LINEN, seed + 1, .0035); a = np.arange(24) * 2 * np.pi / 24; tube(b, np.stack([.735 + .082 * np.cos(a), -.052 + .048 * np.sin(a), 0 * a + zt - .045 - (zt - .075) * .56 + .012 * np.cos(a)], 1), .009, ROPE, 7, seed, closed=True); fringe(b, [(.77, -.105, .94), (.79, -.102, .94)], -Z, .10, ROPE, seed, 5, .003); hook(b, (.82, -.022, 1.0), seed, .04, .010)
-    for x in list(xs) + list(np.linspace(.09, .80, 9)): loop(b, (x, y, zt - .008), .023, .0026, X + Y * .15, BRASS, key_seed(seed, x), 20, 6)
+    for x in list(xs) + list(np.linspace(.09, .80, 9)): loop(b, (x, y, zt - .0159), .031, .0026, X + Y * .15, BRASS, key_seed(seed, x), 20, 6)
     return res(b, [], pivot="wall plane at floor level under the middle of the rail (the rail is at z = 2.18)", view=dict(HV, az=-104, eye=1.5, refs=False, lens=42, fill=1.25, ground=False), close=dict(at=(.5, -.1, 1.5), dist=1.4, az=-100, pitch=8), notes="Iron rail 1.8 m long at 2.18 m with two linen curtains on 19 rings, one drawn, one tied back. The cloth is modelled in its folds and does not move; no collision.")
 @lean(.65)
 def door_hanging(seed):
@@ -658,6 +658,8 @@ def vent_hood(seed):
     hood = [(x, y, z) for x in (-hx, hx) for y in (-D, 0) for z in (.0, zs)]; return res(b, [[(x, y, z) for x in (-hx, hx) for y in (-D, -D + .03) for z in (0, zs)], [(x, y, z) for x in (-hx, -hx + .03) for y in (-D, 0) for z in (0, zs)], [(x, y, z) for x in (hx - .03, hx) for y in (-D, 0) for z in (0, zs)], [(x, y, zs) for x in (-hx, hx) for y in (-D, 0)] + disc_hull(r, zt, zt + .01, 8, tuple(c)), disc_hull(r + .005, zt, H, 10, tuple(c))], pivot="wall plane at the lower edge of the hood, in the middle; mount it at 1.9 to 2.0 m", view=dict(HV, **hung(.75, 42, 1.15, .10, az=-118, refs=False)), close=dict(at=(.2, -.6, .2), dist=1.3, az=-70, pitch=12), notes="Copper extraction hood over a forge or stove, 1.50 x 0.84 m, on two stays, with a 30 cm flue 1.62 m up and a damper with lever. Open below, the inside is modelled. The pipe ends open: lead it into a wall, roof or the next pipe.")
 
 # =====================================================================================
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 B = FBatch("Batch_012", "Homes, textiles, workshop and trades", __file__, grid=.5)
 def main():
     P2 = "P2_Settlement_Detail"

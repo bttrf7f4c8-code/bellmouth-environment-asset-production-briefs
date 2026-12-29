@@ -13,6 +13,8 @@ for _m in ("kit_fronts_a", "kit_fronts_b", "kit_facade", "kit_build_a", "kit_bui
     if os.path.exists(f"{HERE}/{_m}.py"): exec(f"import {_m}; globals().update({{k: v for k, v in vars({_m}).items() if not k.startswith('__')}})")
 SHOPS, BUILD = "Commerce and facade detail", "Player settlement construction kit"
 PARTS = {}                                                 # fixed mesh -> [(moving or added mesh, position, yaw or (x, y, z) angles in degrees)] for previews and scenes
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 B = Batch("Batch_018", "Shopfronts, facade details and settlement construction kit", __file__)
 SEAL = {"SailMerchant_Front", "SailMerchant_DoorLeaf", "ProvisionsStore_Front", "ProvisionsStore_DoorLeft", "ProvisionsStore_DoorRight", "BakerWindow_Hatch", "Apothecary_Front", "Apothecary_DoorLeaf", "Tailor_Front", "Tailor_DoorLeaf", "FishStall_Front", "FishStall_Flap",
         "TeaHouse_Front", "TeaHouse_Screen", "ToolKiosk_Flap", "CarpenterShop_LeftFirst", "CarpenterShop_LeftSecond", "CarpenterShop_RightFirst", "CarpenterShop_RightSecond", "CoopCounter_Body", "VendorBooth_Hooped", "DisplayShelf_Case", "HalfWall_2m", "WindowWall_2m", "DoorwayWall_2m"}      # joints of these get tongues (kit_shop.seal)

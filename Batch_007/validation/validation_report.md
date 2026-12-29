@@ -8,7 +8,7 @@ This covers the files only. Nothing here was tested in Unreal.
 |---|---|---:|---:|---|---|
 | ORRA-0161_WindShapedOak | PASS | 80320 | 4 | 6.28 x 4.60 x 4.39 |  |
 | ORRA-0162_MatureBroadOak | PASS | 174722 | 7 | 12.56 x 12.12 x 11.50 |  |
-| ORRA-0163_OakSapling | WARN | 18935 | 0 | 1.32 x 1.26 x 2.76 | WARN `normals`: 0 zero-length/non-finite, 2.43% of corners oppose their face |
+| ORRA-0163_OakSapling | WARN | 18935 | 0 | 1.32 x 1.25 x 2.75 | WARN `normals`: 0 zero-length/non-finite, 2.43% of corners oppose their face |
 | ORRA-0164_TwistedSaltPine | PASS | 65811 | 6 | 5.29 x 4.59 x 6.24 |  |
 | ORRA-0165_TallNarrowSpruce | PASS | 132733 | 4 | 3.22 x 3.28 x 12.07 |  |
 | ORRA-0166_OrchardTree | WARN | 60145 | 2 | 4.04 x 4.13 x 4.38 | WARN `uv_area`: 368 of 60145 triangles (0.61%) have no UV area |

@@ -32,7 +32,7 @@ because Nanite handles that better.
 |---|---|---|---|---|---|---|
 | ORRA-0161_WindShapedOak | primary | 6.28 x 4.6 x 4.39 | one-off | 80,320 | 4 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
 | ORRA-0162_MatureBroadOak | primary | 12.56 x 12.12 x 11.5 | one-off | 174,722 | 7 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
-| ORRA-0163_OakSapling | primary | 1.32 x 1.26 x 2.76 | one-off | 18,935 | 0 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
+| ORRA-0163_OakSapling | primary | 1.32 x 1.25 x 2.75 | one-off | 18,935 | 0 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
 | ORRA-0164_TwistedSaltPine | primary | 5.29 x 4.59 x 6.24 | one-off | 65,811 | 6 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
 | ORRA-0165_TallNarrowSpruce | primary | 3.22 x 3.28 x 12.07 | one-off | 132,733 | 4 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
 | ORRA-0166_OrchardTree | primary | 4.04 x 4.13 x 4.38 | one-off | 60,145 | 2 | centre of the trunk at ground level (z = 0); the stem goes about 0.3 m below ground |
@@ -169,3 +169,9 @@ Warnings:
 The pieces named here were built again; import them again if you already have them.
 
 * `0176_FallenLog`: the hollow and broken ends are closed between bark and wood; before, one could look behind the bark. Origin, size, connection points, collision and material names are unchanged.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* Parts that hung free in the air now touch what carries them: the loose twigs of `0163_OakSapling`, `0195_SpinyShrub` and `0199_TwigScatter` start on a branch or lie on the ground (9 to 32 mm). Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0163_OakSapling` 6 mm less deep and 10 mm lower.

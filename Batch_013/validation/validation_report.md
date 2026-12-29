@@ -25,7 +25,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0357_AssemblyLectern | PASS | 9668 | 3 | 0.80 x 0.96 x 1.44 |  |
 | ORRA-0358_FoldingBench | WARN | 4032 | 3 | 1.60 x 0.33 x 0.45 | WARN `uv_area`: 24 of 4032 triangles (0.60%) have no UV area |
 | ORRA-0359_BulletinBoard | WARN | 7444 | 1 | 1.63 x 0.12 x 1.25 | WARN `uv_area`: 59 of 7444 triangles (0.79%) have no UV area |
-| ORRA-0360_LibraryReadingDesk | PASS | 16180 | 4 | 2.00 x 1.10 x 1.32 |  |
+| ORRA-0360_LibraryReadingDesk | PASS | 16180 | 4 | 2.00 x 1.10 x 1.29 |  |
 | ORRA-0358_FoldingBench_Folded | WARN | 3712 | 1 | 1.60 x 0.09 x 0.33 | WARN `uv_area`: 24 of 3712 triangles (0.65%) have no UV area |
 | ORRA-0361_ProduceCrate | WARN | 36122 | 2 | 1.28 x 0.78 x 0.89 | WARN `texel_density`: M_BM_FoodSkins: 2.27x the density its 1.0 m tile implies |
 | ORRA-0362_FishBaskets | WARN | 40080 | 1 | 0.79 x 0.49 x 0.46 | WARN `texel_density`: M_BM_FishSkins: 3.94x the density its 1.0 m tile implies |

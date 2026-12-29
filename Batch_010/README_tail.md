@@ -17,3 +17,4 @@
 The pieces named here were built again; import them again if you already have them.
 
 * `0257_UtilityCabinet`, `0297_PantryCabinet` and `0298_SpiceRack`: a thin loose tongue inside the boards closes the open joints of 4 mm, so no light comes through in the back and the sides. The back of `0298` now reaches the top shelf. Origin, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: the leg brace of `0254_SolarWaterFrame` (24 mm; its front legs also no longer come through the back plate into the glazed box) and the scrolls under the plate rack of `0281_CastIronRange` (they sit against the plate now). In `0253_WindHouse` the cap lies on its beams, the millstone hangs on its spindle and in `0282_BreadOven` the firewood is stacked so that every log rests on others. Origin, module size, connection points, collision and material names are unchanged.

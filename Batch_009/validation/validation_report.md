@@ -4,12 +4,6 @@
 
 This covers the files only. Nothing here was tested in Unreal.
 
-**Corrected on 2026-12-27, after this check:**
-
-- `T_BM_RopeFibre_BC.png`: the tone of the three strands made a step at every repeat of the picture along the rope; it now runs on without a step.
-
-Only these pictures and the code that draws them were exchanged. Meshes, results and previews are unchanged; the previews still show the old pictures.
-
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0201_TimberVegetableBed | PASS | 23776 | 1 | 2.40 x 1.32 x 0.87 |  |
@@ -27,7 +21,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0213_PaleOrchardFence | PASS | 8724 | 1 | 2.05 x 0.11 x 1.38 |  |
 | ORRA-0214_WattleFence | PASS | 26056 | 1 | 2.08 x 0.08 x 1.43 |  |
 | ORRA-0215_FieldGatePosts | PASS | 1704 | 2 | 4.42 x 0.19 x 2.02 |  |
-| ORRA-0216_SeedlingGreenhouse | PASS | 37514 | 9 | 3.50 x 2.04 x 2.33 |  |
+| ORRA-0216_SeedlingGreenhouse | PASS | 37890 | 9 | 3.50 x 2.04 x 2.33 |  |
 | ORRA-0217_CompostBin | PASS | 9184 | 1 | 1.25 x 1.95 x 1.45 |  |
 | ORRA-0218_ToolShelter | WARN | 18674 | 4 | 2.66 x 1.59 x 2.48 | WARN `texel_density`: M_BM_RopeFibre: 4.24x the density its 0.125 m tile implies |
 | ORRA-0219_FruitBasket | WARN | 25679 | 1 | 0.51 x 0.46 x 0.36 | WARN `uv_area`: 148 of 25679 triangles (0.58%) have no UV area |
@@ -35,7 +29,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0211_LogFlume_Water | WARN | 468 | 0 | 3.12 x 0.22 x 0.07 | WARN `pivot`: origin is 0.786 m outside the bounds |
 | ORRA-0215_FieldGateLeaf | WARN | 3690 | 1 | 2.83 x 0.09 x 1.17 | WARN `pivot`: origin is 0.070 m outside the bounds |
 | ORRA-0220_HayBaleSingle | WARN | 4916 | 1 | 1.02 x 0.56 x 0.45 | WARN `texel_density`: M_BM_RopeFibre: 3.56x the density its 0.125 m tile implies |
-| ORRA-0261_WroughtStreetLamp | PASS | 14852 | 2 | 0.52 x 0.96 x 3.44 |  |
+| ORRA-0261_WroughtStreetLamp | PASS | 14852 | 2 | 0.52 x 0.94 x 3.44 |  |
 | ORRA-0262_CourtyardBollardLight | PASS | 2328 | 1 | 0.42 x 0.42 x 1.05 |  |
 | ORRA-0263_SuspendedLantern | PASS | 5200 | 1 | 0.16 x 0.19 x 0.63 |  |
 | ORRA-0264_GlassPendantLamp | WARN | 5492 | 1 | 0.33 x 0.33 x 1.16 | WARN `texel_density`: M_BM_RopeFibre: 3.54x the density its 0.125 m tile implies |
@@ -54,7 +48,7 @@ Only these pictures and the code that draws them were exchanged. Meshes, results
 | ORRA-0277_RopeClothesline | WARN | 25860 | 2 | 4.26 x 1.04 x 2.62 | WARN `texel_density`: M_BM_RopeFibre: 3.11x the density its 0.125 m tile implies |
 | ORRA-0278_CourtyardShadeCanopy | WARN | 17318 | 4 | 4.93 x 4.94 x 3.60 | WARN `texel_density`: M_BM_RopeFibre: 2.27x the density its 0.125 m tile implies |
 | ORRA-0279_OutdoorDryingRack | WARN | 74573 | 1 | 2.20 x 1.10 x 1.96 | WARN `texel_density`: M_BM_RopeFibre: 3.15x the density its 0.125 m tile implies |
-| ORRA-0280_ShiftBellHousing | PASS | 15432 | 4 | 1.39 x 1.06 x 3.14 |  |
+| ORRA-0280_ShiftBellHousing | PASS | 15432 | 4 | 1.39 x 1.06 x 3.08 |  |
 | ORRA-0277_RopeClothesline_Empty | WARN | 7220 | 2 | 4.27 x 1.04 x 2.62 | WARN `texel_density`: M_BM_RopeFibre: 3.11x the density its 0.125 m tile implies |
 | ORRA-0280_ShiftBell | WARN | 6422 | 1 | 0.62 x 0.51 x 1.09 | WARN `texel_density`: M_BM_RopeFibre: 2.41x the density its 0.125 m tile implies |
 

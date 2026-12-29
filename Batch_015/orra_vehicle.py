@@ -160,10 +160,12 @@ def track(b, C, seed, spacing=.60, joints=(True, True), stones=260, slen=1.40):
     for sy in (-1, 1): rail(b, offset(C, np.full(len(C), sy * (GAUGE + .046) / 2)) + Z * zf, key_seed(seed, "r", sy))
     return b
 WHITE = register_material("M_BM_PaintBoneWhite", 1., painted("PaintBoneWhite", 961, [(0, (.44, .415, .355)), (.5, (.585, .56, .49)), (1, (.695, .675, .61))], .42))
-def emblem(b, c, s, n, seed, mat=BRASS):
-    """House mark of the travel set, our own: a ring with a low sun over two waves. s = radius."""
+def emblem(b, c, s, n, seed, mat=BRASS, free=False):
+    """House mark of the travel set, our own: a ring with a low sun over two waves. s = radius. free = stands free: a thin bar behind carries sun and waves, the rays reach the sun."""
     n = unit(n); u = Z if abs(n[2]) < .9 else Y; e = np.cross(u, n); M = np.stack([e, u, n], 1); q = PBuf(); a = np.linspace(0, 2 * np.pi, 41)[:-1]; tube(q, np.stack([s * np.cos(a), s * np.sin(a), 0 * a + s * .03], 1), s * .055, mat, 6, seed, closed=True); h = np.linspace(0, np.pi, 15); prism(q, [(s * .34 * math.cos(t), s * .02 + s * .34 * math.sin(t)) for t in h], (A([0, 0, s * .08]), np.eye(3)), s * .08, mat, seed)
-    for t in np.linspace(.35, np.pi - .35, 5): beam(q, (s * .44 * math.cos(t), s * (.02 + .44 * math.sin(t)), s * .04), (s * .66 * math.cos(t), s * (.02 + .66 * math.sin(t)), s * .04), s * .07, s * .05, mat, seed, **IK)
+    r0 = .32 if free else .44
+    if free: beam(q, (0, -s, s * .02), (0, s, s * .02), s * .08, s * .05, mat, seed, **IK)
+    for t in np.linspace(.35, np.pi - .35, 5): beam(q, (s * r0 * math.cos(t), s * (.02 + r0 * math.sin(t)), s * .04), (s * .66 * math.cos(t), s * (.02 + .66 * math.sin(t)), s * .04), s * .07, s * .05, mat, seed, **IK)
     for y0, w in ((-.22, .84), (-.50, .66)): x = np.linspace(-w, w, 21); P = np.stack([x * s, s * (y0 + .07 * np.sin(x * 8.2)), 0 * x + s * .05], 1); sweep(q, P, np.cross(Z, nrm_rows(np.gradient(P, axis=0))), np.repeat(Z[None], 21, 0), s * .085, s * .06, mat, seed, 6, 4.)
     return b.merge(q.xform(M, A(c, float)))
 def camber(b, x0, x1, hy, z, rise, t, mat, seed, nx=9, ny=13, over=0., wave=0.):

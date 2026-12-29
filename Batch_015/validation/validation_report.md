@@ -15,17 +15,17 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0409_OarSet | PASS | 7096 | 3 | 2.60 x 1.13 x 0.57 |  |
 | ORRA-0410_BoatRudder | PASS | 5840 | 3 | 1.61 x 0.92 x 2.23 |  |
 | ORRA-0405_PassengerFerry | PASS | 110580 | 26 | 15.22 x 4.61 x 7.00 |  |
-| ORRA-0407_CoveredRiverboat | PASS | 60404 | 21 | 11.98 x 2.55 x 2.85 |  |
+| ORRA-0407_CoveredRiverboat | PASS | 60624 | 21 | 11.98 x 2.55 x 2.85 |  |
 | ORRA-0412_StationPlatform | PASS | 15750 | 1 | 4.00 x 3.08 x 0.80 |  |
 | ORRA-0413_RailStraight | WARN | 22426 | 3 | 4.00 x 2.30 x 0.28 | WARN `degenerate_triangles`: 4 of 22426 triangles have (near) zero area |
 | ORRA-0414_RailCurve | WARN | 25978 | 7 | 5.03 x 3.13 x 0.28 | WARN `degenerate_triangles`: 4 of 25978 triangles have (near) zero area |
 | ORRA-0415_RailSwitch | WARN | 53970 | 6 | 6.01 x 3.97 x 1.18 | WARN `degenerate_triangles`: 4 of 53970 triangles have (near) zero area |
 | ORRA-0411_CargoPallet | PASS | 5544 | 1 | 1.21 x 0.99 x 0.15 |  |
-| ORRA-0416_WaitingPavilion | PASS | 69916 | 7 | 5.69 x 3.35 x 3.50 |  |
+| ORRA-0416_WaitingPavilion | PASS | 70132 | 7 | 5.67 x 3.35 x 3.50 |  |
 | ORRA-0417_TimetableBoard | PASS | 34172 | 3 | 2.12 x 0.68 x 2.47 |  |
-| ORRA-0418_FreightCarriage | WARN | 58762 | 5 | 4.33 x 1.96 x 2.78 | WARN `pivot`: origin is 0.257 m outside the bounds |
+| ORRA-0418_FreightCarriage | WARN | 58762 | 5 | 4.33 x 1.93 x 2.78 | WARN `pivot`: origin is 0.257 m outside the bounds |
 | ORRA-0419_LuggageTrolley | WARN | 18946 | 6 | 2.04 x 0.81 x 1.02 | WARN `texel_density`: M_BM_RopeFibre: 4.23x the density its 0.125 m tile implies; M_BM_NoticePaper: 0.18x the density its 0.6 m tile implies |
-| ORRA-0420_TrailWaystation | WARN | 67286 | 8 | 4.26 x 3.23 x 2.87 | WARN `texel_density`: M_BM_RopeFibre: 2.67x the density its 0.125 m tile implies |
+| ORRA-0420_TrailWaystation | WARN | 67334 | 8 | 4.26 x 3.23 x 2.87 | WARN `texel_density`: M_BM_RopeFibre: 2.67x the density its 0.125 m tile implies |
 | ORRA-0405_PassengerFerry_Funnel | PASS | 4056 | 1 | 1.35 x 1.36 x 1.61 |  |
 | ORRA-0412_StationPlatform_Steps | PASS | 5988 | 4 | 1.40 x 3.03 x 1.61 |  |
 | ORRA-0413_RailStraight_2m | WARN | 13474 | 3 | 2.00 x 2.30 x 0.28 | WARN `degenerate_triangles`: 4 of 13474 triangles have (near) zero area |

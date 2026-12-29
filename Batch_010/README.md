@@ -41,8 +41,8 @@ Four companion meshes come with them: the pump lever, the gutter outlet and the 
 | ORRA-0250_RainBarrel | primary | 0.95 x 0.85 x 2.08 | one-off | 7,920 | 2 | centre of the barrel at ground level; the wall is behind it at y = 0.42 |
 | ORRA-0251_RoofGutter_2m | primary | 2 x 0.21 x 0.17 | 2 x 0 x 0 | 3,338 | 0 | centre of the rim at the start; the eaves board is behind it at y = 0.13 |
 | ORRA-0252_WallRotorBracket | primary | 0.92 x 0.62 x 1.49 | one-off | 3,616 | 1 | wall plane at the height of the shaft; the rotor side is -Y (Unreal: +Y) |
-| ORRA-0253_WindHouse | primary | 3.04 x 2.81 x 6.12 | one-off | 33,056 | 3 | centre of the hut at ground level; the door is on -Y, the wind comes from +X |
-| ORRA-0254_SolarWaterFrame | primary | 1.23 x 2.25 x 1.78 | one-off | 4,952 | 2 | centre between the feet at ground level; the glass faces +X, towards the sun |
+| ORRA-0253_WindHouse | primary | 3.04 x 2.81 x 6.12 | one-off | 33,304 | 3 | centre of the hut at ground level; the door is on -Y, the wind comes from +X |
+| ORRA-0254_SolarWaterFrame | primary | 1.23 x 2.25 x 1.78 | one-off | 5,000 | 2 | centre between the feet at ground level; the glass faces +X, towards the sun |
 | ORRA-0255_LampPostFluted | primary | 0.46 x 0.65 x 3.35 | one-off | 4,704 | 3 | centre of the base at ground level |
 | ORRA-0256_HoodedWallLantern | primary | 0.31 x 0.48 x 0.54 | one-off | 5,296 | 1 | wall plane at the height of the hood rim; the lamp faces -Y (Unreal: +Y) |
 | ORRA-0257_UtilityCabinet | primary | 1.26 x 0.64 x 1.83 | one-off | 10,316 | 1 | centre at ground level; the doors are on -Y (Unreal: +Y) |
@@ -195,3 +195,4 @@ Warnings:
 The pieces named here were built again; import them again if you already have them.
 
 * `0257_UtilityCabinet`, `0297_PantryCabinet` and `0298_SpiceRack`: a thin loose tongue inside the boards closes the open joints of 4 mm, so no light comes through in the back and the sides. The back of `0298` now reaches the top shelf. Origin, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: the leg brace of `0254_SolarWaterFrame` (24 mm; its front legs also no longer come through the back plate into the glazed box) and the scrolls under the plate rack of `0281_CastIronRange` (they sit against the plate now). In `0253_WindHouse` the cap lies on its beams, the millstone hangs on its spindle and in `0282_BreadOven` the firewood is stacked so that every log rests on others. Origin, module size, connection points, collision and material names are unchanged.

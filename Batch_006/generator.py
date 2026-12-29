@@ -237,6 +237,8 @@ def pile_bent(seed, H=3.):
 def pile_single(seed):
     b = Buf(); pile(b, 0, 0, 0., -6., seed); calm(b, .6, 1.); return dict(buf=b, hulls=[box_hull(-.12, .12, -.12, .12, -6, 0)], module=None, pivot="centre of the pile head, z = 0 at its top", view=dict(ground_z=-5., az=-130, fill=1.12), notes="Loose 6 m pile for corners, mooring and odd widths. Sink it to the length you need, or scale Z between 0.8 and 1.5.")
 
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 def main():
     B = Batch("Batch_006", "Road integration set (answers to the first Unreal test)", __file__); A, C = "alternate", "companion"; add = lambda n, d, a, f, **k: B.add(n, d, a, CAT, f, **{"priority": "P2_Map_Variation" if n > 1000 else "P1_Map_Core", **k})
     n = "Uneven cobblestone road tile"; add(2101, "PitchRoad_1m_A", n, pitch_road); add(2101, "PitchRoad_1m_B", n, pitch_road, role=A, var=1); add(2101, "PitchRoad_1m_C", n, pitch_road, role=A, var=2); add(2101, "PitchRoad_1m_W2_A", n, pitch_road, role=A, var=3, W=2.); add(2101, "PitchRoad_1m_W2_B", n, pitch_road, role=A, var=4, W=2.)
