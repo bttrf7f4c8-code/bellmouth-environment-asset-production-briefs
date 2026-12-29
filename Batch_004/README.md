@@ -45,7 +45,7 @@ All other surfaces face outward and work one-sided. `M_BM_HarborGlass` has no te
 | ORRA-0089_SlipwayRamp_Upper | primary | 4 x 4 x 1.82 | 4 x 0 x -0.5 | 45,086 | 3 | upper end on the centre line, z = 0 at the ramp surface; the ramp falls 1:8 along +X |
 | ORRA-0089_SlipwayRamp_Tidal | alternate | 4 x 4.12 x 1.82 | 4 x 0 x -0.5 | 54,954 | 3 | upper end on the centre line, z = 0 at the ramp surface; the ramp falls 1:8 along +X |
 | ORRA-0090_BoatCradle | primary | 3.07 x 1.96 x 0.98 | one-off | 23,636 | 8 | centre of the cradle, z = 0 under the skids; bow end and tow ring on +X |
-| ORRA-0091_NetDryingRack | primary | 4.08 x 1.95 x 2.78 | 4 x 0 x 0 | 44,848 | 6 | centre of the rack, z = 0 at grade; ridge along X |
+| ORRA-0091_NetDryingRack | primary | 4.08 x 1.95 x 2.76 | 4 x 0 x 0 | 44,848 | 6 | centre of the rack, z = 0 at grade; ridge along X |
 | ORRA-0092_CargoWinch | primary | 1.79 x 1.33 x 1.03 | one-off | 30,168 | 2 | centre of the base, z = 0 at grade; the rope leaves toward +Y |
 | ORRA-0093_CraneLatticeFrame | primary | 8.49 x 3.91 x 8.18 | one-off | 38,536 | 5 | centre of the mast base, z = 0 on the quay; jib over the water on +X |
 | ORRA-0094_StorageShed | primary | 4.29 x 4.94 x 4.44 | 4 x 4 x 0 | 59,516 | 9 | front left corner of the 4 x 4 m plot, z = 0 at grade; gable and doors face the water on -Y |
@@ -54,7 +54,7 @@ All other surfaces face outward and work one-sided. `M_BM_HarborGlass` has no te
 | ORRA-0096_NavigationMarker_LampGlass | companion | 0.36 x 0.36 x 0.47 | one-off | 1,512 | 0 | same origin as ORRA-0096_NavigationMarker |
 | ORRA-0097_PierRailing | primary | 2 x 0.15 x 1.05 | 2 x 0 x 0 | 9,240 | 1 | start of the run on the deck edge: y = 0 is the edge, the rail stands inside it on +Y, z = 0 at the walking surface |
 | ORRA-0098_BreakwaterSegment | primary | 5.74 x 10.8 x 6.04 | 4 x 0 x 0 | 54,988 | 3 | start of the run on the crest line, z = 0 at quay level; open sea on -Y, harbour on +Y |
-| ORRA-0099_ObservationPlatform | primary | 7.02 x 3 x 3.88 | one-off | 41,664 | 13 | stair-side edge of the deck on the centre line, z = 0 at grade; stair falls along -X, view side is +X |
+| ORRA-0099_ObservationPlatform | primary | 7.02 x 3 x 3.87 | one-off | 41,664 | 13 | stair-side edge of the deck on the centre line, z = 0 at grade; stair falls along -X, view side is +X |
 | ORRA-0100_FishCleaningStation | primary | 2.14 x 1.3 x 1.84 | 2 x 0 x 0 | 47,328 | 3 | centre of the bench, z = 0 at grade; the worker stands on -Y |
 
 ### Notes per asset
@@ -85,19 +85,21 @@ All other surfaces face outward and work one-sided. `M_BM_HarborGlass` has no te
 
 ## Materials
 
-| Slot | Tile (m) | Map size |
-|---|---|---|
-| M_BM_BasaltSett | 1.0 | 1024 px |
-| M_BM_CastIron | 1.0 | 1024 px |
-| M_BM_HarborCopperPatina | 1.0 | 1024 px |
-| M_BM_HarborGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |
-| M_BM_HarborPaintRed | 1.0 | 1024 px |
-| M_BM_HarborTimberBleached | 2.0 | 2048 px |
-| M_BM_HarborWeed | 0.5 | 512 px |
-| M_BM_JointGrit | 1.0 | 1024 px |
-| M_BM_LimestoneWeathered | 2.0 | 2048 px |
-| M_BM_RopeFibre | 0.125 | 512 px |
-| M_BM_TimberWeathered | 2.0 | 2048 px |
+Tint = factor on the base colour in linear RGB (UNREAL_IMPORT.md, 4d).
+
+| Slot | Tile (m) | Map size | Tint |
+|---|---|---|---|
+| M_BM_BasaltSett | 1.0 | 1024 px |  |
+| M_BM_CastIron | 1.0 | 1024 px |  |
+| M_BM_HarborCopperPatina | 1.0 | 1024 px |  |
+| M_BM_HarborGlass | 1.0 | no textures, see UNREAL_IMPORT.md / notes |  |
+| M_BM_HarborPaintRed | 1.0 | 1024 px |  |
+| M_BM_HarborTimberBleached | 2.0 | 2048 px |  |
+| M_BM_HarborWeed | 0.5 | 512 px |  |
+| M_BM_JointGrit | 1.0 | 1024 px |  |
+| M_BM_LimestoneWeathered | 2.0 | 2048 px |  |
+| M_BM_RopeFibre | 0.125 | 512 px |  |
+| M_BM_TimberWeathered | 2.0 | 2048 px |  |
 
 ## What was checked
 
@@ -173,3 +175,9 @@ materials where the green vertex colour is set, so they are kept.
 ## Proposed follow-up
 Deep-water wall course for quay and staircase, second breakwater segment, distance card for the net, separate shed doors, broken and worn
 variants of the wharf deck.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* Parts that hung free in the air now touch what carries them: the lower side rails of `0090_BoatCradle` reach both posts (22 mm short), the ridge boards of `0091_NetDryingRack` lie on the ridge (11 mm), the rung and the bolts of `0096_NavigationMarker` sit on the mast (19 to 22 mm) and the board of `0099_ObservationPlatform` on its post (14 mm). Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0091_NetDryingRack` 15 mm lower, `0099_ObservationPlatform` 8 mm lower.

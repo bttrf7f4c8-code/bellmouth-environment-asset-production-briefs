@@ -54,3 +54,9 @@ materials where the green vertex colour is set, so they are kept.
 ## Proposed follow-up
 Deep-water wall course for quay and staircase, second breakwater segment, distance card for the net, separate shed doors, broken and worn
 variants of the wharf deck.
+
+## Further corrections
+
+The pieces named here were built again; import them again if you already have them.
+
+* Parts that hung free in the air now touch what carries them: the lower side rails of `0090_BoatCradle` reach both posts (22 mm short), the ridge boards of `0091_NetDryingRack` lie on the ridge (11 mm), the rung and the bolts of `0096_NavigationMarker` sit on the mast (19 to 22 mm) and the board of `0099_ObservationPlatform` on its post (14 mm). Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0091_NetDryingRack` 15 mm lower, `0099_ObservationPlatform` 8 mm lower.

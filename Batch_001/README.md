@@ -52,7 +52,7 @@ the old colour; the two `_assembly_street` pictures show the new one.
 | ORRA-0117_RopeDeck_Bay2m | primary | 2 x 1.42 x 1.14 | 2 x 0 x 0 | 19,808 | 6 | start of the span on the centre line, z = 0 at the plank tops |
 | ORRA-0117_RopeDeck_Span8m | alternate | 10.81 x 2.13 x 2.12 | one-off | 93,090 | 30 | start of the span on the centre line, z = 0 at the plank tops |
 | ORRA-0118_CoveredBridgePortal | primary | 2.49 x 4.79 x 5.37 | 2 x 0 x 0 | 126,570 | 10 | front of the deck on the centre line, z = 0 road level; the bridge continues along +X |
-| ORRA-0119_SwitchbackLanding | primary | 4 x 4 x 2.21 | one-off | 103,679 | 11 | outer edge of the turn on the axis between the legs, z = 0 at the lower leg |
+| ORRA-0119_SwitchbackLanding | primary | 4 x 4 x 2.21 | one-off | 103,609 | 11 | outer edge of the turn on the axis between the legs, z = 0 at the lower leg |
 | ORRA-0120_StairRestLanding | primary | 4.43 x 3.18 x 2.34 | 4 x 0 x 1.2 | 162,512 | 12 | foot of the flight on the centre line: x = 0 first riser, z = 0 lower grade |
 
 ### Notes per asset
@@ -179,3 +179,4 @@ The pieces named here were built again; import them again if you already have th
 * `0118_CoveredBridgePortal`: ridge boards, cut roof ends, rafters and gable boards no longer share a plane (1 to 3 mm apart), so nothing flickers there. The outer size changes by 4 mm. Origin, connection points, collision and material names are unchanged.
 * `0112_CulvertEntrance` and `0116_StoneFootbridge`: mortar now lies behind the joints of the stones in the face of the arch; before, one saw the sky through slits up to 14 cm high at the lower edge when standing under the arch. Origin, size, connection points, collision and material names are unchanged.
 * `0116_StoneFootbridge`: stones now fill the strips beside the arch, where only mortar showed. Below the string course and between parapet and coping one can no longer see through the bridge. `0112_CulvertEntrance`: mortar lies behind the joints of the side walls in the passage. Origin, size, connection points, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: the stone beside the steps of `0106_MossySteps` (36 mm). In `0119_SwitchbackLanding` a loose pebble that floated 16 cm above the ground is gone. Origin, module size, connection points, collision and material names are unchanged.

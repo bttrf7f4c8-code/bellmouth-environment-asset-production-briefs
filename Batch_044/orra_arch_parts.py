@@ -170,7 +170,7 @@ def close_ends(b, planes, depth=.05, where=None, skip=(), upto=None):
             d = -(n - (n @ pn) * pn)
             if np.linalg.norm(d) < .5 or d[2] > .3: continue          # never grow a strip upwards out of a wall head
             d *= depth / np.linalg.norm(d); e = np.array(ed); Q = np.stack([V[e[:, 0]], V[e[:, 1]], V[e[:, 1]] + d, V[e[:, 0]] + d], 1); nq = np.cross(Q[:, 1] - Q[:, 0], Q[:, 2] - Q[:, 0]) @ pn; Q[nq < 0] = Q[nq < 0][:, ::-1]
-            t = np.cross(pn, d / depth); f = np.arange(4 * len(e)).reshape(-1, 4); W = Q.reshape(-1, 3) - pn * .0015; b.add(W, f, (np.stack([W @ t, W @ d / depth], 1) / TILE_M[m])[f], [0, 0, .5, .5], m)
+            t = np.cross(pn, d / depth); f = np.arange(4 * len(e)).reshape(-1, 4); W = Q.reshape(-1, 3) - pn * .0035; b.add(W, f, (np.stack([W @ t, W @ d / depth], 1) / TILE_M[m])[f], [0, 0, .5, .5], m)
 
 class ZTop:
     """Top edge of a wall as a piecewise-linear function of u."""
@@ -330,13 +330,14 @@ def leaf(ctx, f, W, H, kind, mat, t=.036):
         for a, c in zip(xs[:-1], xs[1:]): j = r.uniform(-.0015, .0015); bx(b, f, a + .002, c - .002, r.uniform(0, .006), H - r.uniform(0, .006), -t / 2 + j, t / 2 + j, mat, ctx.sd("pl"), "v", r=.005, shade=float(np.clip(sh + r.uniform(-.1, .1), 0, 1)), grime=.35)
         for z in ((.18, H - .30) if H < 1.6 else (.22, H * .5, H - .32)): bx(b, f, .03, W - .03, z, z + .12, -t / 2 - .026, -t / 2, mat, ctx.sd("lg"), r=.006, **K)
 
-def iron_hinges(b, f, W, H, seed, face=1, t=.036):
-    for z in ((.20, H - .26) if H < 1.6 else (.24, H - .30)): w0, w1 = (t / 2, t / 2 + .007) if face > 0 else (-t / 2 - .033, -t / 2 - .026); bx(b, f, -.02, W * .72, z + .035, z + .075, w0, w1, IRON, seed + int(z * 100), r=.002, grime=.7)
+def iron_hinges(b, f, W, H, seed, face=1, t=.036, ledge=.026):
+    """ledge = thickness of the ledges on the back of a plank leaf; louvred leaves have none."""
+    for z in ((.20, H - .26) if H < 1.6 else (.24, H - .30)): w0, w1 = (t / 2, t / 2 + .007) if face > 0 else (-t / 2 - ledge - .007, -t / 2 - ledge); bx(b, f, -.02, W * .72, z + .035, z + .075, w0, w1, IRON, seed + int(z * 100), r=.002, grime=.7)
 
 def shutters(ctx, fr, o, kind="plank", mat=P_BLUE, w=.03, ajar=None):
     x0, x1, z0, z1 = o["x0"], o["x1"], o["z0"], o["z1"]; W, H = (x1 - x0) / 2, z1 - o.get("arch", 0) - z0; r = np.random.default_rng(ctx.sd("sh"))
     for mir in (False, True):
-        th = math.pi - math.radians(r.uniform(4, 13) if ajar is None else ajar); f = rfr(fr, x1 if mir else x0, z0, w + .022, th, mir); leaf(ctx, f, W, H, kind, mat); iron_hinges(ctx.b, f, W, H, ctx.sd("hg"), 1 if mir else -1)
+        th = math.pi - math.radians(r.uniform(4, 13) if ajar is None else ajar); f = rfr(fr, x1 if mir else x0, z0, w + .022, th, mir); leaf(ctx, f, W, H, kind, mat); iron_hinges(ctx.b, f, W, H, ctx.sd("hg"), 1 if mir else -1, ledge=0. if kind == "louver" else .026)
 
 def door(ctx, fr, o, t, mat=P_RED, w=.0, enter=True):
     """Frame, threshold and one or two plank leaves. Enterable doors stand open past the inner face, so the passage is clear."""
@@ -350,7 +351,7 @@ def door(ctx, fr, o, t, mat=P_RED, w=.0, enter=True):
     lw = (x1 - x0 - 2 * fw) / (2 if two else 1) - .004; H = hh - z0 - .012
     for mir in ((False, True) if two else (o.get("hinge", "l") == "r",)):
         th = -math.radians(o.get("angle", 104)) if opened else 0; f = rfr(fr, x1 - fw - .002 if mir else x0 + fw + .002, z0 + .008, w0 - .004 if opened else (w0 + w1) / 2, th, mir); leaf(ctx, f, lw, H, "plank", mat, .045); face = -1 if mir else 1
-        iron_hinges(b, f, lw, H, ctx.sd("hg"), face, .045); O, R = f; tube(b, [R @ np.array([lw - .09 + .035 * math.cos(q), 1.02 + .035 * math.sin(q), face * .034]) + O for q in np.linspace(0, 2 * math.pi, 12, endpoint=False)], .005, IRON, 6, ctx.sd("ring"), closed=True, grime=.7)
+        iron_hinges(b, f, lw, H, ctx.sd("hg"), face, .045); O, R = f; tube(b, [R @ np.array([lw - .09 + .035 * math.cos(q), 1.02 + .035 * math.sin(q), face * .034]) + O for q in np.linspace(0, 2 * math.pi, 12, endpoint=False)], .005, IRON, 6, ctx.sd("ring"), closed=True, grime=.7); bx(b, f, lw - .099, lw - .081, 1.046, 1.064, *sorted((face * .020, face * .042)), IRON, 5, r=0, grime=.7)          # the staple that holds the ring
     if o.get("threshold", True): bx(b, fr, x0 - .02, x1 + .02, z0 - .10, z0 + .006, -t, w + .05, LIME, ctx.sd("th"), hewn=True, step=.4, r=.012, grime=.5, wet=.1)
     lt = .056; hl, hr = (lt, lt) if two else (.0, lt) if o.get("hinge", "l") == "r" else (lt, .0)              # an open leaf still takes its own thickness off the opening
     if opened: ctx.clear_box(o.get("id", "door"), fr, x0 + fw + hl, x1 - fw - hr, z0 + .02, hh - .01, -t - .02, .35)

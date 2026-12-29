@@ -33,7 +33,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0117_RopeDeck_Bay2m | WARN | 19808 | 6 | 2.00 x 1.42 x 1.14 | WARN `texel_density`: M_BM_RopeFibre: 2.03x the density its 0.125 m tile implies |
 | ORRA-0117_RopeDeck_Span8m | PASS | 93090 | 30 | 10.81 x 2.13 x 2.12 |  |
 | ORRA-0118_CoveredBridgePortal | PASS | 126570 | 10 | 2.49 x 4.79 x 5.37 |  |
-| ORRA-0119_SwitchbackLanding | PASS | 103679 | 11 | 4.00 x 4.00 x 2.21 |  |
+| ORRA-0119_SwitchbackLanding | PASS | 103609 | 11 | 4.00 x 4.00 x 2.21 |  |
 | ORRA-0120_StairRestLanding | PASS | 162512 | 12 | 4.43 x 3.18 x 2.34 |  |
 
 ## Batch-level

@@ -786,4 +786,6 @@ if __name__ == "__main__":
         def hulls(me): m0 = core.to_mesh(me.name, d0["buf"], f"{B.out}/textures", d0.get("clips", ()), d0.get("sharp", 52.)); H = fit0(m0); core.bpy.data.meshes.remove(m0); return H
         d["hull_fn"] = hulls; return d
     next(i for i in B.items if i["desc"] == "SandstoneCliff")["fn"] = cliff_mended
+    import orra_core, orra_dock, dock_list
+    orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
     B.run()

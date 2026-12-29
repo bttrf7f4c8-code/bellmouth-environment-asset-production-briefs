@@ -205,3 +205,4 @@ actual Bellmouth landscape.
 The pieces named here were built again; import them again if you already have them.
 
 * `0153_SpringSurround`: inside the spout niche, stone and mortar faces that lay in the same plane are now 4 mm apart. Origin, size, connection points, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: the limpets of `0147_TidalPoolRim` sit on the rock (9 to 22 mm). Origin, module size, connection points, collision and material names are unchanged.

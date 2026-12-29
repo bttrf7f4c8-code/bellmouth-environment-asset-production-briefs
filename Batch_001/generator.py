@@ -591,6 +591,8 @@ def stair_landing(seed):
     for sg in (-1, 1): y0, y1 = sorted((sg * hc, sg * W / 2)); hulls += [[(x, y, z) for y in (y0, y1) for x, z in ((xa, bot), (xb, bot), (xa, za + .1), (xb, zb + .1))] for (xa, za), (xb, zb) in zip(prof[:-1], prof[1:])] + [box_hull(-.39, .07, y0 - .04, y1 + .04, bot, .8)]
     return dict(buf=b, clips=tile_clips(x1=X1, cap=True), hulls=hulls, module=(4, 0, 1.2), tiles=(), pivot="foot of the flight on the centre line: x = 0 first riser, z = 0 lower grade", connections=[("bottom", (0, 0, 0), (-1, 0, 0)), ("top", (4, 0, 1.2), (1, 0, 0))], view=dict(az=-150, eye=1.9, fill=.74, ground_z=-.02), close=dict(at=(1.9, .3, .8), az=-150, pitch=22, dist=2.8), notes="Two flights of 4 risers (0.15 x 0.30 m) around a 1.9 m landing with a stone bench; clear width 2.3 m. Walk collision is two ramps and a flat; the lower ramp starts 0.30 m before the first riser.")
 
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 def main():
     B = Batch("Batch_001", "Roads, pathways and circulation", __file__); A = "alternate"; C = "companion"
     B.add(101, "CobbleRoad_A", "Uneven cobblestone road tile", CAT, cobble_road); B.add(101, "CobbleRoad_B", "Uneven cobblestone road tile", CAT, cobble_road, role=A, var=2)

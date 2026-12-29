@@ -971,6 +971,8 @@ class HarborBatch(Batch):
     def write(s, entries, partial):
         super().write(entries, partial); s.manifest["two_sided"] = [WEED]; json.dump(s.manifest, open(f"{s.out}/manifest.json", "w", encoding="utf-8"), indent=1)
 
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 def main():
     B = HarborBatch("Batch_004", CAT, __file__); A = "alternate"; C = "companion"
     B.add(81, "TimberWharfDeck", "Modular timber wharf deck", CAT, wharf_deck)

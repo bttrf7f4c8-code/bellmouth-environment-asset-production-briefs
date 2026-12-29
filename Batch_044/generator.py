@@ -14,6 +14,8 @@ def shell(seed, spec="", notes="", view=None, module=None, pivot=None, connectio
     if flat: close_ends(d["buf"], [((0, 0, 3.), np.array([0, 0, 1.]))], .02, lambda c: c[0] < .02 or c[0] > flat - .02)
     return heavy(d)
 
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 B = Batch("Batch_044", CAT + ", quayside, hillside and repaired", __file__)
 SETTLED = ("ApartmentsHill_Lower", "ApartmentsHill_Middle", "ApartmentsHill_Upper", "StairTowerHill", "StairTowerRepaired")          # stones and beams that ended in one plane stand 2 mm apart
 def close_view(fn, name=""):

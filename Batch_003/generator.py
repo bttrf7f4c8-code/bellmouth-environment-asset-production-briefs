@@ -797,6 +797,8 @@ def closeup2(objs, path, bounds, az=-125., dist=1.5, pitch=32., at=None, lens=40
     lo, hi = bounds; t = Vector((*(lo + hi)[:2] / 2, hi[2]) if at is None else at); a, e = math.radians(az), math.radians(pitch); cam = bpy.data.objects["PV_Cam"]; cam.data.lens = lens; cam.location = t + Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))) * dist
     cam.rotation_euler = (t - cam.location).to_track_quat("-Z", "Y").to_euler(); s.render.filepath = path; bpy.ops.render.render(write_still=True)
 
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 def main():
     B = WaterBatch("Batch_003", "Water, shore and wet ground", __file__); W = dict(role="companion")
     def pair(num, desc, name, fn, desc2=None, fn2=None, desc2_name=None, **k):
