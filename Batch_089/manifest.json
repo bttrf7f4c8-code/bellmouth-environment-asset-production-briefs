@@ -1,0 +1,3965 @@
+{
+ "schema": "orra-batch-manifest/1",
+ "batch": "Batch_089",
+ "title": "The kitchen above the roofs: ochre plaster walls, wide opening with tall folding glass doors, iron balcony, cast stove with copper flue, sea-green cupboard, shelves with ware and trailing plants, plank table with net mending, window seat",
+ "generator": {
+  "file": "generator.py",
+  "core": "orra_core.py",
+  "core_version": "1.0.5",
+  "blender": "5.2.6 LTS",
+  "detail": 1.0,
+  "command": "python generator.py --previews   (or: blender -b --factory-startup -P generator.py -- --previews)"
+ },
+ "units": "m",
+ "axes": "Blender Z-up, metres. FBX: centimetres, Y-up, identity node transforms. Expected in Unreal: X = Blender X, Y = -Blender Y, Z = Z.",
+ "vertex_color": {
+  "name": "Col",
+  "R": "wetness",
+  "G": "moss/organic",
+  "B": "grime/cavity",
+  "A": "per-piece random"
+ },
+ "materials": [
+  {
+   "name": "M_BM_BarkFissured",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_BarkFissured_BC.png",
+    "N": "textures/T_BM_BarkFissured_N.png",
+    "ORM": "textures/T_BM_BarkFissured_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_BrassAged",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_BrassAged_BC.png",
+    "N": "textures/T_BM_BrassAged_N.png",
+    "ORM": "textures/T_BM_BrassAged_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CastIron",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CastIron_BC.png",
+    "N": "textures/T_BM_CastIron_N.png",
+    "ORM": "textures/T_BM_CastIron_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_ClayRoofTile",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ClayRoofTile_BC.png",
+    "N": "textures/T_BM_ClayRoofTile_N.png",
+    "ORM": "textures/T_BM_ClayRoofTile_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_CopperPatina_Downpipe",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_CopperPatina_BC.png",
+    "N": "textures/T_BM_CopperPatina_N.png",
+    "ORM": "textures/T_BM_CopperPatina_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_CopperPatina",
+    "multiply_linear_rgb": [
+     0.44,
+     0.31,
+     0.235
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_EmberGlow",
+   "kind": "emissive",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_FarmCrust",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_FarmCrust_BC.png",
+    "N": "textures/T_BM_FarmCrust_N.png",
+    "ORM": "textures/T_BM_FarmCrust_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FoliageAtlas",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_FoliageAtlas_BC.png",
+    "N": "textures/T_BM_FoliageAtlas_N.png",
+    "ORM": "textures/T_BM_FoliageAtlas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_FoodSkins",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_FoodSkins_BC.png",
+    "N": "textures/T_BM_FoodSkins_N.png",
+    "ORM": "textures/T_BM_FoodSkins_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCream",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCream_BC.png",
+    "N": "textures/T_BM_GlazedCream_N.png",
+    "ORM": "textures/T_BM_GlazedCream_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_GlazedCream_BlueLine",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCream_BC.png",
+    "N": "textures/T_BM_GlazedCream_N.png",
+    "ORM": "textures/T_BM_GlazedCream_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_GlazedCream",
+    "multiply_linear_rgb": [
+     0.1,
+     0.2,
+     0.42
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_GlazedCream_BrownSalt",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_GlazedCream_BC.png",
+    "N": "textures/T_BM_GlazedCream_N.png",
+    "ORM": "textures/T_BM_GlazedCream_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_GlazedCream",
+    "multiply_linear_rgb": [
+     0.3,
+     0.145,
+     0.08
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_HeartLeaf",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_HeartLeaf_BC.png",
+    "N": "textures/T_BM_HeartLeaf_N.png",
+    "ORM": "textures/T_BM_HeartLeaf_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_HeartLeaf_Young",
+   "kind": "foliage",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_HeartLeaf_BC.png",
+    "N": "textures/T_BM_HeartLeaf_N.png",
+    "ORM": "textures/T_BM_HeartLeaf_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_HeartLeaf",
+    "multiply_linear_rgb": [
+     1.62,
+     1.36,
+     0.82
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_IronPaintGreen_Black",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_IronPaintGreen_BC.png",
+    "N": "textures/T_BM_IronPaintGreen_N.png",
+    "ORM": "textures/T_BM_IronPaintGreen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_IronPaintGreen",
+    "multiply_linear_rgb": [
+     0.52,
+     0.4,
+     0.42
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_JointGrit",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_JointGrit_BC.png",
+    "N": "textures/T_BM_JointGrit_N.png",
+    "ORM": "textures/T_BM_JointGrit_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_KitchenCopper",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_KitchenCopper_BC.png",
+    "N": "textures/T_BM_KitchenCopper_N.png",
+    "ORM": "textures/T_BM_KitchenCopper_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_KitchenCopper_OldFlue",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_KitchenCopper_BC.png",
+    "N": "textures/T_BM_KitchenCopper_N.png",
+    "ORM": "textures/T_BM_KitchenCopper_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_KitchenCopper",
+    "multiply_linear_rgb": [
+     0.6,
+     0.54,
+     0.56
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_KitchenGlazes",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_KitchenGlazes_BC.png",
+    "N": "textures/T_BM_KitchenGlazes_N.png",
+    "ORM": "textures/T_BM_KitchenGlazes_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_KitchenTimber_BoardBrown",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_KitchenTimber_BC.png",
+    "N": "textures/T_BM_KitchenTimber_N.png",
+    "ORM": "textures/T_BM_KitchenTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_KitchenTimber",
+    "multiply_linear_rgb": [
+     0.66,
+     0.56,
+     0.48
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_KitchenTimber_ChairHoney",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_KitchenTimber_BC.png",
+    "N": "textures/T_BM_KitchenTimber_N.png",
+    "ORM": "textures/T_BM_KitchenTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_KitchenTimber",
+    "multiply_linear_rgb": [
+     0.86,
+     0.74,
+     0.62
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_KitchenTimber_HornButton",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_KitchenTimber_BC.png",
+    "N": "textures/T_BM_KitchenTimber_N.png",
+    "ORM": "textures/T_BM_KitchenTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_KitchenTimber",
+    "multiply_linear_rgb": [
+     1.05,
+     0.95,
+     0.8
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_LampGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_LimePlaster",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimePlaster_BC.png",
+    "N": "textures/T_BM_LimePlaster_N.png",
+    "ORM": "textures/T_BM_LimePlaster_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_LimestoneWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_LimestoneWeathered_BC.png",
+    "N": "textures/T_BM_LimestoneWeathered_N.png",
+    "ORM": "textures/T_BM_LimestoneWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_MarketCanvas",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_MarketCanvas_BC.png",
+    "N": "textures/T_BM_MarketCanvas_N.png",
+    "ORM": "textures/T_BM_MarketCanvas_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_OchreLimewash",
+   "kind": "surface",
+   "tile_size_m": 3.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_OchreLimewash_BC.png",
+    "N": "textures/T_BM_OchreLimewash_N.png",
+    "ORM": "textures/T_BM_OchreLimewash_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_OpenCrumb",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_OpenCrumb_BC.png",
+    "N": "textures/T_BM_OpenCrumb_N.png",
+    "ORM": "textures/T_BM_OpenCrumb_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_OvenBrick",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_OvenBrick_BC.png",
+    "N": "textures/T_BM_OvenBrick_N.png",
+    "ORM": "textures/T_BM_OvenBrick_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintBoneWhite",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintBoneWhite_BC.png",
+    "N": "textures/T_BM_PaintBoneWhite_N.png",
+    "ORM": "textures/T_BM_PaintBoneWhite_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintRedClay",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintRedClay_BC.png",
+    "N": "textures/T_BM_PaintRedClay_N.png",
+    "ORM": "textures/T_BM_PaintRedClay_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_PaintedTimber_DoorSeaGreen",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/paint mask, NOT metallic: set Metallic 0 (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PaintedTimber",
+    "multiply_linear_rgb": [
+     0.075,
+     0.15,
+     0.13
+    ],
+    "only_painted_area": true
+   }
+  },
+  {
+   "name": "M_BM_PaintedTimber_TownTeal",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_PaintedTimber_BC.png",
+    "N": "textures/T_BM_PaintedTimber_N.png",
+    "ORM": "textures/T_BM_PaintedTimber_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/paint mask, NOT metallic: set Metallic 0 (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_PaintedTimber",
+    "multiply_linear_rgb": [
+     0.05,
+     0.15,
+     0.145
+    ],
+    "only_painted_area": true
+   }
+  },
+  {
+   "name": "M_BM_PaneGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_RoofSlate",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_RoofSlate_BC.png",
+    "N": "textures/T_BM_RoofSlate_N.png",
+    "ORM": "textures/T_BM_RoofSlate_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_RopeFibre",
+   "kind": "surface",
+   "tile_size_m": 0.125,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_RopeFibre_BC.png",
+    "N": "textures/T_BM_RopeFibre_N.png",
+    "ORM": "textures/T_BM_RopeFibre_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SlubLinen",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_SlubLinen_BC.png",
+    "N": "textures/T_BM_SlubLinen_N.png",
+    "ORM": "textures/T_BM_SlubLinen_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_SoilTilled",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_SoilTilled_BC.png",
+    "N": "textures/T_BM_SoilTilled_N.png",
+    "ORM": "textures/T_BM_SoilTilled_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_StovePolish",
+   "kind": "surface",
+   "tile_size_m": 1.0,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_StovePolish_BC.png",
+    "N": "textures/T_BM_StovePolish_N.png",
+    "ORM": "textures/T_BM_StovePolish_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_Terracotta",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_Terracotta_BC.png",
+    "N": "textures/T_BM_Terracotta_N.png",
+    "ORM": "textures/T_BM_Terracotta_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TickingGrey",
+   "kind": "surface",
+   "tile_size_m": 0.64,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TickingGrey_BC.png",
+    "N": "textures/T_BM_TickingGrey_N.png",
+    "ORM": "textures/T_BM_TickingGrey_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TimberWeathered_BalconyGrey",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_TimberWeathered",
+    "multiply_linear_rgb": [
+     0.88,
+     0.82,
+     0.76
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_TimberWeathered_FloorDark",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_TimberWeathered",
+    "multiply_linear_rgb": [
+     0.42,
+     0.285,
+     0.215
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_TimberWeathered_KitchenDark",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_TimberWeathered",
+    "multiply_linear_rgb": [
+     0.33,
+     0.235,
+     0.18
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_TimberWeathered_TableBrown",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TimberWeathered_BC.png",
+    "N": "textures/T_BM_TimberWeathered_N.png",
+    "ORM": "textures/T_BM_TimberWeathered_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_TimberWeathered",
+    "multiply_linear_rgb": [
+     0.66,
+     0.51,
+     0.4
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_TownMasonry",
+   "kind": "surface",
+   "tile_size_m": 4.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TownMasonry_BC.png",
+    "N": "textures/T_BM_TownMasonry_N.png",
+    "ORM": "textures/T_BM_TownMasonry_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_TownStone",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_TownStone_BC.png",
+    "N": "textures/T_BM_TownStone_N.png",
+    "ORM": "textures/T_BM_TownStone_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WillowRod",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_WillowRod_BC.png",
+    "N": "textures/T_BM_WillowRod_N.png",
+    "ORM": "textures/T_BM_WillowRod_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WindowGlass",
+   "kind": "glass",
+   "tile_size_m": 1.0,
+   "texture_px": 0,
+   "textures": {},
+   "notes": "No textures: build in Unreal per README"
+  },
+  {
+   "name": "M_BM_WoodFlame",
+   "kind": "surface",
+   "tile_size_m": 0.25,
+   "texture_px": 512,
+   "textures": {
+    "BC": "textures/T_BM_WoodFlame_BC.png",
+    "N": "textures/T_BM_WoodFlame_N.png",
+    "ORM": "textures/T_BM_WoodFlame_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  },
+  {
+   "name": "M_BM_WoolTwill_DeepRed",
+   "kind": "surface",
+   "tile_size_m": 0.4,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_WoolTwill_BC.png",
+    "N": "textures/T_BM_WoolTwill_N.png",
+    "ORM": "textures/T_BM_WoolTwill_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_WoolTwill",
+    "multiply_linear_rgb": [
+     0.43,
+     0.095,
+     0.07
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_WoolTwill_Rust",
+   "kind": "surface",
+   "tile_size_m": 0.4,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_WoolTwill_BC.png",
+    "N": "textures/T_BM_WoolTwill_N.png",
+    "ORM": "textures/T_BM_WoolTwill_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_WoolTwill",
+    "multiply_linear_rgb": [
+     0.5,
+     0.125,
+     0.045
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_WoolTwill_Teal",
+   "kind": "surface",
+   "tile_size_m": 0.4,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_WoolTwill_BC.png",
+    "N": "textures/T_BM_WoolTwill_N.png",
+    "ORM": "textures/T_BM_WoolTwill_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_WoolTwill",
+    "multiply_linear_rgb": [
+     0.052,
+     0.105,
+     0.12
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_WornSlab_MortarDark",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_WornSlab_BC.png",
+    "N": "textures/T_BM_WornSlab_N.png",
+    "ORM": "textures/T_BM_WornSlab_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_WornSlab",
+    "multiply_linear_rgb": [
+     0.34,
+     0.33,
+     0.33
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_WornSlab_WorktopSlate",
+   "kind": "surface",
+   "tile_size_m": 2.0,
+   "texture_px": 2048,
+   "textures": {
+    "BC": "textures/T_BM_WornSlab_BC.png",
+    "N": "textures/T_BM_WornSlab_N.png",
+    "ORM": "textures/T_BM_WornSlab_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)",
+   "tint": {
+    "textures_of": "M_BM_WornSlab",
+    "multiply_linear_rgb": [
+     0.6,
+     0.52,
+     0.47
+    ],
+    "only_painted_area": false
+   }
+  },
+  {
+   "name": "M_BM_ZincSheet",
+   "kind": "surface",
+   "tile_size_m": 0.5,
+   "texture_px": 1024,
+   "textures": {
+    "BC": "textures/T_BM_ZincSheet_BC.png",
+    "N": "textures/T_BM_ZincSheet_N.png",
+    "ORM": "textures/T_BM_ZincSheet_ORM.png"
+   },
+   "notes": "BC sRGB on; N DirectX (Normalmap compression, sRGB off); ORM = AO/Roughness/Metallic (Masks, sRGB off)"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "ORRA-1008",
+   "family_id": "F008",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1008_HarbourHouse_LongSlateRoof",
+   "asset_name": "Two-storey fisherman's house shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1008_HarbourHouse_LongSlateRoof.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-1008_HarbourHouse_LongSlateRoof.png"
+   },
+   "dimensions_m": [
+    14.488,
+    8.6919,
+    9.9206
+   ],
+   "bounds_min_m": [
+    -0.248,
+    -0.5453,
+    -0.5828
+   ],
+   "bounds_max_m": [
+    14.24,
+    8.1466,
+    9.3377
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_TownMasonry",
+    "M_BM_TownStone",
+    "M_BM_PaintedTimber_TownTeal",
+    "M_BM_WindowGlass",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 82723,
+   "vertices": 59979,
+   "geometry_sha256": "d81da9b2a4ca69347f5fcd258cec4ffef348df3c145f2d002f61517e81941799",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 22
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 363018615,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed shell, NOT enterable. Two storeys, pale plaster over stone, long slate roof with three broad chimneys, low slate shed at the right end. Made to be looked down on: the roofs are laid slate by slate, the chimneys carry rows of clay pots. Pivot: left front corner, z = 0 at the ground floor; the ground in front lies 0.18 m lower.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-1008",
+   "family_id": "F008",
+   "variant_id": "V3",
+   "role": "companion",
+   "name": "ORRA-1008_HarbourHouse_TwoSlateGables",
+   "asset_name": "Two-storey fisherman's house shell",
+   "category": "Modular town architecture",
+   "priority": "P2_Map_Variation",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-1008_HarbourHouse_TwoSlateGables.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-1008_HarbourHouse_TwoSlateGables.png"
+   },
+   "dimensions_m": [
+    11.9463,
+    9.268,
+    12.8552
+   ],
+   "bounds_min_m": [
+    -0.5063,
+    -0.228,
+    -0.5829
+   ],
+   "bounds_max_m": [
+    11.44,
+    9.04,
+    12.2723
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "front-left corner of the footprint, front face y = 0 (faces -Y), z = 0 = finished ground floor; street grade is below, see notes",
+   "material_slots": [
+    "M_BM_TimberWeathered",
+    "M_BM_RoofSlate",
+    "M_BM_CopperPatina_Downpipe",
+    "M_BM_CastIron",
+    "M_BM_ClayRoofTile",
+    "M_BM_JointGrit",
+    "M_BM_TownMasonry",
+    "M_BM_TownStone",
+    "M_BM_WindowGlass",
+    "M_BM_PaintedTimber_TownTeal",
+    "M_BM_LimePlaster"
+   ],
+   "uv_sets": [
+    "UVMap"
+   ],
+   "triangles": 91314,
+   "vertices": 66238,
+   "geometry_sha256": "40e270e2a23317c77ba8d6a727b6fd9c09d2fd64adcb4947e43c870cffd82853",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 24
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 128085578,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Closed shell, NOT enterable. Three storeys with a steep slate gable to the street, lower part on the right with its own slate roof, three chimneys. Made to be looked down on: the roofs are laid slate by slate, the chimneys carry rows of clay pots. Pivot: left front corner, z = 0 at the ground floor; the ground in front lies 0.18 m lower.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0225",
+   "family_id": "F225",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0225_KitchenWall_OchreLimewash2m",
+   "asset_name": "Full-height timber wall",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0225_KitchenWall_OchreLimewash2m.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0225_KitchenWall_OchreLimewash2m.png"
+   },
+   "dimensions_m": [
+    2.0018,
+    0.2687,
+    2.9519
+   ],
+   "bounds_min_m": [
+    -0.0009,
+    -0.1343,
+    -0.0008
+   ],
+   "bounds_max_m": [
+    2.0009,
+    0.1343,
+    2.951
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     2.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": []
+   },
+   "pivot": "grid point, middle of the wall's thickness, floor level",
+   "material_slots": [
+    "M_BM_OchreLimewash",
+    "M_BM_TimberWeathered_KitchenDark"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 5420,
+   "vertices": 2720,
+   "geometry_sha256": "c947629c14726a2951877109b2fcd3e68afe382a395e187fc815febafcd65918",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 350852895,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Room wall of old ochre limewash with a dark skirting board on both sides, 2 m long, 0.22 m thick, 2.95 m high; same grid and height as ORRA-0225_InnerWall_200. No posts and no braces.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_x: 26 of 132 capped seam vertices are more than 1 mm from the opposite edge (worst 218.5 mm): ends are closed, so a visible step, not a hole"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0225",
+   "family_id": "F225",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0225_KitchenWall_OchreLimewash1m",
+   "asset_name": "Full-height timber wall",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0225_KitchenWall_OchreLimewash1m.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0225_KitchenWall_OchreLimewash1m.png"
+   },
+   "dimensions_m": [
+    1.0021,
+    0.2689,
+    2.9516
+   ],
+   "bounds_min_m": [
+    -0.0013,
+    -0.1345,
+    -0.0008
+   ],
+   "bounds_max_m": [
+    1.0008,
+    0.1344,
+    2.9509
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     1.0,
+     0,
+     0
+    ],
+    "tiles_along": [
+     "x"
+    ],
+    "connections": []
+   },
+   "pivot": "grid point, middle of the wall's thickness, floor level",
+   "material_slots": [
+    "M_BM_OchreLimewash",
+    "M_BM_TimberWeathered_KitchenDark"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3356,
+   "vertices": 1688,
+   "geometry_sha256": "99f4dceb11a5f8c3ef883ea1213f17bf51c7b261e50be35dde7850586dbb3dd3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1069860060,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Room wall of old ochre limewash with a dark skirting board on both sides, 1 m long, 0.22 m thick, 2.95 m high; same grid and height as ORRA-0225_InnerWall_200. No posts and no braces.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_x: 134 of 134 capped seam vertices are more than 1 mm from the opposite edge (worst inf mm): ends are closed, so a visible step, not a hole"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0228",
+   "family_id": "F228",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0228_KitchenDoorWall_DarkPosts4m",
+   "asset_name": "Doorway timber wall",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0228_KitchenDoorWall_DarkPosts4m.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0228_KitchenDoorWall_DarkPosts4m.png"
+   },
+   "dimensions_m": [
+    4.0015,
+    0.5465,
+    2.9539
+   ],
+   "bounds_min_m": [
+    -0.0007,
+    -0.0165,
+    -0.0025
+   ],
+   "bounds_max_m": [
+    4.0008,
+    0.53,
+    2.9514
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     4.0,
+     0,
+     0
+    ],
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "door",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "balcony",
+      "pos_m": [
+       2.0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "outer wall face on the grid line, left end as seen from outside, floor level; the room is at +Y (Unreal: -Y)",
+   "material_slots": [
+    "M_BM_OchreLimewash",
+    "M_BM_LimePlaster",
+    "M_BM_TimberWeathered_KitchenDark",
+    "M_BM_LimestoneWeathered"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 25292,
+   "vertices": 12780,
+   "geometry_sha256": "0abfa8a0b9bc68d2259ee4f42d0961870b23f0f7e9f09fa6f65d64ea832aa0cd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 7
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 786434169,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Kitchen wall, 4 m long, with an opening of 1.84 x 2.60 m between dark posts under a heavy lintel on brackets; dark panelling beside it on the room side, ochre limewash above; plain lime plaster and stone jambs outside. For ORRA-0543_FoldingDoor_Frame and four ORRA-0543_FoldingDoor_GlazedLeaf.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0221",
+   "family_id": "F221",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0221_KitchenFloor_DarkBoards2m",
+   "asset_name": "2m square timber floor panel",
+   "category": "Player settlement construction kit",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0221_KitchenFloor_DarkBoards2m.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0221_KitchenFloor_DarkBoards2m.png"
+   },
+   "dimensions_m": [
+    2.007,
+    2.001,
+    0.1905
+   ],
+   "bounds_min_m": [
+    0.001,
+    -0.0004,
+    -0.1878
+   ],
+   "bounds_max_m": [
+    2.008,
+    2.0007,
+    0.0027
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": [
+     2.0,
+     2.0,
+     0
+    ],
+    "tiles_along": [
+     "x",
+     "y"
+    ],
+    "connections": []
+   },
+   "pivot": "corner of the panel, walking surface",
+   "material_slots": [
+    "M_BM_TimberWeathered_FloorDark",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered_KitchenDark"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 25884,
+   "vertices": 13488,
+   "geometry_sha256": "9a1911b836e16326489e4e37351ac57287f6f1d0c71adc84b08fac8588ed8b8d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 440208451,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Floor panel, 2 x 2 m, dark worn boards along Y on joists; walking surface at z = 0, 0.19 m deep like ORRA-0221_FloorPanel_2m. Seen from below it serves as the ceiling of the room under it: put it at z = 2.95 + 0.19 m.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "seam_x: 10 of 10 capped seam vertices are more than 1 mm from the opposite edge (worst inf mm): ends are closed, so a visible step, not a hole",
+     "seam_y: 351 of 443 capped seam vertices are more than 1 mm from the opposite edge (worst 65.0 mm): ends are closed, so a visible step, not a hole"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0543",
+   "family_id": "F043",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0543_FoldingDoor_Frame",
+   "asset_name": "Arched painted town door",
+   "category": "Doors, windows and glazing",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0543_FoldingDoor_Frame.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0543_FoldingDoor_Frame.png"
+   },
+   "dimensions_m": [
+    1.8435,
+    0.3563,
+    2.4526
+   ],
+   "bounds_min_m": [
+    -0.9215,
+    -0.0017,
+    -0.002
+   ],
+   "bounds_max_m": [
+    0.922,
+    0.3546,
+    2.4506
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "leaf left",
+      "pos_m": [
+       -0.8709999999999999,
+       0.239,
+       0.10800000000000001
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "name": "leaf right",
+      "pos_m": [
+       0.8709999999999999,
+       0.239,
+       0.10800000000000001
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the opening on the outer wall face, floor level; the room is at +Y (Unreal: -Y)",
+   "material_slots": [
+    "M_BM_PaintedTimber_DoorSeaGreen",
+    "M_BM_TimberWeathered_KitchenDark"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7032,
+   "vertices": 3532,
+   "geometry_sha256": "3b7b1e4e9c99fca1e26214876add223c2817c9c6ebb604892974bb6f5edb8618",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1591131405,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Frame for the opening of ORRA-0228_KitchenDoorWall_DarkPosts4m, sea-green paint worn at the edges, with a dark oak threshold 0.10 m high: the balcony lies 0.10 m above the room. Four leaves hang in pairs on the connection points.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0543",
+   "family_id": "F043",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0543_FoldingDoor_GlazedLeaf",
+   "asset_name": "Arched painted town door",
+   "category": "Doors, windows and glazing",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0543_FoldingDoor_GlazedLeaf.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0543_FoldingDoor_GlazedLeaf.png"
+   },
+   "dimensions_m": [
+    0.4523,
+    0.1256,
+    2.2839
+   ],
+   "bounds_min_m": [
+    -0.0111,
+    -0.0628,
+    -0.0005
+   ],
+   "bounds_max_m": [
+    0.4411,
+    0.0628,
+    2.2834
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "next leaf",
+      "pos_m": [
+       0.43499999999999994,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "hinge edge at the foot of the leaf, middle of its thickness; the leaf runs along +X",
+   "material_slots": [
+    "M_BM_PaintedTimber_DoorSeaGreen",
+    "M_BM_PaneGlass",
+    "M_BM_BrassAged"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6372,
+   "vertices": 3430,
+   "geometry_sha256": "d190f15ffa5c53dbf7077738f384c9918fdde8913a9105a9c0e4d5005d62910e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on with the opaque glass or water material of UNREAL_IMPORT.md, 4c; for a see-through one: Nanite off, 2 automatic LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1173878061,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Leaf of the folding doors, 0.433 x 2.28 m, glass in ten panes over a panel, brass lever and hinges, worn sea-green paint. Both faces are alike: one mesh serves left and right. Two leaves hinged together close one half of the opening.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0536",
+   "family_id": "F036",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0536_KitchenBalcony_WornBoards",
+   "asset_name": "Stone corbel balcony",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0536_KitchenBalcony_WornBoards.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0536_KitchenBalcony_WornBoards.png"
+   },
+   "dimensions_m": [
+    2.6148,
+    0.9366,
+    0.9022
+   ],
+   "bounds_min_m": [
+    -1.3073,
+    -0.9199,
+    -0.8001
+   ],
+   "bounds_max_m": [
+    1.3075,
+    0.0167,
+    0.1022
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "railing",
+      "pos_m": [
+       0,
+       0,
+       0.1
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     },
+     {
+      "name": "door",
+      "pos_m": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "middle of the opening on the outer wall face, level with the floor of the room (the deck lies 0.10 m higher); the balcony is at -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered_BalconyGrey",
+    "M_BM_CastIron",
+    "M_BM_TimberWeathered",
+    "M_BM_IronPaintGreen_Black"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 17732,
+   "vertices": 9148,
+   "geometry_sha256": "8f268eb860757e366a6a48ba20c12e1396668841b00acf133e6bdf8c07c2f47a",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 4
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1538605124,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Balcony, 2.6 x 0.92 m: worn grey boards on joists, carried by two forged iron brackets on the wall. The deck lies 0.10 m above the kitchen floor, level with the threshold of ORRA-0543_FoldingDoor_Frame.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0536",
+   "family_id": "F036",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0536_KitchenBalcony_Railing",
+   "asset_name": "Stone corbel balcony",
+   "category": "Roofs, galleries and structure",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0536_KitchenBalcony_Railing.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0536_KitchenBalcony_Railing.png"
+   },
+   "dimensions_m": [
+    2.5945,
+    0.9176,
+    0.9807
+   ],
+   "bounds_min_m": [
+    -1.2972,
+    -0.9173,
+    0.0997
+   ],
+   "bounds_max_m": [
+    1.2972,
+    0.0003,
+    1.0805
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "same as the balcony: middle of the opening on the outer wall face, floor level of the room",
+   "material_slots": [
+    "M_BM_IronPaintGreen_Black",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 20664,
+   "vertices": 10596,
+   "geometry_sha256": "42b99df5ada7fa26e31ac64945d9b039832fac0e171341c7df6b0dd6203b1fd2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1060347397,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Balcony railing of black-painted iron on three sides, 0.98 m above the deck, for ORRA-0536_KitchenBalcony_WornBoards: flat handrail, square bars with collars, 0.13 m apart; feet on the deck and plates on the wall.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.100 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0091",
+   "family_id": "F091",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0091_BalconyNets_SkeinsAndBag",
+   "asset_name": "Covered net-drying rack",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0091_BalconyNets_SkeinsAndBag.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0091_BalconyNets_SkeinsAndBag.png"
+   },
+   "dimensions_m": [
+    1.2397,
+    0.2397,
+    0.9158
+   ],
+   "bounds_min_m": [
+    -0.252,
+    -0.9393,
+    0.1878
+   ],
+   "bounds_max_m": [
+    0.9878,
+    -0.6996,
+    1.1036
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "same as the balcony and its railing: middle of the opening on the outer wall face, floor level of the room",
+   "material_slots": [
+    "M_BM_RopeFibre",
+    "M_BM_PaintBoneWhite",
+    "M_BM_PaintRedClay"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 49888,
+   "vertices": 25736,
+   "geometry_sha256": "2b741ea6723f19771fe192b44f42d8a253c9489a58e42293d8d371cf102aa924",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1158584661,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Nets drying on the balcony rail: three skeins of net rope, a net with real knotted meshes that hangs in one bag from two ties down to the deck, a red and cream float. Made for ORRA-0536_KitchenBalcony_Railing (handrail 52 mm wide, 1.08 m above the room's floor).",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.700 m outside the bounds",
+     "texel_density: M_BM_RopeFibre: 3.19x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0862",
+   "family_id": "F362",
+   "variant_id": "V2",
+   "role": "companion",
+   "name": "ORRA-0862_LobsterPot_TwoStorey",
+   "asset_name": "Stack of fish baskets",
+   "category": "Markets and food supplies",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0862_LobsterPot_TwoStorey.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0862_LobsterPot_TwoStorey.png"
+   },
+   "dimensions_m": [
+    0.6966,
+    0.5383,
+    0.4928
+   ],
+   "bounds_min_m": [
+    -0.2713,
+    -0.2692,
+    -0.0028
+   ],
+   "bounds_max_m": [
+    0.4253,
+    0.2691,
+    0.49
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base on the ground",
+   "material_slots": [
+    "M_BM_WillowRod",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 33908,
+   "vertices": 17652,
+   "geometry_sha256": "8af71944003eee068269c87e82ebb7d7b07d90c86ce020d8a14b10daf35191f9",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 8989755,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Wicker lobster pot in two storeys, 0.53 m wide and 0.48 m high, open throat at the top, a tail of rope. Every rod is modelled; no alpha cards.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 3.21x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0281",
+   "family_id": "F281",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0281_KitchenStove_ArchedFireDoor",
+   "asset_name": "Cast iron cooking range",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0281_KitchenStove_ArchedFireDoor.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0281_KitchenStove_ArchedFireDoor.png"
+   },
+   "dimensions_m": [
+    0.684,
+    0.6225,
+    2.939
+   ],
+   "bounds_min_m": [
+    -0.342,
+    -0.6223,
+    -0.009
+   ],
+   "bounds_max_m": [
+    0.342,
+    0.0002,
+    2.93
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": [
+     {
+      "name": "flue",
+      "pos_m": [
+       0.0,
+       -0.24,
+       2.93
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "name": "fire",
+      "pos_m": [
+       0,
+       -0.42500000000000004,
+       0.48
+      ],
+      "dir": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "pivot": "on the floor at the wall face (y = 0), middle; the fire door looks to -Y (Unreal: +Y); the body stands 0.10 m off the wall",
+   "material_slots": [
+    "M_BM_StovePolish",
+    "M_BM_LampGlass",
+    "M_BM_CastIron",
+    "M_BM_OvenBrick",
+    "M_BM_EmberGlow",
+    "M_BM_BarkFissured",
+    "M_BM_WoodFlame",
+    "M_BM_KitchenCopper_OldFlue"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22988,
+   "vertices": 12805,
+   "geometry_sha256": "1a85174b0898179734d7facbbbd505860dcefd9bad6993e1d6e451bfcce795eb",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2114195414,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Cast stove, 0.64 x 0.50 m, hob at 0.91 m, cut corners, arched glazed door with tracery, burning logs, copper flue of 0.19 m to 2.93 m for rooms with the 2.95 m ceiling. The fire is a still mesh with two glowing slots (M_BM_WoodFlame, M_BM_EmberGlow); put a flickering point light on the connection point \"fire\".",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0284",
+   "family_id": "F284",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0284_KitchenCupboard_SeaGreenStoneTop",
+   "asset_name": "Wooden baker prep counter",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0284_KitchenCupboard_SeaGreenStoneTop.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0284_KitchenCupboard_SeaGreenStoneTop.png"
+   },
+   "dimensions_m": [
+    1.25,
+    0.5317,
+    0.9204
+   ],
+   "bounds_min_m": [
+    -0.625,
+    -0.5317,
+    -0.0004
+   ],
+   "bounds_max_m": [
+    0.625,
+    0.0,
+    0.92
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the floor at the wall face (y = 0), middle; the front looks to -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_PaintedTimber_DoorSeaGreen",
+    "M_BM_TimberWeathered_KitchenDark",
+    "M_BM_BrassAged",
+    "M_BM_WornSlab_WorktopSlate"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 24728,
+   "vertices": 12594,
+   "geometry_sha256": "d35608b80b7ac5a88467b99c69c5d17425275635b8404de1955ace71f873f02d",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 524258013,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Kitchen cupboard, 1.25 x 0.52 m, worktop at 0.92 m: sea-green paint worn to the timber, one wide drawer with two brass cup pulls, two doors with key and knob, worn stone top. Closed and fixed.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0298",
+   "family_id": "F298",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0298_KitchenShelf_DarkBoard1m3",
+   "asset_name": "Open spice jar rack",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0298_KitchenShelf_DarkBoard1m3.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0298_KitchenShelf_DarkBoard1m3.png"
+   },
+   "dimensions_m": [
+    1.3,
+    0.2569,
+    0.2712
+   ],
+   "bounds_min_m": [
+    -0.65,
+    -0.2572,
+    -0.2712
+   ],
+   "bounds_max_m": [
+    0.65,
+    -0.0003,
+    0.0
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the wall face (y = 0), top of the board, middle of its length; the room is at -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered_KitchenDark",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2736,
+   "vertices": 1390,
+   "geometry_sha256": "19b5f89023d051571deb88fa6ba5327090ad86ee127d2b50bf78ea3f565c747e",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1479357331,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Shelf of one thick dark board, 1.3 x 0.255 m, with a hand-worked front edge, on forged iron brackets. z = 0 is the top of the board: things stand on it without any offset.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0298",
+   "family_id": "F298",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0298_KitchenShelf_DarkBoard0m75",
+   "asset_name": "Open spice jar rack",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0298_KitchenShelf_DarkBoard0m75.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0298_KitchenShelf_DarkBoard0m75.png"
+   },
+   "dimensions_m": [
+    0.75,
+    0.2383,
+    0.2712
+   ],
+   "bounds_min_m": [
+    -0.375,
+    -0.2386,
+    -0.2712
+   ],
+   "bounds_max_m": [
+    0.375,
+    -0.0003,
+    0.0
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the wall face (y = 0), top of the board, middle of its length; the room is at -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TimberWeathered_KitchenDark",
+    "M_BM_CastIron"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2736,
+   "vertices": 1390,
+   "geometry_sha256": "c13cc151afea2e9d57c97f214b38fb129252346976d6a9d1eb03512a3f5a44f2",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 834627074,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Shelf of one thick dark board, 0.75 x 0.235 m, with a hand-worked front edge, on forged iron brackets. z = 0 is the top of the board: things stand on it without any offset.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0298",
+   "family_id": "F298",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0298_KitchenCrock_RustSpeckled",
+   "asset_name": "Open spice jar rack",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0298_KitchenCrock_RustSpeckled.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0298_KitchenCrock_RustSpeckled.png"
+   },
+   "dimensions_m": [
+    0.19,
+    0.19,
+    0.292
+   ],
+   "bounds_min_m": [
+    -0.095,
+    -0.095,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.095,
+    0.095,
+    0.292
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table or shelf",
+   "material_slots": [
+    "M_BM_KitchenGlazes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3488,
+   "vertices": 1750,
+   "geometry_sha256": "bb01a6cc4425d86d48bc2980cd942a8114a3817ef27cc017355c12c1a2dade6f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1136982994,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Storage crock with lid, cream glaze with rust specks and worn brown edges. 0.29 m high, 0.19 m across. The lid is part of the mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0317",
+   "family_id": "F317",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0317_KitchenJug_InkBlue",
+   "asset_name": "Practical ceramic vase",
+   "category": "Homes, textiles and interiors",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0317_KitchenJug_InkBlue.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0317_KitchenJug_InkBlue.png"
+   },
+   "dimensions_m": [
+    0.2131,
+    0.172,
+    0.2621
+   ],
+   "bounds_min_m": [
+    -0.1271,
+    -0.086,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.086,
+    0.086,
+    0.2621
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table or shelf; the lip points to +X, the handle to -X",
+   "material_slots": [
+    "M_BM_KitchenGlazes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2644,
+   "vertices": 1326,
+   "geometry_sha256": "b915379bb52005db5410c2be7e856f6a0cac39fc7426087cbf7b9aded7ebc657",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 3
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1570248856,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Tall bellied jug in ink-blue glaze with ochre runs, pulled lip and strap handle. 0.26 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0298",
+   "family_id": "F298",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0298_PreserveJar_GoldenFruit",
+   "asset_name": "Open spice jar rack",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0298_PreserveJar_GoldenFruit.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0298_PreserveJar_GoldenFruit.png"
+   },
+   "dimensions_m": [
+    0.098,
+    0.098,
+    0.17
+   ],
+   "bounds_min_m": [
+    -0.049,
+    -0.049,
+    0.001
+   ],
+   "bounds_max_m": [
+    0.049,
+    0.049,
+    0.171
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table or shelf",
+   "material_slots": [
+    "M_BM_LampGlass",
+    "M_BM_FoodSkins",
+    "M_BM_ZincSheet"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 4714,
+   "vertices": 2407,
+   "geometry_sha256": "f2c80a6df2ac49ba583af58a9846cff6022c6585045cb3428fc4bff5a3e057e3",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite off, 2 automatic LODs: the lamp glass is see-through (UNREAL_IMPORT.md, 4c)",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1572668331,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Preserving jar with golden fruit, zinc lid. 0.17 m high. The glass and the fruit are separate slots; there is no juice mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FoodSkins: 5.14x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0293",
+   "family_id": "F293",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0293_BlueLineBowls_StackOfTwo",
+   "asset_name": "Ceramic mixing bowl",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0293_BlueLineBowls_StackOfTwo.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0293_BlueLineBowls_StackOfTwo.png"
+   },
+   "dimensions_m": [
+    0.2199,
+    0.2199,
+    0.0905
+   ],
+   "bounds_min_m": [
+    -0.11,
+    -0.11,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.11,
+    0.11,
+    0.0905
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table or shelf",
+   "material_slots": [
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCream_BlueLine"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6368,
+   "vertices": 3188,
+   "geometry_sha256": "57458a156d580bc50ba7f5bf0db62123a2b8317b9bbd9d92082b944db2517ec0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1039224678,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Two cream bowls with blue lines, one set into the other. 0.22 m across.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0293",
+   "family_id": "F293",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0293_BlueLineBowl_Small",
+   "asset_name": "Ceramic mixing bowl",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0293_BlueLineBowl_Small.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0293_BlueLineBowl_Small.png"
+   },
+   "dimensions_m": [
+    0.1283,
+    0.1283,
+    0.0512
+   ],
+   "bounds_min_m": [
+    -0.0642,
+    -0.0642,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.0642,
+    0.0642,
+    0.0512
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table or shelf",
+   "material_slots": [
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCream_BlueLine"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3184,
+   "vertices": 1594,
+   "geometry_sha256": "9ef2efdc720eeb56c8d42ca5d83946222191212e32664de5d1834c5287b97dc0",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 809849877,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small cream bowl with blue lines, 0.12 m across.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0298",
+   "family_id": "F298",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0298_SmallPot_BrownGlazeLid",
+   "asset_name": "Open spice jar rack",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0298_SmallPot_BrownGlazeLid.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0298_SmallPot_BrownGlazeLid.png"
+   },
+   "dimensions_m": [
+    0.1122,
+    0.1122,
+    0.115
+   ],
+   "bounds_min_m": [
+    -0.0561,
+    -0.0561,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.0561,
+    0.0561,
+    0.115
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table or shelf",
+   "material_slots": [
+    "M_BM_GlazedCream_BrownSalt"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2480,
+   "vertices": 1244,
+   "geometry_sha256": "1481e39fbe9894e22be6271857453f951a4438344207469341186c41c45a28bd",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2097457361,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small pot with lid in brown salt glaze, 0.11 m high. The lid is part of the mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0290",
+   "family_id": "F290",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0290_CopperPot_LidTwoEars",
+   "asset_name": "Cast cooking pot with lid",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0290_CopperPot_LidTwoEars.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0290_CopperPot_LidTwoEars.png"
+   },
+   "dimensions_m": [
+    0.2469,
+    0.184,
+    0.152
+   ],
+   "bounds_min_m": [
+    -0.1235,
+    -0.092,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.1235,
+    0.092,
+    0.152
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table or shelf",
+   "material_slots": [
+    "M_BM_KitchenCopper"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 3296,
+   "vertices": 1706,
+   "geometry_sha256": "9b05afd2e0b757cc54a603b52dc20d09cf107747c338d57d5cae084caf1d6b79",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1619405998,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Copper pot with lid and two ears, 0.17 m across, 0.15 m high. The lid is part of the mesh.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0293",
+   "family_id": "F293",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0293_FruitBowl_GoldenFruit",
+   "asset_name": "Ceramic mixing bowl",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0293_FruitBowl_GoldenFruit.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0293_FruitBowl_GoldenFruit.png"
+   },
+   "dimensions_m": [
+    0.2538,
+    0.2538,
+    0.1814
+   ],
+   "bounds_min_m": [
+    -0.1269,
+    -0.1269,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.1269,
+    0.1269,
+    0.1814
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table or shelf",
+   "material_slots": [
+    "M_BM_GlazedCream",
+    "M_BM_GlazedCream_BlueLine",
+    "M_BM_FoodSkins"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 8728,
+   "vertices": 4384,
+   "geometry_sha256": "1c126767bb1609bb70dbd9932869a914e2c220fedfcaa242b89b3e49878f7d88",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 686398483,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Bowl with nine golden fruit, 0.25 m across. The fruit are the quinces of the market batches.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_FoodSkins: 2.78x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0292",
+   "family_id": "F292",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0292_MortarPestle_DarkStone",
+   "asset_name": "Stone mortar and pestle",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0292_MortarPestle_DarkStone.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0292_MortarPestle_DarkStone.png"
+   },
+   "dimensions_m": [
+    0.144,
+    0.144,
+    0.1828
+   ],
+   "bounds_min_m": [
+    -0.0728,
+    -0.0726,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.0712,
+    0.0714,
+    0.1828
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table or shelf",
+   "material_slots": [
+    "M_BM_WornSlab_MortarDark"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 1536,
+   "vertices": 804,
+   "geometry_sha256": "08cea2461f1af834a2ddecfc93ec74250a0bd086df68b750a47d3656f52b68a8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 769973807,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Mortar of dark stone with a foot and a stone pestle leaning in it. 0.14 m across, 0.19 m high with the pestle.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0317",
+   "family_id": "F317",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0317_Mug_BlueBreakingOverCream",
+   "asset_name": "Practical ceramic vase",
+   "category": "Homes, textiles and interiors",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0317_Mug_BlueBreakingOverCream.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0317_Mug_BlueBreakingOverCream.png"
+   },
+   "dimensions_m": [
+    0.1358,
+    0.097,
+    0.1035
+   ],
+   "bounds_min_m": [
+    -0.0485,
+    -0.0485,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.0873,
+    0.0485,
+    0.1035
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table or shelf; the handle points to +X",
+   "material_slots": [
+    "M_BM_KitchenGlazes"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 2236,
+   "vertices": 1122,
+   "geometry_sha256": "7e8496f749c112f8d34dca9c180d723ff2b836f15f250f4c59ea981c42347b28",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 178074081,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Straight stoneware mug, blue glaze that breaks up into spots over the pale body. 0.10 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_KitchenGlazes: 2.02x the density its 1.0 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0317",
+   "family_id": "F317",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0317_LavenderJar_DarkRuns",
+   "asset_name": "Practical ceramic vase",
+   "category": "Homes, textiles and interiors",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0317_LavenderJar_DarkRuns.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0317_LavenderJar_DarkRuns.png"
+   },
+   "dimensions_m": [
+    0.3012,
+    0.3135,
+    0.5353
+   ],
+   "bounds_min_m": [
+    -0.1214,
+    -0.2055,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.1798,
+    0.108,
+    0.5353
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table or shelf",
+   "material_slots": [
+    "M_BM_KitchenGlazes",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11164,
+   "vertices": 15152,
+   "geometry_sha256": "33603d750c0493fcf9cc647c398a33719d1709f8c75872d817a93c34f99e4f90",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1532788613,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Shouldered stoneware jar, dark glaze run down over a cream body, with a loose bunch of lavender. 0.21 m high, about 0.55 m with the flowers.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0273",
+   "family_id": "F273",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0273_HeartLeaf_BigTrailingPot",
+   "asset_name": "Low decorative planter",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0273_HeartLeaf_BigTrailingPot.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0273_HeartLeaf_BigTrailingPot.png"
+   },
+   "dimensions_m": [
+    0.7833,
+    0.6553,
+    1.2834
+   ],
+   "bounds_min_m": [
+    -0.3842,
+    -0.3245,
+    -0.916
+   ],
+   "bounds_max_m": [
+    0.3991,
+    0.3308,
+    0.3674
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the pot, 0.13 m behind the front edge of the shelf; the shoots fall down to 0.95 m below it at -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_Terracotta",
+    "M_BM_SoilTilled",
+    "M_BM_FoliageAtlas",
+    "M_BM_HeartLeaf",
+    "M_BM_HeartLeaf_Young"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22832,
+   "vertices": 15503,
+   "geometry_sha256": "54f6ce79ceeef555c13bdde7cc9ac450cba6f93af0ce42cf8febeb84bb0a3a9f",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 28848407,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Large trailing plant with waxy heart-shaped leaves, 0.6 m wide, shoots up to 1 m long. The leaves are cut out as geometry; two slots: grown leaves and young light ones. Give both the shading model Two Sided Foliage.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0273",
+   "family_id": "F273",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0273_HeartLeaf_SmallTrailingPot",
+   "asset_name": "Low decorative planter",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0273_HeartLeaf_SmallTrailingPot.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0273_HeartLeaf_SmallTrailingPot.png"
+   },
+   "dimensions_m": [
+    0.4485,
+    0.3499,
+    0.7375
+   ],
+   "bounds_min_m": [
+    -0.218,
+    -0.1822,
+    -0.5317
+   ],
+   "bounds_max_m": [
+    0.2305,
+    0.1677,
+    0.2057
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the pot, 0.09 m behind the front edge of the shelf; the shoots fall down to 0.5 m below it at -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_Terracotta",
+    "M_BM_SoilTilled",
+    "M_BM_FoliageAtlas",
+    "M_BM_HeartLeaf",
+    "M_BM_HeartLeaf_Young"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 9788,
+   "vertices": 6524,
+   "geometry_sha256": "a9a1f7933b2a165b61676b01d7381d76c23480a9328888472a939ae6aa020420",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 476290727,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Small trailing plant with heart-shaped leaves for a narrow shelf.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0273",
+   "family_id": "F273",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0273_HeartLeaf_HangingShoots",
+   "asset_name": "Low decorative planter",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0273_HeartLeaf_HangingShoots.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0273_HeartLeaf_HangingShoots.png"
+   },
+   "dimensions_m": [
+    0.8666,
+    0.2006,
+    0.6
+   ],
+   "bounds_min_m": [
+    -0.4204,
+    -0.0966,
+    -0.5312
+   ],
+   "bounds_max_m": [
+    0.4463,
+    0.104,
+    0.0688
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the lower front edge of a lintel or eave, middle; the shoots hang down in front of it at -Y (Unreal: +Y), the woody stem lies on top of the ledge",
+   "material_slots": [
+    "M_BM_FoliageAtlas",
+    "M_BM_BarkFissured",
+    "M_BM_HeartLeaf",
+    "M_BM_HeartLeaf_Young"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 6016,
+   "vertices": 4189,
+   "geometry_sha256": "6e273636068f93654c3caccf9651028d582958e549272ccc75729619dd74ef57",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1897340737,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Hanging shoots of a climber with heart-shaped leaves, 0.7 m wide, up to 0.55 m long, for the upper edge of a door or window opening. No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0274",
+   "family_id": "F274",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0274_RosemaryPot_Kitchen",
+   "asset_name": "Tall ceramic street planter",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0274_RosemaryPot_Kitchen.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0274_RosemaryPot_Kitchen.png"
+   },
+   "dimensions_m": [
+    0.337,
+    0.337,
+    0.4269
+   ],
+   "bounds_min_m": [
+    -0.1626,
+    -0.187,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.1744,
+    0.1501,
+    0.4269
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base, resting on a table or shelf",
+   "material_slots": [
+    "M_BM_Terracotta",
+    "M_BM_SoilTilled",
+    "M_BM_BarkFissured",
+    "M_BM_FoliageAtlas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 44968,
+   "vertices": 126154,
+   "geometry_sha256": "d8ab9b9e83e3a76875d010ea2c3788ca955e347a3a1d6a33bb614a869851b5f5",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 798968419,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Rosemary in a clay pot with saucer, 0.42 m high. Needles are single leaves of the foliage atlas.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0274",
+   "family_id": "F274",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0274_TallLavenderPot_InFlower",
+   "asset_name": "Tall ceramic street planter",
+   "category": "Lighting and street furniture",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0274_TallLavenderPot_InFlower.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0274_TallLavenderPot_InFlower.png"
+   },
+   "dimensions_m": [
+    0.625,
+    0.614,
+    0.8941
+   ],
+   "bounds_min_m": [
+    -0.3198,
+    -0.2972,
+    -0.0146
+   ],
+   "bounds_max_m": [
+    0.3052,
+    0.3168,
+    0.8795
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "centre of the base on the ground",
+   "material_slots": [
+    "M_BM_Terracotta",
+    "M_BM_SoilTilled",
+    "M_BM_FoliageAtlas",
+    "M_BM_HeartLeaf_Young"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 18646,
+   "vertices": 22356,
+   "geometry_sha256": "a775596e73703d3132254267c4f3fee942a758864f75da6c493b3d26fd9dc5c6",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 622599676,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Tall lavender in full flower in a clay pot, a light green creeper falling over the rim at -X. 0.95 m high.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0299",
+   "family_id": "F299",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0299_KitchenTable_ThickPlanks",
+   "asset_name": "Communal wooden dining table",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0299_KitchenTable_ThickPlanks.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0299_KitchenTable_ThickPlanks.png"
+   },
+   "dimensions_m": [
+    1.6026,
+    0.9792,
+    0.767
+   ],
+   "bounds_min_m": [
+    -0.8009,
+    -0.4897,
+    -0.0006
+   ],
+   "bounds_max_m": [
+    0.8018,
+    0.4896,
+    0.7665
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the table on the floor",
+   "material_slots": [
+    "M_BM_TimberWeathered_TableBrown"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 21496,
+   "vertices": 10808,
+   "geometry_sha256": "7c75658b08c050d4965141b5f67cfd3edd75e6f6841ac20408098e96dbeaa516",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 6
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 505896687,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Kitchen table of five thick planks, 1.60 x 0.98 m, 0.765 m high: worn edges, rounded corners, square legs with stretchers.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0288",
+   "family_id": "F288",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0288_BreadBoard_TornFarmLoaf",
+   "asset_name": "Stacked bread loaves",
+   "category": "Kitchen, bakery and dining",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0288_BreadBoard_TornFarmLoaf.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0288_BreadBoard_TornFarmLoaf.png"
+   },
+   "dimensions_m": [
+    0.5216,
+    0.3454,
+    0.1371
+   ],
+   "bounds_min_m": [
+    -0.2004,
+    -0.1899,
+    -0.0008
+   ],
+   "bounds_max_m": [
+    0.3211,
+    0.1555,
+    0.1363
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the board, resting on a table, z = 0 is the table top",
+   "material_slots": [
+    "M_BM_KitchenTimber_BoardBrown",
+    "M_BM_FarmCrust",
+    "M_BM_OpenCrumb"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 11548,
+   "vertices": 5973,
+   "geometry_sha256": "ff1f95fac81856c5c78ed73afd09fd9c934700c1ddd07bac9aa2d7cab07dc252",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 253040428,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Half a farm loaf, torn by hand, on a thick board with rounded corners; crumbs on the board and on the table. The left third of the board is free for a mug.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0310",
+   "family_id": "F310",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0310_KitchenChair_BroadRail",
+   "asset_name": "Dining chair",
+   "category": "Homes, textiles and interiors",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0310_KitchenChair_BroadRail.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0310_KitchenChair_BroadRail.png"
+   },
+   "dimensions_m": [
+    0.4295,
+    0.5628,
+    0.9095
+   ],
+   "bounds_min_m": [
+    -0.2148,
+    -0.2383,
+    -0.0016
+   ],
+   "bounds_max_m": [
+    0.2147,
+    0.3245,
+    0.9079
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the seat on the floor; the back is at +Y (Unreal: -Y)",
+   "material_slots": [
+    "M_BM_KitchenTimber_ChairHoney"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 10740,
+   "vertices": 5594,
+   "geometry_sha256": "ff12a012edd8af1a2a6697e40e37256d56bfa1d9a2309f499cbf9d18b168ef85",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1091846922,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Plain kitchen chair of honey-brown wood with a broad curved top rail, 0.90 m high, seat at 0.45 m. ORRA-0310_ChairCoat_TealAndRust hangs over its back: same place, same yaw.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0310",
+   "family_id": "F310",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0310_ChairCoat_TealAndRust",
+   "asset_name": "Dining chair",
+   "category": "Homes, textiles and interiors",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0310_ChairCoat_TealAndRust.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0310_ChairCoat_TealAndRust.png"
+   },
+   "dimensions_m": [
+    0.4427,
+    0.295,
+    0.7629
+   ],
+   "bounds_min_m": [
+    -0.1338,
+    0.164,
+    0.2084
+   ],
+   "bounds_max_m": [
+    0.3089,
+    0.459,
+    0.9713
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "same as ORRA-0310_KitchenChair_BroadRail (middle of the seat on the floor): put both at one place with one yaw",
+   "material_slots": [
+    "M_BM_WoolTwill_Teal",
+    "M_BM_KitchenTimber_HornButton",
+    "M_BM_WoolTwill_Rust"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 24062,
+   "vertices": 12707,
+   "geometry_sha256": "cdf93ea353d92c5bbc0b160092a9fca90a74a21aaceb96efb64d85ae3be55b02",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 2
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 34106707,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Dark teal wool coat with horn buttons and a rust-red scarf, hung over the back of ORRA-0310_KitchenChair_BroadRail. The drape was computed on that chair; on another chair it does not fit.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.208 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0091",
+   "family_id": "F091",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0091_NettingShuttle_BoatShaped",
+   "asset_name": "Covered net-drying rack",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0091_NettingShuttle_BoatShaped.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0091_NettingShuttle_BoatShaped.png"
+   },
+   "dimensions_m": [
+    0.371,
+    0.1016,
+    0.0374
+   ],
+   "bounds_min_m": [
+    -0.18,
+    -0.03,
+    -0.0008
+   ],
+   "bounds_max_m": [
+    0.191,
+    0.0716,
+    0.0366
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the shuttle, resting on a table, z = 0 is the table top",
+   "material_slots": [
+    "M_BM_KitchenTimber_ChairHoney",
+    "M_BM_CastIron",
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 7614,
+   "vertices": 3851,
+   "geometry_sha256": "0c0571c218e1a9c001ab8b5ee5661e149e34f8ed1c4b059bfa0d6220b9a06686",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2121410671,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Netting shuttle in the shape of a small boat, cut from one piece of wood, 0.36 m long, twine wound on an iron pin.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 5.51x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0091",
+   "family_id": "F091",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0091_NetHeap_ThrownOnTable",
+   "asset_name": "Covered net-drying rack",
+   "category": "Harbor and coastal structures",
+   "priority": "P1_Map_Core",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0091_NetHeap_ThrownOnTable.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0091_NetHeap_ThrownOnTable.png"
+   },
+   "dimensions_m": [
+    0.6032,
+    0.4651,
+    0.1037
+   ],
+   "bounds_min_m": [
+    -0.3089,
+    -0.2334,
+    0.0029
+   ],
+   "bounds_max_m": [
+    0.2942,
+    0.2316,
+    0.1067
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "middle of the heap, resting on a table, z = 0 is the table top",
+   "material_slots": [
+    "M_BM_RopeFibre"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 26480,
+   "vertices": 14080,
+   "geometry_sha256": "39ed5842de160285e9132e9f0e2f98d95aa7d2537b7fdae83cb89a7687fbd0c1",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 839170451,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Fine fishing net thrown down in folds: real knotted meshes of about 40 mm. For a table, a quay wall or a boat; it does not move.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "texel_density: M_BM_RopeFibre: 4.62x the density its 0.125 m tile implies"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0314",
+   "family_id": "F314",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0314_BlownCurtain_LooseLinen",
+   "asset_name": "Curtain rail with draped curtain",
+   "category": "Homes, textiles and interiors",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0314_BlownCurtain_LooseLinen.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0314_BlownCurtain_LooseLinen.png"
+   },
+   "dimensions_m": [
+    1.072,
+    1.3746,
+    1.8162
+   ],
+   "bounds_min_m": [
+    -0.536,
+    -1.1133,
+    -1.7412
+   ],
+   "bounds_max_m": [
+    0.536,
+    0.2612,
+    0.075
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "under the rail in the middle, at the upper edge of the cloth; the wall lies 260 mm behind it at +Y (Unreal: -Y)",
+   "material_slots": [
+    "M_BM_SlubLinen",
+    "M_BM_StovePolish"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 44506,
+   "vertices": 22417,
+   "geometry_sha256": "562f2a3acc5acfb7592954dc8f33e528a24818851de6a46586ab5ee769513540",
+   "collision": {
+    "type": "none",
+    "hulls": 0
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 87766065,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Curtain of loosely woven linen on an iron rail with ten rings and two braced brackets, which hold it 260 mm off the wall so that the folded leaves of a door find room behind it; it is lifted by the wind into the room (towards -Y). The rail is 1.02 m long, the cloth hangs 1.74 m down and comes 1.11 m out from the wall. Computed drape, still mesh; shading model Two Sided Foliage so that light comes through. No collision.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0311",
+   "family_id": "F311",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0311_WindowSeat_GreenBoards",
+   "asset_name": "Upholstered bench cushion",
+   "category": "Homes, textiles and interiors",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0311_WindowSeat_GreenBoards.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0311_WindowSeat_GreenBoards.png"
+   },
+   "dimensions_m": [
+    2.4258,
+    0.6663,
+    0.4173
+   ],
+   "bounds_min_m": [
+    -1.2128,
+    -0.6683,
+    -0.0005
+   ],
+   "bounds_max_m": [
+    1.213,
+    -0.002,
+    0.4168
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the floor at the wall, middle of the long side; the room lies at -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_PaintedTimber_DoorSeaGreen",
+    "M_BM_TimberWeathered_KitchenDark"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 19980,
+   "vertices": 10062,
+   "geometry_sha256": "e00423955aff9868959550e6b6fdd09f630c1e2a622248ffda2f5daf04879825",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 440009436,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Window seat of upright boards in worn sea-green paint with a dark plank top, 2.42 x 0.67 m, 0.415 m high. ORRA-0301_SeatMattress_Ticking lies on it at the same place.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0301",
+   "family_id": "F301",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0301_SeatMattress_Ticking",
+   "asset_name": "Wooden single bed frame",
+   "category": "Homes, textiles and interiors",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0301_SeatMattress_Ticking.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0301_SeatMattress_Ticking.png"
+   },
+   "dimensions_m": [
+    2.3755,
+    0.6424,
+    0.1457
+   ],
+   "bounds_min_m": [
+    -1.188,
+    -0.6532,
+    0.415
+   ],
+   "bounds_max_m": [
+    1.1875,
+    -0.0108,
+    0.5607
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "same as ORRA-0311_WindowSeat_GreenBoards: on the floor at the wall; the mattress lies 0.415 m above it",
+   "material_slots": [
+    "M_BM_TickingGrey",
+    "M_BM_MarketCanvas"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 22904,
+   "vertices": 11630,
+   "geometry_sha256": "3b9e433db55897d369dd27a3840c7b58f6dc0dfd5b2ebab794ded2e7f9263762",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 1734893588,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Mattress in grey-striped ticking for the window seat, 2.34 x 0.62 x 0.13 m, sunk in at two places, tufted. Its top lies at 0.55 m; the sleeping cat ORRA-0311_Cat_AsleepCurled goes on it.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "WARN",
+    "warnings": [
+     "pivot: origin is 0.415 m outside the bounds"
+    ],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0305",
+   "family_id": "F305",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0305_Pillow_TickingLeaning",
+   "asset_name": "Simple pillow model",
+   "category": "Homes, textiles and interiors",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0305_Pillow_TickingLeaning.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0305_Pillow_TickingLeaning.png"
+   },
+   "dimensions_m": [
+    0.5077,
+    0.2095,
+    0.4003
+   ],
+   "bounds_min_m": [
+    -0.2539,
+    -0.2095,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.2539,
+    0.0,
+    0.4003
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the seat at the wall, middle of the pillow; the wall is the plane y = 0, the room lies at -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_TickingGrey"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 9856,
+   "vertices": 5106,
+   "geometry_sha256": "778f668ecd4eb63e9f36334c818efb7f5d596f80a3af1c086810354b50c0c1fb",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 197967599,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Pillow in grey-striped ticking, 0.50 x 0.44 m, standing on its edge and leaning back.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  },
+  {
+   "asset_id": "ORRA-0305",
+   "family_id": "F305",
+   "variant_id": "V1",
+   "role": "companion",
+   "name": "ORRA-0305_Pillow_DeepRedWool",
+   "asset_name": "Simple pillow model",
+   "category": "Homes, textiles and interiors",
+   "priority": "P2_Settlement_Detail",
+   "kind": "static_mesh",
+   "files": {
+    "fbx": "meshes/ORRA-0305_Pillow_DeepRedWool.fbx",
+    "blend": "source/Batch_089.blend",
+    "preview": "previews/ORRA-0305_Pillow_DeepRedWool.png"
+   },
+   "dimensions_m": [
+    0.6077,
+    0.2256,
+    0.4838
+   ],
+   "bounds_min_m": [
+    -0.3038,
+    -0.2256,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.3038,
+    0.0,
+    0.4838
+   ],
+   "snap": {
+    "grid_m": 0.05,
+    "module_m": null,
+    "tiles_along": [],
+    "connections": []
+   },
+   "pivot": "on the seat at the wall, middle of the pillow; the wall is the plane y = 0, the room lies at -Y (Unreal: +Y)",
+   "material_slots": [
+    "M_BM_WoolTwill_DeepRed"
+   ],
+   "uv_sets": [
+    "UVMap",
+    "Wind"
+   ],
+   "triangles": 9856,
+   "vertices": 5106,
+   "geometry_sha256": "e19668467e6ea20382517cbfb69ca52e11649af00c2c2de166688ca8b932b4c8",
+   "collision": {
+    "type": "UCX convex hulls",
+    "hulls": 1
+   },
+   "lod": "Nanite on, no manual LODs",
+   "provenance": "Original procedural work generated by generator.py + orra_core.py (numpy/bpy). No external meshes, scans, photos, fonts or third-party textures.",
+   "seed": 2115528117,
+   "status": "validated",
+   "unverified": [
+    "Unreal Engine import, Nanite build, collision and in-engine look (no Unreal in the build environment)"
+   ],
+   "notes": "Large pillow of deep red wool, 0.60 x 0.52 m, standing on its edge and leaning back.",
+   "validation": {
+    "tool": "M_fbx_validator 1.0.0",
+    "result": "PASS",
+    "warnings": [],
+    "failures": []
+   }
+  }
+ ]
+}
