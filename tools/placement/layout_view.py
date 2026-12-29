@@ -2,8 +2,8 @@
 """Pictures of a finished layout:   python tools/placement/layout_view.py <layout folder> [--only camera] [--size 1280x720] [--samples 16]
 
 Cameras, water and stand-in ground come from "view" in layout.json:
-  {"water": -1.6, "ground": [{"points": [[x, y], ...], "z": 0, "kind": "paving"}], "cameras": [{"name": "quay", "eye": [..], "look": [..], "lens": 28, "figure": [..], "hide": ["ceiling"], "hide_ids": [12, 13], "exposure": 0}],
-"lamps": [{"at": [x, y, z], "watt": 35}], "haze": {"start": 30, "depth": 1500, "colour": [.62, .53, .47]},
+  {"water": -1.6, "ground": [{"points": [[x, y], ...], "z": 0, "kind": "paving"}], "cameras": [{"name": "quay", "eye": [..], "look": [..], "lens": 28, "shift": -0.1, "figure": [..], "hide": ["ceiling"], "hide_ids": [12, 13], "exposure": 0}],
+"lamps": [{"at": [x, y, z], "watt": 35, "colour": [1, .68, .38], "size": .09}], "haze": {"start": 30, "depth": 1500, "colour": [.62, .53, .47]},
 "sky": {"image": "../../textures/T_BM_SkyTwilight_BC.png", "sun": [azimuth, elevation]}, "swell": .25, "water_colour": [r, g, b], "water_clear": {"ripple": [1.2, 5, .012], "tint": [.42, .40, .22], "depth": 1}, "tint": [{"asset": "0301_Name", "material": "M_BM_X", "rgb": [1.2, 1, .8]}]}
 sky: equirectangular panorama with the sun in the middle, turned so that it stands at the azimuth (degrees, 0 = +X, 90 = +Y); the sun lamp goes to the same place. swell: long waves in metres. water_clear: shallow water through which the bed shows, see through(). water_colour, tint: linear colours; tint multiplies the base colour of one material on one piece, a stand-in for a material instance in Unreal.
 kind: paving, earth, grass, meadow, field (darker long grass), turf, forest, mud, floor, bed, or the name of a batch material such as M_BM_GrassSoil. Pieces of the batch "generated" come from the folder of the layout. hide: groups that are left out of this picture (cutaways). Meshes come from the .blend of their batch if it is there, else from the FBX (then without textures). Water, ground, haze (distance at which everything has turned into the colour; the sky stays) and sky are stand-ins for the picture only.
@@ -127,9 +127,10 @@ def meshes(R, folder):
 
 
 def sky(s, q, folder):
-    """Sky panorama (equirectangular, sun in the middle of the picture) and the sun lamp in the same place: image, sun = [azimuth, elevation] in degrees, strength, energy, fill (light of the sky on matt surfaces; without it the same as strength)."""
+    """Sky panorama (equirectangular, sun in the middle of the picture) and the sun lamp in the same place: image, sun = [azimuth, elevation] in degrees, strength, energy, fill (light of the sky on matt surfaces; without it the same as strength), tint (multiplies the colours of the panorama, less and less towards the bright sun)."""
     az, el = (math.radians(v) for v in q.get("sun", (-41.6, 9.))); nt = s.world.node_tree; N, L = nt.nodes, nt.links; e = N.new("ShaderNodeTexEnvironment"); e.image = bpy.data.images.load(os.path.normpath(os.path.join(folder, q["image"]))); c, m, b = N.new("ShaderNodeTexCoord"), N.new("ShaderNodeMapping"), next(n for n in N if n.type == "BACKGROUND")
     m.inputs["Scale"].default_value = (1, -1, 1); m.inputs["Rotation"].default_value = (0, 0, az); L.new(c.outputs["Generated"], m.inputs["Vector"]); L.new(m.outputs["Vector"], e.inputs["Vector"]); L.new(e.outputs["Color"], b.inputs["Color"]); b.inputs["Strength"].default_value = q.get("strength", 1.)
+    if q.get("tint"): tm = N.new("ShaderNodeMix"); tm.data_type, tm.blend_type = "RGBA", "MULTIPLY"; tm.inputs[0].default_value = 1.; tm.inputs[7].default_value = (*q["tint"], 1); L.new(e.outputs["Color"], tm.inputs[6]); L.new(tm.outputs[2], b.inputs["Color"]); bw, mr = N.new("ShaderNodeRGBToBW"), N.new("ShaderNodeMapRange"); L.new(e.outputs["Color"], bw.inputs[0]); L.new(bw.outputs[0], mr.inputs["Value"]); mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value, mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = .45, .85, 1., 0.; L.new(mr.outputs[0], tm.inputs[0])      # e.g. a bluer hour with the same clouds; the sun keeps its own colour
     if q.get("fill"):                                                                        # light of the sky on matt surfaces, apart from the brightness of the sky in the picture and in mirrors
         lp, mx = N.new("ShaderNodeLightPath"), N.new("ShaderNodeMix"); mx.data_type = "FLOAT"; mx.inputs[2].default_value, mx.inputs[3].default_value = q.get("strength", 1.), q["fill"]; L.new(lp.outputs["Is Diffuse Ray"], mx.inputs[0]); L.new(mx.outputs[0], b.inputs["Strength"])
     o = bpy.data.objects["PV_Sun"]; o.rotation_euler = Vector((-math.cos(el) * math.cos(az), -math.cos(el) * math.sin(az), -math.sin(el))).to_track_quat("-Z", "Y").to_euler(); o.data.energy = q.get("energy", 6.); o.data.color = q.get("colour", (1., .60, .32)); o.data.angle = math.radians(1.2)
@@ -193,11 +194,11 @@ def main():
     daylight_glass()
     if V.get("sky"): sky(s, V["sky"], a.folder)
     if V.get("haze"): haze(s, V["haze"])
-    for i, q in enumerate(V.get("lamps", [])): l = bpy.data.lights.new("Lamp%d" % i, "POINT"); l.energy = q.get("watt", 35); l.color = (1., .68, .38); l.shadow_soft_size = .09; o = bpy.data.objects.new(l.name, l); o.location = q["at"]; s.collection.objects.link(o); G.append((q.get("group", "light"), o))
+    for i, q in enumerate(V.get("lamps", [])): l = bpy.data.lights.new("Lamp%d" % i, "POINT"); l.energy = q.get("watt", 35); l.color = q.get("colour", (1., .68, .38)); l.shadow_soft_size = q.get("size", .09); o = bpy.data.objects.new(l.name, l); o.location = q["at"]; s.collection.objects.link(o); G.append((q.get("group", "light"), o))
     c, L = [(l + q) / 2 for l, q in zip(lo, hi)], max(hi[0] - lo[0], hi[1] - lo[1]); cams = V.get("cameras") or [dict(name="overview", eye=[c[0] - .75 * L, c[1] - 1.05 * L, .62 * L + 2], look=[c[0], c[1], 0], lens=32)]; cam, f = bpy.data.objects["PV_Cam"], bpy.data.objects["PV_Figure"]; cam.data.shift_x = cam.data.shift_y = 0; cam.data.clip_start, cam.data.clip_end = .03, 4000
     for q in cams:
         if a.only and q["name"] != a.only: continue
-        cam.location = q["eye"]; cam.data.lens = q.get("lens", 28); cam.rotation_euler = (Vector(q["look"]) - Vector(q["eye"])).to_track_quat("-Z", "Y").to_euler(); f.hide_render = "figure" not in q; s.view_settings.exposure = a.exposure + q.get("exposure", 0.)
+        cam.location = q["eye"]; cam.data.lens = q.get("lens", 28); cam.data.shift_y = q.get("shift", 0.); cam.rotation_euler = (Vector(q["look"]) - Vector(q["eye"])).to_track_quat("-Z", "Y").to_euler(); f.hide_render = "figure" not in q; s.view_settings.exposure = a.exposure + q.get("exposure", 0.)
         if "figure" in q: f.location = q["figure"]
         gone = set(q.get("hide_ids", []))
         for g, o in G: o.hide_render = (o.type == "MESH" and int(o.name[1:].split('.')[0]) in gone) or any(g == h or g.startswith(h + " ") for h in q.get("hide", []))
