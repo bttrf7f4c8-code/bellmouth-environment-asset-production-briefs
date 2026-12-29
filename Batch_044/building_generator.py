@@ -138,7 +138,8 @@ def build(spec):
                     pm = MATS[o["paint"]] if "paint" in o else paint
                     if o["type"] != "opening": surround(ctx, fr, o, o.get("trim", trim))
                     if o["type"] == "window":
-                        window(ctx, fr, o, pm, o.get("dep", .13 + .06 * (sun > .35)))
+                        dw = o.get("dep", .13 + .06 * (sun > .35)); window(ctx, fr, o, pm, dw)
+                        if ent and dw > t - .005: bead(ctx, fr, o, t, dw)
                         if not ent: dark_back(ctx, fr, o, .215)
                         sk = o.get("shutters", "auto"); sk = (("louver" if sun > .35 else "plank") if shutter_room(o, ops, L) else "none") if sk == "auto" else sk
                         if sk != "none": shutters(ctx, fr, o, sk, pm, .02 if st != "frame" else .015)
@@ -294,11 +295,14 @@ def feature(ctx, sp, info, f, gz, base, paint):
                     for s in (-1, 1): d = np.array([0, s, 0]) if al else np.array([s, 0, 0]); strut(b, np.array([x, y, zc - .85]) + d * .06, np.array([x, y, zc - .26]) + d * .68, .11, .12, TIMBER, ctx.sd("ck"), up=(1, 0, 0) if al else (0, 1, 0), r=.01)
             for q in (f["xs"] if al else f["ys"]): p0, p1 = ((q, ri[2] - .1, zc - .12), (q, ri[3] + .1, zc - .12)) if al else ((ri[0] - .1, q, zc - .12), (ri[1] + .1, q, zc - .12)); strut(b, p0, p1, .22, .24, TIMBER, ctx.sd("cm"), r=.014, jit=.004)
     elif T == "staddles":                                    # mushroom stones keep rats and damp out of the store
+        sb = []
         for i_, x in enumerate(np.linspace(r0[0] + .4, r0[1] - .4, f["nx"])):
             for j_, y in enumerate(np.linspace(r0[2] + .4, r0[3] - .4, f["ny"])):
                 if [i_, j_] in f.get("skip", ()): continue
                 g = gz(x, y); top = -.42; zz = [g - .3, g + .02, top - .16, top - .15, top - .06, top]; tube(b, [(x, y, z) for z in zz], np.array([.26, .23, .15, .30, .33, .16]), LIME, 12, ctx.sd("sd"), amp=.012, freq=4, grime=.5, moss=.18); ctx.hbox(x - .22, x + .22, y - .22, y + .22, g - .3, top)
-            strut(b, (x, r0[2] - .06, -.32), (x, r0[3] + .06, -.32), .22, .22, TIMBER, ctx.sd("sb"), r=.014, jit=.004, grime=.5)
+            sb.append(ctx.sd("sb"))
+        long_ = r0[1] - r0[0] > r0[3] - r0[2]                # the joists lie across the long side, so the bearers run along it
+        for q, s_ in zip(np.linspace(*((r0[2] + .4, r0[3] - .4) if long_ else (r0[0] + .4, r0[1] - .4)), f["ny" if long_ else "nx"]), sb): p, e = ((r0[0] - .06, q, -.31), (r0[1] + .06, q, -.31)) if long_ else ((q, r0[2] - .06, -.31), (q, r0[3] + .06, -.31)); strut(b, p, e, .22, .23, TIMBER, s_, r=.014, jit=.004, grime=.5)
     elif T == "terrace":                                     # retained terrace against one side of the house
         u0, u1, d, z = f["u0"], f["u1"], f["dep"], f.get("z", -.15); O, R = fr; lo = base; q = (P(u0, 0, d), R); wf = damp(ctx, q, gz(*P(u0, 0, d)[:2]), 99.); surf(ctx, q, 0, u1 - u0, lo, z - .10, [], RUBBLE, .016, .3, wf)
         for o_, out in ((P(u0, 0, 0), -1), (P(u1, 0, d), 1)): surf(ctx, frame(o_, R[:, 0] * out), 0, d, lo, z - .10, [], RUBBLE, .016, .3, wf)
@@ -328,7 +332,7 @@ def feature(ctx, sp, info, f, gz, base, paint):
         cut = .44                                                                       # the slab stops short over the last flight, so that a 1.92 m tall body passes below it
         for a, c, d, e_ in ((ri[0] + wd - .02, nw[1], ri[2] - .06, ri[2] + wd), (nw[1], ri[1] + .06, ri[2] - .06, ri[2] + wd - cut), (nw[0], nw[1], nw[2] - .01, nw[3])): bx(b, f0, a, c, zt - .12, zt, -e_, -d, LIME, ctx.sd("lk"), hewn=True, r=.012); ctx.hbox(max(a, ri[0]), min(c, ri[1]), max(d, ri[2]), e_, zt - .12, zt)      # lookout floor over the first flight and the newel
         for p, q in (((ri[1], nw[2] - cut - .05), (nw[1], nw[2] - cut - .05)), ((nw[1] - .05, nw[2] - cut), (nw[1] - .05, nw[3])), ((nw[1], nw[3] - .05), (nw[0], nw[3] - .05)), ((nw[0] + .05, nw[3]), (nw[0] + .05, nw[2]))): railing(ctx, (*p, zt), (*q, zt), .98, "baluster")
-    elif T == "bench": u0, u1 = f["u0"], f["u1"]; g = gz(*P(u0, 0, .3)[:2]); bx(b, fr, u0, u1, g + .38, g + .46, .08, .50, TIMBER if f.get("mat") == "timber" else LIME, ctx.sd("bn"), hewn=f.get("mat") != "timber", step=.4); [bx(b, fr, u - .11, u + .11, g - .2, g + .385, .12, .46, LIME, ctx.sd("bl"), hewn=True, step=.4) for u in (u0 + .25, u1 - .25)]; ctx.hull(fr, u0, u1, g, g + .46, .05, .5)
+    elif T == "bench": u0, u1 = f["u0"], f["u1"]; g = gz(*P(u0, 0, .3)[:2]); bx(b, fr, u0, u1, g + .38, g + .46, f.get("w0", .08), .50, TIMBER if f.get("mat") == "timber" else LIME, ctx.sd("bn"), hewn=f.get("mat") != "timber", step=.4); [bx(b, fr, u - .11, u + .11, g - .2, g + .385, .12, .46, LIME, ctx.sd("bl"), hewn=True, step=.4) for u in (u0 + .25, u1 - .25)]; ctx.hull(fr, u0, u1, g, g + .46, .05, .5)
     elif T == "louver_vent":
         for u in f["at"]: W, h, z = f.get("w", .7), f.get("h", .5), f["z"]; q = (P(u - W / 2, z, .012), fr[1]); [bx(b, q, a, c, d, e, -.03, .03, pm, ctx.sd("lv"), g_, r=.004) for a, c, d, e, g_ in ((-.06, 0, -.06, h + .06, "v"), (W, W + .06, -.06, h + .06, "v"), (0, W, -.06, 0, "u"), (0, W, h, h + .06, "u"))]; bx(b, q, 0, W, 0, h, -.028, -.018, GRIT, 4, r=0, grime=1.); [box(b, (W, .07, .010), q[1] @ np.array([W / 2, h * (i + .5) / int(h / .07), -.002]) + q[0], q[1] @ rot("x", math.radians(42)), pm, ctx.sd("ll"), r=0) for i in range(int(h / .07))]
 

@@ -18,9 +18,9 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1510_HillsideCottageQuay | PASS | 93694 | 91 | 11.26 x 7.90 x 7.77 |  |
 | ORRA-1511_ChapelQuay | PASS | 119089 | 53 | 7.63 x 14.25 x 11.27 |  |
 | ORRA-1512_CouncilHallQuay | PASS | 179115 | 61 | 15.69 x 12.98 x 15.90 |  |
-| ORRA-1513_WarehouseQuay | PASS | 184968 | 71 | 14.73 x 18.61 x 12.21 |  |
-| ORRA-1514_GranaryQuay | PASS | 43906 | 34 | 7.07 x 9.43 x 7.82 |  |
-| ORRA-1515_PierDwellingQuay | PASS | 62310 | 48 | 12.90 x 8.97 x 8.60 |  |
+| ORRA-1513_WarehouseQuay | PASS | 185144 | 71 | 14.73 x 18.61 x 12.21 |  |
+| ORRA-1514_GranaryQuay | PASS | 43918 | 34 | 7.07 x 9.43 x 7.82 |  |
+| ORRA-1515_PierDwellingQuay | PASS | 63014 | 48 | 12.90 x 8.97 x 8.60 |  |
 | ORRA-1516_ApartmentsQuay | PASS | 224186 | 106 | 14.49 x 9.59 x 12.41 |  |
 | ORRA-1517_ArcadeBayQuay | PASS | 19212 | 17 | 4.00 x 4.32 x 5.26 |  |
 | ORRA-1518_WaterGateQuay | PASS | 30574 | 18 | 4.55 x 2.21 x 5.19 |  |
@@ -33,14 +33,14 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2005_CurvedCornerHill | PASS | 26214 | 12 | 2.40 x 4.39 x 4.95 |  |
 | ORRA-2006_ChamferedCornerHill | PASS | 27360 | 19 | 4.71 x 6.61 x 7.96 |  |
 | ORRA-2007_RowhouseHill | PASS | 23592 | 26 | 4.01 x 11.54 x 5.46 |  |
-| ORRA-2008_FishermansHouseHill | PASS | 76554 | 34 | 13.50 x 7.79 x 10.32 |  |
+| ORRA-2008_FishermansHouseHill | PASS | 77082 | 34 | 13.50 x 7.79 x 10.32 |  |
 | ORRA-2009_MerchantHouseHill | PASS | 172128 | 43 | 16.10 x 11.11 x 14.40 |  |
 | ORRA-2010_HillsideCottageCross | PASS | 118092 | 81 | 12.43 x 10.66 x 9.48 |  |
 | ORRA-2011_ChapelHill | PASS | 133869 | 68 | 11.28 x 13.48 x 12.91 |  |
 | ORRA-2012_CouncilHallHill | PASS | 171275 | 57 | 23.70 x 11.49 x 15.03 |  |
 | ORRA-2013_WarehouseHill | PASS | 159276 | 38 | 17.50 x 14.50 x 11.32 |  |
-| ORRA-2014_GranaryHill | PASS | 41180 | 31 | 6.20 x 11.45 x 7.99 |  |
-| ORRA-2015_PierDwellingHill | PASS | 63516 | 38 | 12.17 x 8.92 x 9.05 |  |
+| ORRA-2014_GranaryHill | PASS | 41192 | 31 | 6.20 x 11.45 x 7.99 |  |
+| ORRA-2015_PierDwellingHill | PASS | 64220 | 38 | 12.17 x 8.92 x 9.05 |  |
 | ORRA-2016_ApartmentsHill_Lower | PASS | 87428 | 52 | 5.73 x 7.69 x 12.97 |  |
 | ORRA-2016_ApartmentsHill_Middle | PASS | 64414 | 38 | 5.47 x 7.69 x 12.97 |  |
 | ORRA-2016_ApartmentsHill_Upper | PASS | 66756 | 32 | 6.06 x 7.69 x 10.07 |  |
@@ -55,19 +55,19 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-2505_CurvedCornerRepaired | PASS | 24570 | 9 | 2.06 x 2.06 x 3.25 |  |
 | ORRA-2506_ChamferedCornerRepaired | PASS | 26248 | 12 | 6.32 x 4.27 x 6.51 |  |
 | ORRA-2507_RowhouseRepaired | PASS | 23892 | 18 | 4.01 x 8.16 x 4.56 |  |
-| ORRA-2508_FishermansHouseRepaired | PASS | 78842 | 34 | 11.65 x 6.76 x 9.94 |  |
+| ORRA-2508_FishermansHouseRepaired | PASS | 79194 | 34 | 11.65 x 6.76 x 9.94 |  |
 | ORRA-2509_MerchantHouseRepaired | PASS | 185006 | 36 | 11.47 x 10.60 x 13.85 |  |
 | ORRA-2510_HillsideCottageRepaired | PASS | 78478 | 26 | 9.39 x 7.11 x 7.64 |  |
 | ORRA-2511_ChapelRepaired | PASS | 96125 | 24 | 9.01 x 9.48 x 11.01 |  |
 | ORRA-2512_CouncilHallRepaired | PASS | 221619 | 46 | 15.27 x 10.49 x 14.38 |  |
 | ORRA-2513_WarehouseRepaired | PASS | 154552 | 35 | 11.72 x 14.46 x 11.20 |  |
 | ORRA-2514_GranaryRepaired | PASS | 49852 | 27 | 7.55 x 9.24 x 6.91 |  |
-| ORRA-2515_PierDwellingRepaired | PASS | 40042 | 45 | 9.86 x 11.30 x 8.11 |  |
+| ORRA-2515_PierDwellingRepaired | PASS | 40394 | 45 | 9.86 x 11.30 x 8.11 |  |
 | ORRA-2516_ApartmentsRepaired | PASS | 191600 | 65 | 15.57 x 8.15 x 11.41 |  |
 | ORRA-2517_ArcadeBayRepaired | PASS | 39342 | 40 | 4.00 x 3.10 x 4.51 |  |
 | ORRA-2518_ArchwayRepaired | PASS | 47796 | 13 | 4.18 x 1.19 x 5.02 |  |
 | ORRA-2519_StairTowerRepaired | PASS | 46432 | 38 | 4.23 x 4.35 x 11.23 |  |
-| ORRA-2520_MarketHallRepaired | PASS | 149306 | 49 | 14.47 x 14.83 x 9.00 |  |
+| ORRA-2520_MarketHallRepaired | PASS | 149306 | 49 | 14.21 x 14.83 x 9.00 |  |
 
 ## Batch-level
 

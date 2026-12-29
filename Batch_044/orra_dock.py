@@ -3,6 +3,7 @@
 Every part is named by hand in PARTS (dock_list.py): piece -> [(middle of the part, what to do, ...)]. Nothing moves that is not in the list.
   "to" [, sink]      the shortest way to the nearest surface, and `sink` metres into it (.004)
   "down" [, sink]    straight down until it rests
+  "rest" [, share]   a stone on a slope: straight down until `share` (.4) of its underside is in the ground, at most 45 % of its height
   "up" [, sink]      straight up until it touches
   "along", (x, y, z) [, sink]  in this direction until it touches
   "by", (x, y, z)    this far
@@ -10,6 +11,7 @@ Every part is named by hand in PARTS (dock_list.py): piece -> [(middle of the pa
   "both" [, over]    the same at both ends
   "out"              left out
 (None, "rod", p, q, radius, material [, sides])  a round bar from p to q that carries something
+"by" and "rest" also take a single body that touches something already.
 A part is free when it crosses nothing, touches nothing, is not inside another part and does not stand on the ground."""
 import numpy as np
 from mathutils.bvhtree import BVHTree
@@ -52,7 +54,7 @@ def loose(V, T, area_main=True, gap=.003, ground=.015):
             hit = next((tl[j] for x in X for _, _, j, _ in bv.find_nearest_range(x.tolist(), gap) if r[tl[j]] != q), None)
             if hit is None: hit = _inside(bv, q, tl, r, X[len(X) // 2])
             if hit is not None: A.append(q); B.append(hit); new = True
-            elif p[..., 2].min() < max(zmin + .02, ground): done.add(q)
+            elif ground is not None and p[..., 2].min() < max(zmin + .02, ground): done.add(q)
         if not new: break
     r = _join(n, np.array(A, int), np.array(B, int)); main = np.bincount(r, ar, minlength=n).argmax(); return tl, r, [q for q in np.unique(r) if q != main and q not in done], bv, ar
 
@@ -89,24 +91,36 @@ def rod(buf, p, q, rad, mat, n=8):
 
 def dock(buf, parts, log="", tol=.03, reach=1.):
     """Moves the named parts of the buffer, in the order of the list. A part that hung in the air at first and touches one that was moved before it stays where it is. A long list of small parts (straw) is measured once, not after every part."""
-    mem = first = None; many = len(parts) > 40 and all(w[1] in ("to", "down", "up", "along", "by") for w in parts)
+    mem = first = None; many = len(parts) > 40 and all(w[1] in ("to", "down", "rest", "up", "along", "by") for w in parts)
     for w in parts:
         if w[0] is None: rod(buf, *w[2:]); continue
         V, F, _, _, M = buf.arrays()[:5]; V = V.copy(); two = F[:, 3] >= 0; T = np.r_[F[:, :3], F[two][:, [0, 2, 3]]]; at = np.array(w[0], float)
         if mem is None or not many:
-            tl, r, L, bv, ar = loose(V, T); mid = []
+            tl, r, L, bv, ar = loose(V, T, ground=None); mid = []
             for q in L: X = V[np.unique(T[r[tl] == q])]; mid.append((X.min(0) + X.max(0)) / 2)
             mem = tl, r, L, bv, ar, mid
         tl, r, L, bv, ar, mid = mem; hit = [(float(np.abs(m - at).max()), q) for m, q in zip(mid, L)]
         d, q = min(hit, default=(9., None)); first = mid if first is None else first
+        own = r[tl] == q
+        if d > tol and w[1] in ("by", "rest"):                                          # a single body that touches something already
+            lo, hi = np.full((tl.max() + 1, 3), 9e9), np.full((tl.max() + 1, 3), -9e9); np.minimum.at(lo, tl, V[T].min(1)); np.maximum.at(hi, tl, V[T].max(1)); e = np.abs((lo + hi) / 2 - at).max(1)
+            if e.min() <= tol: own, d = tl == e.argmin(), 0.
         if d > tol and any(np.abs(m - at).max() <= tol for m in first): print("dock", log, w[0], "touches a part that was moved before, left"); continue
-        if d > tol: raise RuntimeError(f"{log}: no free part at {w[0]}, nearest {d:.3f}")
-        k = np.flatnonzero(r[tl] == q); I = np.unique(T[k]); X = V[I]; Y = _pts(V, T[k]); how, a = w[1], list(w[2:]); mv = None
+        if d > tol: print("dock", log, w[0], f"NO FREE PART here, nearest {d:.3f}; entry not used"); continue
+        k = np.flatnonzero(own); I = np.unique(T[k]); X = V[I]; Y = _pts(V, T[k]); how, a = w[1], list(w[2:]); mv = None
         if how == "by": mv = np.array(a[0], float)
         elif how in ("down", "up", "along"):
             e = np.array([0, 0, -1. if how == "down" else 1.]) if how != "along" else np.array(a.pop(0), float); e /= np.linalg.norm(e); h = _span(bv, tl, r, q, Y, e, reach)
-            if h is None: raise RuntimeError(f"{log}: nothing {how} of {w[0]}")
+            if h is None: print("dock", log, w[0], "NOTHING THERE to touch; entry not used"); continue
             mv = e * (h + (a[0] if a else .004))
+        elif how == "rest":
+            me, rest = BVHTree.FromPolygons(V.tolist(), T[own].tolist()), BVHTree.FromPolygons(V.tolist(), T[~own].tolist()); lo, hi = X.min(0), X.max(0); H = []
+            for i in range(13):
+                for j in range(13):
+                    x, y = lo[0] + (hi[0] - lo[0]) * (i + .5) / 13, lo[1] + (hi[1] - lo[1]) * (j + .5) / 13; u = me.ray_cast((x, y, lo[2] - .01), (0, 0, 1.))[0]; g = rest.ray_cast((x, y, hi[2] + .02), (0, 0, -1.))[0]
+                    if u is not None and g is not None: H.append(u[2] - g[2])
+            if not H: print("dock", log, w[0], "NOTHING THERE to touch; entry not used"); continue
+            z = min(float(np.quantile(H, a[0] if a else .4)), min(H) + .45 * (hi[2] - lo[2])); mv = np.array([0, 0, -max(z, 0.)])
         elif how == "to": h, x, c = _near(bv, tl, r, q, Y, reach); mv = (c - x) * (1 + (a[0] if a else .004) / max(h, 1e-6))
         elif how in ("reach", "both"):
             h, x, c = _near(bv, tl, r, q, Y, reach); e = c - x; e = np.eye(3)[np.abs(e).argmax()] * np.sign(e[np.abs(e).argmax()]); o = a[0] if a else .006; s = X @ e; lo, hi = s.min(), s.max(); g1 = _span(bv, tl, r, q, Y[Y @ e > hi - .02], e, reach) + o; g0 = _span(bv, tl, r, q, Y[Y @ e < lo + .02], -e, reach) + o if how == "both" else 0.
