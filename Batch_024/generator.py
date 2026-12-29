@@ -12,6 +12,8 @@ from veh_base import *
 MODS = ["veh_carts", "veh_hull", "veh_boats", "veh_ships", "veh_rail", "veh_tram", "veh_station", "veh_trail"]
 for m_ in MODS:
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), m_ + ".py")): globals().update({k: v for k, v in vars(importlib.import_module(m_)).items() if not k.startswith("_")})
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 B = FBatch("Batch_024", CAT + ", compact and larger versions", __file__, grid=.5)
 NAMES = ["Two-wheeled wooden handcart", "Four-wheeled freight wagon", "Farm wheelbarrow", "Compact market pushcart", "Passenger ferry exterior model", "Open fishing skiff exterior", "Covered riverboat exterior", "Harbor rowboat exterior", "Boat oar set", "Boat wooden rudder model",
          "Cargo pallet module", "Rail station platform module", "Narrow-gauge rail straight visual section", "Narrow-gauge rail curved visual section", "Rail switch visual scenery", "Station waiting pavilion", "Station timetable board", "Small rail freight carriage exterior", "Station luggage trolley", "Coastal trail waystation shelter"]

@@ -16,6 +16,8 @@ class UtilityBatch(Batch):
     def write(s, entries, partial):
         super().write(entries, partial)
         if any(WEED in a["material_slots"] for a in s.manifest["assets"]): s.manifest["two_sided"] = [WEED]; json.dump(s.manifest, open(f"{s.out}/manifest.json", "w", encoding="utf-8"), indent=1)
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 B = UtilityBatch("Batch_023", "Water, energy and town utilities: household and communal", __file__)
 NAMES = ["Stone public drinking fountain", "Hand water pump housing", "Covered public well", "Cast ceramic water jar", "Large stone cistern housing", "Elevated timber water tank", "Water pipe straight section", "Water pipe elbow section", "Decorative shutoff valve housing", "Wooden rain collection barrel",
          "Simple roof catchment trough", "Small wind-driven utility rotor facade", "Wind-powered generator housing", "Solar-side collector panel frame", "Street lamp post", "Wall-mounted hooded lantern", "Utility service cabinet", "Public waste bin", "Stone storm-drain outlet", "Water treatment shed exterior"]

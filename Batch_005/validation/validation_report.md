@@ -20,7 +20,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0012_CouncilHall | PASS | 120655 | 47 | 13.59 x 10.59 x 14.38 |  |
 | ORRA-0013_HarborWarehouse | PASS | 128612 | 37 | 10.99 x 16.50 x 11.20 |  |
 | ORRA-0014_RaisedGranary | PASS | 40248 | 25 | 6.45 x 9.15 x 7.01 |  |
-| ORRA-0015_PierDwelling | PASS | 35140 | 39 | 8.22 x 11.30 x 8.00 |  |
+| ORRA-0015_PierDwelling | PASS | 35668 | 39 | 8.22 x 11.30 x 8.00 |  |
 | ORRA-0016_CourtyardApartments | PASS | 178716 | 83 | 14.88 x 8.33 x 12.05 |  |
 | ORRA-0017_ArcadeBay | PASS | 16678 | 14 | 4.00 x 3.10 x 4.51 |  |
 | ORRA-0018_MasonryArchway | PASS | 32468 | 15 | 4.18 x 1.39 x 5.02 |  |

@@ -7,16 +7,16 @@ This covers the files only. Nothing here was tested in Unreal.
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
 | ORRA-0081_TimberWharfDeck | PASS | 26684 | 3 | 4.00 x 4.00 x 0.53 |  |
-| ORRA-0081_TimberWharfDeck_PileBent | WARN | 15172 | 2 | 2.47 x 0.46 x 5.70 | WARN `pivot`: origin is 0.300 m outside the bounds |
+| ORRA-0081_TimberWharfDeck_PileBent | WARN | 15172 | 2 | 2.41 x 0.43 x 5.70 | WARN `pivot`: origin is 0.300 m outside the bounds |
 | ORRA-0082_QuayWall | PASS | 51460 | 1 | 4.00 x 1.04 x 4.00 |  |
-| ORRA-0083_MooringPost | PASS | 18302 | 1 | 0.52 x 0.51 x 6.97 |  |
+| ORRA-0083_MooringPost | PASS | 18302 | 1 | 0.47 x 0.47 x 6.97 |  |
 | ORRA-0084_MooringRing | PASS | 7800 | 1 | 0.57 x 0.38 x 0.81 |  |
 | ORRA-0085_TimberBollard | PASS | 9252 | 2 | 0.69 x 0.59 x 0.77 |  |
 | ORRA-0086_AccessGangway | PASS | 48532 | 4 | 12.12 x 1.69 x 2.25 |  |
 | ORRA-0087_ServiceStaircase | PASS | 54650 | 5 | 4.08 x 1.56 x 5.03 |  |
 | ORRA-0088_FloatingPontoon | PASS | 73336 | 3 | 4.00 x 3.70 x 0.97 |  |
 | ORRA-0089_SlipwayRamp_Upper | WARN | 45086 | 3 | 4.00 x 4.00 x 1.82 | WARN `seam_x`: 32 of 478 capped seam vertices are more than 1 mm from the opposite edge (worst 1.0 mm): ends are closed, so a visible step, not a hole |
-| ORRA-0089_SlipwayRamp_Tidal | WARN | 54954 | 3 | 4.00 x 4.12 x 1.82 | WARN `seam_x`: 32 of 478 capped seam vertices are more than 1 mm from the opposite edge (worst 1.0 mm): ends are closed, so a visible step, not a hole |
+| ORRA-0089_SlipwayRamp_Tidal | WARN | 54954 | 3 | 4.00 x 4.11 x 1.82 | WARN `seam_x`: 32 of 478 capped seam vertices are more than 1 mm from the opposite edge (worst 1.0 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0090_BoatCradle | PASS | 23636 | 8 | 3.07 x 1.96 x 0.98 |  |
 | ORRA-0091_NetDryingRack | WARN | 44848 | 6 | 4.08 x 1.95 x 2.76 | WARN `texel_density`: M_BM_RopeFibre: 4.11x the density its 0.125 m tile implies |
 | ORRA-0092_CargoWinch | PASS | 30168 | 2 | 1.79 x 1.33 x 1.03 |  |

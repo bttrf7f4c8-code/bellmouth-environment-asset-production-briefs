@@ -95,12 +95,12 @@ Water in the basins at z = -0.45, basin floor at -1.37; both belong to the level
 | ORRA-1253_TowerMill_Sails | companion | 7.92 x 0.52 x 7.92 | one-off | 16,276 | 1 | centre of the hub at the end of the shaft, front towards -Y |
 | ORRA-0754_SolarBox_BalconyTank | primary | 0.65 x 0.92 x 1.69 | one-off | 3,668 | 2 | between the rear posts, z = 0 on the balcony or terrace; the glass looks along +X |
 | ORRA-1254_SolarTrough_MirrorRow | primary | 1.27 x 4.2 x 2.45 | 0 x 4.2 x 0 | 8,424 | 3 | start of the row under its axis, z = 0 at grade; the row runs along +Y, mirrors look along +X |
-| ORRA-0755_GardenLamp_TimberPost | primary | 0.35 x 0.74 x 2.54 | one-off | 2,604 | 2 | foot of the post, z = 0 at grade; arm towards -Y |
+| ORRA-0755_GardenLamp_TimberPost | primary | 0.35 x 0.74 x 2.54 | one-off | 2,612 | 2 | foot of the post, z = 0 at grade; arm towards -Y |
 | ORRA-1255_LampStandard_TwinArm | primary | 2 x 0.6 x 4.62 | one-off | 8,006 | 4 | foot of the standard, z = 0 at grade; arms along X |
-| ORRA-0756_CageLamp_Bulkhead | primary | 0.17 x 0.26 x 0.68 | one-off | 3,398 | 1 | centre of the wall plate on the wall face (y = 0) |
+| ORRA-0756_CageLamp_Bulkhead | primary | 0.17 x 0.26 x 0.68 | one-off | 3,510 | 1 | centre of the wall plate on the wall face (y = 0) |
 | ORRA-1256_HoodedLantern_ScrollArm | primary | 0.48 x 1.25 x 1.14 | one-off | 4,825 | 3 | on the wall face (y = 0), 0.42 m under the arm |
 | ORRA-0757_MeterBox_Wall | primary | 0.45 x 0.22 x 1.22 | one-off | 3,266 | 1 | centre of the box on the wall face (y = 0) |
-| ORRA-1257_SwitchKiosk_RoundIron | primary | 1.76 x 1.76 x 3.37 | one-off | 7,336 | 3 | centre of the foot, z = 0 at grade, door towards -Y |
+| ORRA-1257_SwitchKiosk_RoundIron | primary | 1.76 x 1.76 x 3.37 | one-off | 7,424 | 3 | centre of the foot, z = 0 at grade, door towards -Y |
 | ORRA-0758_PostBin_WillowBasket | primary | 0.38 x 0.55 x 1.26 | one-off | 15,442 | 3 | foot of the post, z = 0 at grade, basket towards -Y |
 | ORRA-1258_SortingStation_ThreeBins | primary | 2.74 x 1.24 x 2.49 | one-off | 9,092 | 4 | left rear corner at the wall (y = 0), z = 0 at grade; front towards -Y |
 | ORRA-0760_SandFilter_YardHut | primary | 3.41 x 1.56 x 2.26 | one-off | 18,374 | 2 | left rear corner of the hut at the boundary wall (y = 0), z = 0 at grade; front towards -Y |
@@ -109,20 +109,20 @@ Water in the basins at z = -0.45, basin floor at -1.37; both belong to the level
 | ORRA-1260_PumpHall_EndWall | companion | 1.37 x 13.13 x 8.54 | one-off | 61,432 | 2 | centre line of the hall at the end of the last bay, z = 0 on the floor; outside is +X |
 | ORRA-1260_PumpHall_WalkBay | companion | 4 x 2.31 x 2.66 | 4 x 0 x 0 | 20,334 | 5 | centre line of the walk at the start of the bay, z = 0 on the grating |
 | ORRA-1260_PumpHall_WeirBay | companion | 4 x 2.89 x 3.05 | 4 x 0 x 0 | 18,932 | 7 | basin edge at the start of the bay (y = 0, basin towards -Y), z = 0 at the height of the grating walk |
-| ORRA-1260_PumpHall_PumpSet | companion | 1.81 x 1.01 x 2.64 | one-off | 8,060 | 5 | centre of the plinth, z = 0 on the platform, dials towards -Y |
+| ORRA-1260_PumpHall_PumpSet | companion | 1.8 x 1.01 x 2.64 | one-off | 8,060 | 5 | centre of the plinth, z = 0 on the platform, dials towards -Y |
 | ORRA-1260_PumpHall_MainInlet | companion | 1.57 x 1.7 x 1.62 | one-off | 11,062 | 5 | centre of the foot flange on the platform, back of the stone frame at y = +0.975 |
 | ORRA-1260_PumpHall_FloorBay | companion | 4.04 x 12.16 x 2.71 | one-off | 18,916 | 11 | centre line of the hall at the gable (x = 0), z = 0 on the floor; basins begin at x = 4 |
-| ORRA-1260_PumpHall_PendantLamp | companion | 0.61 x 0.61 x 1.92 | one-off | 3,412 | 1 | top of the rod at the ceiling |
+| ORRA-1260_PumpHall_PendantLamp | companion | 0.61 x 0.61 x 1.92 | one-off | 3,588 | 1 | top of the rod at the ceiling |
 | ORRA-0747_HousePipe_Straight1m | primary | 1 x 0.07 x 0.17 | 1 x 0 x 0 | 2,920 | 1 | start of the run on the wall face (y = 0), on the axis of the lower pipe |
 | ORRA-0747_HousePipe_TapBranch | companion | 0.5 x 0.18 x 0.48 | 0.5 x 0 x 0 | 4,188 | 2 | start of the run on the wall face (y = 0), on the axis of the lower pipe |
 | ORRA-0748_HousePipe_Elbow90 | primary | 0.3 x 0.07 x 0.3 | one-off | 2,252 | 1 | start on the wall face, axis of the lower pipe; travels along +X, leaves upwards |
 | ORRA-0749_HousePipe_StopcockBox | primary | 0.55 x 0.45 x 0.4 | 0.44 x 0 x 0 | 2,000 | 1 | start of the run on the wall face (y = 0), on the axis of the lower pipe |
 | ORRA-1247_MainPipe_Straight3m | primary | 3 x 1.04 x 1.04 | 3 x 0 x 0 | 4,064 | 1 | centre of the start flange face; the pipe runs along +X; axis 0.90 m above grade on MainPipe_Saddle |
-| ORRA-1247_MainPipe_Saddle | companion | 0.71 x 1.25 x 1.4 | one-off | 746 | 2 | under the pipe axis, z = 0 at grade; the pipe runs along X at z = 0.90 |
+| ORRA-1247_MainPipe_Saddle | companion | 0.71 x 1.25 x 1.4 | one-off | 762 | 2 | under the pipe axis, z = 0 at grade; the pipe runs along X at z = 0.90 |
 | ORRA-1247_MainPipe_WallBracket | companion | 0.37 x 1.08 x 1.79 | one-off | 1,450 | 1 | on the pipe axis; wall face at y = +0.62, pipe along X |
-| ORRA-1247_MainPipe_BlankCover | companion | 0.18 x 1.04 x 1.04 | one-off | 1,784 | 1 | centre of the sealing face, cover towards +X |
-| ORRA-1248_MainPipe_Elbow90 | primary | 1.47 x 1.47 x 1.04 | one-off | 5,520 | 5 | centre of the start flange face, travel along +X, leaves towards +Y |
-| ORRA-1248_MainPipe_Outfall | companion | 1.38 x 1.95 x 2.62 | one-off | 9,352 | 3 | wall face at y = 0, centre of the pipe where it leaves the wall; water side is -Y |
+| ORRA-1247_MainPipe_BlankCover | companion | 0.16 x 1.04 x 1.04 | one-off | 1,784 | 1 | centre of the sealing face, cover towards +X |
+| ORRA-1248_MainPipe_Elbow90 | primary | 1.47 x 1.47 x 1.04 | one-off | 6,384 | 5 | centre of the start flange face, travel along +X, leaves towards +Y |
+| ORRA-1248_MainPipe_Outfall | companion | 1.38 x 1.95 x 2.62 | one-off | 10,216 | 3 | wall face at y = 0, centre of the pipe where it leaves the wall; water side is -Y |
 | ORRA-1249_MainPipe_SluiceValve | primary | 1.2 x 1.25 x 2.1 | 1.2 x 0 x 0 | 8,546 | 4 | centre of the start flange face, pipe along +X, wheel towards -Y |
 
 ### Notes per asset
@@ -300,3 +300,4 @@ The pieces named here were built again; import them again if you already have th
 The pieces named here were built again; import them again if you already have them.
 
 * `1257_SwitchKiosk_RoundIron`: the grain of the two small arrows on the badge runs along them. Origin, size, connection points, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: the thin pipes of `0748_HousePipe_Elbow90` and `0749_HousePipe_StopcockBox` lie in their clips, the scrolls of `0752_CupRotor_WallBracket` meet the wall plate and each other, the copper cap of `0755_GardenLamp_TimberPost` sits on the post, the shaft flange of `1242_FlywheelPump_CastHouse` on the housing, the bucket of `1243_WellHouse_Octagon` hangs from the windlass, the lifting eye of `1247_MainPipe_BlankCover` and the gauges of `1249_MainPipe_SluiceValve` and `1260_PumpHall_MainInlet` (52 mm) sit on their pipe, the spreaders of `1251_Flume_TrestleBay3m` on the side boards, the scrolls of `1255_LampStandard_TwinArm` on the stay (31 mm), the dome of `1257_SwitchKiosk_RoundIron` on the wall, pipes and irons of `1260_PumpHall_ArchedBay` and `1260_PumpHall_PumpSet` on their supports, the bulbs of `0756_CageLamp_Bulkhead` and `1260_PumpHall_PendantLamp` in a brass socket, the scrolls of `1256_HoodedLantern_ScrollArm` on arm and wall bar (37 mm), the weed of `1248_MainPipe_Outfall` on its rim and the weed on `1259_SluiceOutfall_TwoGates` on the gate (13 to 61 mm in front of it). The posts and braces of `1258_SortingStation_ThreeBins` carry the roof now (they ended 5 cm below it). The strap of the pipe saddles ends on its feet, and the vent cap of the lanterns `1255` and `1256_HoodedLantern_ScrollArm` sits on their roof. The cage of the pendant lamp reaches its shade. In `1248_MainPipe_Outfall` an open ring of 3 cm between the straight barrel and the bend let one look into the pipe; there and in `1248_MainPipe_Elbow90` the barrel reaches into the bend now and a weld bead covers the joint. Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `1260_PumpHall_PumpSet` 13 mm shorter, `1247_MainPipe_BlankCover` 15 mm shorter.

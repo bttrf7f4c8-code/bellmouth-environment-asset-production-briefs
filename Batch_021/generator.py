@@ -17,6 +17,8 @@ class HarbourBatch(Batch):
     def write(s, entries, partial):
         super().write(entries, partial)
         if any(WEED in a["material_slots"] for a in s.manifest["assets"]): s.manifest["two_sided"] = [WEED]; json.dump(s.manifest, open(f"{s.out}/manifest.json", "w", encoding="utf-8"), indent=1)
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 B = HarbourBatch("Batch_021", "Harbor and coastal structures: small craft and cargo", __file__)
 NAMES = ["Modular timber wharf deck", "Cut-stone quay wall", "Weathered mooring post", "Iron mooring ring assembly", "Timber bollard", "Harbor access gangway", "Harbor service staircase", "Small floating pontoon", "Stone slipway ramp", "Wooden boat cradle",
          "Covered net-drying rack", "Hand-powered cargo winch", "Harbor crane lattice frame", "Harbor storage shed module", "Ferry waiting shelter", "Harbor navigation marker", "Pier safety railing", "Wave-battered breakwater segment", "Coastal observation platform", "Fish-cleaning station"]

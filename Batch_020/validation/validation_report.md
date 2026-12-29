@@ -9,7 +9,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0521_ClayGableRoof_SteepBay | WARN | 16800 | 4 | 2.41 x 3.00 x 1.97 | WARN `seam_x`: all 94 open seam vertices lie within 1 mm of the opposite edge; 3 of 833 capped seam vertices are more than 1 mm from the opposite edge (worst 100.6 mm): ends are closed, so a visible step, not a hole |
 | ORRA-0521_ClayGableRoof_SteepGable | PASS | 5680 | 7 | 1.48 x 3.11 x 2.18 |  |
 | ORRA-0521_ClayGableRoof_KneeWall3x9 | PASS | 4410 | 4 | 3.01 x 9.65 x 1.51 |  |
-| ORRA-0522_SeamMetalRoof_BracketCanopy | PASS | 4491 | 6 | 2.00 x 1.37 x 1.41 |  |
+| ORRA-0522_SeamMetalRoof_BracketCanopy | PASS | 4507 | 6 | 2.00 x 1.37 x 1.41 |  |
 | ORRA-0523_ShallowHipRoof_Pavilion4x4 | PASS | 20056 | 4 | 5.27 x 5.27 x 2.05 |  |
 | ORRA-0524_SawtoothRoof_NarrowBay2m5 | PASS | 23286 | 5 | 2.65 x 6.26 x 1.82 |  |
 | ORRA-0524_SawtoothRoof_NarrowEndEave | WARN | 1358 | 1 | 0.15 x 6.20 x 0.22 | WARN `pivot`: origin is 2.384 m outside the bounds |
@@ -34,11 +34,11 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0534_RoofCowl_ElbowHood | PASS | 2804 | 2 | 0.73 x 0.34 x 0.53 |  |
 | ORRA-0535_TimberBalcony_NarrowBoarded | PASS | 8312 | 5 | 1.60 x 0.99 x 1.61 |  |
 | ORRA-0536_StoneCorbelBalcony_BowFront | PASS | 10513 | 10 | 1.67 x 0.89 x 1.96 |  |
-| ORRA-0537_TimberGallery_NarrowBay2m5 | PASS | 10695 | 5 | 2.50 x 1.67 x 3.36 |  |
-| ORRA-0537_TimberGallery_NarrowEnd | PASS | 3840 | 4 | 0.34 x 1.67 x 3.36 |  |
+| ORRA-0537_TimberGallery_NarrowBay2m5 | PASS | 10823 | 5 | 2.50 x 1.67 x 3.36 |  |
+| ORRA-0537_TimberGallery_NarrowEnd | PASS | 3904 | 4 | 0.34 x 1.67 x 3.36 |  |
 | ORRA-0538_GalleryScreen_FoldingLeaf | WARN | 3724 | 1 | 0.56 x 0.05 x 1.99 | WARN `pivot`: origin is 0.035 m outside the bounds |
-| ORRA-0538_GalleryScreen_FoldingOuterLeaf | WARN | 3928 | 1 | 0.56 x 0.06 x 1.99 | WARN `pivot`: origin is 0.035 m outside the bounds |
-| ORRA-0539_TimberStair_Winding | PASS | 15380 | 42 | 2.57 x 2.58 x 4.42 |  |
+| ORRA-0538_GalleryScreen_FoldingOuterLeaf | WARN | 3928 | 1 | 0.56 x 0.05 x 1.99 | WARN `pivot`: origin is 0.035 m outside the bounds |
+| ORRA-0539_TimberStair_Winding | PASS | 15428 | 42 | 2.57 x 2.58 x 4.42 |  |
 | ORRA-0540_StoneStair_WallTreads | PASS | 7552 | 24 | 6.15 x 1.41 x 4.16 |  |
 | ORRA-1021_ClayGableRoof_ShedDormer7m | PASS | 85622 | 9 | 7.05 x 9.02 x 3.73 |  |
 | ORRA-1021_ClayGableRoof_KneeWall7x8 | PASS | 7510 | 4 | 7.01 x 8.15 x 1.11 |  |
@@ -68,7 +68,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1035_TimberBalcony_Wide5m | PASS | 22143 | 13 | 5.00 x 1.76 x 3.27 |  |
 | ORRA-1036_StoneCorbelBalcony_Balustrade | PASS | 30740 | 9 | 4.23 x 1.27 x 2.28 |  |
 | ORRA-1037_TimberGallery_WideBay5m | PASS | 27616 | 6 | 5.03 x 3.41 x 4.26 |  |
-| ORRA-1037_TimberGallery_WideEnd | PASS | 7040 | 6 | 1.41 x 3.42 x 4.26 |  |
+| ORRA-1037_TimberGallery_WideEnd | PASS | 7040 | 6 | 1.41 x 3.42 x 4.27 |  |
 | ORRA-1038_GalleryScreen_SlidingTrack | PASS | 4933 | 3 | 4.75 x 0.23 x 2.43 |  |
 | ORRA-1038_GalleryScreen_SlidingLeaf | WARN | 2020 | 1 | 1.62 x 0.10 x 2.34 | WARN `pivot`: origin is 0.075 m outside the bounds |
 | ORRA-1039_TimberStair_DoubleFlight | PASS | 32850 | 20 | 12.96 x 1.92 x 4.58 |  |

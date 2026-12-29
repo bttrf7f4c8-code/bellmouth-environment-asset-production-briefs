@@ -42,12 +42,12 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1253_TowerMill_Sails | PASS | 16276 | 1 | 7.92 x 0.52 x 7.92 |  |
 | ORRA-0754_SolarBox_BalconyTank | PASS | 3668 | 2 | 0.65 x 0.92 x 1.69 |  |
 | ORRA-1254_SolarTrough_MirrorRow | PASS | 8424 | 3 | 1.27 x 4.20 x 2.45 |  |
-| ORRA-0755_GardenLamp_TimberPost | PASS | 2604 | 2 | 0.35 x 0.74 x 2.54 |  |
+| ORRA-0755_GardenLamp_TimberPost | PASS | 2612 | 2 | 0.35 x 0.74 x 2.54 |  |
 | ORRA-1255_LampStandard_TwinArm | PASS | 8006 | 4 | 2.00 x 0.60 x 4.62 |  |
-| ORRA-0756_CageLamp_Bulkhead | PASS | 3398 | 1 | 0.17 x 0.26 x 0.68 |  |
+| ORRA-0756_CageLamp_Bulkhead | PASS | 3510 | 1 | 0.17 x 0.26 x 0.68 |  |
 | ORRA-1256_HoodedLantern_ScrollArm | PASS | 4825 | 3 | 0.48 x 1.25 x 1.14 |  |
 | ORRA-0757_MeterBox_Wall | PASS | 3266 | 1 | 0.45 x 0.22 x 1.22 |  |
-| ORRA-1257_SwitchKiosk_RoundIron | PASS | 7336 | 3 | 1.76 x 1.76 x 3.37 |  |
+| ORRA-1257_SwitchKiosk_RoundIron | PASS | 7424 | 3 | 1.76 x 1.76 x 3.37 |  |
 | ORRA-0758_PostBin_WillowBasket | PASS | 15442 | 3 | 0.38 x 0.55 x 1.26 |  |
 | ORRA-1258_SortingStation_ThreeBins | PASS | 9092 | 4 | 2.74 x 1.24 x 2.49 |  |
 | ORRA-0760_SandFilter_YardHut | WARN | 18374 | 2 | 3.41 x 1.56 x 2.26 | WARN `duplicate_faces`: 36 triangles duplicate another one in the same place |
@@ -56,20 +56,20 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1260_PumpHall_EndWall | PASS | 61432 | 2 | 1.37 x 13.13 x 8.54 |  |
 | ORRA-1260_PumpHall_WalkBay | PASS | 20334 | 5 | 4.00 x 2.31 x 2.66 |  |
 | ORRA-1260_PumpHall_WeirBay | PASS | 18932 | 7 | 4.00 x 2.89 x 3.05 |  |
-| ORRA-1260_PumpHall_PumpSet | PASS | 8060 | 5 | 1.81 x 1.01 x 2.64 |  |
+| ORRA-1260_PumpHall_PumpSet | PASS | 8060 | 5 | 1.80 x 1.01 x 2.64 |  |
 | ORRA-1260_PumpHall_MainInlet | PASS | 11062 | 5 | 1.57 x 1.70 x 1.62 |  |
 | ORRA-1260_PumpHall_FloorBay | PASS | 18916 | 11 | 4.04 x 12.16 x 2.71 |  |
-| ORRA-1260_PumpHall_PendantLamp | PASS | 3412 | 1 | 0.61 x 0.61 x 1.92 |  |
+| ORRA-1260_PumpHall_PendantLamp | PASS | 3588 | 1 | 0.61 x 0.61 x 1.92 |  |
 | ORRA-0747_HousePipe_Straight1m | PASS | 2920 | 1 | 1.00 x 0.07 x 0.17 |  |
 | ORRA-0747_HousePipe_TapBranch | PASS | 4188 | 2 | 0.50 x 0.18 x 0.48 |  |
 | ORRA-0748_HousePipe_Elbow90 | PASS | 2252 | 1 | 0.30 x 0.07 x 0.30 |  |
 | ORRA-0749_HousePipe_StopcockBox | PASS | 2000 | 1 | 0.55 x 0.45 x 0.40 |  |
 | ORRA-1247_MainPipe_Straight3m | PASS | 4064 | 1 | 3.00 x 1.04 x 1.04 |  |
-| ORRA-1247_MainPipe_Saddle | PASS | 746 | 2 | 0.71 x 1.25 x 1.40 |  |
+| ORRA-1247_MainPipe_Saddle | PASS | 762 | 2 | 0.71 x 1.25 x 1.40 |  |
 | ORRA-1247_MainPipe_WallBracket | PASS | 1450 | 1 | 0.37 x 1.08 x 1.79 |  |
-| ORRA-1247_MainPipe_BlankCover | PASS | 1784 | 1 | 0.18 x 1.04 x 1.04 |  |
-| ORRA-1248_MainPipe_Elbow90 | PASS | 5520 | 5 | 1.47 x 1.47 x 1.04 |  |
-| ORRA-1248_MainPipe_Outfall | PASS | 9352 | 3 | 1.38 x 1.95 x 2.62 |  |
+| ORRA-1247_MainPipe_BlankCover | PASS | 1784 | 1 | 0.16 x 1.04 x 1.04 |  |
+| ORRA-1248_MainPipe_Elbow90 | PASS | 6384 | 5 | 1.47 x 1.47 x 1.04 |  |
+| ORRA-1248_MainPipe_Outfall | PASS | 10216 | 3 | 1.38 x 1.95 x 2.62 |  |
 | ORRA-1249_MainPipe_SluiceValve | PASS | 8546 | 4 | 1.20 x 1.25 x 2.10 |  |
 
 ## Batch-level

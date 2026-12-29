@@ -53,21 +53,21 @@ Staging only. All of it is scenery: nothing rolls, floats, steers or carries pas
 | ORRA-1401_LongDray_FourPerson | primary | 4.7 x 1.69 x 1.44 | one-off | 40,012 | 11 | on the ground under the axle; handles at both ends of X |
 | ORRA-1402_TiltWagon_CanvasHoops | primary | 5.51 x 2.35 x 2.46 | one-off | 58,600 | 9 | on the ground under the middle of the bed; the pole points to +X |
 | ORRA-1403_HayBarrow_StaveRacks | primary | 2.3 x 1.48 x 1.45 | one-off | 24,360 | 7 | on the ground under the axle; the handles point to +X |
-| ORRA-1404_StallWagon_CounterAwning | primary | 4.4 x 2.21 x 2.7 | one-off | 108,688 | 14 | on the ground under the middle of the wagon; customers stand on -Y, the pole points to +X |
+| ORRA-1404_StallWagon_CounterAwning | primary | 4.4 x 2.21 x 2.7 | one-off | 109,060 | 14 | on the ground under the middle of the wagon; customers stand on -Y, the pole points to +X |
 | ORRA-1411_CraneTray_FourChains | primary | 1.83 x 1.31 x 2.18 | one-off | 53,672 | 3 | centre of the underside |
-| ORRA-1419_PlatformTrolley_Long | primary | 3.38 x 1.1 x 1.37 | one-off | 29,244 | 9 | on the ground under the middle; the pull bar is on +X |
-| ORRA-0905_FerryLaunch_GreenHull | primary | 9.6 x 3.19 x 6.8 | one-off | 75,186 | 22 | on the waterline amidships; the bow points to +X |
+| ORRA-1419_PlatformTrolley_Long | primary | 3.38 x 1.1 x 1.37 | one-off | 29,268 | 9 | on the ground under the middle; the pull bar is on +X |
+| ORRA-0905_FerryLaunch_GreenHull | primary | 9.6 x 3.19 x 6.8 | one-off | 76,426 | 22 | on the waterline amidships; the bow points to +X |
 | ORRA-0906_Dory_FlatBottom | primary | 4.36 x 1.42 x 0.88 | one-off | 22,676 | 12 | on the waterline amidships; the bow points to +X |
-| ORRA-0907_CanopyPunt_CrateLoad | primary | 6.23 x 1.61 x 2.24 | one-off | 70,104 | 17 | on the waterline amidships; the bow points to +X |
+| ORRA-0907_CanopyPunt_CrateLoad | primary | 6.23 x 1.61 x 2.23 | one-off | 70,338 | 17 | on the waterline amidships; the bow points to +X |
 | ORRA-0908_PramTender_TwoTransoms | primary | 2.66 x 1.3 x 0.72 | one-off | 17,892 | 9 | on the waterline amidships; the bow points to +X |
 | ORRA-0909_PaddleRack_WallMounted | primary | 1.04 x 0.14 x 1.57 | one-off | 7,548 | 1 | on the floor at the wall, middle; the rack hangs on the wall behind y = 0 |
-| ORRA-0910_YokeRudder_LiftOut | primary | 0.55 x 0.52 x 0.84 | one-off | 4,272 | 2 | on the hinge line at the waterline, middle of the boat; the blade points to -X (aft) |
-| ORRA-1405_SteamFerry_TwoDecks | primary | 23.38 x 5.8 x 9.4 | one-off | 180,464 | 18 | on the waterline amidships; the bow points to +X |
-| ORRA-1406_Workboat_LoadingBoom | primary | 11.88 x 3.87 x 7.7 | one-off | 89,268 | 15 | on the waterline amidships; the bow points to +X |
-| ORRA-1407_CargoBarge_HoopedCover | primary | 16.71 x 4.02 x 3.2 | one-off | 117,736 | 26 | on the waterline amidships; the bow points to +X |
-| ORRA-1408_PullingGig_SixOars | primary | 8.77 x 1.66 x 1.19 | one-off | 48,736 | 18 | on the waterline amidships; the bow points to +X |
+| ORRA-0910_YokeRudder_LiftOut | primary | 0.55 x 0.52 x 0.83 | one-off | 4,272 | 2 | on the hinge line at the waterline, middle of the boat; the blade points to -X (aft) |
+| ORRA-1405_SteamFerry_TwoDecks | primary | 23.38 x 5.8 x 9.4 | one-off | 181,800 | 18 | on the waterline amidships; the bow points to +X |
+| ORRA-1406_Workboat_LoadingBoom | primary | 11.88 x 3.86 x 7.7 | one-off | 90,476 | 15 | on the waterline amidships; the bow points to +X |
+| ORRA-1407_CargoBarge_HoopedCover | primary | 16.71 x 3.93 x 3.2 | one-off | 117,736 | 26 | on the waterline amidships; the bow points to +X |
+| ORRA-1408_PullingGig_SixOars | primary | 8.77 x 1.66 x 1.19 | one-off | 50,008 | 18 | on the waterline amidships; the bow points to +X |
 | ORRA-1409_SweepTrestle_TenOars | primary | 4.55 x 1.17 x 1.44 | one-off | 20,736 | 5 | on the ground in the middle, oars along X |
-| ORRA-1410_ShipRudder_OnBaulks | primary | 4.16 x 2 x 0.5 | one-off | 12,012 | 5 | on the ground under the middle; the rudder lies along X, head at +X |
+| ORRA-1410_ShipRudder_OnBaulks | primary | 4.16 x 2 x 0.5 | one-off | 12,036 | 5 | on the ground under the middle; the rudder lies along X, head at +X |
 | ORRA-0913_StreetTrack_InSetts | primary | 4 x 2 x 0.17 | one-off | 21,560 | 1 | start of the piece on the centre line, on the street surface; the track runs along +X |
 | ORRA-0914_StreetTrack_Curve12m | primary | 4.97 x 2.84 x 0.17 | one-off | 25,464 | 5 | start of the piece on the centre line, on the street surface; it leaves along +X and turns to +Y (Unreal: -Y) |
 | ORRA-0915_StreetPoint_OneTongue | primary | 6.01 x 3.32 x 0.17 | one-off | 57,108 | 4 | start of the piece on the centre line, on the street surface; the main track runs along +X, the branch leaves to +Y (Unreal: -Y) |
@@ -75,17 +75,17 @@ Staging only. All of it is scenery: nothing rolls, floats, steers or carries pas
 | ORRA-1414_StreetTrack_DoubleCurve | primary | 5.97 x 5.44 x 0.17 | one-off | 72,660 | 6 | start of the piece on the centre line of the outer track, on the street surface; it turns to +Y (Unreal: -Y) |
 | ORRA-1415_StreetCrossover_TwoLevers | primary | 12 x 4.6 x 1.2 | one-off | 199,744 | 3 | start of the piece on the centre line of the first track, on the street surface; the second track lies at y = +2.60 m (Unreal: -2.60 m) |
 | ORRA-0918_TipWagon_StoneLoad | primary | 2.08 x 1.36 x 1.16 | one-off | 25,436 | 2 | on the ground under the middle, wheels on the rail head at z = 0.28 m; the length runs along X |
-| ORRA-1418_StreetTram_GreenCream | primary | 8.53 x 2.16 x 4.95 | one-off | 103,380 | 4 | on the ground under the middle, wheels on the rail head at z = 0.28 m; the length runs along X. On the street track ORRA-0913 to 0915 and 1413 to 1415 the rail head is the street surface: place the tram 0.28 m lower |
+| ORRA-1418_StreetTram_GreenCream | primary | 8.53 x 2.16 x 4.95 | one-off | 105,796 | 4 | on the ground under the middle, wheels on the rail head at z = 0.28 m; the length runs along X. On the street track ORRA-0913 to 0915 and 1413 to 1415 the rail head is the street surface: place the tram 0.28 m lower |
 | ORRA-0912_TramStopIsland | primary | 4 x 1.6 x 1.35 | one-off | 8,856 | 2 | on the street surface in the middle of the module; the track side is -Y (Unreal: +Y) |
 | ORRA-0912_TramStopIsland_RampEnd | companion | 2.4 x 1.6 x 1.38 | one-off | 12,128 | 3 | on the street surface at the end of the island, middle; the ramp goes down along +X |
-| ORRA-1412_CargoPlatform | primary | 6 x 4.16 x 1.42 | one-off | 43,536 | 3 | on the ground in the middle of the module; the track side is -Y (Unreal: +Y) |
+| ORRA-1412_CargoPlatform | primary | 6 x 4.17 x 1.42 | one-off | 43,536 | 3 | on the ground in the middle of the module; the track side is -Y (Unreal: +Y) |
 | ORRA-1412_CargoPlatform_CartRamp | companion | 7.13 x 4.45 x 1.17 | one-off | 61,158 | 5 | on the ground at the end of the platform, middle; the ramp goes down along +X |
 | ORRA-0916_TramShelter_GlassRoof | primary | 3.36 x 1.85 x 2.8 | one-off | 30,336 | 7 | centre of the shelter on the ground; the open side faces -Y (Unreal: +Y) |
 | ORRA-1416_StationCanopy_Butterfly | primary | 11.04 x 5.06 x 3.9 | one-off | 95,148 | 7 | centre of the canopy on the ground; the length runs along X |
 | ORRA-0917_TramStopPole | primary | 0.43 x 0.93 x 3.36 | one-off | 7,972 | 3 | on the ground under the post; the sign arm points to -Y (Unreal: +Y) and its faces look along X |
 | ORRA-1417_LineBoard_TwoSided | primary | 5.26 x 1.08 x 3.06 | one-off | 66,680 | 3 | centre of the foot on the ground; the two faces look to -Y and +Y |
 | ORRA-0920_RainNiche_DryStone | primary | 2.35 x 2.58 x 2.94 | one-off | 64,670 | 10 | centre of the round wall on the ground; the door side faces -Y (Unreal: +Y) |
-| ORRA-1420_TrailHut_Veranda | primary | 6.22 x 5.57 x 3.92 | one-off | 130,434 | 23 | centre of the hut on the ground; the veranda faces -Y (Unreal: +Y) |
+| ORRA-1420_TrailHut_Veranda | primary | 6.22 x 5.57 x 3.92 | one-off | 130,518 | 23 | centre of the hut on the ground; the veranda faces -Y (Unreal: +Y) |
 
 ### Notes per asset
 
@@ -253,3 +253,4 @@ The pieces named here were built again; import them again if you already have th
 
 * `0906_Dory_FlatBottom`, `0907_CanopyPunt_CrateLoad` and `1407_CargoBarge_HoopedCover`: the grain of the bottom boards now runs along each board; before, it ran across. Origin, size, connection points, collision and material names are unchanged.
 * `1407_CargoBarge_HoopedCover`: the canvas no longer sags into the coaming, whose edge showed through it. Origin, size, connection points, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: parts of nineteen carts, boats and stations (9 to 52 mm): among them the thwarts of `0906_Dory_FlatBottom`, `0907_CanopyPunt_CrateLoad` and `1408_PullingGig_SixOars`, ropes, seats and brass of `1405_SteamFerry_TwoDecks`, the inner planking and the cargo of `1406_Workboat_LoadingBoom`, hoops and fenders of `1407_CargoBarge_HoopedCover`, the tie irons of `1416_StationCanopy_Butterfly` and the brake blocks of `1418_StreetTram_GreenCream`. The canopy of `0907_CanopyPunt_CrateLoad` lies on its poles and bent bars, and the slats of the tram benches lie on their brackets. The shelf brackets of `1404_StallWagon_CounterAwning` sit on the uprights now. Four lanterns that hung or stood in the air have a hold: in `0905_FerryLaunch_GreenHull` (10 cm below the roof), `1406_Workboat_LoadingBoom` (it stands on the roof), `1402_TiltWagon_CanvasHoops` and `1417_LineBoard_TwoSided`. The others are `0901_HandTruck_ToePlate`, `0905_FerryLaunch_GreenHull`, `0910_YokeRudder_LiftOut`, `0917_TramStopPole`, `1402_TiltWagon_CanvasHoops`, `1409_SweepTrestle_TenOars`, `1410_ShipRudder_OnBaulks`, `1412_CargoPlatform`, `1419_PlatformTrolley_Long` and `1420_TrailHut_Veranda`. The planking of `0905_FerryLaunch_GreenHull`, `1405_SteamFerry_TwoDecks`, `1406_Workboat_LoadingBoom` and `1408_PullingGig_SixOars` left the hull open beside the keel (up to 40 cm on each side, seen from below only); a garboard strake closes it now. Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0907_CanopyPunt_CrateLoad` 6 mm lower, `0910_YokeRudder_LiftOut` 14 mm lower, `1406_Workboat_LoadingBoom` 10 mm less deep, `1407_CargoBarge_HoopedCover` 96 mm less deep, `1412_CargoPlatform` 10 mm deeper, `1420_TrailHut_Veranda` 4 mm lower.

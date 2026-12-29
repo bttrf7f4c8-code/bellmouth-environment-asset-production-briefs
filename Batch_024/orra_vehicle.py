@@ -62,6 +62,7 @@ def planks(b, h, n, mat, seed, t=.016, lap=.010, nt=34, rows=3, t0=.0, t1=1., q0
     for s in (-1, 1):
         for k in range(n):
             a, c = qs[k], qs[k + 1]; ov = (c - a) * (.16 if clinker else -.012); q = np.linspace(a - (ov if clinker else 0), c + min(0, ov), rows); w = np.linspace(1, 0, rows); G = np.stack([h.pt(T, np.full(len(T), max(x, .004)), s, (lap * v if clinker else 0.) + t / 2) for x, v in zip(q, w)], 1); m = mats[k] if mats else mat; n_ = np.cross(G[1, 0] - G[0, 0], G[0, 1] - G[0, 0]); slab_grid(b, G if n_[1] * s > 0 else G[:, ::-1], t, m, key_seed(seed, s, k), grime=.35 + .25 * (k < n * .4))
+    for s in (-1, 1): G = np.stack([h.pt(T, np.full(len(T), x), s, t / 2) for x in (.0001, .0035, q0 * .55, qs[0] if clinker else qs[0] - .012 * (qs[1] - qs[0]))], 1); n_ = np.cross(G[1, 1] - G[0, 1], G[0, 2] - G[0, 1]); slab_grid(b, G if n_[1] * s > 0 else G[:, ::-1], t, mats[0] if mats else mat, key_seed(seed, s, "garboard"), grime=.60)      # garboard strake: closes the hull between the keel and the first strake
     return b
 def transom(b, h, mat, seed, t=.030, q0=.02, tt=0.):
     """Flat stern board cut to the section at t = tt."""

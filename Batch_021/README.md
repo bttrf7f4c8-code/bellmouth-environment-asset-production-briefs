@@ -57,14 +57,14 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | Name | Role | Size x/y/z (m) | Snap module (m) | Triangles | Hulls | Pivot |
 |---|---|---|---|---|---|---|
 | ORRA-0581_WharfDeck_FingerJetty | primary | 3 x 1.44 x 0.23 | 3 x 0 x 0 | 5,138 | 3 | start of the run on the centre line, z = 0 at the plank tops |
-| ORRA-0581_WharfDeck_PoleBent | companion | 0.32 x 2.21 x 5.56 | one-off | 11,428 | 2 | on the centre line of the jetty, z = 0 at deck level; feet at -4.6 |
-| ORRA-0582_QuayWall_LowLanding | primary | 3 x 1.72 x 4.21 | 3 x 0 x 0 | 15,132 | 5 | start of the run on the water edge of the ledge (y = 0), z = 0 at the walking surface behind it |
-| ORRA-0583_MooringPost_BoatStake | primary | 0.41 x 0.42 x 5.25 | one-off | 5,268 | 1 | axis of the stake at quay level; foot at -4.2 (0.16 m off the axis), head at +1.05 |
+| ORRA-0581_WharfDeck_PoleBent | companion | 0.27 x 2.21 x 5.56 | one-off | 11,428 | 2 | on the centre line of the jetty, z = 0 at deck level; feet at -4.6 |
+| ORRA-0582_QuayWall_LowLanding | primary | 3 x 1.7 x 4.21 | 3 x 0 x 0 | 15,132 | 5 | start of the run on the water edge of the ledge (y = 0), z = 0 at the walking surface behind it |
+| ORRA-0583_MooringPost_BoatStake | primary | 0.41 x 0.38 x 5.25 | one-off | 5,268 | 1 | axis of the stake at quay level; foot at -4.2 (0.16 m off the axis), head at +1.05 |
 | ORRA-0584_MooringRing_TideRod | primary | 0.31 x 0.61 x 2.72 | one-off | 3,244 | 1 | on the quay face at the walking level; the rod runs from -2.8 to -0.06 |
 | ORRA-0585_TimberBollard_Kevel | primary | 0.94 x 0.54 x 0.4 | one-off | 1,876 | 3 | middle of the base on the deck |
-| ORRA-0586_Gangway_BoardingPlank | primary | 4.12 x 0.7 x 2.22 | one-off | 6,372 | 2 | middle of the quay edge, z = 0 at the walking surface; the plank falls along +X |
-| ORRA-0587_ServiceStair_QuayLadder | primary | 0.81 x 1.88 x 3.98 | one-off | 4,540 | 1 | on the quay edge, middle of the ladder: y = 0 quay face, z = 0 walking surface |
-| ORRA-0588_FloatingPontoon_SkiffRaft | primary | 3.06 x 1.82 x 0.7 | one-off | 19,132 | 3 | centre of the raft, z = 0 at the WATERLINE (place at -1.6 for mean water); deck at +0.27 |
+| ORRA-0586_Gangway_BoardingPlank | primary | 4.12 x 0.7 x 2.22 | one-off | 6,836 | 2 | middle of the quay edge, z = 0 at the walking surface; the plank falls along +X |
+| ORRA-0587_ServiceStair_QuayLadder | primary | 0.81 x 1.87 x 3.98 | one-off | 4,540 | 1 | on the quay edge, middle of the ladder: y = 0 quay face, z = 0 walking surface |
+| ORRA-0588_FloatingPontoon_SkiffRaft | primary | 3.06 x 1.82 x 0.7 | one-off | 19,220 | 3 | centre of the raft, z = 0 at the WATERLINE (place at -1.6 for mean water); deck at +0.27 |
 | ORRA-0589_SlipwayRamp_HandLaunch | primary | 3 x 1.91 x 1.18 | 3 x 0 x -0.5 | 21,326 | 3 | upper end on the centre line, z = 0 at the ramp surface; falls 1 in 6 along +X |
 | ORRA-0589_SlipwayRamp_HandLaunchTidal | companion | 3 x 2.02 x 1.18 | 3 x 0 x -0.5 | 27,094 | 3 | upper end on the centre line, z = 0 at the ramp surface; falls 1 in 6 along +X |
 | ORRA-1081_WharfDeck_CargoTrack6m | primary | 6 x 6 x 1.14 | 6 x 0 x 0 | 8,078 | 4 | shore corner: x = 0 start of the run, y = 0 on the quay face, deck reaches to y = -6, z = 0 at the plank tops |
@@ -81,21 +81,21 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-0590_BoatCradle_LaunchTrolley | primary | 2.85 x 1.21 x 0.81 | one-off | 11,724 | 6 | under the axle, z = 0 at grade; drawbar along +X |
 | ORRA-0591_NetDryingRack_TwoPost | primary | 2.54 x 1.59 x 2.84 | one-off | 22,488 | 4 | centre, z = 0 at grade; ridge along X |
 | ORRA-0592_CargoWinch_LogWindlass | primary | 1.6 x 2.32 x 1.45 | one-off | 6,952 | 3 | centre of the frame, z = 0 at grade; the rope leaves towards -Y |
-| ORRA-0593_CraneLatticeFrame_DavitJib | primary | 0.89 x 3.03 x 2.59 | one-off | 37,130 | 3 | slewing axis, z = 0 on the quay (same as the foot); jib towards -Y |
+| ORRA-0593_CraneLatticeFrame_DavitJib | primary | 0.89 x 3.03 x 2.59 | one-off | 37,242 | 3 | slewing axis, z = 0 on the quay (same as the foot); jib towards -Y |
 | ORRA-0593_CraneLatticeFrame_DavitFoot | companion | 0.93 x 0.93 x 2.66 | one-off | 1,592 | 2 | slewing axis, z = 0 on the quay |
-| ORRA-1090_BoatCradle_RailCarriage | primary | 8.81 x 4.1 x 2.6 | one-off | 38,532 | 16 | centre between the rails, z = 0 at the rail heads; hauling chain at +X (uphill) |
-| ORRA-1091_NetDryingRack_DryingHall | primary | 9.68 x 4.06 x 4.74 | one-off | 131,486 | 15 | start of the ridge line on the ground: x = 0..9, centre at y = 0, z = 0 at grade |
+| ORRA-1090_BoatCradle_RailCarriage | primary | 8.81 x 4.1 x 2.6 | one-off | 38,576 | 16 | centre between the rails, z = 0 at the rail heads; hauling chain at +X (uphill) |
+| ORRA-1091_NetDryingRack_DryingHall | primary | 9.68 x 4.06 x 4.69 | one-off | 132,542 | 15 | start of the ridge line on the ground: x = 0..9, centre at y = 0, z = 0 at grade |
 | ORRA-1092_CargoWinch_QuayCapstan | primary | 4.33 x 4.52 x 1.3 | one-off | 8,028 | 9 | axis of the drum, z = 0 on the quay; the hawser leaves towards -Y |
 | ORRA-1093_CraneLatticeFrame_Pedestal | companion | 3.59 x 3.57 x 3.26 | one-off | 11,408 | 3 | slewing axis, z = 0 on the quay |
-| ORRA-1093_CraneLatticeFrame_QuayJib | primary | 2.6 x 10.2 x 10.89 | one-off | 26,644 | 7 | slewing axis, z = 0 on the quay (same as the pedestal); jib towards -Y |
-| ORRA-0594_StorageShed_TackleStore | primary | 2.68 x 2.55 x 3.1 | one-off | 17,142 | 3 | centre of the floor, z = 0 on the quay; door on -Y |
+| ORRA-1093_CraneLatticeFrame_QuayJib | primary | 2.6 x 10.2 x 10.89 | one-off | 26,772 | 7 | slewing axis, z = 0 on the quay (same as the pedestal); jib towards -Y |
+| ORRA-0594_StorageShed_TackleStore | primary | 2.68 x 2.55 x 3.08 | one-off | 17,142 | 3 | centre of the floor, z = 0 on the quay; door on -Y |
 | ORRA-0595_FerryShelter_WindHood | primary | 2.52 x 1.35 x 3.41 | one-off | 12,852 | 13 | middle of the open front, z = 0 at paving level; opening on -Y |
 | ORRA-0600_FishCleaningStation_FoldingBoard | primary | 1.57 x 0.74 x 1.04 | one-off | 4,184 | 2 | centre, z = 0 on the quay; working side on -Y |
 | ORRA-1094_StorageShed_TransitBay | primary | 5 x 9.36 x 6.24 | 5 x 0 x 0 | 92,192 | 22 | front corner of the bay: x = 0 start of the run, front line at y = 0, hall towards +Y, z = 0 on the quay |
 | ORRA-1094_StorageShed_TransitDoor | companion | 2.46 x 0.22 x 3.48 | one-off | 3,510 | 1 | lower left corner of the leaf seen from the quay, z = 0 at floor level, back of the boards on y = 0.03 |
 | ORRA-1094_StorageShed_TransitEnd | companion | 0.41 x 9 x 6.06 | one-off | 38,716 | 3 | as the bay: front line at y = 0, inner face at x = 0, wall towards -X; mirror or turn by 180 degrees (then shift by the 9 m depth) for the other end |
-| ORRA-1095_FerryShelter_IronHall | primary | 9.68 x 5.04 x 4.87 | one-off | 99,462 | 20 | centre of the floor plan, z = 0 on the quay (floor at 0.12); open side on -Y |
-| ORRA-1100_FishCleaningStation_CoveredRow | primary | 6.68 x 4.05 x 3.56 | one-off | 29,164 | 17 | centre, z = 0 on the quay; working sides on -Y and +Y |
+| ORRA-1095_FerryShelter_IronHall | primary | 9.68 x 5.04 x 4.85 | one-off | 99,462 | 20 | centre of the floor plan, z = 0 on the quay (floor at 0.12); open side on -Y |
+| ORRA-1100_FishCleaningStation_CoveredRow | primary | 6.68 x 4 x 3.56 | one-off | 29,548 | 17 | centre, z = 0 on the quay; working sides on -Y and +Y |
 | ORRA-0596_NavigationMarker_WithyPerch | primary | 1.9 x 1.76 x 7.04 | one-off | 29,000 | 2 | axis of the pole at quay level (z = 0); foot at -4.8 |
 | ORRA-0597_PierRailing_RopeStanchion | primary | 2 x 0.12 x 1.07 | 2 x 0 x 0 | 3,680 | 3 | start of the run on the deck edge (y = 0), rail stands on +Y, z = 0 at the walking surface |
 | ORRA-0598_BreakwaterSegment_TimberGroyne | primary | 3.99 x 2.9 x 5.92 | 4 x 0 x 0 | 71,728 | 11 | start of the run on the centre line, z = 0 at quay level; top edge at -0.55, bed at -4 |
@@ -103,7 +103,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 | ORRA-1096_NavigationMarker_BeaconTower | primary | 3.67 x 3.67 x 8.85 | one-off | 30,794 | 13 | axis of the tower, z = 0 on the mole or rock; stones run 0.4 m deeper |
 | ORRA-1097_PierRailing_PipeRail3m | primary | 3 x 0.37 x 1.24 | 3 x 0 x 0 | 3,504 | 2 | start of the run on the quay edge (y = 0), kerb on +Y, z = 0 at the walking surface |
 | ORRA-1097_PierRailing_CargoGate | companion | 3.01 x 0.41 x 1.54 | 3 x 0 x 0 | 6,336 | 5 | as the railing: start of the run on the quay edge, z = 0 at the walking surface |
-| ORRA-1098_BreakwaterSegment_Mole8m | primary | 9.65 x 13.02 x 7.37 | 8 x 0 x 0 | 132,074 | 7 | start of the run on the walkway, z = 0 at quay level; open sea on -Y, harbour on +Y |
+| ORRA-1098_BreakwaterSegment_Mole8m | primary | 9.65 x 13.05 x 7.37 | 8 x 0 x 0 | 132,074 | 7 | start of the run on the walkway, z = 0 at quay level; open sea on -Y, harbour on +Y |
 | ORRA-1099_ObservationPlatform_StoneDrum | primary | 6.43 x 6.49 x 3.86 | one-off | 28,818 | 39 | axis of the drum, z = 0 at grade; stair starts at +X and rises anticlockwise, seaward bench on -Y; deck at 2.45 m |
 
 ### Notes per asset
@@ -254,3 +254,4 @@ The pieces named here were built again; import them again if you already have th
 
 * `1092_CargoWinch_QuayCapstan`: on the ribs of the drum, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.
 * `1085_TimberBollard_TwinBitts`: the iron caps are closed on the underside. Origin, size, connection points, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: the bolt of `0590_BoatCradle_LaunchTrolley`, the poles of `0591_NetDryingRack_TwoPost`, the braces of `0593_CraneLatticeFrame_DavitJib`, the winch drums of `0593_CraneLatticeFrame_DavitJib` and `1093_CraneLatticeFrame_QuayJib` (both have an axle now), the ladder of `0599_ObservationPlatform_CrowsNest` (it leans on the edge of the platform now; its top stood 17 cm away from it, and its collision shape follows), the hand rail posts of `0586_Gangway_BoardingPlank` (each stands on an iron foot plate; 29 mm beside the plank before), the ridge board of `0594_StorageShed_TackleStore`, a chock of `1081_WharfDeck_CargoTrack6m`, the pads, braces and springs of `1090_BoatCradle_RailCarriage`, the ridge and rails of `1091_NetDryingRack_DryingHall` (49 mm; its hoists hang on beams with real pulleys now), the gutter board of `1094_StorageShed_TransitBay` (62 mm), roof iron and board of `1095_FerryShelter_IronHall` (15 and 36 mm), gutters, pipe and shelf of `1100_FishCleaningStation_CoveredRow` (22 to 46 mm) and the board of `0600_FishCleaningStation_FoldingBoard`. The weed ribbons on walls, piles and steps grow out of the surface now; their roots hung about 12 mm in front of it (`0581_WharfDeck_PoleBent`, `0582`, `0583`, `0584`, `0587`, `0588`, `0589_SlipwayRamp_HandLaunchTidal`, `0596`, `0598`, `1081_WharfDeck_CargoBent`, `1082`, `1083`, `1084`, `1087`, `1088`, `1089_SlipwayRamp_RailInclineTidal`, `1098`). The boards of `0588_FloatingPontoon_SkiffRaft` lie on two battens (they hung 17 mm above the logs), the hand hoops of `0587_ServiceStair_QuayLadder` stand on their foot plates (11 mm), and the stone over the ladder recess of `1082_QuayWall_DeepBattered6m` is as thick as its neighbours, so one can no longer look through the wall below it. Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0581_WharfDeck_PoleBent` 53 mm shorter, `0582_QuayWall_LowLanding` 23 mm less deep, `0583_MooringPost_BoatStake` 38 mm less deep, `0587_ServiceStair_QuayLadder` 6 mm less deep, `0588_FloatingPontoon_SkiffRaft` 3 mm lower, `1089_SlipwayRamp_RailInclineTidal` 3 mm deeper, `1091_NetDryingRack_DryingHall` 55 mm lower, `0594_StorageShed_TackleStore` 11 mm lower, `1095_FerryShelter_IronHall` 17 mm lower, `1100_FishCleaningStation_CoveredRow` 52 mm less deep, `1098_BreakwaterSegment_Mole8m` 29 mm deeper.

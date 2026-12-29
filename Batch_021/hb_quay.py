@@ -76,7 +76,7 @@ def quay_deep(seed):
     for a, c, _, _, sid in st:
         for u0, u1 in ((a, min(c, lx0)), (max(a, lx1), c)):
             if u1 - u0 > .12: hew(b, (u1 - u0 - .010, .95, .418), ((u0 + u1) / 2, .425, -.209), I3, LIME, sid + int(u0 * 10), r=.050, amp=.007, chips=.030, moss=.08, grime=.5)
-    hew(b, (lx1 - lx0 - .01, .55, .30), ((lx0 + lx1) / 2, .62, -.150), I3, LIME, 8, r=.03, amp=.006, chips=.02, grime=.7); [rod(b, (x, .12, .0), (x, .12, .11), .016, IRON, 3) for x in (lx0 - .13, lx1 + .13)]; [tube(b, [(x, .12, -.02), (x, .12, .52), (x, .17, .66), (x, .30, .72), (x, .48, .70), (x, .58, .60), (x, .60, -.02)], .020, IRON, 8, 5, grime=.5) for x in (lx0 - .13, lx1 + .13)]       # hand hoops
+    hew(b, (lx1 - lx0 - .01, .55, .418), ((lx0 + lx1) / 2, .62, -.209), I3, LIME, 8, r=.03, amp=.006, chips=.02, grime=.7); [rod(b, (x, .12, .0), (x, .12, .11), .016, IRON, 3) for x in (lx0 - .13, lx1 + .13)]; [tube(b, [(x, .12, -.02), (x, .12, .52), (x, .17, .66), (x, .30, .72), (x, .48, .70), (x, .58, .60), (x, .60, -.02)], .020, IRON, 8, 5, grime=.5) for x in (lx0 - .13, lx1 + .13)]       # hand hoops
     for a, c, _, _, sid in courses(L_, [.16], .6, 1., 1823, 0, -.16, True, 0.): hew(b, (c - a - .010, .58, .158), ((a + c) / 2, 1.20, -.081), I3, LIME, sid, r=.014, amp=.004, chips=.012, moss=.2, grime=.55)
     for x in (.9, 5.1):                                                               # fender timbers on iron shoes
         O2 = fr[0] + V(x, 0, 0); f2 = (O2, fr[1]); tb(b, f2, -.15, .15, -4.9, .36, .012, .262, TIMBER, key_seed(seed, "fe", x), "v", checks=3, step=.8, r=.03, wear=.014, fix=(-.6, -2.4, -4.2), grime=.75)

@@ -156,16 +156,30 @@ def pile(b, p0, p1, r, seed, mat=TIMBER, seg=16, taper=.10, amp=.010, head=.02, 
     if head: P = np.vstack([P[:-1], p0 + (p1 - p0) * (1 - head / L), p1]); rad = np.r_[rad[:-1], r, r - head * .8]
     return tube(b, P, rad, mat, seg, seed, amp=amp, freq=5, grime=grime)
 
+def rooted(b, P, N, reach=.10):
+    """Moves roots of weed and shells onto the surface that b already holds at that place (weed left out). Looks from 6 cm in front of the root into the surface, then for the nearest point; a root without a surface within reach stays."""
+    P = np.asarray(P, float).copy(); N = np.asarray(N, float)
+    if not b.V or not len(P): return P
+    from mathutils.bvhtree import BVHTree; from mathutils import Vector
+    V, F, _, _, M = b.arrays(); F = F[M != (b.mats.index(WEED) if WEED in b.mats else -1)]
+    if not len(F): return P
+    t = BVHTree.FromPolygons(V.tolist(), [[i for i in f if i >= 0] for f in F.tolist()])
+    for i in range(len(P)):
+        h = t.ray_cast(Vector(P[i] + N[i] * .06), Vector(-N[i]), .06 + reach)[0]
+        if h is None: h = t.find_nearest(Vector(P[i]), reach)[0]
+        if h is not None: P[i] = h
+    return P
+
 def fronds(b, P, N, L, W, seed, spread=.28):
-    """Hanging weed ribbons rooted at P on surfaces with normals N. Front and back faces are both modelled."""
-    P, N = np.asarray(P, float), np.asarray(N, float); n = len(P); rg = np.random.default_rng(seed); m = 5; L = np.broadcast_to(L, (n,)) * rg.uniform(.6, 1.25, n); W = np.broadcast_to(W, (n,)) * rg.uniform(.7, 1.3, n); t = np.linspace(0, 1, m); S = np.cross(N, [0, 0, 1.]); S /= np.maximum(np.linalg.norm(S, axis=1), 1e-6)[:, None]
-    drift = rg.uniform(-spread, spread, n)[:, None] * t ** 1.6 + .07 * np.sin(t * 6 + rg.uniform(0, 6, n)[:, None]) * t; out = .012 + .030 * np.sin(np.pi * np.minimum(t * 1.2, 1)) * rg.uniform(.4, 1.5, n)[:, None]; ctr = P[:, None] + N[:, None] * out[..., None] + S[:, None] * (drift * L[:, None])[..., None] - np.array([0, 0, 1.]) * (t * L[:, None])[..., None]
+    """Hanging weed ribbons rooted at P (18 mm deep) on surfaces with normals N. Front and back faces are both modelled."""
+    N = np.asarray(N, float); P = rooted(b, P, N); n = len(P); rg = np.random.default_rng(seed); m = 5; L = np.broadcast_to(L, (n,)) * rg.uniform(.6, 1.25, n); W = np.broadcast_to(W, (n,)) * rg.uniform(.7, 1.3, n); t = np.linspace(0, 1, m); S = np.cross(N, [0, 0, 1.]); S /= np.maximum(np.linalg.norm(S, axis=1), 1e-6)[:, None]
+    drift = rg.uniform(-spread, spread, n)[:, None] * t ** 1.6 + .07 * np.sin(t * 6 + rg.uniform(0, 6, n)[:, None]) * t; out = -.018 + .030 * np.minimum(t * 4, 1) + .030 * np.sin(np.pi * np.minimum(t * 1.2, 1)) * rg.uniform(.4, 1.5, n)[:, None]; ctr = P[:, None] + N[:, None] * out[..., None] + S[:, None] * (drift * L[:, None])[..., None] - np.array([0, 0, 1.]) * (t * L[:, None])[..., None]
     w = W[:, None] * np.array([.55, 1., .9, .7, .15]) / 2; tw = rg.uniform(-.5, .5, n)[:, None] * t; side = S[:, None] * np.cos(tw)[..., None] + N[:, None] * np.sin(tw)[..., None]; V = np.stack([ctr - side * w[..., None], ctr + side * w[..., None]], 2).reshape(-1, 3)
     i, k = [q.ravel() for q in np.meshgrid(np.arange(n), np.arange(m - 1), indexing="ij")]; a = i * m * 2 + k * 2; F = np.stack([a, a + 2, a + 3, a + 1], 1); tl = np.outer(L, t); u = lambda kk, s: np.stack([tl[i, kk], s * W[i]], 1) / TILE_M[WEED] + rg.random(2) * 0 + np.c_[i * .37, i * .61] % 1
     U = np.stack([u(k, 0), u(k + 1, 0), u(k + 1, 1), u(k, 1)], 1); C = np.zeros((len(V), 4)); C[:, 0] = .75; C[:, 2] = .25; C[:, 3] = np.repeat(rg.random(n), m * 2); b.add(V, F, U, C, WEED); b.add(V, F[:, ::-1], U[:, ::-1], C, WEED); return b
 
 def barnacles(b, P, N, seed, r=.010):
-    P, N = np.asarray(P, float), np.asarray(N, float); n = len(P); rg = np.random.default_rng(seed); R = r * rg.uniform(.5, 1.3, n); a = np.arange(6) * np.pi / 3; A = np.cross(N, [0, 0, 1.]); A /= np.maximum(np.linalg.norm(A, axis=1), 1e-6)[:, None]; B = np.cross(N, A)
+    N = np.asarray(N, float); P = rooted(b, P, N, .06); n = len(P); rg = np.random.default_rng(seed); R = r * rg.uniform(.5, 1.3, n); a = np.arange(6) * np.pi / 3; A = np.cross(N, [0, 0, 1.]); A /= np.maximum(np.linalg.norm(A, axis=1), 1e-6)[:, None]; B = np.cross(N, A)
     ring = lambda k, h: (P[:, None] + (A[:, None] * np.cos(a)[None, :, None] + B[:, None] * np.sin(a)[None, :, None]) * (R * k)[:, None, None] + N[:, None] * (R * h)[:, None, None]); V = np.concatenate([ring(1.25, -1.0), ring(.5, .85), ring(.28, .55)], 1).reshape(-1, 3); i, j = [q.ravel() for q in np.meshgrid(np.arange(n), np.arange(6), indexing="ij")]; k = (j + 1) % 6; Fs = [np.stack([i * 18 + o + j, i * 18 + o + k, i * 18 + o + 6 + k, i * 18 + o + 6 + j], 1) for o in (0, 6)]; F = np.vstack(Fs)
     U = V[F][..., [0, 2]] / 2 + V[F][..., [1]] / 2; C = np.tile([.2, 0, .1, 0], (len(V), 1)).astype(float); C[:, 3] = np.repeat(rg.uniform(.7, 1, n), 18); C[np.arange(len(V)) % 18 >= 12, 2] = 1.; return b.add(V, F, U, C, LIME)
 

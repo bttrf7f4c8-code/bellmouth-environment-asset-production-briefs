@@ -311,6 +311,15 @@ def window(ctx, fr, o, mat=P_BLUE, dep=.13, w=.0):
         glass(b, fr, arch_poly(x0, x1, z0, zs, rise, .02), (g0 + g1) / 2, sd())
     else: glass(b, fr, rect(x0 + .02, x1 - .02, z0 + .02, z1 - .02), (g0 + g1) / 2, sd())
 
+def bead(ctx, fr, o, t, dep):
+    """Timber strip round the inside of a thin wall whose window sits behind it: touches the inner wall face and the frame, so the joint between them is closed."""
+    b = ctx.b; x0, x1, z0, z1 = o["x0"], o["x1"], o["z0"], o["z1"]; rise = o.get("arch", 0); zs = z1 - rise; e, i = .042, .012; w = (-dep - .024, -t + .004); sd = lambda *k: key_seed(ctx.seed, "bead", round(x0, 3), round(z0, 3), *k); K = dict(r=.004, grime=.35)
+    for s, (a, c) in enumerate(((x0 - e, x0 + i), (x1 - i, x1 + e))): bx(b, fr, a, c, z0 - e, zs if rise else z1 + e, *w, TIMBER, sd(s), "v", **K)
+    bx(b, fr, x0 + i, x1 - i, z0 - e, z0 + i, *w, TIMBER, sd(2), **K)
+    if not rise: bx(b, fr, x0 + i, x1 - i, z1 - i, z1 + e, *w, TIMBER, sd(3), **K); return
+    O, R = fr; q = np.linspace(0, np.pi, 13); g = (e - i) / 2; X = (x0 + x1) / 2 - np.cos(q) * ((x1 - x0) / 2 + g); Z = arch_z(X, x0 - g, x1 + g, zs, rise + g); P = [R @ np.array([X[k], Z[k], (w[0] + w[1]) / 2]) + O for k in range(13)]
+    for k in range(12): strut(b, P[k], P[k + 1], w[1] - w[0], e + i, TIMBER, sd(4, k), up=np.cross(R[:, 2], P[k + 1] - P[k]), r=.003)
+
 def dark_back(ctx, fr, o, d):
     """Closed buildings: a dark liner just behind the glass, so no empty shell shows through."""
     prism(ctx.b, rect(o["x0"] - .05, o["x1"] + .05, o["z0"] - .05, o["z1"] + .05), (fr[0] - fr[1][:, 2] * d, fr[1]), .01, GRIT, 3, back=False, grime=1., wet=1.)

@@ -51,7 +51,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1216_GlassHall_Bay | PASS | 42194 | 11 | 3.03 x 6.42 x 4.64 |  |
 | ORRA-1216_GlassHall_DoorBay | PASS | 43556 | 17 | 3.03 x 6.54 x 4.64 |  |
 | ORRA-1216_GlassHall_DoorLeaf | WARN | 8100 | 1 | 0.91 x 0.18 x 2.15 | WARN `pivot`: origin is 0.025 m outside the bounds |
-| ORRA-1216_GlassHall_Gable | PASS | 26870 | 2 | 0.75 x 6.41 x 4.88 |  |
+| ORRA-1216_GlassHall_Gable | PASS | 27074 | 2 | 0.75 x 6.41 x 4.88 |  |
 | ORRA-1216_GlassHall_Staging | PASS | 43976 | 1 | 2.60 x 0.80 x 1.23 |  |
 | ORRA-1216_GlassHall_VineRow | WARN | 11772 | 0 | 2.93 x 0.70 x 2.35 | WARN `pivot`: origin is 0.019 m outside the bounds<br>WARN `uv_area`: 288 of 11772 triangles (2.45%) have no UV area<br>WARN `texel_density`: M_BM_RopeFibre: 4.92x the density its 0.125 m tile implies |
 | ORRA-1217_CompostRow_ThreeBays | PASS | 28572 | 9 | 4.90 x 2.31 x 2.25 |  |

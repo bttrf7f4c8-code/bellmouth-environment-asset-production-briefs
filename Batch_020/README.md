@@ -53,7 +53,7 @@ All stairs and balconies are made for an upper floor 3.0 m above the ground floo
 | ORRA-0521_ClayGableRoof_SteepBay | primary | 2.41 x 3 x 1.97 | 2.38 x 0 x 0 | 16,800 | 4 | front left corner of the bay: x = 0 on the bay line, y = 0 on the outer face of one side wall, z = 0 on the wall head |
 | ORRA-0521_ClayGableRoof_SteepGable | companion | 1.48 x 3.11 x 2.18 | one-off | 5,680 | 7 | same corner as the bay it closes: x = 0 on the bay line, z = 0 wall head |
 | ORRA-0521_ClayGableRoof_KneeWall3x9 | companion | 3.01 x 9.65 x 1.51 | one-off | 4,410 | 4 | front left corner of the plan of ORRA-0507: x = 0, y = 0 front wall face, z = 0 on its wall head |
-| ORRA-0522_SeamMetalRoof_BracketCanopy | primary | 2 x 1.37 x 1.41 | 2 x 0 x 0 | 4,491 | 6 | wall face at the bay line, z = 0 at the eave |
+| ORRA-0522_SeamMetalRoof_BracketCanopy | primary | 2 x 1.37 x 1.41 | 2 x 0 x 0 | 4,507 | 6 | wall face at the bay line, z = 0 at the eave |
 | ORRA-0523_ShallowHipRoof_Pavilion4x4 | primary | 5.27 x 5.27 x 2.05 | one-off | 20,056 | 4 | front left corner of the building: x = 0 and y = 0 on the wall faces, z = 0 wall head |
 | ORRA-0524_SawtoothRoof_NarrowBay2m5 | primary | 2.65 x 6.26 x 1.82 | 2.5 x 0 x 0 | 23,286 | 5 | front left corner of the bay: x = 0 in the valley gutter, y = 0 front wall face, z = 0 wall head |
 | ORRA-0524_SawtoothRoof_NarrowEndEave | companion | 0.15 x 6.2 x 0.22 | one-off | 1,358 | 1 | same corner as the last bay, x = 0 in its valley gutter |
@@ -78,11 +78,11 @@ All stairs and balconies are made for an upper floor 3.0 m above the ground floo
 | ORRA-0534_RoofCowl_ElbowHood | companion | 0.73 x 0.34 x 0.53 | one-off | 2,804 | 2 | turning axis at the top of the neck |
 | ORRA-0535_TimberBalcony_NarrowBoarded | primary | 1.6 x 0.99 x 1.61 | one-off | 8,312 | 5 | middle of the balcony on the wall face, z = 0 finished floor |
 | ORRA-0536_StoneCorbelBalcony_BowFront | primary | 1.67 x 0.89 x 1.96 | one-off | 10,513 | 10 | middle of the balcony on the wall face, z = 0 finished floor |
-| ORRA-0537_TimberGallery_NarrowBay2m5 | primary | 2.5 x 1.67 x 3.36 | 2.5 x 0 x 0 | 10,695 | 5 | wall face at the bay line, z = 0 finished floor (street 0.15 m lower) |
-| ORRA-0537_TimberGallery_NarrowEnd | companion | 0.34 x 1.67 x 3.36 | one-off | 3,840 | 4 | same corner as the bay it closes |
+| ORRA-0537_TimberGallery_NarrowBay2m5 | primary | 2.5 x 1.67 x 3.36 | 2.5 x 0 x 0 | 10,823 | 5 | wall face at the bay line, z = 0 finished floor (street 0.15 m lower) |
+| ORRA-0537_TimberGallery_NarrowEnd | companion | 0.34 x 1.67 x 3.36 | one-off | 3,904 | 4 | same corner as the bay it closes |
 | ORRA-0538_GalleryScreen_FoldingLeaf | primary | 0.56 x 0.05 x 1.99 | one-off | 3,724 | 1 | hinge line at floor level; the leaf runs along +X, its outside looks to -Y |
-| ORRA-0538_GalleryScreen_FoldingOuterLeaf | companion | 0.56 x 0.06 x 1.99 | one-off | 3,928 | 1 | hinge line at floor level; the leaf runs along +X, its outside looks to -Y |
-| ORRA-0539_TimberStair_Winding | primary | 2.57 x 2.58 x 4.42 | one-off | 15,380 | 42 | wall face on the axis of the upper door, z = 0 ground-floor level; street at -0.15 m, platform at 3.0 m |
+| ORRA-0538_GalleryScreen_FoldingOuterLeaf | companion | 0.56 x 0.05 x 1.99 | one-off | 3,928 | 1 | hinge line at floor level; the leaf runs along +X, its outside looks to -Y |
+| ORRA-0539_TimberStair_Winding | primary | 2.57 x 2.58 x 4.42 | one-off | 15,428 | 42 | wall face on the axis of the upper door, z = 0 ground-floor level; street at -0.15 m, platform at 3.0 m |
 | ORRA-0540_StoneStair_WallTreads | primary | 6.15 x 1.41 x 4.16 | one-off | 7,552 | 24 | wall face in the middle of the upper platform, z = 0 ground-floor level; street at -0.15 m, platform at 3.0 m |
 | ORRA-1021_ClayGableRoof_ShedDormer7m | primary | 7.05 x 9.02 x 3.73 | 7 x 0 x 0 | 85,622 | 9 | front left corner of the bay: x = 0 on the bay line, y = 0 on the front wall face, z = 0 on the wall head |
 | ORRA-1021_ClayGableRoof_KneeWall7x8 | companion | 7.01 x 8.15 x 1.11 | one-off | 7,510 | 4 | front left corner of the plan of ORRA-1007: x = 0, y = 0 front wall face, z = 0 on its wall head |
@@ -112,7 +112,7 @@ All stairs and balconies are made for an upper floor 3.0 m above the ground floo
 | ORRA-1035_TimberBalcony_Wide5m | primary | 5 x 1.76 x 3.27 | one-off | 22,143 | 13 | middle of the balcony on the wall face, z = 0 finished floor |
 | ORRA-1036_StoneCorbelBalcony_Balustrade | primary | 4.23 x 1.27 x 2.28 | one-off | 30,740 | 9 | middle of the balcony on the wall face, z = 0 finished floor |
 | ORRA-1037_TimberGallery_WideBay5m | primary | 5.03 x 3.41 x 4.26 | 5 x 0 x 0 | 27,616 | 6 | wall face at the bay line, z = 0 finished floor (street 0.15 m lower) |
-| ORRA-1037_TimberGallery_WideEnd | companion | 1.41 x 3.42 x 4.26 | one-off | 7,040 | 6 | same corner as the bay it closes |
+| ORRA-1037_TimberGallery_WideEnd | companion | 1.41 x 3.42 x 4.27 | one-off | 7,040 | 6 | same corner as the bay it closes |
 | ORRA-1038_GalleryScreen_SlidingTrack | primary | 4.75 x 0.23 x 2.43 | 5 x 0 x 0 | 4,933 | 3 | middle of the gap between two posts, floor level, plane of the posts |
 | ORRA-1038_GalleryScreen_SlidingLeaf | companion | 1.62 x 0.1 x 2.34 | one-off | 2,020 | 1 | middle of the leaf at floor level, hanging plane |
 | ORRA-1039_TimberStair_DoubleFlight | primary | 12.96 x 1.92 x 4.58 | one-off | 32,850 | 20 | wall face on the axis of the upper door, z = 0 ground-floor level; street at -0.15 m, platform at 3.0 m |
@@ -276,3 +276,4 @@ The pieces named here were built again; import them again if you already have th
 * `0524_SawtoothRoof_NarrowBay2m5`: a batten lies under the lead of the ridge and the ends of the lead are closed; before, one saw between the tiles and the lead. The piece is 4 mm higher; origin, connection points, collision and material names are unchanged.
 * `0539_TimberStair_Winding` and `1039_TimberStair_DoubleFlight`: the pointed caps of the newel posts now have four sides like the posts; before, they had five. Origin, size, connection points, collision and material names are unchanged.
 * `1035_TimberBalcony_Wide5m` is 17 mm narrower and 5 mm less deep because its square caps now have four corners; origin, connection points, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: the lead strips of `0522_SeamMetalRoof_BracketCanopy`, `0537_TimberGallery_NarrowBay2m5`, `0537_TimberGallery_NarrowEnd`, `1037_TimberGallery_WideBay5m` and `1037_TimberGallery_WideEnd` (11 to 24 mm), the latch of `0538_GalleryScreen_FoldingOuterLeaf` and plate and bolts of `1031_TimberTruss_RodTied12m` (12 mm). The outer posts of `0539_TimberStair_Winding` have a wider cap that sits on the post. The iron balls of `0522` sit on the bracket bar and its scroll lies on that bar and reaches the top bar (the balls hung up to 50 mm and the scrolls 126 mm away from it). In both `0537` parts the ties reach the wall (81 mm short before) and an upper plate carries the rafters (about 8 cm above the beam before). The arms of the two brackets of `0522_SeamMetalRoof_BracketCanopy` reach the front edge of the roof (they ended 16 cm behind it). Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0538_GalleryScreen_FoldingOuterLeaf` 5 mm less deep, `1037_TimberGallery_WideEnd` 4 mm higher.

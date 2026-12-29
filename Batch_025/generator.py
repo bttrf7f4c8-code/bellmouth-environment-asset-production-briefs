@@ -11,6 +11,8 @@ from farm_base import *
 MODS = ["farm_small", "farm_large", "farm_glass"]
 for m_ in MODS:
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), m_ + ".py")): globals().update({k: v for k, v in vars(importlib.import_module(m_)).items() if not k.startswith("_")})
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 B = FBatch("Batch_025", CAT + ", household and communal versions", __file__, grid=.5)
 NAMES = ["Raised timber vegetable bed", "Raised stone herb bed", "Long furrowed field strip", "Harvested stubble field patch", "Mature grain row", "Young grain row", "Leafy vegetable row", "Climbing bean trellis", "Berry cane row", "Orchard support stake",
          "Primitive irrigation channel", "Watering trough garden", "Low orchard fence", "Woven field fence", "Farm field gate", "Small seedling greenhouse", "Compost bin module", "Farm tool shelter", "Fruit harvest basket", "Stacked hay bales"]

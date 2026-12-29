@@ -180,7 +180,7 @@ def fish_board(seed):
         x = s * .47
         for e in (-1, 1): ts(b, (x + e * .022 * s, e * .30, .0), (x + e * .022 * s, -e * .27, H - .055), .036, .060, TIMBER, key_seed(seed, "lg", s, e), up=(1, 0, 0), checks=0, r=.006); lobox(b, (.05, .09, .012), (x + e * .022 * s, e * .30, .006), hk.X3, IRON, 4, .0003, .7)
         rod(b, (x - .06, .0, (H - .055) * .5 + .02), (x + .06, .0, (H - .055) * .5 + .02), .010, IRON, 5, 8)
-    for y in (-.255, .275): tb(b, FL, -.52, .52, y - .02, y + .02, .16, .20, TIMBER, key_seed(seed, "rl", y), checks=0, r=.005)
+    for y in (-.180, .180): tb(b, FL, -.52, .52, y - .02, y + .02, .16, .20, TIMBER, key_seed(seed, "rl", y), checks=0, r=.005)
     boards(b, FL, -W, W, -D_, D_ - .03, H - .05, H, "u", key_seed(seed, "tp"), .14, .18, .003, BLEACH); [tb(b, FL, x - .035, x + .035, -D_ + .03, D_ - .05, H - .09, H - .05, TIMBER, key_seed(seed, "bt", x), "v", checks=0) for x in (-.40, .40)]
     tb(b, FL, -W, W, D_ - .03, D_, H - .05, H + .13, BLEACH, key_seed(seed, "bk"), checks=1, r=.008); tb(b, FL, -W, -W + .025, -D_ + .06, D_ - .03, H, H + .07, BLEACH, 6, "v", checks=0, r=.005); lobox(b, (.018, .26, .026), (W - .10, -.03, H + .013), hk.X3, TIMBER, 7, .001, .6)
     G = np.array([[(W - .02 + .20 * t, -.03 + .11 * math.cos(q), H - .055 - .06 * t + .035 * (1 - math.sin(q))) for q in np.linspace(0, math.pi, 7)] for t in (0, .5, 1)]); slab_grid(b, G, .004, LEAD, 8)                              # lead lip for the washings
@@ -213,7 +213,8 @@ def fish_hall(seed):
         for i, l in enumerate(split_len(2 * L2, 1.05, 1.45, g)): hew(b, (l - .008, .84, .095), (x + l / 2, s * .605, H - .085), rot("x", s * .055), LIME, key_seed(seed, "sl", s, i), r=.016, amp=.002, chips=.010, grime=.35, wet=.45); x += l
         tb(b, FL, -L2, L2, s * 1.035 - .02, s * 1.035 + .02, H - .15, H - .02, BLEACH, key_seed(seed, "ed", s), checks=0, r=.006, step=.6); ctx.hbox(-L2, L2, min(s * .16, s * 1.055), max(s * .16, s * 1.055), H - .16, H)
         for x in (-2.72, -1.36, 0, 1.36, 2.72): ctx.hbox(x - .12, x + .12, min(s * .28, s * .84), max(s * .28, s * .84), 0, H - .16)
-        for x in (-1.72, .66): ts(b, (x, s * .30, .30), (x, s * .82, .30), .05, .05, TIMBER, 8, checks=0)
+        for x0, x1 in ((-2.61, -1.47), (.11, 1.25)):
+            for y in (.42, .70): ts(b, (x0, s * y, .30), (x1, s * y, .30), .05, .05, TIMBER, 8, checks=0)          # low rack from pier to pier
     G = np.array([[(x, .15 * math.cos(t), H - .10 - .075 * math.sin(t) - .010 * (x + L2)) for t in np.linspace(0, math.pi, 9)] for x in np.linspace(-L2, L2 + .10, 7)]); slab_grid(b, G, .005, LEAD, 10, wet=.6); tube(b, [(L2 + .02, 0, H - .22), (L2 + .02, 0, .30), (L2 + .06, 0, .12), (L2 + .16, 0, .04)], .040, COPPER_DARK, 14, 11)
     for x0, x1 in ((-2.16, -.14), (.14, 2.16)):                            # water main along the columns with brass taps
         rod(b, (x0 - .05, 0, 1.30), (x1 + .05, 0, 1.30), .021, COPPER_DARK, 12, 14)

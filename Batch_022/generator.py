@@ -13,6 +13,8 @@ for _m in ("kit_doors_a", "kit_doors_b", "kit_windows_a", "kit_windows_b", "kit_
     if os.path.exists(f"{HERE}/{_m}.py"): exec(f"import {_m}; globals().update({{k: v for k, v in vars({_m}).items() if not k.startswith('__')}})")
 CAT = "Doors, windows and glazing"
 PARTS = {}                                                 # fixed mesh -> [(moving part, position, yaw or (x, y, z) angles in degrees)] for previews and scenes
+import orra_core, orra_dock, dock_list
+orra_dock.named(orra_core, dock_list.PARTS)          # parts that hung in the air (named one by one in dock_list.py)
 B = Batch("Batch_022", "Doors, windows, shutters and glazing for narrow and wide openings", __file__)
 SEAL = set()
 def add(num, desc, name, fn, role="primary", parts=(), **kw):

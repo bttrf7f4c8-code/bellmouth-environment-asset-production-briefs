@@ -433,3 +433,4 @@ Warnings:
 The pieces named here were built again; import them again if you already have them.
 
 * `0545_TelescopeDoor_Track`: on the board behind the track, the grain of the wood now runs along the board, before it ran across it. Origin, size, connection points, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: the head board of `0545_TelescopeDoor_Track` (18 mm). Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0545_TelescopeDoor_Track` 7 mm less deep and 7 mm lower.

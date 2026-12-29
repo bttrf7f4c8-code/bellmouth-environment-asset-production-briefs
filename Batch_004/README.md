@@ -34,16 +34,16 @@ All other surfaces face outward and work one-sided. `M_BM_HarborGlass` has no te
 | Name | Role | Size x/y/z (m) | Snap module (m) | Triangles | Hulls | Pivot |
 |---|---|---|---|---|---|---|
 | ORRA-0081_TimberWharfDeck | primary | 4 x 4 x 0.53 | 4 x 4 x 0 | 26,684 | 3 | shore corner: x = 0 start of the run, y = 0 on the quay face, deck extends to y = -4, z = 0 at the plank tops |
-| ORRA-0081_TimberWharfDeck_PileBent | companion | 2.47 x 0.46 x 5.7 | one-off | 15,172 | 2 | middle between the two piles, z = 0 at deck level; heads at -0.50 under the cap beam, feet at -6.0 |
+| ORRA-0081_TimberWharfDeck_PileBent | companion | 2.41 x 0.43 x 5.7 | one-off | 15,172 | 2 | middle between the two piles, z = 0 at deck level; heads at -0.50 under the cap beam, feet at -6.0 |
 | ORRA-0082_QuayWall | primary | 4 x 1.04 x 4 | 4 x 0 x 0 | 51,460 | 1 | start of the run on the quay edge: y = 0 is the coping face, water on -Y, z = 0 at the walking surface |
-| ORRA-0083_MooringPost | primary | 0.52 x 0.51 x 6.97 | one-off | 18,302 | 1 | post axis, z = 0 at quay level: head at +0.97, foot at -6.0 (let it run into the sea bed) |
+| ORRA-0083_MooringPost | primary | 0.47 x 0.47 x 6.97 | one-off | 18,302 | 1 | post axis, z = 0 at quay level: head at +0.97, foot at -6.0 (let it run into the sea bed) |
 | ORRA-0084_MooringRing | primary | 0.57 x 0.38 x 0.81 | one-off | 7,800 | 1 | wall plane y = 0, water on -Y, z = 0 about the eye of the ring |
 | ORRA-0085_TimberBollard | primary | 0.69 x 0.59 x 0.77 | one-off | 9,252 | 2 | axis of the bollard, z = 0 on the quay or deck |
 | ORRA-0086_AccessGangway | primary | 12.12 x 1.69 x 2.25 | 12 x 0 x -1.2 | 48,532 | 4 | hinge line at the shore end: x = 0 on the wharf or quay edge, z = 0 walking surface; the ramp runs along +X |
 | ORRA-0087_ServiceStaircase | primary | 4.08 x 1.56 x 5.03 | 4 x 0 x 0 | 54,650 | 5 | x = 0 start of the flight, y = 0 against the quay face, z = 0 quay level; treads fall along +X |
 | ORRA-0088_FloatingPontoon | primary | 4 x 3.7 x 0.97 | 4 x 3 x 0 | 73,336 | 3 | centre of the float, z = 0 at the WATERLINE (place at -1.6 for mean water); deck at +0.40 |
 | ORRA-0089_SlipwayRamp_Upper | primary | 4 x 4 x 1.82 | 4 x 0 x -0.5 | 45,086 | 3 | upper end on the centre line, z = 0 at the ramp surface; the ramp falls 1:8 along +X |
-| ORRA-0089_SlipwayRamp_Tidal | alternate | 4 x 4.12 x 1.82 | 4 x 0 x -0.5 | 54,954 | 3 | upper end on the centre line, z = 0 at the ramp surface; the ramp falls 1:8 along +X |
+| ORRA-0089_SlipwayRamp_Tidal | alternate | 4 x 4.11 x 1.82 | 4 x 0 x -0.5 | 54,954 | 3 | upper end on the centre line, z = 0 at the ramp surface; the ramp falls 1:8 along +X |
 | ORRA-0090_BoatCradle | primary | 3.07 x 1.96 x 0.98 | one-off | 23,636 | 8 | centre of the cradle, z = 0 under the skids; bow end and tow ring on +X |
 | ORRA-0091_NetDryingRack | primary | 4.08 x 1.95 x 2.76 | 4 x 0 x 0 | 44,848 | 6 | centre of the rack, z = 0 at grade; ridge along X |
 | ORRA-0092_CargoWinch | primary | 1.79 x 1.33 x 1.03 | one-off | 30,168 | 2 | centre of the base, z = 0 at grade; the rope leaves toward +Y |
@@ -180,4 +180,4 @@ variants of the wharf deck.
 
 The pieces named here were built again; import them again if you already have them.
 
-* Parts that hung free in the air now touch what carries them: the lower side rails of `0090_BoatCradle` reach both posts (22 mm short), the ridge boards of `0091_NetDryingRack` lie on the ridge (11 mm), the rung and the bolts of `0096_NavigationMarker` sit on the mast (19 to 22 mm) and the board of `0099_ObservationPlatform` on its post (14 mm). Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0091_NetDryingRack` 15 mm lower, `0099_ObservationPlatform` 8 mm lower.
+* Parts that hung free in the air now touch what carries them: the lower side rails of `0090_BoatCradle` reach both posts (22 mm short), the ridge boards of `0091_NetDryingRack` lie on the ridge (11 mm), the rung and the bolts of `0096_NavigationMarker` sit on the mast (19 to 22 mm) and the board of `0099_ObservationPlatform` on its post (14 mm). The weed ribbons and barnacles grow out of the surface now; many hung 1 to 6 cm in front of it (`0081_TimberWharfDeck_PileBent`, `0082_QuayWall`, `0083_MooringPost`, `0087_ServiceStaircase`, `0088_FloatingPontoon`, `0089_SlipwayRamp_Tidal`, `0098_BreakwaterSegment`). Origin, module size, connection points, collision and material names are unchanged. With the moved parts the outside size changes a little: `0081_TimberWharfDeck_PileBent` 53 mm shorter and 36 mm less deep, `0083_MooringPost` 54 mm shorter and 39 mm less deep, `0089_SlipwayRamp_Tidal` 12 mm less deep, `0091_NetDryingRack` 15 mm lower, `0099_ObservationPlatform` 8 mm lower.

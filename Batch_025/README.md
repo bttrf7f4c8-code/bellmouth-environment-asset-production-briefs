@@ -104,7 +104,7 @@ The door bay keeps its path side free for walking. Glass has the slot `M_BM_Pane
 | ORRA-1216_GlassHall_Bay | primary | 3.03 x 6.42 x 4.64 | 3 x 0 x 0 | 42,194 | 11 | start of the bay on the centre line, z = 0 at floor level; the house runs along X |
 | ORRA-1216_GlassHall_DoorBay | companion | 3.03 x 6.54 x 4.64 | 3 x 0 x 0 | 43,556 | 17 | start of the bay on the centre line, z = 0 at floor level; the house runs along X |
 | ORRA-1216_GlassHall_DoorLeaf | companion | 0.91 x 0.18 x 2.15 | one-off | 8,100 | 1 | hinge axis at floor level; the leaf points to +X |
-| ORRA-1216_GlassHall_Gable | companion | 0.75 x 6.41 x 4.88 | one-off | 26,870 | 2 | on the centre line, z = 0 at floor level; the house starts at x = 0 and runs to +X |
+| ORRA-1216_GlassHall_Gable | companion | 0.75 x 6.41 x 4.88 | one-off | 27,074 | 2 | on the centre line, z = 0 at floor level; the house starts at x = 0 and runs to +X |
 | ORRA-1216_GlassHall_Staging | companion | 2.6 x 0.8 x 1.23 | one-off | 43,976 | 1 | centre on the floor, work side to -Y |
 | ORRA-1216_GlassHall_VineRow | companion | 2.93 x 0.7 x 2.35 | 2.8 x 0 x 0 | 11,772 | 0 | start of the row at soil level; the wire at 2.35 m hangs under the purlins |
 | ORRA-1217_CompostRow_ThreeBays | primary | 4.9 x 2.31 x 2.25 | one-off | 28,572 | 9 | centre on the ground, open fronts to -Y |
@@ -286,3 +286,4 @@ The pieces named here were built again; import them again if you already have th
 
 * `0718_ToolCupboard_TwoDoors`: loose tongues close the open joints in the back and the sides. Origin, size, connection points, collision and material names are unchanged.
 * `0716_LeanToFrame_WallGlass`: the bottom rail of the front was there twice in one place and is now single. Origin, size, connection points, collision and material names are unchanged.
+* Parts that hung free in the air now touch what carries them: weed and hoops in `0716_LeanToFrame_WallGlass`, `1216_GlassHall_Gable` and `1216_GlassHall_Staging` (11 to 22 mm), the cord of `0718_ToolCupboard_TwoDoors`, hay, boards and irons of `1218_CartBarn_HayLoft` (11 to 37 mm) and the loose straw of `1220_HayRick_StaddleStones`, which lies on the rick again. The glazing bars in the lantern of `1216_GlassHall_Gable` reach the beam above them (they ended 15 mm below it). The low stone wall of `1216_GlassHall_Gable` has a core now; one could look through its joints. Origin, module size, connection points, collision and material names are unchanged.
