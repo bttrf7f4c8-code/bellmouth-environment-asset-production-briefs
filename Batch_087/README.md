@@ -33,7 +33,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 `M_BM_ClearIce` is see-through. Where that costs too much, give the slot an opaque pale blue material with roughness 0.1.
 
 ## 3. The old pier
-Same height, width and length as the walk `1115_TrestleWalk` of Batch_072, so both kinds join. Spans are 5 m long and 2.96 m clear between the rails; a bent stands under every joint. Water level and heights follow the harbour (quay 0, high water -0.90, low water -2.40).
+Same height, width and length as the walk `1115_TrestleWalk` of Batch_072, so both kinds join. Spans are 5 m long and 2.97 m clear between the rails; a bent stands under every joint. Water level and heights follow the harbour (quay 0, high water -0.90, low water -2.40).
 
 | Piece | Use |
 |---|---|
@@ -64,8 +64,8 @@ Same height, width and length as the walk `1115_TrestleWalk` of Batch_072, so bo
 
 | Name | Role | Size x/y/z (m) | Snap module (m) | Triangles | Hulls | Pivot |
 |---|---|---|---|---|---|---|
-| ORRA-1115_OldPier_Span5m | companion | 5 x 3.55 x 1.62 | 5 x 0 x 0 | 47,512 | 3 | start of the span on the centre line, z = 0 on the deck; runs along +X |
-| ORRA-1115_OldPier_Span5mMended | companion | 5 x 3.56 x 1.59 | 5 x 0 x 0 | 51,496 | 3 | start of the span on the centre line, z = 0 on the deck; runs along +X |
+| ORRA-1115_OldPier_Span5m | companion | 5 x 3.55 x 1.62 | 5 x 0 x 0 | 48,008 | 3 | start of the span on the centre line, z = 0 on the deck; runs along +X |
+| ORRA-1115_OldPier_Span5mMended | companion | 5 x 3.56 x 1.59 | 5 x 0 x 0 | 51,992 | 3 | start of the span on the centre line, z = 0 on the deck; runs along +X |
 | ORRA-1115_OldPier_BentWeedPiles | companion | 0.63 x 4.34 x 4.88 | one-off | 30,808 | 6 | under the joint of two spans, on the centre line at deck height |
 | ORRA-1115_OldPier_BentRakedStruts | companion | 3.84 x 4.34 x 4.88 | one-off | 43,200 | 12 | under the joint of two spans, on the centre line at deck height |
 | ORRA-1115_OldPier_PileStumps | companion | 3.21 x 0.77 x 3.35 | one-off | 22,524 | 4 | middle of the row at the height of the pier deck (z = 0), so it takes the same height as the pier |
@@ -93,8 +93,8 @@ Same height, width and length as the walk `1115_TrestleWalk` of Batch_072, so bo
 
 ### Notes per asset
 
-* **ORRA-1115_OldPier_Span5m**: Span of the old pier: uneven grey boards, thick square posts, heavy hand rail. 5 m long, 2.96 m clear between the rails. Stand a bent under every joint. Same height, width and length as ORRA-1115_TrestleWalk_Span5m of Batch_072, so both kinds join; turn every second span by 180 degrees.
-* **ORRA-1115_OldPier_Span5mMended**: Mended span: two boards pieced together with new timber, the left-hand rail splinted and bound with rope. 5 m long, 2.96 m clear between the rails. Stand a bent under every joint. Same height, width and length as ORRA-1115_TrestleWalk_Span5m of Batch_072, so both kinds join; turn every second span by 180 degrees.
+* **ORRA-1115_OldPier_Span5m**: Span of the old pier: uneven grey boards, thick square posts, heavy hand rail. 5 m long, 2.97 m clear between the rails. Stand a bent under every joint. Same height, width and length as ORRA-1115_TrestleWalk_Span5m of Batch_072, so both kinds join; turn every second span by 180 degrees.
+* **ORRA-1115_OldPier_Span5mMended**: Mended span: two boards pieced together with new timber, the left-hand rail splinted and bound with rope. 5 m long, 2.97 m clear between the rails. Stand a bent under every joint. Same height, width and length as ORRA-1115_TrestleWalk_Span5m of Batch_072, so both kinds join; turn every second span by 180 degrees.
 * **ORRA-1115_OldPier_BentWeedPiles**: Plain bent: three thick crooked piles under a double cap beam, crossed braces. Between the tides the piles are eaten thin and wrapped in bladder weed, barnacles above. Piles reach -5.2 m; on the beach they may disappear in the sand. Fits the spans of this batch and those of ORRA-1115_TrestleWalk.
 * **ORRA-1115_OldPier_BentRakedStruts**: Strong bent: double waling just above low water and four struts that hold up both neighbouring spans 1.6 m from the joint. For every third or fourth joint. Between the tides the piles are eaten thin and wrapped in bladder weed, barnacles above. Piles reach -5.2 m; on the beach they may disappear in the sand. Fits the spans of this batch and those of ORRA-1115_TrestleWalk.
 * **ORRA-1115_OldPier_PileStumps**: Four stumps of an older pier with weed and barnacles, tops between -0.85 and -1.72 m. For the shallows beside the pier.
@@ -219,3 +219,7 @@ All tests ran on the finished files in Blender and Python. **Nothing has been op
 
 ## Rebuild
 `python generator.py --previews --closeups` rebuilds the meshes in this folder. `python scenes.py` places, checks and renders the layout; it needs the whole repository.
+
+## Corrections
+
+**29 December 2026.** `1115_OldPier_Span5m`, `1115_OldPier_Span5mMended`, `1378_MarketRow_Behind6m`, `0362_FishBin_BigMackerel`: small parts ended a few millimetres to centimetres short of what carries them. They touch now. Meshes and previews of these pieces are new; pivots, module sizes and materials are unchanged.

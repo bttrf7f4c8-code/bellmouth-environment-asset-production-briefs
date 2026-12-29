@@ -33,3 +33,7 @@ All tests ran on the finished files in Blender and Python. **Nothing has been op
 
 ## Rebuild
 `python generator.py --previews --closeups` rebuilds the meshes in this folder. `python scenes.py` places, checks and renders the layout; it needs the whole repository.
+
+## Corrections
+
+**29 December 2026.** `1115_OldPier_Span5m`, `1115_OldPier_Span5mMended`, `1378_MarketRow_Behind6m`, `0362_FishBin_BigMackerel`: small parts ended a few millimetres to centimetres short of what carries them. They touch now. Meshes and previews of these pieces are new; pivots, module sizes and materials are unchanged.

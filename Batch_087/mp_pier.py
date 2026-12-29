@@ -21,13 +21,13 @@ def deck(b, seed, x0=0., x1=LS, broken=()):
         if i in broken: beam(b, ((a + c) / 2, e1 + .012, -t / 2 + dz), ((a + c) / 2, 1.70, -t / 2 + dz), c - a - .012, t, OLD, key_seed(seed, "n", i), up=Z, **{**K, "grime": .2}); tone(b, 1, .97, 1.)
         for y in (-1.38, -.46, .46, 1.38): nails(b, [((a + c) / 2 + s * (c - a) * .27, y + g.uniform(-.015, .015), dz + .001) for s in (-1, 1)], Z, .008, key_seed(seed, "nl", i, y), IRON)
 def stringers(b, seed, x0=0., x1=LS):
-    for y in (-1.38, -.46, .46, 1.38): beam(b, (x0 + .003, y, (ZC + ZB) / 2 - .004), (x1 - .003, y, (ZC + ZB) / 2 - .004), .19, ZB - ZC - .010, OLD, key_seed(seed, y), up=Z, **{**K, "moss": .2, "step": (.25, .06, .07)})
+    for y in (-1.38, -.46, .46, 1.38): beam(b, (x0 + .003, y, (ZC - .049) / 2), (x1 - .003, y, (ZC - .049) / 2), .19, -.051 - ZC, OLD, key_seed(seed, y), up=Z, **{**K, "moss": .2, "step": (.25, .06, .07)})
 def railing(b, seed, s, posts, x0=0., x1=LS, split=False):
     """Thick square posts bolted to the outer stringer, one heavy rail near their heads, one plank half way down."""
     g = np.random.default_rng(seed)
     for i, x in enumerate(posts):
         t = g.uniform(-.018, .018, 2); h = 1.17 + g.uniform(-.03, .05); beam(b, (x, s * YR, -.42), (x + t[0], s * YR + t[1], h), .145, .145, OLD, key_seed(seed, "p", i), up=X, **{**K, "r": .014, "chips": .018, "moss": .12}); tone(b, key_seed(seed, "pt", i)); [bolt(b, (x, s * (YR + .075), z), (0, s, 0), .017, key_seed(seed, i, z)) for z in (-.14, -.28)]
-    yi = s * (YR - .118)                                                                       # rails on the walking side of the posts
+    yi = s * (YR - .096)                                                                       # rails let 1 to 2 cm into the walking side of the posts, which lean a little
     ends = [x0 + .004, 2.5 + .30, x1 - .004] if split else [x0 + .004, x1 - .004]
     for a, c in zip(ends[:-1], ends[1:]): beam(b, (a, yi, .985), (c - (.006 if split else 0), yi, .985 + g.uniform(-.006, .006)), .15, .080, OLD, key_seed(seed, "r", a), up=Y, **{**K, "r": .012}); tone(b, key_seed(seed, "rt", a))
     beam(b, (x0 + .004, yi + s * .012, .52), (x1 - .004, yi + s * .012, .52 + g.uniform(-.008, .008)), .135, .052, OLD, key_seed(seed, "m"), up=Y, **K); tone(b, key_seed(seed, "mt")); [bolt(b, (x, yi - s * d, z), (0, -s, 0), .014, key_seed(seed, "b", i, z)) for i, x in enumerate(posts) for z, d in ((.985, .040), (.52, .014))]
@@ -37,9 +37,9 @@ def _span(seed, mended):
     b = PBuf(); s = lambda *k: key_seed(seed, *k); deck(b, s("d"), broken=(6, 15) if mended else ()); stringers(b, s("s")); H = [box_hull(0, LS, -1.72, 1.72, ZC, 0)]
     for e in (-1, 1): H += railing(b, s("r", e), e, (1.25, 3.75), split=mended and e < 0)
     if mended:                                                                                 # splint and rope over the joint of the broken rail
-        beam(b, (2.35, -1.448, .985), (3.25, -1.448, .985), .115, .030, OLD, s("sp"), up=Y, **{**K, "grime": .25}); tone(b, 2, .95, 1.); [wrap(b, (x, -1.488, .985), X, .092, .0085, 5.2, .0185, s("w", x)) for x in (2.46, 3.14)]
+        beam(b, (2.35, -1.470, .985), (3.25, -1.470, .985), .115, .030, OLD, s("sp"), up=Y, **{**K, "grime": .25}); tone(b, 2, .95, 1.); [wrap(b, (x, -1.510, .985), X, .092, .0085, 5.2, .0185, s("w", x)) for x in (2.46, 3.14)]
     b.lay_uv() if hasattr(b, "lay_uv") else None
-    return res(b, H, pivot="start of the span on the centre line, z = 0 on the deck; runs along +X", connections=CN, module=(LS, 0, 0), view=dict(az=-58, eye=1.65, ground_z=ZC - .1, fill=1.0, ground=False), close=dict(at=(2.6, -1.4, .55), dist=1.9, az=-118, pitch=20), notes=("Mended span: two boards pieced together with new timber, the left-hand rail splinted and bound with rope. " if mended else "Span of the old pier: uneven grey boards, thick square posts, heavy hand rail. ") + "5 m long, 2.96 m clear between the rails. Stand a bent under every joint. Same height, width and length as ORRA-1115_TrestleWalk_Span5m of Batch_072, so both kinds join; turn every second span by 180 degrees.")
+    return res(b, H, pivot="start of the span on the centre line, z = 0 on the deck; runs along +X", connections=CN, module=(LS, 0, 0), view=dict(az=-58, eye=1.65, ground_z=ZC - .1, fill=1.0, ground=False), close=dict(at=(2.6, -1.4, .55), dist=1.9, az=-118, pitch=20), notes=("Mended span: two boards pieced together with new timber, the left-hand rail splinted and bound with rope. " if mended else "Span of the old pier: uneven grey boards, thick square posts, heavy hand rail. ") + "5 m long, 2.97 m clear between the rails. Stand a bent under every joint. Same height, width and length as ORRA-1115_TrestleWalk_Span5m of Batch_072, so both kinds join; turn every second span by 180 degrees.")
 def span(seed): return _span(seed, False)
 def span_mended(seed): return _span(seed, True)
 

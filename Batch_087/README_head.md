@@ -33,7 +33,7 @@ Staging only. Nothing here touches the live Orra project. Everything was checked
 `M_BM_ClearIce` is see-through. Where that costs too much, give the slot an opaque pale blue material with roughness 0.1.
 
 ## 3. The old pier
-Same height, width and length as the walk `1115_TrestleWalk` of Batch_072, so both kinds join. Spans are 5 m long and 2.96 m clear between the rails; a bent stands under every joint. Water level and heights follow the harbour (quay 0, high water -0.90, low water -2.40).
+Same height, width and length as the walk `1115_TrestleWalk` of Batch_072, so both kinds join. Spans are 5 m long and 2.97 m clear between the rails; a bent stands under every joint. Water level and heights follow the harbour (quay 0, high water -0.90, low water -2.40).
 
 | Piece | Use |
 |---|---|

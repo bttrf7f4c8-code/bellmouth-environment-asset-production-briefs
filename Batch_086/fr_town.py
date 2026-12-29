@@ -14,6 +14,7 @@ def house(sp, notes, shades=(), view=None):
     def f(seed):
         ctx, info = build(dict(copy.deepcopy(sp), old=True, enterable=False, paint="teal")); g = info["spec"]["ground"]; r = as_result(ctx, info, connections=door_points(info, False), notes="Closed shell, NOT enterable. " + notes, view=dict(dict(az=-60, ground_z=min(g["front"], g["back"])), **(view or {})))
         for i, (x0, x1, z, rc, dr) in enumerate(shades): awning(r["buf"], x0, x1, -.03, z, -rc, z - dr, CANVAS, key_seed(seed, "aw", i), sag=.07, drop=.20)
+        for i, (x0, x1, z, rc, dr) in enumerate(shades): beam(r["buf"], (x0 - .05, -.021, z + .004), (x1 + .05, -.021, z + .004), .075, .046, "M_BM_TimberWeathered", key_seed(seed, "ab", i), up=Y, grime=.6)      # batten the canvas is nailed to
         return heavy(r)
     return f
 G = dict(front=-.18, back=-.18)

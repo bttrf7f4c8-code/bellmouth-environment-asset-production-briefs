@@ -6,8 +6,8 @@ This covers the files only. Nothing here was tested in Unreal.
 
 | Asset | Result | Triangles | Hulls | Size (m) | Findings |
 |---|---|---:|---:|---|---|
-| ORRA-1115_OldPier_Span5m | PASS | 47512 | 3 | 5.00 x 3.55 x 1.62 |  |
-| ORRA-1115_OldPier_Span5mMended | WARN | 51496 | 3 | 5.00 x 3.56 x 1.59 | WARN `texel_density`: M_BM_RopeFibre: 2.42x the density its 0.125 m tile implies |
+| ORRA-1115_OldPier_Span5m | PASS | 48008 | 3 | 5.00 x 3.55 x 1.62 |  |
+| ORRA-1115_OldPier_Span5mMended | WARN | 51992 | 3 | 5.00 x 3.56 x 1.59 | WARN `texel_density`: M_BM_RopeFibre: 2.42x the density its 0.125 m tile implies |
 | ORRA-1115_OldPier_BentWeedPiles | WARN | 30808 | 6 | 0.63 x 4.34 x 4.88 | WARN `pivot`: origin is 0.325 m outside the bounds |
 | ORRA-1115_OldPier_BentRakedStruts | WARN | 43200 | 12 | 3.84 x 4.34 x 4.88 | WARN `pivot`: origin is 0.325 m outside the bounds |
 | ORRA-1115_OldPier_PileStumps | WARN | 22524 | 4 | 3.21 x 0.77 x 3.35 | WARN `pivot`: origin is 0.850 m outside the bounds |

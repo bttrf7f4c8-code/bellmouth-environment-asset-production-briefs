@@ -29,9 +29,9 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-1211_BoulderChannel_SluiceWater | WARN | 10552 | 0 | 2.32 x 1.48 x 0.49 | WARN `pivot`: origin is 0.319 m outside the bounds |
 | ORRA-1378_MarketTent_PitchedCream | WARN | 26868 | 6 | 5.00 x 4.51 x 3.02 | WARN `texel_density`: M_BM_RopeFibre: 2.83x the density its 0.125 m tile implies |
 | ORRA-1378_MarketTent_LeanToCream | WARN | 16204 | 6 | 4.19 x 3.29 x 2.71 | WARN `texel_density`: M_BM_RopeFibre: 2.83x the density its 0.125 m tile implies |
-| ORRA-1009_RiverHouse_ShutteredLoft | PASS | 107325 | 31 | 12.15 x 10.68 x 13.53 |  |
+| ORRA-1009_RiverHouse_ShutteredLoft | PASS | 108745 | 31 | 12.15 x 10.68 x 13.53 |  |
 | ORRA-1007_RiverHouse_ClayGable | PASS | 105294 | 24 | 11.81 x 10.07 x 9.51 |  |
-| ORRA-1009_RiverHouse_PaleTall | PASS | 81678 | 13 | 6.99 x 9.43 x 12.14 |  |
+| ORRA-1009_RiverHouse_PaleTall | PASS | 82778 | 13 | 6.99 x 9.43 x 12.14 |  |
 | ORRA-1007_RiverHouse_LeanToShop | PASS | 72996 | 23 | 9.65 x 9.61 x 9.03 |  |
 | ORRA-1008_RiverHouse_TwoRoofs | PASS | 112468 | 25 | 12.59 x 9.13 x 11.03 |  |
 | ORRA-0166_PearTree_LongLimb | WARN | 158452 | 2 | 4.73 x 3.34 x 4.81 | WARN `normals`: 0 zero-length/non-finite, 1.09% of corners oppose their face |

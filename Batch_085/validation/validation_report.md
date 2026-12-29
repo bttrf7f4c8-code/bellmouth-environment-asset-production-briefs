@@ -16,7 +16,7 @@ This covers the files only. Nothing here was tested in Unreal.
 | ORRA-0110_WornRunnel_4m | PASS | 4388 | 1 | 4.75 x 0.84 x 0.30 |  |
 | ORRA-0110_WornRunnel_Water4m | WARN | 17216 | 0 | 4.00 x 0.59 x 0.01 | WARN `pivot`: origin is 0.124 m outside the bounds |
 | ORRA-1103_WornSlabs_TramTrack4m | PASS | 5192 | 1 | 5.08 x 2.40 x 0.27 |  |
-| ORRA-1063_BakeryFront_TealOven | PASS | 100302 | 10 | 6.47 x 3.44 x 3.67 |  |
+| ORRA-1063_BakeryFront_TealOven | PASS | 100704 | 10 | 6.47 x 3.44 x 3.67 |  |
 | ORRA-1073_BakeryAwning_SaggingCanvas | PASS | 16788 | 1 | 4.87 x 1.47 x 1.16 |  |
 | ORRA-1288_BakeryLoaves_FlouredRow | PASS | 15630 | 1 | 1.83 x 0.68 x 0.21 |  |
 | ORRA-1284_BakeryTowel_BlueStripes | PASS | 3516 | 0 | 0.44 x 0.29 x 0.57 |  |

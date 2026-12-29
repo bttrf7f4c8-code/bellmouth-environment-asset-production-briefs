@@ -87,7 +87,7 @@ All four are above the guide value of 100,000 triangles, because roof tiles and 
 | ORRA-0110_WornRunnel_4m | companion | 4.75 x 0.84 x 0.3 | 4 x 0 x 0 | 4,388 | 1 | start of the run on its left edge (y = 0), z = 0 = street level |
 | ORRA-0110_WornRunnel_Water4m | companion | 4 x 0.59 x 0.01 | 4 x 0 x 0 | 17,216 | 0 | same origin as ORRA-0110_WornRunnel_4m |
 | ORRA-1103_WornSlabs_TramTrack4m | companion | 5.08 x 2.4 x 0.27 | 4 x 0 x 0 | 5,192 | 1 | start of the run on its left edge (y = 0), z = 0 = walking surface = rail head; track centre at y = 1.20 |
-| ORRA-1063_BakeryFront_TealOven | companion | 6.47 x 3.44 x 3.67 | 5.6 x 0 x 3.25 | 100,302 | 10 | left end of the 5.60 m wall opening on the wall face (front faces -Y), z = 0 = shop floor; the street side stands 0.18 m lower |
+| ORRA-1063_BakeryFront_TealOven | companion | 6.47 x 3.44 x 3.67 | 5.6 x 0 x 3.25 | 100,704 | 10 | left end of the 5.60 m wall opening on the wall face (front faces -Y), z = 0 = shop floor; the street side stands 0.18 m lower |
 | ORRA-1073_BakeryAwning_SaggingCanvas | companion | 4.87 x 1.47 x 1.16 | one-off | 16,788 | 1 | middle of the awning on the wall face at the height of the roller |
 | ORRA-1288_BakeryLoaves_FlouredRow | companion | 1.83 x 0.68 x 0.21 | one-off | 15,630 | 1 | under the first loaf on the counter; the row runs along +X |
 | ORRA-1284_BakeryTowel_BlueStripes | companion | 0.44 x 0.29 x 0.57 | one-off | 3,516 | 0 | middle of the towel on the counter top; the street edge of the counter lies at y = -0.155 |
@@ -222,3 +222,7 @@ All tests ran on the finished files in Blender and Python. **Nothing has been op
 
 ## Rebuild
 `python generator.py --previews --closeups` rebuilds the meshes in this folder. `python scenes.py` places, checks and renders the layout; it needs the whole repository.
+
+## Corrections
+
+**29 December 2026.** `1063_BakeryFront_TealOven`: small parts ended a few millimetres to centimetres short of what carries them. They touch now. Meshes and previews of this piece are new; pivots, module sizes and materials are unchanged.

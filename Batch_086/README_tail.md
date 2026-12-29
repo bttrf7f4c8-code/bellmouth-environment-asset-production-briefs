@@ -31,3 +31,7 @@ All tests ran on the finished files in Blender and Python. **Nothing has been op
 
 ## Rebuild
 `python generator.py --previews --closeups` rebuilds the meshes in this folder. `python scenes.py` places, checks and renders the layout; it needs the whole repository.
+
+## Corrections
+
+**29 December 2026.** `1009_RiverHouse_PaleTall`, `1009_RiverHouse_ShutteredLoft`, `1378_MarketTent_LeanToCream`, `1378_MarketTent_PitchedCream`: small parts ended a few millimetres to centimetres short of what carries them. They touch now. Meshes and previews of these pieces are new; pivots, module sizes and materials are unchanged.
